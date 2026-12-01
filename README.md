@@ -163,23 +163,17 @@ From [`ALPHACORE_STATUS_REPORT.md`](ALPHACORE_STATUS_REPORT.md):
 
 ## Tests
 
-Phase 2 baseline counts, before the Phase 2B metrics/snapshot changes (2026-11-13):
+Recorded counts from `report/data/test_counts.json` (recorded 2026-11-13 at commit `e345ffa3`, macOS arm64, Python 3.11.15):
 
-| Environment | Passed | Skipped | Deselected |
-|---|---:|---:|---:|
-| Local macOS, `make py-test` (built bridge and fetched daily CSVs) | 1064 | 19 | 1 |
-| [Initial Linux backend CI](https://github.com/sohamsssssssssssssssss/alphacore/actions/runs/43310349447/job/131504486823) | 1018 | 15 | 0 |
+| Suite | Kind | Passed | Skipped | Failed |
+|---|---|---:|---:|---:|
+| `backend/tests/` | pytest | 1009 | 19 | 0 |
+| `backend/sandbox/tests/` | pytest | 54 | 0 | 0 |
+| `scripts/tests/` | pytest | 19 | 0 | 0 |
 
-Both runs emitted two numerical-precision warnings. CI skips four harness tests
-requiring local NIFTY50 CSVs, six existing live-Postgres tests and five optional
-bridge modules requiring `alphacore_cpp`. The local run exercises the bridge
-but its 19 existing skips include five ITCH subprocess checks that skip on
-SIGABRT; those parser cases are not validated. The throughput benchmark keeps
-its original threshold and is excluded with `-m "not benchmark"`.
+C++ executables, all exit 0 and pass: `engine_test`, `replication_test`, `gateway_test`, `fault_test`, `ha_chaos_test`, `deterministic_replay_test`, `split_brain_counterexample`, `fencing_test`, `mpsc_tsan_test`, `fencing_tsan_test`. The split-brain and fencing tests are described in [the finding](specs/REPLICATION_FINDING.md).
 
-Repository-root collection before the final basket-summary self-check succeeded: **1028 tests collected**, with five
-optional bridge modules skipped. C++ Release and TSan tests pass,
-including `split_brain_counterexample` and `fencing_test`; see [the finding](specs/REPLICATION_FINDING.md).
+The counts file does not record skip reasons or a collected total, so this section does not state them.
 
 ## Setup
 
