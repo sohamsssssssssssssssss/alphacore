@@ -17,7 +17,7 @@
 4. **Research method** (1 page). The cost model, stationary-bootstrap intervals, the frozen data snapshot with checksums (`data_snapshots/2026-11/MANIFEST.json`), and the two Sharpe conventions. Pre-registration stated per experiment: experiments 3 to 9 have protocol files; experiment 1 has only a selection rule in code; the K=12 basket was not pre-registered.
 5. **Results** (1.5 pages). One table and one chart with intervals, in four categories. Source: `research/v2/SUMMARY.md`.
    - **Significantly negative:** seven distinct long/short and gap configurations (the "Universe 49" and "K=1" rows are the same run).
-   - **Inconclusive:** post-earnings drift, before fees, on 125 events.
+   - **Inconclusive:** post-earnings drift, before fees, on 30 trades.
    - **Exploratory, no edge shown:** the long-only K=12 basket. Its interval includes zero and it did not beat equal-weight buy-and-hold on point estimates (benchmarks are before costs).
    - **Not re-run:** experiments 1 and 2 (re-running would reselect weights) and experiment 9 (hourly data no longer obtainable).
    - Cost drag versus position count is reported from the v1 report only, labelled as such, unless recomputed on the frozen data.
