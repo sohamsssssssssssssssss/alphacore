@@ -83,6 +83,13 @@ jobs:
           cmake --build build -j$(nproc) --target split_brain_counterexample
           cmake --build build -j$(nproc) --target fencing_test
           cmake --build build -j$(nproc) --target add_bench
+          cmake --build build -j$(nproc) --target differential_test
+
+      - name: Build C++ (ASan + UBSan)
+        run: |
+          cd engine
+          cmake -B build_asan -DCMAKE_BUILD_TYPE=Release -DALPHACORE_SANITIZE=ON
+          cmake --build build_asan -j$(nproc) --target differential_test
 
       - name: Build C++ (TSan)
         run: |
@@ -100,6 +107,14 @@ jobs:
           ./split_brain_counterexample
           ./fencing_test
           OB_FAULT_POOL_EXHAUSTION=1 OB_FAULT_QUEUE_FULL=1 ./fault_test
+
+      - name: Run differential test (fast mode, Release and ASan + UBSan)
+        env:
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: |
+          cd engine
+          ./build/differential_test
+          ./build_asan/differential_test
 
       - name: Run HA chaos tests
         run: |
