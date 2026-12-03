@@ -1,0 +1,9 @@
+# Epoch persistence: model of the in-memory epoch (branch specs/epoch-persistence-model)
+
+Status: **stopped under the overnight rule. TLC found no violation within 60 minutes.** This is a finding, not a failure.
+
+- Model: `tla_engine_models/PrimaryBackupVolatileEpoch.tla`, a copy of `PrimaryBackup.tla` with one change. Restart sets the restarted node's `epoch` and `maxSeen` to 0, the values the C++ `LeaderLease` constructor gives (`engine/src/heartbeat.cpp:58`; state is in memory only, `engine/src/heartbeat.hpp:12-13`). The constants and invariants are those of `ModelPrimaryBackup.cfg`, copied as `ModelPrimaryBackupVolatileEpoch.cfg`.
+- Run: TLC v1.7.4 with `-deadlock -workers auto`, killed by the 60-min timeout. It reached depth 40 with 4,220,549,535 states generated and 648,933,421 distinct, and 129,378,324 were still queued. No invariant was violated in the part explored. Full output: `tla_engine_models/history/VolatileEpoch.txt`.
+- This covers only the states explored. The fenced model with persisted epochs finishes at 65.6M distinct states. Resetting the epoch makes the state space at least 10× larger, and the search did not finish.
+- Why there may be no violation (reading, not checked): owned epochs (`epoch % 2 = node`) stop a restarted node from colliding with its peer's epoch. A node that reuses one of its own earlier epochs breaks none of the four invariants as written. `SinglePrimaryPerEpoch` compares the two nodes. `CommittedDataSafe` allows the same node to write a slot again. `NoStaleApply` compares against the current `maxSeen`, which a restart resets. To catch epoch reuse, the model would need a new invariant or a smaller bound. Either is a design decision left for review.
+- Task 6 (persisting the epoch in C++) was **not started**. Its precondition was a TLC violation. No C++ was changed.
