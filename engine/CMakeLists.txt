@@ -123,6 +123,11 @@ add_executable(differential_test tests/differential_test.cpp src/engine.cpp src/
 target_compile_features(differential_test PRIVATE cxx_std_20)
 target_include_directories(differential_test PRIVATE src/)
 
+# Concurrent invariant test (several producers); run under TSan and ASan+UBSan
+add_executable(concurrent_invariant_test tests/concurrent_invariant_test.cpp src/engine.cpp src/flat_price_map.cpp)
+target_compile_features(concurrent_invariant_test PRIVATE cxx_std_20)
+target_include_directories(concurrent_invariant_test PRIVATE src/)
+
 # ── TSan build (separate preset) ─────────────────────────────────────
 # Usage: cmake -DCMAKE_BUILD_TYPE=TSan -DALPHACORE_TSAN=ON .. && make
 if(ALPHACORE_TSAN)
