@@ -49,6 +49,8 @@ Those earlier-run figures are historical, not the measurements in this table.
 
 **Tests:** `engine_test`, `replication_test`, `gateway_test`, `fault_test`, `ha_chaos_test`, `deterministic_replay_test`, plus `mpsc_tsan_test` built under ThreadSanitizer. Linux CI passes these Release tests and the TSan test; the macOS gateway test uses a stub.
 
+**Differential test** (`engine/tests/differential_test.cpp`, rules in [DIFFERENTIAL_SPEC.md](engine/tests/DIFFERENTIAL_SPEC.md)): the same seeded stream of limit buys and sells goes to `MatchingEngine` and a naive `std::map` reference; per symbol it compares the ordered trades (buy id, sell id, price, qty) and the final books (per level: order ids, prices, qty, queue order). Run locally on 4 symbols / 4 workers: 10,000 ops × 5 seeds and 1,000,000 ops × 3 seeds, in Release and ASan + UBSan builds, all matching; CI runs the 10,000-op mode in both builds. The engine has no cancel or modify, so those paths are not tested.
+
 ## Model checking (TLA+)
 
 All results are from **bounded / reduced models**: small constants, checked exhaustively by TLC. They are not proofs about the unbounded system.
