@@ -108,6 +108,11 @@ target_compile_options(deterministic_replay_test PRIVATE -O3 -march=native)
 target_compile_features(deterministic_replay_test PRIVATE cxx_std_20)
 target_include_directories(deterministic_replay_test PRIVATE src/)
 
+# Closed-loop latency percentiles (benchmarks/LATENCY_METHOD.md)
+add_executable(latency_bench benchmarks/latency_bench.cpp src/engine.cpp src/flat_price_map.cpp)
+target_compile_features(latency_bench PRIVATE cxx_std_20)
+target_include_directories(latency_bench PRIVATE src/ tests/)
+
 # ── TSan build (separate preset) ─────────────────────────────────────
 # Usage: cmake -DCMAKE_BUILD_TYPE=TSan -DALPHACORE_TSAN=ON .. && make
 if(ALPHACORE_TSAN)
