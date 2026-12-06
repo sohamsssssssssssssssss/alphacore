@@ -7,6 +7,7 @@ import calendar
 import hashlib
 import io
 import json
+import math
 import re
 import subprocess
 import sys
@@ -291,6 +292,31 @@ def load_snapshot(month, record):
                        float_precision='round_trip')
 
 
+def restate_holdings(account, stored, fresh):
+    """Amendment 2 B: express each held quantity in the current fetch's price basis.
+
+    q_new = q_old * anchor / (same field, same session, current fetch). The anchor is the stored
+    execution-session open if the previous mark stored one, else the stored close and its close_date.
+    """
+    out = {}
+    for sym, qty in account['holdings'].items():
+        item = stored.get(sym, {})
+        if item.get('open') is not None and item.get('open_date'):
+            field, day, anchor = 'Open', item['open_date'], item['open']
+        elif item.get('close') is not None and item.get('close_date'):
+            field, day, anchor = 'Close', item['close_date'], item['close']
+        else:
+            raise ValueError(f'no stored anchor price for held {sym}; no state written')
+        try:
+            now = float(fresh[field].at[pd.Timestamp(day), sym])
+        except KeyError:
+            now = math.nan
+        if not (math.isfinite(now) and now > 0 and anchor > 0):
+            raise ValueError(f'anchor session {day} ({field}) missing for held {sym} in the current fetch; no state written')
+        out[sym] = qty * (anchor / now)
+    return {**account, 'holdings': out}
+
+
 def fill(account, targets, bars, as_of, execution, remembered):
     """Resolve registered held inputs, then call the unchanged shared rebalance step."""
     c, o, v = bars['Close'].copy(), bars['Open'], bars['Volume']
@@ -336,6 +362,12 @@ def fill(account, targets, bars, as_of, execution, remembered):
             'resumed_held_trades': sorted(traded & set(account.get('carried', []))),
             'carried_invested': list(info['carried'])}
     new.update(equity=equity, carried=info['carried'])
+    for sym, item in latest.items():  # next mark's anchor: the open each held name was filled at
+        px = _open_px(o, sym, execution) if sym in new['holdings'] else None
+        if px is None:
+            item.pop('open', None); item.pop('open_date', None)
+        else:
+            item.update(open=px, open_date=execution.isoformat())
     return new, {'costs': info['costs'], 'turnover': info['traded_notional'] / info['equity_pre'],
                  'invested_fraction': fraction, 'carried_names': info['carried'],
                  'amendment_3_uses': uses, 'amendment_3_counts': {k: len(x) for k, x in uses.items()}}, latest
@@ -370,8 +402,9 @@ def mark_month(month, fresh, now=None):
     after, metrics, inputs = {}, {}, {}
     for side in ('basket', 'benchmark'):
         account = before.get(side, {'cash': BUDGET, 'holdings': {}})
-        after[side], metrics[side], inputs[side] = fill(account, rec[side], bars, as_of, execution,
-                                                       state['inputs'].get(side, {}))
+        stored = state['inputs'].get(side, {})
+        account = restate_holdings(account, stored, fresh)
+        after[side], metrics[side], inputs[side] = fill(account, rec[side], bars, as_of, execution, stored)
     if state['months']:
         previous = state['months'][-1]
         if not previous['late']:

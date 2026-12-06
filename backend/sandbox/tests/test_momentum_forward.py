@@ -333,10 +333,11 @@ def test_refuses_out_of_order_mark_and_unrelated_publication(monkeypatch):
 def march(bars, dates, monkeypatch, on_time=True):
     """Log and mark each month-end in `dates` against `bars`; returns the final state."""
     monkeypatch.setattr(f, 'remote_log', lambda *_: datetime(2026, 11, 30, tzinfo=timezone.utc))
-    for d in dates:
-        rec = f.read(log(bars, d)); ex = date.fromisoformat(rec['execution_session'])
-        receipt(rec['month'], at(d))
-        state = f.mark_month(rec['month'], bars.loc[:str(ex)], now=at(ex))
+    for i, d in enumerate(dates):
+        b = bars[i] if isinstance(bars, list) else bars   # a list gives each month its own fetch
+        rec = f.read(log(b, d)); ex = date.fromisoformat(rec['execution_session'])
+        receipt(rec['month'], at(d) if on_time else at(ex, 10))
+        state = f.mark_month(rec['month'], b.loc[:str(ex)], now=at(ex))
     return state
 
 
@@ -353,3 +354,105 @@ def test_a_forward_mark_costs_use_corrected_impact(monkeypatch):
             n = qty * bars['Open'].at[pd.Timestamp(ex), sym]   # inception: every leg is a buy
             expected += .0015 * (n / history[sym]) ** .5 * n + .003 / 2 * n
         assert state['months'][0][side]['costs'] == pytest.approx(expected, rel=1e-9)
+
+
+# ---- Amendment 2 B: quantities restated into the current fetch's basis ----
+
+MONTHS = [date(2026, 11, 30), date(2026, 12, 31), date(2027, 1, 29)]
+
+
+def split(bars, sym):
+    """What an auto-adjusted fetch looks like after a 2-for-1 split: whole history halves, volume doubles."""
+    out = bars.copy()
+    for field in ('Open', 'High', 'Low', 'Close'):
+        out[(field, sym)] = out[(field, sym)] * .5
+    out[('Volume', sym)] = out[('Volume', sym)] * 2
+    return out
+
+
+def restart():
+    import shutil
+    shutil.rmtree(f.FORWARD); shutil.rmtree(f.SNAPSHOTS, ignore_errors=True)
+    f.FORWARD.mkdir(parents=True)
+    (f.FORWARD/'nse_holidays.txt').write_text('# synthetic only\n2026-01-01\n2027-01-02\n2028-01-01\n')
+    REMOTE.on_origin.clear()
+
+
+@pytest.mark.parametrize('split_month', [1, 2])  # 1: Dec mark restates via the close anchor; 2: Jan mark via the stored open
+def test_b_split_between_marks_keeps_economic_value(monkeypatch, split_month):
+    base = panel()
+    control = march(base, MONTHS, monkeypatch)
+    common = set.intersection(*(set(f.read(f.FORWARD/f'{m}.json')['basket']) for m in ('2026-11', '2026-12', '2027-01')))
+    assert common
+    sym = sorted(common)[0]
+    restart()
+    s = split(base, sym)
+    got = march([base] * split_month + [s] * (3 - split_month), MONTHS, monkeypatch)
+    for side in ('basket', 'benchmark'):
+        assert got['accounts'][side]['equity'] == pytest.approx(control['accounts'][side]['equity'], rel=1e-9)
+        assert got['accounts'][side]['holdings'][sym] == pytest.approx(2 * control['accounts'][side]['holdings'][sym], rel=1e-9)
+        for a, b in zip(got['months'], control['months']):
+            assert a[side]['costs'] == pytest.approx(b[side]['costs'], rel=1e-9)
+            if a['period_returns']:
+                assert a['period_returns'][side] == pytest.approx(b['period_returns'][side], abs=1e-12)
+
+
+def test_b_marks_store_execution_open_for_every_held_name(monkeypatch):
+    bars = panel()
+    state = march(bars, MONTHS[:1], monkeypatch)
+    ex = pd.Timestamp(state['months'][0]['execution_session'])
+    for side in ('basket', 'benchmark'):
+        held = state['accounts'][side]['holdings']
+        assert held
+        for sym, item in state['inputs'][side].items():
+            if sym in held:
+                assert item['open'] == bars['Open'].at[ex, sym] and item['open_date'] == ex.date().isoformat()
+            else:
+                assert 'open' not in item and 'open_date' not in item
+
+
+@pytest.mark.parametrize('anchor', ['open', 'close'])
+def test_b_anchor_is_stored_open_when_present_else_stored_close(monkeypatch, anchor):
+    base = panel()
+    control = march(base, MONTHS, monkeypatch)
+    sym = sorted(control['accounts']['basket']['holdings'])[0]
+    restart()
+    s = split(base, sym)
+    state = march([base, base], MONTHS[:2], monkeypatch)
+    for side in ('basket', 'benchmark'):
+        for item in state['inputs'][side].values():
+            if anchor == 'open':
+                item['close'] = 1e9      # a wrong close must be ignored while an open is stored
+            else:
+                item.pop('open', None); item.pop('open_date', None)
+    (f.FORWARD/'state.json').write_bytes(f.encoded(state))
+    got = march_one(s, MONTHS[2], monkeypatch)
+    for side in ('basket', 'benchmark'):
+        assert got['accounts'][side]['equity'] == pytest.approx(control['accounts'][side]['equity'], rel=1e-9)
+
+
+def march_one(bars, d, monkeypatch):
+    path = f.FORWARD/f'{d:%Y-%m}.json'   # a refused mark leaves its log in place; reuse it on retry
+    rec = f.read(path if path.exists() else log(bars, d)); ex = date.fromisoformat(rec['execution_session'])
+    receipt(rec['month'], at(d))
+    return f.mark_month(rec['month'], bars.loc[:str(ex)], now=at(ex))
+
+
+def test_b_refuses_when_anchor_or_anchor_session_missing(monkeypatch):
+    bars = panel()
+    march(bars, MONTHS[:1], monkeypatch)
+    path = f.FORWARD/'state.json'; original = path.read_bytes()
+    state = json.loads(original)
+    sym = sorted(state['accounts']['basket']['holdings'])[0]
+    for key in ('open', 'open_date', 'close'):
+        del state['inputs']['basket'][sym][key]
+    path.write_bytes(f.encoded(state))
+    stored = path.read_bytes()
+    with pytest.raises(ValueError, match=f'no stored anchor.*{sym}'):
+        march_one(bars, MONTHS[1], monkeypatch)
+    assert path.read_bytes() == stored
+    path.write_bytes(original)
+    gap = bars.copy(); gap.loc['2026-12-01', ('Open', sym)] = np.nan   # the stored-open session is absent from the new fetch
+    with pytest.raises(ValueError, match=f'anchor session.*{sym}'):
+        march_one(gap, MONTHS[1], monkeypatch)
+    assert path.read_bytes() == original
