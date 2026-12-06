@@ -201,8 +201,9 @@ def mock_publication(monkeypatch,fail_push=False,fail_confirmation=False):
     def git(*args):
         calls.append(args)
         if args[0]=='branch': return 'main'
-        if args[0]=='diff': return ''
-        if args[0]=='ls-files': return args[-1] if args[-1] in tracked else ''
+        if args[0] in ('diff','fetch','status'): return ''
+        if args[0]=='rev-parse': return 'a'*40   # HEAD == origin/main for the guard
+        if args[0]=='ls-files': return '' if '--others' in args else (args[-1] if args[-1] in tracked else '')
         if args[0]=='add': tracked.update(args[2:]); return ''
         if args[0]=='commit':
             for p in args[args.index('--')+1:]: committed[p]=(f.ROOT/p).read_text()
@@ -595,3 +596,53 @@ def test_g_rollover_beyond_as_of_plus_one_needs_next_years_holidays():
     assert not list(f.FORWARD.glob('2026-*.json'))
     (f.FORWARD/'nse_holidays.txt').write_text('2026-01-26\n2026-12-31\n2027-01-01\n')
     assert f.read(f.log_month(date(2026, 12, 30), bars, {}, now=at(date(2026, 12, 30))))['execution_session'] == '2027-01-04'
+
+
+# ---- log uses the same guard as mark ----
+
+MONTH_FILES = ['research/momentum/forward/2026-11.json', 'research/momentum/forward/2026-11.receipt.json',
+               'research/momentum/forward/MANIFEST.jsonl']
+
+
+@pytest.mark.parametrize('attr,value,match', [
+    ('branch', 'feature', 'on main'),
+    ('origin', 'b'*40, 'not up to date'),
+    ('tracked', ' M backend/experiments/basket_backtest.py', 'tracked changes'),
+    ('untracked', 'backend/scratch.py', 'untracked files'),
+    ('untracked', 'research/momentum/notes.txt', 'untracked files')])
+def test_log_publish_refuses_unless_repo_is_clean_main_at_origin(attr, value, match):
+    log(panel(), date(2026, 11, 30))
+    setattr(REMOTE, attr, value)
+    with pytest.raises(ValueError, match=match):
+        f.publish('2026-11')
+    assert f.main(['log', '--publish', '2026-11']) == 1
+    assert not (f.FORWARD/'2026-11.receipt.json').exists()
+
+
+def test_log_checks_the_guard_before_the_download():
+    REMOTE.origin = 'b'*40   # a download would hit the fixture's network trap
+    assert f.main(['log', '--as-of', '2026-11-30']) == 1
+    assert not list(f.FORWARD.glob('2026-*.json'))
+
+
+def test_guard_allows_only_the_months_own_files():
+    f.mark_guard(allowed=MONTH_FILES)
+    REMOTE.tracked = ' M research/momentum/forward/MANIFEST.jsonl'
+    REMOTE.untracked = '\n'.join(MONTH_FILES[:2])
+    assert f.mark_guard(allowed=MONTH_FILES) == 'a'*40
+    REMOTE.untracked += '\nresearch/momentum/forward/2026-12.json'
+    with pytest.raises(ValueError, match='untracked files'):
+        f.mark_guard(allowed=MONTH_FILES)
+    REMOTE.untracked = ''
+    REMOTE.tracked += '\n M backend/experiments/momentum_forward.py'
+    with pytest.raises(ValueError, match='tracked changes'):
+        f.mark_guard(allowed=MONTH_FILES)
+
+
+def test_publish_rechecks_the_guard_before_committing(monkeypatch):
+    log(panel(), date(2026, 11, 30))
+    calls = mock_publication(monkeypatch)
+    guards = []
+    monkeypatch.setattr(f, 'mark_guard', lambda allowed=(): guards.append([x[0] for x in calls]) or 'a'*40)
+    f.publish('2026-11')
+    assert len(guards) == 2 and 'commit' not in guards[1] and 'add' not in guards[1]
