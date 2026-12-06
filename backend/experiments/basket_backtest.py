@@ -441,7 +441,8 @@ def _rebalance_step(state: dict, basket: list[str], adv_now: dict[str, float], c
         for s, side, px, notional, _ in legs:
             if s not in adv_now:
                 raise ValueError(f"no point-in-time ADV for {s} at {day}; refusing to substitute")
-            costs += cost_model.total_cost(price=px, qty=notional / px, adv=adv_now[s],
+            # Erratum 1: adv_now is INR turnover; market_impact needs ADV in shares, at this trade's price.
+            costs += cost_model.total_cost(price=px, qty=notional / px, adv=adv_now[s] / px,
                                            spread_bps=spread_bps, side=side)
         return legs, costs
 

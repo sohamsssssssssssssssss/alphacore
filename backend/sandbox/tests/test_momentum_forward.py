@@ -13,6 +13,33 @@ from prices import point_in_time_adv
 from engines.cost_model import CostModel
 
 
+class FakeRepo:
+    """Configurable stand-in for the git calls the tool makes; anything else fails the test."""
+    def reset(self):
+        self.head = self.origin = 'a'*40
+        self.branch, self.tracked, self.untracked = 'main', '', ''
+        self.fail = set()      # git subcommands that raise CalledProcessError
+        self.on_origin = {}    # repo-relative path -> committed text on origin/main
+        return self
+
+    def git(self, *args):
+        cmd = args[0]
+        if cmd in self.fail:
+            raise subprocess.CalledProcessError(1, args)
+        if args == ('rev-parse', 'HEAD'): return self.head
+        if args == ('rev-parse', 'origin/main'): return self.origin
+        if args == ('branch', '--show-current'): return self.branch
+        if args[:2] == ('fetch', 'origin'): return ''
+        if cmd == 'status': return self.tracked
+        if cmd == 'ls-files': return self.untracked
+        if cmd == 'ls-tree': return args[-1] if args[-1] in self.on_origin else ''
+        if cmd == 'show': return self.on_origin[args[1].removeprefix('origin/main:')]
+        pytest.fail(f'unmocked git: {args}')
+
+
+REMOTE = FakeRepo()
+
+
 @pytest.fixture(autouse=True)
 def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(f, 'ROOT', tmp_path)
@@ -22,7 +49,7 @@ def isolated(tmp_path, monkeypatch):
     f.FORWARD.mkdir(parents=True)
     f.UNIVERSE.write_text('\n'.join(f'N{i:02d}' for i in range(51)))
     (f.FORWARD/'nse_holidays.txt').write_text('# synthetic only\n2026-01-01\n2027-01-02\n2028-01-01\n')
-    monkeypatch.setattr(f, 'git', lambda *args: 'a'*40 if args == ('rev-parse', 'HEAD') else pytest.fail(f'unmocked git: {args}'))
+    monkeypatch.setattr(f, 'git', REMOTE.reset().git)
     monkeypatch.setattr(f, 'gh', lambda *args: pytest.fail('unmocked GitHub request'))
     monkeypatch.setattr(f.yf, 'download', lambda *args, **kw: pytest.fail('network in synthetic test'))
 
@@ -43,8 +70,11 @@ def log(bars, day):
     return f.log_month(day, bars.loc[:str(day)], {}, now=at(day))
 
 
-def receipt(month, stamp):
-    (f.FORWARD/f'{month}.receipt.json').write_bytes(f.encoded({'commit_sha': 'a'*40, 'published_at_utc': stamp.isoformat()}))
+def receipt(month, stamp, on_origin=True):
+    payload = f.encoded({'commit_sha': 'a'*40, 'published_at_utc': stamp.isoformat()})
+    (f.FORWARD/f'{month}.receipt.json').write_bytes(payload)
+    if on_origin:
+        REMOTE.on_origin[f'research/momentum/forward/{month}.receipt.json'] = payload.decode()
 
 
 @pytest.mark.parametrize('day', [date(2026,11,16), date(2026,11,27)])
@@ -136,13 +166,11 @@ def test_receipt_timestamp_decides_lateness_not_commit_time(monkeypatch,stamp,la
     assert f.is_late('2026-11',rec) is late
 
 
-def test_missing_receipt_and_remote_mismatch_are_late(monkeypatch):
+def test_missing_receipt_on_origin_is_late(monkeypatch):
     rec=f.read(log(panel(),date(2026,11,30)))
-    monkeypatch.setattr(f,'git',lambda *_: '2000-01-01T00:00:00Z')
-    assert f.is_late('2026-11',rec)
-    receipt('2026-11',at(date(2026,11,30)))
-    monkeypatch.setattr(f,'remote_log',lambda *_: (_ for _ in ()).throw(ValueError('hash mismatch')))
-    assert f.is_late('2026-11',rec)
+    assert f.is_late('2026-11',rec)                      # fetch succeeded, no receipt on origin/main
+    receipt('2026-11',at(date(2026,11,30)),on_origin=False)
+    assert f.is_late('2026-11',rec)                      # a receipt only in the working tree does not count
 
 
 def test_late_log_excludes_following_period_not_preceding(monkeypatch):
@@ -298,3 +326,272 @@ def test_refuses_out_of_order_mark_and_unrelated_publication(monkeypatch):
     monkeypatch.setattr(f,'git',lambda *args: 'main' if args[0]=='branch' else 'unrelated.py')
     with pytest.raises(ValueError,match='unrelated'):
         f.publication_guard('2026-11')
+
+
+def march(bars, dates, monkeypatch, on_time=True):
+    """Log and mark each month-end in `dates` against `bars`; returns the final state."""
+    monkeypatch.setattr(f, 'remote_log', lambda *_: datetime(2026, 11, 30, tzinfo=timezone.utc))
+    for i, d in enumerate(dates):
+        b = bars[i] if isinstance(bars, list) else bars   # a list gives each month its own fetch
+        rec = f.read(log(b, d)); ex = date.fromisoformat(rec['execution_session'])
+        receipt(rec['month'], at(d) if on_time else at(ex, 10))
+        state = f.mark_month(rec['month'], b.loc[:str(ex)], now=at(ex))
+    return state
+
+
+# ---- Amendment 2 A: corrected impact units reach the forward mark ----
+
+def test_a_forward_mark_costs_use_corrected_impact(monkeypatch):
+    bars = panel(); d = date(2026, 11, 30)
+    state = march(bars, [d], monkeypatch)
+    ex = date.fromisoformat(state['months'][0]['execution_session'])
+    history = point_in_time_adv(bars['Close'], bars['Volume'], [d])[d]
+    for side in ('basket', 'benchmark'):
+        expected = 0.0
+        for sym, qty in state['accounts'][side]['holdings'].items():
+            n = qty * bars['Open'].at[pd.Timestamp(ex), sym]   # inception: every leg is a buy
+            expected += .0015 * (n / history[sym]) ** .5 * n + .003 / 2 * n
+        assert state['months'][0][side]['costs'] == pytest.approx(expected, rel=1e-9)
+
+
+# ---- Amendment 2 B: quantities restated into the current fetch's basis ----
+
+MONTHS = [date(2026, 11, 30), date(2026, 12, 31), date(2027, 1, 29)]
+
+
+def split(bars, sym):
+    """What an auto-adjusted fetch looks like after a 2-for-1 split: whole history halves, volume doubles."""
+    out = bars.copy()
+    for field in ('Open', 'High', 'Low', 'Close'):
+        out[(field, sym)] = out[(field, sym)] * .5
+    out[('Volume', sym)] = out[('Volume', sym)] * 2
+    return out
+
+
+def restart():
+    import shutil
+    shutil.rmtree(f.FORWARD); shutil.rmtree(f.SNAPSHOTS, ignore_errors=True)
+    f.FORWARD.mkdir(parents=True)
+    (f.FORWARD/'nse_holidays.txt').write_text('# synthetic only\n2026-01-01\n2027-01-02\n2028-01-01\n')
+    REMOTE.on_origin.clear()
+
+
+@pytest.mark.parametrize('split_month', [1, 2])  # 1: Dec mark restates via the close anchor; 2: Jan mark via the stored open
+def test_b_split_between_marks_keeps_economic_value(monkeypatch, split_month):
+    base = panel()
+    control = march(base, MONTHS, monkeypatch)
+    common = set.intersection(*(set(f.read(f.FORWARD/f'{m}.json')['basket']) for m in ('2026-11', '2026-12', '2027-01')))
+    assert common
+    sym = sorted(common)[0]
+    restart()
+    s = split(base, sym)
+    got = march([base] * split_month + [s] * (3 - split_month), MONTHS, monkeypatch)
+    for side in ('basket', 'benchmark'):
+        assert got['accounts'][side]['equity'] == pytest.approx(control['accounts'][side]['equity'], rel=1e-9)
+        assert got['accounts'][side]['holdings'][sym] == pytest.approx(2 * control['accounts'][side]['holdings'][sym], rel=1e-9)
+        for a, b in zip(got['months'], control['months']):
+            assert a[side]['costs'] == pytest.approx(b[side]['costs'], rel=1e-9)
+            if a['period_returns']:
+                assert a['period_returns'][side] == pytest.approx(b['period_returns'][side], abs=1e-12)
+
+
+def test_b_marks_store_execution_open_for_every_held_name(monkeypatch):
+    bars = panel()
+    state = march(bars, MONTHS[:1], monkeypatch)
+    ex = pd.Timestamp(state['months'][0]['execution_session'])
+    for side in ('basket', 'benchmark'):
+        held = state['accounts'][side]['holdings']
+        assert held
+        for sym, item in state['inputs'][side].items():
+            if sym in held:
+                assert item['open'] == bars['Open'].at[ex, sym] and item['open_date'] == ex.date().isoformat()
+            else:
+                assert 'open' not in item and 'open_date' not in item
+
+
+@pytest.mark.parametrize('anchor', ['open', 'close'])
+def test_b_anchor_is_stored_open_when_present_else_stored_close(monkeypatch, anchor):
+    base = panel()
+    control = march(base, MONTHS, monkeypatch)
+    sym = sorted(control['accounts']['basket']['holdings'])[0]
+    restart()
+    s = split(base, sym)
+    state = march([base, base], MONTHS[:2], monkeypatch)
+    for side in ('basket', 'benchmark'):
+        for item in state['inputs'][side].values():
+            if anchor == 'open':
+                item['close'] = 1e9      # a wrong close must be ignored while an open is stored
+            else:
+                item.pop('open', None); item.pop('open_date', None)
+    (f.FORWARD/'state.json').write_bytes(f.encoded(state))
+    got = march_one(s, MONTHS[2], monkeypatch)
+    for side in ('basket', 'benchmark'):
+        assert got['accounts'][side]['equity'] == pytest.approx(control['accounts'][side]['equity'], rel=1e-9)
+
+
+def march_one(bars, d, monkeypatch, **kwargs):
+    path = f.FORWARD/f'{d:%Y-%m}.json'   # a refused mark leaves its log in place; reuse it on retry
+    rec = f.read(path if path.exists() else log(bars, d)); ex = date.fromisoformat(rec['execution_session'])
+    receipt(rec['month'], at(d))
+    return f.mark_month(rec['month'], bars.loc[:str(ex)], now=at(ex), **kwargs)
+
+
+def test_b_refuses_when_anchor_or_anchor_session_missing(monkeypatch):
+    bars = panel()
+    march(bars, MONTHS[:1], monkeypatch)
+    path = f.FORWARD/'state.json'; original = path.read_bytes()
+    state = json.loads(original)
+    sym = sorted(state['accounts']['basket']['holdings'])[0]
+    for key in ('open', 'open_date', 'close'):
+        del state['inputs']['basket'][sym][key]
+    path.write_bytes(f.encoded(state))
+    stored = path.read_bytes()
+    with pytest.raises(ValueError, match=f'no stored anchor.*{sym}'):
+        march_one(bars, MONTHS[1], monkeypatch)
+    assert path.read_bytes() == stored
+    path.write_bytes(original)
+    gap = bars.copy(); gap.loc['2026-12-01', ('Open', sym)] = np.nan   # the stored-open session is absent from the new fetch
+    with pytest.raises(ValueError, match=f'anchor session.*{sym}'):
+        march_one(gap, MONTHS[1], monkeypatch)
+    assert path.read_bytes() == original
+
+
+# ---- Amendment 2 C: lateness from origin/main; check failures refuse, never "late" ----
+
+def origin_receipt(month, stamp):
+    REMOTE.on_origin[f'research/momentum/forward/{month}.receipt.json'] = f.encoded(
+        {'commit_sha': 'a'*40, 'published_at_utc': stamp.isoformat()}).decode()
+
+
+def test_c_lateness_reads_origin_main_not_working_tree(monkeypatch):
+    d = date(2026, 11, 30); rec = f.read(log(panel(), d))
+    monkeypatch.setattr(f, 'remote_log', lambda *_: None)
+    on_time, late = at(d), at(date(2026, 12, 1), 10)
+    receipt('2026-11', on_time, on_origin=False); origin_receipt('2026-11', late)
+    assert f.is_late('2026-11', rec) is True             # working tree says on time, origin/main says late
+    receipt('2026-11', late, on_origin=False); origin_receipt('2026-11', on_time)
+    assert f.is_late('2026-11', rec) is False            # and the other way round
+
+
+@pytest.mark.parametrize('failing', ['fetch', 'ls-tree', 'show'])
+def test_c_git_failure_while_checking_refuses_and_writes_nothing(monkeypatch, failing):
+    bars = panel(); d = date(2026, 11, 30); rec = f.read(log(bars, d)); receipt('2026-11', at(d))
+    monkeypatch.setattr(f, 'remote_log', lambda *_: None)
+    REMOTE.fail.add(failing)
+    with pytest.raises(subprocess.CalledProcessError):
+        f.is_late('2026-11', rec)
+    with pytest.raises(subprocess.CalledProcessError):
+        f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    assert not (f.FORWARD/'state.json').exists()
+    REMOTE.fail.clear()                                  # retry after the outage works
+    assert f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))['months'][0]['late'] is False
+
+
+def test_c_github_api_failure_refuses_and_writes_nothing(monkeypatch):
+    bars = panel(); d = date(2026, 11, 30); rec = f.read(log(bars, d)); receipt('2026-11', at(d))
+    def down(*_): raise subprocess.CalledProcessError(1, ['gh'])
+    monkeypatch.setattr(f, 'remote_log', down)
+    with pytest.raises(subprocess.CalledProcessError):
+        f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    assert not (f.FORWARD/'state.json').exists()
+
+
+def test_c_malformed_receipt_on_origin_refuses(monkeypatch):
+    bars = panel(); d = date(2026, 11, 30); rec = f.read(log(bars, d))
+    REMOTE.on_origin['research/momentum/forward/2026-11.receipt.json'] = '{}'
+    with pytest.raises(ValueError, match='malformed receipt'):
+        f.is_late('2026-11', rec)
+
+
+# ---- Amendment 2 D: a failed download is not a missing open ----
+
+def test_d_failed_download_of_target_or_held_name_refuses_and_writes_nothing(monkeypatch):
+    bars = panel(); d = date(2026, 11, 30)
+    target = f.read(log(bars, d))['basket'][0]
+    with pytest.raises(ValueError, match=f'download failed.*{target}'):
+        march_one(bars, d, monkeypatch, unavailable={target: 'timeout'})
+    assert not (f.FORWARD/'state.json').exists()
+    monkeypatch.setattr(f, 'remote_log', lambda *_: at(d))
+    state = march_one(bars, d, monkeypatch, unavailable={'NOT_IN_UNIVERSE': 'timeout'})   # irrelevant names do not block
+    assert state['months'][0]['month'] == '2026-11'
+    held = sorted(state['accounts']['basket']['holdings'])[0]
+    original = (f.FORWARD/'state.json').read_bytes()
+    with pytest.raises(ValueError, match=f'download failed.*{held}'):
+        march_one(bars, MONTHS[1], monkeypatch, unavailable={held: 'timeout'})
+    assert (f.FORWARD/'state.json').read_bytes() == original
+
+
+def test_d_successful_fetch_without_execution_bar_is_still_a_carried_missing_open(monkeypatch):
+    bars = panel()
+    bars.loc['2027-01-01', [('Open', 'N49'), ('Close', 'N49')]] = np.nan   # fetch worked, no bar that session
+    state = march(bars, MONTHS[:2], monkeypatch)
+    assert state['months'][1]['basket']['carried_names'] == ['N49']
+
+
+# ---- Amendment 2 E: mark preconditions equal log's, and the commit is recorded ----
+
+@pytest.mark.parametrize('attr,value,match', [
+    ('branch', 'feature', 'must run on main'),
+    ('origin', 'b'*40, 'not up to date'),
+    ('tracked', ' M backend/experiments/basket_backtest.py', 'tracked changes'),
+    ('untracked', 'backend/scratch.py', 'untracked files'),
+    ('untracked', 'research/momentum/notes.txt', 'untracked files')])
+def test_e_mark_refuses_unless_repo_is_clean_main_at_origin(monkeypatch, attr, value, match):
+    bars = panel(); d = date(2026, 11, 30); log(bars, d); receipt('2026-11', at(d))
+    monkeypatch.setattr(f, 'remote_log', lambda *_: at(d))
+    setattr(REMOTE, attr, value)
+    with pytest.raises(ValueError, match=match):
+        f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    assert not (f.FORWARD/'state.json').exists()
+
+
+def test_e_mark_fetch_failure_refuses_and_commit_is_recorded(monkeypatch):
+    bars = panel(); d = date(2026, 11, 30); log(bars, d); receipt('2026-11', at(d))
+    monkeypatch.setattr(f, 'remote_log', lambda *_: at(d))
+    REMOTE.fail.add('fetch')
+    with pytest.raises(subprocess.CalledProcessError):
+        f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    REMOTE.fail.clear(); REMOTE.head = REMOTE.origin = 'c'*40
+    state = f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    assert state['months'][0]['mark_commit'] == 'c'*40
+
+
+# ---- Amendment 2 F: interrupted writes stop log and mark, and nothing is deleted ----
+
+def leftover(kind):
+    name, text = {'state-tmp': ('state.json.tmp', '{"acc'), 'manifest-tmp': ('MANIFEST.jsonl.tmp', ''),
+                  'month-tmp': ('2026-11.json.tmp', '{"mon'), 'partial-month': ('2026-11.json', '{"month": "2026-11", "as_o')}[kind]
+    (f.FORWARD/name).write_text(text)
+    return f.FORWARD/name, text
+
+
+@pytest.mark.parametrize('kind', ['state-tmp', 'manifest-tmp', 'month-tmp', 'partial-month'])
+def test_f_log_and_mark_refuse_naming_the_file_and_delete_nothing(monkeypatch, kind):
+    bars = panel(); d = date(2026, 11, 30)
+    path, text = leftover(kind)
+    before = sorted(p.name for p in f.FORWARD.iterdir())
+    with pytest.raises(ValueError, match=path.name):
+        log(bars, d)
+    with pytest.raises(ValueError, match=path.name):
+        f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    with pytest.raises(ValueError, match=path.name):
+        f.publish('2026-11')
+    assert path.read_text() == text and sorted(p.name for p in f.FORWARD.iterdir()) == before
+    assert not f.SNAPSHOTS.exists()
+
+
+def test_f_complete_month_files_and_receipts_are_not_interruptions(monkeypatch):
+    bars = panel(); log(bars, date(2026, 11, 30)); receipt('2026-11', at(date(2026, 11, 30)))
+    f.interrupted_writes()
+
+
+# ---- Amendment 2 G: next-year holiday check on every date the search reaches ----
+
+def test_g_rollover_beyond_as_of_plus_one_needs_next_years_holidays():
+    bars = panel().loc[:'2026-12-30']
+    (f.FORWARD/'nse_holidays.txt').write_text('2026-01-26\n2026-12-31\n')   # 31 Dec closed, nothing for 2027
+    with pytest.raises(ValueError, match='no NSE holiday entries for 2027'):
+        f.log_month(date(2026, 12, 30), bars, {}, now=at(date(2026, 12, 30)))
+    assert not list(f.FORWARD.glob('2026-*.json'))
+    (f.FORWARD/'nse_holidays.txt').write_text('2026-01-26\n2026-12-31\n2027-01-01\n')
+    assert f.read(f.log_month(date(2026, 12, 30), bars, {}, now=at(date(2026, 12, 30))))['execution_session'] == '2027-01-04'

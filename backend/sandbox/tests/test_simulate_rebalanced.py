@@ -121,3 +121,17 @@ def test_held_name_without_open_on_execution_day_is_carried_not_traded():
     qty2 = row2["position_values"][name] / float(closes.loc[:exec2, name].iloc[-1])
     assert qty2 == pytest.approx(qty1, rel=1e-12)
     assert 0.99 <= row2["invested_fraction"] <= 1.0
+
+
+def test_impact_uses_adv_in_shares_converted_at_trade_price():
+    # Erratum 1: ADV is INR turnover, so impact must be k*sqrt(notional/ADV_INR)*notional.
+    from datetime import date
+    from basket_backtest import _rebalance_step
+    day, adv_inr = date(2026, 1, 5), 5e7
+    idx = pd.DatetimeIndex([pd.Timestamp(day) - pd.Timedelta(days=3), pd.Timestamp(day)])
+    frame = pd.DataFrame({"A": [1000.0, 1000.0]}, index=idx)
+    cm = CostModel(brokerage_per_trade=0.0)
+    _, info = _rebalance_step({"cash": 1e7, "holdings": {}}, ["A"], {"A": adv_inr}, frame, frame,
+                              day, cm, 0.0)
+    notional = info["traded_notional"]
+    assert info["costs"] == pytest.approx(cm.k_impact * (notional / adv_inr) ** 0.5 * notional, rel=1e-12)

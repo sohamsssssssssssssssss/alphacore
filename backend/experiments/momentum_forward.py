@@ -7,6 +7,7 @@ import calendar
 import hashlib
 import io
 import json
+import math
 import re
 import subprocess
 import sys
@@ -125,18 +126,35 @@ def execution_date(as_of, bars, now):
             raise ValueError('as-of is not month-end: a later weekday is not a holiday')
     if now < datetime.combine(as_of, time(15, 30), IST):
         raise ValueError('log must run at or after 15:30 IST on as-of')
+    years = {h.year for h in closed}
     d = as_of + timedelta(days=1)
-    if d.year != as_of.year and not any(h.year == d.year for h in closed):
-        # The December log trades in January: that year's holidays must be known first.
-        raise ValueError(f'no NSE holiday entries for {d.year}; needed to find the execution session')
-    while d.weekday() >= 5 or d in closed:
+    while True:
+        if d.year not in years:  # every date the search reaches, not only as-of + 1 day
+            raise ValueError(f'no NSE holiday entries for {d.year}; needed to find the execution session')
+        if d.weekday() < 5 and d not in closed:
+            return d
         d += timedelta(days=1)
-    return d
+
+
+def interrupted_writes():
+    """Amendment 2 F: an interrupted write blocks log and mark. Nothing is deleted automatically."""
+    if not FORWARD.exists():
+        return
+    for path in sorted(FORWARD.glob('*.tmp')):
+        raise ValueError(f'interrupted write: {path} exists; inspect it and remove it by hand (nothing was deleted)')
+    for path in sorted(FORWARD.glob('????-??.json')):
+        try:
+            ok = {'month', 'as_of', 'execution_session', 'basket', 'benchmark'} <= set(read(path))
+        except (ValueError, TypeError):
+            ok = False
+        if not ok:
+            raise ValueError(f'partial month file: {path} is not a complete log; inspect it by hand (nothing was deleted)')
 
 
 def log_month(as_of, bars, unavailable, now=None):
     now = now or utcnow()
     month = month_name(as_of.strftime('%Y-%m'))
+    interrupted_writes()
     path = FORWARD / f'{month}.json'
     if path.exists():
         raise FileExistsError(f'{path} exists; use log --publish {month} to retry publication')
@@ -228,6 +246,7 @@ def publication_guard(month):
 
 def publish(month):
     month_name(month)
+    interrupted_writes()
     publication_guard(month)
     path = FORWARD / f'{month}.json'
     manifest = FORWARD / 'MANIFEST.jsonl'
@@ -269,18 +288,27 @@ def publish(month):
     print(f'Published {month}; receipt {receipt}')
 
 
+def origin_main_text(relpath):
+    """Committed text of `relpath` on origin/main after a fresh fetch; None if absent. Any git failure raises."""
+    git('fetch', 'origin', 'main')
+    if not git('ls-tree', '--name-only', 'origin/main', '--', relpath):
+        return None
+    return git('show', f'origin/main:{relpath}')
+
+
 def is_late(month, record):
-    receipt = FORWARD / f'{month}.receipt.json'
-    if not receipt.exists():
+    """Amendment 2 C: late only if origin/main's receipt is at/after 09:15 IST on the execution
+    session, or origin/main has no receipt after a successful fetch. A failed check raises."""
+    text = origin_main_text((FORWARD / f'{month}.receipt.json').relative_to(ROOT).as_posix())
+    if text is None:
         return True
     try:
-        r = read(receipt)
+        r = json.loads(text)
         stamp = datetime.fromisoformat(r['published_at_utc'])
         remote_log(r['commit_sha'], FORWARD / f'{month}.json')
-        deadline = datetime.combine(date.fromisoformat(record['execution_session']), time(9, 15), IST)
-        return stamp >= deadline
-    except (subprocess.CalledProcessError, ValueError, KeyError, StopIteration, TypeError):
-        return True
+    except (KeyError, TypeError, StopIteration) as exc:
+        raise ValueError(f'malformed receipt for {month} on origin/main: {exc!r}') from exc
+    return stamp >= datetime.combine(date.fromisoformat(record['execution_session']), time(9, 15), IST)
 
 
 def load_snapshot(month, record):
@@ -289,6 +317,31 @@ def load_snapshot(month, record):
         raise ValueError('frozen log snapshot hash mismatch')
     return pd.read_csv(io.BytesIO(payload), header=[0, 1], index_col=0, parse_dates=True,
                        float_precision='round_trip')
+
+
+def restate_holdings(account, stored, fresh):
+    """Amendment 2 B: express each held quantity in the current fetch's price basis.
+
+    q_new = q_old * anchor / (same field, same session, current fetch). The anchor is the stored
+    execution-session open if the previous mark stored one, else the stored close and its close_date.
+    """
+    out = {}
+    for sym, qty in account['holdings'].items():
+        item = stored.get(sym, {})
+        if item.get('open') is not None and item.get('open_date'):
+            field, day, anchor = 'Open', item['open_date'], item['open']
+        elif item.get('close') is not None and item.get('close_date'):
+            field, day, anchor = 'Close', item['close_date'], item['close']
+        else:
+            raise ValueError(f'no stored anchor price for held {sym}; no state written')
+        try:
+            now = float(fresh[field].at[pd.Timestamp(day), sym])
+        except KeyError:
+            now = math.nan
+        if not (math.isfinite(now) and now > 0 and anchor > 0):
+            raise ValueError(f'anchor session {day} ({field}) missing for held {sym} in the current fetch; no state written')
+        out[sym] = qty * (anchor / now)
+    return {**account, 'holdings': out}
 
 
 def fill(account, targets, bars, as_of, execution, remembered):
@@ -336,13 +389,36 @@ def fill(account, targets, bars, as_of, execution, remembered):
             'resumed_held_trades': sorted(traded & set(account.get('carried', []))),
             'carried_invested': list(info['carried'])}
     new.update(equity=equity, carried=info['carried'])
+    for sym, item in latest.items():  # next mark's anchor: the open each held name was filled at
+        px = _open_px(o, sym, execution) if sym in new['holdings'] else None
+        if px is None:
+            item.pop('open', None); item.pop('open_date', None)
+        else:
+            item.update(open=px, open_date=execution.isoformat())
     return new, {'costs': info['costs'], 'turnover': info['traded_notional'] / info['equity_pre'],
                  'invested_fraction': fraction, 'carried_names': info['carried'],
                  'amendment_3_uses': uses, 'amendment_3_counts': {k: len(x) for k, x in uses.items()}}, latest
 
 
-def mark_month(month, fresh, now=None):
+def mark_guard():
+    """Amendment 2 E: mark runs only from a clean main that equals origin/main; returns that commit."""
+    if git('branch', '--show-current') != 'main':
+        raise ValueError('mark must run on main')
+    git('fetch', 'origin', 'main')
+    head = git('rev-parse', 'HEAD')
+    if head != git('rev-parse', 'origin/main'):
+        raise ValueError('main is not up to date with origin/main; pull (or push) first')
+    if git('status', '--porcelain', '--untracked-files=no'):
+        raise ValueError('tracked changes present; commit or stash them before mark')
+    extra = git('ls-files', '--others', '--exclude-standard', '--', 'backend', 'research/momentum')
+    if extra:
+        raise ValueError(f'untracked files under backend/ or research/momentum/: {extra.splitlines()}')
+    return head
+
+
+def mark_month(month, fresh, now=None, unavailable=None):
     month_name(month)
+    interrupted_writes()
     state_path = FORWARD / 'state.json'
     state = read(state_path) if state_path.exists() else {'accounts': {}, 'months': [], 'inputs': {}}
     if any(r['month'] == month for r in state['months']):
@@ -351,8 +427,14 @@ def mark_month(month, fresh, now=None):
     expected = next_month(state['months'][-1]['month']) if state['months'] else FIRST
     if month != expected:
         raise ValueError(f'mark {expected} first; account state must stay continuous')
+    commit = mark_guard()
     rec = read(FORWARD / f'{month}.json')
     as_of, execution = date.fromisoformat(rec['as_of']), date.fromisoformat(rec['execution_session'])
+    # Amendment 2 D: a name whose download failed is not "no open"; any held or target name failing refuses.
+    needed = set(rec['basket']) | set(rec['benchmark']) | {s for a in state['accounts'].values() for s in a['holdings']}
+    failed = sorted(needed & set(unavailable or {}))
+    if failed:
+        raise ValueError(f'download failed for held or target names {failed}; mark refused, retry later; no state written')
     if (now or utcnow()) < datetime.combine(execution, time(15, 30), IST):
         raise ValueError('mark after execution session closes at 15:30 IST')
     fresh = filtered(fresh)
@@ -363,15 +445,16 @@ def mark_month(month, fresh, now=None):
     bars = pd.concat([frozen, fresh.loc[[pd.Timestamp(execution)]]]).sort_index()
     if len(rec['eligible_names']) < GATE_MIN_ELIGIBLE:
         raise ValueError('eligible gate: fewer than 50; no state written')
-    row = {'month': month, 'execution_session': execution.isoformat(), 'late': is_late(month, rec),
+    row = {'month': month, 'execution_session': execution.isoformat(), 'mark_commit': commit, 'late': is_late(month, rec),
            'eligible_count': len(rec['eligible_names']), 'period_returns': None,
            'execution_bars_sha256': sha(fresh.loc[[pd.Timestamp(execution)]].to_csv(float_format='%.17g').encode())}
     before = state['accounts']
     after, metrics, inputs = {}, {}, {}
     for side in ('basket', 'benchmark'):
         account = before.get(side, {'cash': BUDGET, 'holdings': {}})
-        after[side], metrics[side], inputs[side] = fill(account, rec[side], bars, as_of, execution,
-                                                       state['inputs'].get(side, {}))
+        stored = state['inputs'].get(side, {})
+        account = restate_holdings(account, stored, fresh)
+        after[side], metrics[side], inputs[side] = fill(account, rec[side], bars, as_of, execution, stored)
     if state['months']:
         previous = state['months'][-1]
         if not previous['late']:
@@ -432,6 +515,7 @@ def main(argv=None):
         elif args.command == 'log':
             month = month_name(args.as_of.strftime('%Y-%m'))
             publication_guard(month)
+            interrupted_writes()
             if (FORWARD / f'{month}.json').exists():
                 raise FileExistsError('month exists; use log --publish')
             _, tickers = read_universe(UNIVERSE)
@@ -442,10 +526,12 @@ def main(argv=None):
             if (FORWARD / 'state.json').exists() and any(r['month'] == args.month for r in read(FORWARD / 'state.json')['months']):
                 print(f'{args.month} already marked; no-op')
                 return 0
+            interrupted_writes()
+            mark_guard()  # fail before the long download; mark_month checks again
             rec = read(FORWARD / f'{args.month}.json')
             _, tickers = read_universe(UNIVERSE)
-            bars, _ = fetch_bars(date.fromisoformat(rec['as_of']), tickers)
-            mark_month(args.month, bars)
+            bars, unavailable = fetch_bars(date.fromisoformat(rec['as_of']), tickers)
+            mark_month(args.month, bars, unavailable=unavailable)
     except (ValueError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
         print(f'[REFUSED] {exc}', file=sys.stderr)
         return 1
