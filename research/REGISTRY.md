@@ -20,6 +20,7 @@ Every test this project has run, in one place. Add a row before any new test tou
 | 12 | Same, corrected simulator | US S&P 100 | `OOS_BASKET_AMENDMENT_1.md` | post hoc | 2026-11-14 | No evidence of an edge; basket retired | `research/oos/ARM_A_CORRECTED.md` |
 | 13 | Same basket on NSE, restated | NSE 49 | `OOS_BASKET_AMENDMENT_1.md` | descriptive only | 2026-11-14 | Trails equal weight | `research/oos/K12_RESTATED.md` |
 | 14 | 12-1 momentum, top fifth | 451 Nifty 500 names outside the original 49, 2010–2026 | `MOMENTUM_12_1_PROTOCOL.md` + amendments 1–3 | yes | 2026-11-15 | Candidate (survivorship caveat) | `research/momentum/RESULT.md` |
+| 14a | 12-1 momentum, corrected impact units (post hoc) | same as #14 | `MOMENTUM_12_1_ERRATUM_1.md` | post hoc (prediction registered first) | pending | pending | pending |
 | 15 | Forward paper test of #14 | live NSE, Nov 2026 – Nov 2028 | `MOMENTUM_FORWARD_PLAN.md` + amendment 1 | yes | running | No result until after the Nov 2028 rebalance | `research/momentum/forward/` |
 | 16 | Forward paper test of the one-month basket (Arm B) | live | `MOMENTUM_FORWARD_PLAN.md` | yes | — | Discontinued | — |
 
