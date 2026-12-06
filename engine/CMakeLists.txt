@@ -6,6 +6,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_STRIP "")
 
+# ASan + UBSan build (separate build dir). -fno-sanitize-recover makes any UBSan report fatal.
+option(ALPHACORE_SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+if(ALPHACORE_SANITIZE)
+    message(STATUS "Building with ASan + UBSan")
+    set(ALPHACORE_SAN_FLAGS "-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -g -O1")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${ALPHACORE_SAN_FLAGS}")
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=address,undefined")
+    set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -fsanitize=address,undefined")
+endif()
+
 execute_process(
     COMMAND python3 -m pybind11 --cmakedir
     OUTPUT_VARIABLE PYBIND11_CMAKE_DIR
@@ -107,6 +117,16 @@ add_executable(deterministic_replay_test tests/chaos/deterministic_replay_test.c
 target_compile_options(deterministic_replay_test PRIVATE -O3 -march=native)
 target_compile_features(deterministic_replay_test PRIVATE cxx_std_20)
 target_include_directories(deterministic_replay_test PRIVATE src/)
+
+# Differential test vs a naive reference matcher (tests/DIFFERENTIAL_SPEC.md)
+add_executable(differential_test tests/differential_test.cpp src/engine.cpp src/flat_price_map.cpp)
+target_compile_features(differential_test PRIVATE cxx_std_20)
+target_include_directories(differential_test PRIVATE src/)
+
+# Concurrent invariant test (several producers); run under TSan and ASan+UBSan
+add_executable(concurrent_invariant_test tests/concurrent_invariant_test.cpp src/engine.cpp src/flat_price_map.cpp)
+target_compile_features(concurrent_invariant_test PRIVATE cxx_std_20)
+target_include_directories(concurrent_invariant_test PRIVATE src/)
 
 # ── TSan build (separate preset) ─────────────────────────────────────
 # Usage: cmake -DCMAKE_BUILD_TYPE=TSan -DALPHACORE_TSAN=ON .. && make
