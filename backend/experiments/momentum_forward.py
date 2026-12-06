@@ -247,6 +247,9 @@ def publication_guard(month):
 def publish(month):
     month_name(month)
     interrupted_writes()
+    own = [f'research/momentum/forward/{month}.json', f'research/momentum/forward/{month}.receipt.json',
+           'research/momentum/forward/MANIFEST.jsonl']
+    mark_guard(own)
     publication_guard(month)
     path = FORWARD / f'{month}.json'
     manifest = FORWARD / 'MANIFEST.jsonl'
@@ -256,6 +259,7 @@ def publish(month):
     paths = [str(p.relative_to(ROOT)) for p in (path, manifest)]
     try:
         tracked = git('ls-files', '--', paths[0])
+        mark_guard(own)  # nothing may have moved since the first check
         if not tracked or git('diff', 'HEAD', '--', *paths):
             if tracked:
                 raise ValueError('committed month or manifest modified; refusing to rewrite publication')
@@ -400,19 +404,23 @@ def fill(account, targets, bars, as_of, execution, remembered):
                  'amendment_3_uses': uses, 'amendment_3_counts': {k: len(x) for k, x in uses.items()}}, latest
 
 
-def mark_guard():
-    """Amendment 2 E: mark runs only from a clean main that equals origin/main; returns that commit."""
+def mark_guard(allowed=()):
+    """Amendment 2 E, shared by log and mark: clean main that equals origin/main; returns that commit.
+
+    `allowed` are repo-relative paths a publication may have changed (the month's own files)."""
     if git('branch', '--show-current') != 'main':
-        raise ValueError('mark must run on main')
+        raise ValueError('must run on main')
     git('fetch', 'origin', 'main')
     head = git('rev-parse', 'HEAD')
     if head != git('rev-parse', 'origin/main'):
         raise ValueError('main is not up to date with origin/main; pull (or push) first')
-    if git('status', '--porcelain', '--untracked-files=no'):
-        raise ValueError('tracked changes present; commit or stash them before mark')
-    extra = git('ls-files', '--others', '--exclude-standard', '--', 'backend', 'research/momentum')
+    tracked = [x for x in git('status', '--porcelain', '--untracked-files=no').splitlines() if x[3:] not in allowed]
+    if tracked:
+        raise ValueError(f'tracked changes present: {[x[3:] for x in tracked]}; commit or stash them first')
+    extra = [x for x in git('ls-files', '--others', '--exclude-standard', '--', 'backend', 'research/momentum').splitlines()
+             if x not in allowed]
     if extra:
-        raise ValueError(f'untracked files under backend/ or research/momentum/: {extra.splitlines()}')
+        raise ValueError(f'untracked files under backend/ or research/momentum/: {extra}')
     return head
 
 
@@ -514,6 +522,7 @@ def main(argv=None):
             publish(args.publish)
         elif args.command == 'log':
             month = month_name(args.as_of.strftime('%Y-%m'))
+            mark_guard()  # before the long download; publish checks again
             publication_guard(month)
             interrupted_writes()
             if (FORWARD / f'{month}.json').exists():
