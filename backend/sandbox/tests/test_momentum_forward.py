@@ -166,13 +166,11 @@ def test_receipt_timestamp_decides_lateness_not_commit_time(monkeypatch,stamp,la
     assert f.is_late('2026-11',rec) is late
 
 
-def test_missing_receipt_and_remote_mismatch_are_late(monkeypatch):
+def test_missing_receipt_on_origin_is_late(monkeypatch):
     rec=f.read(log(panel(),date(2026,11,30)))
-    monkeypatch.setattr(f,'git',lambda *_: '2000-01-01T00:00:00Z')
-    assert f.is_late('2026-11',rec)
-    receipt('2026-11',at(date(2026,11,30)))
-    monkeypatch.setattr(f,'remote_log',lambda *_: (_ for _ in ()).throw(ValueError('hash mismatch')))
-    assert f.is_late('2026-11',rec)
+    assert f.is_late('2026-11',rec)                      # fetch succeeded, no receipt on origin/main
+    receipt('2026-11',at(date(2026,11,30)),on_origin=False)
+    assert f.is_late('2026-11',rec)                      # a receipt only in the working tree does not count
 
 
 def test_late_log_excludes_following_period_not_preceding(monkeypatch):
@@ -456,3 +454,50 @@ def test_b_refuses_when_anchor_or_anchor_session_missing(monkeypatch):
     with pytest.raises(ValueError, match=f'anchor session.*{sym}'):
         march_one(gap, MONTHS[1], monkeypatch)
     assert path.read_bytes() == original
+
+
+# ---- Amendment 2 C: lateness from origin/main; check failures refuse, never "late" ----
+
+def origin_receipt(month, stamp):
+    REMOTE.on_origin[f'research/momentum/forward/{month}.receipt.json'] = f.encoded(
+        {'commit_sha': 'a'*40, 'published_at_utc': stamp.isoformat()}).decode()
+
+
+def test_c_lateness_reads_origin_main_not_working_tree(monkeypatch):
+    d = date(2026, 11, 30); rec = f.read(log(panel(), d))
+    monkeypatch.setattr(f, 'remote_log', lambda *_: None)
+    on_time, late = at(d), at(date(2026, 12, 1), 10)
+    receipt('2026-11', on_time, on_origin=False); origin_receipt('2026-11', late)
+    assert f.is_late('2026-11', rec) is True             # working tree says on time, origin/main says late
+    receipt('2026-11', late, on_origin=False); origin_receipt('2026-11', on_time)
+    assert f.is_late('2026-11', rec) is False            # and the other way round
+
+
+@pytest.mark.parametrize('failing', ['fetch', 'ls-tree', 'show'])
+def test_c_git_failure_while_checking_refuses_and_writes_nothing(monkeypatch, failing):
+    bars = panel(); d = date(2026, 11, 30); rec = f.read(log(bars, d)); receipt('2026-11', at(d))
+    monkeypatch.setattr(f, 'remote_log', lambda *_: None)
+    REMOTE.fail.add(failing)
+    with pytest.raises(subprocess.CalledProcessError):
+        f.is_late('2026-11', rec)
+    with pytest.raises(subprocess.CalledProcessError):
+        f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    assert not (f.FORWARD/'state.json').exists()
+    REMOTE.fail.clear()                                  # retry after the outage works
+    assert f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))['months'][0]['late'] is False
+
+
+def test_c_github_api_failure_refuses_and_writes_nothing(monkeypatch):
+    bars = panel(); d = date(2026, 11, 30); rec = f.read(log(bars, d)); receipt('2026-11', at(d))
+    def down(*_): raise subprocess.CalledProcessError(1, ['gh'])
+    monkeypatch.setattr(f, 'remote_log', down)
+    with pytest.raises(subprocess.CalledProcessError):
+        f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    assert not (f.FORWARD/'state.json').exists()
+
+
+def test_c_malformed_receipt_on_origin_refuses(monkeypatch):
+    bars = panel(); d = date(2026, 11, 30); rec = f.read(log(bars, d))
+    REMOTE.on_origin['research/momentum/forward/2026-11.receipt.json'] = '{}'
+    with pytest.raises(ValueError, match='malformed receipt'):
+        f.is_late('2026-11', rec)

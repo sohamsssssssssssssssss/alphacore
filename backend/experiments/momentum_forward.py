@@ -270,18 +270,27 @@ def publish(month):
     print(f'Published {month}; receipt {receipt}')
 
 
+def origin_main_text(relpath):
+    """Committed text of `relpath` on origin/main after a fresh fetch; None if absent. Any git failure raises."""
+    git('fetch', 'origin', 'main')
+    if not git('ls-tree', '--name-only', 'origin/main', '--', relpath):
+        return None
+    return git('show', f'origin/main:{relpath}')
+
+
 def is_late(month, record):
-    receipt = FORWARD / f'{month}.receipt.json'
-    if not receipt.exists():
+    """Amendment 2 C: late only if origin/main's receipt is at/after 09:15 IST on the execution
+    session, or origin/main has no receipt after a successful fetch. A failed check raises."""
+    text = origin_main_text((FORWARD / f'{month}.receipt.json').relative_to(ROOT).as_posix())
+    if text is None:
         return True
     try:
-        r = read(receipt)
+        r = json.loads(text)
         stamp = datetime.fromisoformat(r['published_at_utc'])
         remote_log(r['commit_sha'], FORWARD / f'{month}.json')
-        deadline = datetime.combine(date.fromisoformat(record['execution_session']), time(9, 15), IST)
-        return stamp >= deadline
-    except (subprocess.CalledProcessError, ValueError, KeyError, StopIteration, TypeError):
-        return True
+    except (KeyError, TypeError, StopIteration) as exc:
+        raise ValueError(f'malformed receipt for {month} on origin/main: {exc!r}') from exc
+    return stamp >= datetime.combine(date.fromisoformat(record['execution_session']), time(9, 15), IST)
 
 
 def load_snapshot(month, record):
