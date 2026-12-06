@@ -554,3 +554,32 @@ def test_e_mark_fetch_failure_refuses_and_commit_is_recorded(monkeypatch):
     REMOTE.fail.clear(); REMOTE.head = REMOTE.origin = 'c'*40
     state = f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
     assert state['months'][0]['mark_commit'] == 'c'*40
+
+
+# ---- Amendment 2 F: interrupted writes stop log and mark, and nothing is deleted ----
+
+def leftover(kind):
+    name, text = {'state-tmp': ('state.json.tmp', '{"acc'), 'manifest-tmp': ('MANIFEST.jsonl.tmp', ''),
+                  'month-tmp': ('2026-11.json.tmp', '{"mon'), 'partial-month': ('2026-11.json', '{"month": "2026-11", "as_o')}[kind]
+    (f.FORWARD/name).write_text(text)
+    return f.FORWARD/name, text
+
+
+@pytest.mark.parametrize('kind', ['state-tmp', 'manifest-tmp', 'month-tmp', 'partial-month'])
+def test_f_log_and_mark_refuse_naming_the_file_and_delete_nothing(monkeypatch, kind):
+    bars = panel(); d = date(2026, 11, 30)
+    path, text = leftover(kind)
+    before = sorted(p.name for p in f.FORWARD.iterdir())
+    with pytest.raises(ValueError, match=path.name):
+        log(bars, d)
+    with pytest.raises(ValueError, match=path.name):
+        f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    with pytest.raises(ValueError, match=path.name):
+        f.publish('2026-11')
+    assert path.read_text() == text and sorted(p.name for p in f.FORWARD.iterdir()) == before
+    assert not f.SNAPSHOTS.exists()
+
+
+def test_f_complete_month_files_and_receipts_are_not_interruptions(monkeypatch):
+    bars = panel(); log(bars, date(2026, 11, 30)); receipt('2026-11', at(date(2026, 11, 30)))
+    f.interrupted_writes()

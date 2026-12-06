@@ -135,9 +135,25 @@ def execution_date(as_of, bars, now):
     return d
 
 
+def interrupted_writes():
+    """Amendment 2 F: an interrupted write blocks log and mark. Nothing is deleted automatically."""
+    if not FORWARD.exists():
+        return
+    for path in sorted(FORWARD.glob('*.tmp')):
+        raise ValueError(f'interrupted write: {path} exists; inspect it and remove it by hand (nothing was deleted)')
+    for path in sorted(FORWARD.glob('????-??.json')):
+        try:
+            ok = {'month', 'as_of', 'execution_session', 'basket', 'benchmark'} <= set(read(path))
+        except (ValueError, TypeError):
+            ok = False
+        if not ok:
+            raise ValueError(f'partial month file: {path} is not a complete log; inspect it by hand (nothing was deleted)')
+
+
 def log_month(as_of, bars, unavailable, now=None):
     now = now or utcnow()
     month = month_name(as_of.strftime('%Y-%m'))
+    interrupted_writes()
     path = FORWARD / f'{month}.json'
     if path.exists():
         raise FileExistsError(f'{path} exists; use log --publish {month} to retry publication')
@@ -229,6 +245,7 @@ def publication_guard(month):
 
 def publish(month):
     month_name(month)
+    interrupted_writes()
     publication_guard(month)
     path = FORWARD / f'{month}.json'
     manifest = FORWARD / 'MANIFEST.jsonl'
@@ -400,6 +417,7 @@ def mark_guard():
 
 def mark_month(month, fresh, now=None, unavailable=None):
     month_name(month)
+    interrupted_writes()
     state_path = FORWARD / 'state.json'
     state = read(state_path) if state_path.exists() else {'accounts': {}, 'months': [], 'inputs': {}}
     if any(r['month'] == month for r in state['months']):
@@ -496,6 +514,7 @@ def main(argv=None):
         elif args.command == 'log':
             month = month_name(args.as_of.strftime('%Y-%m'))
             publication_guard(month)
+            interrupted_writes()
             if (FORWARD / f'{month}.json').exists():
                 raise FileExistsError('month exists; use log --publish')
             _, tickers = read_universe(UNIVERSE)
@@ -506,6 +525,7 @@ def main(argv=None):
             if (FORWARD / 'state.json').exists() and any(r['month'] == args.month for r in read(FORWARD / 'state.json')['months']):
                 print(f'{args.month} already marked; no-op')
                 return 0
+            interrupted_writes()
             mark_guard()  # fail before the long download; mark_month checks again
             rec = read(FORWARD / f'{args.month}.json')
             _, tickers = read_universe(UNIVERSE)
