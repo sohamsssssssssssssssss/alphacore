@@ -13,6 +13,33 @@ from prices import point_in_time_adv
 from engines.cost_model import CostModel
 
 
+class FakeRepo:
+    """Configurable stand-in for the git calls the tool makes; anything else fails the test."""
+    def reset(self):
+        self.head = self.origin = 'a'*40
+        self.branch, self.tracked, self.untracked = 'main', '', ''
+        self.fail = set()      # git subcommands that raise CalledProcessError
+        self.on_origin = {}    # repo-relative path -> committed text on origin/main
+        return self
+
+    def git(self, *args):
+        cmd = args[0]
+        if cmd in self.fail:
+            raise subprocess.CalledProcessError(1, args)
+        if args == ('rev-parse', 'HEAD'): return self.head
+        if args == ('rev-parse', 'origin/main'): return self.origin
+        if args == ('branch', '--show-current'): return self.branch
+        if args[:2] == ('fetch', 'origin'): return ''
+        if cmd == 'status': return self.tracked
+        if cmd == 'ls-files': return self.untracked
+        if cmd == 'ls-tree': return args[-1] if args[-1] in self.on_origin else ''
+        if cmd == 'show': return self.on_origin[args[1].removeprefix('origin/main:')]
+        pytest.fail(f'unmocked git: {args}')
+
+
+REMOTE = FakeRepo()
+
+
 @pytest.fixture(autouse=True)
 def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(f, 'ROOT', tmp_path)
@@ -22,7 +49,7 @@ def isolated(tmp_path, monkeypatch):
     f.FORWARD.mkdir(parents=True)
     f.UNIVERSE.write_text('\n'.join(f'N{i:02d}' for i in range(51)))
     (f.FORWARD/'nse_holidays.txt').write_text('# synthetic only\n2026-01-01\n2027-01-02\n2028-01-01\n')
-    monkeypatch.setattr(f, 'git', lambda *args: 'a'*40 if args == ('rev-parse', 'HEAD') else pytest.fail(f'unmocked git: {args}'))
+    monkeypatch.setattr(f, 'git', REMOTE.reset().git)
     monkeypatch.setattr(f, 'gh', lambda *args: pytest.fail('unmocked GitHub request'))
     monkeypatch.setattr(f.yf, 'download', lambda *args, **kw: pytest.fail('network in synthetic test'))
 
@@ -43,8 +70,11 @@ def log(bars, day):
     return f.log_month(day, bars.loc[:str(day)], {}, now=at(day))
 
 
-def receipt(month, stamp):
-    (f.FORWARD/f'{month}.receipt.json').write_bytes(f.encoded({'commit_sha': 'a'*40, 'published_at_utc': stamp.isoformat()}))
+def receipt(month, stamp, on_origin=True):
+    payload = f.encoded({'commit_sha': 'a'*40, 'published_at_utc': stamp.isoformat()})
+    (f.FORWARD/f'{month}.receipt.json').write_bytes(payload)
+    if on_origin:
+        REMOTE.on_origin[f'research/momentum/forward/{month}.receipt.json'] = payload.decode()
 
 
 @pytest.mark.parametrize('day', [date(2026,11,16), date(2026,11,27)])
@@ -298,3 +328,28 @@ def test_refuses_out_of_order_mark_and_unrelated_publication(monkeypatch):
     monkeypatch.setattr(f,'git',lambda *args: 'main' if args[0]=='branch' else 'unrelated.py')
     with pytest.raises(ValueError,match='unrelated'):
         f.publication_guard('2026-11')
+
+
+def march(bars, dates, monkeypatch, on_time=True):
+    """Log and mark each month-end in `dates` against `bars`; returns the final state."""
+    monkeypatch.setattr(f, 'remote_log', lambda *_: datetime(2026, 11, 30, tzinfo=timezone.utc))
+    for d in dates:
+        rec = f.read(log(bars, d)); ex = date.fromisoformat(rec['execution_session'])
+        receipt(rec['month'], at(d))
+        state = f.mark_month(rec['month'], bars.loc[:str(ex)], now=at(ex))
+    return state
+
+
+# ---- Amendment 2 A: corrected impact units reach the forward mark ----
+
+def test_a_forward_mark_costs_use_corrected_impact(monkeypatch):
+    bars = panel(); d = date(2026, 11, 30)
+    state = march(bars, [d], monkeypatch)
+    ex = date.fromisoformat(state['months'][0]['execution_session'])
+    history = point_in_time_adv(bars['Close'], bars['Volume'], [d])[d]
+    for side in ('basket', 'benchmark'):
+        expected = 0.0
+        for sym, qty in state['accounts'][side]['holdings'].items():
+            n = qty * bars['Open'].at[pd.Timestamp(ex), sym]   # inception: every leg is a buy
+            expected += .0015 * (n / history[sym]) ** .5 * n + .003 / 2 * n
+        assert state['months'][0][side]['costs'] == pytest.approx(expected, rel=1e-9)
