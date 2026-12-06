@@ -583,3 +583,15 @@ def test_f_log_and_mark_refuse_naming_the_file_and_delete_nothing(monkeypatch, k
 def test_f_complete_month_files_and_receipts_are_not_interruptions(monkeypatch):
     bars = panel(); log(bars, date(2026, 11, 30)); receipt('2026-11', at(date(2026, 11, 30)))
     f.interrupted_writes()
+
+
+# ---- Amendment 2 G: next-year holiday check on every date the search reaches ----
+
+def test_g_rollover_beyond_as_of_plus_one_needs_next_years_holidays():
+    bars = panel().loc[:'2026-12-30']
+    (f.FORWARD/'nse_holidays.txt').write_text('2026-01-26\n2026-12-31\n')   # 31 Dec closed, nothing for 2027
+    with pytest.raises(ValueError, match='no NSE holiday entries for 2027'):
+        f.log_month(date(2026, 12, 30), bars, {}, now=at(date(2026, 12, 30)))
+    assert not list(f.FORWARD.glob('2026-*.json'))
+    (f.FORWARD/'nse_holidays.txt').write_text('2026-01-26\n2026-12-31\n2027-01-01\n')
+    assert f.read(f.log_month(date(2026, 12, 30), bars, {}, now=at(date(2026, 12, 30))))['execution_session'] == '2027-01-04'

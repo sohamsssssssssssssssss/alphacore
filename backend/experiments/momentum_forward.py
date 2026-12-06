@@ -126,13 +126,14 @@ def execution_date(as_of, bars, now):
             raise ValueError('as-of is not month-end: a later weekday is not a holiday')
     if now < datetime.combine(as_of, time(15, 30), IST):
         raise ValueError('log must run at or after 15:30 IST on as-of')
+    years = {h.year for h in closed}
     d = as_of + timedelta(days=1)
-    if d.year != as_of.year and not any(h.year == d.year for h in closed):
-        # The December log trades in January: that year's holidays must be known first.
-        raise ValueError(f'no NSE holiday entries for {d.year}; needed to find the execution session')
-    while d.weekday() >= 5 or d in closed:
+    while True:
+        if d.year not in years:  # every date the search reaches, not only as-of + 1 day
+            raise ValueError(f'no NSE holiday entries for {d.year}; needed to find the execution session')
+        if d.weekday() < 5 and d not in closed:
+            return d
         d += timedelta(days=1)
-    return d
 
 
 def interrupted_writes():
