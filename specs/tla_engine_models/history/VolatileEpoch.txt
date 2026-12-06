@@ -1,0 +1,31 @@
+TLC v1.7.4 (TLC2 2.19), PrimaryBackupVolatileEpoch.tla, ModelPrimaryBackupVolatileEpoch.cfg (N=6 HeartbeatLoss=2 MaxMsgs=3), -deadlock -workers auto (10), -Xmx10g, timeout 3600 s.
+Result: NO violation found; run stopped by the 60-min timeout (exit 124) before the state space was exhausted.
+Last progress: depth 40, 4,220,549,535 states generated, 648,933,421 distinct, 129,378,324 left on queue.
+
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 119 and seed 6952809961227891737 with 10 workers on 10 cores with 10240MB heap and 64MB offheap memory [pid: 36686] (Mac OS X 27.2.1 aarch64, Homebrew 25.0.2 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/soham/Downloads/alphacore/specs/tla_engine_models/PrimaryBackupVolatileEpoch.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/Naturals.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/TLC.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module PrimaryBackupVolatileEpoch
+Starting... (2026-12-04 01:37:19)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-04 01:37:20.
+Checkpointing of run /private/tmp/claude-501/s/148504164435/scratchpad/tlc_volatile/26-12-04-01-37-19
+Checkpointing completed at (2026-12-04 02:07:23)
+real 3600.42
+user 18627.24
+sys 7776.84
+rc=124
+--- last progress lines ---
+Progress(40) at 2026-12-04 02:34:23: 4,139,298,291 states generated (36,108,518 s/min), 637,466,701 distinct states found (5,401,333 ds/min), 127,975,610 states left on queue.
+Progress(40) at 2026-12-04 02:35:23: 4,180,982,035 states generated (41,683,744 s/min), 643,442,353 distinct states found (5,975,652 ds/min), 128,838,642 states left on queue.
+Progress(40) at 2026-12-04 02:36:23: 4,220,549,535 states generated (39,567,500 s/min), 648,933,421 distinct states found (5,491,068 ds/min), 129,378,324 states left on queue.
