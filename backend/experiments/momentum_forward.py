@@ -382,7 +382,7 @@ def fill(account, targets, bars, as_of, execution, remembered):
                  'amendment_3_uses': uses, 'amendment_3_counts': {k: len(x) for k, x in uses.items()}}, latest
 
 
-def mark_month(month, fresh, now=None):
+def mark_month(month, fresh, now=None, unavailable=None):
     month_name(month)
     state_path = FORWARD / 'state.json'
     state = read(state_path) if state_path.exists() else {'accounts': {}, 'months': [], 'inputs': {}}
@@ -394,6 +394,11 @@ def mark_month(month, fresh, now=None):
         raise ValueError(f'mark {expected} first; account state must stay continuous')
     rec = read(FORWARD / f'{month}.json')
     as_of, execution = date.fromisoformat(rec['as_of']), date.fromisoformat(rec['execution_session'])
+    # Amendment 2 D: a name whose download failed is not "no open"; any held or target name failing refuses.
+    needed = set(rec['basket']) | set(rec['benchmark']) | {s for a in state['accounts'].values() for s in a['holdings']}
+    failed = sorted(needed & set(unavailable or {}))
+    if failed:
+        raise ValueError(f'download failed for held or target names {failed}; mark refused, retry later; no state written')
     if (now or utcnow()) < datetime.combine(execution, time(15, 30), IST):
         raise ValueError('mark after execution session closes at 15:30 IST')
     fresh = filtered(fresh)
@@ -486,8 +491,8 @@ def main(argv=None):
                 return 0
             rec = read(FORWARD / f'{args.month}.json')
             _, tickers = read_universe(UNIVERSE)
-            bars, _ = fetch_bars(date.fromisoformat(rec['as_of']), tickers)
-            mark_month(args.month, bars)
+            bars, unavailable = fetch_bars(date.fromisoformat(rec['as_of']), tickers)
+            mark_month(args.month, bars, unavailable=unavailable)
     except (ValueError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
         print(f'[REFUSED] {exc}', file=sys.stderr)
         return 1

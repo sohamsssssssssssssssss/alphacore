@@ -429,11 +429,11 @@ def test_b_anchor_is_stored_open_when_present_else_stored_close(monkeypatch, anc
         assert got['accounts'][side]['equity'] == pytest.approx(control['accounts'][side]['equity'], rel=1e-9)
 
 
-def march_one(bars, d, monkeypatch):
+def march_one(bars, d, monkeypatch, **kwargs):
     path = f.FORWARD/f'{d:%Y-%m}.json'   # a refused mark leaves its log in place; reuse it on retry
     rec = f.read(path if path.exists() else log(bars, d)); ex = date.fromisoformat(rec['execution_session'])
     receipt(rec['month'], at(d))
-    return f.mark_month(rec['month'], bars.loc[:str(ex)], now=at(ex))
+    return f.mark_month(rec['month'], bars.loc[:str(ex)], now=at(ex), **kwargs)
 
 
 def test_b_refuses_when_anchor_or_anchor_session_missing(monkeypatch):
@@ -501,3 +501,28 @@ def test_c_malformed_receipt_on_origin_refuses(monkeypatch):
     REMOTE.on_origin['research/momentum/forward/2026-11.receipt.json'] = '{}'
     with pytest.raises(ValueError, match='malformed receipt'):
         f.is_late('2026-11', rec)
+
+
+# ---- Amendment 2 D: a failed download is not a missing open ----
+
+def test_d_failed_download_of_target_or_held_name_refuses_and_writes_nothing(monkeypatch):
+    bars = panel(); d = date(2026, 11, 30)
+    target = f.read(log(bars, d))['basket'][0]
+    with pytest.raises(ValueError, match=f'download failed.*{target}'):
+        march_one(bars, d, monkeypatch, unavailable={target: 'timeout'})
+    assert not (f.FORWARD/'state.json').exists()
+    monkeypatch.setattr(f, 'remote_log', lambda *_: at(d))
+    state = march_one(bars, d, monkeypatch, unavailable={'NOT_IN_UNIVERSE': 'timeout'})   # irrelevant names do not block
+    assert state['months'][0]['month'] == '2026-11'
+    held = sorted(state['accounts']['basket']['holdings'])[0]
+    original = (f.FORWARD/'state.json').read_bytes()
+    with pytest.raises(ValueError, match=f'download failed.*{held}'):
+        march_one(bars, MONTHS[1], monkeypatch, unavailable={held: 'timeout'})
+    assert (f.FORWARD/'state.json').read_bytes() == original
+
+
+def test_d_successful_fetch_without_execution_bar_is_still_a_carried_missing_open(monkeypatch):
+    bars = panel()
+    bars.loc['2027-01-01', [('Open', 'N49'), ('Close', 'N49')]] = np.nan   # fetch worked, no bar that session
+    state = march(bars, MONTHS[:2], monkeypatch)
+    assert state['months'][1]['basket']['carried_names'] == ['N49']
