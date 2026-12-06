@@ -526,3 +526,31 @@ def test_d_successful_fetch_without_execution_bar_is_still_a_carried_missing_ope
     bars.loc['2027-01-01', [('Open', 'N49'), ('Close', 'N49')]] = np.nan   # fetch worked, no bar that session
     state = march(bars, MONTHS[:2], monkeypatch)
     assert state['months'][1]['basket']['carried_names'] == ['N49']
+
+
+# ---- Amendment 2 E: mark preconditions equal log's, and the commit is recorded ----
+
+@pytest.mark.parametrize('attr,value,match', [
+    ('branch', 'feature', 'must run on main'),
+    ('origin', 'b'*40, 'not up to date'),
+    ('tracked', ' M backend/experiments/basket_backtest.py', 'tracked changes'),
+    ('untracked', 'backend/scratch.py', 'untracked files'),
+    ('untracked', 'research/momentum/notes.txt', 'untracked files')])
+def test_e_mark_refuses_unless_repo_is_clean_main_at_origin(monkeypatch, attr, value, match):
+    bars = panel(); d = date(2026, 11, 30); log(bars, d); receipt('2026-11', at(d))
+    monkeypatch.setattr(f, 'remote_log', lambda *_: at(d))
+    setattr(REMOTE, attr, value)
+    with pytest.raises(ValueError, match=match):
+        f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    assert not (f.FORWARD/'state.json').exists()
+
+
+def test_e_mark_fetch_failure_refuses_and_commit_is_recorded(monkeypatch):
+    bars = panel(); d = date(2026, 11, 30); log(bars, d); receipt('2026-11', at(d))
+    monkeypatch.setattr(f, 'remote_log', lambda *_: at(d))
+    REMOTE.fail.add('fetch')
+    with pytest.raises(subprocess.CalledProcessError):
+        f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    REMOTE.fail.clear(); REMOTE.head = REMOTE.origin = 'c'*40
+    state = f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    assert state['months'][0]['mark_commit'] == 'c'*40

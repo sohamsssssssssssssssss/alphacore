@@ -382,6 +382,22 @@ def fill(account, targets, bars, as_of, execution, remembered):
                  'amendment_3_uses': uses, 'amendment_3_counts': {k: len(x) for k, x in uses.items()}}, latest
 
 
+def mark_guard():
+    """Amendment 2 E: mark runs only from a clean main that equals origin/main; returns that commit."""
+    if git('branch', '--show-current') != 'main':
+        raise ValueError('mark must run on main')
+    git('fetch', 'origin', 'main')
+    head = git('rev-parse', 'HEAD')
+    if head != git('rev-parse', 'origin/main'):
+        raise ValueError('main is not up to date with origin/main; pull (or push) first')
+    if git('status', '--porcelain', '--untracked-files=no'):
+        raise ValueError('tracked changes present; commit or stash them before mark')
+    extra = git('ls-files', '--others', '--exclude-standard', '--', 'backend', 'research/momentum')
+    if extra:
+        raise ValueError(f'untracked files under backend/ or research/momentum/: {extra.splitlines()}')
+    return head
+
+
 def mark_month(month, fresh, now=None, unavailable=None):
     month_name(month)
     state_path = FORWARD / 'state.json'
@@ -392,6 +408,7 @@ def mark_month(month, fresh, now=None, unavailable=None):
     expected = next_month(state['months'][-1]['month']) if state['months'] else FIRST
     if month != expected:
         raise ValueError(f'mark {expected} first; account state must stay continuous')
+    commit = mark_guard()
     rec = read(FORWARD / f'{month}.json')
     as_of, execution = date.fromisoformat(rec['as_of']), date.fromisoformat(rec['execution_session'])
     # Amendment 2 D: a name whose download failed is not "no open"; any held or target name failing refuses.
@@ -409,7 +426,7 @@ def mark_month(month, fresh, now=None, unavailable=None):
     bars = pd.concat([frozen, fresh.loc[[pd.Timestamp(execution)]]]).sort_index()
     if len(rec['eligible_names']) < GATE_MIN_ELIGIBLE:
         raise ValueError('eligible gate: fewer than 50; no state written')
-    row = {'month': month, 'execution_session': execution.isoformat(), 'late': is_late(month, rec),
+    row = {'month': month, 'execution_session': execution.isoformat(), 'mark_commit': commit, 'late': is_late(month, rec),
            'eligible_count': len(rec['eligible_names']), 'period_returns': None,
            'execution_bars_sha256': sha(fresh.loc[[pd.Timestamp(execution)]].to_csv(float_format='%.17g').encode())}
     before = state['accounts']
@@ -489,6 +506,7 @@ def main(argv=None):
             if (FORWARD / 'state.json').exists() and any(r['month'] == args.month for r in read(FORWARD / 'state.json')['months']):
                 print(f'{args.month} already marked; no-op')
                 return 0
+            mark_guard()  # fail before the long download; mark_month checks again
             rec = read(FORWARD / f'{args.month}.json')
             _, tickers = read_universe(UNIVERSE)
             bars, unavailable = fetch_bars(date.fromisoformat(rec['as_of']), tickers)
