@@ -2,7 +2,8 @@
 
 1. Every number in report/generated/*.tex is a value recorded in provenance.json
    for that asset, and the asset and its input files are listed in SOURCES.md.
-2. No banned wording anywhere under report/ ("formally verified", "proved", "guarantee").
+2. No banned wording anywhere under report/ ("formally verified", "proved", "guarantee",
+   "profitable", "makes money", "production-ready"/"production ready").
 3. No numeric literal in report/sections/*.tex (numbers come only from macros).
 4. Numbers in the generated README regions equal the macros (and the regions are current).
 Run after scripts/report/build_assets.py (it is run by `--check`).
@@ -19,7 +20,8 @@ from report_common import GENERATED, REPORT, ROOT  # noqa: E402
 import report_readme  # noqa: E402
 
 NUMBER = re.compile(r"(?<![\w.])-?\d+(?:,\d{3})*(?:\.\d+)?(?!\w)")
-BANNED = re.compile(r"formally verified|\bproved\b|\bguarantee\w*", re.I)
+BANNED = re.compile(r"formally verified|\bproved\b|\bguarantee\w*|\bprofitable\b|\bmakes\s+money\b"
+                    r"|\bproduction[-\s]ready\b", re.I)
 TEXT_SUFFIXES = {".tex", ".md", ".json", ".bib", ".txt"}
 
 
