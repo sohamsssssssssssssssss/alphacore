@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /indices/equity/broad-based-indices/NIFTY-Next-50/NIFTY-50
+Disallow: /reports/nifty-passive-insights
+Disallow: /Indices/equity/strategy-indices/nifty-top-15-equal-weight
+Disallow: /indices/equity/strategy-indices/nifty-top-20-equal-weight
