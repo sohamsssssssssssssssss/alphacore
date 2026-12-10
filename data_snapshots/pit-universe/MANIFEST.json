@@ -1,0 +1,175 @@
+{
+  "purpose": "Feasibility sample for a point-in-time Nifty 500 universe; raw official files saved unchanged. See research/universe/FEASIBILITY.md.",
+  "client": "curl with header User-Agent: Mozilla/5.0 (plain curl gets no response from niftyindices.com or nsearchives.nseindia.com)",
+  "files": {
+    "ind_nifty500list.csv": {
+      "url": "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",
+      "retrieved_utc": "2026-12-10T21:10:27Z",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 32711,
+      "sha256": "f010a10a22caf7cf7fbf7c61fa75a50976b568e0f5cea1bb485744aa1d818c23"
+    },
+    "ind_prs05032013.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs05032013.pdf",
+      "retrieved_utc": "2026-12-10T21:08:39Z",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 8682,
+      "sha256": "fd6ced974c01cc02db6555fd88a5be243d327fce481d52d26d868a30338e5a45"
+    },
+    "ind_prs08032022.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs08032022.pdf",
+      "retrieved_utc": "2026-12-10T21:08:39Z",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 267552,
+      "sha256": "f6e97992dc926c41cdd1dd7eac3b35e01a3dee6e34cb728a8b7041ad493baf27"
+    },
+    "ind_prs16082012.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs16082012.pdf",
+      "retrieved_utc": "2026-12-10T21:10:08Z",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 68566,
+      "sha256": "ae8b1817c0d6683eeb6d5196a1d537942697c45e3d1a20344c5474824b3a52df"
+    },
+    "ind_prs18082010.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs18082010.pdf",
+      "retrieved_utc": "2026-12-10T21:08:39Z",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 28366,
+      "sha256": "b6735fb230cc7a7fc98697663d624677c39acea0816e4b6c37892ad968abed18"
+    },
+    "ind_prs23022026.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs23022026.pdf",
+      "retrieved_utc": "2026-12-10T21:10:27Z",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 943729,
+      "sha256": "cb5830aff1e8715997d9204509315f393ed961838ebc14e986fcb800c62e5a0b"
+    },
+    "ind_prs28082017.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs28082017.pdf",
+      "retrieved_utc": "2026-12-10T21:09:22Z",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 378637,
+      "sha256": "25aa0b2027aaced424c4ca73e6bf86fd3dea3efa74db2aecf8ada6a3196fb5a8"
+    },
+    "ind_prs29082017.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs29082017.pdf",
+      "retrieved_utc": "2026-12-10T21:08:39Z",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 164220,
+      "sha256": "2c901efcc5c3af6a8b9d353b2de9c91904bab4b40c8e68ef8540267366c46f20"
+    },
+    "indices_dataApr2013.zip": {
+      "url": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_dataApr2013.zip",
+      "retrieved_utc": "2026-12-10T21:07:24Z",
+      "http_status": 200,
+      "content_type": "application/x-zip-compressed",
+      "bytes": 59715,
+      "sha256": "4942c0f021abcd6ed9702c343c2696ec44cfa8022c7e37448f8a78c075c4a16d"
+    },
+    "indices_dataApr2022.zip": {
+      "url": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_dataApr2022.zip",
+      "retrieved_utc": "2026-12-10T21:07:29Z",
+      "http_status": 200,
+      "content_type": "application/x-zip-compressed",
+      "bytes": 511994,
+      "sha256": "f153df160f9fbae4cd1be5c15b3c0c7d2487fadd85bb75d99bde68fb67021bf0"
+    },
+    "indices_dataAug2017.zip": {
+      "url": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_dataAug2017.zip",
+      "retrieved_utc": "2026-12-10T21:09:22Z",
+      "http_status": 200,
+      "content_type": "application/x-zip-compressed",
+      "bytes": 2693707,
+      "sha256": "8a87b8341569a4b8482fdce76169b5a14c1672b801347657adada8bff3e886f7"
+    },
+    "indices_dataFeb2022.zip": {
+      "url": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_dataFeb2022.zip",
+      "retrieved_utc": "2026-12-10T21:07:26Z",
+      "http_status": 200,
+      "content_type": "application/x-zip-compressed",
+      "bytes": 5475519,
+      "sha256": "34098fcb9a791546a4981ad3bd02563e5fd4f53278f71dc1f54619f73d5df774"
+    },
+    "indices_dataMar2022.zip": {
+      "url": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_dataMar2022.zip",
+      "retrieved_utc": "2026-12-10T21:06:09Z",
+      "http_status": 200,
+      "content_type": "application/x-zip-compressed",
+      "bytes": 5475885,
+      "sha256": "44a182c845eac8ddd6864abe535d02c6ce9bdecc0adbf11a16e25133cc44b969"
+    },
+    "indices_dataMay2013.zip": {
+      "url": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_dataMay2013.zip",
+      "retrieved_utc": "2026-12-10T21:07:24Z",
+      "http_status": 200,
+      "content_type": "application/x-zip-compressed",
+      "bytes": 637110,
+      "sha256": "9cf239c8c11a5682076c1808a2babc7a2b7310ebf38181750256e5c3317c5cfb"
+    },
+    "indices_dataNov2026.zip": {
+      "url": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_dataNov2026.zip",
+      "retrieved_utc": "2026-12-10T21:07:30Z",
+      "http_status": 200,
+      "content_type": "application/x-zip-compressed",
+      "bytes": 920248,
+      "sha256": "909406407647a28c344498ce7bfbfb8f8b9bc581a52eb6050352f41da61c5ca4"
+    },
+    "indices_dataSep2017.zip": {
+      "url": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_dataSep2017.zip",
+      "retrieved_utc": "2026-12-10T21:07:25Z",
+      "http_status": 200,
+      "content_type": "application/x-zip-compressed",
+      "bytes": 2693561,
+      "sha256": "230073c2272376dbba6f6a70ee44d4da3e40f78e0270da578b1fa53f0f271c5f"
+    },
+    "monthly-reports.html": {
+      "url": "https://www.niftyindices.com/reports/monthly-reports",
+      "retrieved_utc": "2026-12-10T21:13:35Z",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 80099,
+      "sha256": "211c92e506408aa1bba51f94c47be4c230735f91b5e1a912e9337a64a42f1fae"
+    },
+    "press-release.html": {
+      "url": "https://www.niftyindices.com/press-release",
+      "retrieved_utc": "2026-12-10T21:13:35Z",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 676665,
+      "sha256": "0e5f39958760ac6738421f8cbc5946a61e805692940477a34bf24fc93805d871"
+    },
+    "robots.txt": {
+      "url": "https://www.niftyindices.com/robots.txt",
+      "retrieved_utc": "2026-12-10T21:13:35Z",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "bytes": 276,
+      "sha256": "8946a400e4241ad655af2d988e677f4a161defbab7dee64c7d9bcffb22c30921"
+    },
+    "symbolchange.csv": {
+      "url": "https://nsearchives.nseindia.com/content/equities/symbolchange.csv",
+      "retrieved_utc": "2026-12-10T21:09:45Z",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 70542,
+      "sha256": "064c5d75cb08ed688998ed59a1843dbe38acd3de66d9d8b2524c2f559e93c61a"
+    }
+  },
+  "failed_downloads": [
+    {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs02032012.pdf",
+      "retrieved_utc": "2026-12-10T21:10:08Z",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "result": "not saved: server returned an HTML page instead of the PDF (broken link on the official listing)"
+    }
+  ]
+}

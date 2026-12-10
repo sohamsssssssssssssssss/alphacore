@@ -1,0 +1,1482 @@
+{
+ "note": "HEAD requests only (no body downloaded) unless stated. Retrieval window 2026-12-10 ~21:00-21:15 UTC; exact per-request times were not recorded for HEAD probes.",
+ "monthly_zip_pattern": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_data<Mon><YYYY>.zip",
+ "monthly_zip_probes": [
+  {
+   "month": "Jan2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Feb2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Mar2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Apr2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "May2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Jun2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Jul2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Aug2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Sep2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Oct2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Nov2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Dec2010",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Jan2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Feb2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Mar2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Apr2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "May2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Jun2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Jul2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Aug2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Sep2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Oct2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Nov2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Dec2011",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Jan2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Feb2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Mar2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Apr2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "May2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Jun2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Jul2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Aug2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Sep2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Oct2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Nov2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Dec2012",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Jan2013",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Feb2013",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Mar2013",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  },
+  {
+   "month": "Apr2013",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "59715",
+   "exists": true
+  },
+  {
+   "month": "May2013",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637110",
+   "exists": true
+  },
+  {
+   "month": "Jun2013",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637162",
+   "exists": true
+  },
+  {
+   "month": "Jul2013",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "636921",
+   "exists": true
+  },
+  {
+   "month": "Aug2013",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637024",
+   "exists": true
+  },
+  {
+   "month": "Sep2013",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "636774",
+   "exists": true
+  },
+  {
+   "month": "Oct2013",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "636744",
+   "exists": true
+  },
+  {
+   "month": "Nov2013",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637228",
+   "exists": true
+  },
+  {
+   "month": "Dec2013",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637064",
+   "exists": true
+  },
+  {
+   "month": "Jan2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "636800",
+   "exists": true
+  },
+  {
+   "month": "Feb2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "698857",
+   "exists": true
+  },
+  {
+   "month": "Mar2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654543",
+   "exists": true
+  },
+  {
+   "month": "Apr2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654564",
+   "exists": true
+  },
+  {
+   "month": "May2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654692",
+   "exists": true
+  },
+  {
+   "month": "Jun2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654657",
+   "exists": true
+  },
+  {
+   "month": "Jul2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654781",
+   "exists": true
+  },
+  {
+   "month": "Aug2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654798",
+   "exists": true
+  },
+  {
+   "month": "Sep2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654012",
+   "exists": true
+  },
+  {
+   "month": "Oct2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654167",
+   "exists": true
+  },
+  {
+   "month": "Nov2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654476",
+   "exists": true
+  },
+  {
+   "month": "Dec2014",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654378",
+   "exists": true
+  },
+  {
+   "month": "Jan2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654379",
+   "exists": true
+  },
+  {
+   "month": "Feb2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654689",
+   "exists": true
+  },
+  {
+   "month": "Mar2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654774",
+   "exists": true
+  },
+  {
+   "month": "Apr2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "654670",
+   "exists": true
+  },
+  {
+   "month": "May2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "653582",
+   "exists": true
+  },
+  {
+   "month": "Jun2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "774895",
+   "exists": true
+  },
+  {
+   "month": "Jul2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "774788",
+   "exists": true
+  },
+  {
+   "month": "Aug2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "774881",
+   "exists": true
+  },
+  {
+   "month": "Sep2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "774607",
+   "exists": true
+  },
+  {
+   "month": "Oct2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "774798",
+   "exists": true
+  },
+  {
+   "month": "Nov2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1942654",
+   "exists": true
+  },
+  {
+   "month": "Dec2015",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1942752",
+   "exists": true
+  },
+  {
+   "month": "Jan2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1942365",
+   "exists": true
+  },
+  {
+   "month": "Feb2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1942495",
+   "exists": true
+  },
+  {
+   "month": "Mar2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1942266",
+   "exists": true
+  },
+  {
+   "month": "Apr2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944178",
+   "exists": true
+  },
+  {
+   "month": "May2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944198",
+   "exists": true
+  },
+  {
+   "month": "Jun2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944232",
+   "exists": true
+  },
+  {
+   "month": "Jul2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944201",
+   "exists": true
+  },
+  {
+   "month": "Aug2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944208",
+   "exists": true
+  },
+  {
+   "month": "Sep2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944054",
+   "exists": true
+  },
+  {
+   "month": "Oct2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944182",
+   "exists": true
+  },
+  {
+   "month": "Nov2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944308",
+   "exists": true
+  },
+  {
+   "month": "Dec2016",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944257",
+   "exists": true
+  },
+  {
+   "month": "Jan2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944233",
+   "exists": true
+  },
+  {
+   "month": "Feb2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944463",
+   "exists": true
+  },
+  {
+   "month": "Mar2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944607",
+   "exists": true
+  },
+  {
+   "month": "Apr2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944549",
+   "exists": true
+  },
+  {
+   "month": "May2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944224",
+   "exists": true
+  },
+  {
+   "month": "Jun2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "1944534",
+   "exists": true
+  },
+  {
+   "month": "Jul2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2693636",
+   "exists": true
+  },
+  {
+   "month": "Aug2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2693707",
+   "exists": true
+  },
+  {
+   "month": "Sep2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2693561",
+   "exists": true
+  },
+  {
+   "month": "Oct2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2693737",
+   "exists": true
+  },
+  {
+   "month": "Nov2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2694151",
+   "exists": true
+  },
+  {
+   "month": "Dec2017",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2694409",
+   "exists": true
+  },
+  {
+   "month": "Jan2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2694161",
+   "exists": true
+  },
+  {
+   "month": "Feb2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2694649",
+   "exists": true
+  },
+  {
+   "month": "Mar2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2694245",
+   "exists": true
+  },
+  {
+   "month": "Apr2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2558172",
+   "exists": true
+  },
+  {
+   "month": "May2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2557849",
+   "exists": true
+  },
+  {
+   "month": "Jun2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2556227",
+   "exists": true
+  },
+  {
+   "month": "Jul2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "2498478",
+   "exists": true
+  },
+  {
+   "month": "Aug2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5339739",
+   "exists": true
+  },
+  {
+   "month": "Sep2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5342692",
+   "exists": true
+  },
+  {
+   "month": "Oct2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5342734",
+   "exists": true
+  },
+  {
+   "month": "Nov2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5342774",
+   "exists": true
+  },
+  {
+   "month": "Dec2018",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5342763",
+   "exists": true
+  },
+  {
+   "month": "Jan2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5342606",
+   "exists": true
+  },
+  {
+   "month": "Feb2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5342636",
+   "exists": true
+  },
+  {
+   "month": "Mar2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5342092",
+   "exists": true
+  },
+  {
+   "month": "Apr2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5341947",
+   "exists": true
+  },
+  {
+   "month": "May2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5341785",
+   "exists": true
+  },
+  {
+   "month": "Jun2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5341139",
+   "exists": true
+  },
+  {
+   "month": "Jul2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5341057",
+   "exists": true
+  },
+  {
+   "month": "Aug2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5341199",
+   "exists": true
+  },
+  {
+   "month": "Sep2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5342994",
+   "exists": true
+  },
+  {
+   "month": "Oct2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5343113",
+   "exists": true
+  },
+  {
+   "month": "Nov2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5344801",
+   "exists": true
+  },
+  {
+   "month": "Dec2019",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5218026",
+   "exists": true
+  },
+  {
+   "month": "Jan2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5344762",
+   "exists": true
+  },
+  {
+   "month": "Feb2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5344877",
+   "exists": true
+  },
+  {
+   "month": "Mar2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5343814",
+   "exists": true
+  },
+  {
+   "month": "Apr2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5344181",
+   "exists": true
+  },
+  {
+   "month": "May2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5343694",
+   "exists": true
+  },
+  {
+   "month": "Jun2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5343271",
+   "exists": true
+  },
+  {
+   "month": "Jul2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5343323",
+   "exists": true
+  },
+  {
+   "month": "Aug2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5343444",
+   "exists": true
+  },
+  {
+   "month": "Sep2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5343967",
+   "exists": true
+  },
+  {
+   "month": "Oct2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5343930",
+   "exists": true
+  },
+  {
+   "month": "Nov2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5344488",
+   "exists": true
+  },
+  {
+   "month": "Dec2020",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5344580",
+   "exists": true
+  },
+  {
+   "month": "Jan2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5344327",
+   "exists": true
+  },
+  {
+   "month": "Feb2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5344763",
+   "exists": true
+  },
+  {
+   "month": "Mar2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5346035",
+   "exists": true
+  },
+  {
+   "month": "Apr2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5346212",
+   "exists": true
+  },
+  {
+   "month": "May2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5346066",
+   "exists": true
+  },
+  {
+   "month": "Jun2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5346258",
+   "exists": true
+  },
+  {
+   "month": "Jul2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5346128",
+   "exists": true
+  },
+  {
+   "month": "Aug2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5346316",
+   "exists": true
+  },
+  {
+   "month": "Sep2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5347690",
+   "exists": true
+  },
+  {
+   "month": "Oct2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5347752",
+   "exists": true
+  },
+  {
+   "month": "Nov2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5347996",
+   "exists": true
+  },
+  {
+   "month": "Dec2021",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5475550",
+   "exists": true
+  },
+  {
+   "month": "Jan2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5475349",
+   "exists": true
+  },
+  {
+   "month": "Feb2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5475519",
+   "exists": true
+  },
+  {
+   "month": "Mar2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "5475885",
+   "exists": true
+  },
+  {
+   "month": "Apr2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "511994",
+   "exists": true
+  },
+  {
+   "month": "May2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "511971",
+   "exists": true
+  },
+  {
+   "month": "Jun2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "511969",
+   "exists": true
+  },
+  {
+   "month": "Jul2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "511991",
+   "exists": true
+  },
+  {
+   "month": "Aug2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637548",
+   "exists": true
+  },
+  {
+   "month": "Sep2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637504",
+   "exists": true
+  },
+  {
+   "month": "Oct2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637519",
+   "exists": true
+  },
+  {
+   "month": "Nov2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637556",
+   "exists": true
+  },
+  {
+   "month": "Dec2022",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637523",
+   "exists": true
+  },
+  {
+   "month": "Jan2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637515",
+   "exists": true
+  },
+  {
+   "month": "Feb2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637510",
+   "exists": true
+  },
+  {
+   "month": "Mar2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637470",
+   "exists": true
+  },
+  {
+   "month": "Apr2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637481",
+   "exists": true
+  },
+  {
+   "month": "May2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637445",
+   "exists": true
+  },
+  {
+   "month": "Jun2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637474",
+   "exists": true
+  },
+  {
+   "month": "Jul2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637530",
+   "exists": true
+  },
+  {
+   "month": "Aug2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637529",
+   "exists": true
+  },
+  {
+   "month": "Sep2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637432",
+   "exists": true
+  },
+  {
+   "month": "Oct2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637453",
+   "exists": true
+  },
+  {
+   "month": "Nov2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637443",
+   "exists": true
+  },
+  {
+   "month": "Dec2023",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637456",
+   "exists": true
+  },
+  {
+   "month": "Jan2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637442",
+   "exists": true
+  },
+  {
+   "month": "Feb2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637442",
+   "exists": true
+  },
+  {
+   "month": "Mar2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "637430",
+   "exists": true
+  },
+  {
+   "month": "Apr2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772005",
+   "exists": true
+  },
+  {
+   "month": "May2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "769119",
+   "exists": true
+  },
+  {
+   "month": "Jun2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "769186",
+   "exists": true
+  },
+  {
+   "month": "Jul2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772024",
+   "exists": true
+  },
+  {
+   "month": "Aug2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772047",
+   "exists": true
+  },
+  {
+   "month": "Sep2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772165",
+   "exists": true
+  },
+  {
+   "month": "Oct2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772216",
+   "exists": true
+  },
+  {
+   "month": "Nov2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772296",
+   "exists": true
+  },
+  {
+   "month": "Dec2024",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772186",
+   "exists": true
+  },
+  {
+   "month": "Jan2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772398",
+   "exists": true
+  },
+  {
+   "month": "Feb2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772238",
+   "exists": true
+  },
+  {
+   "month": "Mar2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772274",
+   "exists": true
+  },
+  {
+   "month": "Apr2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772381",
+   "exists": true
+  },
+  {
+   "month": "May2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772383",
+   "exists": true
+  },
+  {
+   "month": "Jun2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772229",
+   "exists": true
+  },
+  {
+   "month": "Jul2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772210",
+   "exists": true
+  },
+  {
+   "month": "Aug2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772234",
+   "exists": true
+  },
+  {
+   "month": "Sep2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772245",
+   "exists": true
+  },
+  {
+   "month": "Oct2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772394",
+   "exists": true
+  },
+  {
+   "month": "Nov2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772286",
+   "exists": true
+  },
+  {
+   "month": "Dec2025",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772605",
+   "exists": true
+  },
+  {
+   "month": "Jan2026",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772677",
+   "exists": true
+  },
+  {
+   "month": "Feb2026",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772536",
+   "exists": true
+  },
+  {
+   "month": "Mar2026",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772407",
+   "exists": true
+  },
+  {
+   "month": "Apr2026",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772838",
+   "exists": true
+  },
+  {
+   "month": "May2026",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "772790",
+   "exists": true
+  },
+  {
+   "month": "Jun2026",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "920352",
+   "exists": true
+  },
+  {
+   "month": "Jul2026",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "920299",
+   "exists": true
+  },
+  {
+   "month": "Aug2026",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "920221",
+   "exists": true
+  },
+  {
+   "month": "Sep2026",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "920154",
+   "exists": true
+  },
+  {
+   "month": "Oct2026",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "920200",
+   "exists": true
+  },
+  {
+   "month": "Nov2026",
+   "http_status": 200,
+   "content_type": "application/x-zip-compressed",
+   "content_length": "920248",
+   "exists": true
+  },
+  {
+   "month": "Dec2026",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_length": "-",
+   "exists": false
+  }
+ ],
+ "press_release_probes_feb_mar_2022": {
+  "pattern": "https://www.niftyindices.com/Press_Release/ind_prs<DDMMYYYY>.pdf",
+  "pdf_returned": [
+   "15022022",
+   "21022022",
+   "22022022",
+   "24022022"
+  ],
+  "html_returned_no_file": [
+   "14022022",
+   "16022022",
+   "17022022",
+   "18022022",
+   "19022022",
+   "20022022",
+   "23022022",
+   "25022022",
+   "26022022",
+   "27022022",
+   "28022022",
+   "01032022",
+   "02032022",
+   "04032022",
+   "07032022"
+  ],
+  "note": "Searching for the Nifty 500 semi-annual review notice effective 31 Mar 2022; the four PDFs found are the already-listed, unrelated releases."
+ },
+ "initial_get_probes_discarded": [
+  {
+   "url": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_dataMar2022.zip",
+   "plain_curl": "timeout after 30 s",
+   "with_ua": "200 zip 5475885 bytes (body discarded; re-fetched and saved)"
+  },
+  {
+   "url": "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",
+   "plain_curl": "timeout after 30 s",
+   "with_ua": "200 32711 bytes (body discarded; re-fetched and saved)"
+  },
+  {
+   "url": "https://niftyindices.com/Press_Release/ind_prs01022022.pdf",
+   "plain_curl": "recv timeout",
+   "with_ua": "200 pdf 171915 bytes (body discarded; not saved)"
+  }
+ ],
+ "nsearchives_without_ua": {
+  "url": "https://nsearchives.nseindia.com/content/equities/symbolchange.csv",
+  "result": "curl (92) HTTP/2 stream not closed cleanly, no response"
+ }
+}
