@@ -8,7 +8,8 @@ from dataclasses import dataclass
 from datetime import date
 from math import prod
 
-from .bhavcopy import valid_observation
+from .bhavcopy import SERIES, valid_observation
+from .identity import canonical
 
 ADV_SESSIONS, WINDOW_SESSIONS, ADV_MIN_INR = 63, 253, 10_000_000
 
@@ -79,3 +80,13 @@ def _window(rows, sessions, end, length):
     return window if all(r and valid_observation(r) for _, r in window) else None
 
 
+
+
+def raw_series(rows_by_day, symbol_changes):
+    """{latest symbol: {day: Row}} with no ISIN chain or factor: input to passes_raw_checks only."""
+    out = {}
+    for day, rows in rows_by_day.items():
+        for row in sorted(rows, key=lambda r: SERIES.index(r.series)):
+            if valid_observation(row):
+                out.setdefault(canonical(row.symbol, day, symbol_changes), {}).setdefault(day, row)
+    return out

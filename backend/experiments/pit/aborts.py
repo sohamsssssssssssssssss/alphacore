@@ -82,7 +82,9 @@ def gate(problems, scope):
     """Raise PitAbort for file-level or in-scope problems; otherwise return the out-of-scope ones."""
     stop, listed = [], []
     for p in problems:
-        (stop if p.reason in FILE_LEVEL or scope(p.symbol, p.on) else listed).append(p)
+        # fail closed: a problem nobody attributed to a security cannot be shown to be out of scope
+        unscoped = p.reason in FILE_LEVEL or p.symbol is None
+        (stop if unscoped or scope(p.symbol, p.on) else listed).append(p)
     if stop:
         raise PitAbort(stop, listed)
     return listed

@@ -9,6 +9,8 @@ from enum import Enum
 
 from .aborts import PitAbort, PitError, Problem, Reason
 from .bhavcopy import SERIES, valid_execution, valid_observation
+from .sessions import weekend_file_between
+from .views import Event
 
 SHARE_BASIS = ("split", "bonus", "capital_reduction")
 EXPORT_HEADER = ["SYMBOL", "COMPANY NAME", "SERIES", "PURPOSE", "FACE VALUE", "EX-DATE", "RECORD DATE",
@@ -132,7 +134,7 @@ def combine(actions, p, open_price=None):
     orders = [x.order for x in actions]
     if None in orders or len(set(orders)) != len(orders):
         raise _error(Reason.SAME_DAY_ORDER, "same-day events without a documented order", actions[0])
-    if dividends and any(x.kind.value in SHARE_BASIS for x in actions):
+    if dividends and any(x.kind in (Kind.SPLIT, Kind.BONUS) for x in actions):
         raise _error(Reason.AMBIGUOUS_RULE, "dividend among three or more events with a share change", actions[0])
     f_total = g_total = 1.0
     for x in sorted(actions, key=lambda x: x.order):
@@ -236,3 +238,76 @@ def check_action_coverage(years):
         raise PitAbort([Problem(Reason.ACTION_COVERAGE, f"no action export for {missing}")])
 
 
+
+
+@dataclass(frozen=True)
+class SecurityEvents:
+    events: list      # views.Event, dated by ex-date or delayed open
+    problems: list    # each carries symbol and date, for gate()
+    demergers: list   # A2 §3 demerger report rows
+    flagged: list     # days with a >40% gap that documented review cleared
+
+
+def security_events(symbol, rows, sessions, actions, file_days=(), reviews=None, held=lambda day: False):
+    """
+    Walk one security's sessions in order: resolve records, take P (adjusted by earlier events), find the
+    delayed open, compose same-day events and cross-check every day against PREVCLOSE.
+    rows: {session: Row}; actions: typed terms for this security only.
+    """
+    reviews, events, problems, demergers, flagged = reviews or {}, [], [], [], []
+
+    def record(exc, day):
+        problems.append(replace(exc.problem, symbol=symbol, on=day))
+
+    by_ex_date = {}
+    for a in actions:
+        by_ex_date.setdefault(a.ex_date, []).append(a)
+    for ex_date, group in list(by_ex_date.items()):
+        try:
+            by_ex_date[ex_date] = resolve_records(group)
+        except PitError as exc:
+            record(exc, ex_date)
+            del by_ex_date[ex_date]
+    for ex_date, group in by_ex_date.items():
+        if ex_date is None:  # undocumented: no date to place it on
+            problems.append(Problem(Reason.UNDOCUMENTED_EVENT, "action without an ex-date", symbol))
+        elif sessions[0] < ex_date < sessions[-1] and ex_date not in sessions:
+            problems.append(Problem(Reason.AMBIGUOUS_RULE, "ex-date is not a session", symbol, ex_date))
+
+    last = None  # (day, close) of the latest valid observation
+    for day in sessions:
+        row = rows.get(day)
+        observed = bool(row) and valid_observation(row)
+        if last:
+            p = last[1]
+            for e in events:
+                if last[0] < e.effective < day:
+                    p *= e.f
+            weekend = weekend_file_between(file_days, last[0], day)
+            try:
+                if day in by_ex_date:
+                    group, opening, effective = by_ex_date[day], None, day
+                    demerger = any(a.kind is Kind.DEMERGER for a in group)
+                    if demerger:
+                        effective, opening, delay = demerger_open(day, sessions, rows)
+                    f, g = combine(group, p, opening)
+                    events.append(Event(effective, f, g))
+                    if demerger:
+                        demergers.append({"symbol": symbol, "ex_date": day, "p": p, "open": opening, "f": f,
+                                          "open_date": effective, "delay_sessions": delay})
+                    if row:
+                        cross_check(row.prevclose, p, f, row.open, g if g != 1.0 else None, weekend)
+                elif row:
+                    cross_check(row.prevclose, p, None, row.open, None, weekend)
+                if observed and row.open > 0:
+                    today = 1.0
+                    for e in events:
+                        if e.effective == day:
+                            today *= e.f
+                    if missing_action_check(row.open, today, p, held(day), reviews.get(day)):
+                        flagged.append(day)
+            except PitError as exc:
+                record(exc, day)
+        if observed:
+            last = (day, row.close)
+    return SecurityEvents(events, problems, demergers, flagged)

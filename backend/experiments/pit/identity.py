@@ -111,17 +111,28 @@ def arm_securities(member_securities, excluded, observations, chains):
     return set(member_securities) - set(excluded) - omitted
 
 
+def security_for(symbol, on, observations, chains, changes):
+    """
+    The security trading as `symbol` (dated, or a later name of it) at the latest observation on or
+    before `on`. None if unmatched or if two securities qualify.
+    """
+    key = canonical(symbol, on, changes)
+    hits = [(day, chains.security_of[isin]) for day, s, isin in observations
+            if day <= on and canonical(s, day, changes) == key]
+    if not hits:
+        return None
+    latest = max(day for day, _ in hits)
+    found = {security for day, security in hits if day == latest}
+    return found.pop() if len(found) == 1 else None
+
+
 def members(symbols, as_of, observations, chains, changes):
-    """Map a list's symbols to securities through the latest observation on or before as_of."""
-    latest = {}
-    for day, symbol, isin in sorted(observations):
-        if day <= as_of:
-            latest[canonical(symbol, day, changes)] = chains.security_of[isin]
+    """Map a list's symbols to securities."""
     found, problems = set(), []
     for symbol in sorted(symbols):
-        security = latest.get(canonical(symbol, as_of, changes))
+        security = security_for(symbol, as_of, observations, chains, changes)
         if security is None:
-            problems.append(Problem(Reason.UNMATCHED_SYMBOL, "no bhavcopy row on or before list date", symbol, as_of))
+            problems.append(Problem(Reason.UNMATCHED_SYMBOL, "unmatched or ambiguous at list date", symbol, as_of))
         else:
             found.add(security)
     return found, problems

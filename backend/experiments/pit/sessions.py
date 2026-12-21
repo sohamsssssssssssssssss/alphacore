@@ -35,3 +35,8 @@ def check_coverage(closes, sessions, explained):
         raise PitAbort(low)
 
 
+
+
+def weekend_file_between(file_days, after, before):
+    """A weekend special-session file between two sessions (A2 does not say whether its close counts)."""
+    return any(after < d < before and d.weekday() >= 5 for d in file_days)
