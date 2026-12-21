@@ -29,10 +29,11 @@ WorkerThread::WorkerThread(std::int64_t min_price,
                            std::int64_t max_price,
                            std::int64_t tick_size,
                            MpscQueue<Trade, (1u << 20)>* out,
+                           std::atomic<std::uint64_t>* rejected,
                            std::int64_t price_band_center,
                            std::int64_t price_band_half_width)
     : running_(false), thread_(), in_queue_(), bid_book_(min_price, max_price, tick_size, false),
-      ask_book_(min_price, max_price, tick_size, false), pool_(), out_trades_(out)
+      ask_book_(min_price, max_price, tick_size, false), pool_(), out_trades_(out), rejected_(rejected)
 #ifdef ALPHACORE_FAULT_INJECT
       , price_band_center_(price_band_center), price_band_half_width_(price_band_half_width)
 #endif
@@ -150,6 +151,12 @@ void WorkerThread::handle_order(const Order& incoming) {
     }
 #endif
 
+    // A second live order with the same id would make remove() unlink the wrong one.
+    if (bid_book_.contains(incoming.order_id) || ask_book_.contains(incoming.order_id)) {
+        rejected_->fetch_add(1, std::memory_order_relaxed);
+        return;
+    }
+
     Order* live = pool_.acquire(incoming.order_id, incoming.price, incoming.qty, incoming.side,
                                 incoming.symbol_id, incoming.timestamp_ns,
                                 incoming.session_id, incoming.account_id);
@@ -254,7 +261,7 @@ MatchingEngine::MatchingEngine(std::size_t num_threads,
     const std::size_t threads = (num_threads == 0) ? 1 : num_threads;
     workers_.reserve(threads);
     for (std::size_t i = 0; i < threads; ++i) {
-        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &trades_out_, 500, price_band_));
+        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &trades_out_, &rejected_, 500, price_band_));
     }
 }
 

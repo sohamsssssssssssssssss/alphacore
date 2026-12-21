@@ -92,12 +92,15 @@ std::size_t FlatPriceMap::price_to_index(std::int64_t price) const {
     return unit_tick_ ? static_cast<std::size_t>(diff) : static_cast<std::size_t>(diff / tick_size_);
 }
 
-void FlatPriceMap::insert(std::int64_t price, Order* order) {
+bool FlatPriceMap::insert(std::int64_t price, Order* order) {
     if (order == nullptr) {
         throw std::invalid_argument("order must not be null");
     }
 
     const std::size_t idx = price_to_index(price);
+    if (contains(order->order_id)) {
+        return false;
+    }
 
     PriceLevel& level = levels_[idx];
     if (level_active_[idx] == 0) {
@@ -122,6 +125,7 @@ void FlatPriceMap::insert(std::int64_t price, Order* order) {
     if (best_ask_idx_.value == -1 || pidx < best_ask_idx_.value) {
         best_ask_idx_.value = pidx;
     }
+    return true;
 }
 
 bool FlatPriceMap::remove(std::int64_t price, std::uint64_t order_id) {

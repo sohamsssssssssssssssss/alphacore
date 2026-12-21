@@ -98,7 +98,11 @@ public:
     FlatPriceMap(const FlatPriceMap&) = delete;
     FlatPriceMap& operator=(const FlatPriceMap&) = delete;
 
-    void insert(std::int64_t price, Order* order);
+    // False (book unchanged) if order->order_id is already resting here.
+    bool insert(std::int64_t price, Order* order);
+    bool contains(std::uint64_t order_id) const {
+        return order_id < order_index_.size() && order_index_[order_id] != nullptr;
+    }
     bool remove(std::int64_t price, std::uint64_t order_id);
 
     PriceLevel* best_bid();

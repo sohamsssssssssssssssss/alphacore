@@ -23,6 +23,7 @@ class WorkerThread {
 public:
     WorkerThread(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size,
                  MpscQueue<Trade, (1u << 20)>* out,
+                 std::atomic<std::uint64_t>* rejected,
                  std::int64_t price_band_center = 0,
                  std::int64_t price_band_half_width = 0);
     ~WorkerThread();
@@ -58,6 +59,7 @@ private:
     FlatPriceMap ask_book_;
     Pool<Order, 100000> pool_;
     MpscQueue<Trade, (1u << 20)>* out_trades_;
+    std::atomic<std::uint64_t>* rejected_;
 
 #ifdef ALPHACORE_FAULT_INJECT
     std::int64_t price_band_center_;
@@ -81,7 +83,7 @@ public:
     void stop();
     // False means rejected and not queued: price outside [min_price, max_price) or off the tick grid.
     bool route(const Order& order);
-    // Orders rejected so far.
+    // Orders rejected so far, by route() or (duplicate live order id) by a worker.
     std::uint64_t rejected_orders() const { return rejected_.load(std::memory_order_relaxed); }
 
     bool pop_trade(Trade& trade);
