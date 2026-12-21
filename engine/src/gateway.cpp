@@ -48,11 +48,13 @@ namespace {
 
 struct ConnState {
     int fd;
+    std::uint64_t session;  // never reused, unlike fd
     std::string buffer;
 };
 
 struct OrderMeta {
     int fd;
+    std::uint64_t session;
     std::string cl_ord_id;
     Side side;
     std::uint32_t leaves_qty;
@@ -171,6 +173,7 @@ void Gateway::run() {
     std::unordered_map<int, ConnState> conns;
     std::unordered_map<std::uint64_t, OrderMeta> order_meta;
     std::uint64_t next_order_id = 1;
+    std::uint64_t next_session = 1;
 
     server_fd = ::socket(AF_INET, SOCK_STREAM, 0);
     if (server_fd < 0) {
@@ -229,7 +232,10 @@ void Gateway::run() {
                 const bool filled = it->second.leaves_qty == 0;
                 const std::string msg =
                     build_exec_report(it->second.cl_ord_id, it->second.side, tr.qty, tr.price, filled);
-                (void)::send(it->second.fd, msg.data(), msg.size(), 0);
+                const auto conn = conns.find(it->second.fd);
+                if (conn != conns.end() && conn->second.session == it->second.session) {
+                    (void)::send(it->second.fd, msg.data(), msg.size(), 0);
+                }
                 if (filled) {
                     order_meta.erase(it);
                 }
@@ -271,7 +277,7 @@ void Gateway::run() {
                         ::close(cfd);
                         continue;
                     }
-                    conns[cfd] = ConnState{cfd, ""};
+                    conns[cfd] = ConnState{cfd, next_session++, ""};
                 }
                 continue;
             }
@@ -320,7 +326,7 @@ void Gateway::run() {
                 }
 
                 const std::uint64_t oid = next_order_id++;
-                order_meta.emplace(oid, OrderMeta{fd, cl_ord_id, side, qty});
+                order_meta.emplace(oid, OrderMeta{fd, cit->second.session, cl_ord_id, side, qty});
                 engine_.route(Order(oid, price, qty, side, symbol_id));
             }
 
