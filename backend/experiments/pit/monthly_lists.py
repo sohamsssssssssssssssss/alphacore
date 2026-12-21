@@ -16,7 +16,8 @@ CSV_HEADER = ["Date", "Index Name", "Symbol", "Security Name", "Industry", "Clos
 COLUMNS = "Symbol Security Name Industry Close Price Index Mcap (Rs. Crores) Weightage (%)"
 TITLE = re.compile(r"^Constituents of (CNX|Nifty|NIFTY) 500$")
 DATE_LINE = re.compile(r"^[A-Z][a-z]+ \d{1,2}, \d{4}$")
-PDF_ROW = re.compile(r"^([A-Z0-9][A-Z0-9&\-]*)\s+\S.*\s\d[\d,]*\.\d+\s+\d*\.?\d+$")
+PDF_ROW = re.compile(r"^([A-Z0-9][A-Z0-9&\-]*)\s+(\S.*?)\s+\d[\d,]*\.\d+\s+\d*\.?\d+$")
+LTD = re.compile(r"^(.*\b(?:Ltd\b\.?|Limited\b))\s*(.*)$", re.IGNORECASE)
 INDEX_FILE = re.compile(r"(?:^|/)(?:cnx500|NIFTY_500)_[A-Z][a-z]{2}\d{4}\.(?:csv|pdf)$")
 
 
@@ -24,18 +25,45 @@ def _stop(reason, detail):
     return PitAbort([Problem(reason, detail)])
 
 
-def _build(as_of, symbols):
+def name_key(name):
+    """Case, punctuation and Ltd/Limited normalised (A3 §10)."""
+    plain = re.sub(r"[^a-z0-9]+", " ", re.sub(r"[.\u2019']", "", name.lower()))
+    return " ".join("limited" if word == "ltd" else word for word in plain.split())
+
+
+def split_names(rests):
+    """
+    (names, unsplit) from PDF 'Company Name INDUSTRY' text. A name ends at Ltd/Limited; other rows lose the
+    longest industry seen after Ltd in the same file. What still cannot be split is returned whole.
+    """
+    hits = [LTD.match(r) for r in rests]
+    industries = sorted({h.group(2) for h in hits if h and h.group(2)}, key=len, reverse=True)
+    names, unsplit = [], []
+    for rest, hit in zip(rests, hits):
+        industry = next((i for i in industries if rest.endswith(" " + i)), None)
+        if hit:
+            names.append(hit.group(1))
+        elif industry:
+            names.append(rest[:-len(industry)].rstrip())
+        else:
+            unsplit.append(rest)
+    return frozenset(names), frozenset(unsplit)
+
+
+def _build(as_of, symbols, names=frozenset(), unsplit=frozenset()):
     if len(symbols) != len(set(symbols)):
         raise _stop(Reason.LIST_SCHEMA, f"list {as_of}: repeated symbol")
     if not ROWS[0] <= len(symbols) <= ROWS[1]:
         raise _stop(Reason.LIST_ROW_COUNT, f"list {as_of}: {len(symbols)} rows")
-    return MonthlyList(as_of, frozenset(symbols))
+    return MonthlyList(as_of, frozenset(symbols), names, unsplit)
 
 
 @dataclass(frozen=True)
 class MonthlyList:
     as_of: date
     symbols: frozenset
+    names: frozenset = frozenset()
+    unsplit_names: frozenset = frozenset()  # PDF "name industry" text that could not be split
 
 
 @dataclass(frozen=True)
@@ -58,12 +86,12 @@ def parse_csv(text):
         as_of = datetime.strptime(dates.pop(), "%d-%m-%Y").date()
     except ValueError as exc:
         raise _stop(Reason.LIST_SCHEMA, f"CSV date: {exc}") from exc
-    return _build(as_of, [r[2].strip() for r in table[1:]])
+    return _build(as_of, [r[2].strip() for r in table[1:]], frozenset(r[3].strip() for r in table[1:]))
 
 
 def parse_pdf_lines(lines):
     """Every line must be a row or known boilerplate, so a garbled row cannot vanish inside 495-505."""
-    symbols, dates, titled, disclaimer = [], set(), False, False
+    symbols, rests, dates, titled, disclaimer = [], [], set(), False, False
     for raw in lines:
         line = raw.strip()
         row = PDF_ROW.match(line)
@@ -72,6 +100,7 @@ def parse_pdf_lines(lines):
                 raise _stop(Reason.LIST_SCHEMA, f"row after disclaimer: {line}")
         elif row:
             symbols.append(row.group(1))
+            rests.append(row.group(2))
         elif TITLE.match(line):
             titled = True
         elif DATE_LINE.match(line):
@@ -82,7 +111,7 @@ def parse_pdf_lines(lines):
             raise _stop(Reason.LIST_SCHEMA, f"unrecognised line: {line}")
     if not titled or len(dates) != 1:
         raise _stop(Reason.LIST_SCHEMA, f"title found: {titled}; date lines: {sorted(dates)}")
-    return _build(datetime.strptime(dates.pop(), "%B %d, %Y").date(), symbols)
+    return _build(datetime.strptime(dates.pop(), "%B %d, %Y").date(), symbols, *split_names(rests))
 
 
 def read_zip(path, year, month):

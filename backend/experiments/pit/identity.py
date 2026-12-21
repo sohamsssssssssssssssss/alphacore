@@ -65,6 +65,12 @@ def build_chains(observations, changes, links):
     documented = [k for k in links if k.source and k.kind in CAPITAL_EVENTS]
     continuing = [k for k in documented if k.continuing]
     successors_documented = {(k.old, k.new) for k in documented if not k.continuing}
+    predecessors = {}
+    for k in continuing:
+        predecessors.setdefault(k.new, set()).add(k.old)
+    # two predecessors, one successor: neither history carries over (A3 §9)
+    merged = {(k.old, k.new) for k in continuing if len(predecessors[k.new]) > 1}
+    successors_documented |= merged
     problems = []
     name_of = {}
     for day, symbol, isin in observations:
@@ -77,18 +83,17 @@ def build_chains(observations, changes, links):
             isin = parent[isin]
         return isin
 
-    for attr, other, reason, what in (
-            ("old", "new", Reason.MULTIPLE_SUCCESSORS, "two successors"),
-            ("new", "old", Reason.AMBIGUOUS_RULE, "two predecessors")):
-        seen = {}
-        for k in continuing:
-            seen.setdefault(getattr(k, attr), set()).add(getattr(k, other))
-        for isin, others in seen.items():
-            if len(others) > 1:
-                symbol, day = name_of.get(isin, (isin, None))
-                problems.append(Problem(reason, f"{isin} has {what}: {sorted(others)}", symbol, day))
+    successors = {}
+    for k in continuing:
+        successors.setdefault(k.old, set()).add(k.new)
+    for isin, others in successors.items():
+        if len(others) > 1:
+            symbol, day = name_of.get(isin, (isin, None))
+            problems.append(Problem(Reason.MULTIPLE_SUCCESSORS, f"{isin} has two successors: {sorted(others)}",
+                                    symbol, day))
     for k in sorted(continuing, key=lambda k: k.effective):
-        parent[find(k.new)] = find(k.old)
+        if (k.old, k.new) not in merged:
+            parent[find(k.new)] = find(k.old)
 
     last = {}
     for day, symbol, isin in observations:

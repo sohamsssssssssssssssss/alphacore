@@ -1,22 +1,26 @@
-"""Corporate-action factors and their checks (PIT Amendment 2 §3). f: price factor; g: share-basis factor."""
+"""Corporate-action factors and their checks (PIT Amendment 2 §3, Amendment 3). f: price; g: share basis."""
 from __future__ import annotations
 
 import csv
 import io
+from bisect import bisect_left
 from dataclasses import dataclass, replace
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from enum import Enum
+from itertools import combinations
 from math import prod
 
 from .aborts import PitAbort, PitError, Problem, Reason
 from .bhavcopy import SERIES, valid_execution, valid_observation
-from .sessions import weekend_file_between
+from .identity import canonical
+from .monthly_lists import name_key
 from .views import Event
 
 SHARE_BASIS = ("split", "bonus", "capital_reduction")
 EXPORT_HEADER = ["SYMBOL", "COMPANY NAME", "SERIES", "PURPOSE", "FACE VALUE", "EX-DATE", "RECORD DATE",
                  "BOOK CLOSURE START DATE", "BOOK CLOSURE END DATE"]
-COVERAGE_YEARS = range(2012, 2024)
+COVERAGE = (date(2012, 4, 1), date(2023, 3, 31))
+MOVED_DAYS = 60
 TOL = 0.005 + 1e-12
 
 
@@ -62,6 +66,39 @@ class Action:
     announced: date | None = None
     established_by: str | None = None  # "circular" or "bc"
     spos_circular: bool | None = None  # demerger report only
+    revises: date | None = None        # ex-date that a dated official revision replaces
+    separate_evidence: str | None = None  # official source showing a similar record is a separate event
+
+
+def _validate(x):
+    positive = (x.old_shares, x.new_shares, x.a, x.b, x.issue_price, x.face_value, x.amount, x.percent)
+    if any(v is not None and v <= 0 for v in positive) or (x.premium is not None and x.premium < 0):
+        raise _error(Reason.MISSING_TERMS, f"{x.kind.value}: non-positive term", x)
+    if not x.source or x.ex_date is None:
+        raise _error(Reason.UNDOCUMENTED_EVENT, f"{x.kind.value}: no source or ex-date", x)
+
+
+def _need(x, *values):
+    if any(v is None for v in values):
+        raise _error(Reason.MISSING_TERMS, f"{x.kind.value}: terms missing", x)
+
+
+def _cash(x):
+    """Rupees per share, or None if the terms do not give it."""
+    if x.amount is not None:
+        return x.amount
+    if x.percent is not None and x.face_value is not None:
+        return x.percent / 100 * x.face_value
+    return None
+
+
+def _dividend(x):
+    _validate(x)
+    if x.amount is None:
+        _need(x, x.percent, x.face_value, x.face_value_source)
+    elif not x.currency_stated:
+        _need(x, x.announcement)
+    return _cash(x)
 
 
 def factor(action, p, open_price=None):
@@ -69,14 +106,9 @@ def factor(action, p, open_price=None):
     x = action
 
     def need(*values):
-        if any(v is None for v in values):
-            raise _error(Reason.MISSING_TERMS, f"{x.kind.value}: terms missing", x)
+        _need(x, *values)
 
-    positive = (x.old_shares, x.new_shares, x.a, x.b, x.issue_price, x.face_value, x.amount, x.percent)
-    if any(v is not None and v <= 0 for v in positive) or (x.premium is not None and x.premium < 0):
-        raise _error(Reason.MISSING_TERMS, f"{x.kind.value}: non-positive term", x)
-    if not x.source or x.ex_date is None:
-        raise _error(Reason.UNDOCUMENTED_EVENT, f"{x.kind.value}: no source or ex-date", x)
+    _validate(x)
     if x.kind is Kind.SPLIT:
         need(x.old_shares, x.new_shares)
         f = x.old_shares / x.new_shares
@@ -97,12 +129,7 @@ def factor(action, p, open_price=None):
             price = x.face_value + x.premium
         f = 1.0 if price >= p else (x.b * p + x.a * price) / (x.a + x.b) / p
     elif x.kind is Kind.DIVIDEND:
-        amount = x.amount
-        if amount is None:
-            need(x.percent, x.face_value, x.face_value_source)
-            amount = x.percent / 100 * x.face_value
-        elif not x.currency_stated:
-            need(x.announcement)
+        amount = _dividend(x)
         if amount >= p:
             raise _error(Reason.DIVIDEND_GE_PRICE, f"dividend {amount} >= prior close {p}", x)
         f = 1 - amount / p
@@ -117,15 +144,33 @@ def factor(action, p, open_price=None):
     return f, (f if x.kind.value in SHARE_BASIS else 1.0)
 
 
+def _covered(x, p):
+    """g of an event whose price effect a demerger's OPEN/P already holds (A3 §4)."""
+    if x.kind.value in SHARE_BASIS or x.kind in (Kind.DISTRIBUTION_IN_KIND, Kind.UNCLASSIFIED) or x.partly_paid:
+        return factor(x, p)[1]  # unsupported kinds and missing share terms still abort
+    _validate(x)
+    return 1.0
+
+
 def combine(actions, p, open_price=None):
-    """All events of one security on one ex-date -> (f, g)."""
+    """All events of one security on one session -> (f, g)."""
     if len(actions) == 1:
         return factor(actions[0], p, open_price)
+    demergers = [x for x in actions if x.kind is Kind.DEMERGER]
+    if demergers:
+        f, _ = factor(demergers[0], p, open_price)
+        return f, prod(_covered(x, p) for x in actions if x is not demergers[0])
     dividends = [x for x in actions if x.kind is Kind.DIVIDEND]
     if len(dividends) > 1:
-        raise _error(Reason.AMBIGUOUS_RULE, "two cash dividends on one ex-date", actions[0])
-    if any(x.kind is Kind.DEMERGER for x in actions):
-        raise _error(Reason.AMBIGUOUS_RULE, "demerger with another event on one ex-date", actions[0])
+        if not all(x.component for x in dividends):
+            raise _error(Reason.MISSING_TERMS, "several dividends and one has no stated type", dividends[0])
+        for kind in {x.component for x in dividends}:
+            same = [x for x in dividends if x.component == kind]
+            if len({_cash(x) for x in same}) > 1 and not any(x.separate_evidence for x in same):
+                raise _error(Reason.UNRESOLVED_RECORDS, f"two {kind} dividends of different amounts", same[0])
+        if len(dividends) == len(actions):
+            total = sum(_dividend(x) for x in dividends)
+            return factor(replace(dividends[0], amount=total, percent=None, currency_stated=True), p)
     if dividends and len(actions) == 2:
         dividend, = dividends
         other, = [x for x in actions if x is not dividend]
@@ -139,8 +184,13 @@ def combine(actions, p, open_price=None):
     orders = [x.order for x in actions]
     if None in orders or len(set(orders)) != len(orders):
         raise _error(Reason.SAME_DAY_ORDER, "same-day events without a documented order", actions[0])
-    if dividends and any(x.kind in (Kind.SPLIT, Kind.BONUS) for x in actions):
-        raise _error(Reason.AMBIGUOUS_RULE, "dividend among three or more events with a share change", actions[0])
+    shares = [x.order for x in actions if x.kind in (Kind.SPLIT, Kind.BONUS)]
+    for d in dividends if shares else []:
+        if d.basis not in ("pre", "post") or not d.announcement:
+            raise _error(Reason.SAME_DAY_BASIS, "dividend share basis not announced", d)
+        if (d.order > min(shares)) if d.basis == "pre" else (d.order < max(shares)):
+            raise _error(Reason.SAME_DAY_ORDER, f"{d.basis}-event dividend ordered on the wrong side", d)
+    # applied one by one at the running price, adjacent dividends give 1 - (D1 + D2)/P
     f_total = g_total = 1.0
     for x in sorted(actions, key=lambda x: x.order):
         f, g = factor(x, p * f_total, open_price)
@@ -148,39 +198,108 @@ def combine(actions, p, open_price=None):
     return f_total, g_total
 
 
+def _terms(r):
+    """What a record says happens, without where or when it was said."""
+    out = replace(r, symbol="", source="", ex_date=None, announcement=None, announced=None, established_by=None,
+                  basis=None, order=None, revises=None, separate_evidence=None, spos_circular=None)
+    if r.kind in (Kind.SPLIT, Kind.REDUCTION) and r.old_shares and r.new_shares:
+        return replace(out, old_shares=round(r.old_shares / r.new_shares, 9), new_shares=1)
+    if r.kind in (Kind.BONUS, Kind.RIGHTS) and r.a and r.b:
+        out = replace(out, a=round(r.a / r.b, 9), b=1)
+        price = r.issue_price
+        if price is None and r.premium is not None and r.face_value is not None:
+            price = r.premium + r.face_value
+        if r.kind is Kind.RIGHTS and price is not None:
+            out = replace(out, issue_price=round(price, 9), premium=None, face_value=None, face_value_source=None)
+        return out
+    cash = _cash(r) if r.kind is Kind.DIVIDEND else None
+    if cash is None:
+        return out
+    return replace(out, amount=round(cash, 9), percent=None, face_value=None, face_value_source=None,
+                   currency_stated=True)
+
+
+def _dated(r):
+    return bool(r.announced and r.ex_date and r.announced < r.ex_date and r.established_by in ("circular", "bc"))
+
+
 def resolve_records(records):
-    """Duplicate or revised records: the latest dated circular/Bc record before the ex-date."""
+    """One security's records for one ex-date: duplicates once, else the latest dated circular/Bc record."""
     groups = {}
     for r in records:
-        groups.setdefault((r.symbol, r.ex_date, r.kind, r.component), []).append(r)
-
-    def terms(r):
-        return replace(r, source="", announced=None, established_by=None)
+        groups.setdefault((r.ex_date, r.kind, r.component), []).append(r)
 
     out = []
     for group in groups.values():
-        if len({terms(r) for r in group}) == 1:
-            out.append(group[0])
+        if len({_terms(r) for r in group}) == 1:
+            merged = {}
+            for name in ("basis", "order", "announcement", "separate_evidence", "revises"):
+                stated = {getattr(r, name) for r in group} - {None}
+                if len(stated) > 1 and name in ("basis", "order", "revises"):
+                    raise _error(Reason.UNRESOLVED_RECORDS, f"duplicate records disagree on {name}", group[0])
+                merged[name] = next((getattr(r, name) for r in group if getattr(r, name) is not None), None)
+            best = next((r for r in group if _dated(r)), group[0])
+            out.append(replace(best, currency_stated=any(r.currency_stated for r in group), **merged))
             continue
-        dated = [r for r in group if r.announced and r.ex_date and r.announced < r.ex_date
-                 and r.established_by in ("circular", "bc")]
+        dated = [r for r in group if _dated(r)]
         latest = [r for r in dated if r.announced == max(d.announced for d in dated)]
-        if not latest or len({terms(r) for r in latest}) > 1:
+        if not latest or len({_terms(r) for r in latest}) > 1:
             raise _error(Reason.UNRESOLVED_RECORDS, "conflicting records with no latest dated one", group[0])
         out.append(latest[0])
     return out
 
 
-def cross_check(prevclose, p, f, open_price, share_f=None, weekend_between=False):
-    """f: the documented factor for this date or None; share_f: the factor of a share-basis event."""
-    ratio = prevclose / p
-    if not (abs(ratio - 1) <= TOL or (f is not None and abs(ratio / f - 1) <= TOL)):
-        if weekend_between:
-            raise _error(Reason.AMBIGUOUS_RULE, "PREVCLOSE mismatch with a weekend session file in between")
+def moved_ex_dates(records):
+    """(kept, problems) for one security's records of one type on different ex-dates (A3 §11)."""
+    def same_type(a, b):  # an unstated dividend type cannot be told apart from any other
+        return a.kind is b.kind and (a.component == b.component or not a.component or not b.component)
+
+    dropped, clashes = set(), []
+    for new in records:
+        for old in records:
+            if old is new or not same_type(old, new) or new.revises != old.ex_date:
+                continue
+            if not (_dated(new) and new.announced < old.ex_date):
+                clashes.append((old, new, "revision not announced before both ex-dates"))
+            elif old.separate_evidence or new.separate_evidence:
+                clashes.append((old, new, "evidence both of a revision and of separate events"))
+            else:
+                dropped.add(id(old))
+    kept = [r for r in records if id(r) not in dropped]
+    for a, b in combinations(sorted(kept, key=lambda r: r.ex_date), 2):
+        if (same_type(a, b) and 0 < (b.ex_date - a.ex_date).days <= MOVED_DAYS
+                and replace(_terms(a), component="") == replace(_terms(b), component="")
+                and not (a.separate_evidence or b.separate_evidence)):
+            clashes.append((a, b, "same terms with no revision and no evidence of two events"))
+    problems = [Problem(Reason.MOVED_EX_DATE, f"{x.kind.value} on {a.ex_date} and {b.ex_date}: {why}",
+                        x.symbol, x.ex_date) for a, b, why in clashes for x in (a, b)]
+    return kept, list(dict.fromkeys(problems))
+
+
+def cross_check(prevclose, p, f, open_price, share_f=None, raw=None, weekend=None, weekend_after=1.0):
+    """
+    f: the documented factor for this date or None; share_f: the factor of a share-basis event.
+    raw: last raw close, if events since then make it differ from p. weekend: latest weekend-session close
+    after it; weekend_after: factors of events since that weekend. Returns the references PREVCLOSE matched.
+    """
+    def near(reference, by_factor=False):
+        ratio = prevclose / reference
+        return abs(ratio - 1) <= TOL or (by_factor and f is not None and abs(ratio / f - 1) <= TOL)
+
+    matched = ["adjusted"] if near(p, True) else []
+    if raw is not None and near(raw):
+        matched.append("raw")
+    if weekend is not None:
+        if near(weekend, True):
+            matched.append("weekend")
+        if weekend_after != 1.0 and near(weekend * weekend_after):
+            matched.append("weekend adjusted")
+    if not matched:
         raise _error(Reason.UNMATCHED_FACTOR if f is None else Reason.PREVCLOSE_MISMATCH,
-                     f"PREVCLOSE/P = {ratio:.6f}")
+                     f"PREVCLOSE/P = {prevclose / p:.6f}")
     if share_f is not None and (share_f <= 0.8 or share_f >= 1.25) and (open_price / p - 1) * (share_f - 1) <= 0:
         raise _error(Reason.DIRECTION, f"OPEN/P = {open_price / p:.6f} against factor {share_f:.6f}")
+    return matched
 
 
 def missing_action_check(open_price, f, p, held, review):
@@ -196,15 +315,13 @@ def missing_action_check(open_price, f, p, held, review):
 
 def demerger_open(ex_date, sessions, rows):
     """(date, open, delay in sessions) of the first valid open from the ex-date to 5 sessions after."""
-    if ex_date not in sessions:
-        raise _error(Reason.AMBIGUOUS_RULE, f"ex-date {ex_date} is not a session")
-    start = sessions.index(ex_date)
+    start = bisect_left(sessions, ex_date)  # a non-session ex-date moves to the next session
     for delay, day in enumerate(sessions[start:start + 6]):
         row = rows.get(day)
         if row and valid_execution(row):
             return day, row.open, delay
         if row and valid_observation(row):
-            raise _error(Reason.AMBIGUOUS_RULE, f"close without a valid open on {day}")
+            raise _error(Reason.NO_VALID_OPEN, f"close without a valid open on {day}")
     raise _error(Reason.NO_OPEN_WITHIN_5, f"no valid open within 5 sessions of {ex_date}")
 
 
@@ -219,30 +336,46 @@ def read_action_export(text):
             f = dict(zip(EXPORT_HEADER, cells))
             if f["SERIES"] not in SERIES or f["EX-DATE"] == "-":
                 continue
-            out.append({"symbol": f["SYMBOL"], "series": f["SERIES"], "purpose": f["PURPOSE"].strip(),
+            out.append({"symbol": f["SYMBOL"], "company": f["COMPANY NAME"], "series": f["SERIES"],
+                        "purpose": f["PURPOSE"].strip(),
                         "ex_date": datetime.strptime(f["EX-DATE"], "%d-%b-%Y").date()})
     except ValueError as exc:
         raise PitAbort([Problem(Reason.SCHEMA, f"corporate-action export: {exc}")]) from exc
     return out
 
 
-def map_action_rows(rows, security_of):
-    mapped, problems = [], []
+def map_action_rows(rows, security_of, lists, symbol_changes):
+    """
+    (mapped, problems, logged). lists: every monthly list and the frozen list, as MonthlyList. An unmatched
+    row aborts only if its symbol or company name is on one of them; the rest are logged (A3 §10).
+    """
+    symbols = {name for m in lists for s in m.symbols for name in (s, canonical(s, m.as_of, symbol_changes))}
+    names = {name_key(n) for m in lists for n in m.names}
+    unsplit = [name_key(n) for m in lists for n in m.unsplit_names]
+    mapped, problems, logged = [], [], []
     for r in rows:
         security = security_of(r["symbol"], r["ex_date"])
-        if security is None:
+        key = name_key(r["company"])
+        if security is not None:
+            mapped.append({**r, "security": security})
+        elif not COVERAGE[0] <= r["ex_date"] <= COVERAGE[1]:
+            logged.append(r)  # no price in the window can take its factor
+        elif ({r["symbol"], canonical(r["symbol"], r["ex_date"], symbol_changes)} & symbols
+              or key and (key in names or any(u.startswith(key + " ") for u in unsplit))):
             problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, r["purpose"], r["symbol"], r["ex_date"]))
         else:
-            mapped.append({**r, "security": security})
-    return mapped, problems
+            logged.append(r)
+    return mapped, problems, logged
 
 
-def check_action_coverage(years):
-    missing = sorted(set(COVERAGE_YEARS) - set(years))
-    if missing:
-        raise PitAbort([Problem(Reason.ACTION_COVERAGE, f"no action export for {missing}")])
-
-
+def check_action_coverage(spans):
+    """spans: (first, last) date each action export was requested for."""
+    need, end = COVERAGE
+    for first, last in sorted(spans):
+        if first <= need:
+            need = max(need, last + timedelta(days=1))
+    if need <= end:
+        raise PitAbort([Problem(Reason.ACTION_COVERAGE, f"no action export covering {need}")])
 
 
 @dataclass(frozen=True)
@@ -252,44 +385,52 @@ class SecurityEvents:
     demergers: list   # A2 §3 demerger report rows
     flagged: list     # days with a >40% gap that documented review cleared
     priors: list      # P and its age in sessions on every ex-date (A2 §3)
+    prevclose_matches: list  # which close PREVCLOSE matched, where there was more than one (A3 §§1-2)
 
 
-def security_events(symbol, rows, sessions, actions, file_days=(), reviews=None, held=lambda day: False):
+def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None, held=lambda day: False):
     """
     Walk one security's sessions in order: resolve records, take P (adjusted by earlier events), find the
     delayed open, compose same-day events and cross-check every day against PREVCLOSE.
-    rows: {session: Row}; actions: typed terms for this security only.
+    rows: {session: Row}; actions: typed terms for this security only; weekend: {date: Row} of weekend
+    special sessions, used for the PREVCLOSE check and nothing else.
     """
-    reviews, events, problems, demergers, flagged, priors = reviews or {}, [], [], [], [], []
-
-    skip = set()
+    weekend, reviews = weekend or {}, reviews or {}
+    events, problems, demergers, flagged, priors, matches = [], [], [], [], [], []
+    skip, share_at = set(), {}
 
     def record(exc, day):
         problems.append(replace(exc.problem, symbol=symbol, on=day))
 
-    def check(row, p, f, share_f, weekend, intervened):
-        try:
-            cross_check(row.prevclose, p, f, row.open, share_f, weekend)
-        except PitError as exc:
-            if not intervened or exc.problem.reason not in (Reason.UNMATCHED_FACTOR, Reason.PREVCLOSE_MISMATCH):
-                raise
-            # A2 §3 calls P both "the raw prior close" and adjusted by intervening factors
-            raise _error(Reason.AMBIGUOUS_RULE, "PREVCLOSE mismatch with an event since the last close") from exc
+    def check(row, p, f, share_f, day):
+        since = [d for d in weekend if last[0] < d < day and valid_observation(weekend[d])]
+        close = weekend[max(since)].close if since else None
+        after = prod(e.f for e in events if max(since) < e.effective < day) if since else 1.0
+        raw = last[1] if p != last[1] else None
+        matched = cross_check(row.prevclose, p, f, row.open, share_f, raw, close, after)
+        if raw is not None or since:
+            matches.append({"symbol": symbol, "day": day, "matched": matched})
 
-    by_ex_date = {}
+    # same-date records first, then moved ex-dates on the official dates, then non-sessions roll forward
+    dated = {}
     for a in actions:
-        by_ex_date.setdefault(a.ex_date, []).append(a)
-    for ex_date, group in list(by_ex_date.items()):
+        dated.setdefault(a.ex_date, []).append(a)
+    if dated.pop(None, None):  # undocumented: no date to place it on
+        problems.append(Problem(Reason.UNDOCUMENTED_EVENT, "action without an ex-date", symbol))
+    resolved = []
+    for ex_date, group in dated.items():
         try:
-            by_ex_date[ex_date] = resolve_records(group)
+            resolved += resolve_records(group)
         except PitError as exc:
             record(exc, ex_date)
-            del by_ex_date[ex_date]
-    for ex_date, group in by_ex_date.items():
-        if ex_date is None:  # undocumented: no date to place it on
-            problems.append(Problem(Reason.UNDOCUMENTED_EVENT, "action without an ex-date", symbol))
-        elif sessions[0] < ex_date < sessions[-1] and ex_date not in sessions:
-            problems.append(Problem(Reason.AMBIGUOUS_RULE, "ex-date is not a session", symbol, ex_date))
+    resolved, moved = moved_ex_dates(resolved)
+    problems += [replace(p, symbol=symbol) for p in moved]
+    by_ex_date = {}
+    for a in resolved:
+        day = a.ex_date
+        if sessions[0] < day <= sessions[-1]:
+            day = sessions[bisect_left(sessions, day)]
+        by_ex_date.setdefault(day, []).append(a)
 
     last = None  # (day, close, session index) of the latest valid observation
     for index, day in enumerate(sessions):
@@ -300,32 +441,36 @@ def security_events(symbol, rows, sessions, actions, file_days=(), reviews=None,
             for e in events:
                 if last[0] < e.effective < day:
                     p *= e.f
-            weekend = weekend_file_between(file_days, last[0], day)
-            intervened = p != last[1]
             today = prod(e.f for e in events if e.effective == day)  # a delayed demerger landing today
             try:
                 if day in by_ex_date and day not in skip:
                     group, opening, effective = by_ex_date[day], None, day
                     priors.append({"symbol": symbol, "ex_date": day, "p": p, "age_sessions": index - last[2]})
                     demerger = any(a.kind is Kind.DEMERGER for a in group)
+                    later = []
                     if demerger:
                         effective, opening, delay = demerger_open(day, sessions, rows)
-                        # OPEN/P would already contain any later action, so it must not be applied again
-                        for other in [d for d in by_ex_date if d and day < d <= effective]:
-                            problems.append(Problem(Reason.AMBIGUOUS_RULE,
-                                                    "another action before the delayed demerger open", symbol, other))
-                            skip.add(other)
+                        later = sorted(d for d in by_ex_date if day < d <= effective)
                     f, g = combine(group, p, opening)
+                    # OPEN/P already holds later actions' price effect; only their share basis is kept
+                    shares = [(d, prod(_covered(a, p) for a in by_ex_date[d])) for d in later]
+                    skip.update(later)
                     events.append(Event(effective, f, g))
+                    events += [Event(d, 1.0, share) for d, share in shares if share != 1.0]
+                    total = g * prod(share for _, share in shares)
+                    share_f = total if total != 1.0 else None
                     if demerger:
-                        circular = next(a.spos_circular for a in group if a.kind is Kind.DEMERGER)
+                        first = next(a for a in group if a.kind is Kind.DEMERGER)
+                        covered = [(a.kind.value, d) for d in [day, *later] for a in by_ex_date[d] if a is not first]
                         demergers.append({"symbol": symbol, "ex_date": day, "p": p, "open": opening, "f": f,
                                           "open_date": effective, "delay_sessions": delay,
-                                          "spos_circular": circular})
+                                          "spos_circular": first.spos_circular, "covered": covered})
+                    if effective != day:
+                        share_at[effective], share_f = share_f, None
                     if row:
-                        check(row, p, f, g if g != 1.0 else None, weekend, intervened)
+                        check(row, p, f, share_f, day)
                 elif row:
-                    check(row, p, today if today != 1.0 else None, None, weekend, intervened)
+                    check(row, p, today if today != 1.0 else None, share_at.get(day), day)
                 if observed and row.open > 0:
                     today = prod(e.f for e in events if e.effective == day)
                     if missing_action_check(row.open, today, p, held(day), reviews.get(day)):
@@ -334,4 +479,4 @@ def security_events(symbol, rows, sessions, actions, file_days=(), reviews=None,
                 record(exc, day)
         if observed:
             last = (day, row.close, index)
-    return SecurityEvents(events, problems, demergers, flagged, priors)
+    return SecurityEvents(events, problems, demergers, flagged, priors, matches)

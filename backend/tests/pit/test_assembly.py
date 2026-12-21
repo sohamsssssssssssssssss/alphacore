@@ -68,7 +68,7 @@ def test_delayed_demerger_takes_effect_on_the_open_and_is_reported():
     assert got.problems == [] and got.flagged == []
     assert [(e.effective, e.f, e.g) for e in got.events] == [(S[3], 0.7, 1.0)]
     assert got.demergers == [{"symbol": "AAA", "ex_date": S[1], "p": 500, "open": 350, "f": 0.7,
-                              "open_date": S[3], "delay_sessions": 2, "spos_circular": False}]
+                              "open_date": S[3], "delay_sessions": 2, "spos_circular": False, "covered": []}]
     assert vw.holding_after(70, got.events, S[0], S[2]) == 70  # unchanged until the open exists
 
 

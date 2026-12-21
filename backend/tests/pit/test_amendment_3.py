@@ -292,6 +292,12 @@ def test_other_unmatched_rows_are_logged_and_listed():
     assert (mapped, problems, logged) == ([], [], rows) and len(logged) == 3
 
 
+def test_names_match_after_case_punctuation_and_ltd():
+    # dots and apostrophes vanish, other punctuation is a space, Ltd = Limited
+    assert ml.name_key("A.B.C. Dr. Reddy's (India) Ltd.") == ml.name_key("ABC Dr Reddys India LIMITED")
+    assert ml.name_key("Bajaj-Auto Ltd") == ml.name_key("Bajaj Auto Limited")
+
+
 def test_export_keeps_the_company_name_and_lists_keep_names():
     text = ('"SYMBOL","COMPANY NAME","SERIES","PURPOSE","FACE VALUE","EX-DATE","RECORD DATE",'
             '"BOOK CLOSURE START DATE","BOOK CLOSURE END DATE"\n'
