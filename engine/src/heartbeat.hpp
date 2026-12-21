@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <functional>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <thread>
 
@@ -20,6 +21,8 @@ public:
     std::uint64_t max_seen() const;
     bool is_primary() const;
     bool is_current() const;  // primary and no newer epoch seen
+    // epoch() if is_current(), else nullopt, read under one lock.
+    std::optional<std::uint64_t> current_epoch() const;
 
     std::uint64_t promote();
     // Rule (e): a primary steps down on any epoch >= its own from another node.

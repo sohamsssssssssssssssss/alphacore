@@ -85,6 +85,14 @@ bool LeaderLease::is_current() const {
     return primary_ && epoch_ == max_seen_;
 }
 
+std::optional<std::uint64_t> LeaderLease::current_epoch() const {
+    std::lock_guard<std::mutex> lock(mu_);
+    if (primary_ && epoch_ == max_seen_) {
+        return epoch_;
+    }
+    return std::nullopt;
+}
+
 std::uint64_t LeaderLease::promote() {
     std::lock_guard<std::mutex> lock(mu_);
     std::uint64_t next = max_seen_ + 1;
