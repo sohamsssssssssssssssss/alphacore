@@ -24,6 +24,7 @@ public:
     // epoch() if is_current(), else nullopt, read under one lock.
     std::optional<std::uint64_t> current_epoch() const;
 
+    // Returns the new epoch, or 0 (and changes nothing) if it would wrap.
     std::uint64_t promote();
     // Rule (e): a primary steps down on any epoch >= its own from another node.
     bool should_step_down(std::uint64_t other_epoch) const;

@@ -100,6 +100,9 @@ std::uint64_t LeaderLease::promote() {
     if (next % 2 != node_id_) {
         ++next;
     }
+    if (next <= max_seen_) {
+        return 0;  // wrapped: no larger owned epoch exists
+    }
     epoch_ = next;
     max_seen_ = next;
     primary_ = true;
@@ -344,8 +347,7 @@ void HeartbeatMonitor::backup_loop() {
             }
         } else {
             ++misses;
-            if (misses >= 3 && !lease_.is_primary()) {
-                (void)lease_.promote();
+            if (misses >= 3 && !lease_.is_primary() && lease_.promote() != 0) {
                 promoted_.store(true, std::memory_order_release);
                 if (promote_cb_) {
                     promote_cb_();
