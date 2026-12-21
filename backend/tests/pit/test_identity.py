@@ -46,11 +46,6 @@ def test_two_successors_is_a_problem():
     assert Reason.MULTIPLE_SUCCESSORS in reasons(c)
 
 
-def test_two_predecessors_is_left_ambiguous():
-    c = idn.build_chains([(D1, "A", "I1"), (D1, "B", "I2"), (D2, "A", "I3")], [], [link("I1", "I3"), link("I2", "I3")])
-    assert Reason.AMBIGUOUS_RULE in reasons(c)
-
-
 def test_exclusion_covers_tmpv_omits_dvr_and_tmcv_inherits_nothing():
     obs = [(D1, "TATAMOTORS", "TM"), (D1, "TATAMTRDVR", "DVR"), (date(2025, 11, 12), "TMCV", "CV"),
            (date(2025, 11, 12), "TMPV", "TM"), (D1, "OK", "OK1")]

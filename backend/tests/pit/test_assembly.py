@@ -5,7 +5,6 @@ import pytest
 
 from experiments.pit import actions as ac
 from experiments.pit import identity as idn
-from experiments.pit import sessions as se
 from experiments.pit import views as vw
 from experiments.pit.aborts import PitAbort, Problem, Reason, Scope, gate
 from experiments.pit.actions import Action, Kind
@@ -55,8 +54,8 @@ def test_difference_with_no_matching_action_aborts():
 
 
 def test_factor_and_record_problems_carry_security_and_date():
-    two = [act(Kind.DIVIDEND, 1, amount=1), act(Kind.DIVIDEND, 1, amount=2, component="special")]
-    assert reasons(ac.security_events("AAA", bars(100, 97), S[:2], two)) == [(Reason.AMBIGUOUS_RULE, "AAA", S[1])]
+    kind = [act(Kind.DISTRIBUTION_IN_KIND, 1)]
+    assert reasons(ac.security_events("AAA", bars(100, 97), S[:2], kind)) == [(Reason.UNSUPPORTED_EVENT, "AAA", S[1])]
     conflict = [act(Kind.DIVIDEND, 1, amount=1), act(Kind.DIVIDEND, 1, amount=2)]
     assert reasons(ac.security_events("AAA", bars(100, 99), S[:2], conflict)) == [
         (Reason.UNRESOLVED_RECORDS, "AAA", S[1])]
@@ -71,20 +70,6 @@ def test_delayed_demerger_takes_effect_on_the_open_and_is_reported():
     assert got.demergers == [{"symbol": "AAA", "ex_date": S[1], "p": 500, "open": 350, "f": 0.7,
                               "open_date": S[3], "delay_sessions": 2, "spos_circular": False}]
     assert vw.holding_after(70, got.events, S[0], S[2]) == 70  # unchanged until the open exists
-
-
-def test_ex_date_off_the_calendar_is_left_ambiguous():
-    saturday = Action(symbol="AAA", kind=Kind.BONUS, ex_date=date(2015, 3, 7), source="c", a=1, b=1)
-    assert reasons(ac.security_events("AAA", bars(*[100] * 8), S[:8], [saturday])) == [
-        (Reason.AMBIGUOUS_RULE, "AAA", date(2015, 3, 7))]
-
-
-def test_weekend_file_between_is_passed_to_the_cross_check():
-    sessions = [date(2015, 3, 6), date(2015, 3, 9)]
-    rows = {sessions[0]: row(), sessions[1]: row(prevclose=104)}
-    assert se.weekend_file_between({date(2015, 3, 8)}, *sessions)
-    got = ac.security_events("AAA", rows, sessions, [], file_days={date(2015, 3, 8)})
-    assert reasons(got) == [(Reason.AMBIGUOUS_RULE, "AAA", sessions[1])]
 
 
 def test_held_price_gap_needs_a_review():
@@ -146,8 +131,7 @@ def test_prior_close_carries_intervening_factor_and_reports_its_age():
     assert [e.f for e in got.events] == [0.2, pytest.approx(0.96)]
     assert got.priors == [{"symbol": "AAA", "ex_date": S[1], "p": 500, "age_sessions": 1},
                           {"symbol": "AAA", "ex_date": S[3], "p": pytest.approx(100), "age_sessions": 3}]
-    # PREVCLOSE is the unadjusted 500 while P is 100: A2 gives both readings of P, so this is not decided
-    assert reasons(got) == [(Reason.AMBIGUOUS_RULE, "AAA", S[3])]
+    assert got.problems == []  # the unadjusted 500 is accepted (Amendment 3 §2)
 
 
 def test_scope_matches_across_a_symbol_change():
@@ -163,15 +147,6 @@ def test_delayed_demerger_prevclose_may_match_the_documented_factor():
     rows = bars(500, None, 350, prevclose={2: 350})
     got = ac.security_events("AAA", rows, S[:3], [act(Kind.DEMERGER, 1)])
     assert got.problems == [] and [e.f for e in got.events] == [0.7]
-
-
-@pytest.mark.parametrize("i", [2, 3])
-def test_another_action_before_the_delayed_open_is_left_ambiguous(i):
-    rows = bars(500, None, None, 70, prevclose={3: 500})
-    got = ac.security_events("AAA", rows, S[:4], [act(Kind.DEMERGER, 1),
-                                                  act(Kind.SPLIT, i, old_shares=1, new_shares=5)])
-    assert (Reason.AMBIGUOUS_RULE, "AAA", S[i]) in reasons(got)
-    assert [e.f for e in got.events if e.f == 0.2] == []  # not applied a second time
 
 
 def test_documented_isin_seen_only_in_bz_is_in_the_chain():

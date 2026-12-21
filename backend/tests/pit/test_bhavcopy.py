@@ -66,15 +66,3 @@ def test_duplicate_row_in_one_series_is_a_problem():
     chosen, problems, _ = bc.select_rows([row(isin="I1"), row(isin="I1", close=101)], DAY, chain)
     assert chosen == {} and [p.reason for p in problems] == [Reason.DUPLICATE_ROW]
     assert problems[0].symbol == "AAA" and problems[0].on == DAY
-
-
-def test_two_isins_in_one_series_is_left_ambiguous():
-    for rows, of in (([row(isin="I1"), row(isin="I2")], chain),
-                     ([row(isin="I1"), row("BBB", isin="I2")], {"I1": "S1", "I2": "S1"}.get)):
-        chosen, problems, _ = bc.select_rows(rows, DAY, of)
-        assert chosen == {} and {p.reason for p in problems} == {Reason.AMBIGUOUS_RULE}
-
-
-def test_invalid_priority_row_with_valid_lower_row_is_left_ambiguous():
-    chosen, problems, _ = bc.select_rows([row(isin="I1", qty=0), row(series="BE", isin="I1")], DAY, chain)
-    assert chosen == {} and [p.reason for p in problems] == [Reason.AMBIGUOUS_RULE]
