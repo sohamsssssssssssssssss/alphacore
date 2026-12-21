@@ -125,19 +125,53 @@ bool symbols_do_not_cross() {
     CHECK(books[1].symbol_id == 8 && books[1].asks.levels.size() == 1 && books[1].bids.levels.empty());
     return true;
 }
-// Gateway symbol ids are hashes, so a worker can see many of them; the number of books is capped.
-bool many_symbols() {
-    auto engine = std::make_unique<MatchingEngine>(1, 1, 10'001, 1);  // small range: cheap under sanitizers
+// --- review 3: the symbol cap must not lock out new symbols ---
+// Gateway symbol ids are hashes, so a worker can see many of them. Small range: cheap under sanitizers.
+template <class Engine = MatchingEngine>
+std::unique_ptr<Engine> make_capped_engine(std::size_t cap) {
+    std::unique_ptr<Engine> engine;
+    if constexpr (std::is_constructible_v<Engine, std::size_t, std::int64_t, std::int64_t, std::int64_t,
+                                          std::int64_t, std::size_t>) {
+        engine = std::make_unique<Engine>(1, 1, 10'001, 1, 0, cap);
+    } else {
+        engine = std::make_unique<Engine>(1, 1, 10'001, 1);
+    }
+    engine->start();
+    return engine;
+}
+bool default_cap_covers_many_symbols() {
+    auto engine = std::make_unique<MatchingEngine>(1, 1, 10'001, 1);
     engine->start();
     std::uint64_t id = 0;
-    for (std::uint32_t s = 0; s < 1024; ++s) {
+    for (std::uint32_t s = 0; s < 1100; ++s) route_accepted(*engine, Order(++id, 100, 1, Side::BID, s));
+    route_accepted(*engine, Order(++id, 100, 1, Side::BID, 5000));
+    route_accepted(*engine, Order(++id, 100, 1, Side::ASK, 5000));
+    CHECK(stop_and_drain(*engine).size() == 1);
+    CHECK(engine->rejected_orders() == 0);
+    return true;
+}
+bool empty_books_are_evicted_at_the_cap() {
+    auto engine = make_capped_engine(1024);
+    std::uint64_t id = 0;
+    for (std::uint32_t s = 0; s < 1200; ++s) {  // every book ends empty
         route_accepted(*engine, Order(++id, 5'000, 1, Side::BID, s * 2654435761u));
         route_accepted(*engine, Order(++id, 5'000, 1, Side::ASK, s * 2654435761u));
     }
-    route_accepted(*engine, Order(++id, 5'000, 1, Side::BID, 12345));  // the 1025th symbol
-    const auto trades = stop_and_drain(*engine);
-    CHECK(trades.size() == 1024);
+    CHECK(stop_and_drain(*engine).size() == 1200);
+    CHECK(engine->rejected_orders() == 0);
+    CHECK(engine->snapshot_all().size() <= 1024);
+    return true;
+}
+// Known limit: books holding orders are never evicted, so they can fill the cap.
+bool resting_books_are_never_evicted() {
+    auto engine = make_capped_engine(1024);
+    std::uint64_t id = 0;
+    for (std::uint32_t s = 0; s < 1024; ++s) route_accepted(*engine, Order(++id, 100, 1, Side::BID, s));
+    route_accepted(*engine, Order(++id, 100, 1, Side::BID, 5000));  // rejected if the cap is 1024
+    route_accepted(*engine, Order(++id, 100, 1, Side::ASK, 0));     // existing symbols still trade
+    CHECK(stop_and_drain(*engine).size() == 1);
     CHECK(engine->rejected_orders() == 1);
+    CHECK(engine->snapshot_all().size() == 1024);
     return true;
 }
 
@@ -308,7 +342,9 @@ const Case kCases[] = {
     {"map_duplicate_id", map_duplicate_id, 20},
     {"filled_id_can_be_reused", filled_id_can_be_reused, 20},
     {"symbols_do_not_cross", symbols_do_not_cross, 20},
-    {"many_symbols", many_symbols, 120},
+    {"default_cap_covers_many_symbols", default_cap_covers_many_symbols, 120},
+    {"empty_books_are_evicted_at_the_cap", empty_books_are_evicted_at_the_cap, 120},
+    {"resting_books_are_never_evicted", resting_books_are_never_evicted, 120},
     {"snapshot_while_matching", snapshot_while_matching, 120},
     {"snapshot_with_full_trade_queue", snapshot_with_full_trade_queue, 120},
     {"stop_with_full_trade_queue", stop_with_full_trade_queue, 60},
