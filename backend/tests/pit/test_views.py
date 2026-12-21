@@ -22,12 +22,6 @@ def test_total_return_applies_factors_to_opens_and_closes_and_keeps_as_traded():
     assert rows[S[0]].close == 500 and rows[S[0]].open == 500
 
 
-def test_prior_close_adjusted_for_intervening_events_with_age():
-    rows = {S[0]: row(close=500)}
-    assert vw.prior_close(rows, [], S, S[1]) == (500, 1)
-    assert vw.prior_close(rows, [Event(S[2], 0.2, 0.2)], S, S[4]) == (pytest.approx(100), 4)
-
-
 def test_inr_adv_is_as_traded_and_needs_all_63_sessions():
     rows = series(100, 1000)
     assert vw.inr_adv(rows, S, S[100]) == 100_000

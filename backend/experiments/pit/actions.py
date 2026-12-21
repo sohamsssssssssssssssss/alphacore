@@ -246,6 +246,7 @@ class SecurityEvents:
     problems: list    # each carries symbol and date, for gate()
     demergers: list   # A2 §3 demerger report rows
     flagged: list     # days with a >40% gap that documented review cleared
+    priors: list      # P and its age in sessions on every ex-date (A2 §3)
 
 
 def security_events(symbol, rows, sessions, actions, file_days=(), reviews=None, held=lambda day: False):
@@ -254,7 +255,7 @@ def security_events(symbol, rows, sessions, actions, file_days=(), reviews=None,
     delayed open, compose same-day events and cross-check every day against PREVCLOSE.
     rows: {session: Row}; actions: typed terms for this security only.
     """
-    reviews, events, problems, demergers, flagged = reviews or {}, [], [], [], []
+    reviews, events, problems, demergers, flagged, priors = reviews or {}, [], [], [], [], []
 
     def record(exc, day):
         problems.append(replace(exc.problem, symbol=symbol, on=day))
@@ -274,8 +275,8 @@ def security_events(symbol, rows, sessions, actions, file_days=(), reviews=None,
         elif sessions[0] < ex_date < sessions[-1] and ex_date not in sessions:
             problems.append(Problem(Reason.AMBIGUOUS_RULE, "ex-date is not a session", symbol, ex_date))
 
-    last = None  # (day, close) of the latest valid observation
-    for day in sessions:
+    last = None  # (day, close, session index) of the latest valid observation
+    for index, day in enumerate(sessions):
         row = rows.get(day)
         observed = bool(row) and valid_observation(row)
         if last:
@@ -287,6 +288,7 @@ def security_events(symbol, rows, sessions, actions, file_days=(), reviews=None,
             try:
                 if day in by_ex_date:
                     group, opening, effective = by_ex_date[day], None, day
+                    priors.append({"symbol": symbol, "ex_date": day, "p": p, "age_sessions": index - last[2]})
                     demerger = any(a.kind is Kind.DEMERGER for a in group)
                     if demerger:
                         effective, opening, delay = demerger_open(day, sessions, rows)
@@ -309,5 +311,5 @@ def security_events(symbol, rows, sessions, actions, file_days=(), reviews=None,
             except PitError as exc:
                 record(exc, day)
         if observed:
-            last = (day, row.close)
-    return SecurityEvents(events, problems, demergers, flagged)
+            last = (day, row.close, index)
+    return SecurityEvents(events, problems, demergers, flagged, priors)

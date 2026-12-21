@@ -33,15 +33,6 @@ def total_return(rows, events, as_of):
     return closes, opens
 
 
-def prior_close(rows, events, sessions, ex_date):
-    """(P, age in sessions): last valid close before ex_date, adjusted by events in between. None if none."""
-    for age, day in enumerate(reversed([s for s in sessions if s < ex_date]), start=1):
-        row = rows.get(day)
-        if row and valid_observation(row):
-            return row.close * prod(e.f for e in events if day < e.effective < ex_date), age
-    return None
-
-
 def holding_after(shares, events, after, through):
     return shares / prod(e.f for e in events if after < e.effective <= through)
 
