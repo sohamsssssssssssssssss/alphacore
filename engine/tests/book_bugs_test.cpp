@@ -194,6 +194,23 @@ bool stop_with_full_trade_queue() {
     return true;
 }
 
+// --- bug 6: level total above 32 bits ---
+bool snapshot_total_above_32_bits() {
+    auto engine = make_engine();
+    engine->route(Order(1, 100, 3'000'000'000u, Side::BID, 7));
+    engine->route(Order(2, 100, 3'000'000'000u, Side::BID, 7));
+    engine->route(Order(3, 200, 3'000'000'000u, Side::ASK, 7));
+    engine->route(Order(4, 200, 3'000'000'000u, Side::ASK, 7));
+    engine->stop();
+    const auto books = engine->snapshot_all();
+    for (const BookSideSnapshot* side : {&books.at(0).bids, &books.at(0).asks}) {
+        const auto total = static_cast<std::uint64_t>(side->levels.at(0).total_qty);
+        std::printf("  level total %llu, expected 6000000000\n", static_cast<unsigned long long>(total));
+        CHECK(total == 6'000'000'000ull);
+    }
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*fn)();
@@ -213,6 +230,7 @@ const Case kCases[] = {
     {"snapshot_while_matching", snapshot_while_matching, 120},
     {"snapshot_with_full_trade_queue", snapshot_with_full_trade_queue, 120},
     {"stop_with_full_trade_queue", stop_with_full_trade_queue, 60},
+    {"snapshot_total_above_32_bits", snapshot_total_above_32_bits, 20},
 };
 
 }  // namespace
