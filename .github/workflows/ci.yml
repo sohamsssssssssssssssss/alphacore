@@ -124,6 +124,16 @@ jobs:
           cd engine/build
           ./ha_chaos_test
 
+      - name: Run replication bug tests (Release and TSan)
+        env:
+          TSAN_OPTIONS: halt_on_error=1
+        run: |
+          cd engine
+          cmake --build build -j$(nproc) --target replication_bugs_test
+          ./build/replication_bugs_test
+          cmake --build build_tsan -j$(nproc) --target replication_bugs_test
+          ./build_tsan/replication_bugs_test
+
       - name: Run deterministic replay test
         run: |
           cd engine/build
