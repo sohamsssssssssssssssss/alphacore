@@ -320,6 +320,44 @@ bool journal_write_fails() {
     return ok;
 }
 
+// ── Bug 5: promotion must not wrap the epoch ─────────────────────────
+
+// promote() returns 0 when no larger owned epoch exists, and changes nothing.
+bool refused_at(std::uint32_t node, std::uint64_t max_seen) {
+    LeaderLease l(node);
+    l.accept(max_seen);
+    const std::uint64_t got = l.promote();
+    std::printf("  node %u, max_seen MAX-%llu: promote() = %llu, max_seen after = %llu\n", node,
+                static_cast<unsigned long long>(UINT64_MAX - max_seen),
+                static_cast<unsigned long long>(got), static_cast<unsigned long long>(l.max_seen()));
+    return got == 0 && !l.is_primary() && l.max_seen() == max_seen && l.epoch() == 0;
+}
+
+bool promote_at_max_epoch() {
+    bool ok = check("node 0 refuses at MAX", refused_at(0, UINT64_MAX));
+    ok &= check("node 1 refuses at MAX", refused_at(1, UINT64_MAX));
+    ok &= check("node 0 refuses at MAX-1 (parity bump would wrap)", refused_at(0, UINT64_MAX - 1));
+    LeaderLease last(1);
+    last.accept(UINT64_MAX - 1);
+    ok &= check("node 1 may still take MAX from MAX-1",
+                last.promote() == UINT64_MAX && last.is_current());
+    return ok;
+}
+
+bool monitor_at_max_epoch() {
+    LeaderLease b(1);
+    b.accept(UINT64_MAX);
+    std::atomic<bool> called{false};
+    HeartbeatMonitor hb(b);
+    hb.set_promote_callback([&] { called = true; });
+    bool ok = check("heartbeat backup started", hb.start_backup(19851));
+    std::this_thread::sleep_for(std::chrono::milliseconds(800));  // well past 3 misses
+    ok &= check("monitor does not report a promotion", !hb.promoted() && !b.is_primary());
+    ok &= check("promote callback not called", !called.load());
+    hb.stop();
+    return ok;
+}
+
 struct Case {
     const char* name;
     bool (*fn)();
@@ -366,6 +404,8 @@ int main(int argc, char** argv) {
         {"journal_open_fails", journal_open_fails, 0},
         {"journal_flush_fails", journal_flush_fails, 0},
         {"journal_write_fails", journal_write_fails, 0},
+        {"promote_at_max_epoch", promote_at_max_epoch, 0},
+        {"monitor_at_max_epoch", monitor_at_max_epoch, 0},
     };
     bool ok = true;
     for (const Case& c : cases) {
