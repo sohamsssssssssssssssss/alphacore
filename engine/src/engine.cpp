@@ -33,9 +33,10 @@ WorkerThread::WorkerThread(std::int64_t min_price,
                            std::atomic<std::uint64_t>* rejected,
                            TradeOverflow* overflow,
                            std::int64_t price_band_center,
-                           std::int64_t price_band_half_width)
+                           std::int64_t price_band_half_width,
+                           std::size_t max_books)
     : running_(false), thread_(), in_queue_(), min_price_(min_price), max_price_(max_price), tick_size_(tick_size),
-      pool_(), out_trades_(out), rejected_(rejected), overflow_(overflow)
+      max_books_(max_books), pool_(), out_trades_(out), rejected_(rejected), overflow_(overflow)
 #ifdef ALPHACORE_FAULT_INJECT
       , price_band_center_(price_band_center), price_band_half_width_(price_band_half_width)
 #endif
@@ -167,17 +168,39 @@ void WorkerThread::handle_order(const Order& incoming) {
         return;
     }
 
-    auto it = books_.find(incoming.symbol_id);
-    if (it == books_.end()) {
-        if (books_.size() >= kMaxBooks) {
-            rejected_->fetch_add(1, std::memory_order_relaxed);
-            return;
-        }
-        it = books_.emplace(incoming.symbol_id,
-                            std::make_unique<Book>(min_price_, max_price_, tick_size_, &order_index_)).first;
+    Book* book = find_or_create_book(incoming.symbol_id);
+    if (book == nullptr) {
+        rejected_->fetch_add(1, std::memory_order_relaxed);
+        return;
     }
-    Book& book = *it->second;
+    place_order(*book, incoming);
+    if (book->bids.empty() && book->asks.empty()) {
+        empty_books_.insert(incoming.symbol_id);
+    } else if (!empty_books_.empty()) {
+        empty_books_.erase(incoming.symbol_id);
+    }
+}
 
+WorkerThread::Book* WorkerThread::find_or_create_book(std::uint32_t symbol_id) {
+    const auto it = books_.find(symbol_id);
+    if (it != books_.end()) {
+        return it->second.get();
+    }
+    if (books_.size() < max_books_) {
+        return books_.emplace(symbol_id, std::make_unique<Book>(min_price_, max_price_, tick_size_, &order_index_))
+            .first->second.get();
+    }
+    if (empty_books_.empty()) {
+        return nullptr;
+    }
+    // Re-key an empty book instead of freeing it: nothing to allocate or zero.
+    auto node = books_.extract(*empty_books_.begin());
+    empty_books_.erase(empty_books_.begin());
+    node.key() = symbol_id;
+    return books_.insert(std::move(node)).position->second.get();
+}
+
+void WorkerThread::place_order(Book& book, const Order& incoming) {
 #ifdef ALPHACORE_FAULT_INJECT
     // Run real safety checks. If any check fails, the order is silently dropped
     // (in a real system this would send a rejection message to the client).
@@ -293,13 +316,15 @@ MatchingEngine::MatchingEngine(std::size_t num_threads,
                                std::int64_t min_price,
                                std::int64_t max_price,
                                std::int64_t tick_size,
-                               std::int64_t price_band)
+                               std::int64_t price_band,
+                               std::size_t max_books_per_worker)
     : started_(false), workers_(), trades_out_(), price_band_(price_band),
       min_price_(min_price), max_price_(max_price), tick_size_(tick_size) {
     const std::size_t threads = (num_threads == 0) ? 1 : num_threads;
     workers_.reserve(threads);
     for (std::size_t i = 0; i < threads; ++i) {
-        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &trades_out_, &rejected_, &overflow_, 500, price_band_));
+        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &trades_out_, &rejected_, &overflow_, 500,
+                                                          price_band_, max_books_per_worker));
     }
 }
 

@@ -145,6 +145,7 @@ public:
     }
     bool remove(std::int64_t price, std::uint64_t order_id);
 
+    bool empty() const { return best_bid_idx_.value < 0; }
     PriceLevel* best_bid();
     PriceLevel* best_ask();
     std::int64_t best_bid_price() const;

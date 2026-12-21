@@ -147,6 +147,15 @@ bool FlatPriceMap::remove(std::int64_t price, std::uint64_t order_id) {
     if (level.empty()) {
         level_active_[idx] = 0;
 
+        // best_bid_idx_ / best_ask_idx_ are the highest / lowest active level. If both are this one, the side is
+        // now empty: return without scanning, which would page in the whole of level_active_.
+        const std::ptrdiff_t removed = static_cast<std::ptrdiff_t>(idx);
+        if (best_bid_idx_.value == removed && best_ask_idx_.value == removed) {
+            best_bid_idx_.value = -1;
+            best_ask_idx_.value = -1;
+            return true;
+        }
+
         if (best_bid_idx_.value == static_cast<std::ptrdiff_t>(idx)) {
             // Scan downward to preserve nearby best-bid locality.
             best_bid_idx_.value = -1;

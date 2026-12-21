@@ -7,6 +7,7 @@
 #include <mutex>
 #include <thread>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "flat_price_map.hpp"
@@ -56,7 +57,8 @@ public:
                  std::atomic<std::uint64_t>* rejected,
                  TradeOverflow* overflow,
                  std::int64_t price_band_center = 0,
-                 std::int64_t price_band_half_width = 0);
+                 std::int64_t price_band_half_width = 0,
+                 std::size_t max_books = 16384);
     ~WorkerThread();
 
     WorkerThread(const WorkerThread&) = delete;
@@ -71,9 +73,6 @@ public:
     void snapshot(std::vector<BookSnapshot>& out) const;
 
 private:
-    // shortcut: fixed cap, orders for further symbols are rejected; make it configurable if a worker needs more.
-    static constexpr std::size_t kMaxBooks = 1024;
-
     struct Book {
         Book(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, OrderIndex* index)
             : bids(min_price, max_price, tick_size, false, index),
@@ -84,6 +83,8 @@ private:
 
     void run();
     void handle_order(const Order& incoming);
+    Book* find_or_create_book(std::uint32_t symbol_id);
+    void place_order(Book& book, const Order& incoming);
     void match_bid(Book& book, Order* bid);
     void match_ask(Book& book, Order* ask);
     void publish_trade(std::uint64_t buy_id, std::uint64_t sell_id, std::int64_t px, std::uint32_t qty);
@@ -101,6 +102,8 @@ private:
     const std::int64_t tick_size_;
     OrderIndex order_index_;  // shared by all books: one lookup finds any live id
     std::unordered_map<std::uint32_t, std::unique_ptr<Book>> books_;
+    std::unordered_set<std::uint32_t> empty_books_;  // symbols whose book holds no order: reusable at the cap
+    const std::size_t max_books_;
 
     // Held by the worker while it changes books_, released while it waits for room in the trade queue.
     // snapshot_gate_ lets one snapshot at a time queue for books_mutex_, so the worker gets a batch between any two.
@@ -125,7 +128,9 @@ public:
                             std::int64_t min_price = 1,
                             std::int64_t max_price = 1'000'001,
                             std::int64_t tick_size = 1,
-                            std::int64_t price_band = 0);
+                            std::int64_t price_band = 0,
+                            // Symbols per worker. At the cap a new symbol takes over an empty book, else is rejected.
+                            std::size_t max_books_per_worker = 16384);
     ~MatchingEngine();
 
     MatchingEngine(const MatchingEngine&) = delete;
