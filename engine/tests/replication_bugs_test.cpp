@@ -4,6 +4,7 @@
 
 #include <arpa/inet.h>
 #include <netinet/in.h>
+#include <sys/resource.h>
 #include <sys/socket.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -260,6 +261,65 @@ bool apply_vs_heartbeat_promotion() {
     return ok;
 }
 
+// ── Bug 4: a journal that cannot be written must fail the append ─────
+
+// Appends once; the append must fail and nothing may reach the backup.
+bool append_with_bad_journal(std::uint16_t port, const std::string& path, std::size_t len,
+                             bool forbid_writes) {
+    LeaderLease a(0), b(1);
+    a.promote();
+    std::atomic<int> applied{0};
+    BackupReceiver rx(b);
+    rx.set_apply_handler([&](const std::vector<std::uint8_t>&) { applied.fetch_add(1); });
+    rx.listen(port);
+    bool ok = check("receiver listening", wait_for([&] { return rx.is_listening(); }));
+    {
+        ReplicationLog log(path, a);
+        ok &= check("connects", wait_for([&] { return log.connect_to_backup("127.0.0.1", port); }));
+        if (forbid_writes) {
+            // Every file write now fails with EFBIG; open() still succeeds.
+            std::signal(SIGXFSZ, SIG_IGN);
+            rlimit lim{};
+            ::getrlimit(RLIMIT_FSIZE, &lim);
+            const rlimit zero{0, lim.rlim_max};
+            ::setrlimit(RLIMIT_FSIZE, &zero);
+        }
+        const std::vector<std::uint8_t> payload(len, 7);
+        const bool appended = log.append(payload.data(), payload.size());
+        if (forbid_writes) {
+            rlimit lim{};
+            ::getrlimit(RLIMIT_FSIZE, &lim);
+            lim.rlim_cur = lim.rlim_max;
+            ::setrlimit(RLIMIT_FSIZE, &lim);
+        }
+        ok &= check("append returns false", !appended);
+        ok &= check("nothing was replicated",
+                    !wait_for([&] { return applied.load() > 0; }, 500));
+    }
+    rx.stop();
+    return ok;
+}
+
+bool journal_open_fails() {
+    return append_with_bad_journal(19841, "/nonexistent_alphacore_dir/journal.bin", 16, false);
+}
+
+// Small entry: stays in the stream buffer, so only flush() sees the error.
+bool journal_flush_fails() {
+    const std::string path = journal("flush");
+    const bool ok = append_with_bad_journal(19842, path, 16, true);
+    std::remove(path.c_str());
+    return ok;
+}
+
+// Entry larger than the stream buffer: write() itself sees the error.
+bool journal_write_fails() {
+    const std::string path = journal("write");
+    const bool ok = append_with_bad_journal(19843, path, 1u << 19, true);
+    std::remove(path.c_str());
+    return ok;
+}
+
 struct Case {
     const char* name;
     bool (*fn)();
@@ -303,6 +363,9 @@ int main(int argc, char** argv) {
         {"apply_vs_accept", apply_vs_accept, 0},
         {"apply_vs_promote", apply_vs_promote, 0},
         {"apply_vs_heartbeat_promotion", apply_vs_heartbeat_promotion, 0},
+        {"journal_open_fails", journal_open_fails, 0},
+        {"journal_flush_fails", journal_flush_fails, 0},
+        {"journal_write_fails", journal_write_fails, 0},
     };
     bool ok = true;
     for (const Case& c : cases) {
