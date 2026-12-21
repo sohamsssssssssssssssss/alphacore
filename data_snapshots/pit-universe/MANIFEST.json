@@ -161,6 +161,1166 @@
       "content_type": "text/csv",
       "bytes": 70542,
       "sha256": "064c5d75cb08ed688998ed59a1843dbe38acd3de66d9d8b2524c2f559e93c61a"
+    },
+    "delisted-companies.xlsx": {
+      "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+      "retrieved_utc": "2026-12-21T17:29:13+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 60196,
+      "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276"
+    },
+    "ind_prs24022022_1.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs24022022_1.pdf",
+      "retrieved_utc": "2026-12-21T17:29:15+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 568913,
+      "sha256": "3091cf1c10b57bbae3b81645f5d91916a1af2bb7284902060f4640f7fb9fcd56"
+    },
+    "yahoo/FRETAIL.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FRETAIL.NS?period1=1648771200&period2=1685491200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:29:21+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 28825,
+      "sha256": "b3593958a405f1076c1ea88d497569b16916943bc7b768b7f75a9d1621a40409"
+    },
+    "bhavcopy/cm01APR2013bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2013/APR/cm01APR2013bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:23+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 53581,
+      "sha256": "ac3ed3621278660d58650f982a99b97dcab52fb0905fb7b99871fc44e05552a8"
+    },
+    "bhavcopy/cm03OCT2017bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2017/OCT/cm03OCT2017bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:27+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 65516,
+      "sha256": "37103360aebdd4681972e21bf3f573b15355d1447c2080dff289d0c64df79ca4"
+    },
+    "bhavcopy/cm01NOV2017bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2017/NOV/cm01NOV2017bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:29+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 67881,
+      "sha256": "818f9ee6dc961cad71d999b6021226666e23fa0336ce76ab3c88ac563d520775"
+    },
+    "bhavcopy/cm01DEC2017bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2017/DEC/cm01DEC2017bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:31+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 67920,
+      "sha256": "5b9821e64894293ef81caf77de9a5c82e4a70dbe735d77a592f66f61bc9388b8"
+    },
+    "bhavcopy/cm01JAN2018bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2018/JAN/cm01JAN2018bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:33+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 69786,
+      "sha256": "59cb7469af0a936a6f165a1c2d39bf2808ad155bf87fa0afa90f443850ce0618"
+    },
+    "bhavcopy/cm01FEB2018bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2018/FEB/cm01FEB2018bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:35+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 69002,
+      "sha256": "20fc743da68679557d742504b6841265d35f2553bd483e7d28b1be61032c2f88"
+    },
+    "bhavcopy/cm01MAR2018bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2018/MAR/cm01MAR2018bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:37+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 67877,
+      "sha256": "5cf6a02bdbabfd685b90b105634a4e9cdab7233e3f0e7a3d4167e490bf7c9183"
+    },
+    "bhavcopy/cm02APR2018bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2018/APR/cm02APR2018bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:39+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 67993,
+      "sha256": "0ce5fd92a0adebad19a13bf5e614dac6d60d692b9f7363a84c19fee1455a8bf4"
+    },
+    "bhavcopy/cm02MAY2018bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2018/MAY/cm02MAY2018bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:43+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 69728,
+      "sha256": "33cf75d8962b2e284d4579be2323b1f9d5159d56fb22d5c13446d09997a28b74"
+    },
+    "bhavcopy/cm01JUN2018bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2018/JUN/cm01JUN2018bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:46+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 68916,
+      "sha256": "20312c581d7865a703bf28b7cec811fa8b29e6a1c8d547e18207dc5795d7e7e9"
+    },
+    "bhavcopy/cm02JUL2018bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2018/JUL/cm02JUL2018bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:48+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 67873,
+      "sha256": "3cc8863089b3974327a4c5581af16f9b4c7c9c113052fc78ed1171d321431b67"
+    },
+    "bhavcopy/cm01AUG2018bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2018/AUG/cm01AUG2018bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:50+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 68477,
+      "sha256": "37f26540ff9cf46891f1514de38fba2548009292de37bce6b63ba2ab3e9915e9"
+    },
+    "bhavcopy/cm03SEP2018bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2018/SEP/cm03SEP2018bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:52+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 70324,
+      "sha256": "e7e1dbf71470e3ed31ddf80121a1d1d09046951eaca0d2a584448f0a6f8089b9"
+    },
+    "bhavcopy/cm01OCT2018bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2018/OCT/cm01OCT2018bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:54+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 70371,
+      "sha256": "20c695047275825b4473b2fa66509a8315b8eca90e932dfc369d5052a900ba86"
+    },
+    "bhavcopy/cm01APR2022bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2022/APR/cm01APR2022bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:56+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 82561,
+      "sha256": "7b80d504f90c4a7aad489e6d4ec72dd5715c7b90c9696d1d777169f91900c084"
+    },
+    "bhavcopy/cm02MAY2022bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2022/MAY/cm02MAY2022bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:29:58+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 84062,
+      "sha256": "0566c1db7894f5b6858aeaa97a96ab5263c54bde3ff5af3b23496b7641373d8f"
+    },
+    "bhavcopy/cm01JUN2022bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2022/JUN/cm01JUN2022bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:30:00+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 82809,
+      "sha256": "68586c194af4700ca6d07bff4423d4b2e2a2e8f9e5c8b4a75540f4e5159014f8"
+    },
+    "bhavcopy/cm01JUL2022bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2022/JUL/cm01JUL2022bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:30:02+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 82132,
+      "sha256": "979e35b2d03385f46642af7dbae4e6f65f559ef586630939a1d3e159f47a7a23"
+    },
+    "bhavcopy/cm01AUG2022bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2022/AUG/cm01AUG2022bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:30:04+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 85520,
+      "sha256": "36ec9a7fe4a2a196b15cbeb68ee36420f822f3645b228d7ae177fc4db15b88c9"
+    },
+    "bhavcopy/cm01SEP2022bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2022/SEP/cm01SEP2022bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:30:06+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 85832,
+      "sha256": "365bda28cd39f76b227e1ac58d7c44eaa371bb81e189c05c639bc52d0f9d9688"
+    },
+    "bhavcopy/cm03OCT2022bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2022/OCT/cm03OCT2022bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:30:08+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 94021,
+      "sha256": "439ff3296e4ee3d4968b0de2c3c86f31005c8784202021d52b5310974712b1e0"
+    },
+    "bhavcopy/cm01NOV2022bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2022/NOV/cm01NOV2022bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:30:10+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 87122,
+      "sha256": "24ac50d76851edd9b2dc6615383167d6aedb58c7d7e161720cc71ef6143d51fa"
+    },
+    "bhavcopy/cm01DEC2022bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2022/DEC/cm01DEC2022bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:30:12+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 88275,
+      "sha256": "abd34f5ef3acd4f906d6a3b63885d406462328d21799ccb96b09283cbc20c542"
+    },
+    "bhavcopy/cm02JAN2023bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2023/JAN/cm02JAN2023bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:30:14+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 89253,
+      "sha256": "05d493a78b54736cb5512099ea0001e3d3800c161366015d7c9ce9dc7cd279f4"
+    },
+    "bhavcopy/cm01FEB2023bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2023/FEB/cm01FEB2023bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:30:16+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 88530,
+      "sha256": "9997413effc2950c82991ab8ff7b11171a32dbe91b952807d8e48f38a6739fda"
+    },
+    "bhavcopy/cm01MAR2023bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2023/MAR/cm01MAR2023bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:30:18+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 87775,
+      "sha256": "58223186ed14412c00e83e053358966aa0db7e719e9bfaab4be62047d2a8e8b0"
+    },
+    "bhavcopy/cm03APR2023bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2023/APR/cm03APR2023bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:30:20+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 89591,
+      "sha256": "06c43a1ef3692fbab90d839e0367ed9a087a2a6278ec29a73bc9a5f0c52a6938"
+    },
+    "ind_prs14062013.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs14062013.pdf",
+      "retrieved_utc": "2026-12-21T17:31:20+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 17165,
+      "sha256": "8a0f46ad8b7443e548fe55453d8aace080d9aa5b66645baa4f80310326513848"
+    },
+    "ind_prs07112013.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs07112013.pdf",
+      "retrieved_utc": "2026-12-21T17:31:22+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 21289,
+      "sha256": "6607e06189839f749758147d8f21d9fdf6696ba4a32472992f007f96c34ed3b7"
+    },
+    "ind_prs27022014.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs27022014.pdf",
+      "retrieved_utc": "2026-12-21T17:31:24+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 60861,
+      "sha256": "ad374e90736c719b626d0d774b418edb350d2aff5fafb62c3734468a8e7db7c3"
+    },
+    "ind_prs10062020.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs10062020.pdf",
+      "retrieved_utc": "2026-12-21T17:31:26+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 782320,
+      "sha256": "ea83ae30ff9e8d80892e143ebd8f16fedd04c974e77d673539bb663a9f9de49e"
+    },
+    "CML52890.pdf": {
+      "url": "https://nsearchives.nseindia.com/content/circulars/CML52890.pdf",
+      "retrieved_utc": "2026-12-21T17:31:28+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 428781,
+      "sha256": "fb719fd261a2e29eab4d3daa99982a85156b1fcebbe6992643af5bdb7fb47794"
+    },
+    "PR031017.zip": {
+      "url": "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR031017.zip",
+      "retrieved_utc": "2026-12-21T17:31:32+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 408842,
+      "sha256": "92488ef380af57b576881d941d6a18b58c6356153922cc55b5025c0292bd8528"
+    },
+    "sec_bhavdata_full_01042022.csv": {
+      "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_01042022.csv",
+      "retrieved_utc": "2026-12-21T17:31:34+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 249230,
+      "sha256": "ccd096b44438a705d8e3f72600fab72b7131d44c94205b655af6391c914e8a92"
+    },
+    "bhavcopy/BhavCopy_NSE_CM_0_0_0_20240708_F_0000.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20240708_F_0000.csv.zip",
+      "retrieved_utc": "2026-12-21T17:31:36+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 166236,
+      "sha256": "0ef55b77c30c8a57d5451cd371424242ad515f708630736ea6dc44c38d6e1e85"
+    },
+    "corporate-actions/JINDALSAW.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&symbol=JINDALSAW&from_date=01-01-2022&to_date=31-12-2026&csv=true",
+      "retrieved_utc": "2026-12-21T17:31:40+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 1159,
+      "sha256": "75266fcf9eae75cfa69c5df9df601b014a29a4da869163839aefa832d5092436"
+    },
+    "bhavcopy/cm01JUL2013bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2013/JUL/cm01JUL2013bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:31:42+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 49836,
+      "sha256": "9f5523672f27fe76401ee5e98338c3438bc2aabb58da4dea3dd802aa1d996085"
+    },
+    "bhavcopy/cm01AUG2013bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2013/AUG/cm01AUG2013bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:31:45+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 48031,
+      "sha256": "255ad13b34256288f61c81a308eabebf8af63266138391351f5661f8362d041d"
+    },
+    "bhavcopy/cm02SEP2013bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2013/SEP/cm02SEP2013bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:31:47+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 47386,
+      "sha256": "0f8cd4b24fdf3d72c87aa1440ae7b8926e048860f06d634e5ec80f29a02db93e"
+    },
+    "bhavcopy/cm01OCT2013bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2013/OCT/cm01OCT2013bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:31:49+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 47101,
+      "sha256": "7c4cf730933bcb6457638bc7f44b61e9c57e3b5a4da14ceb891b502b64466b34"
+    },
+    "bhavcopy/cm01NOV2013bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2013/NOV/cm01NOV2013bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:31:51+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 49944,
+      "sha256": "f48838ecf34819fb8d6669ab6e42a48eaf28bce85b7f373eddf9624d76d69c23"
+    },
+    "bhavcopy/cm02DEC2013bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2013/DEC/cm02DEC2013bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:31:53+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 50742,
+      "sha256": "92ce4456ae1faed97e30cd15c222882269bf35375ccfb8039ada5a59871d2b09"
+    },
+    "bhavcopy/cm01JAN2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/JAN/cm01JAN2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:31:55+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 50463,
+      "sha256": "07db42624e8c5ef01b006f43620882917aab2c34456417352077e3f75e8f2e58"
+    },
+    "bhavcopy/cm03FEB2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/FEB/cm03FEB2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:31:57+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 51401,
+      "sha256": "448c55617f7ff7c2d808a20da2d11313283a8226e4cce65ff444050f7aa3f11b"
+    },
+    "bhavcopy/cm03MAR2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/MAR/cm03MAR2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:31:59+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 52491,
+      "sha256": "5f1f7814fffedf75d97997887a45b196fa45beda3a6409dfbc22b8b1cba6e48f"
+    },
+    "bhavcopy/cm01APR2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/APR/cm01APR2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:01+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 54248,
+      "sha256": "8ce6000163201e7a80c17a82aff23e79911fad6eff61ee17253e8f6ec1285f31"
+    },
+    "bhavcopy/cm02MAY2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/MAY/cm02MAY2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:05+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 53626,
+      "sha256": "9231d227973adc4552bc36fe86ad5f70b30908d6f3e7148d7018051cc6e8f80c"
+    },
+    "bhavcopy/cm02JUN2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/JUN/cm02JUN2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:07+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 57140,
+      "sha256": "dd3887bc26bb29f86cf62bef42f4a743bfabe28a638a18ecb461fe916e703bed"
+    },
+    "bhavcopy/cm01JUL2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/JUL/cm01JUL2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:09+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 57771,
+      "sha256": "1738a61d91ef601384c0530719e498f85a15a6d16854ccf0084ec4fe14d171dd"
+    },
+    "bhavcopy/cm01AUG2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/AUG/cm01AUG2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:11+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 56931,
+      "sha256": "1c1b529f86f6fdf41732b30dff4738a7b2b70db1850eff0b1a58c09f8d7d081a"
+    },
+    "bhavcopy/cm01SEP2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/SEP/cm01SEP2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:13+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 58257,
+      "sha256": "20a6dd57a223427e53810a0fcda1f8efd3acc74645d6e2b76d2b5a12ab81c238"
+    },
+    "bhavcopy/cm01OCT2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/OCT/cm01OCT2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:15+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 57210,
+      "sha256": "94ba426e283955625f947f345ae4b66b9923f55b8a8d205c1385b431c9aa20ce"
+    },
+    "bhavcopy/cm03NOV2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/NOV/cm03NOV2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:17+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 58260,
+      "sha256": "e2d02df506f05f1b0ed3a73b67f636547a7b17b97aad1d99bf4b983611da93e8"
+    },
+    "bhavcopy/cm01DEC2014bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2014/DEC/cm01DEC2014bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:19+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 58394,
+      "sha256": "7a8ee7b5cacdec7c17e1ecd8894be469273e7f85f1831cebc0bb20baa79cc9ca"
+    },
+    "bhavcopy/cm01JAN2015bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2015/JAN/cm01JAN2015bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:22+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 56642,
+      "sha256": "c13be02ec70c85ef029ec1542170e7c335c4cb925aee506c7ccbfcee19f5fc3e"
+    },
+    "bhavcopy/cm02FEB2015bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2015/FEB/cm02FEB2015bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:24+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 57177,
+      "sha256": "0ba23f278af5702a5ede20f8b666158cc928d678b659aee10414b37e1f101e00"
+    },
+    "bhavcopy/cm02MAR2015bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2015/MAR/cm02MAR2015bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:26+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 57044,
+      "sha256": "37d77d8e0d9ee5628c2173a712aef786a6d52d0ecd6e8e4c32e9d54e90ee203b"
+    },
+    "bhavcopy/cm01APR2015bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2015/APR/cm01APR2015bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:28+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 56435,
+      "sha256": "32d499b33136ab42aadb9d118ffabd76e3d2bc9367992be1ccc915beb6d0b10c"
+    },
+    "bhavcopy/cm01JUL2020bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/JUL/cm01JUL2020bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:30+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 70212,
+      "sha256": "c9c219c6a0df442ca23f157c96e0700af0d2e71b87cf29a4488d2c2379b8f80e"
+    },
+    "bhavcopy/cm03AUG2020bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/AUG/cm03AUG2020bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:32+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 70115,
+      "sha256": "ad1e80039d1dbc61b394d5fd7e6dea0fa23d03713c8e2486441626a1ea47bed1"
+    },
+    "bhavcopy/cm01SEP2020bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/SEP/cm01SEP2020bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:34+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 70544,
+      "sha256": "f22e9a6397b954067cbeace76a6f791aa8f901d1537188153d47356e86aa1b9c"
+    },
+    "bhavcopy/cm01OCT2020bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/OCT/cm01OCT2020bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:36+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 70844,
+      "sha256": "493daccfe07329bb5f8061e034e427f2a37a7fb08de3619f71c77618c986bf2f"
+    },
+    "bhavcopy/cm02NOV2020bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/NOV/cm02NOV2020bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:38+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 70842,
+      "sha256": "37e67ff7c150f83da118ab4b52d89be399184aa64aa636e40c2dbe02c1fa681a"
+    },
+    "bhavcopy/cm01DEC2020bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/DEC/cm01DEC2020bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:40+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 74510,
+      "sha256": "a95c492c8bee20e8009a3f9966ec00ce1fec0b3bbaa90ef8ab9d852653c2cea5"
+    },
+    "bhavcopy/cm01JAN2021bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2021/JAN/cm01JAN2021bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:42+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 73515,
+      "sha256": "1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab"
+    },
+    "bhavcopy/cm01FEB2021bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2021/FEB/cm01FEB2021bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:44+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 74742,
+      "sha256": "c5c33ded38d6407f5ce16d78ac6b721527aa5ba7626a274c79506f6d08ed8550"
+    },
+    "bhavcopy/cm01MAR2021bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2021/MAR/cm01MAR2021bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:46+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 76511,
+      "sha256": "ffed0dcdff42d38e7d8dd0dd3d225155504df02548d3910654d7db2cd0b24404"
+    },
+    "bhavcopy/cm01APR2021bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2021/APR/cm01APR2021bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:48+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 74111,
+      "sha256": "3507c8e86dfe6a6b9c29e6b7e5ed9a0c573c06cd91ed3530755c52edfa63a6cf"
+    },
+    "bhavcopy/cm03MAY2021bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2021/MAY/cm03MAY2021bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:50+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 76168,
+      "sha256": "19b0ed1fca62b4e4f0149c31283d03d9080d9f612374ab498d1b4a08cbcceeff"
+    },
+    "bhavcopy/cm01JUN2021bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2021/JUN/cm01JUN2021bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:52+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 76609,
+      "sha256": "95b68c8662f4644ad80ecbb366dfe78ac9cb2fbf129c90787960e8024485ba36"
+    },
+    "bhavcopy/cm01JUL2021bhav.csv.zip": {
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2021/JUL/cm01JUL2021bhav.csv.zip",
+      "retrieved_utc": "2026-12-21T17:32:54+00:00",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 76717,
+      "sha256": "1d8b23686ab3cb4e884acc8f5e397a1d64441841a06d3a67dce3beb3a350cf25"
+    },
+    "yahoo/ANANTRAJ.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ANANTRAJ.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:32:58+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 226271,
+      "sha256": "f8275399ff179454e12664e4c0da274f0e81d1f0f51b76cd7e52ee470434fde8"
+    },
+    "yahoo/ASAHIINDIA.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ASAHIINDIA.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:01+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 207296,
+      "sha256": "17d3178b9a7cb72f13da706e20ef6990571b42fdf4e738fb795bdef270538d78"
+    },
+    "yahoo/FDC.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FDC.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:03+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 213118,
+      "sha256": "c7d2fe7ea391e03d7e1cef33e7e88b456cfdbcc24a8ea0bc67b7a8415045535d"
+    },
+    "yahoo/FMGOETZE.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FMGOETZE.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:05+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 211331,
+      "sha256": "92611ccc460f59e28791d1f4f9e4c10bcd46f206df58f964a2d1d7c0e85aa89d"
+    },
+    "yahoo/GRINDWELL.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GRINDWELL.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:07+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 205059,
+      "sha256": "a1069a319d698a763bca490a8a36c09edfac30e6cd37dc5caf00b20051599e2f"
+    },
+    "yahoo/HMVL.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/HMVL.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:09+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 209571,
+      "sha256": "dc724ff65ceb4f00c5b465e96162311d9cdf19ac5833fb6d2e4a765fc7555e24"
+    },
+    "yahoo/HONAUT.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/HONAUT.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:11+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 169726,
+      "sha256": "50cc7bffdcebd669d57ff8aa1cad98e135b43109880dde7775e39c35e238ca4c"
+    },
+    "yahoo/KNRCON.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/KNRCON.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:15+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 216722,
+      "sha256": "54ed117746ce60c21a1543241b4ec296fde4d9f5994c7300b26c05e4bf1d37f7"
+    },
+    "yahoo/ORISSAMINE.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ORISSAMINE.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:19+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 183299,
+      "sha256": "26918bab7ed64cee5e7b0b35aadfb47ec3a62ea49ccd1d6db21f27c3279c93ba"
+    },
+    "yahoo/RATNAMANI.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/RATNAMANI.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:23+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 215214,
+      "sha256": "4cc81778f6fbd145ad7af239f8bfbb581c700e9332fd590c9bf514a56b9fbeae"
+    },
+    "yahoo/RELAXO.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/RELAXO.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:25+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 205556,
+      "sha256": "62dffca1a15625e5506dcfd61b194a1fa14c9cbf61b01e8a883f359034a26b76"
+    },
+    "yahoo/RIIL.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/RIIL.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:30+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 209485,
+      "sha256": "81d731e461f593aa6ce34b7131b6bdcafe6350f6f0f290f268dc5f1fe4deec6e"
+    },
+    "yahoo/PATANJALI.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/PATANJALI.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:35+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 224977,
+      "sha256": "979928a35b75286321515e5adc62cd24dd868b9a4701af847665978aa31da36d"
+    },
+    "yahoo/STCINDIA.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/STCINDIA.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:39+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 213253,
+      "sha256": "f530055a2a4d0725bd51880ca08ac0e239716a397303ab71ca9ebe8b0daee4a5"
+    },
+    "yahoo/VEEDOL.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VEEDOL.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:41+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 206676,
+      "sha256": "c35dd7a3feee1d1b3fc75a915b0096aeecd29f468cae591faf682f0bacde938b"
+    },
+    "yahoo/TRITURBINE.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TRITURBINE.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:45+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 212486,
+      "sha256": "1d34d56e7aa331e018205dd7ed6f5cdacba84e596159b6e7da7fcbf82483a774"
+    },
+    "yahoo/VSTIND.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VSTIND.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:47+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 236682,
+      "sha256": "bd517c6c8ee5d69e3ab5caf097ff60d0c10f6e6eebf4a360ef1a78843335e798"
+    },
+    "yahoo/WONDERLA.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/WONDERLA.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:33:50+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 207030,
+      "sha256": "630f115caa7574f527d1e8262a05c9a05065287010e1383e0a28779dee6eab3b"
+    },
+    "yahoo/ZYDUSWELL.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ZYDUSWELL.NS?period1=1506796200&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:01+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 226365,
+      "sha256": "caadd62cbe18b7b15f1712d6715ed6e938003562b644d12cc995aab43ef4ba4d"
+    },
+    "yahoo/ALEMBICLTD.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ALEMBICLTD.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:07+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 115181,
+      "sha256": "444c989bb2aec575a52e9b8d4be864267b9f16a7b4201458e8ae4ebf7f41efa2"
+    },
+    "yahoo/ASHOKA.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ASHOKA.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:09+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 113200,
+      "sha256": "d403e90068f5527528f530d0a462ea80f5c8cc49de8f4df9d2a919447f9ba801"
+    },
+    "yahoo/BAJAJCON.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BAJAJCON.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:11+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 112411,
+      "sha256": "aa2074acafc106e6e5fd429c805b7025fdb91fb05ad7403e8221e6691b39097c"
+    },
+    "yahoo/BHARATRAS.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BHARATRAS.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:13+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 99331,
+      "sha256": "1d0aebcbc51a89023f01bd8fe8666613bcb233c6193f0b953a3e38af78593f1b"
+    },
+    "yahoo/CGCL.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CGCL.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:15+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 117755,
+      "sha256": "4d855b9b9e55f55a74c7150fea3d7acb750b2a54dccf706f17f83f6cd542edda"
+    },
+    "yahoo/DCBBANK.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DCBBANK.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:17+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 118742,
+      "sha256": "07b4935d6752361029ea0fc6c7fe2c4a32295017b36b910fbebfaf89f6f4b8ba"
+    },
+    "yahoo/DHANUKA.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DHANUKA.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:19+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 106056,
+      "sha256": "d2fff53cc6f71a8763672488c1f59e7a3b8b0a0fb105d7ce889155325665f1a0"
+    },
+    "yahoo/GILLETTE.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GILLETTE.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:22+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 87420,
+      "sha256": "767d439b61dd62e89170654ce596e8c9b7c8c52fee5a1b5cd2c780a2d330aa73"
+    },
+    "yahoo/GREAVESCOT.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GREAVESCOT.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:24+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 117532,
+      "sha256": "bff718c3b72432aed887a4710feb1c26c0965b423be3a622d9c6f7af303d2794"
+    },
+    "yahoo/HEIDELBERG.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/HEIDELBERG.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:32+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 116385,
+      "sha256": "a5c5600b7d698de975931446b3abe2f74980d813fb8edc3b76ff310aa95e9f12"
+    },
+    "yahoo/INGERRAND.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/INGERRAND.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:34+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 102019,
+      "sha256": "88e6e85a8472cb6c9ce109db07894ba3b3390cfcb4882a91a86b4869e579de9a"
+    },
+    "yahoo/IOLCP.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IOLCP.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:36+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 121363,
+      "sha256": "5cb9cf1b8b8d4055716b0b6ce2666ba0cfd28db1da83556836e25ff063c0a6e8"
+    },
+    "yahoo/BOSCH-HCIL.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BOSCH-HCIL.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:38+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 106097,
+      "sha256": "31658c77fdf9cb0929ab5db32e389a219ba5e1da514b4fb3ca095eea8afba91f"
+    },
+    "yahoo/JINDALSAW.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/JINDALSAW.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:42+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 114159,
+      "sha256": "326b3e007f6376392b4ba1302c3466a3383bb09fe0f025431e761448f2b97020"
+    },
+    "yahoo/JKTYRE.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/JKTYRE.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:44+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 111685,
+      "sha256": "b762fc95df69fb96a51977cfc59a124a204ae5f7f093b0483f33e099043a9e92"
+    },
+    "yahoo/KSB.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/KSB.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:46+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 111025,
+      "sha256": "8cf206e7089a29d0e8b3114d70943701b87dbffd7f6256fed2073486cb560b4d"
+    },
+    "yahoo/KSCL.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/KSCL.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:48+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 105895,
+      "sha256": "533c26c133d1851fdf7963ae57ef70d60fb9eeb17a90b29e0e0f90a519778043"
+    },
+    "yahoo/LAOPALA.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/LAOPALA.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:50+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 113687,
+      "sha256": "04733bbeae36b23ec07d4c33480975ff4dc5fac6f5b86700a84f82b140b76ff2"
+    },
+    "yahoo/LEMONTREE.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/LEMONTREE.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:53+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 116378,
+      "sha256": "4bb3b3f3182d2a2733d8c437997ae310af476132abb216ac5a99d8e39b042361"
+    },
+    "yahoo/MIDHANI.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MIDHANI.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:55+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 111547,
+      "sha256": "8307c6682bb40df48d1833edb7c14fa47ba1586cc1136c1ed9ff4ff3436e15ee"
+    },
+    "yahoo/MINDACORP.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MINDACORP.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:34:58+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 109223,
+      "sha256": "2fac4732bc0e4bc96543d3173a9bfda99e34a591eaa6bd44de09a56f3e1ecb9d"
+    },
+    "yahoo/NFL.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NFL.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:35:00+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 116664,
+      "sha256": "fd4cdba15065e95f70dcd6f281400046b6572cc65abc9d992f4eed68128e4cd1"
+    },
+    "yahoo/NILKAMAL.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NILKAMAL.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:35:02+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 105912,
+      "sha256": "c2a108dd5581d1a656af9bd5ac236d8aa55fe185dca4c7d87541161548a03b02"
+    },
+    "yahoo/SCHNEIDER.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SCHNEIDER.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:35:04+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 105967,
+      "sha256": "a773e133c6e3ad287686ce99376f3f73271915c1798fc7adb512ae5e46bba2ec"
+    },
+    "yahoo/SHARDACROP.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SHARDACROP.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:35:06+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 107915,
+      "sha256": "1f6484bf863e969499729c8385bff5c06e1d7f0b27e462af5d55ce47271bf8cf"
+    },
+    "yahoo/SPANDANA.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPANDANA.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:35:08+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 106148,
+      "sha256": "b6e0d5eb79c7c69c3f61b30c930b5363aef452033b26c625fcd0ccd4d1c34733"
+    },
+    "yahoo/STARCEMENT.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/STARCEMENT.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:35:10+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 113797,
+      "sha256": "ee63c95de0e360dd8b1984021c7d904988e80b6c8a2665d5eedc4e1e701ff1a3"
+    },
+    "yahoo/TASTYBITE.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TASTYBITE.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:35:12+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 86921,
+      "sha256": "12a3f7be453b50e4e242aea2b99552da81838c5db1b925898c0beb683d539f0b"
+    },
+    "yahoo/UJJIVANSFB.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/UJJIVANSFB.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:35:21+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 120421,
+      "sha256": "ed4f3bc03cdff58ca282335a1bc2ee277f6659142f782ed1314427f42e6076e7"
+    },
+    "yahoo/VALIANTORG.NS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VALIANTORG.NS?period1=1648751400&period2=1797877800&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_utc": "2026-12-21T17:35:23+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 106362,
+      "sha256": "97319a5b360ce4f724fd1cf83f868c5271191f05f93f9ea0e4f8a1cf510ef02a"
+    },
+    "corporate-actions/nse-2013.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2013&to_date=31-12-2013&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:00+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 257024,
+      "sha256": "75bfbc6324ae88857f1d953a1eab06cb2f6bf1fb63805fbc1d3005fb22929d44"
+    },
+    "corporate-actions/nse-2014.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2014&to_date=31-12-2014&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:02+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 263193,
+      "sha256": "92e5a24f2f800d312b0bbb212fc10d7b8a8bf58ae45b8e2ade5d0abf7717d413"
+    },
+    "corporate-actions/nse-2015.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:04+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 256855,
+      "sha256": "a2682d9b639b382bb1c248795cf37dedb360ab1c40b62b315add3d7181e327bf"
+    },
+    "corporate-actions/nse-2016.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:06+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 277480,
+      "sha256": "afa0dda743f2f141722e7d9535cd33bc09f100c57f0307d5e52f1ddd4b58450b"
+    },
+    "corporate-actions/nse-2017.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:08+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 267093,
+      "sha256": "743baa52b4d2d0ac5353e989e3ddbbe4c4cd4dad99b0b4500d540b7cd3af651a"
+    },
+    "corporate-actions/nse-2018.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:10+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 264088,
+      "sha256": "d1291ea20b41a7a05b427244a8b76c36fb806bc73c5e43bec76c5ce6654f83dc"
+    },
+    "corporate-actions/nse-2019.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2019&to_date=31-12-2019&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:12+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 274350,
+      "sha256": "2b7eb9198bf641c51d639c39cc286a1285c8a6c721d15914ed0948511b4503e9"
+    },
+    "corporate-actions/nse-2020.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2020&to_date=31-12-2020&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:14+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 273500,
+      "sha256": "29f9a741eaa64fccac92ae54e3ced78a03420c57c801c2eecd32c1017fa2a0cf"
+    },
+    "corporate-actions/nse-2021.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2021&to_date=31-12-2021&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:16+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 294369,
+      "sha256": "80e299e7c589941c9543b709b13fcf90768ca898265a19e76601114293f67eef"
+    },
+    "corporate-actions/nse-2022.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:18+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 314287,
+      "sha256": "707e3e37a1089da0c28c55c234622e76c93abcf0b272b71c3e85beda9e231895"
+    },
+    "corporate-actions/nse-2023.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2023&to_date=31-12-2023&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:20+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 329000,
+      "sha256": "9e06b6192ede8ca6f422294533b9652c45387750dffa2b43125d45b6ed9172a3"
+    },
+    "corporate-actions/nse-2024.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2024&to_date=31-12-2024&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:22+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 341284,
+      "sha256": "a97024ccda674a0cd6f3c1b023fa7bcf1721b98a8b91b7caed05c575d0531f7c"
+    },
+    "corporate-actions/nse-2025.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2025&to_date=31-12-2025&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:24+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 235559,
+      "sha256": "f83e6fac52a7593746d29ef9739e9d43302e4bfe91cd5bf7bd52618ed628ca65"
+    },
+    "corporate-actions/nse-2026.csv": {
+      "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2026&to_date=31-12-2026&csv=true",
+      "retrieved_utc": "2026-12-21T17:36:26+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 256963,
+      "sha256": "7e89a1edf83288cacc706ca763cdafed3247c39e808b60f5c9fb430361bbae2f"
+    },
+    "CML66543.pdf": {
+      "url": "https://nsearchives.nseindia.com/content/circulars/CML66543.pdf",
+      "retrieved_utc": "2026-12-21T17:36:28+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 153391,
+      "sha256": "47449acd574da96c931feb9398c54cd56a1f94e9e78789ddadab256480e52cb0"
+    },
+    "FRETAIL_28022023143528_update.pdf": {
+      "url": "https://nsearchives.nseindia.com/corporate/FRETAIL_28022023143528_update.pdf",
+      "retrieved_utc": "2026-12-21T17:36:30+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 201484,
+      "sha256": "6f8d110e0a51101c9d4d246aa911ea2591bb17959d5598e06e4a9df7910a6e78"
+    },
+    "DHFL_01072021233408_1974_1st_Meeting_of_the_Monitoring_Committee01072021.pdf": {
+      "url": "https://nsearchives.nseindia.com/corporate/DHFL_01072021233408_1974_1st_Meeting_of_the_Monitoring_Committee01072021.pdf",
+      "retrieved_utc": "2026-12-21T17:36:33+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 840028,
+      "sha256": "c37a5a360dc34ca1b03854239d46c7292609cab01e2d5c4ab2ecea0ee31ed821"
+    },
+    "PATANJALI_08022023174751_Letter_to_SE_08_02_2023.pdf": {
+      "url": "https://nsearchives.nseindia.com/corporate/PATANJALI_08022023174751_Letter_to_SE_08_02_2023.pdf",
+      "retrieved_utc": "2026-12-21T17:36:35+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 3480508,
+      "sha256": "928512133a28d765617b09fdc4d50327ccce2af6ca9e34f8b75f32ac14fd5451"
+    },
+    "LAKSHVILAS-amalgamation.pdf": {
+      "url": "https://nsearchives.nseindia.com/content/debt/WDM/Debt_26112020233117_LettertoSE26112020.pdf",
+      "retrieved_utc": "2026-12-21T17:36:37+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 118493,
+      "sha256": "ddff3abbd5d17a18857d548ee5d4c0ea705a1d793fe7fbcfc706f2f6458e8390"
+    },
+    "ind_prs13112013.pdf": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs13112013.pdf",
+      "retrieved_utc": "2026-12-21T17:36:39+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 21352,
+      "sha256": "53d167e552b4737b060ab7893db9bd63548fdb3801f884ea4f4669ad0e4f3bc5"
+    },
+    "TULIP-suspension-press.htm": {
+      "url": "https://nsearchives.nseindia.com/content/press/08072015.htm",
+      "retrieved_utc": "2026-12-21T17:36:41+00:00",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 163141,
+      "sha256": "225f59d47d7f71874ac3114aa14c9dd85c10ee5c385937a304610c0a637d7c58"
+    },
+    "UJJIVAN-amalgamation.pdf": {
+      "url": "https://nsearchives.nseindia.com/corporate/UJJIVAN_30042024014035_10_UFSL_INC_28_Intimation_30042024.pdf",
+      "retrieved_utc": "2026-12-21T17:36:43+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 240508,
+      "sha256": "6496f0442e28e2e2a94f4451352bace59a24a1aca3905ebf6bb0796905941583"
     }
   },
   "failed_downloads": [
