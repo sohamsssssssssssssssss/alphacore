@@ -1,5 +1,6 @@
 #include "gateway.hpp"
 
+#include <charconv>
 #include <chrono>
 #include <cstring>
 #include <string>
@@ -81,6 +82,14 @@ std::vector<std::string> split_fix_fields(const std::string& msg) {
     return fields;
 }
 
+// Whole field must be an integer that fits T; `out` is untouched otherwise.
+template <typename T>
+bool parse_int(const std::string& val, T& out) {
+    const char* end = val.data() + val.size();
+    const auto [ptr, ec] = std::from_chars(val.data(), end, out);
+    return ec == std::errc() && ptr == end;
+}
+
 bool parse_new_order(const std::string& msg,
                      std::string& cl_ord_id,
                      Side& side,
@@ -117,10 +126,14 @@ bool parse_new_order(const std::string& msg,
                 has_side = true;
             }
         } else if (tag == "38") {
-            qty = static_cast<std::uint32_t>(std::stoul(val));
+            if (!parse_int(val, qty)) {
+                return false;
+            }
             has_qty = true;
         } else if (tag == "44") {
-            price = static_cast<std::int64_t>(std::stoll(val));
+            if (!parse_int(val, price)) {
+                return false;
+            }
             has_price = true;
         } else if (tag == "55") {
             symbol = val;
