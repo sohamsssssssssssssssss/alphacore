@@ -131,3 +131,13 @@ def test_action_symbol_lookup_dated_or_later_and_ambiguous():
     assert idn.security_for("NOPE", S[3], obs, chains, ch) is None
     two = [(S[0], "A", "I1"), (S[0], "A", "I2")]
     assert idn.security_for("A", S[3], two, idn.build_chains(two, [], []), []) is None
+
+
+def test_prior_close_carries_intervening_factor_and_reports_its_age():
+    # last trade at 500, 1:5 split while not trading, then a dividend of 4 on the adjusted 100.
+    rows = bars(500, None, None, 96, prevclose={3: 500})
+    got = ac.security_events("AAA", rows, S[:4], [act(Kind.SPLIT, 1, old_shares=1, new_shares=5),
+                                                  act(Kind.DIVIDEND, 3, amount=4)])
+    assert [e.f for e in got.events] == [0.2, pytest.approx(0.96)]
+    assert got.priors == [{"symbol": "AAA", "ex_date": S[1], "p": 500, "age_sessions": 1},
+                          {"symbol": "AAA", "ex_date": S[3], "p": pytest.approx(100), "age_sessions": 3}]
