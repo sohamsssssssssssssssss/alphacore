@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <memory>
 #include <thread>
+#include <unordered_map>
 #include <vector>
 
 #include "flat_price_map.hpp"
@@ -36,27 +37,40 @@ public:
     void request_stop();
     void join();
 
-    // Snapshot: capture resting orders for this worker's books
-    BookSideSnapshot snapshot_bids() const { return bid_book_.snapshot_bids(); }
-    BookSideSnapshot snapshot_asks() const { return ask_book_.snapshot_asks(); }
+    // Appends one snapshot per symbol this worker has a book for.
+    void snapshot(std::vector<BookSnapshot>& out) const;
 
 private:
+    // shortcut: fixed cap, orders for further symbols are rejected; make it configurable if a worker needs more.
+    static constexpr std::size_t kMaxBooks = 1024;
+
+    struct Book {
+        Book(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, FlatPriceMap::OrderIndex* index)
+            : bids(min_price, max_price, tick_size, false, index),
+              asks(min_price, max_price, tick_size, false, index) {}
+        FlatPriceMap bids;
+        FlatPriceMap asks;
+    };
+
     void run();
     void handle_order(const Order& incoming);
-    void match_bid(Order* bid);
-    void match_ask(Order* ask);
+    void match_bid(Book& book, Order* bid);
+    void match_ask(Book& book, Order* ask);
     void publish_trade(std::uint64_t buy_id, std::uint64_t sell_id, std::int64_t px, std::uint32_t qty);
 
 #ifdef ALPHACORE_FAULT_INJECT
-    bool check_order_safety(const Order& incoming);
+    bool check_order_safety(Book& book, const Order& incoming);
 #endif
 
     std::atomic<bool> running_;
     std::thread thread_;
 
     MpscQueue<Order, 65536> in_queue_;
-    FlatPriceMap bid_book_;
-    FlatPriceMap ask_book_;
+    const std::int64_t min_price_;
+    const std::int64_t max_price_;
+    const std::int64_t tick_size_;
+    FlatPriceMap::OrderIndex order_index_;  // shared by all books: one lookup finds any live id
+    std::unordered_map<std::uint32_t, std::unique_ptr<Book>> books_;
     Pool<Order, 100000> pool_;
     MpscQueue<Trade, (1u << 20)>* out_trades_;
     std::atomic<std::uint64_t>* rejected_;

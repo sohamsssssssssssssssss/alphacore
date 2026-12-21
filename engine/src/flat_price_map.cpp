@@ -1,5 +1,7 @@
 #include "flat_price_map.hpp"
 
+#include <new>
+
 void PriceLevel::push_back(Order* order) {
     order->prev = tail;
     order->next = nullptr;
@@ -36,7 +38,8 @@ bool PriceLevel::empty() const {
     return head == nullptr;
 }
 
-FlatPriceMap::FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, bool owns_orders)
+FlatPriceMap::FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, bool owns_orders,
+                           OrderIndex* shared_index)
     : min_price_(min_price),
       max_price_(max_price),
       tick_size_(tick_size),
@@ -45,7 +48,8 @@ FlatPriceMap::FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::
       unit_tick_(tick_size == 1),
       levels_(),
       level_active_(),
-      order_index_(),
+      own_index_(),
+      order_index_(shared_index != nullptr ? *shared_index : own_index_),
       best_bid_idx_{-1},
       best_ask_idx_{-1} {
     if (tick_size_ <= 0) {
@@ -59,8 +63,11 @@ FlatPriceMap::FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::
     }
 
     slots_ = static_cast<std::size_t>((max_price_ - min_price_) / tick_size_);
-    levels_.assign(slots_, PriceLevel{});
-    level_active_.assign(slots_, 0);
+    levels_.reset(static_cast<PriceLevel*>(std::calloc(slots_, sizeof(PriceLevel))));
+    level_active_.reset(static_cast<std::uint8_t*>(std::calloc(slots_, 1)));
+    if (!levels_ || !level_active_) {
+        throw std::bad_alloc();
+    }
 }
 
 FlatPriceMap::~FlatPriceMap() {
@@ -178,13 +185,9 @@ bool FlatPriceMap::remove(std::int64_t price, std::uint64_t order_id) {
 }
 
 PriceLevel* FlatPriceMap::best_bid() {
-    if (levels_.empty()) {
-        return nullptr;
-    }
-
-    std::ptrdiff_t start = best_bid_idx_.value;
-    if (start < 0 || start >= static_cast<std::ptrdiff_t>(slots_)) {
-        start = static_cast<std::ptrdiff_t>(slots_) - 1;
+    const std::ptrdiff_t start = best_bid_idx_.value;
+    if (start < 0) {
+        return nullptr;  // empty side: no scan
     }
 
     for (std::ptrdiff_t i = start; i >= 0; --i) {
@@ -199,13 +202,9 @@ PriceLevel* FlatPriceMap::best_bid() {
 }
 
 PriceLevel* FlatPriceMap::best_ask() {
-    if (levels_.empty()) {
-        return nullptr;
-    }
-
-    std::ptrdiff_t start = best_ask_idx_.value;
-    if (start < 0 || start >= static_cast<std::ptrdiff_t>(slots_)) {
-        start = 0;
+    const std::ptrdiff_t start = best_ask_idx_.value;
+    if (start < 0) {
+        return nullptr;  // empty side: no scan
     }
 
     for (std::ptrdiff_t i = start; i < static_cast<std::ptrdiff_t>(slots_); ++i) {
@@ -239,8 +238,14 @@ std::int64_t FlatPriceMap::best_ask_price() const {
 
 BookSideSnapshot FlatPriceMap::snapshot_side(bool is_bid) const {
     BookSideSnapshot snap;
+    // best_ask_idx_ / best_bid_idx_ are the lowest / highest active level of this map.
+    const std::ptrdiff_t lo = best_ask_idx_.value;
+    const std::ptrdiff_t hi = best_bid_idx_.value;
+    if (lo < 0 || hi < 0) {
+        return snap;
+    }
     if (is_bid) {
-        for (std::ptrdiff_t i = static_cast<std::ptrdiff_t>(slots_) - 1; i >= 0; --i) {
+        for (std::ptrdiff_t i = hi; i >= lo; --i) {
             if (level_active_[static_cast<std::size_t>(i)] == 0) continue;
             const PriceLevel& lvl = levels_[static_cast<std::size_t>(i)];
             if (lvl.head == nullptr) continue;
@@ -261,7 +266,7 @@ BookSideSnapshot FlatPriceMap::snapshot_side(bool is_bid) const {
             snap.levels.push_back(std::move(ls));
         }
     } else {
-        for (std::size_t i = 0; i < slots_; ++i) {
+        for (std::size_t i = static_cast<std::size_t>(lo); i <= static_cast<std::size_t>(hi); ++i) {
             if (level_active_[i] == 0) continue;
             const PriceLevel& lvl = levels_[i];
             if (lvl.head == nullptr) continue;

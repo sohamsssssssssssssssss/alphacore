@@ -2,6 +2,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstdlib>
+#include <memory>
 #include <stdexcept>
 #include <vector>
 
@@ -92,7 +94,11 @@ struct BookSnapshot {
 
 class FlatPriceMap {
 public:
-    FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, bool owns_orders = true);
+    // order id -> resting order. Books that share one (all of a worker's books) also share id uniqueness.
+    using OrderIndex = std::vector<Order*>;
+
+    FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, bool owns_orders = true,
+                 OrderIndex* shared_index = nullptr);
     ~FlatPriceMap();
 
     FlatPriceMap(const FlatPriceMap&) = delete;
@@ -125,9 +131,14 @@ private:
     std::size_t slots_;
     bool unit_tick_;
 
-    std::vector<PriceLevel> levels_;
-    std::vector<std::uint8_t> level_active_;
-    std::vector<Order*> order_index_;
+    // calloc'd so a book only occupies the pages it has used (there is one book per symbol).
+    struct Free {
+        void operator()(void* p) const { std::free(p); }
+    };
+    std::unique_ptr<PriceLevel[], Free> levels_;
+    std::unique_ptr<std::uint8_t[], Free> level_active_;
+    OrderIndex own_index_;
+    OrderIndex& order_index_;
 
     struct alignas(64) CacheIndex {
         std::ptrdiff_t value;

@@ -1,5 +1,6 @@
 #include "engine.hpp"
 
+#include <algorithm>
 #include <chrono>
 #include <cstdlib>
 #include <thread>
@@ -32,8 +33,8 @@ WorkerThread::WorkerThread(std::int64_t min_price,
                            std::atomic<std::uint64_t>* rejected,
                            std::int64_t price_band_center,
                            std::int64_t price_band_half_width)
-    : running_(false), thread_(), in_queue_(), bid_book_(min_price, max_price, tick_size, false),
-      ask_book_(min_price, max_price, tick_size, false), pool_(), out_trades_(out), rejected_(rejected)
+    : running_(false), thread_(), in_queue_(), min_price_(min_price), max_price_(max_price), tick_size_(tick_size),
+      pool_(), out_trades_(out), rejected_(rejected)
 #ifdef ALPHACORE_FAULT_INJECT
       , price_band_center_(price_band_center), price_band_half_width_(price_band_half_width)
 #endif
@@ -67,11 +68,11 @@ void WorkerThread::join() {
 }
 
 #ifdef ALPHACORE_FAULT_INJECT
-bool WorkerThread::check_order_safety(const Order& incoming) {
+bool WorkerThread::check_order_safety(Book& book, const Order& incoming) {
     // --- CHECK 1: Self-trade prevention ---
     // Reject an order if it would trade against a resting order from the same session.
     if (incoming.side == Side::BID) {
-        PriceLevel* best_ask = ask_book_.best_ask();
+        PriceLevel* best_ask = book.asks.best_ask();
         if (best_ask && best_ask->head) {
             // The best ask's head is the order at the front of the queue
             Order* top = best_ask->head;
@@ -80,7 +81,7 @@ bool WorkerThread::check_order_safety(const Order& incoming) {
             }
         }
     } else {
-        PriceLevel* best_bid = bid_book_.best_bid();
+        PriceLevel* best_bid = book.bids.best_bid();
         if (best_bid && best_bid->head) {
             Order* top = best_bid->head;
             if (top->session_id == incoming.session_id && top->session_id != 0) {
@@ -92,7 +93,7 @@ bool WorkerThread::check_order_safety(const Order& incoming) {
     // --- CHECK 2: Wash-trade heuristic ---
     // Flag same-account cross: both sides of the potential trade belong to same account.
     if (incoming.side == Side::BID) {
-        PriceLevel* best_ask = ask_book_.best_ask();
+        PriceLevel* best_ask = book.asks.best_ask();
         if (best_ask && best_ask->head) {
             Order* top = best_ask->head;
             if (top->account_id == incoming.account_id && top->account_id != 0) {
@@ -100,7 +101,7 @@ bool WorkerThread::check_order_safety(const Order& incoming) {
             }
         }
     } else {
-        PriceLevel* best_bid = bid_book_.best_bid();
+        PriceLevel* best_bid = book.bids.best_bid();
         if (best_bid && best_bid->head) {
             Order* top = best_bid->head;
             if (top->account_id == incoming.account_id && top->account_id != 0) {
@@ -123,6 +124,12 @@ bool WorkerThread::check_order_safety(const Order& incoming) {
 }
 #endif
 
+void WorkerThread::snapshot(std::vector<BookSnapshot>& out) const {
+    for (const auto& [symbol_id, book] : books_) {
+        out.push_back({symbol_id, book->bids.snapshot_bids(), book->asks.snapshot_asks()});
+    }
+}
+
 void WorkerThread::run() {
     Order incoming(0, 1, 0, Side::BID, 0);
 
@@ -143,19 +150,30 @@ void WorkerThread::run() {
 }
 
 void WorkerThread::handle_order(const Order& incoming) {
-#ifdef ALPHACORE_FAULT_INJECT
-    // Run real safety checks. If any check fails, the order is silently dropped
-    // (in a real system this would send a rejection message to the client).
-    if (!check_order_safety(incoming)) {
-        return;
-    }
-#endif
-
     // A second live order with the same id would make remove() unlink the wrong one.
-    if (bid_book_.contains(incoming.order_id) || ask_book_.contains(incoming.order_id)) {
+    if (incoming.order_id < order_index_.size() && order_index_[incoming.order_id] != nullptr) {
         rejected_->fetch_add(1, std::memory_order_relaxed);
         return;
     }
+
+    auto it = books_.find(incoming.symbol_id);
+    if (it == books_.end()) {
+        if (books_.size() >= kMaxBooks) {
+            rejected_->fetch_add(1, std::memory_order_relaxed);
+            return;
+        }
+        it = books_.emplace(incoming.symbol_id,
+                            std::make_unique<Book>(min_price_, max_price_, tick_size_, &order_index_)).first;
+    }
+    Book& book = *it->second;
+
+#ifdef ALPHACORE_FAULT_INJECT
+    // Run real safety checks. If any check fails, the order is silently dropped
+    // (in a real system this would send a rejection message to the client).
+    if (!check_order_safety(book, incoming)) {
+        return;
+    }
+#endif
 
     Order* live = pool_.acquire(incoming.order_id, incoming.price, incoming.qty, incoming.side,
                                 incoming.symbol_id, incoming.timestamp_ns,
@@ -165,15 +183,15 @@ void WorkerThread::handle_order(const Order& incoming) {
     }
 
     if (live->side == Side::BID) {
-        match_bid(live);
+        match_bid(book, live);
     } else {
-        match_ask(live);
+        match_ask(book, live);
     }
 }
 
-void WorkerThread::match_bid(Order* bid) {
+void WorkerThread::match_bid(Book& book, Order* bid) {
     while (bid->qty > 0) {
-        PriceLevel* best_ask_level = ask_book_.best_ask();
+        PriceLevel* best_ask_level = book.asks.best_ask();
         if (best_ask_level == nullptr || best_ask_level->head == nullptr) {
             break;
         }
@@ -193,22 +211,22 @@ void WorkerThread::match_bid(Order* bid) {
         publish_trade(bid->order_id, ask->order_id, fill_px, fill_qty);
 
         if (ask->qty == 0) {
-            ask_book_.remove(ask->price, ask->order_id);
+            book.asks.remove(ask->price, ask->order_id);
             pool_.release(ask);
             continue;
         }
     }
 
     if (bid->qty > 0) {
-        bid_book_.insert(bid->price, bid);
+        book.bids.insert(bid->price, bid);
     } else {
         pool_.release(bid);
     }
 }
 
-void WorkerThread::match_ask(Order* ask) {
+void WorkerThread::match_ask(Book& book, Order* ask) {
     while (ask->qty > 0) {
-        PriceLevel* best_bid_level = bid_book_.best_bid();
+        PriceLevel* best_bid_level = book.bids.best_bid();
         if (best_bid_level == nullptr || best_bid_level->head == nullptr) {
             break;
         }
@@ -228,14 +246,14 @@ void WorkerThread::match_ask(Order* ask) {
         publish_trade(bid->order_id, ask->order_id, fill_px, fill_qty);
 
         if (bid->qty == 0) {
-            bid_book_.remove(bid->price, bid->order_id);
+            book.bids.remove(bid->price, bid->order_id);
             pool_.release(bid);
             continue;
         }
     }
 
     if (ask->qty > 0) {
-        ask_book_.insert(ask->price, ask);
+        book.asks.insert(ask->price, ask);
     } else {
         pool_.release(ask);
     }
@@ -317,13 +335,10 @@ bool MatchingEngine::pop_trade(Trade& trade) {
 
 std::vector<BookSnapshot> MatchingEngine::snapshot_all() const {
     std::vector<BookSnapshot> result;
-    result.reserve(workers_.size());
-    for (std::size_t i = 0; i < workers_.size(); ++i) {
-        BookSnapshot snap;
-        snap.symbol_id = static_cast<std::uint32_t>(i);
-        snap.bids = workers_[i]->snapshot_bids();
-        snap.asks = workers_[i]->snapshot_asks();
-        result.push_back(std::move(snap));
+    for (const auto& w : workers_) {
+        w->snapshot(result);
     }
+    std::sort(result.begin(), result.end(),
+              [](const BookSnapshot& a, const BookSnapshot& b) { return a.symbol_id < b.symbol_id; });
     return result;
 }
