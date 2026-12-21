@@ -125,15 +125,48 @@ bool partial_fill(std::uint16_t port) {
            expect(c.report(), {"11=REST", "32=6", "39=2"}) && expect(c.report(), {"11=S2", "32=6", "39=2"});
 }
 
+// A rejected order must neither kill the gateway nor reach the book.
+bool bad_field(std::uint16_t port, const std::string& qty, const std::string& px) {
+    Client c(port);
+    c.order("BAD", "1", qty, px);
+    c.order("SELL", "2", "10");
+    c.order("GOOD", "1", "10");
+    // If BAD reached the book it takes SELL first, so its report comes before GOOD's.
+    return expect(c.report(), {"11=GOOD", "32=10", "39=2"}) && expect(c.report(), {"11=SELL", "32=10", "39=2"});
+}
+
+bool max_u32_qty(std::uint16_t port) {
+    Client c(port);
+    c.order("BIG", "1", "4294967295");
+    c.order("SELL", "2", "10");
+    return expect(c.report(), {"11=BIG", "32=10", "39=1"}) && expect(c.report(), {"11=SELL", "32=10", "39=2"});
+}
+
 struct Case {
     std::string name;
     std::function<bool(std::uint16_t)> run;
 };
 
 std::vector<Case> cases() {
-    return {
+    std::vector<Case> all = {
         {"partial_fill", partial_fill},
+        {"max_u32_qty", max_u32_qty},
     };
+    const auto bad = [&all](const std::string& name, const std::string& qty, const std::string& px) {
+        all.push_back({"bad_field_" + name, [qty, px](std::uint16_t port) { return bad_field(port, qty, px); }});
+    };
+    bad("qty_text", "abc", "100");
+    bad("qty_empty", "", "100");
+    bad("qty_over_u64", "99999999999999999999", "100");
+    bad("qty_over_u32", "4294967306", "100");  // truncates to 10
+    bad("qty_negative", "-5", "100");
+    bad("qty_trailing", "10abc", "100");
+    bad("px_text", "10", "abc");
+    bad("px_empty", "10", "");
+    bad("px_over_i64", "10", "99999999999999999999");
+    bad("px_trailing", "10", "100abc");
+    bad("px_decimal", "10", "100.5");
+    return all;
 }
 
 bool run_case(const Case& test, std::uint16_t port) {
