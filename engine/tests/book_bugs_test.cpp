@@ -139,6 +139,44 @@ bool many_symbols() {
     return true;
 }
 
+// --- bug 4: snapshot_all while the worker changes the books (run under TSan) ---
+bool snapshot_while_matching() {
+    auto engine = make_engine();
+    std::thread producer([&] {
+        for (std::uint64_t id = 1; id <= 20'000; ++id)
+            engine->route(Order(id, 100 + static_cast<std::int64_t>(id % 5), 1 + id % 3,
+                                (id % 2) ? Side::BID : Side::ASK, static_cast<std::uint32_t>(id % 64)));
+    });
+    bool consistent = true;
+    for (int i = 0; i < 200; ++i) {
+        for (const BookSnapshot& book : engine->snapshot_all())
+            for (const BookSideSnapshot* side : {&book.bids, &book.asks})
+                for (const LevelSnapshot& level : side->levels) {
+                    std::uint64_t total = 0;
+                    for (const OrderSnapshot& o : level.orders) total += o.qty;
+                    consistent = consistent && total == level.total_qty;
+                }
+    }
+    producer.join();
+    engine->stop();
+    CHECK(consistent);
+    return true;
+}
+
+// The consumer thread itself takes a snapshot while the worker is blocked on a full trade queue.
+bool snapshot_with_full_trade_queue() {
+    auto engine = make_engine();
+    constexpr std::uint64_t kTrades = (1u << 20) + 100;
+    engine->route(Order(1, 100, 2'000'000, Side::ASK, 7));
+    for (std::uint64_t id = 2; id <= kTrades + 1; ++id) engine->route(Order(id, 100, 1, Side::BID, 7));
+    std::this_thread::sleep_for(std::chrono::seconds(2));
+    CHECK(engine->snapshot_all().size() == 1);
+    Trade t{};
+    for (std::uint64_t n = 0; n < kTrades;) n += engine->pop_trade(t) ? 1 : 0;
+    engine->stop();
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*fn)();
@@ -155,6 +193,8 @@ const Case kCases[] = {
     {"filled_id_can_be_reused", filled_id_can_be_reused, 20},
     {"symbols_do_not_cross", symbols_do_not_cross, 20},
     {"many_symbols", many_symbols, 120},
+    {"snapshot_while_matching", snapshot_while_matching, 120},
+    {"snapshot_with_full_trade_queue", snapshot_with_full_trade_queue, 120},
 };
 
 }  // namespace
