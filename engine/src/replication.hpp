@@ -20,6 +20,14 @@
 constexpr std::uint16_t kReplicationFrameVersion = 1;
 constexpr std::uint32_t kMaxEntryBytes = 1u << 20;
 
+#ifdef ALPHACORE_TEST_HOOKS
+// Test-only seam: runs after append() has read the lease, so a test can change
+// the lease at exactly that point. Compiled only into replication_bugs_test.
+namespace replication_test_hooks {
+inline std::function<void()> after_lease_read;
+}
+#endif
+
 class ReplicationLog {
 public:
     ReplicationLog(const std::string& journal_path, LeaderLease& lease);

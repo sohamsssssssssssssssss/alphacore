@@ -92,6 +92,7 @@ add_executable(replication_bugs_test tests/replication_bugs_test.cpp src/replica
 target_compile_options(replication_bugs_test PRIVATE -O3 -march=native)
 target_compile_features(replication_bugs_test PRIVATE cxx_std_20)
 target_include_directories(replication_bugs_test PRIVATE src/)
+target_compile_definitions(replication_bugs_test PRIVATE ALPHACORE_TEST_HOOKS)
 
 # Former split-brain counterexample; must pass since epoch fencing (specs/REPLICATION_FINDING.md).
 add_executable(split_brain_counterexample tests/split_brain_counterexample.cpp src/heartbeat.cpp)

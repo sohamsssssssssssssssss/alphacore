@@ -155,6 +155,9 @@ bool ReplicationLog::append(const std::uint8_t* entry, std::size_t len) {
     // Buffered frames keep the epoch they were appended under, so a receiver
     // that has since seen a newer epoch rejects them after a heal.
     const std::uint64_t epoch = lease_.epoch();
+#ifdef ALPHACORE_TEST_HOOKS
+    if (replication_test_hooks::after_lease_read) replication_test_hooks::after_lease_read();
+#endif
     if (!lease_.is_current()) {
         return false;
     }
