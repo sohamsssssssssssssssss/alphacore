@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <memory>
 #include <stdexcept>
+#include <unordered_map>
 #include <vector>
 
 enum class Side : std::uint8_t {
@@ -62,6 +63,41 @@ struct PriceLevel {
     bool empty() const;
 };
 
+// order id -> resting order. Small ids index a vector; ids >= kDenseIds go to a hash map, so the
+// vector stays bounded (128 MiB) and any 64-bit id works.
+struct OrderIndex {
+    static constexpr std::uint64_t kDenseIds = 1ull << 24;
+
+    std::vector<Order*> dense;
+    std::unordered_map<std::uint64_t, Order*> sparse;
+
+    Order* find(std::uint64_t id) const {
+        if (id < dense.size()) return dense[id];
+        if (id < kDenseIds) return nullptr;
+        const auto it = sparse.find(id);
+        return it == sparse.end() ? nullptr : it->second;
+    }
+    void set(std::uint64_t id, Order* order) {
+        if (id >= kDenseIds) {
+            sparse[id] = order;
+            return;
+        }
+        if (id >= dense.size()) {
+            std::size_t size = dense.empty() ? 1024 : dense.size();
+            while (size <= id) size <<= 1u;
+            dense.resize(size, nullptr);
+        }
+        dense[id] = order;
+    }
+    void erase(std::uint64_t id) {
+        if (id >= kDenseIds) {
+            sparse.erase(id);
+        } else if (id < dense.size()) {
+            dense[id] = nullptr;
+        }
+    }
+};
+
 // Snapshot of a single order (used for book-state comparison)
 struct OrderSnapshot {
     std::uint64_t order_id;
@@ -94,9 +130,7 @@ struct BookSnapshot {
 
 class FlatPriceMap {
 public:
-    // order id -> resting order. Books that share one (all of a worker's books) also share id uniqueness.
-    using OrderIndex = std::vector<Order*>;
-
+    // Books that share an index (all of a worker's books) also share id uniqueness.
     FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, bool owns_orders = true,
                  OrderIndex* shared_index = nullptr);
     ~FlatPriceMap();
@@ -107,7 +141,7 @@ public:
     // False (book unchanged) if order->order_id is already resting here.
     bool insert(std::int64_t price, Order* order);
     bool contains(std::uint64_t order_id) const {
-        return order_id < order_index_.size() && order_index_[order_id] != nullptr;
+        return order_index_.find(order_id) != nullptr;
     }
     bool remove(std::int64_t price, std::uint64_t order_id);
 

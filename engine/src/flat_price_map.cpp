@@ -115,15 +115,7 @@ bool FlatPriceMap::insert(std::int64_t price, Order* order) {
     }
 
     level.push_back(order);
-    const std::size_t oid = static_cast<std::size_t>(order->order_id);
-    if (oid >= order_index_.size()) {
-        std::size_t new_size = order_index_.empty() ? 1024 : order_index_.size();
-        while (new_size <= oid) {
-            new_size <<= 1u;
-        }
-        order_index_.resize(new_size, nullptr);
-    }
-    order_index_[oid] = order;
+    order_index_.set(order->order_id, order);
 
     const std::ptrdiff_t pidx = static_cast<std::ptrdiff_t>(idx);
     if (best_bid_idx_.value < pidx) {
@@ -136,11 +128,7 @@ bool FlatPriceMap::insert(std::int64_t price, Order* order) {
 }
 
 bool FlatPriceMap::remove(std::int64_t price, std::uint64_t order_id) {
-    const std::size_t oid = static_cast<std::size_t>(order_id);
-    if (oid >= order_index_.size()) {
-        return false;
-    }
-    Order* order = order_index_[oid];
+    Order* order = order_index_.find(order_id);
     if (order == nullptr) {
         return false;
     }
@@ -151,7 +139,7 @@ bool FlatPriceMap::remove(std::int64_t price, std::uint64_t order_id) {
     PriceLevel& level = levels_[idx];
 
     level.unlink(order);
-    order_index_[oid] = nullptr;
+    order_index_.erase(order_id);
     if (owns_orders_) {
         delete order;
     }

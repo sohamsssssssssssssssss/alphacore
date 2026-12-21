@@ -161,7 +161,7 @@ void WorkerThread::run() {
 
 void WorkerThread::handle_order(const Order& incoming) {
     // A second live order with the same id would make remove() unlink the wrong one.
-    if (incoming.order_id < order_index_.size() && order_index_[incoming.order_id] != nullptr) {
+    if (order_index_.find(incoming.order_id) != nullptr) {
         rejected_->fetch_add(1, std::memory_order_relaxed);
         return;
     }

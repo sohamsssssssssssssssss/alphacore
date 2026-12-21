@@ -55,7 +55,7 @@ private:
     static constexpr std::size_t kMaxBooks = 1024;
 
     struct Book {
-        Book(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, FlatPriceMap::OrderIndex* index)
+        Book(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, OrderIndex* index)
             : bids(min_price, max_price, tick_size, false, index),
               asks(min_price, max_price, tick_size, false, index) {}
         FlatPriceMap bids;
@@ -79,7 +79,7 @@ private:
     const std::int64_t min_price_;
     const std::int64_t max_price_;
     const std::int64_t tick_size_;
-    FlatPriceMap::OrderIndex order_index_;  // shared by all books: one lookup finds any live id
+    OrderIndex order_index_;  // shared by all books: one lookup finds any live id
     std::unordered_map<std::uint32_t, std::unique_ptr<Book>> books_;
 
     // Held by the worker while it changes books_, released while it waits for room in the trade queue.
