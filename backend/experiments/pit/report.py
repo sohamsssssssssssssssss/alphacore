@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 from . import simulator  # (also puts backend/ paths in place for the imports below)
@@ -59,6 +60,9 @@ def _side(data, result):
             "turnover_after_entry": float(np.mean(turnover)) if turnover else 0.0,
             "invested": [min(invested), float(np.mean(invested)), max(invested)],
             "carried_prices": carried,
+            "adv_fallbacks": [{"date": r.day.isoformat(), "security": s, "window_end": e.isoformat()}
+                              for r in rebalances for s, e in r.adv_fallbacks],
+            "dropped_targets": [{"date": r.day.isoformat(), "security": s} for r in rebalances for s in r.dropped],
             "rebalances": [{"rank_date": r.rank_date.isoformat(), "execution": r.day.isoformat(),
                             "positions": len(r.holdings), "costs": r.costs, "claims": r.claims, "cash": r.cash,
                             "equity": r.equity} for r in rebalances]}
@@ -73,7 +77,9 @@ def run_arm(data, config, last_close_exit=False):
     stats = statistics(basket.returns, benchmark.returns)
     active = [a - b for a, b in zip(basket.returns, benchmark.returns)]
     stats["autocorrelation"] = autocorrelation(active)
-    return {"statistics": stats, "periods": periods,
+    skipped = [{"rank_date": d.isoformat(), "eligible": len(data.eligible(d)[0])}
+               for d in sorted(data.m.members) if d < dates[0]]
+    return {"statistics": stats, "periods": periods, "start_skips": skipped,
             "eligible_counts": {d.isoformat(): len(data.eligible(d)[0]) for d in dates},
             "monthly": [{"rank_date": d.isoformat(), "period_end": end, "basket_net": b, "benchmark_net": m,
                          "active": b - m}
@@ -96,8 +102,17 @@ def assemble(arms, aborted, sensitivity, yahoo, record, prepared):
     same = other is not None and [m["period_end"] for m in other["monthly"]] == [m["period_end"] for m in primary["monthly"]]
     y = statistics([r["basket_net"] for r in yahoo], [r["benchmark_net"] for r in yahoo])
     d = prepared.loaded
-    demergers = [{**{k: v for k, v in x.items() if k != "covered"}, "symbol": d.symbol(x["symbol"], x["ex_date"]),
-                  "covered": [(k, c.isoformat()) for k, c in x["covered"]]} for x in prepared.demergers]
+    for arm in arms.values():  # security ids -> the symbol on that date
+        for side in ("basket", "benchmark"):
+            for key in ("carried_prices", "adv_fallbacks", "dropped_targets"):
+                for x in arm[side][key]:
+                    x["security"] = d.symbol(x["security"], date.fromisoformat(x["date"]))
+    shown = {(x["symbol"], x["ex_date"]): x for x in record["demergers"]}
+    demergers = []
+    for x in prepared.demergers:
+        symbol = d.symbol(x["symbol"], x["ex_date"])
+        seen = shown[(symbol, x["ex_date"].isoformat())]
+        demergers.append({**seen, "p": x["p"], "open": x["open"], "f": x["f"]})
     return {
         "status": "complete",
         "outcome": "Candidate (post hoc robustness)" if passed else "No evidence of an edge",
@@ -115,6 +130,13 @@ def assemble(arms, aborted, sensitivity, yahoo, record, prepared):
         "sensitivity": {"label": "hindsight-dependent", **sensitivity},
         "yahoo": {"label": "historical context only, not comparable", "statistics": y},
         "demergers": demergers,
+        "prior_close_ages": [{"symbol": d.symbol(x["symbol"], x["ex_date"]), "ex_date": x["ex_date"].isoformat(),
+                              "age_sessions": x["age_sessions"]} for x in prepared.priors],
+        "exclusions": record["exclusions"],
+        "frozen_list_differences": record["frozen_list_differences"],
+        "unmatched_action_rows": record["unmatched_action_rows"],
+        "list_changes": record["list_changes"],
+        "out_of_scope": record["out_of_scope"],
         "case_ledger": {arm: record["arms"][arm]["cases"] for arm in record["arms"]},
         "contributions": "not produced: A2 §8 does not define 'basket and benchmark contributions'",
     }
@@ -159,6 +181,29 @@ def render(result):
               "|---|---|---|---|---|---|---|"]
     lines += [f"| {x['symbol']} | {x['ex_date']} | {x['p']} | {x['open']} | {x['f']:.6f} | {x['delay_sessions']} | "
               f"{x['spos_circular']} |" for x in result["demergers"]]
+    lines += ["", "## Calendar", ""]
+    for arm, got in result["arms"].items():
+        months = got["monthly"]
+        lines.append(f"- {arm}: first rank date {months[0]['rank_date']}, terminal mark {months[-1]['period_end']}, "
+                     f"{len(months)} periods; skipped at the start: "
+                     + (", ".join(f"{x['rank_date']} ({x['eligible']} eligible)" for x in got["start_skips"]) or "none"))
+    lines += ["", "## Inputs used by exception", "",
+              "| Arm | Side | Carried prices | Earlier ADV window | Unheld target dropped |", "|---|---|---|---|---|"]
+    lines += [f"| {arm} | {side} | {len(got[side]['carried_prices'])} | {len(got[side]['adv_fallbacks'])} | "
+              f"{len(got[side]['dropped_targets'])} |"
+              for arm, got in result["arms"].items() for side in ("basket", "benchmark")]
+    lines += ["", "Each use, with source date and age, is listed in result.json.", "",
+              "## Universe differences", "", f"Excluded securities: {', '.join(result['exclusions']) or 'none'}.", ""]
+    for arm, diff in result["frozen_list_differences"].items():
+        lines += [f"- {arm}: only in the frozen list: {', '.join(diff['only_in_frozen_list']) or 'none'}",
+                  f"- {arm}: only in the arm: {', '.join(diff['only_in_arm']) or 'none'}"]
+    lines += ["", f"Logged unmatched action rows: {result['unmatched_action_rows']['count']}. "
+              f"Unexplained list changes: {sum(x['unexplained_count'] for x in result['list_changes'])}. "
+              f"Out-of-scope input problems listed: {len(result['out_of_scope'])}.", "", "## Stopped names", "",
+              "| Arm | Security | First frozen | Last trade | Sources |", "|---|---|---|---|---|"]
+    lines += [f"| {arm} | {c['symbol']} | {c['first_frozen']} | {c['last_trade']} | "
+              + "; ".join(f"{r['kind']}: {r['source']}" for r in c["records"]) + " |"
+              for arm, cases in result["case_ledger"].items() for c in cases]
     lines += ["", f"Contributions: {result['contributions']}.", "",
               f"Code commit {result['code_commit']}; input hash {result['input_hash']}.", "", POST_HOC, ""]
     return "\n".join(lines)

@@ -131,6 +131,8 @@ class Loaded:
     change_logs: list
     frozen_not_traded: list
     input_hash: str
+    exclusions: list
+    frozen_differences: dict
 
     def symbol(self, security, on=None):
         seen = self.symbols.get(security, {})
@@ -295,9 +297,14 @@ def load(root, universe_path, window=Window()):
     digest = hashlib.sha256()
     for name, value in sorted({**archive.hashes, "universe": hashlib.sha256(universe_bytes).hexdigest()}.items()):
         digest.update(f"{name}:{value}\n".encode())
-    return Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
+    frozen_now = {idn.canonical(s, FROZEN_AS_OF, changes) for s in frozen}
+    differences = {arm: idn.frozen_differences(frozen_now, set().union(*by_rank.values()))
+                   for arm, by_rank in listed.items()}
+    out = Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
                   raw_rows(by_day, changes), listed, symbols, changes, problems, logged, logs, not_traded,
-                  digest.hexdigest())
+                  digest.hexdigest(), [], differences)
+    out.exclusions = sorted(out.symbol(s) for s in excluded if s in rows)
+    return out
 
 
 def raw_rows(by_day, changes):

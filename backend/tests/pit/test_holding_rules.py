@@ -188,6 +188,30 @@ def test_sensitivity_has_no_exit_execution_for_a_name_first_frozen_at_the_mark()
     aborts(Reason.UNSETTLED_RULE, m, detail="first freezes at the terminal mark", last_close_exit=True)
 
 
+def test_an_unheld_target_without_an_open_is_dropped_and_listed():
+    m = build(others={"NEW": flat})
+    m.members[ENDS[13]] = m.members[ENDS[13]] - {"NEW"}
+    r = m.rows["NEW"][S[E1]]
+    m.rows["NEW"][S[E1]] = Row(r.symbol, r.series, 0.0, r.close, r.prevclose, r.qty, r.isin)
+    second = run(m).rebalances[1]
+    assert second.dropped == ("NEW",) and "NEW" not in second.holdings
+
+
+def test_a_held_name_using_an_earlier_adv_window_is_listed():
+    m = build()
+    del m.rows["AAA"][S[E1 - 5]]
+    result = run(m, COSTLY)
+    assert [name for name, _ in result.rebalances[1].adv_fallbacks] == ["AAA"]
+    assert result.rebalances[0].adv_fallbacks == ()
+
+
+def test_appending_a_later_action_changes_no_earlier_trade():
+    """A2 §12 future-action invariance."""
+    plain = run(build(), COSTLY)
+    later = run(build(step(E2 + 3, 50), [act(Kind.BONUS, E2 + 3, a=1, b=1)]), COSTLY)
+    assert later.rebalances == plain.rebalances
+
+
 # ---------- look-ahead ----------
 
 def cut(m, k):

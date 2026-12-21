@@ -7,6 +7,7 @@ Where the rules do not settle a case it raises UNSETTLED_RULE; nothing is chosen
 from __future__ import annotations
 
 import sys
+from bisect import bisect_right
 from dataclasses import asdict, dataclass, replace
 from datetime import date
 from pathlib import Path
@@ -78,10 +79,12 @@ class Data:
                 return self.m.rows[s][source].close / self.shares_after(s, 1.0, source, day), source
         raise stop(Reason.CARRY_UNDOCUMENTED, "no earlier close at all", s, day)
 
-    def adv(self, s, rank, day, held):
+    def adv(self, s, rank, day, held, used=None):
         got = impact_adv(self.m.rows[s], self.m.sessions, self.events.get(s, []), rank, day, held=held)
         if got is None:
             raise stop(Reason.NO_ADV, "no complete 63-session ADV window to cost a trade", s, day)
+        if used is not None and got[1] != self.m.sessions[bisect_right(self.m.sessions, rank) - 1]:
+            used.append((s, got[1]))
         return got[0]
 
     def eligible(self, rank):
@@ -355,7 +358,9 @@ class _Book:
             for s in [s for s in value if not data.observed(s, day)]:
                 price[s] = value.pop(s)
                 basket = [b for b in basket if b != s]
-        adv = {s: data.adv(s, rank, day, held=s in before) * price[s] for s in sorted(price)}  # INR at this price
+        fallbacks = []
+        adv = {s: data.adv(s, rank, day, s in before, fallbacks) * price[s] for s in sorted(price)}  # INR
+        dropped = tuple(s for s in sorted(basket) if s not in price and s not in before)
 
         pending = {f"~claim{i}": c["value"] for i, c in enumerate(self.claims)}  # no open: carried, never traded
         holdings = {**before, **{k: 1.0 for k in pending}}
@@ -385,7 +390,8 @@ class _Book:
         invested = (equity - self.cash) / equity
         if not GATE_INVESTED[0] <= invested <= GATE_INVESTED[1]:
             raise stop(Reason.INVESTED_GATE, f"invested fraction {invested!r} at {day}", on=day)
-        return Rebalance(rank, day, trades, dict(self.holdings), claims, self.cash, info["costs"], equity)
+        return Rebalance(rank, day, trades, dict(self.holdings), claims, self.cash, info["costs"], equity,
+                         dropped, tuple(fallbacks))
 
     def terminal_value(self, day, consider):
         """Mark at the terminal open; a name still frozen there follows A2 §1's order of rules."""

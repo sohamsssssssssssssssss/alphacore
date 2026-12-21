@@ -42,6 +42,7 @@ class Prepared:
         self.loaded = loaded
         self.problems = list(loaded.problems)
         self.demergers, self.events, self.data, self.walks, self.arm_aborts, self.flagged = [], {}, {}, {}, {}, []
+        self.priors = []
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
                       loaded.weekend, loaded.reviews)
         for security in sorted(loaded.rows):
@@ -67,6 +68,7 @@ class Prepared:
                 base, security, held=lambda day, spans=spans: any(a < day <= b for a, b in spans))
             assert got.events == self.events[security], security
             self.problems += [self._named(p) for p in got.problems]
+            self.priors += got.priors
             self.flagged += [(loaded.symbol(security, d), d.isoformat()) for d in got.flagged]
         self.scope = self._scope(held)
         primary = self.arm_aborts.get("point_in_time")
@@ -131,10 +133,13 @@ def build_record(prepared, config):
         overlap.append({"rank_date": rank.isoformat(), "point_in_time": len(a), "frozen_list": len(b),
                         "both": len(a & b)})
     held = {arm: set(w.held) for arm, w in prepared.walks.items()}
+    eligible = {arm: set().union(*(prepared.data[arm].eligible(r)[0] for r, _ in simulator.schedule(prepared.data[arm])))
+                for arm in ARMS}
     demergers = [{"symbol": d.symbol(x["symbol"], x["ex_date"]), "ex_date": x["ex_date"].isoformat(),
                   "open_date": x["open_date"].isoformat(), "delay_sessions": x["delay_sessions"],
                   "spos_circular": x["spos_circular"], "covered": [(k, c.isoformat()) for k, c in x["covered"]],
-                  "held_in": [arm for arm, names in held.items() if x["symbol"] in names]}
+                  "held_in": [arm for arm, names in held.items() if x["symbol"] in names],
+                  "eligible_in": [arm for arm, names in eligible.items() if x["symbol"] in names]}
                  for x in prepared.demergers]
     return {
         "status": "fail" if stop else "pass",
@@ -151,6 +156,8 @@ def build_record(prepared, config):
                           "unexplained": log["unexplained"], "disagreements": log["disagreements"]}
                          for log in d.change_logs],
         "frozen_list_not_traded": d.frozen_not_traded,
+        "exclusions": d.exclusions,
+        "frozen_list_differences": d.frozen_differences,
         "revision_warnings": [{"symbol": d.symbol(s), "kind": k, "ex_dates": [a.isoformat(), b.isoformat()]}
                               for s, k, a, b in loader.revision_warnings(d.actions)],
     }

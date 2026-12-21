@@ -1,9 +1,13 @@
 """Two-phase runner on a synthetic archive: phase 1 prints no performance, phase 2 refuses unless clean."""
 import json
 import subprocess
+import sys
 from datetime import date
+from pathlib import Path
 
 import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts" / "report"))
 
 from experiments.pit import loader, report, runner
 from experiments.pit.aborts import PitAbort, Reason
@@ -77,7 +81,16 @@ def test_run_writes_result_for_both_arms(checked, tmp_path):
     assert result["membership_overlap"][0] == {"rank_date": "2013-04-30", "point_in_time": 500,
                                                "frozen_list": 55, "both": 55} or result["membership_overlap"]
     assert len(result["arms"]["point_in_time"]["statistics"]["autocorrelation"]) == 12
+    primary = result["arms"]["point_in_time"]
+    assert primary["start_skips"] == [] and primary["basket"]["adv_fallbacks"] == []
+    assert primary["basket"]["dropped_targets"] == []
+    assert result["frozen_list_differences"]["point_in_time"]["only_in_frozen_list"] == ["NEWCO"]
+    assert result["exclusions"] == [] and result["prior_close_ages"] == []
     text = (out / "RESULT.md").read_text()
+    from check_report import BANNED
+    assert not BANNED.search(text)
+    for heading in ("## Calendar", "## Inputs used by exception", "## Universe differences", "## Stopped names"):
+        assert heading in text, heading
     assert "Post hoc robustness check, not new out-of-sample evidence." in text
     assert "historical context only, not comparable" in text and not (out / "ABORT.md").exists()
 
@@ -182,3 +195,31 @@ def test_yahoo_row_reads_the_registered_window():
     """Real file: only the row count and dates are asserted, never a number."""
     rows = report.yahoo_rows(report.YAHOO, expected=107)
     assert (len(rows), rows[0]["rebalance_date"], rows[-1]["rebalance_date"]) == (107, "2013-05-31", "2022-03-31")
+
+
+def test_missing_list_bad_manifest_and_missing_mark_abort(tmp_path):
+    universe = universe_file(tmp_path, NAMES)
+    root = write_archive(tmp_path / "a")
+    manifest = json.loads((root / "MANIFEST.json").read_text())
+    june = next(e for e in manifest["files"] if e["path"] == "lists/indices_dataJun2013.zip")
+    (root / june["path"]).unlink()
+    manifest["files"].remove(june)
+    (root / "MANIFEST.json").write_text(json.dumps(manifest))
+    stops(Reason.LIST_MISSING, root, universe)
+    (root / "MANIFEST.json").write_text("not json")
+    stops(Reason.SCHEMA, root, universe)
+    stops(Reason.MISSING_FILE, write_archive(tmp_path / "b", days=[d for d in DAYS if d < date(2013, 10, 1)]), universe)
+
+
+def test_bad_typed_records_abort(tmp_path, repo):
+    universe = universe_file(tmp_path, NAMES)
+    stops(Reason.SCHEMA, write_archive(tmp_path / "a", terms={"actions": [
+        {"symbol": "N00", "kind": "dividend", "ex_date": "2013-06-03", "source": "c", "surprise": 1}]}), universe)
+    for n, (terms, reason) in enumerate([
+            ({"cessations": [{"security": "N00", "kind": "cancelled", "source": "", "effective": "2013-06-03"}]},
+             "MISSING_TERMS"),
+            ({"actions": [{"symbol": "GHOST", "kind": "dividend", "ex_date": "2013-06-03", "amount": 1,
+                           "source": "c"}]}, "UNMATCHED_ACTION_ROW")]):
+        root = write_archive(tmp_path / f"t{n}", terms=terms)
+        got = runner.check(root, universe, tmp_path / "c.json", repo=repo, window=WINDOW)
+        assert got["status"] == "fail" and reason in {p["reason"] for p in got["problems"]}, (reason, got["problems"])

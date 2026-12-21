@@ -62,7 +62,9 @@ class Rebalance:
     claims: float                   # value of consideration received as a right but not yet usable
     cash: float
     costs: float
-    equity: float                   # cash + holdings at that open + claims
+    equity: float
+    dropped: tuple = ()        # unheld targets with no execution open, removed before sizing
+    adv_fallbacks: tuple = ()  # (held name, end of the earlier ADV window used)                   # cash + holdings at that open + claims
 
 
 @dataclass(frozen=True)
