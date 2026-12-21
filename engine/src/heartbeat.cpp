@@ -94,6 +94,7 @@ std::optional<std::uint64_t> LeaderLease::current_epoch() const {
 }
 
 std::uint64_t LeaderLease::promote() {
+    std::lock_guard<std::recursive_mutex> gate(gate_);
     std::lock_guard<std::mutex> lock(mu_);
     std::uint64_t next = max_seen_ + 1;
     if (next % 2 != node_id_) {
@@ -115,6 +116,18 @@ bool LeaderLease::should_step_down(std::uint64_t other_epoch) const {
 }
 
 bool LeaderLease::accept(std::uint64_t other_epoch) {
+    {
+        // A call that changes nothing does not wait for an in-flight apply, so
+        // same-epoch heartbeats are never stalled by a slow handler.
+        std::lock_guard<std::mutex> lock(mu_);
+        if (other_epoch < max_seen_) {
+            return false;
+        }
+        if (other_epoch == max_seen_ && !should_step_down_locked(other_epoch)) {
+            return true;
+        }
+    }
+    std::lock_guard<std::recursive_mutex> gate(gate_);
     std::lock_guard<std::mutex> lock(mu_);
     if (other_epoch < max_seen_) {
         return false;
@@ -123,6 +136,15 @@ bool LeaderLease::accept(std::uint64_t other_epoch) {
     if (should_step_down_locked(other_epoch)) {
         primary_ = false;
     }
+    return true;
+}
+
+bool LeaderLease::accept_and_apply(std::uint64_t other_epoch, const std::function<void()>& apply) {
+    std::lock_guard<std::recursive_mutex> gate(gate_);
+    if (!accept(other_epoch)) {
+        return false;
+    }
+    apply();
     return true;
 }
 

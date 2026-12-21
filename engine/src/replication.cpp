@@ -330,11 +330,10 @@ void BackupReceiver::run(std::uint16_t port) {
             if (!recv_exact(conn_fd_, entry.data(), len)) {
                 break;
             }
-            if (!lease_.accept(epoch)) {  // rule (d): epoch < max_seen
+            // rule (d): epoch < max_seen is rejected
+            if (!lease_.accept_and_apply(epoch, [&] { apply_entry(entry); })) {
                 rejected_stale_.fetch_add(1, std::memory_order_acq_rel);
-                continue;
             }
-            apply_entry(entry);
         }
 
         ::close(conn_fd_);
