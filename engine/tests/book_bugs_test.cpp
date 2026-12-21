@@ -265,6 +265,34 @@ bool stop_keeps_queued_orders_during_snapshots() {
     return true;
 }
 
+// --- review 2: continuous snapshot_all() callers must not stop matching or stop() ---
+bool snapshot_callers_do_not_starve_matching() {
+    auto engine = make_engine();
+    std::uint64_t id = 0;
+    for (int i = 0; i < 5'000; ++i) engine->route(Order(++id, 1 + i % 40, 1, Side::BID, static_cast<std::uint32_t>(i % 64)));
+    std::atomic<bool> done{false};
+    std::vector<std::thread> snapshotters;
+    for (int i = 0; i < 4; ++i)
+        snapshotters.emplace_back([&] {
+            while (!done) engine->snapshot_all();
+        });
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    for (int i = 0; i < 1'000; ++i) {
+        engine->route(Order(++id, 500, 1, Side::ASK, 999));
+        engine->route(Order(++id, 500, 1, Side::BID, 999));
+    }
+    int trades = 0;
+    Trade t{};
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(20);
+    while (trades < 1'000 && std::chrono::steady_clock::now() < deadline) trades += engine->pop_trade(t) ? 1 : 0;
+    std::printf("  %d of 1000 trades while 4 threads snapshot\n", trades);
+    CHECK(trades == 1'000);
+    engine->stop();  // while the snapshotters are still running
+    done = true;
+    for (auto& th : snapshotters) th.join();
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*fn)();
@@ -286,6 +314,7 @@ const Case kCases[] = {
     {"stop_with_full_trade_queue", stop_with_full_trade_queue, 60},
     {"snapshot_total_above_32_bits", snapshot_total_above_32_bits, 20},
     {"stop_keeps_queued_orders_during_snapshots", stop_keeps_queued_orders_during_snapshots, 120},
+    {"snapshot_callers_do_not_starve_matching", snapshot_callers_do_not_starve_matching, 60},
     {"map_huge_order_id", map_huge_order_id, 10},
     {"engine_huge_order_id", engine_huge_order_id, 10},
 };
