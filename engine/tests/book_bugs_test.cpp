@@ -248,6 +248,34 @@ bool stop_with_full_trade_queue() {
     return true;
 }
 
+// --- review 5: trades spilled by stop() stay ahead of trades made after a restart ---
+bool restart_keeps_trade_order() {
+    auto engine = make_engine();
+    constexpr std::uint64_t kTrades = (1u << 20) + 100;
+    engine->route(Order(1, 100, 2'000'000, Side::ASK, 7));
+    for (std::uint64_t id = 2; id <= kTrades + 1; ++id) engine->route(Order(id, 100, 1, Side::BID, 7));
+    engine->stop();  // 100 trades spill
+    std::uint64_t expected = 2;
+    Trade t{};
+    for (int i = 0; i < 10; ++i) {  // make some room in the queue
+        CHECK(engine->pop_trade(t) && t.buy_order_id == expected);
+        ++expected;
+    }
+    engine->start();
+    engine->route(Order(kTrades + 2, 100, 1, Side::BID, 7));
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+    engine->stop();
+    while (engine->pop_trade(t)) {
+        if (t.buy_order_id != expected)
+            std::printf("  got buy %llu, expected %llu\n", static_cast<unsigned long long>(t.buy_order_id),
+                        static_cast<unsigned long long>(expected));
+        CHECK(t.buy_order_id == expected);
+        ++expected;
+    }
+    CHECK(expected == kTrades + 3);
+    return true;
+}
+
 // --- bug 6: level total above 32 bits ---
 bool snapshot_total_above_32_bits() {
     auto engine = make_engine();
@@ -366,6 +394,7 @@ const Case kCases[] = {
     {"snapshot_while_matching", snapshot_while_matching, 120},
     {"snapshot_with_full_trade_queue", snapshot_with_full_trade_queue, 120},
     {"stop_with_full_trade_queue", stop_with_full_trade_queue, 60},
+    {"restart_keeps_trade_order", restart_keeps_trade_order, 60},
     {"snapshot_total_above_32_bits", snapshot_total_above_32_bits, 20},
     {"stop_keeps_queued_orders_during_snapshots", stop_keeps_queued_orders_during_snapshots, 120},
     {"snapshot_callers_do_not_starve_matching", snapshot_callers_do_not_starve_matching, 60},
