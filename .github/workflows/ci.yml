@@ -39,6 +39,13 @@ jobs:
           pip install -r requirements.txt
           pip install pytest pytest-asyncio httpx hypothesis
 
+      - name: Build C++ bridge (bridge tests fail in CI without it)
+        run: |
+          pip install pybind11==3.0.1
+          cmake -S engine -B engine/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build engine/build -j$(nproc) --target alphacore_cpp
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/engine/build" >> "$GITHUB_ENV"
+
       - name: Run tests
         env:
           DATABASE_URL: postgresql+asyncpg://soham:alphacore@localhost:5432/alphacore_test
@@ -135,6 +142,19 @@ jobs:
           ./mpsc_tsan_test
           ./fencing_tsan_test
           ./concurrent_invariant_test
+
+      - name: Run ITCH corpus (Release and ASan + UBSan)
+        run: |
+          cd engine
+          cmake --build build -j$(nproc) --target itch_corpus_test
+          cmake --build build_asan -j$(nproc) --target itch_corpus_test
+          ./build/itch_corpus_test
+          ./build_asan/itch_corpus_test
+
+      - name: Build C++ bridge and run its smoke test
+        run: |
+          cmake --build engine/build -j$(nproc) --target alphacore_cpp
+          PYTHONPATH=engine/build python engine/python/test_bridge.py
 
   tla:
     runs-on: ubuntu-latest

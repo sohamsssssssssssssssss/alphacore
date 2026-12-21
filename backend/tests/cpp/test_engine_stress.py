@@ -252,19 +252,19 @@ print(json.dumps({'ok': ok, 'err': err}))
     @pytest.mark.timeout(30)
     def test_fault_pool_exhaustion_recovery(self):
         rc, _out, _err = self._run_fault_subprocess("OB_FAULT_POOL_EXHAUSTION")
-        assert rc in {0, 1, -6}
+        assert rc == 0, _err
         self._assert_responsive_no_fault()
 
     @pytest.mark.timeout(30)
     def test_fault_queue_full_recovery(self):
         rc, _out, _err = self._run_fault_subprocess("OB_FAULT_QUEUE_FULL")
-        assert rc in {0, 1, -6}
+        assert rc == 0, _err
         self._assert_responsive_no_fault()
 
     @pytest.mark.timeout(30)
     def test_fault_partial_fill_crash_recovery(self):
         rc, _out, _err = self._run_fault_subprocess("OB_FAULT_PARTIAL_FILL_CRASH")
-        assert rc in {0, 1, -6}
+        assert rc == 0, _err
         self._assert_responsive_no_fault()
 
     @pytest.mark.timeout(30)
@@ -272,5 +272,5 @@ print(json.dumps({'ok': ok, 'err': err}))
         for fault in self._FAULTS:
             rc, _out, _err = self._run_fault_subprocess(fault)
             # No unrecoverable parent-process hang should occur.
-            assert rc in {0, 1, -6}
+            assert rc == 0, _err
             self._assert_responsive_no_fault()
