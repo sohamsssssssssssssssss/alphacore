@@ -177,6 +177,23 @@ bool snapshot_with_full_trade_queue() {
     return true;
 }
 
+// --- bug 5: stop() with a full trade queue and no consumer must return, losing no trade ---
+bool stop_with_full_trade_queue() {
+    auto engine = make_engine();
+    constexpr std::uint64_t kTrades = (1u << 20) + 100;
+    engine->route(Order(1, 100, 2'000'000, Side::ASK, 7));
+    for (std::uint64_t id = 2; id <= kTrades + 1; ++id) engine->route(Order(id, 100, 1, Side::BID, 7));
+    engine->stop();
+    std::uint64_t expected = 2;
+    Trade t{};
+    while (engine->pop_trade(t)) {
+        CHECK(t.buy_order_id == expected);  // none lost, none reordered
+        ++expected;
+    }
+    CHECK(expected == kTrades + 2);
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*fn)();
@@ -195,6 +212,7 @@ const Case kCases[] = {
     {"many_symbols", many_symbols, 120},
     {"snapshot_while_matching", snapshot_while_matching, 120},
     {"snapshot_with_full_trade_queue", snapshot_with_full_trade_queue, 120},
+    {"stop_with_full_trade_queue", stop_with_full_trade_queue, 60},
 };
 
 }  // namespace
