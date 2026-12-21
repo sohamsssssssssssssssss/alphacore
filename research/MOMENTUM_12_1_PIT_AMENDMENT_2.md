@@ -32,7 +32,7 @@ Files are under `data_snapshots/pit-universe/raw/`. Web documents were read on 2
 - Series: NSE's [legend of series](https://www.nseindia.in/static/market-data/legend-of-series) (SHA-256 `1c434a3a51b43ec16ae6762146a116b9ec24213bc57497561024bdd74cfe9c2c`) gives EQ as rolling settlement, BE as trade-for-trade surveillance and BZ as trade-for-trade for non-compliance with listing conditions. The `Readme.txt` in `PR031017.zip` describes EQ and BE as fully paid equity. It does not list BZ.
 - ISINs change on face-value splits: in the saved bhavcopies SOTL, GAEL and POLYMED each carry a new ISIN after their split.
 - The corporate-action export has no ISIN column and no publication or revision time. It uses later symbols for earlier events (for example BOSCH-HCIL). Its `FACE VALUE` column is not documented as the value on the ex-date.
-- Special pre-open session (SPOS): NSE's [FAQ](https://nsearchives.nseindia.com/web/sites/default/files/inline-files/FAQs%20on%20Special%20Pre-Open%20Session.pdf) (updated 17/10/25, SHA-256 `bcb53970455029c57ae3e67be352a9769dd6e3207c7913194fd481fed79a15bd`) applies it after restructuring to stocks with derivatives contracts. An [NSE Indices release](https://www.niftyindices.com/Press_Release/ind_prs26042023.pdf) (SHA-256 `9566a48ac191bf81fa6623fb1394236df2004e3d6c547848413a646d5c9a7981`), citing NSE's circular of May 27, 2020, says all restructuring cases. Neither establishes what applied to a given 2012–2023 event, so each event needs its own circular.
+- Special pre-open session (SPOS): NSE's [FAQ](https://nsearchives.nseindia.com/web/sites/default/files/inline-files/FAQs%20on%20Special%20Pre-Open%20Session.pdf) (updated 17/10/25, SHA-256 `bcb53970455029c57ae3e67be352a9769dd6e3207c7913194fd481fed79a15bd`) applies it after restructuring to stocks with derivatives contracts. An [NSE Indices release](https://www.niftyindices.com/Press_Release/ind_prs26042023.pdf) (SHA-256 `9566a48ac191bf81fa6623fb1394236df2004e3d6c547848413a646d5c9a7981`), citing NSE's circular of May 27, 2020, says all restructuring cases. Neither establishes what applied to a given 2012–2023 event, so whether a circular was found is recorded for each case and is not required (§3).
 - `symbolchange.csv` records TATAMOTORS to TMPV on 24-OCT-2025, as does [NSE circular CML70875](https://nsearchives.nseindia.com/content/circulars/CML70875.pdf) (SHA-256 `ae7140b4eb8e13430323dd565f2018f5d5474aa443ba64746a71ff863f0977df`). The TMCV equity symbol and ISIN are **unverified**.
 
 ## 1. Stopped trading
@@ -98,16 +98,17 @@ Replaces "adjusted for splits/bonuses/dividends from NSE corporate-action files 
 | Bonus equity `a` new for `b` held | `b / (a + b)` | share basis changes |
 | Rights `a` for `b` at issue price `S` | 1 if `S ≥ P`; else `((bP + aS) / (a + b)) / P` | holding only |
 | Cash dividend `D` per share, gross: interim, final and special | `1 − D / P`; `D ≥ P` aborts | holding only |
-| Demerger or scheme distributing value, **with** an official circular showing an SPOS for that security on that ex-date | `OPEN(ex-date) / P` | holding only |
-| Demerger or scheme distributing value without that circular | abort | |
+| Demerger or scheme distributing value, documented in an official NSE file with a clear ex-date, with or without an SPOS circular | `OPEN(ex-date) / P` (delayed open: below) | holding only |
 | Capital reduction or reconstruction, no other distribution | old shares / new shares, from documented terms. A face-value cut with an unchanged share count has `f = 1`. Unclear effect on share count: abort | share basis changes if the count changes |
 | Scheme documented to change neither holding nor value | 1 | none |
-| Preference shares, debentures, partly paid rights, other distributions in kind, or anything not listed | abort | |
+| Preference shares, debentures or other distributions in kind made outside a demerger or scheme; partly paid rights; or anything not listed | abort | |
 
 - **Combined steps.** A reduction followed by a consolidation, or similar, is applied step by step in the documented order. Unclear order: abort.
 - **Holdings.** As-traded holdings are multiplied by `1/f` on the ex-date for every row above. A dividend is therefore reinvested through the factor and is never also credited as cash.
 - **Count once.** `P` is always the raw prior close, never `PREVCLOSE`, so a dividend enters once even if `PREVCLOSE` reflects it.
-- **Demerger limit.** The SPOS rule treats the whole overnight change on the ex-date as distributed value reinvested in the parent.
+- **Demerger and scheme open.** Abort if the event or its ex-date is not officially documented, or if there is no valid open (§2) on the ex-date and none within the next 5 sessions. If the first valid open is later than the ex-date but within those 5 sessions, use it in place of `OPEN(ex-date)`, apply the factor and the holding multiplier on that date instead of the ex-date, and report the delay.
+- **Demerger limitation.** This treats the whole move from `P` to that open as distributed value, so a genuine market move over that gap is ignored for that security.
+- **Demerger report.** For every case used: security, ex-date, `P`, open, `f`, whether an SPOS circular was found (yes/no), and in which arm it was held or eligible.
 - **Terms.** Rights face value (needed for `S` when a premium is quoted) comes from a dated document. A percentage dividend is percentage × face value on the ex-date from a dated document. An amount with no currency unit needs a dated official announcement. Otherwise abort.
 - **Same-day events.** A dividend with a split or bonus: the order and the share basis of `D` must come from the official announcement. If `D` is per pre-event share, apply `1 − D/P` first and then the share-basis factor. If `D` is per post-event share and the share-basis factor is `g`, apply `g` first and then `1 − D/(gP)`. Unclear basis: abort. Any other same-day combination without a documented order: abort.
 - **Cross-checks.** `PREVCLOSE / P` must be within 0.5% of 1 or of the documented `f`, else abort. A difference above 0.5% from 1 with no matching action in the NSE file aborts. For a share-basis event with `f ≤ 0.8` or `f ≥ 1.25`, `OPEN / P` must be on the same side of 1 as `f`, else abort.
@@ -157,8 +158,12 @@ Replaces the exclusion and symbol-change sentences of protocol §2.
 
 Adds to protocol §2 decision 1.
 
-- Each membership change uses the effective date in its change notice. Record notice and effective dates.
-- Each difference between consecutive monthly lists must be explained by a notice effective by the later list's date, or by a documented symbol change. An unresolved discrepancy between list and notices aborts.
+- NSE's official monthly list is authoritative for membership as of its date.
+- Record notice and effective dates where a change notice exists.
+- A difference between consecutive lists with no matching notice or documented symbol change is logged as "unexplained by notice" and does not abort.
+- If a notice and the list disagree, the list applies. Log it.
+- Report the count and names of unexplained changes for each month.
+- Abort if a monthly list is missing, unreadable or fails schema validation, or if its row count is outside 495–505.
 - The April 2013 acceptance in protocol §2 stands.
 - Where publication timing is unknown, claim only a "retrospective reconstruction of effective membership".
 
@@ -205,8 +210,10 @@ Adds to protocol §9. All pass on synthetic data before any real #17 input is fe
 - Future-action invariance: appending a later corporate action changes no earlier eligibility decision, selection, trade quantity in as-traded shares, or cost.
 - ADV unit tests across a share-basis change.
 - Cases for conflicting cessation evidence, predecessor identity and a missing series.
-- A test for every abort condition above.
+- A test for every abort condition above, including: an undocumented demerger event or ex-date; no valid open on the ex-date or within the next 5 sessions; and a monthly list that is missing, unreadable, fails schema validation or has a row count outside 495–505.
+- A demerger whose first valid open is later than the ex-date but within 5 sessions: the delayed open is used, wealth is conserved and the delay is reported.
+- Unexplained list changes and notice-list disagreements are logged and do not abort.
 
 ## Known risk of abort
 
-Several rules abort rather than guess, and the run may well not complete. The saved 2013–2022 action exports hold 54 demerger rows and 62 arrangement or amalgamation rows across all listed equity (not filtered to index members, and possibly overlapping), and many give no terms. The official notice listing is already known to be incomplete ([FEASIBILITY.md](universe/FEASIBILITY.md)), and §7 aborts on any unexplained list change. The 2012 formation-period bhavcopies and action files have not been sampled. An abort is not a fail and not a pass.
+Several rules still abort rather than guess, so the run may not complete. Examples are an undocumented demerger event or ex-date, no valid open within the §3 limit, missing terms for another corporate action, and an action row that cannot be matched to a security. The saved 2013–2022 action exports hold 54 demerger rows and 62 arrangement or amalgamation rows across all listed equity (not filtered to index members, and possibly overlapping). The official notice listing is already known to be incomplete ([FEASIBILITY.md](universe/FEASIBILITY.md)); under §7 that is logged, not an abort. The 2012 formation-period bhavcopies and action files have not been sampled. An abort is not a fail and not a pass. Aborts are checked before any return is computed, so a dated amendment resolving one is still written without knowledge of the result.
