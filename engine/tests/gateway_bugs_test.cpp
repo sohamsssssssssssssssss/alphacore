@@ -142,6 +142,23 @@ bool max_u32_qty(std::uint16_t port) {
     return expect(c.report(), {"11=BIG", "32=10", "39=1"}) && expect(c.report(), {"11=SELL", "32=10", "39=2"});
 }
 
+// A new connection that reuses a closed client's descriptor must not get its fills.
+bool fd_reuse(std::uint16_t port) {
+    {
+        Client a(port);
+        a.order("A", "1", "10");
+        ::shutdown(a.fd, SHUT_WR);
+        if (!a.report().empty()) {  // returns at EOF: the gateway has closed its side
+            std::cout << "  unexpected report for A\n";
+            return false;
+        }
+    }
+    Client b(port);
+    b.order("B", "2", "10");
+    // A's fill would be sent before B's, so it would be the first report here.
+    return expect(b.report(), {"11=B", "32=10", "39=2"});
+}
+
 struct Case {
     std::string name;
     std::function<bool(std::uint16_t)> run;
@@ -151,6 +168,7 @@ std::vector<Case> cases() {
     std::vector<Case> all = {
         {"partial_fill", partial_fill},
         {"max_u32_qty", max_u32_qty},
+        {"fd_reuse", fd_reuse},
     };
     const auto bad = [&all](const std::string& name, const std::string& qty, const std::string& px) {
         all.push_back({"bad_field_" + name, [qty, px](std::uint16_t port) { return bad_field(port, qty, px); }});
