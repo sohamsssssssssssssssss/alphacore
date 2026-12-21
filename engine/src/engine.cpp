@@ -137,11 +137,10 @@ void WorkerThread::snapshot(std::vector<BookSnapshot>& out) const {
 
 void WorkerThread::run() {
     Order incoming(0, 1, 0, Side::BID, 0);
-    // One lock per batch, not per order.
+    // One lock per batch, not per order. False only when the queue is empty.
     auto drain_batch = [&] {
-        if (snapshot_waiters_.load(std::memory_order_relaxed) > 0 || !in_queue_.pop(incoming)) {
-            std::this_thread::yield();
-            return snapshot_waiters_.load(std::memory_order_relaxed) > 0;
+        if (!in_queue_.pop(incoming)) {
+            return false;
         }
         books_lock_.lock();
         int n = 0;
@@ -153,8 +152,11 @@ void WorkerThread::run() {
     };
 
     while (running_.load(std::memory_order_acquire)) {
-        drain_batch();
+        if (snapshot_waiters_.load(std::memory_order_relaxed) > 0 || !drain_batch()) {
+            std::this_thread::yield();
+        }
     }
+    // Stopping: drain everything, whoever is waiting for a snapshot.
     while (drain_batch()) {
     }
 }
