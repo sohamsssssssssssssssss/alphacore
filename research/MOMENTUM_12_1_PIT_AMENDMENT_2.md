@@ -66,7 +66,7 @@ Its value then changes only as follows:
 2. Otherwise the first valid close, if trading resumed by 31 March 2023.
 3. Otherwise 0.
 
-Official bhavcopies, as well as action and event files, are therefore needed through 31 March 2023. This uses later information **for valuation only**, never for selection, sizing or execution.
+Official bhavcopies, as well as action and event files, are therefore needed through 31 March 2023. The terminal rule uses later information **for valuation only**, never for selection, sizing or execution.
 
 **Evidence.** Conflicting or insufficient official evidence about an event, its terms or its dates aborts. A frozen name with no documented event is not conflicting evidence: it is carried, then valued by the terminal rule, subject to §2.
 
