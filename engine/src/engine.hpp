@@ -24,10 +24,11 @@ struct Trade {
 };
 
 // Trades a stopping worker could not fit in the output queue; pop_trade() returns them after the queued ones.
+// While any are left after a restart, workers wait instead of queueing newer trades ahead of them.
 struct TradeOverflow {
     std::mutex mutex;
     std::deque<Trade> trades;
-    std::atomic<bool> used{false};
+    std::atomic<std::size_t> pending{0};  // trades.size(), readable without the mutex
 };
 
 // FIFO lock: whoever asks first gets it next, so neither side of a hand-off can be starved.
@@ -114,7 +115,7 @@ private:
     MpscQueue<Trade, (1u << 20)>* out_trades_;
     std::atomic<std::uint64_t>* rejected_;
     TradeOverflow* overflow_;
-    bool spilling_{false};  // worker thread only; once set, later trades follow to keep their order
+    bool spilling_{false};  // set while overflowed trades are ahead of this worker's next one
 
 #ifdef ALPHACORE_FAULT_INJECT
     std::int64_t price_band_center_;

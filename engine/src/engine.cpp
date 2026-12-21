@@ -53,7 +53,7 @@ bool WorkerThread::enqueue(const Order& order) {
 }
 
 void WorkerThread::start() {
-    spilling_ = false;
+    spilling_ = overflow_->pending.load(std::memory_order_acquire) > 0;
     running_.store(true, std::memory_order_release);
     thread_ = std::thread([this]() {
         set_perf_qos();
@@ -302,13 +302,17 @@ void WorkerThread::publish_trade(std::uint64_t buy_id,
                                  std::int64_t px,
                                  std::uint32_t qty) {
     Trade t{buy_id, sell_id, px, qty, now_ns()};
-    while (spilling_ || !out_trades_->push(t)) {
+    for (;;) {
+        spilling_ = spilling_ && overflow_->pending.load(std::memory_order_acquire) > 0;
+        if (!spilling_ && out_trades_->push(t)) {
+            return;
+        }
         // Stopping: the consumer may be the thread waiting in stop(), so never block it.
-        if (spilling_ || !running_.load(std::memory_order_acquire)) {
+        if (!running_.load(std::memory_order_acquire)) {
             spilling_ = true;
             std::lock_guard<std::mutex> lock(overflow_->mutex);
             overflow_->trades.push_back(t);
-            overflow_->used.store(true, std::memory_order_release);
+            overflow_->pending.store(overflow_->trades.size(), std::memory_order_release);
             return;
         }
         books_lock_.unlock();  // the consumer may be in snapshot_all()
@@ -382,8 +386,8 @@ bool MatchingEngine::route(const Order& order) {
 }
 
 bool MatchingEngine::pop_trade(Trade& trade) {
-    // Read the flag first: a worker's queued trades are then visible before its overflowed ones.
-    const bool overflowed = overflow_.used.load(std::memory_order_acquire);
+    // Read the count first: a worker's queued trades are then visible before its overflowed ones.
+    const bool overflowed = overflow_.pending.load(std::memory_order_acquire) > 0;
     if (trades_out_.pop(trade)) {
         return true;
     }
@@ -396,6 +400,7 @@ bool MatchingEngine::pop_trade(Trade& trade) {
     }
     trade = overflow_.trades.front();
     overflow_.trades.pop_front();
+    overflow_.pending.store(overflow_.trades.size(), std::memory_order_release);
     return true;
 }
 
