@@ -146,6 +146,11 @@ std::size_t ItchReplayer::replay_file_count(const std::string& path, std::size_t
         const std::size_t total = carry + static_cast<std::size_t>(got);
         const std::size_t consumed = parser.parse(buf.data(), total, handler);
         carry = total - consumed;
+        // A truncated message is shorter than the largest one; more means an unknown type byte,
+        // and carrying it would overflow buf on the next read.
+        if (carry >= ItchParser::kTradeSize) {
+            return 0;
+        }
         if (carry > 0) {
             std::copy(buf.begin() + static_cast<std::ptrdiff_t>(consumed),
                       buf.begin() + static_cast<std::ptrdiff_t>(total),
