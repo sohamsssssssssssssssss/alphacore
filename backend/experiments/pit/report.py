@@ -95,9 +95,15 @@ def yahoo_rows(path, expected):
     return rows
 
 
+def verdict(statistics):
+    if statistics["ci_lower"] > 0:  # decided on the unrounded endpoint
+        return "Candidate (post hoc robustness)", [POST_HOC]
+    return "No evidence of an edge", [POST_HOC, FALSIFIED, NOT_ESTABLISHED]
+
+
 def assemble(arms, aborted, sensitivity, yahoo, record, prepared):
     primary = arms["point_in_time"]
-    passed = primary["statistics"]["ci_lower"] > 0  # decided on the unrounded endpoint
+    outcome, wording = verdict(primary["statistics"])
     other = arms.get("frozen_list")
     same = other is not None and [m["period_end"] for m in other["monthly"]] == [m["period_end"] for m in primary["monthly"]]
     y = statistics([r["basket_net"] for r in yahoo], [r["benchmark_net"] for r in yahoo])
@@ -115,8 +121,8 @@ def assemble(arms, aborted, sensitivity, yahoo, record, prepared):
         demergers.append({**seen, "p": x["p"], "open": x["open"], "f": x["f"]})
     return {
         "status": "complete",
-        "outcome": "Candidate (post hoc robustness)" if passed else "No evidence of an edge",
-        "wording": [POST_HOC] + ([] if passed else [FALSIFIED, NOT_ESTABLISHED]),
+        "outcome": outcome,
+        "wording": wording,
         "prediction": {"ir_between": [0.5, 0.9], "p_lower_bound_above_zero": 0.40},
         "code_commit": record["code_commit"],
         "input_hash": record["input_hash"],

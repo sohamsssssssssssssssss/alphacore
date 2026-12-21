@@ -234,7 +234,10 @@ def walk(data, config):
             if record.kind == "swap":
                 attempt(data.acquirer_close, record, s, day)
                 shares_due.append((record.share_date, record.acquirer))
-        held |= {acquirer for due, acquirer in shares_due if due <= day}
+        for due, acquirer in shares_due:
+            if due <= day:  # held from delivery, even if it is sold at this very execution
+                held.add(acquirer)
+                intervals.setdefault(acquirer, []).append((plan[k - 1][1], day))
         shares_due = [(due, acquirer) for due, acquirer in shares_due if due > day]
         eligible = data.eligible(rank)[0]
         for s in sorted(held | eligible):

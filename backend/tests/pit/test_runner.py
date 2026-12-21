@@ -223,3 +223,20 @@ def test_bad_typed_records_abort(tmp_path, repo):
         root = write_archive(tmp_path / f"t{n}", terms=terms)
         got = runner.check(root, universe, tmp_path / "c.json", repo=repo, window=WINDOW)
         assert got["status"] == "fail" and reason in {p["reason"] for p in got["problems"]}, (reason, got["problems"])
+
+
+def test_statistics_use_the_registered_bootstrap():
+    from engines.backtest_metrics import stationary_bootstrap_sharpe_ci
+    basket = [((i * 37) % 11 - 4) / 100 for i in range(107)]
+    want = stationary_bootstrap_sharpe_ci(basket, n_bootstrap=2000, confidence=0.95, mean_block_length=3,
+                                          periods_per_year=12, seed=2026, risk_free=0.0)
+    got = report.statistics(basket, [0.0] * 107)
+    assert (got["n"], got["ci_lower"], got["ci_upper"]) == (107, want["ci_lower"], want["ci_upper"])
+
+
+@pytest.mark.parametrize("lower,label", [(-0.1, "No evidence of an edge"), (0.0, "No evidence of an edge"),
+                                         (1e-18, "Candidate (post hoc robustness)")])
+def test_verdict_is_decided_on_the_unrounded_lower_endpoint(lower, label):
+    outcome, wording = report.verdict({"ci_lower": lower, "ci_upper": 0.9})
+    assert outcome == label and wording[0] == report.POST_HOC
+    assert (report.FALSIFIED in wording) == (label == "No evidence of an edge")

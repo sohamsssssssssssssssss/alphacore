@@ -374,3 +374,13 @@ def test_no_target_tradeable_is_unsettled():
         r = m.rows[s][S[E1]]
         m.rows[s][S[E1]] = Row(r.symbol, r.series, 0.0, r.close, r.prevclose, r.qty, r.isin)
     aborts(Reason.UNSETTLED_RULE, m, detail="no target can be traded")
+
+
+def test_a_swap_acquirer_is_held_for_every_phase_one_check():
+    start = E0 + 5
+    m = gone(swap(E0 + 9, E1 - 3, acquirer="NEW"))
+    m.rows["NEW"] = bars("NEW", flat, days=S[:T + 40])  # never on a list: held only through the swap
+    assert simulator.walk(simulator.Data(m), FREE).held["NEW"]
+    short = gone(swap(E0 + 9, E1 - 3, acquirer="NEW"))
+    short.rows["NEW"] = bars("NEW", lambda i: 100 if i >= E0 else None, days=S[:T + 40])
+    assert Reason.NO_ADV in {p.reason for p in simulator.walk(simulator.Data(short), FREE).problems}
