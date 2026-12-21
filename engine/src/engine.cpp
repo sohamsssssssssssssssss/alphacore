@@ -249,7 +249,8 @@ MatchingEngine::MatchingEngine(std::size_t num_threads,
                                std::int64_t max_price,
                                std::int64_t tick_size,
                                std::int64_t price_band)
-    : started_(false), workers_(), trades_out_(), price_band_(price_band) {
+    : started_(false), workers_(), trades_out_(), price_band_(price_band),
+      min_price_(min_price), max_price_(max_price), tick_size_(tick_size) {
     const std::size_t threads = (num_threads == 0) ? 1 : num_threads;
     workers_.reserve(threads);
     for (std::size_t i = 0; i < threads; ++i) {
@@ -290,11 +291,17 @@ std::size_t MatchingEngine::route_worker(std::uint32_t symbol_id) const {
     return static_cast<std::size_t>(std::hash<std::uint32_t>{}(symbol_id) % workers_.size());
 }
 
-void MatchingEngine::route(const Order& order) {
+bool MatchingEngine::route(const Order& order) {
+    // Checked here because a bad price would otherwise throw on the worker thread.
+    if (order.price < min_price_ || order.price >= max_price_ || (order.price - min_price_) % tick_size_ != 0) {
+        rejected_.fetch_add(1, std::memory_order_relaxed);
+        return false;
+    }
     const std::size_t idx = route_worker(order.symbol_id);
     while (!workers_[idx]->enqueue(order)) {
         std::this_thread::yield();
     }
+    return true;
 }
 
 bool MatchingEngine::pop_trade(Trade& trade) {

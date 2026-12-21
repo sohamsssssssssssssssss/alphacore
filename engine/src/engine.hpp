@@ -79,7 +79,10 @@ public:
 
     void start();
     void stop();
-    void route(const Order& order);
+    // False means rejected and not queued: price outside [min_price, max_price) or off the tick grid.
+    bool route(const Order& order);
+    // Orders rejected so far.
+    std::uint64_t rejected_orders() const { return rejected_.load(std::memory_order_relaxed); }
 
     bool pop_trade(Trade& trade);
     std::vector<BookSnapshot> snapshot_all() const;
@@ -91,4 +94,8 @@ private:
     std::vector<std::unique_ptr<WorkerThread>> workers_;
     MpscQueue<Trade, (1u << 20)> trades_out_;
     std::int64_t price_band_;
+    const std::int64_t min_price_;
+    const std::int64_t max_price_;
+    const std::int64_t tick_size_;
+    std::atomic<std::uint64_t> rejected_{0};
 };
