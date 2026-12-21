@@ -106,6 +106,39 @@ bool filled_id_can_be_reused() {
     return true;
 }
 
+// --- bug 3: books are per symbol, not per worker ---
+bool symbols_do_not_cross() {
+    auto engine = make_engine();  // one worker: both symbols share it
+    route_accepted(*engine, Order(1, 100, 10, Side::BID, 7));
+    route_accepted(*engine, Order(2, 100, 10, Side::ASK, 8));  // another symbol: must not match id 1
+    route_accepted(*engine, Order(3, 100, 4, Side::ASK, 7));   // same symbol: matches id 1
+    const auto trades = stop_and_drain(*engine);
+    for (const Trade& t : trades)
+        std::printf("  trade buy %llu sell %llu qty %u\n", static_cast<unsigned long long>(t.buy_order_id),
+                    static_cast<unsigned long long>(t.sell_order_id), t.qty);
+    CHECK(trades.size() == 1 && trades[0].sell_order_id == 3);
+    const auto books = engine->snapshot_all();
+    CHECK(books.size() == 2);
+    CHECK(books[0].symbol_id == 7 && books[0].bids.levels.size() == 1 && books[0].asks.levels.empty());
+    CHECK(books[1].symbol_id == 8 && books[1].asks.levels.size() == 1 && books[1].bids.levels.empty());
+    return true;
+}
+// Gateway symbol ids are hashes, so a worker can see many of them; the number of books is capped.
+bool many_symbols() {
+    auto engine = std::make_unique<MatchingEngine>(1, 1, 10'001, 1);  // small range: cheap under sanitizers
+    engine->start();
+    std::uint64_t id = 0;
+    for (std::uint32_t s = 0; s < 1024; ++s) {
+        route_accepted(*engine, Order(++id, 5'000, 1, Side::BID, s * 2654435761u));
+        route_accepted(*engine, Order(++id, 5'000, 1, Side::ASK, s * 2654435761u));
+    }
+    route_accepted(*engine, Order(++id, 5'000, 1, Side::BID, 12345));  // the 1025th symbol
+    const auto trades = stop_and_drain(*engine);
+    CHECK(trades.size() == 1024);
+    CHECK(engine->rejected_orders() == 1);
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*fn)();
@@ -120,6 +153,8 @@ const Case kCases[] = {
     {"duplicate_live_id", duplicate_live_id, 20},
     {"map_duplicate_id", map_duplicate_id, 20},
     {"filled_id_can_be_reused", filled_id_can_be_reused, 20},
+    {"symbols_do_not_cross", symbols_do_not_cross, 20},
+    {"many_symbols", many_symbols, 120},
 };
 
 }  // namespace
