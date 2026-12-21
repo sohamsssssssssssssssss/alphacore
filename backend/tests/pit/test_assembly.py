@@ -36,7 +36,7 @@ def reasons(result):
 
 def test_problem_without_a_security_always_aborts():
     with pytest.raises(PitAbort):
-        gate([Problem(Reason.UNMATCHED_FACTOR, "x")], Scope())
+        gate([Problem(Reason.UNMATCHED_FACTOR, "x")], Scope([]))
 
 
 def test_events_use_adjusted_prior_close_and_keep_wealth():
@@ -64,11 +64,12 @@ def test_factor_and_record_problems_carry_security_and_date():
 
 def test_delayed_demerger_takes_effect_on_the_open_and_is_reported():
     rows = bars(500, None, None, 350, prevclose={3: 500})
-    got = ac.security_events("AAA", rows, S[:4], [act(Kind.DEMERGER, 1)], held=lambda day: True)
+    got = ac.security_events("AAA", rows, S[:4], [act(Kind.DEMERGER, 1, spos_circular=False)],
+                             held=lambda day: True)
     assert got.problems == [] and got.flagged == []
     assert [(e.effective, e.f, e.g) for e in got.events] == [(S[3], 0.7, 1.0)]
     assert got.demergers == [{"symbol": "AAA", "ex_date": S[1], "p": 500, "open": 350, "f": 0.7,
-                              "open_date": S[3], "delay_sessions": 2}]
+                              "open_date": S[3], "delay_sessions": 2, "spos_circular": False}]
     assert vw.holding_after(70, got.events, S[0], S[2]) == 70  # unchanged until the open exists
 
 
@@ -101,7 +102,11 @@ def test_later_action_leaves_earlier_events_identical(kind, kw):
     prices = [100 + i for i in range(10)]
     base = [act(Kind.DIVIDEND, 2, amount=1)]
     before = ac.security_events("AAA", bars(*prices), S[:10], base)
-    after = ac.security_events("AAA", bars(*prices), S[:10], base + [act(kind, 8, **kw)])
+    later = bars(*prices)
+    if kind in (Kind.SPLIT, Kind.BONUS, Kind.DEMERGER):  # the ex-date open must move the right way
+        later = bars(*prices[:8], 20 if kind is Kind.SPLIT else 70, *prices[9:], prevclose={9: 20 if kind is Kind.SPLIT else 70})
+    after = ac.security_events("AAA", later, S[:10], base + [act(kind, 8, **kw)])
+    assert before.problems == [] and after.problems == []
     assert [e for e in after.events if e.effective < S[8]] == before.events
     for view in (lambda ev: vw.total_return(bars(*prices), ev, S[7]),
                  lambda ev: vw.holding_after(10, ev, S[0], S[7])):
@@ -141,3 +146,35 @@ def test_prior_close_carries_intervening_factor_and_reports_its_age():
     assert [e.f for e in got.events] == [0.2, pytest.approx(0.96)]
     assert got.priors == [{"symbol": "AAA", "ex_date": S[1], "p": 500, "age_sessions": 1},
                           {"symbol": "AAA", "ex_date": S[3], "p": pytest.approx(100), "age_sessions": 3}]
+    # PREVCLOSE is the unadjusted 500 while P is 100: A2 gives both readings of P, so this is not decided
+    assert reasons(got) == [(Reason.AMBIGUOUS_RULE, "AAA", S[3])]
+
+
+def test_scope_matches_across_a_symbol_change():
+    ch = [idn.SymbolChange("OLD", "NEW", S[5])]
+    scope = Scope(ch)
+    scope.add(["NEW"], S[0], S[9])  # the key raw_series produces
+    for name, day in (("OLD", S[1]), ("NEW", S[1]), ("OLD", None)):
+        with pytest.raises(PitAbort):
+            gate([Problem(Reason.DUPLICATE_ROW, "x", name, day)], scope)
+
+
+def test_delayed_demerger_prevclose_may_match_the_documented_factor():
+    rows = bars(500, None, 350, prevclose={2: 350})
+    got = ac.security_events("AAA", rows, S[:3], [act(Kind.DEMERGER, 1)])
+    assert got.problems == [] and [e.f for e in got.events] == [0.7]
+
+
+@pytest.mark.parametrize("i", [2, 3])
+def test_another_action_before_the_delayed_open_is_left_ambiguous(i):
+    rows = bars(500, None, None, 70, prevclose={3: 500})
+    got = ac.security_events("AAA", rows, S[:4], [act(Kind.DEMERGER, 1),
+                                                  act(Kind.SPLIT, i, old_shares=1, new_shares=5)])
+    assert (Reason.AMBIGUOUS_RULE, "AAA", S[i]) in reasons(got)
+    assert [e.f for e in got.events if e.f == 0.2] == []  # not applied a second time
+
+
+def test_documented_isin_seen_only_in_bz_is_in_the_chain():
+    link = idn.IsinLink("I1", "I2", S[1], "split", "circular")
+    chains = idn.build_chains([(S[0], "AAA", "I1")], [], [link])
+    assert chains.security_of == {"I1": "I1", "I2": "I1"}

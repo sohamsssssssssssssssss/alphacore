@@ -8,7 +8,7 @@ D = date(2015, 1, 5)
 
 
 def scope():
-    s = Scope()
+    s = Scope([])
     s.add(["AAA", "OLDAAA"], date(2015, 1, 1), date(2015, 1, 31))
     return s
 
@@ -34,7 +34,7 @@ def test_linked_symbol_and_undated_problem_are_in_scope():
                                     Reason.ACTION_COVERAGE])
 def test_file_level_problems_ignore_scope(reason):
     with pytest.raises(PitAbort):
-        gate([Problem(reason, "x", "ZZZ", D)], Scope())
+        gate([Problem(reason, "x", "ZZZ", D)], Scope([]))
 
 
 def test_abort_md_lists_reasons_and_has_no_performance_figures():

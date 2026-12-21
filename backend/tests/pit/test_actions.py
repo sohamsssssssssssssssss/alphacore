@@ -152,6 +152,12 @@ def test_cases_left_ambiguous():
     (Reason.MISSING_TERMS, act(Kind.DIVIDEND, percent=70, face_value=10)),
     (Reason.MISSING_TERMS, act(Kind.DIVIDEND, amount=3, currency_stated=False)),
     (Reason.DIVIDEND_GE_PRICE, act(Kind.DIVIDEND, amount=100)),
+    (Reason.MISSING_TERMS, act(Kind.DIVIDEND, amount=-5)),
+    (Reason.MISSING_TERMS, act(Kind.DIVIDEND, percent=0, face_value=10, face_value_source="doc")),
+    (Reason.MISSING_TERMS, act(Kind.SPLIT, old_shares=0, new_shares=5)),
+    (Reason.MISSING_TERMS, act(Kind.BONUS, a=-1, b=2)),
+    (Reason.MISSING_TERMS, act(Kind.RIGHTS, a=1, b=2, issue_price=-3)),
+    (Reason.MISSING_TERMS, act(Kind.REDUCTION, old_shares=10, new_shares=-1)),
     (Reason.UNCLEAR_SHARE_COUNT, act(Kind.REDUCTION)),
     (Reason.UNSUPPORTED_EVENT, act(Kind.RIGHTS, a=1, b=2, issue_price=5, partly_paid=True)),
     (Reason.UNSUPPORTED_EVENT, act(Kind.DISTRIBUTION_IN_KIND)),
@@ -253,5 +259,8 @@ def test_export_schema_and_coverage_abort():
     stops(Reason.ACTION_COVERAGE, ac.check_action_coverage, range(2013, 2024))
 
 
-def test_saved_exports_parse():
-    assert len(ac.read_action_export((RAW / "nse-2017.csv").read_text(encoding="utf-8-sig"))) > 1000
+def test_every_saved_export_parses():
+    files = sorted(RAW.glob("nse-*.csv"))
+    assert len(files) >= 11
+    for path in files:
+        assert ac.read_action_export(path.read_text(encoding="utf-8-sig")), path.name

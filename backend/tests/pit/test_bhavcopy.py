@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from experiments.pit import bhavcopy as bc
@@ -32,9 +32,12 @@ def test_schema_not_a_zip_aborts():
     stops(Reason.SCHEMA, bc.parse_bhavcopy, b"<html>", DAY)
 
 
-def test_saved_samples_match_the_schema():
-    for name, day in (("cm01APR2013bhav.csv.zip", DAY), ("cm01APR2022bhav.csv.zip", date(2022, 4, 1))):
-        assert len(bc.parse_bhavcopy((RAW / name).read_bytes(), day)) > 1000
+def test_every_saved_legacy_bhavcopy_matches_the_schema():
+    files = sorted(RAW.glob("cm*bhav.csv.zip"))
+    assert len(files) > 60
+    for path in files:
+        day = datetime.strptime(path.name[2:11], "%d%b%Y").date()
+        assert len(bc.parse_bhavcopy(path.read_bytes(), day)) > 1000, path.name
 
 
 def test_valid_observation_and_execution():
