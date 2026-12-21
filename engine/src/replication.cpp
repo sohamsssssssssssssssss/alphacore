@@ -15,10 +15,16 @@
 
 namespace {
 
+#ifdef MSG_NOSIGNAL
+constexpr int kSendFlags = MSG_NOSIGNAL;  // Linux: EPIPE instead of SIGPIPE
+#else
+constexpr int kSendFlags = 0;  // macOS uses SO_NOSIGPIPE on the socket
+#endif
+
 bool send_all(int fd, const std::uint8_t* data, std::size_t len) {
     std::size_t off = 0;
     while (off < len) {
-        const ssize_t n = ::send(fd, data + off, len - off, 0);
+        const ssize_t n = ::send(fd, data + off, len - off, kSendFlags);
         if (n <= 0) {
             return false;
         }
@@ -95,6 +101,13 @@ bool ReplicationLog::connect_locked() {
     if (fd < 0) {
         return false;
     }
+#ifdef SO_NOSIGPIPE
+    const int no_sigpipe = 1;
+    if (::setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &no_sigpipe, sizeof(no_sigpipe)) != 0) {
+        ::close(fd);
+        return false;
+    }
+#endif
 
     sockaddr_in addr{};
     addr.sin_family = AF_INET;
