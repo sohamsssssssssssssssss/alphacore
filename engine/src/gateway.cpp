@@ -54,6 +54,7 @@ struct OrderMeta {
     int fd;
     std::string cl_ord_id;
     Side side;
+    std::uint32_t leaves_qty;
 };
 
 bool set_nonblocking(int fd) {
@@ -135,7 +136,8 @@ bool parse_new_order(const std::string& msg,
     return true;
 }
 
-std::string build_exec_report(const std::string& cl_ord_id, Side side, std::uint32_t qty, std::int64_t px) {
+std::string build_exec_report(const std::string& cl_ord_id, Side side, std::uint32_t qty, std::int64_t px,
+                              bool filled) {
     std::string fix;
     fix.reserve(128);
     fix += "35=8\x01";
@@ -144,7 +146,7 @@ std::string build_exec_report(const std::string& cl_ord_id, Side side, std::uint
     fix += (side == Side::BID ? "1\x01" : "2\x01");
     fix += "32=" + std::to_string(qty) + "\x01";
     fix += "31=" + std::to_string(px) + "\x01";
-    fix += "39=2\x01";
+    fix += filled ? "39=2\x01" : "39=1\x01";
     return fix;
 }
 
@@ -210,9 +212,14 @@ void Gateway::run() {
                 if (it == order_meta.end()) {
                     return;
                 }
-                const std::string msg = build_exec_report(it->second.cl_ord_id, it->second.side, tr.qty, tr.price);
+                it->second.leaves_qty -= tr.qty;
+                const bool filled = it->second.leaves_qty == 0;
+                const std::string msg =
+                    build_exec_report(it->second.cl_ord_id, it->second.side, tr.qty, tr.price, filled);
                 (void)::send(it->second.fd, msg.data(), msg.size(), 0);
-                order_meta.erase(it);
+                if (filled) {
+                    order_meta.erase(it);
+                }
             };
             send_fill(tr.buy_order_id);
             send_fill(tr.sell_order_id);
@@ -300,7 +307,7 @@ void Gateway::run() {
                 }
 
                 const std::uint64_t oid = next_order_id++;
-                order_meta.emplace(oid, OrderMeta{fd, cl_ord_id, side});
+                order_meta.emplace(oid, OrderMeta{fd, cl_ord_id, side, qty});
                 engine_.route(Order(oid, price, qty, side, symbol_id));
             }
 
