@@ -1,0 +1,110 @@
+// Regression tests for order-book bugs. Each case runs in a forked child with a watchdog, so a crash or
+// hang fails only that case. Usage: book_bugs_test [case]. Exit 0 = every case passed.
+#include <sys/wait.h>
+#include <unistd.h>
+
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <memory>
+#include <thread>
+#include <type_traits>
+#include <vector>
+
+#include "engine.hpp"
+
+namespace {
+
+#define CHECK(cond)                                                              \
+    do {                                                                         \
+        if (!(cond)) {                                                           \
+            std::printf("  CHECK failed at line %d: %s\n", __LINE__, #cond);     \
+            return false;                                                        \
+        }                                                                        \
+    } while (0)
+
+// route() returned void before rejects existed; this lets the test build against both.
+template <class Engine>
+bool route_accepted(Engine& engine, const Order& order) {
+    if constexpr (std::is_same_v<decltype(engine.route(order)), bool>) {
+        return engine.route(order);
+    } else {
+        engine.route(order);
+        return true;
+    }
+}
+
+std::unique_ptr<MatchingEngine> make_engine(std::int64_t tick = 1, std::int64_t max_price = 1001) {
+    auto engine = std::make_unique<MatchingEngine>(1, 1, max_price, tick);  // ~50 MB: heap
+    engine->start();
+    return engine;
+}
+
+std::vector<Trade> stop_and_drain(MatchingEngine& engine) {
+    engine.stop();
+    std::vector<Trade> trades;
+    Trade t{};
+    while (engine.pop_trade(t)) trades.push_back(t);
+    return trades;
+}
+
+// --- bug 1: price outside the book's range ---
+bool rejects_price(std::int64_t bad_price, std::int64_t tick) {
+    auto engine = make_engine(tick);
+    const bool accepted = route_accepted(*engine, Order(1, bad_price, 10, Side::BID, 7));
+    CHECK(route_accepted(*engine, Order(2, 101, 10, Side::BID, 7)));
+    CHECK(route_accepted(*engine, Order(3, 101, 10, Side::ASK, 7)));
+    const auto trades = stop_and_drain(*engine);
+    CHECK(!accepted);
+    CHECK(trades.size() == 1 && trades[0].buy_order_id == 2);
+    return true;
+}
+bool price_at_max() { return rejects_price(1001, 1); }
+bool price_above_max() { return rejects_price(5000, 1); }
+bool price_below_min() { return rejects_price(0, 1); }
+bool price_off_tick() { return rejects_price(102, 5); }
+
+struct Case {
+    const char* name;
+    bool (*fn)();
+    unsigned timeout_s;
+};
+
+const Case kCases[] = {
+    {"price_at_max", price_at_max, 20},
+    {"price_above_max", price_above_max, 20},
+    {"price_below_min", price_below_min, 20},
+    {"price_off_tick", price_off_tick, 20},
+};
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    int failures = 0;
+    for (const Case& c : kCases) {
+        if (argc > 1 && std::strcmp(argv[1], c.name) != 0) continue;
+        std::fflush(stdout);
+        const pid_t pid = fork();  // the parent never creates threads
+        if (pid == 0) {
+            alarm(c.timeout_s);
+            const bool ok = c.fn();
+            std::fflush(stdout);
+            std::exit(ok ? 0 : 1);
+        }
+        int status = 0;
+        if (pid < 0 || waitpid(pid, &status, 0) != pid) return 2;
+        if (WIFEXITED(status) && WEXITSTATUS(status) == 0) {
+            std::printf("%s: PASS\n", c.name);
+            continue;
+        }
+        ++failures;
+        if (WIFSIGNALED(status))
+            std::printf("%s: FAIL (%s)\n", c.name,
+                        WTERMSIG(status) == SIGALRM ? "hung: watchdog SIGALRM" : strsignal(WTERMSIG(status)));
+        else
+            std::printf("%s: FAIL (exit %d)\n", c.name, WEXITSTATUS(status));
+    }
+    return failures == 0 ? 0 : 1;
+}
