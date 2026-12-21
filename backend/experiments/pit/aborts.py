@@ -1,0 +1,111 @@
+"""Typed abort reasons and the scope gate (PIT Amendment 2, 'Scope of per-security aborts')."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+from enum import Enum
+
+
+class Reason(str, Enum):
+    SCHEMA = "SCHEMA"
+    MISSING_FILE = "MISSING_FILE"
+    LOW_COVERAGE = "LOW_COVERAGE"
+    LIST_MISSING = "LIST_MISSING"
+    LIST_UNREADABLE = "LIST_UNREADABLE"
+    LIST_SCHEMA = "LIST_SCHEMA"
+    LIST_ROW_COUNT = "LIST_ROW_COUNT"
+    ACTION_COVERAGE = "ACTION_COVERAGE"
+    DUPLICATE_ROW = "DUPLICATE_ROW"
+    UNEXPLAINED_ISIN_CHANGE = "UNEXPLAINED_ISIN_CHANGE"
+    MULTIPLE_SUCCESSORS = "MULTIPLE_SUCCESSORS"
+    UNMATCHED_SYMBOL = "UNMATCHED_SYMBOL"
+    UNMATCHED_ACTION_ROW = "UNMATCHED_ACTION_ROW"
+    UNRESOLVED_RECORDS = "UNRESOLVED_RECORDS"
+    UNDOCUMENTED_EVENT = "UNDOCUMENTED_EVENT"
+    NO_OPEN_WITHIN_5 = "NO_OPEN_WITHIN_5"
+    MISSING_TERMS = "MISSING_TERMS"
+    UNCLEAR_SHARE_COUNT = "UNCLEAR_SHARE_COUNT"
+    DIVIDEND_GE_PRICE = "DIVIDEND_GE_PRICE"
+    UNSUPPORTED_EVENT = "UNSUPPORTED_EVENT"
+    SAME_DAY_BASIS = "SAME_DAY_BASIS"
+    SAME_DAY_ORDER = "SAME_DAY_ORDER"
+    PREVCLOSE_MISMATCH = "PREVCLOSE_MISMATCH"
+    UNMATCHED_FACTOR = "UNMATCHED_FACTOR"
+    DIRECTION = "DIRECTION"
+    MISSING_ACTION = "MISSING_ACTION"
+    MISSING_ACTION_UNCHECKED = "MISSING_ACTION_UNCHECKED"
+    AMBIGUOUS_RULE = "AMBIGUOUS_RULE"
+
+
+@dataclass(frozen=True)
+class Problem:
+    reason: Reason
+    detail: str
+    symbol: str | None = None
+    on: date | None = None
+
+
+class PitError(Exception):
+    """One security's problem; the caller collects it and gate() decides."""
+
+    def __init__(self, problem):
+        super().__init__(f"{problem.reason.value}: {problem.detail}")
+        self.problem = problem
+
+
+class PitAbort(Exception):
+    def __init__(self, problems, listed=()):
+        super().__init__("; ".join(f"{p.reason.value}: {p.detail}" for p in problems))
+        self.problems, self.listed = list(problems), list(listed)
+
+
+FILE_LEVEL = frozenset({Reason.SCHEMA, Reason.MISSING_FILE, Reason.LOW_COVERAGE, Reason.LIST_MISSING,
+                        Reason.LIST_UNREADABLE, Reason.LIST_SCHEMA, Reason.LIST_ROW_COUNT, Reason.ACTION_COVERAGE})
+
+
+class Scope:
+    """
+    Symbols and the date ranges whose data their calculations use (raw checks or holdings). Every name
+    is reduced to its latest symbol, so a problem under an old or a later name still matches.
+    """
+
+    def __init__(self, symbol_changes):
+        self.changes, self.intervals = list(symbol_changes), {}
+
+    def _key(self, symbol, on):
+        from .identity import FORMATION_START, canonical  # identity imports this module
+
+        return canonical(symbol, on or FORMATION_START, self.changes)
+
+    def add(self, symbols, start, end):
+        for symbol in symbols:
+            self.intervals.setdefault(self._key(symbol, start), []).append((start, end))
+
+    def __call__(self, symbol, on=None):
+        spans = self.intervals.get(self._key(symbol, on), [])
+        return bool(spans) if on is None else any(start <= on <= end for start, end in spans)
+
+
+def gate(problems, scope):
+    """Raise PitAbort for file-level or in-scope problems; otherwise return the out-of-scope ones."""
+    stop, listed = [], []
+    for p in problems:
+        # fail closed: a problem nobody attributed to a security cannot be shown to be out of scope
+        unscoped = p.reason in FILE_LEVEL or p.symbol is None
+        (stop if unscoped or scope(p.symbol, p.on) else listed).append(p)
+    if stop:
+        raise PitAbort(stop, listed)
+    return listed
+
+
+def render_abort_md(aborting, listed):
+    """ABORT.md content. Takes only Problems, so no performance figure can reach it."""
+    def table(problems):
+        rows = [f"| {p.reason.value} | {p.symbol or '-'} | {p.on.isoformat() if p.on else '-'} | {p.detail} |"
+                for p in problems]
+        return "\n".join(["| Reason | Security | Date | Detail |", "|---|---|---|---|", *rows])
+
+    return ("# Registry #17 run aborted\n\nNo performance statistic is reported.\n\n"
+            f"## Aborting problems\n\n{table(aborting)}\n\n## Out of scope (listed, not aborting)\n\n{table(listed)}\n")
+
+

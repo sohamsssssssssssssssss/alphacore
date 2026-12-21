@@ -1,0 +1,146 @@
+"""ISIN chains, symbol changes and the exclusion map (PIT Amendment 2 §6)."""
+from __future__ import annotations
+
+import csv
+import io
+from dataclasses import dataclass
+from datetime import date, datetime
+
+from .aborts import Problem, Reason
+
+CAPITAL_EVENTS = frozenset({"split", "consolidation", "face_value", "capital_reduction", "bonus", "rights", "scheme",
+                            "demerger"})
+OMITTED_SYMBOLS = frozenset({"TATAMTRDVR"})
+FORMATION_START = date(2012, 4, 1)
+
+
+@dataclass(frozen=True)
+class Chains:
+    security_of: dict   # ISIN -> security id (the chain's first observed ISIN)
+    problems: list
+
+
+@dataclass(frozen=True)
+class SymbolChange:
+    old: str
+    new: str
+    effective: date
+
+
+@dataclass(frozen=True)
+class IsinLink:
+    old: str
+    new: str
+    effective: date
+    kind: str
+    source: str
+    continuing: bool = True
+
+
+def read_symbol_changes(text):
+    out = []
+    for cells in list(csv.reader(io.StringIO(text.lstrip("\ufeff"))))[1:]:
+        if len(cells) >= 4:
+            out.append(SymbolChange(cells[1].strip(), cells[2].strip(),
+                                    datetime.strptime(cells[3].strip(), "%d-%b-%Y").date()))
+    return out
+
+
+def canonical(symbol, on, changes):
+    """Latest symbol of the security that traded as `symbol` on `on`."""
+    while True:
+        later = [c for c in changes if c.old == symbol and c.effective > on]
+        if not later:
+            return symbol
+        first = min(later, key=lambda c: c.effective)
+        symbol, on = first.new, first.effective
+
+
+def build_chains(observations, changes, links):
+    """
+    observations: (date, symbol, isin) from EQ/BE rows. ISINs are joined only by a sourced link
+    record, never by ex-date: saved files show the new ISIN appearing after the ex-date.
+    """
+    observations = sorted(observations)
+    documented = [k for k in links if k.source and k.kind in CAPITAL_EVENTS]
+    continuing = [k for k in documented if k.continuing]
+    successors_documented = {(k.old, k.new) for k in documented if not k.continuing}
+    problems = []
+    name_of = {}
+    for day, symbol, isin in observations:
+        name_of.setdefault(isin, (symbol, day))
+
+    parent = {}
+
+    def find(isin):
+        while parent.get(isin, isin) != isin:
+            isin = parent[isin]
+        return isin
+
+    for attr, other, reason, what in (
+            ("old", "new", Reason.MULTIPLE_SUCCESSORS, "two successors"),
+            ("new", "old", Reason.AMBIGUOUS_RULE, "two predecessors")):
+        seen = {}
+        for k in continuing:
+            seen.setdefault(getattr(k, attr), set()).add(getattr(k, other))
+        for isin, others in seen.items():
+            if len(others) > 1:
+                symbol, day = name_of.get(isin, (isin, None))
+                problems.append(Problem(reason, f"{isin} has {what}: {sorted(others)}", symbol, day))
+    for k in sorted(continuing, key=lambda k: k.effective):
+        parent[find(k.new)] = find(k.old)
+
+    last = {}
+    for day, symbol, isin in observations:
+        key = canonical(symbol, day, changes)
+        prev = last.get(key)
+        if prev and prev != isin and find(prev) != find(isin) and (prev, isin) not in successors_documented:
+            problems.append(Problem(Reason.UNEXPLAINED_ISIN_CHANGE, f"{prev} -> {isin}", symbol, day))
+        last[key] = isin
+    linked = {isin for k in continuing for isin in (k.old, k.new)}
+    return Chains({isin: find(isin) for isin in set(name_of) | linked}, problems)
+
+
+def excluded_securities(observations, chains, changes, names):
+    targets = {canonical(n, FORMATION_START, changes) for n in names}
+    return {chains.security_of[isin] for day, symbol, isin in observations
+            if canonical(symbol, day, changes) in targets}
+
+
+def arm_securities(member_securities, excluded, observations, chains):
+    omitted = {chains.security_of[isin] for _, symbol, isin in observations if symbol in OMITTED_SYMBOLS}
+    return set(member_securities) - set(excluded) - omitted
+
+
+def security_for(symbol, on, observations, chains, changes):
+    """
+    The security trading as `symbol` (dated, or a later name of it) at the latest observation on or
+    before `on`. None if unmatched or if two securities qualify.
+    """
+    key = canonical(symbol, on, changes)
+    hits = [(day, chains.security_of[isin]) for day, s, isin in observations
+            if day <= on and canonical(s, day, changes) == key]
+    if not hits:
+        return None
+    latest = max(day for day, _ in hits)
+    found = {security for day, security in hits if day == latest}
+    return found.pop() if len(found) == 1 else None
+
+
+def members(symbols, as_of, observations, chains, changes):
+    """Map a list's symbols to securities."""
+    found, problems = set(), []
+    for symbol in sorted(symbols):
+        security = security_for(symbol, as_of, observations, chains, changes)
+        if security is None:
+            problems.append(Problem(Reason.UNMATCHED_SYMBOL, "unmatched or ambiguous at list date", symbol, as_of))
+        else:
+            found.add(security)
+    return found, problems
+
+
+def frozen_differences(frozen_symbols, arm_symbols):
+    frozen, arm = set(frozen_symbols), set(arm_symbols)
+    return {"only_in_frozen_list": sorted(frozen - arm), "only_in_arm": sorted(arm - frozen)}
+
+
