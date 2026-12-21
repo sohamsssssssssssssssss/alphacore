@@ -10,6 +10,8 @@ Two pre-data reviews found rules that were missing or left to judgment at run ti
 
 "Abort" means: write `ABORT.md` with the diagnostic, report no performance statistic, and take no further step without a new dated amendment. Every abort condition that can be checked from inputs is checked, and the case ledger completed, before any return is computed.
 
+**Scope of per-security aborts** (§§1, 2, 3 and 6). They apply to a security only if, in either arm, it is held by the basket or benchmark, or it is on that arm's list at a rebalance after exclusions and passes two raw checks: a close on all 253 sessions, and INR ADV of at least 10,000,000. Both checks use the dated symbols linked by `symbolchange.csv`, with no adjustment factor or ISIN chain. The abort covers problems on any date whose data that security's calculations use. An out-of-scope problem is listed and does not stop the run. File-level, calendar and membership-list aborts are not limited by this scope.
+
 ## Evidence on NSE facts
 
 Files are under `data_snapshots/pit-universe/raw/`. Web documents were read on 2026-12-22 and are not committed; their SHA-256 values are given.
@@ -58,7 +60,13 @@ Its value then changes only as follows:
 - Frozen value and consideration not yet usable count as invested in the gate of protocol §6. A position written to 0 contributes 0.
 - Trading resumes: the name unfreezes and trades normally at the next scheduled rebalance.
 
-**Terminal mark.** A name still frozen at the terminal mark is valued there by whichever of these happens first, up to 31 March 2023: documented consideration (a swap at the acquirer's close on the effective date; cancellation is 0), or the first valid close after trading resumes. If neither happens, the value is 0. This uses later information **for valuation only**, never for selection, sizing or execution.
+**Terminal mark.** A name still frozen at the terminal mark is valued there by the first of these rules that applies:
+
+1. Documented consideration, if the case is resolved by 31 March 2023 (a swap at the acquirer's close on the effective date; cancellation is 0).
+2. Otherwise the first valid close, if trading resumed by 31 March 2023.
+3. Otherwise 0.
+
+Official bhavcopies, as well as action and event files, are therefore needed through 31 March 2023. This uses later information **for valuation only**, never for selection, sizing or execution.
 
 **Evidence.** Conflicting or insufficient official evidence about an event, its terms or its dates aborts. A frozen name with no documented event is not conflicting evidence: it is carried, then valued by the terminal rule, subject to §2.
 
@@ -82,20 +90,21 @@ Replaces the series and matching assumptions in protocol §2, the "temporary mis
 
 Replaces "adjusted for splits/bonuses/dividends from NSE corporate-action files only" in protocol §2 and "Dividends affect the return series and leave the share count unchanged" in §4.
 
-`PREVCLOSE(ex-date) / raw CLOSE(previous session)` is **not** used as the adjustment factor, because of the evidence above. Each factor `f` comes from documented terms, applies on the ex-date to all earlier prices, and applies equally to opens and closes. `P` is the raw close of the previous session.
+`PREVCLOSE(ex-date) / raw CLOSE(previous session)` is **not** used as the adjustment factor, because of the evidence above. Each factor `f` comes from documented terms, applies on the ex-date to all earlier prices, and applies equally to opens and closes. `P` is the last valid raw close before the ex-date, adjusted by the factors of any events between that close and the ex-date. Report its age in sessions.
 
 | Event | Price factor `f` | Shares |
 |---|---|---|
-| Split, consolidation, face-value change | new face value / old face value | share basis changes |
+| Split or consolidation, paid-up capital unchanged | old shares / new shares (equals new face value / old face value) | share basis changes |
 | Bonus equity `a` new for `b` held | `b / (a + b)` | share basis changes |
 | Rights `a` for `b` at issue price `S` | 1 if `S ≥ P`; else `((bP + aS) / (a + b)) / P` | holding only |
 | Cash dividend `D` per share, gross: interim, final and special | `1 − D / P`; `D ≥ P` aborts | holding only |
 | Demerger or scheme distributing value, **with** an official circular showing an SPOS for that security on that ex-date | `OPEN(ex-date) / P` | holding only |
 | Demerger or scheme distributing value without that circular | abort | |
-| Capital reduction with `n` new shares per old share and no other distribution | `1 / n` | share basis changes |
+| Capital reduction or reconstruction, no other distribution | old shares / new shares, from documented terms. A face-value cut with an unchanged share count has `f = 1`. Unclear effect on share count: abort | share basis changes if the count changes |
 | Scheme documented to change neither holding nor value | 1 | none |
 | Preference shares, debentures, partly paid rights, other distributions in kind, or anything not listed | abort | |
 
+- **Combined steps.** A reduction followed by a consolidation, or similar, is applied step by step in the documented order. Unclear order: abort.
 - **Holdings.** As-traded holdings are multiplied by `1/f` on the ex-date for every row above. A dividend is therefore reinvested through the factor and is never also credited as cash.
 - **Count once.** `P` is always the raw prior close, never `PREVCLOSE`, so a dividend enters once even if `PREVCLOSE` reflects it.
 - **Demerger limit.** The SPOS rule treats the whole overnight change on the ex-date as distributed value reinvested in the parent.
@@ -139,7 +148,7 @@ Replaces the exclusion and symbol-change sentences of protocol §2.
 - One effective-dated, ISIN-based exclusion map implements the 49 names and is applied identically to both NSE arms.
 - A security's ISIN chain is extended only by a documented continuing security: a symbol change, or an ISIN change from a face-value or capital event. An unexplained ISIN change aborts.
 - A new successor does not inherit its predecessor's price history. One historical security maps to at most one successor.
-- **TATAMOTORS.** TMPV is the same security renamed, so the exclusion covers it in both arms. The frozen November 2026 list kept TMPV and TMCV; excluding TMPV is a difference from that list. TMCV is a new security with no history in the window. If its identity cannot be verified for the map, abort.
+- **TATAMOTORS.** TMPV is the same security renamed, so the exclusion covers it in both arms. The frozen November 2026 list kept TMPV and TMCV; excluding TMPV is a difference from that list. TMCV inherits no history and has no bhavcopy rows in the window, so it is never eligible. Its unverified symbol and ISIN do not affect the run.
 - **TATAMTRDVR** stays omitted from selection and benchmark eligibility in both arms.
 - Report every difference between each arm's securities and the frozen symbol list.
 - The 49-name exclusion was chosen retrospectively, so survivorship bias is reduced, not fully removed.
@@ -200,4 +209,4 @@ Adds to protocol §9. All pass on synthetic data before any real #17 input is fe
 
 ## Known risk of abort
 
-Several rules abort rather than guess, and the run may well not complete. The saved 2013–2022 action exports hold 54 demerger rows and 62 arrangement or amalgamation rows across all listed equity (not filtered to index members, and possibly overlapping), and many give no terms. The official notice listing is already known to be incomplete ([FEASIBILITY.md](universe/FEASIBILITY.md)). An abort rule in §3 applies only to a security that enters eligibility, the benchmark or a holding in either arm, including its formation window. An abort is not a fail and not a pass.
+Several rules abort rather than guess, and the run may well not complete. The saved 2013–2022 action exports hold 54 demerger rows and 62 arrangement or amalgamation rows across all listed equity (not filtered to index members, and possibly overlapping), and many give no terms. The official notice listing is already known to be incomplete ([FEASIBILITY.md](universe/FEASIBILITY.md)), and §7 aborts on any unexplained list change. The 2012 formation-period bhavcopies and action files have not been sampled. An abort is not a fail and not a pass.
