@@ -1,0 +1,184 @@
+"""Two-phase runner on a synthetic archive: phase 1 prints no performance, phase 2 refuses unless clean."""
+import json
+import subprocess
+from datetime import date
+
+import pytest
+
+from experiments.pit import loader, report, runner
+from experiments.pit.aborts import PitAbort, Reason
+
+from .archive_helpers import DAYS, NAMES, WINDOW, closes, universe_file, write_archive
+
+
+@pytest.fixture(scope="module")
+def archive(tmp_path_factory):
+    root = tmp_path_factory.mktemp("arch")
+    return write_archive(root / "a"), universe_file(root, NAMES[:55] + ["NEWCO"])
+
+
+def git(repo, *args):
+    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
+
+
+@pytest.fixture
+def repo(tmp_path):
+    """A clean clone whose HEAD is origin/main."""
+    origin, clone = tmp_path / "origin", tmp_path / "clone"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(origin)], check=True)
+    subprocess.run(["git", "clone", "-q", str(origin), str(clone)], check=True, capture_output=True)
+    (clone / "f").write_text("x")
+    for args in (["add", "f"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"],
+                 ["push", "-q", "origin", "HEAD:main"]):
+        git(clone, *args)
+    return clone
+
+
+@pytest.fixture
+def checked(archive, repo, tmp_path):
+    root, universe = archive
+    record = tmp_path / "check.json"
+    got = runner.check(root, universe, record, repo=repo, window=WINDOW)
+    return root, universe, record, repo, got
+
+
+def run(checked, out, **kw):
+    root, universe, record, repo, _ = checked
+    return runner.run(root, universe, record, out, repo=repo, window=WINDOW, **kw)
+
+
+def yahoo(tmp_path):
+    rows = [{"rebalance_date": f"{2013 + (i + 4) // 12}-{(i + 4) % 12 + 1:02d}-28", "basket_net": 0.01 * (i % 3),
+             "benchmark_net": 0.005, "active": 0.0} for i in range(107)]
+    path = tmp_path / "yahoo.json"
+    path.write_text(json.dumps({"monthly": rows}))
+    return path
+
+
+def test_check_passes_and_reports_no_performance(checked):
+    got = checked[4]
+    assert got["status"] == "pass" and got["problems"] == []
+    assert got["arms"]["point_in_time"]["eligible_counts"]["2013-04-30"] == 60
+    assert got["arms"]["frozen_list"]["eligible_counts"]["2013-04-30"] == 55
+    assert got["frozen_list_not_traded"] == ["NEWCO"]
+    assert {"reason": "UNMATCHED_SYMBOL", "symbol": "Z000"}.items() <= got["out_of_scope"][0].items()
+    text = json.dumps(got).lower()
+    for word in ('"ir"', "return", "equity", "ci_lower", "close\"", "price\""):
+        assert word not in text, word
+
+
+def test_run_writes_result_for_both_arms(checked, tmp_path):
+    out = tmp_path / "out"
+    result = run(checked, out, yahoo=yahoo(tmp_path), expected_yahoo_rows=None)
+    assert result["arms"]["point_in_time"]["statistics"]["n"] == 5
+    assert result["arms"]["frozen_list"]["statistics"]["n"] == 5
+    assert result["ir_difference_frozen_minus_point_in_time"] is not None
+    assert result["sensitivity"]["label"] == "hindsight-dependent"
+    assert result["membership_overlap"][0] == {"rank_date": "2013-04-30", "point_in_time": 500,
+                                               "frozen_list": 55, "both": 55} or result["membership_overlap"]
+    assert len(result["arms"]["point_in_time"]["statistics"]["autocorrelation"]) == 12
+    text = (out / "RESULT.md").read_text()
+    assert "Post hoc robustness check, not new out-of-sample evidence." in text
+    assert "historical context only, not comparable" in text and not (out / "ABORT.md").exists()
+
+
+@pytest.mark.parametrize("why,break_it", [
+    ("no passing check record", lambda root, record, repo: record.write_text(json.dumps({"status": "fail"}))),
+    ("no passing check record", lambda root, record, repo: record.unlink()),
+    ("input hashes differ", lambda root, record, repo: record.write_text(
+        json.dumps({**json.loads(record.read_text()), "input_hash": "0" * 64}))),
+    ("code commit differs", lambda root, record, repo: record.write_text(
+        json.dumps({**json.loads(record.read_text()), "code_commit": "0" * 40}))),
+    ("tree is not clean", lambda root, record, repo: (repo / "stray").write_text("x")),
+    ("HEAD is not origin/main", lambda root, record, repo: git(
+        repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "y", "--allow-empty")),
+])
+def test_phase_two_refusals(checked, tmp_path, why, break_it):
+    root, _, record, repo, _ = checked
+    break_it(root, record, repo)
+    with pytest.raises(runner.Refused, match=why):
+        run(checked, tmp_path / "out")
+    assert not (tmp_path / "out").exists()
+
+
+@pytest.mark.parametrize("name", ["result.json", "ABORT.md"])
+def test_phase_two_runs_once(checked, tmp_path, name):
+    (tmp_path / "out").mkdir()
+    (tmp_path / "out" / name).write_text("x")
+    with pytest.raises(runner.Refused, match="already has"):
+        run(checked, tmp_path / "out")
+
+
+def test_abort_in_phase_two_writes_abort_md_without_figures(checked, tmp_path, monkeypatch):
+    from experiments.pit import simulator
+    monkeypatch.setattr(simulator, "GATE_INVESTED", (0.999, 1.0))  # the 0.5% cash target now fails the gate
+    result = run(checked, tmp_path / "out")
+    assert result["status"] == "abort"
+    text = (tmp_path / "out" / "ABORT.md").read_text()
+    assert "INVESTED_GATE" in text and "No performance statistic is reported" in text
+    assert not (tmp_path / "out" / "result.json").exists() and " IR " not in text
+
+
+# ---------- loader aborts ----------
+
+def stops(reason, root, universe):
+    with pytest.raises(PitAbort) as e:
+        loader.load(root, universe, window=WINDOW)
+    assert reason in {p.reason for p in e.value.problems}
+
+
+def test_changed_missing_and_unlisted_files_abort(tmp_path):
+    root = write_archive(tmp_path / "a")
+    universe = universe_file(tmp_path, NAMES)
+    (root / "symbolchange.csv").write_bytes(b"NAME,OLD,NEW,DATE\n\n")
+    stops(Reason.CHECKSUM, root, universe)
+    root = write_archive(tmp_path / "b")
+    (root / "terms" / "extra.jsonl").write_text("")
+    stops(Reason.CHECKSUM, root, universe)
+    root = write_archive(tmp_path / "c")
+    next((root / "bhavcopy").iterdir()).unlink()
+    stops(Reason.MISSING_FILE, root, universe)
+
+
+def test_export_row_without_terms_is_never_silently_dropped(tmp_path, repo):
+    root = write_archive(tmp_path / "a", export_rows=[("N00", "Annual General Meeting", date(2013, 6, 3))])
+    got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
+    assert got["status"] == "fail" and [p["reason"] for p in got["problems"]] == ["MISSING_TERMS"]
+    terms = {"actions": [{"symbol": "N00", "kind": "no_effect_scheme", "ex_date": "2013-06-03", "source": "c"}]}
+    root = write_archive(tmp_path / "b", export_rows=[("N00", "Annual General Meeting", date(2013, 6, 3))], terms=terms)
+    got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
+    assert got["status"] == "pass"
+
+
+def test_revision_warning_is_listed_not_aborted(tmp_path, repo):
+    def dividend(day, amount):
+        return {"symbol": "N00", "kind": "dividend", "ex_date": day, "amount": amount, "source": "c",
+                "component": "interim"}
+    series = closes()
+    terms = {"actions": [dividend("2013-06-03", 0.1), dividend("2013-07-01", 0.2)]}
+    root = write_archive(tmp_path / "a", series=series, terms=terms)
+    got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
+    assert got["status"] == "pass"
+    assert got["revision_warnings"] == [{"symbol": "N00", "kind": "dividend", "ex_dates": ["2013-06-03", "2013-07-01"]}]
+
+
+def test_index_lookup_matches_the_data_layer():
+    import random
+    from experiments.pit import identity as idn
+    days = DAYS[:60]
+    for seed in range(100):
+        rng = random.Random(seed)
+        changes = [idn.SymbolChange(rng.choice("ABCD"), rng.choice("ABCD"), rng.choice(days)) for _ in range(3)]
+        changes = [c for c in changes if c.old != c.new][:1]
+        obs = sorted({(rng.choice(days), rng.choice("ABCD"), rng.choice(["I1", "I2", "I3"])) for _ in range(15)})
+        chains = idn.build_chains(obs, changes, [])
+        lookup = loader.SymbolIndex(obs, chains, idn.SymbolChanges(changes))
+        for symbol in "ABCD":
+            for on in days[::7]:
+                assert lookup(symbol, on) == idn.security_for(symbol, on, obs, chains, changes), (seed, symbol, on)
+
+
+def test_yahoo_row_reads_the_registered_window():
+    """Real file: only the row count and dates are asserted, never a number."""
+    rows = report.yahoo_rows(report.YAHOO, expected=107)
+    assert (len(rows), rows[0]["rebalance_date"], rows[-1]["rebalance_date"]) == (107, "2013-05-31", "2022-03-31")

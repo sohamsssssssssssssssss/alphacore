@@ -1,0 +1,164 @@
+"""Statistics and rendering for registry #17 (protocol §7, A2 §§8-11)."""
+from __future__ import annotations
+
+import json
+from dataclasses import replace
+from pathlib import Path
+
+from . import simulator  # (also puts backend/ paths in place for the imports below)
+
+import numpy as np
+from engines.backtest_metrics import stationary_bootstrap_sharpe_ci
+from oos_basket import _ir
+
+from .aborts import PitAbort, Problem, Reason
+
+N_BOOTSTRAP, MEAN_BLOCK, SEED, CONFIDENCE, PERIODS_PER_YEAR = 2000, 3, 2026, 0.95, 12
+
+
+def statistics(basket_returns, benchmark_returns):
+    active = np.asarray(basket_returns, dtype=float) - np.asarray(benchmark_returns, dtype=float)
+    ci = stationary_bootstrap_sharpe_ci(active.tolist(), n_bootstrap=N_BOOTSTRAP, confidence=CONFIDENCE,
+                                        mean_block_length=MEAN_BLOCK, periods_per_year=PERIODS_PER_YEAR,
+                                        seed=SEED, risk_free=0.0)
+    return {"n": int(active.size), "ir": _ir(active), "ci_lower": float(ci["ci_lower"]),
+            "ci_upper": float(ci["ci_upper"])}
+
+
+# ---------- arms, assembly and rendering ----------
+
+YAHOO = Path(__file__).resolve().parents[3] / "research" / "momentum" / "erratum_1_result.json"
+YAHOO_WINDOW = ("2013-05-31", "2022-03-31")
+POST_HOC = ("Post hoc robustness check, not new out-of-sample evidence. The forward paper test remains the "
+            "deciding test.")
+FALSIFIED = "12-1 momentum candidate status does not survive point-in-time universe."
+NOT_ESTABLISHED = ("Fails the prespecified confidence criterion; does not establish absence of momentum or how much "
+                   "of #14 was survivorship bias.")
+
+
+def autocorrelation(values, lags=range(1, 13)):
+    x = np.asarray(values, dtype=float) - np.mean(values)
+    denominator = float(np.sum(x * x))
+    return [float(np.sum(x[k:] * x[:-k]) / denominator) if denominator and k < len(x) else None for k in lags]
+
+
+def _side(data, result):
+    rebalances = result.rebalances
+    invested = [(r.equity - r.cash) / r.equity for r in rebalances]
+    turnover = [sum(abs(v) for v in r.trades.values()) / (r.equity + r.costs) for r in rebalances[1:]]
+    carried = []
+    for r in [*rebalances, None]:
+        day = r.day if r else data.m.terminal
+        for security in (r.holdings if r else rebalances[-1].holdings):
+            if not data.tradeable(security, day):
+                price_day = data.carry(security, day)[1]
+                carried.append({"date": day.isoformat(), "security": security, "source_date": price_day.isoformat(),
+                                "age_sessions": data.index[day] - data.index[price_day]})
+    return {"standalone_ir": _ir(np.asarray(result.returns)),
+            "total_costs": sum(r.costs for r in rebalances),
+            "turnover_after_entry": float(np.mean(turnover)) if turnover else 0.0,
+            "invested": [min(invested), float(np.mean(invested)), max(invested)],
+            "carried_prices": carried,
+            "rebalances": [{"rank_date": r.rank_date.isoformat(), "execution": r.day.isoformat(),
+                            "positions": len(r.holdings), "costs": r.costs, "claims": r.claims, "cash": r.cash,
+                            "equity": r.equity} for r in rebalances]}
+
+
+def run_arm(data, config, last_close_exit=False):
+    """Basket and benchmark; nothing is computed from returns until both have passed every gate."""
+    basket = simulator.simulate(data.m, config, last_close_exit, data=data)
+    benchmark = simulator.simulate(data.m, replace(config, top_divisor=1), last_close_exit, data=data)
+    dates = [r.rank_date for r in basket.rebalances]
+    periods = [d.isoformat() for d in [*[r.day for r in basket.rebalances][1:], data.m.terminal]]
+    stats = statistics(basket.returns, benchmark.returns)
+    active = [a - b for a, b in zip(basket.returns, benchmark.returns)]
+    stats["autocorrelation"] = autocorrelation(active)
+    return {"statistics": stats, "periods": periods,
+            "eligible_counts": {d.isoformat(): len(data.eligible(d)[0]) for d in dates},
+            "monthly": [{"rank_date": d.isoformat(), "period_end": end, "basket_net": b, "benchmark_net": m,
+                         "active": b - m}
+                        for d, end, b, m in zip(dates, periods, basket.returns, benchmark.returns)],
+            "basket": _side(data, basket), "benchmark": _side(data, benchmark)}
+
+
+def yahoo_rows(path, expected):
+    rows = [r for r in json.loads(Path(path).read_text())["monthly"]
+            if YAHOO_WINDOW[0] <= r["rebalance_date"] <= YAHOO_WINDOW[1]]
+    if expected is not None and len(rows) != expected:
+        raise PitAbort([Problem(Reason.SCHEMA, f"Yahoo row: {len(rows)} months in the window, expected {expected}")])
+    return rows
+
+
+def assemble(arms, aborted, sensitivity, yahoo, record, prepared):
+    primary = arms["point_in_time"]
+    passed = primary["statistics"]["ci_lower"] > 0  # decided on the unrounded endpoint
+    other = arms.get("frozen_list")
+    same = other is not None and [m["period_end"] for m in other["monthly"]] == [m["period_end"] for m in primary["monthly"]]
+    y = statistics([r["basket_net"] for r in yahoo], [r["benchmark_net"] for r in yahoo])
+    d = prepared.loaded
+    demergers = [{**{k: v for k, v in x.items() if k != "covered"}, "symbol": d.symbol(x["symbol"], x["ex_date"]),
+                  "covered": [(k, c.isoformat()) for k, c in x["covered"]]} for x in prepared.demergers]
+    return {
+        "status": "complete",
+        "outcome": "Candidate (post hoc robustness)" if passed else "No evidence of an edge",
+        "wording": [POST_HOC] + ([] if passed else [FALSIFIED, NOT_ESTABLISHED]),
+        "prediction": {"ir_between": [0.5, 0.9], "p_lower_bound_above_zero": 0.40},
+        "code_commit": record["code_commit"],
+        "input_hash": record["input_hash"],
+        "arms": arms,
+        "aborted_arms": aborted,
+        "comparison_estimand": "descriptive effect of replacing historical index membership with frozen November "
+                               "2026 membership under otherwise identical registered rules",
+        "ir_difference_frozen_minus_point_in_time":
+            other["statistics"]["ir"] - primary["statistics"]["ir"] if same else None,
+        "membership_overlap": record["membership_overlap"],
+        "sensitivity": {"label": "hindsight-dependent", **sensitivity},
+        "yahoo": {"label": "historical context only, not comparable", "statistics": y},
+        "demergers": demergers,
+        "case_ledger": {arm: record["arms"][arm]["cases"] for arm in record["arms"]},
+        "contributions": "not produced: A2 §8 does not define 'basket and benchmark contributions'",
+    }
+
+
+def render(result):
+    def stats_row(name, s):
+        return f"| {name} | {s['n']} | {s['ir']!r} | {s['ci_lower']!r} | {s['ci_upper']!r} |"
+
+    lines = ["# Registry #17: 12-1 momentum on point-in-time Nifty 500 membership", "",
+             f"**{result['outcome']}.** " + " ".join(result["wording"]), "",
+             "## Monthly active IR", "", "| Run | Months | IR | 95% lower | 95% upper |", "|---|---|---|---|---|"]
+    for arm, got in result["arms"].items():
+        lines.append(stats_row(arm, got["statistics"]))
+    if "statistics" in result["sensitivity"]:
+        lines.append(stats_row("sensitivity (hindsight-dependent)", result["sensitivity"]["statistics"]))
+    lines.append(stats_row(f"Yahoo ({result['yahoo']['label']})", result["yahoo"]["statistics"]))
+    lines += ["", f"IR difference, frozen list minus point in time: {result['ir_difference_frozen_minus_point_in_time']!r}",
+              f"Comparison: {result['comparison_estimand']}.", ""]
+    for arm, problems in result["aborted_arms"].items():
+        lines += [f"Arm {arm} aborted: " + "; ".join(p["reason"] for p in problems), ""]
+    primary = result["arms"]["point_in_time"]
+    lines += ["## Autocorrelation of monthly active returns, lags 1-12", "",
+              ", ".join(repr(v) for v in primary["statistics"]["autocorrelation"]), ""]
+    for arm, got in result["arms"].items():
+        lines += [f"## {arm}", "", "| Side | Standalone IR | Costs | Turnover | Invested min/mean/max | Carried |",
+                  "|---|---|---|---|---|---|"]
+        for side in ("basket", "benchmark"):
+            s = got[side]
+            lines.append(f"| {side} | {s['standalone_ir']:.4f} | {s['total_costs']:.0f} | "
+                         f"{s['turnover_after_entry']:.4f} | " + "/".join(f"{v:.4f}" for v in s["invested"])
+                         + f" | {len(s['carried_prices'])} |")
+        frozen = len(result["case_ledger"][arm])
+        ceased = sum(1 for c in result["case_ledger"][arm] if c["records"])
+        lines += ["", f"Frozen names: {frozen}. With a ledger record: {ceased}.", "",
+                  "| Rank date | Eligible | Period end | Basket | Benchmark | Active |", "|---|---|---|---|---|---|"]
+        for m in got["monthly"]:
+            lines.append(f"| {m['rank_date']} | {got['eligible_counts'][m['rank_date']]} | {m['period_end']} | "
+                         f"{m['basket_net']:.6f} | {m['benchmark_net']:.6f} | {m['active']:.6f} |")
+        lines.append("")
+    lines += ["## Demergers", "", "| Security | Ex-date | P | Open | f | Delay | SPOS circular |",
+              "|---|---|---|---|---|---|---|"]
+    lines += [f"| {x['symbol']} | {x['ex_date']} | {x['p']} | {x['open']} | {x['f']:.6f} | {x['delay_sessions']} | "
+              f"{x['spos_circular']} |" for x in result["demergers"]]
+    lines += ["", f"Contributions: {result['contributions']}.", "",
+              f"Code commit {result['code_commit']}; input hash {result['input_hash']}.", "", POST_HOC, ""]
+    return "\n".join(lines)

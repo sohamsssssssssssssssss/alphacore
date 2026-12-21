@@ -14,7 +14,7 @@ HEADER = ["SYMBOL", "SERIES", "OPEN", "HIGH", "LOW", "CLOSE", "LAST", "PREVCLOSE
           "TIMESTAMP", "TOTALTRADES", "ISIN", ""]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Row:
     symbol: str
     series: str

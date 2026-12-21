@@ -35,6 +35,9 @@ class Config:
     budget: float = 10_000_000.0
     spread_bps: float = 30.0
     min_eligible: int = 50          # tests of small markets lower it; a real run never does
+    top_divisor: int = 5            # basket = eligible // 5; this and the two below change only in tests
+    k_impact: float = 0.0015
+    stt_rate: float = 0.001
 
 
 @dataclass(frozen=True)

@@ -46,10 +46,21 @@ def read_symbol_changes(text):
     return out
 
 
+class SymbolChanges(list):
+    """The change list, indexed by old symbol so that lookups over a full archive stay fast."""
+
+    def __init__(self, changes=()):
+        super().__init__(changes)
+        self.by_old = {}
+        for c in self:
+            self.by_old.setdefault(c.old, []).append(c)
+
+
 def canonical(symbol, on, changes):
     """Latest symbol of the security that traded as `symbol` on `on`."""
     while True:
-        later = [c for c in changes if c.old == symbol and c.effective > on]
+        pool = changes.by_old.get(symbol, ()) if isinstance(changes, SymbolChanges) else changes
+        later = [c for c in pool if c.old == symbol and c.effective > on]
         if not later:
             return symbol
         first = min(later, key=lambda c: c.effective)

@@ -1,0 +1,326 @@
+"""
+Archive folder -> the simulator's inputs. Layout:
+  MANIFEST.json  {"files": [{"path", "sha256", ("from", "to" for actions)}]}; every file must be listed
+  bhavcopy/cm<DDMONYYYY>bhav.csv.zip (weekend sessions included)   lists/indices_data<Mon><YYYY>.zip
+  actions/*.csv  symbolchange.csv
+  terms/{actions,cessations,notices,isin_links,reviews}.jsonl  terms/holidays.json
+Typed records use symbols; they are matched to securities the same way as export rows.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from bisect import bisect_right
+from dataclasses import dataclass, fields, replace
+from datetime import date, datetime
+from itertools import combinations
+
+from . import simulator  # noqa: F401  (puts backend/ paths in place)
+from universe import UNIVERSE_49  # noqa: E402
+
+from . import actions as ac
+from . import identity as idn
+from . import monthly_lists as ml
+from .aborts import PitAbort, PitError, Problem, Reason
+from .bhavcopy import SERIES, parse_bhavcopy, select_rows, valid_observation
+from .inputs import Cessation
+from .sessions import build_sessions, check_coverage
+
+FROZEN_AS_OF = date(2026, 11, 14)
+
+
+@dataclass(frozen=True)
+class Window:
+    start: date = date(2012, 4, 1)
+    end: date = date(2023, 3, 31)
+    first_rank: tuple = (2013, 4)
+    last_rank: tuple = (2022, 2)
+
+    def months(self):
+        y, m = self.first_rank
+        while (y, m) <= self.last_rank:
+            yield y, m
+            y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+
+
+def _abort(reason, detail):
+    return PitAbort([Problem(reason, detail)])
+
+
+class Archive:
+    """Every file is checksummed, and the bytes hashed are the bytes parsed."""
+
+    def __init__(self, root):
+        self.root = root
+        try:
+            manifest = (root / "MANIFEST.json").read_bytes()
+            self.entries = {e["path"]: e for e in json.loads(manifest)["files"]}
+        except (OSError, ValueError, KeyError) as exc:
+            raise _abort(Reason.SCHEMA, f"manifest: {exc}") from exc
+        on_disk = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()} - {"MANIFEST.json"}
+        if on_disk - self.entries.keys():
+            raise _abort(Reason.CHECKSUM, f"files not in the manifest: {sorted(on_disk - self.entries.keys())[:5]}")
+        if self.entries.keys() - on_disk:
+            raise _abort(Reason.MISSING_FILE, f"listed files missing: {sorted(self.entries.keys() - on_disk)[:5]}")
+        self.hashes = {"MANIFEST.json": hashlib.sha256(manifest).hexdigest()}
+
+    def names(self, prefix):
+        return sorted(p for p in self.entries if p.startswith(prefix))
+
+    def read(self, path):
+        if path not in self.entries:
+            raise _abort(Reason.MISSING_FILE, f"{path} is not in the manifest")
+        data = (self.root / path).read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != self.entries[path]["sha256"]:
+            raise _abort(Reason.CHECKSUM, f"{path} does not match its manifest checksum")
+        self.hashes[path] = digest
+        return data
+
+    def records(self, path):
+        try:
+            return [json.loads(line) for line in self.read(path).decode().splitlines() if line.strip()]
+        except ValueError as exc:
+            raise _abort(Reason.SCHEMA, f"{path}: {exc}") from exc
+
+
+def _record(cls, raw, **mapped):
+    """A dataclass from a JSON object; ISO strings become dates, unknown fields abort."""
+    try:
+        known = {f.name: f.type for f in fields(cls)}
+        out = {k: (date.fromisoformat(v) if v is not None and "date" in str(known[k]) else v) for k, v in raw.items()}
+        return cls(**{**out, **mapped})
+    except (KeyError, TypeError, ValueError) as exc:
+        raise _abort(Reason.SCHEMA, f"{cls.__name__} record {raw}: {exc}") from exc
+
+
+class SymbolIndex:
+    """identity.security_for over indexed observations: (symbol, date) -> security or None."""
+
+    def __init__(self, observations, chains, changes):
+        self.changes, by_key = changes, {}
+        for day, symbol, isin in observations:  # keyed by the name each observation leads to, from its own date
+            by_key.setdefault(idn.canonical(symbol, day, changes), {}).setdefault(day, set()).add(chains.security_of[isin])
+        self.by_key = {k: (sorted(v), v) for k, v in by_key.items()}
+
+    def __call__(self, symbol, on):
+        days, found = self.by_key.get(idn.canonical(symbol, on, self.changes), ((), {}))
+        i = bisect_right(days, on)
+        if not i:
+            return None
+        latest = found[days[i - 1]]
+        return next(iter(latest)) if len(latest) == 1 else None
+
+
+@dataclass
+class Loaded:
+    sessions: list
+    rows: dict              # security -> {session: Row}
+    weekend: dict
+    actions: dict
+    cessations: dict
+    reviews: dict
+    members: dict           # arm -> {rank date: frozenset(security)}
+    terminal: date
+    raw: dict               # latest symbol -> {day: Row}, for the A2 raw checks only
+    listed: dict            # arm -> {rank date: {raw key: security}}
+    symbols: dict           # security -> {date: symbol}
+    changes: object
+    problems: list
+    logged_rows: list
+    change_logs: list
+    frozen_not_traded: list
+    input_hash: str
+
+    def symbol(self, security, on=None):
+        seen = self.symbols.get(security, {})
+        days = [d for d in seen if on is None or d <= on]
+        return seen[max(days)] if days else (seen[min(seen)] if seen else security)
+
+
+def _read_universe(data):
+    return frozenset(line.strip() for line in data.decode().splitlines() if line.strip() and not line.startswith("#"))
+
+
+def load(root, universe_path, window=Window()):
+    archive = Archive(root)
+    try:
+        changes = idn.SymbolChanges(idn.read_symbol_changes(archive.read("symbolchange.csv").decode("utf-8-sig")))
+        holidays = {date.fromisoformat(k): v for k, v in json.loads(archive.read("terms/holidays.json")).items()}
+    except ValueError as exc:
+        raise _abort(Reason.SCHEMA, str(exc)) from exc
+    universe_bytes = universe_path.read_bytes()
+    frozen = _read_universe(universe_bytes)
+
+    lists = {}
+    for y, m in window.months():
+        path = f"lists/indices_data{date(y, m, 1):%b%Y}.zip"
+        if path not in archive.entries:
+            raise _abort(Reason.LIST_MISSING, f"{path} is not in the archive")
+        archive.read(path)  # checksum
+        lists[(y, m)] = ml.read_zip(root / path, y, m)
+
+    term_actions = archive.records("terms/actions.jsonl")
+    cessation_records = archive.records("terms/cessations.jsonl")
+    links = [_record(idn.IsinLink, r) for r in archive.records("terms/isin_links.jsonl")]
+    notices = [_record(ml.Notice, r, added=frozenset(r.get("added", ())), removed=frozenset(r.get("removed", ())))
+               for r in archive.records("terms/notices.jsonl")]
+
+    wanted = set(frozen) | set(UNIVERSE_49) | set(idn.OMITTED_SYMBOLS)
+    wanted |= {s for l in lists.values() for s in l.symbols}
+    wanted |= {r.get(k) for r in term_actions + cessation_records for k in ("symbol", "security", "acquirer")} - {None}
+    for _ in range(3):  # names connected through symbolchange.csv
+        wanted |= {c.new for c in changes if c.old in wanted} | {c.old for c in changes if c.new in wanted}
+    linked = {isin for k in links for isin in (k.old, k.new)}
+
+    by_day, weekend_rows, closes, observations = {}, {}, {}, []
+    for path in archive.names("bhavcopy/"):
+        try:
+            day = datetime.strptime(path.rsplit("/", 1)[1][2:11], "%d%b%Y").date()
+        except ValueError as exc:
+            raise _abort(Reason.SCHEMA, f"bhavcopy file name {path}") from exc
+        if not window.start <= day <= window.end:
+            continue
+        parsed = parse_bhavcopy(archive.read(path), day)
+        kept = [r for r in parsed if r.symbol in wanted or r.isin in linked]
+        (weekend_rows if day.weekday() >= 5 else by_day)[day] = kept
+        if day.weekday() < 5:
+            for r in parsed:
+                if r.close > 0:
+                    closes.setdefault(r.symbol, set()).add(day)
+
+    sessions = build_sessions(by_day.keys(), holidays, window.start, window.end)
+    check_coverage(closes, sessions, holidays.keys())
+
+    seen = {}
+    for day in sessions:
+        for r in by_day[day]:
+            if r.series != "BZ":
+                observations.append((day, r.symbol, r.isin))
+    change_points = []
+    for day, symbol, isin in observations:
+        if seen.get(symbol) != isin:
+            change_points.append((day, symbol, isin))
+            seen[symbol] = isin
+    chains = idn.build_chains(change_points, changes, links)
+    lookup = SymbolIndex(observations, chains, changes)
+    problems = list(chains.problems)
+
+    rows, weekend, symbols = {}, {}, {}
+    for target, days in ((rows, by_day), (weekend, weekend_rows)):
+        for day, parsed in sorted(days.items()):
+            chosen, found, _ = select_rows(parsed, day, chains.security_of.get)
+            problems += found
+            for security, row in chosen.items():
+                target.setdefault(security, {})[day] = row
+                symbols.setdefault(security, {})[day] = row.symbol
+
+    export = []
+    for path in archive.names("actions/"):
+        export += ac.read_action_export(archive.read(path).decode("utf-8-sig"))
+    spans = [(date.fromisoformat(archive.entries[p]["from"]), date.fromisoformat(archive.entries[p]["to"]))
+             for p in archive.names("actions/")]
+    ac.check_action_coverage(spans)
+
+    def resolve(symbol, on, what):
+        security = lookup(symbol, on)
+        if security is None:
+            problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, f"{what} matches no security", symbol, on))
+        return security
+
+    typed, actions = {}, {}
+    for raw in term_actions:
+        record = _record(ac.Action, raw, kind=ac.Kind(raw["kind"]))
+        security = resolve(record.symbol, record.ex_date or window.start, "typed action")
+        if security is not None:
+            actions.setdefault(security, []).append(record)
+            typed.setdefault(security, set()).update({record.ex_date, record.revises})
+
+    frozen_list = ml.MonthlyList(FROZEN_AS_OF, frozen)
+    mapped, found, logged = ac.map_action_rows(export, lookup, [*lists.values(), frozen_list], changes)
+    problems += found
+    for r in mapped:
+        if window.start <= r["ex_date"] <= window.end and r["ex_date"] not in typed.get(r["security"], ()):
+            problems.append(Problem(Reason.MISSING_TERMS, f"export row without typed terms: {r['purpose']}",
+                                    r["symbol"], r["ex_date"]))
+
+    cessations = {}
+    for raw in cessation_records:
+        on = raw.get("suspended") or raw.get("effective")
+        if not on or not raw.get("source"):
+            problems.append(Problem(Reason.MISSING_TERMS, "cessation record without a date or source",
+                                    raw.get("security")))
+            continue
+        on = date.fromisoformat(on)
+        security = resolve(raw["security"], min(on, window.end), "cessation record")
+        acquirer = resolve(raw["acquirer"], min(on, window.end), "acquirer") if raw.get("acquirer") else None
+        if security is not None:
+            cessations.setdefault(security, []).append(
+                _record(Cessation, raw, security=security, acquirer=acquirer))
+
+    reviews = {}
+    for raw in archive.records("terms/reviews.jsonl"):
+        day = date.fromisoformat(raw["date"])
+        security = resolve(raw["symbol"], day, "review")
+        reviews[(security, day)] = raw["result"]
+
+    rank_dates = {ym: max(d for d in sessions if (d.year, d.month) == ym) for ym in window.months()}
+    after = [d for d in sessions if d > rank_dates[window.last_rank]]
+    later_month = [d for d in after if (d.year, d.month) != (after[0].year, after[0].month)] if after else []
+    if not later_month:
+        raise _abort(Reason.MISSING_FILE, "no terminal-mark session after the last holding month")
+    terminal = later_month[0]
+
+    excluded = idn.excluded_securities(change_points, chains, changes, UNIVERSE_49)
+    members = {"point_in_time": {}, "frozen_list": {}}
+    listed = {"point_in_time": {}, "frozen_list": {}}
+    not_traded = sorted(s for s in frozen if lookup(s, window.end) is None)
+    for ym, rank in rank_dates.items():
+        for arm, names, as_of in (("point_in_time", lists[ym].symbols, lists[ym].as_of),
+                                  ("frozen_list", frozen, FROZEN_AS_OF)):
+            found = {}
+            for symbol in sorted(names):
+                security = lookup(symbol, min(as_of, window.end) if arm == "frozen_list" else as_of)
+                if security is not None:
+                    found[idn.canonical(symbol, as_of, changes)] = security
+                elif arm == "point_in_time":
+                    problems.append(Problem(Reason.UNMATCHED_SYMBOL, "unmatched or ambiguous at list date",
+                                            symbol, as_of))
+            keep = idn.arm_securities(found.values(), excluded, change_points, chains)
+            members[arm][rank] = frozenset(keep)
+            listed[arm][rank] = {k: s for k, s in found.items() if s in keep}
+
+    logs = [ml.change_log(lists[a], lists[b], changes, notices)
+            for a, b in zip(window.months(), list(window.months())[1:])]
+    digest = hashlib.sha256()
+    for name, value in sorted({**archive.hashes, "universe": hashlib.sha256(universe_bytes).hexdigest()}.items()):
+        digest.update(f"{name}:{value}\n".encode())
+    return Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
+                  raw_rows(by_day, changes), listed, symbols, changes, problems, logged, logs, not_traded,
+                  digest.hexdigest())
+
+
+def raw_rows(by_day, changes):
+    """views.raw_series with an indexed change list: latest symbol -> {day: Row}."""
+    out, key = {}, {}
+    for day, rows in by_day.items():
+        for row in sorted(rows, key=lambda r: SERIES.index(r.series)):
+            if valid_observation(row):
+                if (row.symbol, day) not in key:
+                    key[(row.symbol, day)] = (idn.canonical(row.symbol, day, changes)
+                                              if row.symbol in changes.by_old else row.symbol)
+                out.setdefault(key[(row.symbol, day)], {}).setdefault(day, row)
+    return out
+
+
+def revision_warnings(actions):
+    """Same security and type, ex-dates within 60 days, different terms and no evidence either way."""
+    out = []
+    for security, records in sorted(actions.items()):
+        for a, b in combinations(sorted((r for r in records if r.ex_date), key=lambda r: r.ex_date), 2):
+            same_type = a.kind is b.kind and (a.component == b.component or not a.component or not b.component)
+            if (same_type and 0 < (b.ex_date - a.ex_date).days <= ac.MOVED_DAYS
+                    and replace(ac._terms(a), component="") != replace(ac._terms(b), component="")
+                    and b.revises != a.ex_date and not (a.separate_evidence or b.separate_evidence)):
+                out.append((security, a.kind.value, a.ex_date, b.ex_date))
+    return out
