@@ -16,6 +16,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <functional>
+#include <mutex>
 #include <string>
 #include <thread>
 #include <vector>
@@ -153,6 +154,112 @@ bool append_promoted_mid_read() {
     return ok;
 }
 
+// ── Bug 3: freshness check and apply must be atomic ──────────────────
+
+// apply_entry is called exactly between the freshness check and the apply, so
+// this override tries to advance the lease there, from another thread.
+class AdvanceDuringApply : public BackupReceiver {
+public:
+    AdvanceDuringApply(LeaderLease& lease, std::function<void()> advance)
+        : BackupReceiver(lease), lease_ref(lease), advance_(std::move(advance)) {}
+
+    void apply_entry(const std::vector<std::uint8_t>& entry) override {
+        helper = std::thread([this] {
+            advance_();
+            advanced = true;
+        });
+        wait_for([&] { return advanced.load(); }, 300);
+        max_seen_at_apply = lease_ref.max_seen();
+        BackupReceiver::apply_entry(entry);
+        done = true;
+    }
+
+    LeaderLease& lease_ref;
+    std::thread helper;
+    std::atomic<bool> advanced{false};
+    std::atomic<bool> done{false};
+    std::atomic<std::uint64_t> max_seen_at_apply{0};
+
+private:
+    std::function<void()> advance_;
+};
+
+bool apply_vs_advance(std::uint16_t port, const std::function<void(LeaderLease&)>& advance) {
+    LeaderLease a(0), b(1);
+    a.promote();  // epoch 2
+    AdvanceDuringApply rx(b, [&] { advance(b); });
+    rx.listen(port);
+    bool ok = check("receiver listening", wait_for([&] { return rx.is_listening(); }));
+    const std::string path = journal("apply_race");
+    {
+        ReplicationLog log(path, a);
+        ok &= check("connects", wait_for([&] { return log.connect_to_backup("127.0.0.1", port); }));
+        const std::uint8_t payload[16] = {};
+        ok &= check("epoch-2 entry appended", log.append(payload, sizeof(payload)));
+        ok &= check("entry applied", wait_for([&] { return rx.done.load(); }));
+        std::printf("  applying epoch-2 entry with max_seen %llu\n",
+                    static_cast<unsigned long long>(rx.max_seen_at_apply.load()));
+        ok &= check("no newer epoch accepted between check and apply", rx.max_seen_at_apply == 2);
+        ok &= check("the newer epoch is taken once the apply is done",
+                    wait_for([&] { return rx.advanced.load(); }) && b.max_seen() > 2);
+    }
+    rx.stop();
+    if (rx.helper.joinable()) rx.helper.join();
+    std::remove(path.c_str());
+    return ok;
+}
+
+bool apply_vs_accept() {
+    return apply_vs_advance(19832, [](LeaderLease& b) { b.accept(4); });
+}
+
+bool apply_vs_promote() {
+    return apply_vs_advance(19833, [](LeaderLease& b) { b.promote(); });
+}
+
+// Deadlock guard: a real heartbeat thread promotes while entries stream in and
+// both the apply handler and the promote callback take one user mutex.
+bool apply_vs_heartbeat_promotion() {
+    LeaderLease a(0), b(1);
+    a.promote();
+    std::mutex app_mu;
+    std::atomic<int> applied{0};
+    std::atomic<bool> promoted{false};
+    BackupReceiver rx(b);
+    rx.set_apply_handler([&](const std::vector<std::uint8_t>&) {
+        std::lock_guard<std::mutex> lock(app_mu);
+        (void)b.epoch();
+        (void)b.is_current();
+        applied.fetch_add(1);
+        std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    });
+    rx.listen(19834);
+    bool ok = check("receiver listening", wait_for([&] { return rx.is_listening(); }));
+    HeartbeatMonitor hb(b);  // no primary heartbeats, so it promotes after 3 misses
+    hb.set_promote_callback([&] {
+        std::lock_guard<std::mutex> lock(app_mu);
+        (void)b.epoch();
+        promoted = true;
+    });
+    const std::string path = journal("apply_hb");
+    {
+        ReplicationLog log(path, a);
+        ok &= check("connects", wait_for([&] { return log.connect_to_backup("127.0.0.1", 19834); }));
+        ok &= check("heartbeat backup started", hb.start_backup(19835));
+        const std::uint8_t payload[16] = {};
+        ok &= check("entries stream until promotion", wait_for([&] {
+            for (int i = 0; i < 20; ++i) (void)log.append(payload, sizeof(payload));
+            return promoted.load();
+        }, 8000));
+        ok &= check("some entries applied, later ones rejected as stale",
+                    wait_for([&] { return applied.load() > 0 && rx.rejected_stale() > 0; }, 8000));
+    }
+    hb.stop();
+    rx.stop();
+    std::remove(path.c_str());
+    return ok;
+}
+
 struct Case {
     const char* name;
     bool (*fn)();
@@ -193,6 +300,9 @@ int main(int argc, char** argv) {
         {"sigpipe_control", sigpipe_control, SIGPIPE},
         {"sigpipe_append", sigpipe_append, 0},
         {"append_promoted_mid_read", append_promoted_mid_read, 0},
+        {"apply_vs_accept", apply_vs_accept, 0},
+        {"apply_vs_promote", apply_vs_promote, 0},
+        {"apply_vs_heartbeat_promotion", apply_vs_heartbeat_promotion, 0},
     };
     bool ok = true;
     for (const Case& c : cases) {
