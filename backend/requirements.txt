@@ -29,3 +29,4 @@ pymoo
 torch
 gymnasium
 stable-baselines3
+pypdf==7.0.1

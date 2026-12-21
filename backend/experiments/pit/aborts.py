@@ -1,3 +1,4 @@
+"""Typed abort reasons and the scope gate (PIT Amendment 2, 'Scope of per-security aborts')."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -58,16 +59,43 @@ class PitAbort(Exception):
         self.problems, self.listed = list(problems), list(listed)
 
 
+FILE_LEVEL = frozenset({Reason.SCHEMA, Reason.MISSING_FILE, Reason.LOW_COVERAGE, Reason.LIST_MISSING,
+                        Reason.LIST_UNREADABLE, Reason.LIST_SCHEMA, Reason.LIST_ROW_COUNT, Reason.ACTION_COVERAGE})
+
+
 class Scope:
+    """Dated symbols and the date ranges whose data their calculations use (raw checks or holdings)."""
+
+    def __init__(self):
+        self.intervals = {}
+
     def add(self, symbols, start, end):
-        raise NotImplementedError
+        for symbol in symbols:
+            self.intervals.setdefault(symbol, []).append((start, end))
+
+    def __call__(self, symbol, on=None):
+        spans = self.intervals.get(symbol, [])
+        return bool(spans) if on is None else any(start <= on <= end for start, end in spans)
 
 
 def gate(problems, scope):
-    raise NotImplementedError
+    """Raise PitAbort for file-level or in-scope problems; otherwise return the out-of-scope ones."""
+    stop, listed = [], []
+    for p in problems:
+        (stop if p.reason in FILE_LEVEL or scope(p.symbol, p.on) else listed).append(p)
+    if stop:
+        raise PitAbort(stop, listed)
+    return listed
 
 
 def render_abort_md(aborting, listed):
-    raise NotImplementedError
+    """ABORT.md content. Takes only Problems, so no performance figure can reach it."""
+    def table(problems):
+        rows = [f"| {p.reason.value} | {p.symbol or '-'} | {p.on.isoformat() if p.on else '-'} | {p.detail} |"
+                for p in problems]
+        return "\n".join(["| Reason | Security | Date | Detail |", "|---|---|---|---|", *rows])
+
+    return ("# Registry #17 run aborted\n\nNo performance statistic is reported.\n\n"
+            f"## Aborting problems\n\n{table(aborting)}\n\n## Out of scope (listed, not aborting)\n\n{table(listed)}\n")
 
 
