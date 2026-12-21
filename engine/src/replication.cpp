@@ -169,11 +169,12 @@ bool ReplicationLog::append(const std::uint8_t* entry, std::size_t len) {
 
     {
         std::ofstream out(journal_path_, std::ios::binary | std::ios::app);
-        if (out) {
-            const std::uint32_t be_len = htonl(static_cast<std::uint32_t>(len));
-            out.write(reinterpret_cast<const char*>(&be_len), sizeof(be_len));
-            out.write(reinterpret_cast<const char*>(entry), static_cast<std::streamsize>(len));
-            out.flush();
+        const std::uint32_t be_len = htonl(static_cast<std::uint32_t>(len));
+        out.write(reinterpret_cast<const char*>(&be_len), sizeof(be_len));
+        out.write(reinterpret_cast<const char*>(entry), static_cast<std::streamsize>(len));
+        out.flush();
+        if (!out) {
+            return false;  // open, write or flush failed: do not replicate
         }
     }
 

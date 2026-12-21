@@ -38,6 +38,8 @@ public:
 
     bool connect_to_backup(const std::string& host, std::uint16_t port);
     // Refused (returns false, nothing journaled or sent) unless lease.is_current().
+    // Also returns false, sending nothing, if the journal cannot be written; a
+    // partial record may then remain at the end of the journal.
     bool append(const std::uint8_t* entry, std::size_t len);
     void close_connection();
 
