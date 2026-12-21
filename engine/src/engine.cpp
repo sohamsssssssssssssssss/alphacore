@@ -127,9 +127,8 @@ bool WorkerThread::check_order_safety(Book& book, const Order& incoming) {
 #endif
 
 void WorkerThread::snapshot(std::vector<BookSnapshot>& out) const {
-    snapshot_waiters_.fetch_add(1, std::memory_order_relaxed);
-    std::lock_guard<std::mutex> lock(books_mutex_);
-    snapshot_waiters_.fetch_sub(1, std::memory_order_relaxed);
+    std::lock_guard<std::mutex> gate(snapshot_gate_);
+    std::lock_guard<TicketMutex> lock(books_mutex_);
     for (const auto& [symbol_id, book] : books_) {
         out.push_back({symbol_id, book->bids.snapshot_bids(), book->asks.snapshot_asks()});
     }
@@ -152,11 +151,11 @@ void WorkerThread::run() {
     };
 
     while (running_.load(std::memory_order_acquire)) {
-        if (snapshot_waiters_.load(std::memory_order_relaxed) > 0 || !drain_batch()) {
+        if (!drain_batch()) {
             std::this_thread::yield();
         }
     }
-    // Stopping: drain everything, whoever is waiting for a snapshot.
+    // Stopping: drain everything.
     while (drain_batch()) {
     }
 }
@@ -285,9 +284,7 @@ void WorkerThread::publish_trade(std::uint64_t buy_id,
             return;
         }
         books_lock_.unlock();  // the consumer may be in snapshot_all()
-        do {
-            std::this_thread::yield();
-        } while (snapshot_waiters_.load(std::memory_order_relaxed) > 0);
+        std::this_thread::yield();
         books_lock_.lock();
     }
 }

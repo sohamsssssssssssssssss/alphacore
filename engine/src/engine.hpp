@@ -29,6 +29,26 @@ struct TradeOverflow {
     std::atomic<bool> used{false};
 };
 
+// FIFO lock: whoever asks first gets it next, so neither side of a hand-off can be starved.
+class TicketMutex {
+public:
+    void lock() {
+        const std::uint32_t ticket = next_.fetch_add(1, std::memory_order_relaxed);
+        for (auto s = serving_.load(std::memory_order_acquire); s != ticket;
+             s = serving_.load(std::memory_order_acquire)) {
+            serving_.wait(s, std::memory_order_acquire);
+        }
+    }
+    void unlock() {
+        serving_.fetch_add(1, std::memory_order_release);
+        serving_.notify_all();
+    }
+
+private:
+    std::atomic<std::uint32_t> next_{0};
+    std::atomic<std::uint32_t> serving_{0};
+};
+
 class WorkerThread {
 public:
     WorkerThread(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size,
@@ -83,9 +103,10 @@ private:
     std::unordered_map<std::uint32_t, std::unique_ptr<Book>> books_;
 
     // Held by the worker while it changes books_, released while it waits for room in the trade queue.
-    mutable std::mutex books_mutex_;
-    mutable std::atomic<int> snapshot_waiters_{0};
-    std::unique_lock<std::mutex> books_lock_{books_mutex_, std::defer_lock};  // worker thread only
+    // snapshot_gate_ lets one snapshot at a time queue for books_mutex_, so the worker gets a batch between any two.
+    mutable std::mutex snapshot_gate_;
+    mutable TicketMutex books_mutex_;
+    std::unique_lock<TicketMutex> books_lock_{books_mutex_, std::defer_lock};  // worker thread only
     Pool<Order, 100000> pool_;
     MpscQueue<Trade, (1u << 20)>* out_trades_;
     std::atomic<std::uint64_t>* rejected_;
