@@ -3,6 +3,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include <atomic>
 #include <chrono>
 #include <csignal>
 #include <cstdint>
@@ -234,6 +235,36 @@ bool engine_huge_order_id() {
     return true;
 }
 
+// --- review 1: stop() must process everything queued, even while snapshot_all() runs ---
+bool stop_keeps_queued_orders_during_snapshots() {
+    constexpr std::uint64_t kPairs = 30'000;
+    for (int run = 0; run < 10; ++run) {
+        auto engine = make_engine();
+        std::atomic<bool> done{false}, snapping{false};
+        std::thread snapshotter([&] {
+            while (!done) {
+                engine->snapshot_all();
+                snapping = true;
+            }
+        });
+        while (!snapping) std::this_thread::yield();
+        for (std::uint64_t id = 1; id <= 2 * kPairs; id += 2) {
+            engine->route(Order(id, 100, 1, Side::ASK, 7));
+            engine->route(Order(id + 1, 100, 1, Side::BID, 7));
+        }
+        engine->stop();
+        done = true;
+        snapshotter.join();
+        std::uint64_t trades = 0;
+        for (Trade t{}; engine->pop_trade(t);) ++trades;
+        if (trades != kPairs)
+            std::printf("  run %d: %llu of %llu trades\n", run, static_cast<unsigned long long>(trades),
+                        static_cast<unsigned long long>(kPairs));
+        CHECK(trades == kPairs);
+    }
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*fn)();
@@ -254,6 +285,7 @@ const Case kCases[] = {
     {"snapshot_with_full_trade_queue", snapshot_with_full_trade_queue, 120},
     {"stop_with_full_trade_queue", stop_with_full_trade_queue, 60},
     {"snapshot_total_above_32_bits", snapshot_total_above_32_bits, 20},
+    {"stop_keeps_queued_orders_during_snapshots", stop_keeps_queued_orders_during_snapshots, 120},
     {"map_huge_order_id", map_huge_order_id, 10},
     {"engine_huge_order_id", engine_huge_order_id, 10},
 };
