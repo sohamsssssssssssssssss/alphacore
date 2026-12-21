@@ -1,0 +1,201 @@
+// Regression tests for gateway bugs. Each case forks a server (engine + gateway)
+// and drives it as a FIX client, so a crash in one case cannot mask the others.
+// Usage: gateway_bugs_test [case-name-prefix]
+#include <iostream>
+
+#ifdef __linux__
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <poll.h>
+#include <signal.h>
+#include <sys/socket.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+#include <chrono>
+#include <cstdint>
+#include <functional>
+#include <memory>
+#include <string>
+#include <thread>
+#include <vector>
+
+#include "../src/engine.hpp"
+#include "../src/gateway.hpp"
+
+namespace {
+
+using Clock = std::chrono::steady_clock;
+
+struct Client {
+    int fd = -1;
+    std::string buf;
+
+    explicit Client(std::uint16_t port) {
+        sockaddr_in addr{};
+        addr.sin_family = AF_INET;
+        addr.sin_port = htons(port);
+        inet_pton(AF_INET, "127.0.0.1", &addr.sin_addr);
+        const auto deadline = Clock::now() + std::chrono::seconds(20);
+        while (Clock::now() < deadline) {
+            fd = ::socket(AF_INET, SOCK_STREAM, 0);
+            if (::connect(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) == 0) {
+                return;
+            }
+            ::close(fd);
+            fd = -1;
+            std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        }
+    }
+
+    ~Client() {
+        if (fd >= 0) {
+            ::close(fd);
+        }
+    }
+
+    void order(const std::string& id, const char* side, const std::string& qty, const std::string& px = "100") {
+        std::string m;
+        for (const std::string& f : {std::string("8=FIX.4.4"), std::string("35=D"), "11=" + id,
+                                     std::string("54=") + side, "38=" + qty, "44=" + px,
+                                     std::string("55=TEST"), std::string("10=000")}) {
+            m += f;
+            m += '\x01';
+        }
+        (void)::send(fd, m.data(), m.size(), MSG_NOSIGNAL);
+    }
+
+    // Next execution report (39= is its last field), or "" on timeout / EOF.
+    std::string report(int timeout_ms = 3000) {
+        const auto deadline = Clock::now() + std::chrono::milliseconds(timeout_ms);
+        for (;;) {
+            const auto tag = buf.find("\x01" "39=");
+            const auto end = tag == std::string::npos ? tag : buf.find('\x01', tag + 1);
+            if (end != std::string::npos) {
+                const std::string r = buf.substr(0, end + 1);
+                buf.erase(0, end + 1);
+                return r;
+            }
+            const auto left = std::chrono::duration_cast<std::chrono::milliseconds>(deadline - Clock::now()).count();
+            pollfd p{fd, POLLIN, 0};
+            if (left <= 0 || ::poll(&p, 1, static_cast<int>(left)) <= 0) {
+                return "";
+            }
+            char tmp[1024];
+            const ssize_t n = ::recv(fd, tmp, sizeof(tmp), 0);
+            if (n <= 0) {
+                return "";
+            }
+            buf.append(tmp, static_cast<std::size_t>(n));
+        }
+    }
+};
+
+std::string printable(std::string s) {
+    for (char& c : s) {
+        if (c == '\x01') {
+            c = '|';
+        }
+    }
+    return s.empty() ? "<no report>" : s;
+}
+
+bool has(const std::string& report, const std::string& field) {
+    return ("\x01" + report).find("\x01" + field + "\x01") != std::string::npos;
+}
+
+bool expect(const std::string& report, const std::vector<std::string>& fields) {
+    for (const auto& f : fields) {
+        if (!has(report, f)) {
+            std::cout << "  expected " << f << ", got " << printable(report) << "\n";
+            return false;
+        }
+    }
+    return true;
+}
+
+bool partial_fill(std::uint16_t port) {
+    Client c(port);
+    c.order("REST", "1", "10");
+    c.order("S1", "2", "4");
+    c.order("S2", "2", "6");
+
+    // Per trade the buy report is sent before the sell report.
+    return expect(c.report(), {"11=REST", "32=4", "39=1"}) && expect(c.report(), {"11=S1", "32=4", "39=2"}) &&
+           expect(c.report(), {"11=REST", "32=6", "39=2"}) && expect(c.report(), {"11=S2", "32=6", "39=2"});
+}
+
+struct Case {
+    std::string name;
+    std::function<bool(std::uint16_t)> run;
+};
+
+std::vector<Case> cases() {
+    return {
+        {"partial_fill", partial_fill},
+    };
+}
+
+bool run_case(const Case& test, std::uint16_t port) {
+    int stop_pipe[2];
+    if (::pipe(stop_pipe) != 0) {
+        return false;
+    }
+    std::cout.flush();
+    const pid_t server = ::fork();  // parent never starts a thread, so fork is safe
+    if (server == 0) {
+        ::close(stop_pipe[1]);
+        ::alarm(60);
+        {
+            auto engine = std::make_unique<MatchingEngine>(1, 1, 1000, 1);
+            engine->start();
+            Gateway gateway(*engine, port);
+            gateway.start();
+            char byte;
+            (void)!::read(stop_pipe[0], &byte, 1);  // EOF when the parent is done
+            gateway.stop();
+            engine->stop();
+        }
+        std::exit(0);
+    }
+    ::close(stop_pipe[0]);
+    const bool client_ok = test.run(port);
+    ::close(stop_pipe[1]);
+
+    int status = 0;
+    ::waitpid(server, &status, 0);  // bounded by the child's alarm()
+    const bool server_ok = WIFEXITED(status) && WEXITSTATUS(status) == 0;
+    if (WIFSIGNALED(status)) {
+        std::cout << "  gateway process killed by signal " << WTERMSIG(status) << "\n";
+    } else if (!server_ok) {
+        std::cout << "  gateway process exit status " << WEXITSTATUS(status) << "\n";
+    }
+    return client_ok && server_ok;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    const std::string filter = argc > 1 ? argv[1] : "";
+    int failed = 0;
+    std::uint16_t port = 19100;
+    for (const auto& test : cases()) {
+        ++port;
+        if (test.name.rfind(filter, 0) != 0) {
+            continue;
+        }
+        const bool ok = run_case(test, port);
+        std::cout << test.name << ": " << (ok ? "PASS" : "FAIL") << std::endl;
+        failed += ok ? 0 : 1;
+    }
+    return failed == 0 ? 0 : 1;
+}
+
+#else
+
+int main() {
+    std::cout << "gateway_bugs_test: SKIP (the gateway is Linux-only; other platforms build a stub)\n";
+    return 0;
+}
+
+#endif

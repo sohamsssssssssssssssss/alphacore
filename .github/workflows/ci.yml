@@ -119,6 +119,16 @@ jobs:
           ./build/differential_test
           ./build_asan/differential_test
 
+      - name: Run gateway bug tests (Release, ASan + UBSan, TSan)
+        env:
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: |
+          cd engine
+          for dir in build build_asan build_tsan; do
+            cmake --build $dir -j$(nproc) --target gateway_bugs_test
+            ./$dir/gateway_bugs_test
+          done
+
       - name: Run HA chaos tests
         run: |
           cd engine/build
