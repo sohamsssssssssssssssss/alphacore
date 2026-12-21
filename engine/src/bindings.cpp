@@ -83,7 +83,8 @@ PYBIND11_MODULE(alphacore_cpp, m) {
         });
 
     py::class_<PyItchReplayer>(m, "ItchReplayer")
-        .def(py::init<std::string, MatchingEngine&>(), py::arg("filepath"), py::arg("engine"))
+        .def(py::init<std::string, MatchingEngine&>(), py::arg("filepath"), py::arg("engine"),
+             py::keep_alive<1, 3>())  // the replayer holds a reference to the engine
         .def("replay", &PyItchReplayer::replay);
 
     py::class_<FlatPriceMap>(m, "FlatPriceMap")
