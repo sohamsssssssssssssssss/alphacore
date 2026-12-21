@@ -97,7 +97,8 @@ def build_chains(observations, changes, links):
         if prev and prev != isin and find(prev) != find(isin) and (prev, isin) not in successors_documented:
             problems.append(Problem(Reason.UNEXPLAINED_ISIN_CHANGE, f"{prev} -> {isin}", symbol, day))
         last[key] = isin
-    return Chains({isin: find(isin) for isin in name_of}, problems)
+    linked = {isin for k in continuing for isin in (k.old, k.new)}
+    return Chains({isin: find(isin) for isin in set(name_of) | linked}, problems)
 
 
 def excluded_securities(observations, chains, changes, names):

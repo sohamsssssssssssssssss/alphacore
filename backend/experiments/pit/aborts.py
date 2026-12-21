@@ -64,17 +64,25 @@ FILE_LEVEL = frozenset({Reason.SCHEMA, Reason.MISSING_FILE, Reason.LOW_COVERAGE,
 
 
 class Scope:
-    """Dated symbols and the date ranges whose data their calculations use (raw checks or holdings)."""
+    """
+    Symbols and the date ranges whose data their calculations use (raw checks or holdings). Every name
+    is reduced to its latest symbol, so a problem under an old or a later name still matches.
+    """
 
-    def __init__(self):
-        self.intervals = {}
+    def __init__(self, symbol_changes):
+        self.changes, self.intervals = list(symbol_changes), {}
+
+    def _key(self, symbol, on):
+        from .identity import FORMATION_START, canonical  # identity imports this module
+
+        return canonical(symbol, on or FORMATION_START, self.changes)
 
     def add(self, symbols, start, end):
         for symbol in symbols:
-            self.intervals.setdefault(symbol, []).append((start, end))
+            self.intervals.setdefault(self._key(symbol, start), []).append((start, end))
 
     def __call__(self, symbol, on=None):
-        spans = self.intervals.get(symbol, [])
+        spans = self.intervals.get(self._key(symbol, on), [])
         return bool(spans) if on is None else any(start <= on <= end for start, end in spans)
 
 

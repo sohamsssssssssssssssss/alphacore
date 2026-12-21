@@ -6,6 +6,7 @@ import io
 from dataclasses import dataclass, replace
 from datetime import date, datetime
 from enum import Enum
+from math import prod
 
 from .aborts import PitAbort, PitError, Problem, Reason
 from .bhavcopy import SERIES, valid_execution, valid_observation
@@ -60,6 +61,7 @@ class Action:
     component: str = ""                # separates e.g. interim from special
     announced: date | None = None
     established_by: str | None = None  # "circular" or "bc"
+    spos_circular: bool | None = None  # demerger report only
 
 
 def factor(action, p, open_price=None):
@@ -70,6 +72,9 @@ def factor(action, p, open_price=None):
         if any(v is None for v in values):
             raise _error(Reason.MISSING_TERMS, f"{x.kind.value}: terms missing", x)
 
+    positive = (x.old_shares, x.new_shares, x.a, x.b, x.issue_price, x.face_value, x.amount, x.percent)
+    if any(v is not None and v <= 0 for v in positive) or (x.premium is not None and x.premium < 0):
+        raise _error(Reason.MISSING_TERMS, f"{x.kind.value}: non-positive term", x)
     if not x.source or x.ex_date is None:
         raise _error(Reason.UNDOCUMENTED_EVENT, f"{x.kind.value}: no source or ex-date", x)
     if x.kind is Kind.SPLIT:
@@ -257,8 +262,19 @@ def security_events(symbol, rows, sessions, actions, file_days=(), reviews=None,
     """
     reviews, events, problems, demergers, flagged, priors = reviews or {}, [], [], [], [], []
 
+    skip = set()
+
     def record(exc, day):
         problems.append(replace(exc.problem, symbol=symbol, on=day))
+
+    def check(row, p, f, share_f, weekend, intervened):
+        try:
+            cross_check(row.prevclose, p, f, row.open, share_f, weekend)
+        except PitError as exc:
+            if not intervened or exc.problem.reason not in (Reason.UNMATCHED_FACTOR, Reason.PREVCLOSE_MISMATCH):
+                raise
+            # A2 §3 calls P both "the raw prior close" and adjusted by intervening factors
+            raise _error(Reason.AMBIGUOUS_RULE, "PREVCLOSE mismatch with an event since the last close") from exc
 
     by_ex_date = {}
     for a in actions:
@@ -285,27 +301,33 @@ def security_events(symbol, rows, sessions, actions, file_days=(), reviews=None,
                 if last[0] < e.effective < day:
                     p *= e.f
             weekend = weekend_file_between(file_days, last[0], day)
+            intervened = p != last[1]
+            today = prod(e.f for e in events if e.effective == day)  # a delayed demerger landing today
             try:
-                if day in by_ex_date:
+                if day in by_ex_date and day not in skip:
                     group, opening, effective = by_ex_date[day], None, day
                     priors.append({"symbol": symbol, "ex_date": day, "p": p, "age_sessions": index - last[2]})
                     demerger = any(a.kind is Kind.DEMERGER for a in group)
                     if demerger:
                         effective, opening, delay = demerger_open(day, sessions, rows)
+                        # OPEN/P would already contain any later action, so it must not be applied again
+                        for other in [d for d in by_ex_date if d and day < d <= effective]:
+                            problems.append(Problem(Reason.AMBIGUOUS_RULE,
+                                                    "another action before the delayed demerger open", symbol, other))
+                            skip.add(other)
                     f, g = combine(group, p, opening)
                     events.append(Event(effective, f, g))
                     if demerger:
+                        circular = next(a.spos_circular for a in group if a.kind is Kind.DEMERGER)
                         demergers.append({"symbol": symbol, "ex_date": day, "p": p, "open": opening, "f": f,
-                                          "open_date": effective, "delay_sessions": delay})
+                                          "open_date": effective, "delay_sessions": delay,
+                                          "spos_circular": circular})
                     if row:
-                        cross_check(row.prevclose, p, f, row.open, g if g != 1.0 else None, weekend)
+                        check(row, p, f, g if g != 1.0 else None, weekend, intervened)
                 elif row:
-                    cross_check(row.prevclose, p, None, row.open, None, weekend)
+                    check(row, p, today if today != 1.0 else None, None, weekend, intervened)
                 if observed and row.open > 0:
-                    today = 1.0
-                    for e in events:
-                        if e.effective == day:
-                            today *= e.f
+                    today = prod(e.f for e in events if e.effective == day)
                     if missing_action_check(row.open, today, p, held(day), reviews.get(day)):
                         flagged.append(day)
             except PitError as exc:
