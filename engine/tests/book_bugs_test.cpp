@@ -175,6 +175,24 @@ bool resting_books_are_never_evicted() {
     return true;
 }
 
+// --- review 4: the constructor rejects a bad price range, as it did when books were built up front ---
+bool constructor_rejects(std::int64_t min_price, std::int64_t max_price, std::int64_t tick) {
+    try {
+        auto engine = std::make_unique<MatchingEngine>(1, min_price, max_price, tick);
+    } catch (const std::exception& e) {
+        std::printf("  threw: %s\n", e.what());
+        return true;
+    }
+    std::printf("  accepted min %lld max %lld tick %lld\n", static_cast<long long>(min_price),
+                static_cast<long long>(max_price), static_cast<long long>(tick));
+    return false;
+}
+bool range_not_divisible_by_tick() { return constructor_rejects(1, 1000, 2); }
+bool zero_tick() { return constructor_rejects(1, 1000, 0); }
+bool negative_tick() { return constructor_rejects(1, 1000, -1); }
+bool max_not_above_min() { return constructor_rejects(1000, 1, 1) && constructor_rejects(5, 5, 1); }
+bool range_too_large() { return constructor_rejects(0, std::int64_t{1} << 50, 1); }
+
 // --- bug 4: snapshot_all while the worker changes the books (run under TSan) ---
 bool snapshot_while_matching() {
     auto engine = make_engine();
@@ -351,6 +369,11 @@ const Case kCases[] = {
     {"snapshot_total_above_32_bits", snapshot_total_above_32_bits, 20},
     {"stop_keeps_queued_orders_during_snapshots", stop_keeps_queued_orders_during_snapshots, 120},
     {"snapshot_callers_do_not_starve_matching", snapshot_callers_do_not_starve_matching, 60},
+    {"range_not_divisible_by_tick", range_not_divisible_by_tick, 20},
+    {"zero_tick", zero_tick, 20},
+    {"negative_tick", negative_tick, 20},
+    {"max_not_above_min", max_not_above_min, 20},
+    {"range_too_large", range_too_large, 20},
     {"map_huge_order_id", map_huge_order_id, 10},
     {"engine_huge_order_id", engine_huge_order_id, 10},
 };
