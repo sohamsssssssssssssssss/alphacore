@@ -66,6 +66,46 @@ bool price_above_max() { return rejects_price(5000, 1); }
 bool price_below_min() { return rejects_price(0, 1); }
 bool price_off_tick() { return rejects_price(102, 5); }
 
+// --- bug 2: duplicate live order id ---
+bool duplicate_live_id() {
+    auto engine = make_engine();
+    route_accepted(*engine, Order(1, 100, 5, Side::ASK, 7));
+    route_accepted(*engine, Order(1, 100, 7, Side::ASK, 7));  // duplicate while id 1 is live
+    route_accepted(*engine, Order(2, 100, 5, Side::BID, 7));  // fills the first id 1 completely
+    const auto trades = stop_and_drain(*engine);
+    CHECK(trades.size() == 1 && trades[0].sell_order_id == 1 && trades[0].qty == 5);
+    CHECK(engine->rejected_orders() == 1);
+    for (const BookSnapshot& book : engine->snapshot_all()) {
+        for (const LevelSnapshot& level : book.asks.levels) {
+            for (const OrderSnapshot& o : level.orders)
+                std::printf("  resting ask: id %llu qty %u, level total %llu\n",
+                            static_cast<unsigned long long>(o.order_id), o.qty,
+                            static_cast<unsigned long long>(level.total_qty));
+        }
+        CHECK(book.asks.levels.empty() && book.bids.levels.empty());
+    }
+    return true;
+}
+bool map_duplicate_id() {
+    FlatPriceMap map(1, 1001, 1, false);
+    Order first(1, 100, 5, Side::ASK), second(1, 100, 7, Side::ASK);
+    map.insert(100, &first);
+    map.insert(100, &second);
+    CHECK(map.best_ask()->total_qty == 5);
+    CHECK(map.remove(100, 1));
+    CHECK(map.best_ask() == nullptr);
+    return true;
+}
+bool filled_id_can_be_reused() {
+    auto engine = make_engine();
+    route_accepted(*engine, Order(1, 100, 5, Side::ASK, 7));
+    route_accepted(*engine, Order(2, 100, 5, Side::BID, 7));
+    route_accepted(*engine, Order(1, 100, 5, Side::ASK, 7));
+    route_accepted(*engine, Order(2, 100, 5, Side::BID, 7));
+    CHECK(stop_and_drain(*engine).size() == 2);
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*fn)();
@@ -77,6 +117,9 @@ const Case kCases[] = {
     {"price_above_max", price_above_max, 20},
     {"price_below_min", price_below_min, 20},
     {"price_off_tick", price_off_tick, 20},
+    {"duplicate_live_id", duplicate_live_id, 20},
+    {"map_duplicate_id", map_duplicate_id, 20},
+    {"filled_id_can_be_reused", filled_id_can_be_reused, 20},
 };
 
 }  // namespace
