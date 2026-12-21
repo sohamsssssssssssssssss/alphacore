@@ -49,6 +49,12 @@ pybind11_add_module(alphacore_cpp
 
 target_compile_options(alphacore_cpp PRIVATE -O3 -march=native)
 
+# Truncated / corrupt ITCH corpus; run under ASan+UBSan.
+add_executable(itch_corpus_test tests/itch_corpus_test.cpp src/itch_parser.cpp src/engine.cpp src/flat_price_map.cpp)
+target_compile_features(itch_corpus_test PRIVATE cxx_std_20)
+target_include_directories(itch_corpus_test PRIVATE src/)
+target_compile_definitions(itch_corpus_test PRIVATE ITCH_CORPUS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/itch_corpus")
+
 add_executable(flat_price_map_bench benchmarks/flat_price_map_bench.cpp src/flat_price_map.cpp)
 target_compile_options(flat_price_map_bench PRIVATE -O3 -march=native)
 target_compile_features(flat_price_map_bench PRIVATE cxx_std_20)
