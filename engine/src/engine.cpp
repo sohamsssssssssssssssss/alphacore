@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdlib>
+#include <new>
 #include <thread>
 
 #ifdef __APPLE__
@@ -187,8 +188,12 @@ WorkerThread::Book* WorkerThread::find_or_create_book(std::uint32_t symbol_id) {
         return it->second.get();
     }
     if (books_.size() < max_books_) {
-        return books_.emplace(symbol_id, std::make_unique<Book>(min_price_, max_price_, tick_size_, &order_index_))
-            .first->second.get();
+        try {
+            return books_.emplace(symbol_id, std::make_unique<Book>(min_price_, max_price_, tick_size_, &order_index_))
+                .first->second.get();
+        } catch (const std::bad_alloc&) {
+            // Out of memory: fall through and reuse an empty book.
+        }
     }
     if (empty_books_.empty()) {
         return nullptr;
@@ -320,6 +325,8 @@ MatchingEngine::MatchingEngine(std::size_t num_threads,
                                std::size_t max_books_per_worker)
     : started_(false), workers_(), trades_out_(), price_band_(price_band),
       min_price_(min_price), max_price_(max_price), tick_size_(tick_size) {
+    // Books are built later, on the worker threads, where a throw would terminate the process.
+    FlatPriceMap::check_range(min_price, max_price, tick_size);
     const std::size_t threads = (num_threads == 0) ? 1 : num_threads;
     workers_.reserve(threads);
     for (std::size_t i = 0; i < threads; ++i) {

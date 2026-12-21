@@ -135,6 +135,9 @@ public:
                  OrderIndex* shared_index = nullptr);
     ~FlatPriceMap();
 
+    // Throws std::invalid_argument for a range no book can be built on.
+    static void check_range(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size);
+
     FlatPriceMap(const FlatPriceMap&) = delete;
     FlatPriceMap& operator=(const FlatPriceMap&) = delete;
 

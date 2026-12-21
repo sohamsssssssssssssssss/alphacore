@@ -52,21 +52,31 @@ FlatPriceMap::FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::
       order_index_(shared_index != nullptr ? *shared_index : own_index_),
       best_bid_idx_{-1},
       best_ask_idx_{-1} {
-    if (tick_size_ <= 0) {
-        throw std::invalid_argument("tick_size must be positive");
-    }
-    if (max_price_ <= min_price_) {
-        throw std::invalid_argument("max_price must be greater than min_price");
-    }
-    if ((max_price_ - min_price_) % tick_size_ != 0) {
-        throw std::invalid_argument("price range must be divisible by tick_size");
-    }
+    check_range(min_price_, max_price_, tick_size_);
 
     slots_ = static_cast<std::size_t>((max_price_ - min_price_) / tick_size_);
     levels_.reset(static_cast<PriceLevel*>(std::calloc(slots_, sizeof(PriceLevel))));
     level_active_.reset(static_cast<std::uint8_t*>(std::calloc(slots_, 1)));
     if (!levels_ || !level_active_) {
         throw std::bad_alloc();
+    }
+}
+
+void FlatPriceMap::check_range(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size) {
+    // 6 GiB of address space per side; beyond this an allocation is a configuration error.
+    constexpr std::uint64_t kMaxSlots = 1ull << 28;
+    if (tick_size <= 0) {
+        throw std::invalid_argument("tick_size must be positive");
+    }
+    if (max_price <= min_price) {
+        throw std::invalid_argument("max_price must be greater than min_price");
+    }
+    const std::uint64_t range = static_cast<std::uint64_t>(max_price) - static_cast<std::uint64_t>(min_price);
+    if (range % static_cast<std::uint64_t>(tick_size) != 0) {
+        throw std::invalid_argument("price range must be divisible by tick_size");
+    }
+    if (range / static_cast<std::uint64_t>(tick_size) > kMaxSlots) {
+        throw std::invalid_argument("price range has too many ticks");
     }
 }
 
