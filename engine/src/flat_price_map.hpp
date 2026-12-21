@@ -76,7 +76,7 @@ struct OrderSnapshot {
 // Snapshot of a single price level
 struct LevelSnapshot {
     std::int64_t price;
-    std::uint32_t total_qty;
+    std::uint64_t total_qty;
     std::vector<OrderSnapshot> orders;
 };
 

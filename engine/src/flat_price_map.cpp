@@ -251,7 +251,7 @@ BookSideSnapshot FlatPriceMap::snapshot_side(bool is_bid) const {
             if (lvl.head == nullptr) continue;
             LevelSnapshot ls;
             ls.price = min_price_ + static_cast<std::int64_t>(i) * tick_size_;
-            ls.total_qty = static_cast<std::uint32_t>(lvl.total_qty);
+            ls.total_qty = lvl.total_qty;
             for (const Order* o = lvl.head; o != nullptr; o = o->next) {
                 OrderSnapshot os;
                 os.order_id = o->order_id;
@@ -272,7 +272,7 @@ BookSideSnapshot FlatPriceMap::snapshot_side(bool is_bid) const {
             if (lvl.head == nullptr) continue;
             LevelSnapshot ls;
             ls.price = min_price_ + static_cast<std::int64_t>(i) * tick_size_;
-            ls.total_qty = static_cast<std::uint32_t>(lvl.total_qty);
+            ls.total_qty = lvl.total_qty;
             for (const Order* o = lvl.head; o != nullptr; o = o->next) {
                 OrderSnapshot os;
                 os.order_id = o->order_id;
