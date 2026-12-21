@@ -34,7 +34,10 @@ class Reason(str, Enum):
     DIRECTION = "DIRECTION"
     MISSING_ACTION = "MISSING_ACTION"
     MISSING_ACTION_UNCHECKED = "MISSING_ACTION_UNCHECKED"
-    AMBIGUOUS_RULE = "AMBIGUOUS_RULE"
+    TWO_ISINS = "TWO_ISINS"
+    SHARED_SYMBOL = "SHARED_SYMBOL"
+    NO_VALID_OPEN = "NO_VALID_OPEN"
+    MOVED_EX_DATE = "MOVED_EX_DATE"
 
 
 @dataclass(frozen=True)
@@ -59,7 +62,8 @@ class PitAbort(Exception):
         self.problems, self.listed = list(problems), list(listed)
 
 
-FILE_LEVEL = frozenset({Reason.SCHEMA, Reason.MISSING_FILE, Reason.LOW_COVERAGE, Reason.LIST_MISSING,
+# never filtered by scope; an unmatched action row is raised only when it names a listed security (A3 §10)
+FILE_LEVEL = frozenset({Reason.UNMATCHED_ACTION_ROW, Reason.SCHEMA, Reason.MISSING_FILE, Reason.LOW_COVERAGE, Reason.LIST_MISSING,
                         Reason.LIST_UNREADABLE, Reason.LIST_SCHEMA, Reason.LIST_ROW_COUNT, Reason.ACTION_COVERAGE})
 
 

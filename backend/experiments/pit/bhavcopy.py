@@ -64,7 +64,7 @@ def select_rows(rows, day, security_of):
     One row per security. security_of maps an ISIN to its chain id, or None.
     Returns (chosen, problems, ignored); a security with a problem gets no row.
     """
-    by_security, by_symbol_series, ignored = {}, {}, []
+    by_security, by_symbol, ignored = {}, {}, []
     for r in rows:
         security = security_of(r.isin)
         if security is None and r.series == "BZ":
@@ -72,7 +72,7 @@ def select_rows(rows, day, security_of):
             continue
         security = security or r.isin
         by_security.setdefault(security, []).append(r)
-        by_symbol_series.setdefault((r.symbol, r.series), set()).add(security)
+        by_symbol.setdefault(r.symbol, set()).add(security)
 
     problems, bad = [], set()
 
@@ -80,10 +80,10 @@ def select_rows(rows, day, security_of):
         bad.add(security)
         problems.append(Problem(reason, detail, symbol, day))
 
-    for (symbol, series), securities in by_symbol_series.items():
+    for symbol, securities in by_symbol.items():
         if len(securities) > 1:
             for security in securities:
-                flag(Reason.AMBIGUOUS_RULE, f"two securities share symbol and series {series}", security, symbol)
+                flag(Reason.SHARED_SYMBOL, "two securities share a symbol", security, symbol)
     chosen = {}
     for security, group in by_security.items():
         for series in SERIES:
@@ -92,13 +92,10 @@ def select_rows(rows, day, security_of):
                 if len({r.isin for r in same}) == 1:
                     flag(Reason.DUPLICATE_ROW, f"two {series} rows", security, same[0].symbol)
                 else:
-                    flag(Reason.AMBIGUOUS_RULE, f"two ISINs of one chain in {series}", security, same[0].symbol)
+                    flag(Reason.TWO_ISINS, f"two ISINs of one chain in {series}", security, same[0].symbol)
         ranked = sorted(group, key=lambda r: SERIES.index(r.series))
-        if not valid_observation(ranked[0]) and any(valid_observation(r) for r in ranked[1:]):
-            flag(Reason.AMBIGUOUS_RULE, "priority-series row is invalid but a lower series is valid",
-                 security, ranked[0].symbol)
         if security not in bad:
-            chosen[security] = ranked[0]
+            chosen[security] = next((r for r in ranked if valid_observation(r)), ranked[0])
     return chosen, problems, ignored
 
 

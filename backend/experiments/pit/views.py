@@ -18,7 +18,7 @@ ADV_SESSIONS, WINDOW_SESSIONS, ADV_MIN_INR = 63, 253, 10_000_000
 class Event:
     effective: date   # ex-date, or the delayed-open date
     f: float          # price factor (all kinds)
-    g: float          # share-basis factor; 1.0 for holding-only events
+    g: float          # share-basis factor; 1.0 for holding-only events (f is 1.0 when a demerger's OPEN/P covers it)
 
 
 def total_return(rows, events, as_of):

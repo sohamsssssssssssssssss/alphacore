@@ -7,6 +7,7 @@ import pytest
 from experiments.pit import actions as ac
 from experiments.pit.aborts import Reason
 from experiments.pit.actions import Action, Kind
+from experiments.pit.monthly_lists import MonthlyList
 
 from .helpers import one, row, stops, weekdays
 
@@ -134,12 +135,6 @@ def test_same_day_aborts():
     one(Reason.SAME_DAY_ORDER, ac.combine, [bonus, act(Kind.RIGHTS, a=1, b=2, issue_price=10)], 100)
 
 
-def test_cases_left_ambiguous():
-    two = [act(Kind.DIVIDEND, amount=5), act(Kind.DIVIDEND, amount=10, component="special")]
-    one(Reason.AMBIGUOUS_RULE, ac.combine, two, 100)
-    one(Reason.AMBIGUOUS_RULE, ac.combine, [act(Kind.DEMERGER, order=1), act(Kind.BONUS, a=1, b=2, order=2)], 100, 60)
-
-
 # ---------- aborts on terms ----------
 
 @pytest.mark.parametrize("reason,action", [
@@ -201,11 +196,6 @@ def test_cross_check_aborts():
     ac.cross_check(100, 100, 0.9, 101, share_f=0.9)  # inside (0.8, 1.25): no direction test
 
 
-def test_weekend_session_between_is_left_ambiguous():
-    one(Reason.AMBIGUOUS_RULE, ac.cross_check, 104, 100, None, 100, weekend_between=True)
-    ac.cross_check(100, 100, None, 100, weekend_between=True)
-
-
 def test_missing_action_check():
     assert ac.missing_action_check(61, 1, 100, True, None) is False
     assert ac.missing_action_check(55, 1, 100, False, None) is False
@@ -230,14 +220,6 @@ def test_no_open_within_five_sessions_aborts():
     one(Reason.NO_OPEN_WITHIN_5, ac.demerger_open, S[0], S, {S[6]: row(open=340)})
 
 
-def test_close_without_open_before_delayed_open_is_left_ambiguous():
-    one(Reason.AMBIGUOUS_RULE, ac.demerger_open, S[0], S, {S[0]: row(open=0), S[1]: row(open=340)})
-
-
-def test_ex_date_that_is_not_a_session_is_left_ambiguous():
-    one(Reason.AMBIGUOUS_RULE, ac.demerger_open, date(2015, 3, 7), S, {})
-
-
 # ---------- export rows ----------
 
 def test_export_rows_map_or_report():
@@ -248,15 +230,16 @@ def test_export_rows_map_or_report():
             '"BND","B","N1","Interest","10","02-Mar-2015","-","-","-"\n')
     rows = ac.read_action_export(text)
     assert [(r["symbol"], r["ex_date"]) for r in rows] == [("AAA", EX), ("ZZZ", EX)]
-    mapped, problems = ac.map_action_rows(rows, lambda s, d: "I1" if s == "AAA" else None)
+    lists = [MonthlyList(EX, frozenset({"ZZZ"}))]
+    mapped, problems, _ = ac.map_action_rows(rows, lambda s, d: "I1" if s == "AAA" else None, lists, [])
     assert [m["security"] for m in mapped] == ["I1"]
     assert [(p.reason, p.symbol) for p in problems] == [(Reason.UNMATCHED_ACTION_ROW, "ZZZ")]
 
 
 def test_export_schema_and_coverage_abort():
     stops(Reason.SCHEMA, ac.read_action_export, '"SYMBOL","PURPOSE"\n')
-    ac.check_action_coverage(range(2012, 2024))
-    stops(Reason.ACTION_COVERAGE, ac.check_action_coverage, range(2013, 2024))
+    ac.check_action_coverage([(date(2012, 4, 1), date(2023, 3, 31))])
+    stops(Reason.ACTION_COVERAGE, ac.check_action_coverage, [(date(2013, 1, 1), date(2023, 3, 31))])
 
 
 def test_every_saved_export_parses():
