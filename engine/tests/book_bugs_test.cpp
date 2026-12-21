@@ -211,6 +211,28 @@ bool snapshot_total_above_32_bits() {
     return true;
 }
 
+// --- bug 7: ids >= 2^63 must not hang index growth; large ids must keep working ---
+bool map_huge_order_id() {
+    FlatPriceMap map(1, 1001, 1, false);
+    for (const std::uint64_t id : {std::uint64_t{1} << 63, std::uint64_t{1} << 48, ~std::uint64_t{0}}) {
+        Order order(id, 100, 5, Side::BID), copy(id, 100, 5, Side::BID);
+        map.insert(100, &order);
+        map.insert(100, &copy);  // duplicate of a large id
+        CHECK(map.best_bid() != nullptr && map.best_bid()->total_qty == 5);
+        CHECK(map.remove(100, id));
+        CHECK(map.best_bid() == nullptr);
+    }
+    return true;
+}
+bool engine_huge_order_id() {
+    auto engine = make_engine();
+    route_accepted(*engine, Order(~0ull, 100, 5, Side::BID, 7));
+    route_accepted(*engine, Order(1ull << 48, 100, 5, Side::ASK, 7));
+    const auto trades = stop_and_drain(*engine);
+    CHECK(trades.size() == 1 && trades[0].buy_order_id == ~0ull && trades[0].sell_order_id == 1ull << 48);
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*fn)();
@@ -231,6 +253,8 @@ const Case kCases[] = {
     {"snapshot_with_full_trade_queue", snapshot_with_full_trade_queue, 120},
     {"stop_with_full_trade_queue", stop_with_full_trade_queue, 60},
     {"snapshot_total_above_32_bits", snapshot_total_above_32_bits, 20},
+    {"map_huge_order_id", map_huge_order_id, 10},
+    {"engine_huge_order_id", engine_huge_order_id, 10},
 };
 
 }  // namespace
