@@ -90,7 +90,7 @@ Replaces the series and matching assumptions in protocol §2, the "temporary mis
 
 Replaces "adjusted for splits/bonuses/dividends from NSE corporate-action files only" in protocol §2 and "Dividends affect the return series and leave the share count unchanged" in §4.
 
-`PREVCLOSE(ex-date) / raw CLOSE(previous session)` is **not** used as the adjustment factor, because of the evidence above. Each factor `f` comes from documented terms, applies on the ex-date to all earlier prices, and applies equally to opens and closes. `P` is the last valid raw close before the ex-date, adjusted by the factors of any events between that close and the ex-date. Report its age in sessions.
+`PREVCLOSE(ex-date) / raw CLOSE(previous session)` is **not** used as the adjustment factor, because of the evidence above. Each factor `f` comes from documented terms, applies on the ex-date (or on the delayed-open date, for a demerger or scheme with a delayed open) to all earlier prices, and applies equally to opens and closes. `P` is the last valid raw close before the ex-date, adjusted by the factors of any events between that close and the ex-date. Report its age in sessions.
 
 | Event | Price factor `f` | Shares |
 |---|---|---|
@@ -104,7 +104,7 @@ Replaces "adjusted for splits/bonuses/dividends from NSE corporate-action files 
 | Preference shares, debentures or other distributions in kind made outside a demerger or scheme; partly paid rights; or anything not listed | abort | |
 
 - **Combined steps.** A reduction followed by a consolidation, or similar, is applied step by step in the documented order. Unclear order: abort.
-- **Holdings.** As-traded holdings are multiplied by `1/f` on the ex-date for every row above. A dividend is therefore reinvested through the factor and is never also credited as cash.
+- **Holdings.** As-traded holdings are multiplied by `1/f` on the ex-date (or on the delayed-open date, for a demerger or scheme with a delayed open) for every row above. A dividend is therefore reinvested through the factor and is never also credited as cash.
 - **Count once.** `P` is always the raw prior close, never `PREVCLOSE`, so a dividend enters once even if `PREVCLOSE` reflects it.
 - **Demerger and scheme open.** Abort if the event or its ex-date is not officially documented, or if there is no valid open (§2) on the ex-date and none within the next 5 sessions. If the first valid open is later than the ex-date but within those 5 sessions, use it in place of `OPEN(ex-date)`, apply the factor and the holding multiplier on that date instead of the ex-date, and report the delay.
 - **Demerger limitation.** This treats the whole move from `P` to that open as distributed value, so a genuine market move over that gap is ignored for that security.
