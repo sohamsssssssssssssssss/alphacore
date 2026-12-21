@@ -125,6 +125,9 @@ bool WorkerThread::check_order_safety(Book& book, const Order& incoming) {
 #endif
 
 void WorkerThread::snapshot(std::vector<BookSnapshot>& out) const {
+    snapshot_waiters_.fetch_add(1, std::memory_order_relaxed);
+    std::lock_guard<std::mutex> lock(books_mutex_);
+    snapshot_waiters_.fetch_sub(1, std::memory_order_relaxed);
     for (const auto& [symbol_id, book] : books_) {
         out.push_back({symbol_id, book->bids.snapshot_bids(), book->asks.snapshot_asks()});
     }
@@ -132,20 +135,25 @@ void WorkerThread::snapshot(std::vector<BookSnapshot>& out) const {
 
 void WorkerThread::run() {
     Order incoming(0, 1, 0, Side::BID, 0);
+    // One lock per batch, not per order.
+    auto drain_batch = [&] {
+        if (snapshot_waiters_.load(std::memory_order_relaxed) > 0 || !in_queue_.pop(incoming)) {
+            std::this_thread::yield();
+            return snapshot_waiters_.load(std::memory_order_relaxed) > 0;
+        }
+        books_lock_.lock();
+        int n = 0;
+        do {
+            handle_order(incoming);
+        } while (++n < 256 && in_queue_.pop(incoming));
+        books_lock_.unlock();
+        return true;
+    };
 
     while (running_.load(std::memory_order_acquire)) {
-        bool did_work = false;
-        while (in_queue_.pop(incoming)) {
-            did_work = true;
-            handle_order(incoming);
-        }
-        if (!did_work) {
-            std::this_thread::yield();
-        }
+        drain_batch();
     }
-
-    while (in_queue_.pop(incoming)) {
-        handle_order(incoming);
+    while (drain_batch()) {
     }
 }
 
@@ -208,13 +216,13 @@ void WorkerThread::match_bid(Book& book, Order* bid) {
         ask->qty -= fill_qty;
         best_ask_level->total_qty -= fill_qty;
 
-        publish_trade(bid->order_id, ask->order_id, fill_px, fill_qty);
-
+        // Book is made consistent first: publish_trade may release books_lock_.
+        const std::uint64_t ask_id = ask->order_id;
         if (ask->qty == 0) {
-            book.asks.remove(ask->price, ask->order_id);
+            book.asks.remove(ask->price, ask_id);
             pool_.release(ask);
-            continue;
         }
+        publish_trade(bid->order_id, ask_id, fill_px, fill_qty);
     }
 
     if (bid->qty > 0) {
@@ -243,13 +251,12 @@ void WorkerThread::match_ask(Book& book, Order* ask) {
         bid->qty -= fill_qty;
         best_bid_level->total_qty -= fill_qty;
 
-        publish_trade(bid->order_id, ask->order_id, fill_px, fill_qty);
-
+        const std::uint64_t bid_id = bid->order_id;
         if (bid->qty == 0) {
-            book.bids.remove(bid->price, bid->order_id);
+            book.bids.remove(bid->price, bid_id);
             pool_.release(bid);
-            continue;
         }
+        publish_trade(bid_id, ask->order_id, fill_px, fill_qty);
     }
 
     if (ask->qty > 0) {
@@ -265,7 +272,11 @@ void WorkerThread::publish_trade(std::uint64_t buy_id,
                                  std::uint32_t qty) {
     Trade t{buy_id, sell_id, px, qty, now_ns()};
     while (!out_trades_->push(t)) {
-        std::this_thread::yield();
+        books_lock_.unlock();  // the consumer may be in snapshot_all()
+        do {
+            std::this_thread::yield();
+        } while (snapshot_waiters_.load(std::memory_order_relaxed) > 0);
+        books_lock_.lock();
     }
 }
 

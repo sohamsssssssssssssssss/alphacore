@@ -3,6 +3,7 @@
 #include <atomic>
 #include <cstdint>
 #include <memory>
+#include <mutex>
 #include <thread>
 #include <unordered_map>
 #include <vector>
@@ -71,6 +72,11 @@ private:
     const std::int64_t tick_size_;
     FlatPriceMap::OrderIndex order_index_;  // shared by all books: one lookup finds any live id
     std::unordered_map<std::uint32_t, std::unique_ptr<Book>> books_;
+
+    // Held by the worker while it changes books_, released while it waits for room in the trade queue.
+    mutable std::mutex books_mutex_;
+    mutable std::atomic<int> snapshot_waiters_{0};
+    std::unique_lock<std::mutex> books_lock_{books_mutex_, std::defer_lock};  // worker thread only
     Pool<Order, 100000> pool_;
     MpscQueue<Trade, (1u << 20)>* out_trades_;
     std::atomic<std::uint64_t>* rejected_;
