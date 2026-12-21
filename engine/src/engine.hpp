@@ -2,6 +2,7 @@
 
 #include <atomic>
 #include <cstdint>
+#include <deque>
 #include <memory>
 #include <mutex>
 #include <thread>
@@ -21,11 +22,19 @@ struct Trade {
     std::uint64_t timestamp_ns;
 };
 
+// Trades a stopping worker could not fit in the output queue; pop_trade() returns them after the queued ones.
+struct TradeOverflow {
+    std::mutex mutex;
+    std::deque<Trade> trades;
+    std::atomic<bool> used{false};
+};
+
 class WorkerThread {
 public:
     WorkerThread(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size,
                  MpscQueue<Trade, (1u << 20)>* out,
                  std::atomic<std::uint64_t>* rejected,
+                 TradeOverflow* overflow,
                  std::int64_t price_band_center = 0,
                  std::int64_t price_band_half_width = 0);
     ~WorkerThread();
@@ -80,6 +89,8 @@ private:
     Pool<Order, 100000> pool_;
     MpscQueue<Trade, (1u << 20)>* out_trades_;
     std::atomic<std::uint64_t>* rejected_;
+    TradeOverflow* overflow_;
+    bool spilling_{false};  // worker thread only; once set, later trades follow to keep their order
 
 #ifdef ALPHACORE_FAULT_INJECT
     std::int64_t price_band_center_;
@@ -113,6 +124,7 @@ private:
     std::size_t route_worker(std::uint32_t symbol_id) const;
 
     std::atomic<bool> started_;
+    TradeOverflow overflow_;
     std::vector<std::unique_ptr<WorkerThread>> workers_;
     MpscQueue<Trade, (1u << 20)> trades_out_;
     std::int64_t price_band_;

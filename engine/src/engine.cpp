@@ -31,10 +31,11 @@ WorkerThread::WorkerThread(std::int64_t min_price,
                            std::int64_t tick_size,
                            MpscQueue<Trade, (1u << 20)>* out,
                            std::atomic<std::uint64_t>* rejected,
+                           TradeOverflow* overflow,
                            std::int64_t price_band_center,
                            std::int64_t price_band_half_width)
     : running_(false), thread_(), in_queue_(), min_price_(min_price), max_price_(max_price), tick_size_(tick_size),
-      pool_(), out_trades_(out), rejected_(rejected)
+      pool_(), out_trades_(out), rejected_(rejected), overflow_(overflow)
 #ifdef ALPHACORE_FAULT_INJECT
       , price_band_center_(price_band_center), price_band_half_width_(price_band_half_width)
 #endif
@@ -50,6 +51,7 @@ bool WorkerThread::enqueue(const Order& order) {
 }
 
 void WorkerThread::start() {
+    spilling_ = false;
     running_.store(true, std::memory_order_release);
     thread_ = std::thread([this]() {
         set_perf_qos();
@@ -271,7 +273,15 @@ void WorkerThread::publish_trade(std::uint64_t buy_id,
                                  std::int64_t px,
                                  std::uint32_t qty) {
     Trade t{buy_id, sell_id, px, qty, now_ns()};
-    while (!out_trades_->push(t)) {
+    while (spilling_ || !out_trades_->push(t)) {
+        // Stopping: the consumer may be the thread waiting in stop(), so never block it.
+        if (spilling_ || !running_.load(std::memory_order_acquire)) {
+            spilling_ = true;
+            std::lock_guard<std::mutex> lock(overflow_->mutex);
+            overflow_->trades.push_back(t);
+            overflow_->used.store(true, std::memory_order_release);
+            return;
+        }
         books_lock_.unlock();  // the consumer may be in snapshot_all()
         do {
             std::this_thread::yield();
@@ -290,7 +300,7 @@ MatchingEngine::MatchingEngine(std::size_t num_threads,
     const std::size_t threads = (num_threads == 0) ? 1 : num_threads;
     workers_.reserve(threads);
     for (std::size_t i = 0; i < threads; ++i) {
-        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &trades_out_, &rejected_, 500, price_band_));
+        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &trades_out_, &rejected_, &overflow_, 500, price_band_));
     }
 }
 
@@ -341,7 +351,21 @@ bool MatchingEngine::route(const Order& order) {
 }
 
 bool MatchingEngine::pop_trade(Trade& trade) {
-    return trades_out_.pop(trade);
+    // Read the flag first: a worker's queued trades are then visible before its overflowed ones.
+    const bool overflowed = overflow_.used.load(std::memory_order_acquire);
+    if (trades_out_.pop(trade)) {
+        return true;
+    }
+    if (!overflowed) {
+        return false;
+    }
+    std::lock_guard<std::mutex> lock(overflow_.mutex);
+    if (overflow_.trades.empty()) {
+        return false;
+    }
+    trade = overflow_.trades.front();
+    overflow_.trades.pop_front();
+    return true;
 }
 
 std::vector<BookSnapshot> MatchingEngine::snapshot_all() const {
