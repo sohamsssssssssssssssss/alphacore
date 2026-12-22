@@ -33,11 +33,12 @@ WorkerThread::WorkerThread(std::int64_t min_price,
                            MpscQueue<Event, (1u << 20)>* out,
                            RejectLog* rejects,
                            TradeOverflow* overflow,
+                           CloseLog* closes,
                            std::int64_t price_band_center,
                            std::int64_t price_band_half_width,
                            std::size_t max_books)
     : running_(false), thread_(), in_queue_(), min_price_(min_price), max_price_(max_price), tick_size_(tick_size),
-      max_books_(max_books), pool_(), out_(out), rejects_(rejects), overflow_(overflow)
+      max_books_(max_books), pool_(), out_(out), rejects_(rejects), overflow_(overflow), closes_(closes)
 #ifdef ALPHACORE_FAULT_INJECT
       , price_band_center_(price_band_center), price_band_half_width_(price_band_half_width)
 #endif
@@ -171,17 +172,20 @@ void WorkerThread::handle_order(const Order& incoming) {
     // A second live order with the same id would make remove() unlink the wrong one.
     if (order_index_.find(incoming.order_id) != nullptr) {
         rejects_->queue(incoming, RejectReason::DuplicateOrderId);
+        closes_->add(incoming);
         return;
     }
 
     Book* book = find_or_create_book(incoming.symbol_id);
     if (book == nullptr) {
         rejects_->queue(incoming, RejectReason::BookLimit);
+        closes_->add(incoming);
         return;
     }
 #ifdef ALPHACORE_FAULT_INJECT
     if (!check_order_safety(*book, incoming)) {
         rejects_->queue(incoming, RejectReason::SafetyCheck);
+        closes_->add(incoming);
         note_emptiness(*book, incoming.symbol_id);
         return;
     }
@@ -208,6 +212,7 @@ void WorkerThread::handle_request(const Order& request) {
     FlatPriceMap& side = live->side == Side::BID ? book.bids : book.asks;
     const auto close = [&] {
         side.remove(live->price, live->order_id);
+        closes_->add(*live);
         pool_.release(live);
         note_emptiness(book, request.symbol_id);
     };
@@ -278,11 +283,13 @@ void WorkerThread::match_and_rest(Book& book, Order& taker) {
         match_ask(book, taker);
     }
     if (taker.qty == 0) {
+        closes_->add(taker);
         return;
     }
     Order* live = pool_.acquire(taker);
     if (live == nullptr) {
         rejects_->queue(taker, RejectReason::OrderPoolFull);
+        closes_->add(taker);
         return;
     }
     live->prev = nullptr;
@@ -339,6 +346,7 @@ void WorkerThread::match_bid(Book& book, Order& bid) {
         const std::uint64_t ask_id = ask->order_id;
         if (ask->qty == 0) {
             book.asks.remove(ask->price, ask_id);
+            closes_->add(*ask);
             pool_.release(ask);
         }
         publish_trade(bid.order_id, ask_id, fill_px, fill_qty);
@@ -370,6 +378,7 @@ void WorkerThread::match_ask(Book& book, Order& ask) {
         const std::uint64_t bid_id = bid->order_id;
         if (bid->qty == 0) {
             book.bids.remove(bid->price, bid_id);
+            closes_->add(*bid);
             pool_.release(bid);
         }
         publish_trade(bid_id, ask.order_id, fill_px, fill_qty);
@@ -452,7 +461,7 @@ MatchingEngine::MatchingEngine(std::size_t num_threads,
     const std::size_t threads = (num_threads == 0) ? 1 : num_threads;
     workers_.reserve(threads);
     for (std::size_t i = 0; i < threads; ++i) {
-        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &events_out_, &rejects_, &overflow_, 500,
+        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &events_out_, &rejects_, &overflow_, &closes_, 500,
                                                           price_band_, max_books_per_worker));
     }
 }

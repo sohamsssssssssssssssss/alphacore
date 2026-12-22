@@ -2,8 +2,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <deque>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 
 class MatchingEngine;
 
@@ -60,23 +62,39 @@ public:
 
 class ItchReplayer {
 public:
+    // A closed order's id is still known until this many later ones have closed: an executed message for an
+    // execution the engine matched itself can follow it, and must still be recognised.
+    static constexpr std::size_t kRecentClosed = 65536;
+
     explicit ItchReplayer(MatchingEngine& engine);
+    ~ItchReplayer();
 
     bool replay_file(const std::string& path, std::size_t chunk_size = (1u << 20));
     std::size_t replay_file_count(const std::string& path, std::size_t chunk_size = (1u << 20));
     // Adds the engine refused outright during the last replay. Rejects found on a worker thread are not
     // included: see MatchingEngine::pop_reject().
     std::size_t rejected() const { return rejected_; }
+    // Order ids it is holding for later M, D and T messages.
+    std::size_t tracked() const { return live_.size() + recent_.size(); }
 
 private:
     class EngineHandler;
+    // One entry per (id, symbol) with an order still in the engine.
+    struct Live {
+        std::uint32_t symbol_id;
+        std::uint32_t orders;  // New commands sent and not yet closed: more than one after the feed reuses an id
+        bool deleted;          // a D has been sent for it
+    };
+    void collect_closed();
 
     MatchingEngine& engine_;
     std::size_t rejected_{0};
     std::uint32_t source_;  // owner of the orders this replayer adds
     // Modify, delete and executed messages name no symbol: order id -> symbol, for the orders added here.
     // More than one symbol only if the feed reused a live id; the request then goes to each.
-    std::unordered_multimap<std::uint64_t, std::uint32_t> symbols_;
+    std::unordered_multimap<std::uint64_t, Live> live_;
+    std::unordered_multiset<std::uint64_t> recent_;  // ids that closed without a D
+    std::deque<std::uint64_t> recent_order_;         // recent_, oldest first
 };
 
 }  // namespace itch

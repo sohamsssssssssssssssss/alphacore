@@ -125,6 +125,13 @@ A cancel or modify may name any id; the owner tag decides whether it may act.
 | `D` | id | Cancel |
 | `T` | buy id, sell id, qty | Execute on the one side this replayer added. **Ignored when both sides were added**, because the engine has already matched them, and when neither was |
 
+**What is remembered.** Ids of orders still in the engine (at most its resting orders plus those queued), and of
+the last 65,536 that closed without a `D`. The engine tells the replayer when one of its orders leaves
+(`Order::tracked`, `take_closed()`); it collects this after each `A` and at the end of a replay. `M` and `D` for a
+closed id are not sent (so no longer count as `unknown or closed order`). A `T` may follow the fill the engine
+made itself, so a recently closed id still counts as added. **Limit:** a `T` naming an id that closed more than
+65,536 closes earlier treats it as not added, and would apply the execution to the other side a second time.
+
 `M`, `D` and `T` carry no symbol, so the replayer remembers id -> symbol for the orders it added. The
 replayer's orders and requests carry its own owner tag, so no one else can cancel them; its requests produce
 no reports. If the feed reuses a live id under a second symbol, `M` and `D` go to both.

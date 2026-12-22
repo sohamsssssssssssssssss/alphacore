@@ -618,6 +618,47 @@ bool itch_modify_after_an_execution_sets_the_open_quantity() {
     return true;
 }
 
+// Ids of filled and deleted orders are not held for ever; live ones and recent closes are.
+bool itch_ids_of_closed_orders_are_dropped() {
+    auto e = engine();
+    Itch feed;
+    feed.add(1, 'B', 50, 10);  // stays live throughout
+    for (std::uint64_t i = 0; i < 100'000; ++i) {
+        feed.add(10 + 3 * i, 'B', 100, 1).add(11 + 3 * i, 'S', 100, 1);  // both filled
+        feed.add(12 + 3 * i, 'B', 40, 1).del(12 + 3 * i);                // deleted
+    }
+    const std::string path = "/tmp/alphacore_cancel_itch_bound_" + std::to_string(::getpid());
+    std::ofstream(path, std::ios::binary) << feed.bytes;
+    itch::ItchReplayer replayer(*e);
+    CHECK(replayer.replay_file(path));
+    e->stop();
+    std::ofstream(path, std::ios::binary | std::ios::trunc);  // empty: only collects what has closed since
+    replayer.replay_file(path);
+    std::remove(path.c_str());
+    CHECK(replayer.tracked() <= 1 + 65'536);
+    e->start();
+    Itch after;
+    after.del(1);
+    std::ofstream(path, std::ios::binary) << after.bytes;
+    CHECK(replayer.replay_file(path));  // the live order was not forgotten
+    std::remove(path.c_str());
+    e->stop();
+    CHECK(book(*e).empty());
+    return true;
+}
+
+// An id closed and then used again is still the replayer's to act on.
+bool itch_reused_id_can_still_be_deleted() {
+    auto e = engine();
+    Itch feed;
+    for (int i = 0; i < 1000; ++i) feed.add(1, 'B', 100, 10).del(1);
+    feed.add(1, 'B', 101, 10).modify(1, 6, 101);
+    CHECK(feed.replay(*e));
+    events(*e);
+    CHECK(book(*e) == "1:6/0@101 ");
+    return true;
+}
+
 std::size_t drain_reports(MatchingEngine& e) {
     std::size_t reports = 0;
     Event event;
@@ -700,6 +741,8 @@ const std::vector<Case> kCases = {
     C(itch_duplicate_add_does_not_hide_the_first_order),
     C(a_book_emptied_by_cancel_is_reusable),
     C(itch_modify_after_an_execution_sets_the_open_quantity),
+    C(itch_ids_of_closed_orders_are_dropped),
+    C(itch_reused_id_can_still_be_deleted),
     C(cancel_is_refused_when_the_queue_cannot_clear),
     C(cancel_is_refused_while_the_engine_stops),
 };
