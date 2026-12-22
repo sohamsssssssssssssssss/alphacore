@@ -20,6 +20,9 @@ struct Order;
 // connection on any other version or on payload_len > kMaxEntryBytes. The
 // on-disk journal format is unchanged: [u32 payload_len][payload].
 constexpr std::uint16_t kReplicationFrameVersion = 1;
+// Engine commands (append_command) use version 2: same layout, but a version 1 node drops the connection
+// instead of applying a command stream it would misread.
+constexpr std::uint16_t kCommandFrameVersion = 2;
 constexpr std::uint32_t kMaxEntryBytes = 1u << 20;
 
 #ifdef ALPHACORE_TEST_HOOKS
@@ -61,6 +64,7 @@ public:
     void close_connection();
 
 private:
+    bool append_frame(const std::uint8_t* entry, std::size_t len, std::uint16_t version);
     bool journal_locked(const std::uint8_t* entry, std::size_t len);
     bool connect_locked();
     bool send_frame_locked(const std::vector<std::uint8_t>& frame);
