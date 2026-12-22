@@ -160,6 +160,23 @@ jobs:
             ./$dir/gateway_bugs_test
           done
 
+      - name: Run cancel / modify tests (Release, ASan + UBSan, TSan)
+        env:
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+          TSAN_OPTIONS: halt_on_error=1
+        run: |
+          cd engine
+          for dir in build build_asan build_tsan; do
+            cmake --build $dir -j$(nproc) --target cancel_test cancel_differential_test cancel_concurrent_test
+            ./$dir/cancel_test
+          done
+          ./build/cancel_differential_test
+          ./build_asan/cancel_differential_test --seeds 100
+          ./build_tsan/cancel_differential_test --seeds 30
+          ./build/cancel_concurrent_test
+          ./build_asan/cancel_concurrent_test --seeds 1 --ops 100000
+          ./build_tsan/cancel_concurrent_test --seeds 1 --ops 100000
+
       - name: Run HA chaos tests
         run: |
           cd engine/build

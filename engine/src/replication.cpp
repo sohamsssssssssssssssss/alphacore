@@ -1,5 +1,7 @@
 #include "replication.hpp"
 
+#include "command_codec.hpp"
+
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
@@ -283,6 +285,15 @@ void ReplicationLog::flush_buffered_locked() {
 }
 
 bool ReplicationLog::append(const std::uint8_t* entry, std::size_t len) {
+    return append_frame(entry, len, kReplicationFrameVersion);
+}
+
+bool ReplicationLog::append_command(const Order& command) {
+    const std::vector<std::uint8_t> entry = command_codec::encode(command);
+    return append_frame(entry.data(), entry.size(), kCommandFrameVersion);
+}
+
+bool ReplicationLog::append_frame(const std::uint8_t* entry, std::size_t len, std::uint16_t version) {
     if (entry == nullptr || len == 0 || len > kMaxEntryBytes) {
         return false;
     }
@@ -299,7 +310,7 @@ bool ReplicationLog::append(const std::uint8_t* entry, std::size_t len) {
     }
     std::vector<std::uint8_t> frame(kFrameHeaderBytes + len);
     put_be(frame.data(), len, 4);
-    put_be(frame.data() + 4, kReplicationFrameVersion, 2);
+    put_be(frame.data() + 4, version, 2);
     put_be(frame.data() + 6, *epoch, 8);
     std::memcpy(frame.data() + kFrameHeaderBytes, entry, len);
 
@@ -450,7 +461,8 @@ void BackupReceiver::run(std::uint16_t port) {
                 break;
             }
             const auto len = static_cast<std::uint32_t>(get_be(header, 4));
-            if (get_be(header + 4, 2) != kReplicationFrameVersion || len > kMaxEntryBytes) {
+            const std::uint64_t version = get_be(header + 4, 2);
+            if ((version != kReplicationFrameVersion && version != kCommandFrameVersion) || len > kMaxEntryBytes) {
                 break;  // unknown version or oversized frame: drop the connection
             }
             const std::uint64_t epoch = get_be(header + 6, 8);
@@ -468,3 +480,67 @@ void BackupReceiver::run(std::uint16_t port) {
         conn_fd_ = -1;
     }
 }
+
+namespace command_codec {
+namespace {
+constexpr std::uint8_t kMagic0 = 'A';
+constexpr std::uint8_t kMagic1 = 'C';
+constexpr std::uint8_t kVersion = 1;
+constexpr std::size_t kBytes = 50;
+
+void put(std::vector<std::uint8_t>& out, std::uint64_t value, int bytes) {
+    for (int i = bytes - 1; i >= 0; --i) out.push_back(static_cast<std::uint8_t>(value >> (8 * i)));
+}
+std::uint64_t take(const std::uint8_t*& at, int bytes) {
+    std::uint64_t value = 0;
+    for (int i = 0; i < bytes; ++i) value = (value << 8) | *at++;
+    return value;
+}
+}  // namespace
+
+// [magic 2][version 1][type 1][order id 8][symbol 4][owner 4][price 8][qty 4][side 1][quiet 1][time 8]
+// [session 4][account 4], big-endian.
+std::vector<std::uint8_t> encode(const Order& command) {
+    std::vector<std::uint8_t> out{kMagic0, kMagic1, kVersion, static_cast<std::uint8_t>(command.command)};
+    out.reserve(kBytes);
+    put(out, command.order_id, 8);
+    put(out, command.symbol_id, 4);
+    put(out, command.source, 4);
+    put(out, static_cast<std::uint64_t>(command.price), 8);
+    put(out, command.qty, 4);
+    put(out, static_cast<std::uint8_t>(command.side), 1);
+    put(out, command.quiet ? 1 : 0, 1);
+    put(out, command.timestamp_ns, 8);
+    put(out, command.session_id, 4);
+    put(out, command.account_id, 4);
+    return out;
+}
+
+bool decode(const std::uint8_t* data, std::size_t len, Order& command) {
+    if (len != kBytes || data[0] != kMagic0 || data[1] != kMagic1 || data[2] != kVersion ||
+        data[3] > static_cast<std::uint8_t>(CommandType::Execute)) {
+        return false;
+    }
+    const std::uint8_t* at = data + 4;
+    Order out;
+    out.command = static_cast<CommandType>(data[3]);
+    out.order_id = take(at, 8);
+    out.symbol_id = static_cast<std::uint32_t>(take(at, 4));
+    out.source = static_cast<std::uint32_t>(take(at, 4));
+    out.price = static_cast<std::int64_t>(take(at, 8));
+    out.qty = static_cast<std::uint32_t>(take(at, 4));
+    const std::uint64_t side = take(at, 1);
+    const std::uint64_t quiet = take(at, 1);
+    if (side > 1 || quiet > 1) {
+        return false;
+    }
+    out.side = static_cast<Side>(side);
+    out.quiet = quiet == 1;
+    out.timestamp_ns = take(at, 8);
+    out.session_id = static_cast<std::uint32_t>(take(at, 4));
+    out.account_id = static_cast<std::uint32_t>(take(at, 4));
+    command = out;
+    return true;
+}
+
+}  // namespace command_codec

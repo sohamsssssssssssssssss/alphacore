@@ -16,6 +16,7 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <thread>
 #include <vector>
@@ -64,6 +65,39 @@ struct Client {
             m += '\x01';
         }
         (void)::send(fd, m.data(), m.size(), MSG_NOSIGNAL);
+    }
+
+    static std::string frame(const std::vector<std::string>& fields) {
+        std::string m;
+        for (const std::string& f : fields) {
+            m += f;
+            m += '\x01';
+        }
+        return m;
+    }
+    static std::string cancel_msg(const std::string& id, const std::string& orig, const char* side = "1",
+                                  const std::string& symbol = "TEST") {
+        return frame({"8=FIX.4.4", "35=F", "11=" + id, "41=" + orig, std::string("54=") + side, "55=" + symbol,
+                      "10=000"});
+    }
+    static std::string replace_msg(const std::string& id, const std::string& orig, const std::string& qty,
+                                   const std::string& px, const char* side = "1") {
+        return frame({"8=FIX.4.4", "35=G", "11=" + id, "41=" + orig, std::string("54=") + side, "38=" + qty,
+                      "44=" + px, "55=TEST", "10=000"});
+    }
+    static std::string new_msg(const std::string& id, const char* side, const std::string& qty,
+                               const std::string& px) {
+        return frame({"8=FIX.4.4", "35=D", "11=" + id, std::string("54=") + side, "38=" + qty, "44=" + px,
+                      "55=TEST", "10=000"});
+    }
+    void write(const std::string& m) { (void)::send(fd, m.data(), m.size(), MSG_NOSIGNAL); }
+    void cancel(const std::string& id, const std::string& orig, const char* side = "1",
+                const std::string& symbol = "TEST") {
+        write(cancel_msg(id, orig, side, symbol));
+    }
+    void replace(const std::string& id, const std::string& orig, const std::string& qty, const std::string& px,
+                 const char* side = "1") {
+        write(replace_msg(id, orig, qty, px, side));
     }
 
     // Writes many crossing orders at once, then resets the connection without reading the reports.
@@ -226,7 +260,8 @@ bool sigpipe(std::uint16_t port) {
     Client after(port);
     after.order("BUY", "1", "1", "500", "OTHER");
     after.order("SELL", "2", "1", "500", "OTHER");
-    return expect(after.report(), {"11=BUY", "39=2"});
+    // The gateway may still be working through the bursts, which takes tens of seconds in an ASan build.
+    return expect(after.report(120'000), {"11=BUY", "39=2"});
 }
 
 // Leaves a buy of 9 at price 50 resting. The fill of 1 shows the gateway has routed both orders.
@@ -251,7 +286,7 @@ bool after_restart(std::uint16_t port) {
 }
 
 void restart_same_object(MatchingEngine& engine, std::uint16_t port) {
-    Gateway gateway(engine, port);
+    Gateway gateway(engine, port, 1);
     if (!leave_resting_order(gateway, port)) {
         std::exit(1);
     }
@@ -313,6 +348,214 @@ bool reject_flood(std::uint16_t port) {
     return true;
 }
 
+bool gw_cancel(std::uint16_t port) {
+    Client c(port);
+    c.order("BUY", "1", "10");
+    c.cancel("C1", "BUY");
+    if (!expect(c.report(), {"35=8", "11=C1", "41=BUY", "14=0", "151=0", "39=4"})) {
+        return false;
+    }
+    c.cancel("C2", "BUY");  // already cancelled
+    if (!expect(c.report(), {"35=9", "11=C2", "41=BUY", "434=1", "58=unknown or closed order", "39=8"})) {
+        return false;
+    }
+    c.order("SELL", "2", "3");
+    c.order("BUY2", "1", "3");
+    return expect(c.report(), {"11=BUY2", "39=2"}) && expect(c.report(), {"11=SELL", "39=2"});
+}
+
+bool gw_cancel_after_partial_fill(std::uint16_t port) {
+    Client c(port);
+    c.order("BUY", "1", "10");
+    c.order("SELL", "2", "4");
+    if (!expect(c.report(), {"11=BUY", "39=1"}) || !expect(c.report(), {"11=SELL", "39=2"})) {
+        return false;
+    }
+    c.cancel("C", "BUY");
+    return expect(c.report(), {"11=C", "41=BUY", "14=4", "151=0", "39=4"});
+}
+
+// Order, fill and cancel in one write: the fill is reported first, then the cancel is refused.
+bool gw_cancel_after_fill(std::uint16_t port) {
+    Client c(port);
+    c.write(Client::new_msg("BUY", "1", "5", "100") + Client::new_msg("SELL", "2", "5", "100") +
+            Client::cancel_msg("C", "BUY"));
+    std::vector<std::string> got{c.report(), c.report(), c.report()};
+    int fills = 0, refused = 0;
+    for (const auto& r : got) {
+        fills += has(r, "39=2");
+        refused += has(r, "35=9") && has(r, "11=C") && has(r, "58=unknown or closed order");
+    }
+    if (fills != 2 || refused != 1) {
+        for (const auto& r : got) std::cout << "  got " << printable(r) << "\n";
+        return false;
+    }
+    c.order("C", "1", "1");  // the refused cancel's ClOrdID is free again
+    c.order("S", "2", "1");
+    return expect(c.report(), {"11=C", "39=2"}) && expect(c.report(), {"11=S", "39=2"});
+}
+
+bool gw_cancel_other_clients_order(std::uint16_t port) {
+    Client a(port), b(port);
+    a.order("A1", "1", "10");
+    a.order("A2", "2", "1");  // its fill shows A1 has been routed
+    if (!expect(a.report(), {"11=A1", "39=1"}) || !expect(a.report(), {"11=A2", "39=2"})) {
+        return false;
+    }
+    b.cancel("X", "A1");
+    b.replace("Y", "A1", "1", "100");
+    if (!expect(b.report(), {"35=9", "11=X", "434=1", "39=8"}) ||
+        !expect(b.report(), {"35=9", "11=Y", "434=2", "39=8"})) {
+        return false;
+    }
+    b.order("B", "2", "9");
+    return expect(a.report(), {"11=A1", "32=9", "39=2"}) && expect(b.report(), {"11=B", "39=2"});
+}
+
+bool gw_replace(std::uint16_t port) {
+    Client c(port);
+    c.order("A", "1", "10");
+    c.replace("B", "A", "8", "101");
+    if (!expect(c.report(), {"35=8", "11=B", "41=A", "44=101", "38=8", "14=0", "151=8", "39=5"})) {
+        return false;
+    }
+    c.order("S", "2", "8", "101");
+    return expect(c.report(), {"11=B", "31=101", "39=2"}) && expect(c.report(), {"11=S", "39=2"});
+}
+
+// A crossing replace is acknowledged before the fill it causes.
+bool gw_replace_crosses(std::uint16_t port) {
+    Client c(port);
+    c.order("S", "2", "4", "105");
+    c.order("A", "1", "10");
+    c.replace("B", "A", "10", "110");
+    return expect(c.report(), {"11=B", "41=A", "151=10", "39=5"}) && expect(c.report(), {"11=B", "32=4", "39=1"}) &&
+           expect(c.report(), {"11=S", "39=2"});
+}
+
+bool gw_replace_below_filled_cancels(std::uint16_t port) {
+    Client c(port);
+    c.order("A", "1", "10");
+    c.order("S", "2", "4");
+    if (!expect(c.report(), {"11=A", "39=1"}) || !expect(c.report(), {"11=S", "39=2"})) {
+        return false;
+    }
+    c.replace("B", "A", "4", "100");
+    return expect(c.report(), {"11=B", "41=A", "14=4", "151=0", "39=4"});
+}
+
+// Order, replace and cancel of the replacement, all before any reply.
+bool gw_replace_then_cancel(std::uint16_t port) {
+    Client c(port);
+    c.write(Client::new_msg("A", "1", "10", "100") + Client::replace_msg("B", "A", "12", "100") +
+            Client::cancel_msg("C", "B"));
+    return expect(c.report(), {"11=B", "41=A", "38=12", "39=5"}) && expect(c.report(), {"11=C", "41=B", "39=4"});
+}
+
+bool gw_replace_refused_leaves_the_order(std::uint16_t port) {
+    Client c(port);
+    c.order("A", "1", "10");
+    c.replace("B", "A", "5", "5000");  // outside the engine's range
+    if (!expect(c.report(), {"35=9", "11=B", "41=A", "434=2", "58=price out of range"})) {
+        return false;
+    }
+    c.replace("B", "A", "5", "100", "2");  // wrong side; "B" is free again
+    if (!expect(c.report(), {"35=9", "11=B", "58=does not match the order"})) {
+        return false;
+    }
+    c.order("S", "2", "10");
+    return expect(c.report(), {"11=A", "32=10", "39=2"}) && expect(c.report(), {"11=S", "39=2"});
+}
+
+bool gw_duplicate_cl_ord_id(std::uint16_t port) {
+    Client c(port);
+    c.order("A", "1", "10");
+    c.order("A", "1", "10");
+    if (!expect(c.report(), {"11=A", "58=duplicate ClOrdID", "39=8"})) {
+        return false;
+    }
+    c.cancel("A", "A");  // the cancel's own id is in use too
+    return expect(c.report(), {"35=9", "11=A", "58=duplicate ClOrdID"});
+}
+
+// 10000 units to the dollar: prices arrive and leave in dollars, exactly.
+bool gw_scaled_price(std::uint16_t port) {
+    Client c(port);
+    c.order("BUY", "1", "10", "100.25");
+    c.order("SELL", "2", "10", "100.250000");
+    if (!expect(c.report(), {"11=BUY", "31=100.2500", "39=2"}) || !expect(c.report(), {"11=SELL", "39=2"})) {
+        return false;
+    }
+    c.order("R", "1", "10", "100.25");
+    c.replace("R2", "R", "10", "99.5");
+    if (!expect(c.report(), {"11=R2", "44=99.5000", "39=5"})) {
+        return false;
+    }
+    c.order("FINE", "1", "1", "100.00001");
+    c.order("HUGE", "1", "1", "922337203685478");  // overflows int64 once scaled
+    return expect(c.report(), {"11=FINE", "58=price is not a whole number of engine units", "39=8"}) &&
+           expect(c.report(), {"11=HUGE", "58=invalid price", "39=8"});
+}
+
+// With a one-cent tick, half a cent is refused, not rounded.
+bool gw_off_tick_price(std::uint16_t port) {
+    Client c(port);
+    c.order("HALF", "1", "1", "100.005");
+    return expect(c.report(), {"11=HALF", "58=price off tick", "39=8"});
+}
+
+bool gw_start_needs_a_price_scale(std::uint16_t port) {
+    auto engine = std::make_unique<MatchingEngine>(1, 1, 1000, 1);
+    for (const std::int64_t units : {std::int64_t{0}, std::int64_t{-1}, std::int64_t{3}, std::int64_t{10'000'000'000}}) {
+        Gateway gateway(*engine, static_cast<std::uint16_t>(port + 2000), units);
+        try {
+            gateway.start();
+        } catch (const std::invalid_argument&) {
+            continue;
+        }
+        std::cout << "  started with units_per_currency " << units << "\n";
+        return false;
+    }
+    Gateway unset(*engine, static_cast<std::uint16_t>(port + 2000));
+    try {
+        unset.start();
+    } catch (const std::invalid_argument&) {
+        return true;
+    }
+    return false;
+}
+
+// A client that reads late still gets every reply, the confirmation of its cancel among them.
+bool gw_slow_reader(std::uint16_t port) {
+    Client c(port);
+    const int small = 4096;
+    ::setsockopt(c.fd, SOL_SOCKET, SO_RCVBUF, &small, sizeof(small));
+    c.order("REAL", "1", "10");
+    constexpr int kUnknown = 60'000;
+    std::string flood;
+    for (int i = 0; i < kUnknown; ++i) {
+        flood += Client::cancel_msg("U" + std::to_string(i), "nothing");
+    }
+    flood += Client::cancel_msg("DONE", "REAL");
+    for (std::size_t off = 0; off < flood.size();) {
+        const ssize_t n = ::send(c.fd, flood.data() + off, flood.size() - off, MSG_NOSIGNAL);
+        if (n <= 0) {
+            return false;
+        }
+        off += static_cast<std::size_t>(n);
+    }
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+    int replies = 0;
+    for (std::string r = c.report(); !r.empty(); r = c.report()) {
+        ++replies;
+        if (has(r, "11=DONE")) {
+            return expect(r, {"39=4"}) && replies == kUnknown + 1;
+        }
+    }
+    std::cout << "  " << replies << " replies, none for the cancel\n";
+    return false;
+}
+
 struct Case {
     std::string name;
     std::function<bool(std::uint16_t)> run;
@@ -320,6 +563,7 @@ struct Case {
     std::function<void(MatchingEngine&, std::uint16_t)> seed = [](MatchingEngine&, std::uint16_t) {};
     std::function<bool(MatchingEngine&)> verify = [](MatchingEngine&) { return true; };  // in the server, at the end
     unsigned timeout_s = 60;
+    std::int64_t units = 1;  // Gateway units_per_currency
 };
 
 std::vector<Case> cases() {
@@ -330,11 +574,12 @@ std::vector<Case> cases() {
         {"reject_price", reject_price},
         {"reject_duplicate", reject_duplicate, plain_engine,
          [](MatchingEngine& e, std::uint16_t) { e.route(Order(1, 50, 1, Side::BID, 999)); }},
-        {"sigpipe", sigpipe},
+        {"sigpipe", sigpipe, plain_engine, [](MatchingEngine&, std::uint16_t) {},
+         [](MatchingEngine&) { return true; }, 600},
         {"restart_new_object", after_restart, plain_engine,
          [](MatchingEngine& e, std::uint16_t port) {
              const std::uint16_t own = port + 1000;  // so the case's client cannot reach this one
-             Gateway first(e, own);
+             Gateway first(e, own, 1);
              if (!leave_resting_order(first, own)) {
                  std::exit(1);
              }
@@ -353,6 +598,27 @@ std::vector<Case> cases() {
         {"reject_book_limit", reject_book_limit,
          [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); }},
     };
+    for (const auto& [name, run] : std::vector<std::pair<std::string, bool (*)(std::uint16_t)>>{
+             {"cancel", gw_cancel},
+             {"cancel_after_partial_fill", gw_cancel_after_partial_fill},
+             {"cancel_after_fill", gw_cancel_after_fill},
+             {"cancel_other_clients_order", gw_cancel_other_clients_order},
+             {"replace", gw_replace},
+             {"replace_crosses", gw_replace_crosses},
+             {"replace_below_filled_cancels", gw_replace_below_filled_cancels},
+             {"replace_then_cancel", gw_replace_then_cancel},
+             {"replace_refused_leaves_the_order", gw_replace_refused_leaves_the_order},
+             {"duplicate_cl_ord_id", gw_duplicate_cl_ord_id},
+             {"start_needs_a_price_scale", gw_start_needs_a_price_scale}}) {
+        all.push_back({"gw_" + name, run});
+    }
+    all.push_back({"gw_slow_reader", gw_slow_reader});
+    all.back().timeout_s = 600;  // slow under the sanitizers
+    all.push_back({"gw_scaled_price", gw_scaled_price, [] { return std::make_unique<MatchingEngine>(1); }});
+    all.back().units = 10'000;
+    all.push_back({"gw_off_tick_price", gw_off_tick_price,
+                   [] { return std::make_unique<MatchingEngine>(1, 100, 100'000'100, 100); }});
+    all.back().units = 10'000;
     const auto bad = [&all](const std::string& name, const std::string& qty, const std::string& px,
                             const std::string& reason) {
         all.push_back({"bad_field_" + name,
@@ -395,7 +661,7 @@ bool run_case(const Case& test, std::uint16_t port) {
             auto engine = test.make();
             engine->start();
             test.seed(*engine, port);
-            Gateway gateway(*engine, port);
+            Gateway gateway(*engine, port, test.units);
             gateway.start();
             char byte;
             (void)!::read(stop_pipe[0], &byte, 1);  // EOF when the parent is done

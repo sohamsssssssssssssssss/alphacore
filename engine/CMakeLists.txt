@@ -88,6 +88,15 @@ add_executable(followup_test tests/followup_test.cpp src/engine.cpp src/flat_pri
 target_compile_features(followup_test PRIVATE cxx_std_20)
 target_include_directories(followup_test PRIVATE src/)
 
+# Cancel / modify (tests/cancel_*): spec cases, differential against a reference, concurrent invariants.
+add_executable(cancel_test tests/cancel_test.cpp src/engine.cpp src/flat_price_map.cpp src/itch_parser.cpp src/replication.cpp src/heartbeat.cpp)
+add_executable(cancel_differential_test tests/cancel_differential_test.cpp src/engine.cpp src/flat_price_map.cpp)
+add_executable(cancel_concurrent_test tests/cancel_concurrent_test.cpp src/engine.cpp src/flat_price_map.cpp)
+foreach(test cancel_test cancel_differential_test cancel_concurrent_test)
+    target_compile_features(${test} PRIVATE cxx_std_20)
+    target_include_directories(${test} PRIVATE src/)
+endforeach()
+
 # Order-book regression tests (tests/book_bugs_test.cpp); also run under ASan+UBSan and TSan in CI.
 add_executable(book_bugs_test tests/book_bugs_test.cpp src/engine.cpp src/flat_price_map.cpp)
 target_compile_features(book_bugs_test PRIVATE cxx_std_20)

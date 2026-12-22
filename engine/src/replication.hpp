@@ -12,12 +12,17 @@
 
 #include "heartbeat.hpp"
 
+struct Order;
+
 // Replication wire frame v1 (big-endian), one per log entry:
 //   [u32 payload_len][u16 version = 1][u64 sender epoch][payload]
 // v0 (before fencing) was [u32 payload_len][payload]. A receiver drops the
 // connection on any other version or on payload_len > kMaxEntryBytes. The
 // on-disk journal format is unchanged: [u32 payload_len][payload].
 constexpr std::uint16_t kReplicationFrameVersion = 1;
+// Engine commands (append_command) use version 2: same layout, but a version 1 node drops the connection
+// instead of applying a command stream it would misread.
+constexpr std::uint16_t kCommandFrameVersion = 2;
 constexpr std::uint32_t kMaxEntryBytes = 1u << 20;
 
 #ifdef ALPHACORE_TEST_HOOKS
@@ -53,9 +58,13 @@ public:
     // serialised, and journaled in the order they are sent. No fsync: a record is
     // not durable against power loss.
     bool append(const std::uint8_t* entry, std::size_t len);
+    // append() for an engine command (command_codec.hpp), sent as a version 2 frame so that a node which
+    // only knows version 1 refuses it. Apply commands to the engine in the same order as they are appended.
+    bool append_command(const Order& command);
     void close_connection();
 
 private:
+    bool append_frame(const std::uint8_t* entry, std::size_t len, std::uint16_t version);
     bool journal_locked(const std::uint8_t* entry, std::size_t len);
     bool connect_locked();
     bool send_frame_locked(const std::vector<std::uint8_t>& frame);

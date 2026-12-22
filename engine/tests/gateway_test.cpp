@@ -21,7 +21,7 @@ int main() {
     auto engine = std::make_unique<MatchingEngine>(1, 1, 1000, 1);
     engine->start();
 
-    Gateway gateway(*engine, 19000);
+    Gateway gateway(*engine, 19000, 1);
     gateway.start();
 
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
