@@ -108,6 +108,10 @@ target_compile_options(gateway_test PRIVATE -O3 -march=native)
 target_compile_features(gateway_test PRIVATE cxx_std_20)
 target_include_directories(gateway_test PRIVATE src/)
 
+add_executable(gateway_bugs_test tests/gateway_bugs_test.cpp src/engine.cpp src/flat_price_map.cpp src/gateway.cpp)
+target_compile_features(gateway_bugs_test PRIVATE cxx_std_20)
+target_include_directories(gateway_bugs_test PRIVATE src/)
+
 add_executable(fault_test tests/chaos/fault_test.cpp)
 target_compile_options(fault_test PRIVATE -O3 -march=native -DALPHACORE_FAULT_INJECT)
 target_compile_features(fault_test PRIVATE cxx_std_20)
