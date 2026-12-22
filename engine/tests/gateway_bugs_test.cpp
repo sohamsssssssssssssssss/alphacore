@@ -230,11 +230,17 @@ bool reject_price(std::uint16_t port) {
     return expect(c.report(), {"11=BUY", "39=2"}) && expect(c.report(), {"11=SELL", "39=2"});
 }
 
-// The gateway's first order id is 1, which the test server has already put in the book.
-bool reject_duplicate(std::uint16_t port) {
+// The test server has a caller's buy of 1 at 50 under id 1. A gateway order gets an id no caller can hold, so
+// it is not refused as a duplicate, and a fill of the caller's order is not reported to the client as its own.
+bool caller_id_is_not_the_gateways(std::uint16_t port) {
     Client c(port);
-    c.order("DUP", "1", "10");
-    return expect(c.report(), {"11=DUP", "54=1", "58=duplicate order id", "39=8"});
+    c.order("MINE", "1", "10");
+    c.cancel("C", "MINE");
+    if (!expect(c.report(), {"11=C", "41=MINE", "14=0", "39=4"})) {
+        return false;
+    }
+    c.order("TAKE", "2", "1", "50");  // fills the caller's order
+    return expect(c.report(), {"11=TAKE", "31=50", "39=2"}) && c.report(500).empty();
 }
 
 bool reject_book_limit(std::uint16_t port) {
@@ -572,8 +578,11 @@ std::vector<Case> cases() {
         {"max_u32_qty", max_u32_qty},
         {"fd_reuse", fd_reuse},
         {"reject_price", reject_price},
-        {"reject_duplicate", reject_duplicate, plain_engine,
-         [](MatchingEngine& e, std::uint16_t) { e.route(Order(1, 50, 1, Side::BID, 999)); }},
+        {"caller_id_is_not_the_gateways", caller_id_is_not_the_gateways, plain_engine,
+         [](MatchingEngine& e, std::uint16_t) {
+             const auto symbol = static_cast<std::uint32_t>(std::hash<std::string>{}("TEST"));
+             e.route(Order(1, 50, 1, Side::BID, symbol));
+         }},
         {"sigpipe", sigpipe, plain_engine, [](MatchingEngine&, std::uint16_t) {},
          [](MatchingEngine&) { return true; }, 600},
         {"restart_new_object", after_restart, plain_engine,

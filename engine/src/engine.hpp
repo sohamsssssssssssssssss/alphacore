@@ -38,6 +38,7 @@ enum class RejectReason : std::uint8_t {
     EngineStopping,
     UnknownOrder,
     NotOwner,
+    ReservedOrderId,
     Count,
 };
 
@@ -46,7 +47,7 @@ inline const char* to_string(RejectReason reason) {
                                              "duplicate order id", "book limit",     "order pool full",
                                              "safety check",       "queue full",
                                              "engine stopping",    "unknown or closed order",
-                                             "not the owner"};
+                                             "not the owner",                "reserved order id"};
     return kNames[static_cast<std::size_t>(reason)];
 }
 
@@ -276,8 +277,10 @@ public:
     std::uint64_t rejects_dropped() const { return rejects_.dropped(); }
     // A tag for Order::source, so that a submitter can pick its own rejects out of pop_reject().
     std::uint32_t new_source() { return next_source_.fetch_add(1, std::memory_order_relaxed); }
-    // Unique for this engine's lifetime, so ids survive a gateway restart. Callers who choose their own ids
-    // share the same space and can collide with these; the later order is rejected as a duplicate.
+    // Unique for this engine's lifetime, so ids survive a gateway restart. Issued ids start at kIssuedIdBase,
+    // and route() refuses a New with an id from there up, so a caller's own ids cannot collide with them.
+    // Only the gateway and replay() add orders under issued ids.
+    static constexpr std::uint64_t kIssuedIdBase = 1ull << 63;
     std::uint64_t new_order_id() { return next_order_id_.fetch_add(1, std::memory_order_relaxed); }
 
     // Cancel / modify, on the same worker queue as adds. owner is Order::source of the resting order; see
@@ -297,6 +300,9 @@ public:
     std::vector<BookSnapshot> snapshot_all() const;
 
 private:
+    friend class Gateway;
+    // route() without the reserved-id check.
+    bool admit(const Order& order, RejectReason* why);
     std::size_t route_worker(std::uint32_t symbol_id) const;
 
     std::atomic<bool> started_;
@@ -314,5 +320,5 @@ private:
     RejectLog rejects_;
     std::atomic<std::uint64_t> reports_dropped_{0};
     std::atomic<std::uint32_t> next_source_{1};
-    std::atomic<std::uint64_t> next_order_id_{1};
+    std::atomic<std::uint64_t> next_order_id_{kIssuedIdBase};
 };

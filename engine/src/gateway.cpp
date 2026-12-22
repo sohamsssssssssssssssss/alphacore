@@ -478,7 +478,7 @@ void Gateway::run() {
         Order order(oid, msg.price, msg.qty, msg.side, msg.symbol_id);
         order.source = source;
         RejectReason why{};
-        if (!engine_.route(order, &why)) {
+        if (!engine_.admit(order, &why)) {
             send_reject(oid, why);
         }
     };

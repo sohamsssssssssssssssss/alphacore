@@ -504,6 +504,17 @@ std::uint64_t MatchingEngine::rejected_orders() const {
 }
 
 bool MatchingEngine::route(const Order& order, RejectReason* why) {
+    if (order.command == CommandType::New && order.order_id >= kIssuedIdBase) {
+        rejects_.count(RejectReason::ReservedOrderId);
+        if (why != nullptr) {
+            *why = RejectReason::ReservedOrderId;
+        }
+        return false;
+    }
+    return admit(order, why);
+}
+
+bool MatchingEngine::admit(const Order& order, RejectReason* why) {
     const auto reject = [&](RejectReason reason) {
         rejects_.count(reason);
         if (why != nullptr) {
@@ -568,9 +579,12 @@ void raise_to(std::atomic<T>& counter, T at_least) {
 }  // namespace
 
 bool MatchingEngine::replay(const Order& command, RejectReason* why) {
-    raise_to<std::uint64_t>(next_order_id_, command.order_id + 1);
+    // Only an issued New moves the id counter: a cancel may name any id at all.
+    if (command.command == CommandType::New && command.order_id >= kIssuedIdBase) {
+        raise_to<std::uint64_t>(next_order_id_, command.order_id + 1);
+    }
     raise_to<std::uint32_t>(next_source_, command.source + 1);
-    return route(command, why);
+    return admit(command, why);
 }
 
 bool MatchingEngine::pop_event(Event& event) {

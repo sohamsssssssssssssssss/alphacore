@@ -87,6 +87,11 @@ applies to whatever rests under the id when it is processed, so a submitter who 
 requests still in flight for the old order. Two resting orders with one id are refused per worker, as before.
 The gateway never reuses ids.
 
+**Issued ids.** `new_order_id()` starts at 2^63 (`kIssuedIdBase`) and never repeats. `route()` (and so the
+Python `submit` and the ITCH replayer) refuses a `New` with an id of 2^63 or more as `reserved order id`, so a
+caller's own ids cannot collide with the gateway's. Only the gateway and `replay()` add orders under issued ids.
+A cancel or modify may name any id; the owner tag decides whether it may act.
+
 ## 9. Gateway (FIX)
 
 - `35=D` new, `35=F` cancel (`41` OrigClOrdID, `11`), `35=G` replace (`41`, `11`, `38` new total quantity,
@@ -100,10 +105,8 @@ The gateway never reuses ids.
   old ClOrdID until the replace is acknowledged.
 - Orders left resting by a disconnected client **cannot be cancelled by anyone**; they can still trade.
 - Replies a slow client has not read are queued, up to 16 MiB per connection; past that it is disconnected.
-- Gateway order ids come from the engine's counter. A caller who also submits its own ids in that range can
-  collide with them. On the same worker the later order is rejected as a duplicate, and a cancel already sent
-  behind it in the same write acts on the order holding that id, if that one is unowned. On different workers
-  both are accepted, and the other order's fills are credited to the gateway client's.
+- Gateway order ids come from the engine's counter and are **issued ids** (section 8): no caller's order can
+  sit under one, so a client cannot act on, or be told of fills for, an order it did not send.
 - **Price scale.** `units_per_currency` (a power of ten, 1 to 10^9) says how many engine price units make one
   unit of currency. `start()` throws without it. `44=` is in currency and is converted with integer
   arithmetic; a price that is not a whole number of units, or not on the engine's tick, is rejected. `31=` is
@@ -142,6 +145,7 @@ sequencer uses:
   refuses it the same way. A refusal for `queue full` or `engine stopping` depends on timing: a replayer must
   stop and retry, not skip. The sequencer must likewise retry such a command on the primary until it is
   accepted before appending the next.
-- `replay()` also moves the engine's id and owner counters past those in the command, so a promoted backup
-  does not issue them again. Create the replayer, and start the gateway, only after the replay: a tag they took
+- `replay()` also moves the engine's owner counter past the command's, and for a `New` with an issued id the
+  id counter, so a promoted backup does not issue them again. It accepts issued ids, which `route()` refuses, so
+  a journal holding gateway orders must be applied with `replay()`. Create the replayer, and start the gateway, only after the replay: a tag they took
   earlier can equal one in the journal.
