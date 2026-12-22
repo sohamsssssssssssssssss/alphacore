@@ -132,3 +132,26 @@ gzip -dc $D/$F | python3 -I tests/itch50_independent.py $D/snap_py.txt && cmp $D
 ```
 
 The development file is `Nasdaq%20BX%20ITCH/20190730.BX_ITCH_50.gz` (391 MB), run the same way.
+
+## 2026-12-23: development day run (BX 20190730); check day not run
+
+Work stopped before the check day, so the predictions above are still untested.
+
+Deviations: both published `.md5sum` files return 404, so the file was checked by size (391,242,214 bytes,
+as listed) and gzip CRC. The BX file has no zero-length end record; it ends on System Event `C`, "End of
+Messages". The run appended the two bytes on the pipe: `(gzip -dc $F && printf '\0\0') | ...`.
+
+| BX 20190730 | |
+|---|---|
+| messages | 28,734,686 |
+| types | A 10,580,123; F 49,470; E 679,389; C 2,304; X 299,199; D 10,164,658; U 2,046,443; P 243,778; R 8,849; H 8,867; Y 8,959; L 5,936; N 4,636,704; S 6; V 1 |
+| unknown type, wrong length | 0, 0 |
+| integrity violations (all four), time going backwards | 0, 0 |
+| unbalanced symbols | 0 |
+| shares added / executed / cancelled / deleted / replaced / left | 8,425,926,953 / 79,037,316 / 134,283,869 / 6,401,720,135 / 1,810,885,633 / 0 |
+| peak live orders | 67,283 |
+| E in 09:30-16:00: first at best | 678,158 of 678,158 |
+| C in 09:30-16:00: first at best | 1,636 of 2,300; all 664 misses fall under "no opening cross", as BX sends no `Q` |
+| crossed, locked | 0, 0 |
+| Python book against C++ | identical, 4,177 order lines |
+| C++ time, peak memory | 6.12 s, 19.8 MB |
