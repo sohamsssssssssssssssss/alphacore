@@ -81,3 +81,34 @@ Where there was a choice, the one that aborts was taken unless the text of a dec
 - §12: "similar" covers only anniversary (including "anniversary celebration"), jubilee and one-time. A dividend that is both, such as "Silver Jubilee Third Interim", counts as special.
 - §13: the repairs are exact entries in the reading table, not general normalisation.
 - A3 §11 sees each payment of a summed dividend, with its own type and amount, not the day's total.
+
+## Final decisions on action rows
+
+Added 2026-12-23 (IST), before any #17 price data download or run. The #17 snapshot directory `data_snapshots/nse500-pit-2013-2022/` is still absent. Signal, costs, statistics, pass bar and predictions are unchanged.
+
+These decisions replace: A3 §11 for two rows of the official export (decision 15); decision 10's "same amount: document needed" and the reading that two identical rows with no stated type need a document (decision 19); the reading under decision 11 that a bonus with a split, and a dividend with rights, need a documented order (decisions 16 and 17); and the last case A4 left unsettled.
+
+### Evidence on repeated rows
+
+Over the committed exports `nse-2013.csv` to `nse-2026.csv`, series EQ, BE and BZ: none of the 512 bonus, 486 split or consolidation and 306 rights readings has another row of the same security, type and terms within 60 days. The split count is two above the 484 first quoted because two more spellings are read now, and the rights count is below the 312 first quoted; 9 rights-worded rows are not read as rights, and none of them is within 60 days of a rights row. Of 166 rows marked with revised dates, 4 have a same-amount row within 60 days, each an interim next to an annual-meeting dividend. No same-amount dividend pair within 60 days shares a record date or a book-closure start. Such events do not truly repeat that fast, so NSE replaces a row when a date moves instead of keeping the old one.
+
+### Decisions
+
+15. **Repeated terms within 60 days.** Two export rows with different ex-dates are two events; both count. A3 §11 still applies between a typed record and an export row, and between typed records. Every such pair is listed in phase 1.
+16. **Bonus and split or consolidation on one day, no documented order:** the factors are multiplied. A bonus `a:b` multiplies the share count by `(a+b)/b`; a split from face `O` to `N` multiplies it by `O/N`. Multiplication commutes, so `f = g = b/(a+b) × N/O` in either order. Bonus 1:1 with a split from 10 to 2: `f = g = 1/2 × 1/5 = 0.1`; one share at 1000 becomes 10 at 100.
+17. **Dividend and rights on one day, no documented order:** the dividend is applied first, on the pre-rights share: `f = (1 − D/P) × r(P − D)`, with `r(q)` the rights factor at price `q`. The other order is `r(P) − D/P`. Phase 1 computes both; if they differ by more than 2% of the smaller, or either is zero or less, a document is needed. Every case is listed with both values.
+18. **Capital reduction and consolidation in one row:** if one step's "to" value equals the other step's "from" value, that chain is the order (10 to 3.30, then 3.30 to 10). The reduction leaves the share count unchanged only if the text gives a face-value cut and nothing else; the consolidation changes it. Here `f = g = 1 × 10/3.30`.
+19. **Two rows on one ex-date with the same amount, at least one with no type:** counted once, as one payment listed twice. If the amount exceeds 2% of `P`, a document is needed. Every case is listed.
+20. **Still needing a document:** no amount or a zero amount, a "Per Share" amount with no event named, "pursuant to scheme", and anything not covered above.
+
+**The last unsettled case** (a capital reduction with cash, no trade in the 5 sessions after it, resuming later without having been replaced): A4 §9 applies from the effective date; the resumed shares are the new shares delivered under that claim. If the terms do not allow that, abort with a normal reason.
+
+### Readings of these decisions
+
+Where there was a choice, the one that aborts was taken unless the text of a decision or the arithmetic settles it.
+
+- §16 covers exactly one bonus and one split or consolidation. With a dividend as well, a documented order is still needed.
+- §17 covers cash dividends and one fully paid rights issue. A rights row without a price still needs a document. A documented order or basis still governs.
+- §18 applies within one row, to one reduction and one consolidation. The reduction's `f` is 1, so the order does not change the result even when the values link both ways. A reduction on its own is unchanged.
+- §19 covers two rows with one payment each. Three or more rows, a row with several payments, or two different stated types at that amount still need a document. The stated type, if any, is kept.
+- Last case: the claim is booked from the shares held at the effective date, and only later events apply to the new shares. It is booked in the 12-month sensitivity too, which never sees the name dark at an execution. It aborts when terms or dates are missing, when there is no close on the effective date, when the share date is after the first resumed trade, or when the effective date is an execution day.
