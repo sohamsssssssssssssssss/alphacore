@@ -14,15 +14,20 @@ BOUNDS = {  # MaxEpoch, MaxEntries, MaxRestarts, MaxFrames, MaxHbs
     "S": (4, 2, 1, 2, 1),
     "M": (4, 3, 1, 2, 2),
     "L": (6, 3, 2, 3, 2),
+    "XL": (8, 4, 3, 3, 2),
 }
 MODES = {  # Persist, KeepJournal, restarts allowed, PosMode
     "baseline": ("none", True, False, "sender"),
     "baseline_recvpos": ("none", True, False, "recv"),
     "volatile_kept": ("none", True, True, "sender"),
     "volatile_lost": ("none", False, True, "sender"),
+    "volatile_kept_jpos": ("none", True, True, "journal"),
+    "volatile_lost_jpos": ("none", False, True, "journal"),
+    "own_kept": ("own", True, True, "sender"),
     "own_lost": ("own", False, True, "sender"),
     "all_lost": ("all", False, True, "sender"),
 }
+MIN_FREE_BYTES = 6 * 2**30  # TLC spills states to disk; leave room for everything else
 PROPS = ["P1_OneOwner", "P2_NoLostEntry", "P3_Agreement", "P4_NoFailover", "P5_NoStaleApply", "P6_NoDeposedPrimary"]
 MUTANTS = {  # line to replace -> replacement
     "parity": (r"^NextOwned\(m, n\) == .*$", "NextOwned(m, n) == m + 1"),
@@ -63,11 +68,19 @@ def main():
            "-metadir", str(work / "states")]
     start = time.time()
     with log.open("w") as f:
-        try:
-            code = subprocess.run(cmd, cwd=work, stdout=f, stderr=subprocess.STDOUT,
-                                  timeout=a.minutes * 60).returncode
-        except subprocess.TimeoutExpired:
-            code = 124
+        tlc = subprocess.Popen(cmd, cwd=work, stdout=f, stderr=subprocess.STDOUT)
+        stopped = None
+        while tlc.poll() is None:
+            if time.time() - start > a.minutes * 60:
+                stopped = "time limit"
+            elif shutil.disk_usage(work).free < MIN_FREE_BYTES:
+                stopped = "low disk"
+            if stopped:
+                tlc.kill()
+                tlc.wait()
+                break
+            time.sleep(0.2)
+        code = 124 if stopped else tlc.returncode
     secs = time.time() - start
     text = log.read_text()
 
@@ -82,7 +95,7 @@ def main():
     elif code == 12:
         result = f"violated, trace of {trace[-1]} states"
     elif code == 124:
-        result = "stopped early, no violation so far"
+        result = f"stopped early ({stopped}), no violation so far"
     else:
         result = f"TLC error, exit {code}"
     depth_s = depth[-1] if depth else (f">={progress[-1]}" if progress else "-")

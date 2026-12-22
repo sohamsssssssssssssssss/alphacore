@@ -4,6 +4,9 @@ Epoch reuse after a restart (2 nodes). Plan, properties and predictions:
 ../EPOCH_REUSE_PLAN.md. Line numbers are engine/src at origin/main d85a8eb.
 Bounded model checking only; nothing here is a proof.
 
+A frame in flight survives a restart of its sender (already on the wire) or of
+its receiver (still in buffered_), not both.
+
 Over-approximations: a backup may promote at any time (heartbeat.cpp:349 waits
 for 3 receive timeouts). Model-only: each entry carries `pos` and `id`; the C++
 frame carries neither.
@@ -16,7 +19,8 @@ CONSTANTS
     MaxHbs,         \* heartbeats in flight
     Persist,        \* "none" (the C++), "own", "all"
     KeepJournal,    \* BOOLEAN: the journal file survives a restart
-    PosMode         \* "sender": stamped by the sender; "recv": receiver's apply count
+    PosMode         \* position: "sender" entries held by the sender; "journal" its journal
+                    \* length; "recv" the receiver's apply count
 
 Nodes == {0, 1}
 Max(a, b) == IF a >= b THEN a ELSE b
@@ -38,11 +42,12 @@ VARIABLES
     highSeen,   \* highest epoch each node ever had, across restarts
     staleApplied,
     takenBefore,    \* <<a, b>>: epoch a was taken before epoch b was
-    deposedApplied
+    deposedApplied,
+    inc         \* restarts per node; a frame's `inc` is its sender's at send time
 
 vars == <<role, epoch, maxSeen, disk, pending, journal, hold, frames, hbs,
           appends, restarts, used, reused, acked, highSeen, staleApplied, takenBefore,
-          deposedApplied>>
+          deposedApplied, inc>>
 
 \* Node 0 has booted as primary: promote() on a fresh lease gives 2.
 Init ==
@@ -64,6 +69,7 @@ Init ==
     /\ staleApplied = FALSE
     /\ takenBefore = {}
     /\ deposedApplied = FALSE
+    /\ inc = [n \in Nodes |-> 0]
 
 \* promote(), heartbeat.cpp:96-110, once the epoch e is chosen.
 Activate(n, e) ==
@@ -89,6 +95,7 @@ Promote(n) ==
                /\ UNCHANGED <<role, epoch, maxSeen, highSeen, reused, used, takenBefore>>
     /\ UNCHANGED <<journal, hold, frames, hbs, appends, restarts, acked, staleApplied>>
     /\ UNCHANGED deposedApplied
+    /\ UNCHANGED inc
 
 ActOnPersisted(n) ==
     /\ pending[n] # 0
@@ -98,6 +105,7 @@ ActOnPersisted(n) ==
        ELSE UNCHANGED <<role, epoch, maxSeen, highSeen, reused, used, takenBefore>>   \* overtaken
     /\ UNCHANGED <<disk, journal, hold, frames, hbs, appends, restarts, acked, staleApplied>>
     /\ UNCHANGED deposedApplied
+    /\ UNCHANGED inc
 
 \* append(), replication.cpp:296-324. True (acknowledged) once journaled.
 Replicate(n) ==
@@ -105,15 +113,16 @@ Replicate(n) ==
     /\ epoch[n] = maxSeen[n]                        \* current_epoch()
     /\ appends < MaxEntries
     /\ Len(frames[n]) < MaxFrames
-    /\ LET x == [id |-> appends + 1, epoch |-> epoch[n], pos |-> Cardinality(hold[n])] IN
+    /\ LET x == [id |-> appends + 1, epoch |-> epoch[n], pos |-> Cardinality(IF PosMode = "journal" THEN journal[n] ELSE hold[n])] IN
        /\ journal' = [journal EXCEPT ![n] = @ \cup {x}]
        /\ hold' = [hold EXCEPT ![n] = @ \cup {x}]
-       /\ frames' = [frames EXCEPT ![n] = Append(@, x)]
+       /\ frames' = [frames EXCEPT ![n] = Append(@, [e |-> x, inc |-> inc[n]])]
        /\ acked' = acked \cup {x}
     /\ appends' = appends + 1
     /\ UNCHANGED <<role, epoch, maxSeen, disk, pending, hbs, restarts, used, reused,
                    highSeen, staleApplied>>
     /\ UNCHANGED <<takenBefore, deposedApplied>>
+    /\ UNCHANGED inc
 
 \* accept(), heartbeat.cpp:121-143: rules (a) and (e), for an epoch that is not stale.
 Learn(d, e) ==
@@ -129,7 +138,7 @@ ReceiveFrame(s) ==
     /\ frames[s] # <<>>
     /\ frames' = [frames EXCEPT ![s] = Tail(@)]
     /\ LET d == 1 - s
-           x == Head(frames[s])
+           x == Head(frames[s]).e
            y == IF PosMode = "recv" THEN [x EXCEPT !.pos = Cardinality(hold[d])] ELSE x
        IN
        IF RuleD(x.epoch, d)
@@ -140,6 +149,7 @@ ReceiveFrame(s) ==
                    (x.epoch < highSeen[d] /\ <<x.epoch, highSeen[d]>> \in takenBefore))
        ELSE UNCHANGED <<role, maxSeen, highSeen, disk, hold, staleApplied, deposedApplied>>
     /\ UNCHANGED <<epoch, pending, journal, hbs, appends, restarts, used, reused, acked, takenBefore>>
+    /\ UNCHANGED inc
 
 SendHeartbeat(n) ==                                 \* only a primary sends, heartbeat.cpp:282, :361
     /\ role[n] = "primary"
@@ -149,6 +159,7 @@ SendHeartbeat(n) ==                                 \* only a primary sends, hea
     /\ UNCHANGED <<role, epoch, maxSeen, disk, pending, journal, hold, frames, appends,
                    restarts, used, reused, acked, highSeen, staleApplied>>
     /\ UNCHANGED <<takenBefore, deposedApplied>>
+    /\ UNCHANGED inc
 
 ReceiveHeartbeat(h) ==
     /\ hbs' = hbs \ {h}
@@ -159,18 +170,21 @@ ReceiveHeartbeat(h) ==
     /\ UNCHANGED <<epoch, pending, journal, hold, frames, appends, restarts, used, reused,
                    acked, staleApplied>>
     /\ UNCHANGED <<takenBefore, deposedApplied>>
+    /\ UNCHANGED inc
 
 LoseHeartbeat(h) ==
     /\ hbs' = hbs \ {h}
     /\ UNCHANGED <<role, epoch, maxSeen, disk, pending, journal, hold, frames, appends,
                    restarts, used, reused, acked, highSeen, staleApplied>>
     /\ UNCHANGED <<takenBefore, deposedApplied>>
+    /\ UNCHANGED inc
 
 LoseFrame(s, i) ==
     /\ frames' = [frames EXCEPT ![s] = SubSeq(@, 1, i - 1) \o SubSeq(@, i + 1, Len(@))]
     /\ UNCHANGED <<role, epoch, maxSeen, disk, pending, journal, hold, hbs, appends,
                    restarts, used, reused, acked, highSeen, staleApplied>>
     /\ UNCHANGED <<takenBefore, deposedApplied>>
+    /\ UNCHANGED inc
 
 \* Crash and restart in one step: LeaderLease() is all zero (heartbeat.cpp:57-58).
 Restart(n) ==
@@ -182,7 +196,11 @@ Restart(n) ==
     /\ pending' = [pending EXCEPT ![n] = 0]
     /\ journal' = IF KeepJournal THEN journal ELSE [journal EXCEPT ![n] = {}]
     /\ hold' = [hold EXCEPT ![n] = journal'[n]]     \* applied frames are not journaled
-    /\ UNCHANGED <<disk, frames, hbs, appends, used, reused, acked, highSeen, staleApplied>>
+    /\ inc' = [inc EXCEPT ![n] = @ + 1]
+    \* Toward n: a dead sender's frames were on the dead connection. SelectSeq keeps FIFO order.
+    /\ LET Live(f) == f.inc = inc[1 - n] IN
+       frames' = [frames EXCEPT ![1 - n] = SelectSeq(@, Live)]
+    /\ UNCHANGED <<disk, hbs, appends, used, reused, acked, highSeen, staleApplied>>
     /\ UNCHANGED <<takenBefore, deposedApplied>>
 
 Next ==
