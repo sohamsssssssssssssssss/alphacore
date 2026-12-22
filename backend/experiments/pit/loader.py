@@ -115,16 +115,17 @@ class SymbolIndex:
                     days.append(day)
                     answers.append(found)
 
+    def key(self, symbol, on):
+        """The key of the bars of whoever `symbol` means on `on`."""
+        return idn.resolve_key(symbol, on, self.changes,
+                               lambda k: bisect_right(self.by_key.get(k, ((), ()))[0], on) > 0)
+
     def displaced(self, symbol, on):
         """Did `symbol` have a holder of its own on `on` that another security has replaced since?"""
-        key = idn.canonical(symbol, on, self.changes)
-        days, _ = self.by_key.get(key, ((), ()))
-        return "~" in key and bisect_right(days, on) > 0
+        return "~" in self.key(symbol, on)
 
     def __call__(self, symbol, on):
-        key = idn.canonical(symbol, on, self.changes)
-        if "~" in key and not self.displaced(symbol, on):
-            key = idn.untagged(key)  # no holder of that date: a later name of the security
+        key = self.key(symbol, on)
         days, answers = self.by_key.get(key, ((), ()))
         i = bisect_right(days, on)
         if not i:
@@ -195,9 +196,9 @@ def _stops_after_ex_date(rows, sessions, ex_date):
 
 
 def _resumed_reduction(rows, sessions, records, ex_date):
-    """A cash reduction of the ledger, around this date, on a name that does not keep trading (A5 §1)."""
-    return any(c.kind == "reduction" and c.cash_per_share and c.effective
-               and abs((c.effective - ex_date).days) <= ac.MOVED_DAYS
+    """A cash reduction of the ledger, on this date, on a name that does not keep trading (A5 §1)."""
+    # the same date only: a reduction is never matched by closeness (A3 §11)
+    return any(c.kind == "reduction" and c.cash_per_share and c.effective == ex_date
                and not ac.keeps_trading(rows, sessions, c.effective) for c in records)
 
 
@@ -306,7 +307,7 @@ def _load(root, universe_path, window):
         export += [{**r, "source": f"{path} sha256 {archive.hashes[path]} row {r['row']}",
                     "retrieved": retrieved and date.fromisoformat(retrieved), "file": path}
                    for r in ac.read_action_export(data.decode("utf-8-sig"))]
-    history = ac.RowHistory(export, changes)  # every row, including those after the price window
+    history = ac.RowHistory(export, changes, lookup.key)  # every row, including those after the price window
     spans = [(date.fromisoformat(archive.entries[p]["from"]), date.fromisoformat(archive.entries[p]["to"]))
              for p in archive.names("actions/")]
     ac.check_action_coverage(spans)
@@ -454,9 +455,9 @@ def _load(root, universe_path, window):
             for symbol in sorted(names):
                 security = lookup(symbol, min(as_of, window.end) if arm == "frozen_list" else as_of)
                 if security is not None:
-                    found[idn.canonical(symbol, as_of, changes)] = security
+                    found[lookup.key(symbol, as_of)] = security
                     continue
-                key = idn.canonical(symbol, as_of, changes)
+                key = lookup.key(symbol, as_of)
                 unmatched[arm].setdefault(rank, set()).add(key)
                 # a frozen name that never traded is normal; one passing the raw checks is not (A2 scope)
                 if arm == "point_in_time" or (key in raw and passes_raw_checks(raw[key], sessions, rank)):

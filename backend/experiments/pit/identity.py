@@ -65,14 +65,28 @@ def canonical(symbol, on, changes):
     that symbol over on that later date, so a later change never merges two holders (protocol §2).
     """
     while True:
-        pool = changes.by_old.get(symbol, ()) if isinstance(changes, SymbolChanges) else changes
-        later = [c for c in pool if c.old == symbol and c.effective > on]
-        if not later:
-            into = changes.by_new.get(symbol, ()) if isinstance(changes, SymbolChanges) else changes
-            taken = [c.effective for c in into if c.new == symbol and c.effective > on]
-            return f"{symbol}~{min(taken)}" if taken else symbol
-        first = min(later, key=lambda c: c.effective)
+        out = changes.by_old.get(symbol, ()) if isinstance(changes, SymbolChanges) else changes
+        into = changes.by_new.get(symbol, ()) if isinstance(changes, SymbolChanges) else changes
+        later = [c for c in out if c.old == symbol and c.effective > on]
+        taken = [c.effective for c in into if c.new == symbol and c.effective > on]
+        first = min(later, key=lambda c: c.effective) if later else None
+        if taken and (first is None or min(taken) < first.effective):  # someone else has the name before it moves
+            return f"{symbol}~{min(taken)}"
+        if first is None:
+            return symbol
         symbol, on = first.new, first.effective
+
+
+def resolve_key(symbol, on, changes, has_holder):
+    """
+    The key to look `symbol` up under on `on`. has_holder(key): did anyone trade under it by then? If not,
+    `symbol` is a later name of the security, so look past the takeover that gave it the name.
+    """
+    key = canonical(symbol, on, changes)
+    while "~" in key and not has_holder(key):
+        name, takeover = key.split("~")
+        key = canonical(name, date.fromisoformat(takeover), changes)
+    return key
 
 
 def untagged(key):
@@ -148,10 +162,8 @@ def security_for(symbol, on, observations, chains, changes):
     The security trading as `symbol` (dated, or a later name of it) at the latest observation on or
     before `on`. None if unmatched or if two securities qualify.
     """
-    key = canonical(symbol, on, changes)
     seen = [(day, canonical(s, day, changes), isin) for day, s, isin in observations if day <= on]
-    if not any(k == key for _, k, _ in seen):
-        key = untagged(key)  # no holder of that date: a later name of the security
+    key = resolve_key(symbol, on, changes, {k for _, k, _ in seen}.__contains__)
     hits = [(day, chains.security_of[isin]) for day, k, isin in seen if k == key]
     if not hits:
         return None

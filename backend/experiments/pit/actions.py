@@ -13,7 +13,7 @@ from math import prod
 
 from .aborts import PitAbort, PitError, Problem, Reason
 from .bhavcopy import SERIES, valid_execution, valid_observation
-from .identity import canonical
+from .identity import canonical, untagged
 from .monthly_lists import name_key
 from .reader import Kind, read_purpose
 from .views import Event
@@ -117,15 +117,17 @@ def covers(spans, first, last):
 class RowHistory:
     """Every export row of a security, matched through symbol changes or by the exact company name (A5 §9)."""
 
-    def __init__(self, rows, symbol_changes):
-        self.changes, self.by_symbol, self.by_name = symbol_changes, {}, {}
+    def __init__(self, rows, symbol_changes, key=None):
+        # without bars to tell holders apart, every holder of a symbol shares one history
+        self.key = key or (lambda symbol, on: untagged(canonical(symbol, on, symbol_changes)))
+        self.by_symbol, self.by_name = {}, {}
         for r in rows:
             entry = (r["ex_date"], r["purpose"])
-            self.by_symbol.setdefault(canonical(r["symbol"], r["ex_date"], symbol_changes), set()).add(entry)
+            self.by_symbol.setdefault(self.key(r["symbol"], r["ex_date"]), set()).add(entry)
             self.by_name.setdefault(name_key(r["company"]), set()).add(entry)
 
     def of(self, row):
-        symbol = canonical(row["symbol"], row["ex_date"], self.changes)
+        symbol = self.key(row["symbol"], row["ex_date"])
         return sorted(self.by_symbol.get(symbol, set()) | self.by_name.get(name_key(row["company"]), set()))
 
 
