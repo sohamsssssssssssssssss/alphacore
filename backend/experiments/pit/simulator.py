@@ -425,7 +425,18 @@ def walk(data, config, sensitivity=False):
                 problems.append(Problem(Reason.CARRY_UNDOCUMENTED, "held name-month with no valid observation", s, day))
     mark, end = data.m.terminal, sessions[-1]
     conflicts(mark)
-    for s in sorted(held):  # evidence that only the terminal mark consults
+    todo, queued = sorted(held), set(held)
+    while todo or any(due <= mark for due, _ in shares_due):  # evidence that only the terminal mark consults
+        for due, acquirer in [*shares_due]:  # delivered by the mark: held there, with its own consideration
+            if due <= mark:
+                shares_due.remove((due, acquirer))
+                intervals.setdefault(acquirer, []).append((plan[-1][1], mark))
+                if acquirer not in queued:
+                    todo.append(acquirer)
+                    queued.add(acquirer)
+        if not todo:
+            continue
+        s = todo.pop(0)
         resumed = attempt(data.resumed, s, plan[-1][1], mark)
         if data.observed(s, mark) and not resumed:
             continue
@@ -437,6 +448,8 @@ def walk(data, config, sensitivity=False):
         if record is not None and record.kind == "swap":
             attempt(data.acquirer_close, record, s)
             not_credited(s, record)
+            if record.acquirer != s:
+                shares_due.append((record.share_date, record.acquirer))
     return Walk(intervals, list(cases.values()), list(dict.fromkeys(problems)), uncredited)
 
 
