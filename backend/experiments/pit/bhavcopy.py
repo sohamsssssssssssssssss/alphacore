@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import io
+import sys
 import zipfile
 from dataclasses import dataclass
 from datetime import date
@@ -14,7 +15,7 @@ HEADER = ["SYMBOL", "SERIES", "OPEN", "HIGH", "LOW", "CLOSE", "LAST", "PREVCLOSE
           "TIMESTAMP", "TOTALTRADES", "ISIN", ""]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Row:
     symbol: str
     series: str
@@ -45,7 +46,8 @@ def parse_bhavcopy(data, day):
             numbers = [float(f[k]) for k in ("OPEN", "CLOSE", "PREVCLOSE", "TOTTRDQTY")]
             if not all(0 <= x < float("inf") for x in numbers) or not f["SYMBOL"] or not f["ISIN"]:
                 raise ValueError(f"bad value in {f['SYMBOL']}")
-            rows.append(Row(f["SYMBOL"], f["SERIES"], *numbers, f["ISIN"]))
+            # interned: millions of rows repeat a few thousand strings
+            rows.append(Row(sys.intern(f["SYMBOL"]), sys.intern(f["SERIES"]), *numbers, sys.intern(f["ISIN"])))
     except (ValueError, IndexError, zipfile.BadZipFile) as exc:
         raise PitAbort([Problem(Reason.SCHEMA, f"bhavcopy {day}: {exc}", on=day)]) from exc
     return rows

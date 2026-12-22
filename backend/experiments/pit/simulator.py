@@ -1,0 +1,566 @@
+"""
+Registry #17 simulator (protocol §§1-6, Amendments 2 and 3). Selection, sizing and the cost model are
+#14's own functions; this file supplies their inputs from point-in-time data and applies the holding rules.
+
+Where the rules do not settle a case it raises UNSETTLED_RULE; nothing is chosen.
+"""
+from __future__ import annotations
+
+import sys
+from bisect import bisect_left, bisect_right
+import math
+from dataclasses import asdict, dataclass, field, replace
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+
+_BACKEND = Path(__file__).resolve().parents[2]
+for _p in (_BACKEND / "sandbox", _BACKEND / "experiments"):
+    if str(_p) not in sys.path:
+        sys.path.append(str(_p))
+
+from basket_backtest import CASH_TARGET_FRACTION, MIN_TRADE_FRACTION, _rebalance_step  # noqa: E402
+from engines.cost_model import CostModel  # noqa: E402
+from momentum_12_1 import LOOKBACK_SESSIONS, eligibility, signal  # noqa: E402
+
+from . import actions as ac  # noqa: E402
+from .aborts import PitAbort, Problem, Reason  # noqa: E402
+from .bhavcopy import valid_execution, valid_observation  # noqa: E402
+from .inputs import Config, Rebalance, Result  # noqa: E402
+from .views import holding_after, impact_adv  # noqa: E402
+
+GATE_INVESTED = (0.99, 1.00)
+CONSIDERATION = ("cancelled", "cash", "swap", "reduction")
+
+
+def stop(reason, detail, security=None, on=None):
+    return PitAbort([Problem(reason, detail, security, on)])
+
+
+def action_records(market):
+    """
+    security -> its typed actions plus one per ledger capital reduction without cash. Records of one reduction
+    are merged, replaced or refused by the ordinary rules (A3 §11), never by closeness alone.
+    """
+    out = {s: list(v) for s, v in market.actions.items()}
+    for security, records in market.cessations.items():
+        out.setdefault(security, []).extend(
+            ac.Action(security, ac.Kind.REDUCTION, c.effective, c.source, old_shares=1, new_shares=c.ratio)
+            for c in records if c.kind == "reduction" and c.ratio > 0 and not c.cash_per_share and c.effective)
+    return out
+
+
+def _without_idle_records(actions):
+    """(records, ex-dates dropped): a no-effect record changes nothing, so it must not need a same-day order."""
+    out, idle = [], []
+    for a in actions:
+        (idle if a.kind is ac.Kind.NO_EFFECT else out).append(a)
+    busy, dropped = {a.ex_date for a in out}, []
+    for a in idle:
+        if a.ex_date in busy:
+            dropped.append(a.ex_date)
+        else:
+            busy.add(a.ex_date)
+            out.append(a)
+    return out, sorted(dropped, key=lambda d: d or date.min)
+
+
+def security_events(market, security, held=lambda day: False):
+    actions, dropped = _without_idle_records(action_records(market).get(security, []))
+    got = ac.security_events(security, market.rows[security], market.sessions, actions,
+                             weekend=market.weekend.get(security), held=held,
+                             reviews={d: v for (s, d), v in market.reviews.items() if s == security})
+    return replace(got, idle=[{"symbol": security, "ex_date": d} for d in dropped])
+
+
+class Data:
+    """A market with its per-security events, and the point-in-time lookups the rules ask for."""
+
+    def __init__(self, market, events=None):
+        self.m = market
+        self.events = events if events is not None else {s: security_events(market, s).events for s in market.rows}
+        self.index = {d: i for i, d in enumerate(market.sessions)}
+        self._elig = {}
+
+    def observed(self, s, day):
+        row = self.m.rows[s].get(day)
+        return bool(row) and valid_observation(row)
+
+    def tradeable(self, s, day):
+        row = self.m.rows[s].get(day)
+        return bool(row) and valid_execution(row)
+
+    def open(self, s, day):
+        return self.m.rows[s][day].open
+
+    def shares_after(self, s, shares, after, through):
+        return holding_after(shares, self.events.get(s, []), after, through)
+
+    def carry(self, s, day):
+        """(value per current share at day's open, source date): last close x every factor since it."""
+        for i in range(self.index[day] - 1, -1, -1):
+            source = self.m.sessions[i]
+            if self.observed(s, source):
+                # a price moves by f where a holding moves by 1/f
+                return self.m.rows[s][source].close / self.shares_after(s, 1.0, source, day), source
+        raise stop(Reason.CARRY_UNDOCUMENTED, "no earlier close at all", s, day)
+
+    def adv(self, s, rank, day, held, used=None):
+        got = impact_adv(self.m.rows[s], self.m.sessions, self.events.get(s, []), rank, day, held=held)
+        if got is None:
+            raise stop(Reason.NO_ADV, "no complete 63-session ADV window to cost a trade", s, day)
+        if used is not None and got[1] != self.m.sessions[bisect_right(self.m.sessions, rank) - 1]:
+            used.append((s, got[1]))
+        return got[0]
+
+    def eligible(self, rank):
+        """(eligible ids, ids ordered best signal first, ties by the symbol of the rank date)."""
+        if rank not in self._elig:
+            self._elig[rank] = self._eligibility(rank)
+        return self._elig[rank]
+
+    def _eligibility(self, rank):
+        i = self.index[rank]
+        if i < LOOKBACK_SESSIONS:
+            return frozenset(), []
+        window = self.m.sessions[i - LOOKBACK_SESSIONS:i + 1]
+        closes, volumes, ids = {}, {}, {}
+        for s in self.m.members[rank]:
+            rows = self.m.rows.get(s, {})
+            if rank not in rows:
+                continue
+            events = self.events.get(s, [])
+            # total-return close anchored at the start; as-traded value is kept for the ADV rule
+            adjusted = {d: rows[d].close / _factors(events, d) for d in window if self.observed(s, d)}
+            symbol = rows[rank].symbol
+            ids[symbol] = s
+            closes[symbol] = adjusted
+            volumes[symbol] = {d: rows[d].close * rows[d].qty / v for d, v in adjusted.items()}
+        if not ids:
+            return frozenset(), []
+        index = pd.DatetimeIndex(window)
+        closes = pd.DataFrame({k: pd.Series(v, dtype=float) for k, v in _stamped(closes).items()}).reindex(index)
+        volumes = pd.DataFrame({k: pd.Series(v, dtype=float) for k, v in _stamped(volumes).items()}).reindex(index)
+        names, _ = eligibility(closes, volumes, rank)
+        if not names:
+            return frozenset(), []
+        score = signal(closes, rank)
+        order = sorted(names, key=lambda n: (-float(score[n]), n))
+        return frozenset(ids[n] for n in names), [ids[n] for n in order]
+
+    def consideration(self, s, day, spent=()):
+        """
+        The record that has replaced s's shares by `day`, or None. Only asked when s has no observation.
+        A capital reduction with cash is returned as a swap into s itself (A4 §9); `spent` holds those applied.
+        """
+        due = [c for c in self.m.cessations.get(s, []) if c.kind in CONSIDERATION and c.effective and c.effective <= day]
+        cancelled = [c for c in due if c.kind == "cancelled"
+                     or (c.kind == "reduction" and not c.ratio and not c.cash_per_share)]  # no consideration: 0
+        if cancelled:  # documented cancellation overrides any merger or delisting label
+            return replace(cancelled[0], kind="cancelled")
+        due = [c for c in due if c.kind != "reduction" or c.cash_per_share]
+        if not due:
+            return None  # a reduction without cash is the capital-reduction action; counted there, once
+        record = due[0]
+        terms = {(c.kind, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date) for c in due}
+        if len(terms) > 1:
+            raise stop(Reason.CONFLICTING_EVIDENCE, "two different considerations", s, day)
+        own = record.kind == "reduction"
+        if own:
+            if (s, record.effective) in spent:
+                return None
+            others = [a.ex_date for a in self.m.actions.get(s, []) if a.kind is ac.Kind.REDUCTION and a.ex_date]
+            others += [c.effective for c in self.m.cessations.get(s, []) if c.kind == "reduction" and c.effective
+                       and (c.effective != record.effective if c.cash_per_share else c.ratio > 0)]
+            if any(abs((other - record.effective).days) <= ac.MOVED_DAYS for other in others):
+                raise stop(Reason.CONFLICTING_EVIDENCE, "capital reduction with cash and another reduction record "
+                           "within 60 days", s, day)
+            record = replace(record, kind="swap", acquirer=s)
+        missing = (not record.source
+                   or (record.kind == "cash" and (record.cash_per_share <= 0 or record.cash_date is None))
+                   or (record.kind == "swap" and (record.ratio <= 0 or not record.acquirer or record.share_date is None
+                                                  or (record.cash_per_share and record.cash_date is None))))
+        if missing:
+            raise stop(Reason.MISSING_TERMS, f"{record.kind}: insufficient evidence", s, day)
+        if own and self.traded_since(record, s, day):
+            return None  # it resumed, so this is no longer consideration for a frozen holding
+        return record
+
+    def acquirer_close(self, record, s):
+        """(date, close) valuing a swap: the effective date, else the first of the next 5 sessions (A4 §8b)."""
+        sessions = self.m.sessions
+        first = bisect_left(sessions, record.effective)
+        last = bisect_right(sessions, record.effective) + 5
+        for day in sessions[first:last]:
+            row = self.m.rows.get(record.acquirer, {}).get(day)
+            if row and valid_observation(row):
+                return day, row.close
+        raise stop(Reason.NO_ACQUIRER_CLOSE, "acquirer has no valid close on the legal effective date or the 5 "
+                   "sessions after", s, record.effective)
+
+    def traded_since(self, record, s, day):
+        """Has s a valid observation after the close that values its own capital reduction, up to `day`?"""
+        valued = self.acquirer_close(record, s)[0]
+        return any(self.observed(s, d)
+                   for d in self.m.sessions[bisect_right(self.m.sessions, valued):bisect_right(self.m.sessions, day)])
+
+    def share_basis(self, s, after, through):
+        """Multiplier that share-basis events in (after, through] put on a share count (A4 §8c)."""
+        out = 1.0
+        for e in self.events.get(s, []):
+            if after < e.effective <= through:
+                out /= e.g
+        return out
+
+    def swap_value(self, record, s):
+        """Value of the new shares per old share: ratio x acquirer close, in the close's share basis."""
+        day, close = self.acquirer_close(record, s)
+        return record.ratio * self.share_basis(record.acquirer, record.effective, day) * close
+
+
+def _factors(events, day):
+    out = 1.0
+    for e in events:
+        if e.effective <= day:
+            out *= e.f
+    return out
+
+
+def _stamped(frame):
+    return {k: {pd.Timestamp(d): v for d, v in series.items()} for k, series in frame.items()}
+
+
+def schedule(data):
+    """[(rank date, execution session)]: a month-end with no later session is skipped."""
+    sessions = data.m.sessions
+    return [(r, sessions[data.index[r] + 1]) for r in sorted(data.m.members) if data.index[r] + 1 < len(sessions)]
+
+
+def started(data, config):
+    """Schedule from the first month-end with enough eligible names; any later shortfall aborts."""
+    out = []
+    for rank, day in schedule(data):
+        count = len(data.eligible(rank)[0])
+        if count >= config.min_eligible:
+            out.append((rank, day))
+        elif out:
+            raise stop(Reason.TOO_FEW_ELIGIBLE, f"{count} eligible names at {rank}", on=rank)
+    if not out:
+        raise stop(Reason.NEVER_STARTS, f"no month-end has {config.min_eligible} eligible names")
+    return out
+
+
+@dataclass
+class Walk:
+    held: dict       # security -> [(execution day, next execution or terminal)] the benchmark holds it
+    cases: list      # case ledger: every held name that was ever without an observation at an execution
+    problems: list
+    uncredited: list = field(default_factory=list)  # acquirer events between a swap and delivery (A4 §8c)
+
+
+def walk(data, config, sensitivity=False):
+    """
+    Which securities the benchmark holds (a superset of the basket), from availability alone: no money and
+    no return. Runs the carry, name-month, evidence and ADV checks on the way. The sensitivity run sells a
+    name the first time it is dark at an execution, so it needs no consideration and no source (A4 §3).
+    """
+    plan = started(data, config)
+    days = [day for _, day in plan] + [data.m.terminal]
+    sessions, index = data.m.sessions, data.index
+    held, shares_due, carried, gone, spent, pending = set(), [], {}, set(), set(), set()
+    intervals, cases, problems, uncredited = {}, {}, [], []
+
+    def attempt(fn, *args):
+        try:
+            return fn(*args)
+        except PitAbort as exc:
+            problems.extend(exc.problems)
+            return None
+
+    def starts(s):
+        return [d for c in data.m.cessations.get(s, []) if (d := c.suspended or c.effective)]
+
+    def seen(s, first, end):
+        """A valid observation on a session in [first, end)."""
+        return any(data.observed(s, d) for d in sessions[bisect_left(sessions, first):bisect_left(sessions, end)])
+
+    def in_effect(s, day):  # A4 §4: started by `day` and not ended by trading since
+        return any(d <= day and not seen(s, d, day) and not data.observed(s, day) for d in starts(s))
+
+    def replaced(s, day):
+        """Is s's holding replaced at this execution? Its problems are reported when the walk gets there."""
+        try:
+            record = data.consideration(s, day, spent)
+            return record is not None and (record.kind != "swap" or data.acquirer_close(record, s)[0] < day)
+        except PitAbort:
+            return False
+
+    def cash_reduction_while_trading(s, previous, day):
+        for c in data.m.cessations.get(s, []):
+            if (c.kind == "reduction" and c.cash_per_share and c.effective and previous <= c.effective < day
+                    and (s, c.effective) not in spent):
+                record = replace(c, kind="swap", acquirer=s)
+                if attempt(data.traded_since, record, s, day):
+                    problems.append(Problem(Reason.UNSETTLED_RULE, "trades after a capital reduction with cash "
+                                            "without having been replaced: how are the cash and new shares booked?",
+                                            s, day))
+
+    def not_credited(s, record):  # A4 §8c: acquirer events between the effective date and delivery
+        uncredited.extend(
+            {"security": record.acquirer, "swapped_from": s, "date": e.effective.isoformat()}
+            for e in data.events.get(record.acquirer, [])
+            if record.effective < e.effective <= record.share_date and not math.isclose(e.f, e.g))
+
+    def conflicts(day):
+        for s in sorted(gone):
+            if data.observed(s, day):
+                problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "trades after its consideration took effect",
+                                        s, day))
+        for s in sorted(pending & held):
+            if data.observed(s, day):
+                problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "trades after its consideration took effect",
+                                        s, day))
+
+    for k, (rank, day) in enumerate(plan):
+        conflicts(day)
+        for s in sorted(held):
+            if k and not sensitivity:
+                cash_reduction_while_trading(s, plan[k - 1][1], day)
+            if data.observed(s, day):
+                continue
+            cases.setdefault(s, _case(data, s, day))  # before it can leave holdings
+            if sensitivity:
+                held.remove(s)
+                continue
+            record = attempt(data.consideration, s, day, spent)
+            if record is None:
+                continue
+            if record.kind == "swap":
+                got = attempt(data.acquirer_close, record, s)
+                if got and got[0] >= day:  # not known at this open: still carried (A4 §8a)
+                    if record.effective < day:
+                        problems.append(Problem(Reason.UNSETTLED_RULE, "the acquirer's substitute close is not yet "
+                                                "known at this open", s, day))
+                    pending.add(s)
+                    continue
+                shares_due.append((record.share_date, record.acquirer))
+                not_credited(s, record)
+            held.remove(s)
+            pending.discard(s)
+            if record.acquirer == s:
+                spent.add((s, record.effective))
+            else:
+                gone.add(s)
+        for due, acquirer in shares_due:
+            if due <= day:  # held from delivery, even if it is sold at this very execution
+                held.add(acquirer)
+                intervals.setdefault(acquirer, []).append((plan[k - 1][1], day))
+        shares_due = [(due, acquirer) for due, acquirer in shares_due if due > day]
+        eligible = data.eligible(rank)[0]
+        for s in sorted(held | eligible):
+            if data.tradeable(s, day):
+                if s in held:
+                    attempt(data.adv, s, rank, day, True)
+                held.add(s) if s in eligible else held.discard(s)
+        following = days[k + 1]
+        for s in sorted(held):
+            intervals.setdefault(s, []).append((day, following))
+            if data.tradeable(s, day):
+                carried.pop(s, None)
+            else:
+                first = carried.get(s)
+                if first and first[0] == k - 1 and not seen(s, first[1], day) and not in_effect(s, day):
+                    problems.append(Problem(Reason.CARRY_UNDOCUMENTED, "carried across two executions with no "
+                                            "documented source", s, day))
+                carried[s] = (k, day)
+                if not data.observed(s, day):
+                    cases.setdefault(s, _case(data, s, day))
+            if seen(s, day, following) or in_effect(s, day):
+                continue
+            if (k + 1 < len(plan) and not data.tradeable(s, following) and in_effect(s, following)
+                    and not replaced(s, following)):
+                continue  # a second carried execution follows, and the source is in effect there (A4 §4)
+            if any(day < d <= following and not seen(s, d, following) for d in starts(s)):
+                problems.append(Problem(Reason.UNSETTLED_RULE, "the only source starts inside the name-month and no "
+                                        "second carried execution follows", s, day))
+            else:
+                problems.append(Problem(Reason.CARRY_UNDOCUMENTED, "held name-month with no valid observation", s, day))
+    mark, end = data.m.terminal, sessions[-1]
+    conflicts(mark)
+    for s in sorted(held):  # evidence that only the terminal mark consults
+        if not sensitivity:
+            cash_reduction_while_trading(s, plan[-1][1], mark)
+        if data.observed(s, mark):
+            continue
+        cases.setdefault(s, _case(data, s, mark))
+        if sensitivity:
+            continue
+        record = attempt(data.consideration, s, end, spent)
+        if record is not None and record.kind == "swap":
+            attempt(data.acquirer_close, record, s)
+            not_credited(s, record)
+    return Walk(intervals, list(cases.values()), list(dict.fromkeys(problems)), uncredited)
+
+
+def _case(data, s, day):
+    last = next((d for d in reversed(data.m.sessions[:data.index[day]]) if data.observed(s, d)), None)
+    records = [{k: (v.isoformat() if isinstance(v, date) else v) for k, v in asdict(c).items()}
+               for c in data.m.cessations.get(s, [])]
+    return {"security": s, "first_frozen": day.isoformat(), "last_trade": last and last.isoformat(),
+            "records": records}
+
+
+def simulate(market, config=Config(), last_close_exit=False, events=None, data=None):
+    """One portfolio. top_divisor=1 is the benchmark; last_close_exit is the hindsight-dependent run."""
+    data = data or Data(market, events)
+    problems = walk(data, config, sensitivity=last_close_exit).problems
+    if problems:
+        raise PitAbort(problems)
+    plan = started(data, config)
+    cm = CostModel(k_impact=config.k_impact, brokerage_per_trade=0.0, stt_rate=config.stt_rate)
+    book = _Book(data, config.budget)
+    out = []
+    for rank, day in plan:
+        book.advance(day, consider=not last_close_exit)
+        order = data.eligible(rank)[1]
+        out.append(book.trade(rank, day, sorted(order[:len(order) // config.top_divisor]), cm, config, last_close_exit))
+    terminal = book.terminal_value(market.terminal, consider=not last_close_exit)
+    equity = [r.equity for r in out] + [terminal]
+    return Result(out, terminal, [b / a - 1.0 for a, b in zip(equity, equity[1:])])
+
+
+class _Book:
+    def __init__(self, data, cash):
+        self.data, self.cash, self.holdings, self.claims, self.day = data, float(cash), {}, [], None
+        self.gone = {}  # security -> record that replaced its shares
+        self.spent = set()  # (security, effective) of capital reductions with cash already applied
+
+    def advance(self, day, consider, mark=False):
+        """Corporate actions, claims falling due and documented consideration, all before day's open."""
+        data, previous = self.data, self.day
+        if previous is not None:
+            self.holdings = {s: data.shares_after(s, q, previous, day) for s, q in self.holdings.items()}
+        for claim in [c for c in self.claims if c["due"] <= day]:
+            self._settle(claim, day)
+        for s in sorted(self.holdings):
+            if data.observed(s, day):
+                continue
+            record = data.consideration(s, day, self.spent) if consider else None
+            if record is None:
+                continue
+            if record.kind == "swap" and not mark and data.acquirer_close(record, s)[0] >= day:
+                continue  # the close that values it comes after this open: still carried (A4 §8a)
+            shares = self.holdings.pop(s)
+            if record.acquirer == s:
+                self.spent.add((s, record.effective))
+            else:
+                self.gone[s] = record
+            if record.kind == "cancelled":
+                continue
+            if record.cash_per_share:
+                self._claim(day, record.cash_date, shares * record.cash_per_share, None, 0.0)
+            if record.kind == "swap":
+                delivered = shares * record.ratio * data.share_basis(record.acquirer, record.effective, record.share_date)
+                self._claim(day, record.share_date, shares * data.swap_value(record, s), record, delivered)
+        self.day = day
+
+    def _claim(self, day, due, value, record, shares):
+        claim = {"due": due, "value": value, "record": record, "shares": shares}
+        self.claims.append(claim)
+        if due <= day:
+            self._settle(claim, day)
+
+    def _settle(self, claim, day):
+        self.claims.remove(claim)
+        record = claim["record"]
+        if record is None:
+            self.cash += claim["value"]
+            return
+        shares = self.data.shares_after(record.acquirer, claim["shares"], record.share_date, day)
+        self.holdings[record.acquirer] = self.holdings.get(record.acquirer, 0.0) + shares
+
+    def trade(self, rank, day, basket, cm, config, last_close_exit):
+        data = self.data
+        for s in self.gone:
+            if data.observed(s, day):
+                raise stop(Reason.CONFLICTING_EVIDENCE, "trades after its consideration took effect", s, day)
+        before = dict(self.holdings)
+        price = {s: data.open(s, day) for s in set(before) | set(basket) if data.tradeable(s, day)}
+        value = {s: data.carry(s, day)[0] for s in before if s not in price}
+        if last_close_exit:  # frozen names are sold at the last close, with normal sell costs
+            for s in [s for s in value if not data.observed(s, day)]:
+                price[s] = value.pop(s)
+                basket = [b for b in basket if b != s]
+        fallbacks = []
+        adv = {s: data.adv(s, rank, day, s in before, fallbacks) * price[s] for s in sorted(price)}  # INR
+        dropped = tuple(s for s in sorted(basket) if s not in price and s not in before)
+
+        pending = {f"~claim{i}": c["value"] for i, c in enumerate(self.claims)}  # no open: carried, never traded
+        holdings = {**before, **{k: 1.0 for k in pending}}
+        columns = sorted(set(holdings) | set(basket))
+        earlier = pd.Timestamp(day) - pd.Timedelta(days=1)
+        index = pd.DatetimeIndex([earlier, pd.Timestamp(day)])
+        nan = float("nan")
+        closes = pd.DataFrame([[pending.get(c, value.get(c, price.get(c, nan))) for c in columns], [nan] * len(columns)],
+                              index=index, columns=columns)
+        opens = pd.DataFrame([[nan] * len(columns), [price.get(c, nan) for c in columns]], index=index, columns=columns)
+
+        equity = self.cash + sum(q * price.get(s, value.get(s, 0.0)) for s, q in before.items()) + sum(pending.values())
+        locked = sum(before[s] * v for s, v in value.items()) + sum(pending.values())
+        if locked > (1 - CASH_TARGET_FRACTION) * equity:
+            raise stop(Reason.LOCKED_ABOVE_TARGET, f"frozen value and claims exceed 99.5% of equity at {day}", on=day)
+        state = {"cash": self.cash, "holdings": holdings}
+        if any(s in price for s in basket):
+            state, info = _rebalance_step(state, basket, adv, closes, opens, day, cm, config.spread_bps,
+                                          prior_close_carry=True)
+        else:
+            state, info = _sell_only(state, price, adv, equity, cm, config.spread_bps)
+        self.cash = state["cash"]
+        self.holdings = {s: q for s, q in state["holdings"].items() if s not in pending}
+        trades = {s: (self.holdings.get(s, 0.0) - before.get(s, 0.0)) * price[s] for s in price
+                  if self.holdings.get(s, 0.0) != before.get(s, 0.0)}
+        claims = sum(pending.values())
+        equity = self.cash + claims + sum(q * price.get(s, value.get(s, 0.0)) for s, q in self.holdings.items())
+        invested = (equity - self.cash) / equity
+        if not GATE_INVESTED[0] <= invested <= GATE_INVESTED[1]:
+            raise stop(Reason.INVESTED_GATE, f"invested fraction {invested!r} at {day}", on=day)
+        return Rebalance(rank, day, trades, dict(self.holdings), claims, self.cash, info["costs"], equity,
+                         dropped, tuple(fallbacks))
+
+    def terminal_value(self, day, consider):
+        """Mark at the terminal open; a name still frozen there follows A2 §1's order of rules."""
+        data, end = self.data, self.data.m.sessions[-1]
+        self.advance(day, consider, mark=True)  # what is effective by the mark has already replaced the shares
+        total = self.cash + sum(c["value"] for c in self.claims)
+        for s, shares in self.holdings.items():
+            if data.observed(s, day):
+                total += shares * (data.open(s, day) if data.tradeable(s, day) else data.carry(s, day)[0])
+                continue
+            if not consider:  # the sensitivity values it at its last close: the mark is not a trade (A4 §1)
+                total += shares * data.carry(s, day)[0]
+                continue
+            record = data.consideration(s, end, self.spent)
+            if record is not None:
+                if record.kind != "cancelled":  # it counts even if the proceeds arrive later (A4 §10)
+                    value = record.cash_per_share
+                    if record.kind == "swap":
+                        value += data.swap_value(record, s)
+                    total += shares * value
+                continue
+            later = next((d for d in data.m.sessions[data.index[day] + 1:] if data.observed(s, d)), None)
+            if later is not None:
+                total += data.shares_after(s, shares, day, later) * data.m.rows[s][later].close
+        return total
+
+
+def _sell_only(state, price, adv, equity, cm, spread_bps):
+    """No target has an open: non-targets are still sold and the cash stays idle (A4 §11)."""
+    cash, holdings, costs = state["cash"], dict(state["holdings"]), 0.0
+    for s in sorted(s for s in holdings if s in price):
+        notional = holdings[s] * price[s]
+        if notional > MIN_TRADE_FRACTION * equity:
+            cost = cm.total_cost(price=price[s], qty=holdings.pop(s), adv=adv[s] / price[s],
+                                 spread_bps=spread_bps, side="SELL")
+            cash, costs = cash + notional - cost, costs + cost
+    return {"cash": cash, "holdings": holdings}, {"costs": costs}
