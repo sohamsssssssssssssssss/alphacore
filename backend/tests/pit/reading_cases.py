@@ -151,7 +151,25 @@ TRAPS = {
 }
 
 # near-misses: something in the text is not accounted for
+ADDED = {  # Amendment 5, decisions 10, 12 and 13
+    "Annual General Meeting/Dividend-Rs.2/- Per Share And Anniversary Celebration Dividend Rs.3/- Per Share":
+        "div 2; div/special 3",
+    "Silver Jubilee Third Interim Dividend Re 1.75/- Per Equity Share (Purpose Revised)": "div/special 1.75",
+    "One Time Dividend - Rs 4 Per Share": "div/special 4",
+    "Interest Dividend - Re 0.30/- Per Share": "div 0.3",
+    "Dividend - Rs 5 Per Share And Dividend Rs 3 Per Share": "div 5; div 3",
+    "Annual General Meeting/Dividend - Rs 62..50/- Per Share": "div 62.5",
+    "Annual General Meeting/Dividend - Re 0..30 Per Share": "div 0.3",
+    "Dividend - Rs 0 .70 Per Share": "div 0.7",
+    "Interim Dividend Rs 6/- Per Share 9purpose Revised)": "div/interim 6",
+    "Agm/Spl Div- Rs.5/- Div-7.5/-": "div/special 5; div 7.5",
+    "Consolidation Of Equity Shares From Re 1 Per Share To Rs 10 Per Share": "split 1>10",
+    "Face Value Split (Sub Division) - From Rs 10/- Per Share To Re 1/- Per Share": "split 10>1",
+}
+
 UNREADABLE = [
+    "Second Interim Dividend - Rs 12/- Per Share + First Interim Dividend - Rs 10/- Per Share",
+    "Dividend - Rs 5 50 Per Share", "Festival Dividend - Rs 5 Per Share",
     "", "Distribution", "Redemption", "Dividend/Something Else", "Annual General Meeting - Scheme Of Arrangement",
     "Bonus Split", "Dividend - Rs 5 Per Share / Open Offer", "Dividend 5", "Dividend - USD 5 Per Share",
     "Dividend - Rs 5 Lakh Per Share", "Dividend - Rs 5 And Rs 3 Per Share", "Dividend - Rs 5 Per Share Subject To Tax",
@@ -160,6 +178,6 @@ UNREADABLE = [
     "Bonus 1:2:3", "Bonus 1:1 /", "Rights 1:4 @ Premium",
     "Rights 4:25 Fully Paid Up Shares @ Premium Rs 500 Per Share",
     "Bonus 1:2 Shares Of Another Kind", "Rights 1:2 @ Premium Rs 50 Plus 3",
-    "Face Value Split From Rs 10", "Face Value Split From Rs 10 To Rs 2 And Something", "Interest Dividend - Re 1 Per Share",
+    "Face Value Split From Rs 10", "Face Value Split From Rs 10 To Rs 2 And Something", 
     "Annual General Meeting/Dividend - Rs 5 Per Share - 2", "Demerger 1:1 Of Something",
 ]

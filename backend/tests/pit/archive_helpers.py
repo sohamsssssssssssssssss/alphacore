@@ -79,7 +79,7 @@ def write_archive(root, series=None, days=DAYS, lists=None, export_rows=(), term
         (root / path).write_bytes(data)
         entry = {"path": path, "sha256": hashlib.sha256(data).hexdigest()}
         if path.startswith("actions/"):
-            entry.update({"from": "2012-04-01", "to": "2023-03-31"})
+            entry.update({"from": "2012-04-01", "to": "2023-03-31", "retrieved": "2023-03-31"})
         entries.append(entry)
     (root / "MANIFEST.json").write_text(json.dumps({"files": entries}))
     return root

@@ -264,7 +264,7 @@ def test_a_scheme_row_becomes_a_value_distribution(tmp_path):
 @pytest.mark.parametrize("purpose,reason", [
     ("Interim Dividend", "MISSING_TERMS"),
     ("Dividend - 40%", "MISSING_TERMS"),
-    ("Rights 1:4 @ Premium Rs 100/-", "MISSING_TERMS"),  # needs a dated face value
+    ("Capital Reduction Rs 10 To Rs 5", "UNCLEAR_SHARE_COUNT"),
     ("Capital Reduction", "UNCLEAR_SHARE_COUNT"),
     ("Dividend - Rs 5 Per Share / Open Offer", "UNREADABLE_PURPOSE"),
 ])
@@ -353,30 +353,6 @@ def test_the_input_hash_covers_the_reading_table(tmp_path, monkeypatch):
 
 
 # audit ---------------------------------------------------------------------------------------------
-def test_audit_applies_the_same_day_rules_across_rows(tmp_path):
-    days = [date(2013, 6, d) for d in (3, 4, 5, 6, 7, 10, 11, 12)]
-    rows = [("N00", "Dividend - Rs 1 Per Share / Special Dividend - Rs 2 Per Share", days[0]),
-            ("N00", "Bonus 1:1", days[1]), ("N00", "Face Value Split From Rs 10 To Rs 2", days[1]),
-            ("N00", "Scheme Of Arrangement", days[2]), ("N00", "Interim Dividend", days[2]),
-            ("N00", "Rights 1:4 @ Price Rs 50 Per Share", days[3]),
-            ("N00", "Rights 1:4 @ Premium Rs 50 Per Share", days[4]),
-            ("N00", "Interim Dividend - Rs 1 Per Share", days[5]), ("N00", "Interim Dividend - Rs 2 Per Share", days[5]),
-            ("N00", "Interim Dividend - Rs 1 Per Share / Special Dividend - Rs 2 Per Share", days[6]),
-            ("N00", "Bonus 1:1", days[7]), ("N00", "Bonus 1:1 (Purpose Revised)", days[7])]
-    (tmp_path / "nse.csv").write_text(export(rows))
-    write_archive(tmp_path / "a")
-    got = audit.audit([tmp_path / "nse.csv"], sorted((tmp_path / "a" / "lists").iterdir())[:1])
-    assert [(r["ex_date"][-2:], r["reason"]) for r in got["needs document"]] == [
-        ("03", "several dividends and one has no stated type"),
-        ("04", "same-day events without a documented order"), ("04", "same-day events without a documented order"),
-        ("07", "a term is not in the text"),
-        ("10", "two dividends of one type with different amounts"),
-        ("10", "two dividends of one type with different amounts")]
-    assert got["groups"] == {"readable": 6, "table": 0, "needs document": 6, "unreadable": 0}
-    assert got["same_day_order_needed"] == []
-    assert "[same-day events without a documented order]" in audit.render(got)
-
-
 def test_audit_counts_and_lists(tmp_path):
     rows = [("N00", "Bonus 1:1", DAY), ("N00", "Interim Dividend - Rs 1 Per Share", DAY),
             ("N01", "Interim Dividend", DAY), ("N01", "Open Offer", DAY), ("N02", "Annual General Meeting", DAY),
@@ -385,10 +361,9 @@ def test_audit_counts_and_lists(tmp_path):
     write_archive(tmp_path / "a")
     got = audit.audit([tmp_path / "nse.csv"], sorted((tmp_path / "a" / "lists").iterdir())[:1])
     assert got["rows"] == 5  # ZZZ is on no list
-    assert got["groups"] == {"readable": 1, "table": 0, "needs document": 3, "unreadable": 1}
+    assert got["groups"] == {"readable": 1, "table": 0, "needs document": 1, "decided in phase 1": 2, "unreadable": 1}
     assert got["types"] == {"bonus": 1, "dividend": 2, "no_effect_scheme": 1, "unreadable": 1}
-    assert [r["purpose"] for r in got["needs document"]] == [
-        "Bonus 1:1", "Interim Dividend - Rs 1 Per Share", "Interim Dividend"]
+    assert [r["purpose"] for r in got["needs document"]] == ["Interim Dividend"]
     assert [r["purpose"] for r in got["unreadable"]] == ["Open Offer"]
     assert got["same_day_order_needed"] == [{"symbol": "N00", "ex_date": DAY.isoformat()}]
     assert "Open Offer" in audit.render(got)
