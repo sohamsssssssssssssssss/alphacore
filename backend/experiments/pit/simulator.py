@@ -61,7 +61,19 @@ def _with_ledger_reductions(market, security):
         elif not any(math.isclose(a.new_shares / a.old_shares, ratio) for a in near):
             problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "two different ratios for one capital reduction",
                                     security, effective))
-    return actions, problems
+    return _without_idle_records(actions), problems
+
+
+def _without_idle_records(actions):
+    """A no-effect record changes nothing, so it must not make its date need a same-day order."""
+    out, idle = [], {}
+    for a in actions:
+        if a.kind is ac.Kind.NO_EFFECT:
+            idle.setdefault(a.ex_date, a)
+        else:
+            out.append(a)
+    busy = {a.ex_date for a in out}
+    return out + [a for day, a in idle.items() if day not in busy]
 
 
 def security_events(market, security, held=lambda day: False):

@@ -42,6 +42,7 @@ class Prepared:
         self.loaded = loaded
         self.problems = list(loaded.problems)
         self.demergers, self.events, self.data, self.walks, self.arm_aborts, self.flagged = [], {}, {}, {}, {}, []
+        self.walk_problems = []  # about held names by construction, so never filtered by scope
         self.priors = []
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
                       loaded.weekend, loaded.reviews)
@@ -60,7 +61,7 @@ class Prepared:
             except PitAbort as exc:
                 self.arm_aborts[arm] = exc.problems
                 continue
-            self.problems += [self._named(p) for p in self.walks[arm].problems]
+            self.walk_problems += [self._named(p) for p in self.walks[arm].problems]
             for security, spans in self.walks[arm].held.items():
                 held.setdefault(security, []).extend(spans)
         for security, spans in sorted(held.items()):  # A2 §3: the 40% review applies to held names only
@@ -107,7 +108,7 @@ class Prepared:
             listed = gate(self.problems, self.scope)
         except PitAbort as exc:
             stop, listed = exc.problems, exc.listed
-        return stop, listed
+        return list(dict.fromkeys(stop + self.walk_problems)), listed
 
 
 def _row(p):

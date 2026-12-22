@@ -79,6 +79,7 @@ def make(seed):
                     tags.append((fate, name, min(gone)))
                     events = {d: k for d, k in events.items() if not (k == "demerger" and d - 6 <= max(gone) and d >= min(gone) - 6)}
         events = {d: k for d, k in events.items() if dead_from is None or d < dead_from - 10}
+        events = {d: k for d, k in events.items() if all(abs(d - r) > 6 for r in rebased)}  # one event per date
 
         price, last, out = rng.uniform(80, 600), None, {}
         qty = rng.choice([400_000, 900_000, 2_000_000])
@@ -116,6 +117,7 @@ def make(seed):
                     factor_today = 1.0 if s >= p else (4 * p + s) / 5 / p
                 else:
                     delay = rng.choice([0, 0, 2, 5])
+                    delay = 0 if name in cessations else delay  # else: an ambiguous two-execution carry
                     actions.setdefault(name, []).append(Action(name, Kind.DEMERGER, day, "c", spos_circular=False))
                     factor_today = rng.uniform(0.65, 0.95)
                     skip_until = i + delay

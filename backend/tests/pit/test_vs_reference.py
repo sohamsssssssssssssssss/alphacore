@@ -69,6 +69,8 @@ def compare(seed):
     """
     market, tags = make(seed)
     data = simulator.Data(market)
+    # the generator builds only markets the data layer accepts; a problem here would be hidden from the comparison
+    assert not [p for s in market.rows for p in simulator.security_events(market, s).problems], seed
     out, hits, stopped = [], set(), []
     for mode in (RUNS[:2], RUNS[2:]):
         mine = [attempt(lambda: simulator.simulate(market, config, close, data=data)) for _, config, close in mode]
