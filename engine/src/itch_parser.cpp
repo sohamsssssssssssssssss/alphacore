@@ -94,31 +94,75 @@ std::size_t ItchParser::parse(const std::uint8_t* buf, std::size_t len, MessageH
 
 class ItchReplayer::EngineHandler final : public MessageHandler {
 public:
-    explicit EngineHandler(MatchingEngine& engine) : engine_(engine), count_(0) {}
+    explicit EngineHandler(ItchReplayer& replayer) : replayer_(replayer) {}
 
     void on_add(const AddMessage& msg) override {
         const Side side = (msg.side == 'S') ? Side::ASK : Side::BID;
         Order order(msg.order_id, msg.price, msg.qty, side, msg.symbol_id);
-        if (!engine_.route(order)) {
-            ++rejected_;
+        order.source = replayer_.source_;
+        if (send(order)) {
+            replayer_.symbols_[msg.order_id] = msg.symbol_id;
         }
         ++count_;
     }
 
-    void on_modify(const ModifyMessage&) override { ++count_; }
-    void on_delete(const DeleteMessage&) override { ++count_; }
-    void on_trade(const TradeMessage&) override { ++count_; }
+    // new_qty is read as the new open quantity; the format does not say.
+    void on_modify(const ModifyMessage& msg) override {
+        request(msg.order_id, msg.new_qty == 0 ? CommandType::Cancel : CommandType::Replace, msg.new_price,
+                msg.new_qty);
+        ++count_;
+    }
+
+    void on_delete(const DeleteMessage& msg) override {
+        request(msg.order_id, CommandType::Cancel, 0, 0);
+        replayer_.symbols_.erase(msg.order_id);
+        ++count_;
+    }
+
+    // With both sides added here the engine has already matched them; only a one-sided execution is news.
+    void on_trade(const TradeMessage& msg) override {
+        const bool buy = replayer_.symbols_.count(msg.buy_order_id) != 0;
+        const bool sell = replayer_.symbols_.count(msg.sell_order_id) != 0;
+        if (buy != sell) {
+            request(buy ? msg.buy_order_id : msg.sell_order_id, CommandType::Execute, 0, msg.qty);
+        }
+        ++count_;
+    }
 
     std::size_t count() const { return count_; }
     std::size_t rejected() const { return rejected_; }
 
 private:
-    MatchingEngine& engine_;
-    std::size_t count_;
+    bool send(const Order& order) {
+        if (replayer_.engine_.route(order)) {
+            return true;
+        }
+        ++rejected_;
+        return false;
+    }
+
+    void request(std::uint64_t order_id, CommandType type, std::int64_t price, std::uint32_t qty) {
+        const auto it = replayer_.symbols_.find(order_id);
+        if (it == replayer_.symbols_.end()) {
+            return;  // not an order this replayer added
+        }
+        Order order;
+        order.command = type;
+        order.order_id = order_id;
+        order.symbol_id = it->second;
+        order.price = price;
+        order.qty = qty;
+        order.source = replayer_.source_;
+        order.quiet = true;  // a replay has nobody waiting for reports
+        send(order);
+    }
+
+    ItchReplayer& replayer_;
+    std::size_t count_{0};
     std::size_t rejected_{0};
 };
 
-ItchReplayer::ItchReplayer(MatchingEngine& engine) : engine_(engine) {}
+ItchReplayer::ItchReplayer(MatchingEngine& engine) : engine_(engine), source_(engine.new_source()) {}
 
 bool ItchReplayer::replay_file(const std::string& path, std::size_t chunk_size) {
     return replay_file_count(path, chunk_size) > 0;
@@ -135,7 +179,7 @@ std::size_t ItchReplayer::replay_file_count(const std::string& path, std::size_t
     }
 
     ItchParser parser;
-    EngineHandler handler(engine_);
+    EngineHandler handler(*this);
     rejected_ = 0;
 
     std::vector<std::uint8_t> buf(chunk_size + ItchParser::kTradeSize);
