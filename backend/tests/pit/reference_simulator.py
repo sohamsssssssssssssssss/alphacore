@@ -9,6 +9,7 @@ selection, ISIN chains, action-export coverage, low-coverage sessions.
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from functools import lru_cache
 from math import prod, sqrt
@@ -422,9 +423,10 @@ def size(cash, equity_pre, lines, config):
         return cash - sum(trades.values()) - costs - CASH_TARGET * equity_pre
 
     low, high = 0.0, equity_pre
+    locked = equity_pre - cash - sum(line[0] for line in lines.values())
+    if locked > (1 - CASH_TARGET) * equity_pre:
+        raise ReferenceAbort("frozen value plus claims above 99.5% of equity")          # A4 §2
     if any(line[3] for line in lines.values()):
-        if spare(0.0) <= 0:
-            raise ReferenceUnsure("frozen value plus claims leave no room under 99.5%: size the targets how?")
         for _ in range(100):
             mid = (low + high) / 2
             if spare(mid) > 0:
@@ -460,18 +462,21 @@ class Portfolio:
             position.shares /= self.run.security(name).f_between(position.asof, day)
             position.asof = day
 
-    def documented(self, name, day):
-        """A2 §2: a documented suspension or cessation covering a carry at `day`."""
-        since = self.run.security(name).last_observed(day)
-        records = self.run.market.cessations.get(name, [])
-        starts = [r.suspended or r.effective for r in records if r.source]
-        if any(s is not None and s <= day and (since is None or s >= since) for s in starts):
-            return
-        if any(s is None or s > day for s in starts):
-            raise ReferenceUnsure(f"carry of {name} at {day}: the only ledger record starts later")
-        raise ReferenceAbort(f"carry without documented suspension or cessation: {name} at {day}")
+    def starts(self, name):
+        return [s for r in self.run.market.cessations.get(name, []) if r.source
+                for s in [r.suspended or r.effective] if s is not None]
 
-    def month_checks(self, day):
+    def in_effect(self, name, day):
+        """A4 §4: a record starting by `day` with no valid observation from its start through `day`."""
+        rows = self.run.security(name).rows
+        return any(s <= day and not any(s <= d <= day and observed(r) for d, r in rows.items())
+                   for s in self.starts(name))
+
+    def documented(self, name, day):
+        if not self.in_effect(name, day):
+            raise ReferenceAbort(f"carry without documented suspension or cessation: {name} at {day}")
+
+    def month_checks(self, day, scheduled=True):
         """Checks on every name held since the previous execution."""
         if self.previous is None:
             return
@@ -483,13 +488,17 @@ class Portfolio:
                     review = self.run.market.reviews.get((name, d))
                     if review != "no_missing_action":
                         raise ReferenceAbort(f"{name} {d}: >40% gap, review = {review}")
-            if not any(self.previous <= d < day and observed(sec.rows.get(d)) for d in sec.sessions):
-                try:
-                    self.documented(name, day)
-                except ReferenceAbort:
-                    if observed(sec.rows.get(day)):
-                        raise ReferenceUnsure(f"{name}: does execution day {day} count in the name-month?")
-                    raise
+            if self.run.last_close_exit or any(self.previous <= d < day and observed(sec.rows.get(d))
+                                               for d in sec.sessions):
+                continue                                    # A4 §3, §7
+            if self.in_effect(name, self.previous):
+                continue
+            if scheduled and not executable(sec.rows.get(day)) and self.in_effect(name, day):
+                continue                                    # A4 §4: a second carried execution
+            if any(self.previous < s <= day and not any(s <= d < day and observed(sec.rows.get(d))
+                                                        for d in sec.sessions) for s in self.starts(name)):
+                raise ReferenceUnsure(f"{name}: the only source starts inside the name-month")
+            raise ReferenceAbort(f"name-month without a source: {name} to {day}")
 
     def consideration(self, name, position, day):
         """The ledger record that governs `name` by `day`, or None."""
@@ -515,8 +524,28 @@ class Portfolio:
             raise ReferenceAbort(f"conflicting ledger records for {name}")
         return due[0]
 
+    def valuation_close(self, name, effective):
+        """A4 §8b: the close on the effective date, else the first within the next 5 sessions."""
+        sec = self.run.security(name)
+        days = [d for d in sec.sessions if d == effective] + [d for d in sec.sessions if d > effective][:5]
+        for d in days:
+            if observed(sec.rows.get(d)):
+                return d, sec.rows[d].close
+        raise ReferenceAbort(f"{name}: no valid close on {effective} or the 5 sessions after")
+
+    def as_swap(self, name, record):
+        """A4 §9: a capital reduction with cash delivers the company's own new shares."""
+        if record.kind == "reduction" and record.cash_per_share and record.ratio:
+            if any(a.kind is Kind.REDUCTION and abs((a.ex_date - record.effective).days) <= 60
+                   for a in self.run.market.actions.get(name, [])):
+                raise ReferenceAbort(f"{name}: reduction with cash also typed as a plain reduction")
+            if record.share_date is None or record.cash_date is None:
+                raise ReferenceAbort(f"insufficient reduction terms for {name}")
+            return replace(record, kind="swap", acquirer=name)
+        return record
+
     def terms_of(self, name, record, shares):
-        """(cash amount, acquirer shares, acquirer close on effective date) for `shares` of `name`."""
+        """(cash, acquirer shares on the effective basis, their value) for `shares` of `name`."""
         kind = record.kind
         if kind == "cancelled" or (kind == "reduction" and record.ratio == 0 and record.cash_per_share == 0):
             return 0.0, 0.0, 0.0
@@ -529,13 +558,12 @@ class Portfolio:
                 raise ReferenceAbort(f"insufficient swap terms for {name}")
             if record.cash_per_share and record.cash_date is None:
                 raise ReferenceAbort(f"swap cash without date for {name}")
-            row = self.run.security(record.acquirer).rows.get(record.effective)
-            if not observed(row):
-                raise ReferenceUnsure(f"no acquirer close on the effective date of {name}'s swap")
-            return shares * record.cash_per_share, shares * record.ratio, row.close
+            day, close = self.valuation_close(record.acquirer, record.effective)
+            basis = self.run.security(record.acquirer).g_between(record.effective, day)
+            return shares * record.cash_per_share, shares * record.ratio, shares * record.ratio / basis * close
         raise ReferenceUnsure(f"valuation of a '{kind}' record with new shares or cash for {name}")
 
-    def apply_considerations(self, day):
+    def apply_considerations(self, day, mark=False):
         """Positions whose documented consideration is effective leave holdings."""
         for name in sorted(self.positions):
             position = self.positions[name]
@@ -543,20 +571,26 @@ class Portfolio:
             if record is None:
                 continue
             sec = self.run.security(name)
-            if any(record.effective <= d <= day and observed(sec.rows.get(d)) for d in sec.sessions):
+            own = record.kind == "reduction" and record.cash_per_share and record.ratio
+            record = self.as_swap(name, record)
+            after = self.valuation_close(name, record.effective)[0] if own else None
+            if any((after < d if own else record.effective <= d) and d <= day and observed(sec.rows.get(d))
+                   for d in sec.sessions):
                 raise ReferenceUnsure(f"{name} still trades on or after its {record.kind} effective date")
+            if record.kind == "swap" and not mark and self.valuation_close(record.acquirer, record.effective)[0] >= day:
+                if record.effective < day:
+                    raise ReferenceUnsure(f"{name}: the acquirer's close is not yet known at {day}")
+                continue                                    # A4 §8a
             self.advance(name, record.effective)
-            cash, new_shares, close = self.terms_of(name, record, position.shares)
+            cash, new_shares, value = self.terms_of(name, record, position.shares)
             del self.positions[name]
             if cash:
                 self.claims.append({"usable": record.cash_date, "value": cash})
             if new_shares:
-                acquirer = self.run.security(record.acquirer)
-                if any(record.effective < d <= record.share_date for d, _, _ in acquirer.events):
-                    raise ReferenceUnsure(f"acquirer {record.acquirer} has an action before the share date")
-                self.claims.append({"usable": record.share_date, "value": new_shares * close,
-                                    "acquirer": record.acquirer, "shares": new_shares,
-                                    "effective": record.effective})
+                basis = self.run.security(record.acquirer).g_between(record.effective, record.share_date)
+                self.claims.append({"usable": record.share_date, "value": value, "acquirer": record.acquirer,
+                                    "shares": new_shares / basis, "effective": record.effective,
+                                    "delivered": record.share_date})
 
     def release_claims(self, day):
         waiting = []
@@ -571,7 +605,7 @@ class Portfolio:
                        and claim["effective"] < r.effective <= day
                        for r in self.run.market.cessations.get(name, [])):
                     raise ReferenceUnsure(f"acquirer {name} ceases before its swap shares are released")
-                shares = claim["shares"] / self.run.security(name).f_between(claim["effective"], day)
+                shares = claim["shares"] / self.run.security(name).f_between(claim["delivered"], day)
                 if name in self.positions:
                     self.advance(name, day)
                     self.positions[name].shares += shares
@@ -617,8 +651,10 @@ class Portfolio:
                 lines[name] = (position.shares * price, price, adv_of(name), False)
             else:
                 price = self.carried_price(name, day)
-                if position.carried:
-                    self.documented(name, day)
+                sec = run.security(name)
+                if position.carried and not sensitivity and not any(
+                        self.previous <= d < day and observed(sec.rows.get(d)) for d in sec.sessions):
+                    self.documented(name, day)              # A4 §5
                 position.carried = True
             equity_pre += position.shares * price
         for name in sorted(targets):
@@ -656,9 +692,9 @@ class Portfolio:
 
     def terminal_value(self, day):
         run = self.run
-        self.month_checks(day)
+        self.month_checks(day, scheduled=False)             # A4 §6
         if not run.last_close_exit:
-            self.apply_considerations(day)
+            self.apply_considerations(day, mark=True)
         for name in self.positions:
             self.advance(name, day)
         self.release_claims(day)
@@ -671,13 +707,9 @@ class Portfolio:
                 continue
             if observed(row):
                 raise ReferenceUnsure(f"{name}: close but no open on the terminal day {day}")
-            if run.last_close_exit:
-                raise ReferenceUnsure(f"{name} first freezes at the terminal mark in the last-close sensitivity")
-            if position.carried:
-                try:
-                    self.documented(name, day)
-                except ReferenceAbort:
-                    raise ReferenceUnsure(f"{name}: is the terminal mark a 'scheduled execution' for the carry rule?")
+            if run.last_close_exit:                         # A4 §1
+                total += position.shares * self.carried_price(name, day)
+                continue
             total += self.frozen_terminal(name, position, day)
         return total
 
@@ -686,9 +718,10 @@ class Portfolio:
         sec = self.run.security(name)
         record = self.consideration(name, position, CASE_CUTOFF)
         if record is not None:
+            record = self.as_swap(name, record)
             self.advance(name, record.effective)
-            cash, new_shares, close = self.terms_of(name, record, position.shares)
-            return cash + new_shares * close
+            cash, _, value = self.terms_of(name, record, position.shares)
+            return cash + value
         for d in sec.sessions:
             if day < d <= CASE_CUTOFF and observed(sec.rows.get(d)):
                 self.run.require_clean(name, day, d)

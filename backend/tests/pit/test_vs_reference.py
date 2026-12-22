@@ -4,19 +4,23 @@ from collections import Counter
 import pytest
 
 from experiments.pit import simulator
-from experiments.pit.aborts import PitAbort
+from experiments.pit.aborts import PitAbort, Reason
 from experiments.pit.inputs import Config
 
 from . import reference_simulator as reference
 from .random_market import S, make
 
-SEEDS = range(200)
+SEEDS = range(260)
 FEATURES = ("split", "bonus", "dividend", "two_dividends", "dividend_bonus", "rights", "demerger",
-            "delayed_demerger", "gap", "gap_quiet", "reduction_zero", "reduction_ratio", "cancelled", "cash", "swap", "list_removal", "missing_open")
+            "delayed_demerger", "gap", "gap_quiet", "reduction_zero", "reduction_ratio", "cancelled", "cash", "swap",
+            "list_removal", "missing_open", "late_source", "open_then_gap", "two_missing_opens", "swap_day",
+            "swap_and_cash", "substitute_close", "paid_after_end", "cash_reduction")
 BASKET, BENCHMARK = Config(min_eligible=5, top_divisor=3), Config(min_eligible=5, top_divisor=1)
 RUNS = [("basket", BASKET, False), ("benchmark", BENCHMARK, False),
         ("sensitivity basket", BASKET, True), ("sensitivity benchmark", BENCHMARK, True)]
-ABORTS = (PitAbort, reference.ReferenceAbort, reference.ReferenceUnsure)
+ABORTS = (PitAbort, reference.ReferenceAbort)  # ReferenceUnsure is never agreement: it fails the test
+REFERENCE_REASON = {"99.5%": Reason.LOCKED_ABOVE_TARGET, "invested fraction": Reason.INVESTED_GATE,
+                    "without documented": Reason.CARRY_UNDOCUMENTED, "without a source": Reason.CARRY_UNDOCUMENTED}
 
 
 def differences(a, b):
@@ -62,26 +66,34 @@ def attempt(run):
         return exc
 
 
-def compare(seed):
+def reasons(mine, theirs):
+    """(builder's reasons, reference's reasons) over the aborted runs of one mode."""
+    built = {p.reason for x in mine if isinstance(x, PitAbort) for p in x.problems}
+    said = {next((r for key, r in REFERENCE_REASON.items() if key in str(x)), str(x))
+            for x in theirs if isinstance(x, ABORTS)}
+    return built, said
+
+
+def compare(seed, variant=None):
     """
-    (differences, features exercised, stopped modes). The reference steps basket and benchmark together, so a
-    mode (primary or sensitivity) stops on its side if either portfolio stops: compare modes as a pair.
+    (differences, features exercised, {mode: reasons if it aborted}). The reference steps basket and benchmark
+    together, so a mode (primary or sensitivity) stops on its side if either portfolio stops.
     """
-    market, tags = make(seed)
+    market, tags = make(seed, variant)
     data = simulator.Data(market)
     # the generator builds only markets the data layer accepts; a problem here would be hidden from the comparison
     assert not [p for s in market.rows for p in simulator.security_events(market, s).problems], seed
-    out, hits, stopped = [], set(), []
+    out, hits, stopped = [], set(), {}
     for mode in (RUNS[:2], RUNS[2:]):
         mine = [attempt(lambda: simulator.simulate(market, config, close, data=data)) for _, config, close in mode]
         theirs = [attempt(lambda: reference.simulate(market, config, close)) if config.top_divisor != 1 else
                   attempt(lambda: reference.simulate_benchmark(market, BASKET, close))
                   for _, config, close in mode]
-        a, b = (any(isinstance(x, ABORTS) for x in side) for side in (mine, theirs))
-        if a or b:
-            if a != b:
-                out.append((mode[0][0], "abort on one side only", repr(mine)[:300], repr(theirs)[:300]))
-            stopped.append(mode[0][0])
+        built, said = reasons(mine, theirs)
+        if built or said:
+            if not (built and said and said <= built) or Reason.UNSETTLED_RULE in built:
+                out.append((mode[0][0], "aborts differ", sorted(map(str, built)), sorted(map(str, said))))
+            stopped[mode[0][0]] = built
             continue
         for (name, _, _), m, r in zip(mode, mine, theirs):
             hits |= exercised(m, tags)
@@ -89,15 +101,39 @@ def compare(seed):
     return out, hits, stopped
 
 
-def test_two_hundred_random_markets_agree():
+def sweep(seeds, variant=None):
     failures, counts, stops = {}, Counter(), Counter()
-    for seed in SEEDS:
-        found, hits, stopped = compare(seed)
+    for seed in seeds:
+        try:
+            found, hits, stopped = compare(seed, variant)
+        except reference.ReferenceUnsure as why:
+            failures[seed] = [("reference unsure", str(why))]
+            continue
         counts.update(hits)
-        stops.update(stopped)
+        stops.update((mode, r.value) for mode, rs in stopped.items() for r in rs)
+        stops.update(mode for mode in stopped)
         if found:
             failures[seed] = found[:4]
-    print(f"\nmarkets {len(SEEDS)}; stopped on both sides {dict(stops)}; held-name feature counts {dict(counts)}")
+    print(f"\n{variant or 'settled'}: markets {len(seeds)}; stopped {dict(stops)}; held-name counts {dict(counts)}")
     assert not failures, f"{len(failures)} markets differ: {dict(list(failures.items())[:5])}"
-    assert stops["basket"] <= 5 and stops["sensitivity basket"] <= 20, stops
+    return counts, stops
+
+
+def test_random_markets_agree():
+    counts, stops = sweep(SEEDS)
+    assert len(SEEDS) - stops["basket"] >= 200 and len(SEEDS) - stops["sensitivity basket"] >= 200, stops
     assert all(counts[f] for f in FEATURES), {f: counts[f] for f in FEATURES}
+
+
+@pytest.mark.parametrize("variant,mode,reason", [
+    ("no_source", "basket", Reason.CARRY_UNDOCUMENTED),             # A4 §3: the sensitivity still completes
+    ("all_no_open", "basket", Reason.LOCKED_ABOVE_TARGET),          # A4 §2
+    ("few_targets", "basket", Reason.INVESTED_GATE),                # A4 §11
+])
+def test_variant_markets_agree(variant, mode, reason):
+    counts, stops = sweep(range(60), variant)
+    assert stops[mode, reason.value] >= 5, stops
+    if variant == "no_source":
+        assert stops["sensitivity basket"] == 0, stops
+    if variant == "all_no_open":
+        assert 60 - stops["basket"] >= 3, stops  # carried below 99.5% completes numerically

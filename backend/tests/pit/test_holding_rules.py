@@ -182,12 +182,6 @@ def test_sensitivity_sells_at_the_last_close_with_normal_sell_costs():
     assert sensitivity.returns[0] > primary.returns[0]
 
 
-def test_sensitivity_has_no_exit_execution_for_a_name_first_frozen_at_the_mark():
-    m = build(absent(E2 + 3), cessations=[note(E2 + 3)])
-    run(m)  # the primary run follows the terminal rule
-    aborts(Reason.UNSETTLED_RULE, m, detail="first freezes at the terminal mark", last_close_exit=True)
-
-
 def test_an_unheld_target_without_an_open_is_dropped_and_listed():
     m = build(others={"NEW": flat})
     m.members[ENDS[13]] = m.members[ENDS[13]] - {"NEW"}
@@ -292,16 +286,6 @@ def test_gates():
     aborts(Reason.TOO_FEW_ELIGIBLE, falls)
 
 
-def test_frozen_value_above_the_allocatable_amount_is_unsettled():
-    # all six holdings rise and freeze, so they are worth more than 99.5% of equity; NEW is the only target
-    up = lambda i: None if i >= E1 - 2 else (110 if i >= E0 + 3 else 100)
-    prices = {**{n: up for n in NAMES}, "NEW": flat}
-    m = market(prices, [13, 14, 15], n=T + 40,
-               cessations={n: [Cessation(n, "suspension", "c", effective=S[E1 - 2])] for n in NAMES})
-    m.members[ENDS[13]] = m.members[ENDS[13]] - {"NEW"}
-    aborts(Reason.UNSETTLED_RULE, m, replace(FREE, min_eligible=1), detail="frozen value")
-
-
 def test_invested_gate_below_99_percent(monkeypatch):
     monkeypatch.setattr(simulator, "GATE_INVESTED", (0.999, 1.0))
     aborts(Reason.INVESTED_GATE, build(), detail="invested fraction")
@@ -338,42 +322,12 @@ def test_missing_action_review_applies_to_held_names():
     assert [p.reason for p in events.problems] == [Reason.MISSING_ACTION_UNCHECKED]
 
 
-@pytest.mark.parametrize("detail,build_it", [
-    ("on the execution day", lambda: gone(swap(E1, E1 + 3))),
-    ("no valid close", lambda: gone(swap(E0 + 9, E1 - 3), others={"ACQ": absent(E0 + 9, E0 + 10)})),
-    ("corporate action between", lambda: replace(gone(swap(E0 + 9, E1 - 3)), actions={
-        "ACQ": [Action("ACQ", Kind.BONUS, S[E0 + 12], "c", a=1, b=1)]})),
-    ("capital reduction with cash", lambda: gone(Cessation("AAA", "reduction", "c", effective=S[E0 + 9], ratio=0.5,
-                                                           cash_per_share=10, cash_date=S[E1]))),
-    ("dated between", lambda: build(absent(E0 + 3, E2), cessations=[note(E1 + 2)])),
-    ("is that a carry", lambda: _no_open(E1, E2)),
-    ("include it", lambda: build(absent(E1, E2))),
-    ("mark a scheduled execution", lambda: build(lambda i: None if i in (E2, T) else 100)),
-])
-def test_unsettled_cases_abort(detail, build_it):
-    aborts(Reason.UNSETTLED_RULE, build_it(), detail=detail)
-
-
 def _no_open(*days):
     m = build()
     for i in days:
         r = m.rows["AAA"][S[i]]
         m.rows["AAA"][S[i]] = Row(r.symbol, r.series, 0.0, r.close, r.prevclose, r.qty, r.isin)
     return m
-
-
-def test_case_resolved_but_paid_after_the_data_end_is_unsettled():
-    start = E2 - 5
-    record = replace(cash(T + 5, T + 6), cash_date=date(2030, 1, 1))
-    aborts(Reason.UNSETTLED_RULE, build(absent(start), cessations=[note(start), record]), detail="proceeds after")
-
-
-def test_no_target_tradeable_is_unsettled():
-    m = build()
-    for s in NAMES:
-        r = m.rows[s][S[E1]]
-        m.rows[s][S[E1]] = Row(r.symbol, r.series, 0.0, r.close, r.prevclose, r.qty, r.isin)
-    aborts(Reason.UNSETTLED_RULE, m, detail="no target can be traded")
 
 
 def test_a_swap_acquirer_is_held_for_every_phase_one_check():
@@ -409,7 +363,7 @@ def test_a_reduction_whose_ledger_and_action_ratios_differ_is_conflicting():
     m = build(absent(X - 2, E1 + 5, step(X, 400)), [act(Kind.REDUCTION, X, old_shares=4, new_shares=1)],
               [note(X - 2), reduction(0.5, X)])
     found = simulator.security_events(m, "AAA").problems
-    assert [p.reason for p in found] == [Reason.CONFLICTING_EVIDENCE]
+    assert [p.reason for p in found] == [Reason.UNRESOLVED_RECORDS]
 
 
 # ---------- case ledger (A2 §1: every case) ----------

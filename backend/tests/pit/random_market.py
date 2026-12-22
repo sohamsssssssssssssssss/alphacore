@@ -1,7 +1,9 @@
 """
 Seeded random synthetic markets: splits, bonuses, dividends (some same-day), rights, demergers with delayed
-opens, freezes, resumptions, cancellations, cash and share-swap exits, list changes and missing opens.
-Each market is built so that the rules settle every case. No market data.
+opens, freezes, resumptions, cancellations, cash and share-swap exits (on and off execution days, with cash,
+paid after the data end, acquirer events and missing acquirer closes), capital reductions with cash, list
+changes and missing opens. Without a variant the rules settle every case. A variant makes a market that must
+abort, or that exercises a rule only an unusual day reaches. No market data.
 """
 import random
 from datetime import date
@@ -21,27 +23,61 @@ TERMINAL = S.index(ENDS[18]) + 1
 ACQUIRER, OUTSIDER = "ACQ0", "ACQ1"     # ACQ1 is never on a list: received by swap, then sold
 
 
-def make(seed):
+def _no_open(rows, name, day):
+    r = rows[name][day]
+    rows[name][day] = Row(r.symbol, r.series, 0.0, r.close, r.prevclose, r.qty, r.isin)
+
+
+def make(seed, variant=None):
     """(market, tags): tags are (feature, security, day index) for counting what was actually exercised."""
     rng = random.Random(seed)
     names = [f"S{i:02d}" for i in range(rng.randint(22, 28))]
     rows, actions, cessations, reviews, tags = {}, {}, {}, {}, []
-    for name in [*names, ACQUIRER, OUTSIDER]:
+    silent = {}                                   # acquirer -> session indexes with no bar
+    for name in [*names, ACQUIRER, OUTSIDER]:     # the acquirers come last, after every swap is drawn
         plain = name in (ACQUIRER, OUTSIDER)
         events, gone, dead_from, rebased = {}, set(), None, {}
-        if not plain:
+        if plain:
+            for _ in range(rng.choice([0, 1, 2])):
+                day = rng.randrange(EXEC[0] - 20, TERMINAL - 2)
+                if all(abs(day - other) > 48 for other in events) and day not in silent.get(name, ()):
+                    events[day] = rng.choice(["split", "bonus", "dividend"])
+            gone = set(silent.get(name, ()))
+        else:
             for _ in range(rng.choice([0, 1, 1, 2, 3])):
                 day = rng.randrange(EXEC[0] - 20, TERMINAL - 2)
                 if all(abs(day - other) > 48 for other in events):  # same terms within 60 days would abort
                     events[day] = rng.choice(["split", "bonus", "dividend", "dividend", "two_dividends",
                                               "dividend_bonus", "rights", "demerger"])
             fate = rng.choice([None] * 11 + ["gap", "gap_quiet", "cancelled", "cash", "swap", "swap", "reduction_zero",
-                                             "reduction_ratio", "reduction_ratio"])
+                                             "reduction_ratio", "reduction_ratio", "swap_day", "cash_reduction",
+                                             "open_then_gap"])
             start = rng.randrange(EXEC[0] + 2, EXEC[-1] - 6)
             if fate and all(abs(start - d) > 8 for d in events):
                 if fate == "gap":  # suspended across one or more executions, then resumes
                     gone = set(range(start, start + rng.choice([25, 45, 60])))
-                    cessations[name] = [Cessation(name, "suspension", "circular", effective=S[start])]
+                    dark = [e for e in EXEC if e in gone]
+                    # A4 §4: with a second carried execution the source may start as late as that execution
+                    dated = rng.randrange(start, dark[1] + 1) if len(dark) > 1 else start
+                    if variant != "no_source":
+                        cessations[name] = [Cessation(name, "suspension", "circular", effective=S[dated])]
+                        if dated > dark[0] if dark else False:
+                            tags.append(("late_source", name, start))
+                elif fate == "open_then_gap":  # A4 §5: no open, trades that day, then dark over the next: no source
+                    k = rng.randrange(1, len(EXEC) - 1)
+                    gone = set(range(EXEC[k] + 1, EXEC[k + 1] + 3))
+                    silent.setdefault("no_open:" + name, set()).add(EXEC[k])
+                elif fate == "cash_reduction":  # trades on the effective date, then dark
+                    if start in EXEC:
+                        start -= 1
+                    gone = set(range(start + 1, len(S)))
+                    due = S[start + rng.choice([3, 25, 40])]
+                    cessations[name] = [
+                        Cessation(name, "suspension", "circular", effective=S[start + 1]),
+                        Cessation(name, "reduction", "order", effective=S[start], ratio=rng.choice([0.25, 0.5]),
+                                  cash_per_share=round(rng.uniform(5, 60), 2), cash_date=due, share_date=due)]
+                    dead_from = start + 11
+                    tags.append((fate, name, start))
                 elif fate == "reduction_ratio":  # suspended, share count changes, resumes
                     gone = set(range(start, start + rng.choice([25, 45])))
                     ratio, effective = rng.choice([0.25, 0.5]), start + 10
@@ -59,23 +95,39 @@ def make(seed):
                     gone = set(range(start, len(S)))
                     records = [Cessation(name, "suspension", "circular", effective=S[start])]
                     effective = start + rng.choice([1, 5, 30, 50])
-                    while effective in EXEC or effective >= len(S) - 45:
-                        effective -= 1
+                    if fate == "swap_day":  # A4 §8a
+                        effective = rng.choice([e for e in EXEC if e > start])
+                    else:
+                        while effective in EXEC or effective >= len(S) - 45:
+                            effective -= 1
                     due = S[effective + rng.choice([0, 3, 25, 40])]
+                    later = date(2030, 1, 1) if rng.random() < 0.15 else None  # A4 §10
                     if fate == "cancelled":
                         records.append(Cessation(name, "cancelled", "order", effective=S[effective]))
                     elif fate == "reduction_zero":
                         records.append(Cessation(name, "reduction", "order", effective=S[effective], ratio=0.0))
                     elif fate == "cash":
                         records.append(Cessation(name, "cash", "offer", effective=S[effective],
-                                                 cash_per_share=round(rng.uniform(20, 400), 2), cash_date=due))
+                                                 cash_per_share=round(rng.uniform(20, 400), 2),
+                                                 cash_date=later or due))
+                        if later:
+                            tags.append(("paid_after_end", name, start))
                     else:
+                        acquirer = rng.choice([ACQUIRER, OUTSIDER])
+                        extra = {}
+                        if rng.random() < 0.3:  # A4 §9
+                            extra = {"cash_per_share": round(rng.uniform(5, 80), 2), "cash_date": later or due}
+                            tags.append(("swap_and_cash", name, start))
                         records.append(Cessation(name, "swap", "scheme", effective=S[effective],
-                                                 ratio=round(rng.uniform(0.2, 2.5), 3),
-                                                 acquirer=rng.choice([ACQUIRER, OUTSIDER]), share_date=due))
+                                                 ratio=round(rng.uniform(0.2, 2.5), 3), acquirer=acquirer,
+                                                 share_date=due, **extra))
+                        near = range(effective, effective + 4)
+                        if rng.random() < 0.3 and not set(near) & {*EXEC, TERMINAL}:  # A4 §8b
+                            silent.setdefault(acquirer, set()).update(range(effective, effective + rng.choice([1, 3])))
+                            tags.append(("substitute_close", name, start))
                     cessations[name] = records
                     tags.append((fate, name, start))
-                if fate.startswith("gap") or fate == "reduction_ratio":
+                if fate.startswith("gap") or fate in ("reduction_ratio", "open_then_gap"):
                     tags.append((fate, name, min(gone)))
                     events = {d: k for d, k in events.items() if not (k == "demerger" and d - 6 <= max(gone) and d >= min(gone) - 6)}
         events = {d: k for d, k in events.items() if dead_from is None or d < dead_from - 10}
@@ -124,27 +176,33 @@ def make(seed):
                 tags.append((kind if not delay else "delayed_demerger", name, i))
                 price *= factor_today
             price /= rebased.get(i, 1.0)
+            if plain and kind and i in gone:
+                raise AssertionError("event on a silent day")
             if i in gone or (skip_until and i < skip_until):
                 continue
             price *= 1 + rng.gauss(drift, 0.012)
             close = round(price, 2)
             open_ = round(price * (1 + rng.gauss(0, 0.004)), 2)
+            if i in silent.get("no_open:" + name, ()):
+                open_ = 0.0
+                tags.append(("open_then_gap", name, i))
             out[day] = Row(name, "EQ", open_, close, last or close, qty, f"ISIN-{name}")
             last = close
         rows[name] = out
 
-    # missing opens: at most one execution per name, never next to a gap
+    # missing opens with trading around them: one execution, or two in a row (A4 §5: no source needed)
     for name in names:
-        if name not in cessations and not any(n == name and f.startswith("gap") for f, n, _ in tags) and rng.random() < 0.25:
-            k = rng.randrange(1, len(EXEC))
-            day = S[EXEC[k]]
-            nearby = [S[EXEC[j]] for j in (k - 1, k + 1) if 0 <= j < len(EXEC)] + [S[TERMINAL]]
-            clear = not any(day <= a.ex_date <= S[EXEC[k] + 6] or S[EXEC[k] - 6] <= a.ex_date <= day
+        if name not in cessations and not any(n == name and f.startswith(("gap", "open_then")) for f, n, _ in tags) \
+                and rng.random() < 0.25:
+            k = rng.randrange(1, len(EXEC) - 1)
+            hit = [k, k + 1] if rng.random() < 0.4 else [k]
+            nearby = [S[EXEC[j]] for j in (k - 1, k, hit[-1], hit[-1] + 1) if 0 <= j < len(EXEC)] + [S[TERMINAL]]
+            clear = not any(S[EXEC[hit[0]] - 6] <= a.ex_date <= S[EXEC[hit[-1]] + 6]
                             for a in actions.get(name, []) if a.kind is Kind.DEMERGER)
-            if clear and day in rows[name] and all(d in rows[name] for d in nearby):
-                r = rows[name][day]
-                rows[name][day] = Row(r.symbol, r.series, 0.0, r.close, r.prevclose, r.qty, r.isin)
-                tags.append(("missing_open", name, EXEC[k]))
+            if clear and all(d in rows[name] for d in nearby):
+                for j in hit:
+                    _no_open(rows, name, S[EXEC[j]])
+                tags.append(("missing_open" if len(hit) == 1 else "two_missing_opens", name, EXEC[k]))
 
     members = {}
     for rank in RANKS:
@@ -152,5 +210,13 @@ def make(seed):
         for n in set([*names, ACQUIRER]) - set(keep):
             tags.append(("list_removal", n, S.index(rank) + 1))
         members[rank] = frozenset(keep)
+    if variant in ("all_no_open", "few_targets"):
+        k = rng.randrange(1, len(EXEC))
+        if variant == "few_targets":  # A4 §11: a handful of members, none with an open
+            members[RANKS[k]] = frozenset(rng.sample(sorted(n for n in members[RANKS[k]]
+                                                            if S[EXEC[k]] in rows[n]), 7))
+        for name in (members[RANKS[k]] if variant == "few_targets" else rows):
+            if S[EXEC[k]] in rows[name]:
+                _no_open(rows, name, S[EXEC[k]])
     market = Market(S, rows, actions, members, S[TERMINAL], cessations, reviews=reviews)
     return market, tags

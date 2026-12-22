@@ -267,17 +267,14 @@ NOTE = {"security": "N05", "kind": "suspension", "source": "c", "suspended": "20
         series=stopped("N05", date(2013, 5, 10), date(2013, 6, 20)), terms={"cessations": [
             {**NOTE, "suspended": "2013-05-10"},
             event("cash", "2013-05-20", cash_per_share=50, cash_date="2013-05-28")]})),
-    ("proceeds after it", dict(series=stopped("N05", date(2013, 9, 16)), terms={"cessations": [
-        NOTE, event("cash", "2013-10-10", cash_per_share=50, cash_date="2014-03-03")]})),
     ("two different considerations", dict(series=stopped("N05", date(2013, 9, 16)), terms={"cessations": [
         NOTE, event("cash", "2013-10-10", cash_per_share=50, cash_date="2013-11-01"),
         event("cash", "2013-10-10", cash_per_share=60, cash_date="2013-11-01")]})),
     ("insufficient", dict(series=stopped("N05", date(2013, 9, 16)), terms={"cessations": [
         NOTE, event("cash", "2013-10-10", cash_per_share=50)]})),
-    ("no valid close on the legal effective date", dict(
-        series={**stopped("N05", date(2013, 9, 16)), "N06": stopped("N06", date(2013, 10, 10), date(2013, 10, 11))["N06"]},
+    ("no valid close on", dict(
+        series={**stopped("N05", date(2013, 9, 16)), "N06": stopped("N06", date(2013, 10, 10), date(2013, 10, 21))["N06"]},
         terms={"cessations": [NOTE, event("swap", "2013-10-10", ratio=1, acquirer="N06", share_date="2013-11-01")]})),
-    ("no target can be traded", dict(no_open={(n, date(2013, 6, 3)) for n in NAMES})),
 ])
 def test_input_aborts_fire_in_phase_one(tmp_path, repo, detail, kw):
     got = phase_one(tmp_path, repo, **kw)
