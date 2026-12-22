@@ -586,6 +586,46 @@ bool itch_modify_after_an_execution_sets_the_open_quantity() {
     return true;
 }
 
+std::size_t drain_reports(MatchingEngine& e) {
+    std::size_t reports = 0;
+    Event event;
+    while (e.pop_event(event)) reports += std::holds_alternative<Report>(event);
+    return reports;
+}
+
+// An engine that is not running cannot clear its queue: the request is refused, and every accepted one is answered.
+bool cancel_is_refused_when_the_queue_cannot_clear() {
+    auto e = std::make_unique<MatchingEngine>(1, 1, 1000, 1);
+    std::size_t accepted = 0;
+    RejectReason why{};
+    while (e->cancel(1, 1, 0, &why)) ++accepted;
+    CHECK(why == RejectReason::QueueFull && accepted > 0);
+    CHECK(!e->modify(1, 1, 100, 5, 0, &why) && why == RejectReason::QueueFull);
+    e->start();
+    e->stop();
+    CHECK(drain_reports(*e) == accepted);
+    return true;
+}
+
+bool cancel_is_refused_while_the_engine_stops() {
+    auto e = engine();
+    std::atomic<std::size_t> accepted{0};
+    RejectReason why{};
+    std::thread sender([&] {
+        while (e->cancel(1, 1, 0, &why)) ++accepted;
+    });
+    while (accepted < 1000) std::this_thread::yield();
+    e->stop();
+    sender.join();
+    CHECK(why == RejectReason::EngineStopping || why == RejectReason::QueueFull);
+    std::size_t reports = drain_reports(*e);
+    e->start();  // anything queued after the worker left is answered now
+    e->stop();
+    reports += drain_reports(*e);
+    CHECK(reports == accepted);
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*run)();
@@ -626,6 +666,8 @@ const std::vector<Case> kCases = {
     C(itch_duplicate_add_does_not_hide_the_first_order),
     C(a_book_emptied_by_cancel_is_reusable),
     C(itch_modify_after_an_execution_sets_the_open_quantity),
+    C(cancel_is_refused_when_the_queue_cannot_clear),
+    C(cancel_is_refused_while_the_engine_stops),
 };
 
 }  // namespace
