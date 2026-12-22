@@ -14,7 +14,7 @@ import json
 from bisect import bisect_right
 from collections import Counter
 from dataclasses import asdict, dataclass, fields, replace
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from itertools import combinations, groupby
 from operator import itemgetter
 
@@ -160,6 +160,7 @@ class Loaded:
     face_values: list       # A5 §9: each derived face value, or why there is none
     ignored_no_amount: list  # A5 §10
     unmatched: dict         # arm -> {rank date: {raw key}}: listed names no security was found for
+    dropped_dates: list     # weekdays that are not sessions, with listed-name and close counts
 
     def symbol(self, security, on=None):
         seen = self.symbols.get(security, {})
@@ -184,6 +185,13 @@ def _replaced_by_cessation(rows, sessions, records, ex_date):
     return not ac.keeps_trading(rows, sessions, ex_date) and any(
         c.kind in simulator.CONSIDERATION and c.effective and abs((c.effective - ex_date).days) <= ac.MOVED_DAYS
         for c in records)
+
+
+def _resumed_reduction(rows, sessions, records, ex_date):
+    """A cash reduction of the ledger, around this date, on a name that does not keep trading (A5 §1)."""
+    return any(c.kind == "reduction" and c.cash_per_share and c.effective
+               and abs((c.effective - ex_date).days) <= ac.MOVED_DAYS
+               and not ac.keeps_trading(rows, sessions, c.effective) for c in records)
 
 
 def _read_universe(data):
@@ -255,6 +263,11 @@ def _load(root, universe_path, window):
 
     sessions = build_sessions(by_day.keys(), holidays, window.start, window.end)
     check_coverage(closes, sessions, holidays.keys())
+    spans = [(min(d), max(d)) for d in closes.values()]
+    dropped_dates = [{"date": day.isoformat(), "listed": sum(a <= day <= b for a, b in spans),
+                      "closes": sum(day in d for d in closes.values())}
+                     for day in (window.start + timedelta(n) for n in range((window.end - window.start).days + 1))
+                     if day.weekday() < 5 and day not in by_day]
     del closes
 
     def observations():
@@ -310,6 +323,9 @@ def _load(root, universe_path, window):
 
     cessations = {}
     for raw in cessation_records:
+        if raw.get("kind") not in (*simulator.CONSIDERATION, "suspension"):
+            problems.append(Problem(Reason.SCHEMA, f"unknown cessation kind: {raw}"))
+            continue
         if raw.get("kind") == "reduction" and "ratio" not in raw:  # an absent ratio must not read as zero
             problems.append(Problem(Reason.MISSING_TERMS, "capital reduction without new shares per old share",
                                     raw.get("security")))
@@ -346,6 +362,17 @@ def _load(root, universe_path, window):
                     rows.get(security, {}), sessions, cessations.get(security, []), ex_date):
                 to_cessation.append({"symbol": r["symbol"], "ex_date": ex_date.isoformat(), "row": purpose})
                 readings = [x for x in readings if not x.scheme]
+                if not readings:
+                    continue
+            elif readings and any(x.scheme for x in readings) and not ac.keeps_trading(
+                    rows.get(security, {}), sessions, ex_date):  # A5 §1: the ex-date open may not price it
+                problems.append(Problem(Reason.NO_OPEN_WITHIN_5, "scheme row on a name that does not keep trading "
+                                        "and has no consideration record", symbol, ex_date))
+                continue
+            if readings and _resumed_reduction(rows.get(security, {}), sessions, cessations.get(security, []), ex_date):
+                to_cessation += [{"symbol": r["symbol"], "ex_date": ex_date.isoformat(), "row": purpose}
+                                 for x in readings if x.kind is ac.Kind.REDUCTION]
+                readings = [x for x in readings if x.kind is not ac.Kind.REDUCTION]  # booked under A4 §9
                 if not readings:
                     continue
             mine = []
@@ -444,7 +471,7 @@ def _load(root, universe_path, window):
                    for arm, by_rank in listed.items()}
     out = Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
                   raw, listed, symbols, changes, problems, logged, logs, not_traded,
-                  digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount, unmatched)
+                  digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount, unmatched, dropped_dates)
     out.exclusions = sorted(out.symbol(s) for s in excluded if s in rows)
     return out
 

@@ -69,8 +69,14 @@ def _side(data, result):
 
 def run_arm(data, config, last_close_exit=False):
     """Basket and benchmark; nothing is computed from returns until both have passed every gate."""
-    basket = simulator.simulate(data.m, config, last_close_exit, data=data)
-    benchmark = simulator.simulate(data.m, replace(config, top_divisor=1), last_close_exit, data=data)
+    def portfolio(name, c):
+        try:
+            return simulator.simulate(data.m, c, last_close_exit, data=data)
+        except PitAbort as exc:  # protocol §6: the abort names the portfolio
+            raise PitAbort([replace(p, detail=f"{name}: {p.detail}") for p in exc.problems], exc.listed) from exc
+
+    basket = portfolio("basket", config)
+    benchmark = portfolio("benchmark", replace(config, top_divisor=1))
     dates = [r.rank_date for r in basket.rebalances]
     periods = [d.isoformat() for d in [*[r.day for r in basket.rebalances][1:], data.m.terminal]]
     stats = statistics(basket.returns, benchmark.returns)
@@ -162,11 +168,15 @@ def render(result):
         lines.append(stats_row(arm, got["statistics"]))
     if "statistics" in result["sensitivity"]:
         lines.append(stats_row("sensitivity (hindsight-dependent)", result["sensitivity"]["statistics"]))
+    if "abort" in result["sensitivity"]:
+        lines.append("| sensitivity (hindsight-dependent): aborted | | | | |")
     lines.append(stats_row(f"Yahoo ({result['yahoo']['label']})", result["yahoo"]["statistics"]))
     lines += ["", f"IR difference, frozen list minus point in time: {result['ir_difference_frozen_minus_point_in_time']!r}",
               f"Comparison: {result['comparison_estimand']}.", ""]
     for arm, problems in result["aborted_arms"].items():
         lines += [f"Arm {arm} aborted: " + "; ".join(p["reason"] for p in problems), ""]
+    for p in result["sensitivity"].get("abort", []):
+        lines += [f"Sensitivity run aborted: {p['reason']} {p['symbol'] or ''} {p['date'] or ''} {p['detail']}", ""]
     primary = result["arms"]["point_in_time"]
     lines += ["## Autocorrelation of monthly active returns, lags 1-12", "",
               ", ".join(repr(v) for v in primary["statistics"]["autocorrelation"]), ""]
@@ -185,6 +195,11 @@ def render(result):
         for m in got["monthly"]:
             lines.append(f"| {m['rank_date']} | {got['eligible_counts'][m['rank_date']]} | {m['period_end']} | "
                          f"{m['basket_net']:.6f} | {m['benchmark_net']:.6f} | {m['active']:.6f} |")
+        lines += ["", "| Side | Rank date | Execution | Positions | Costs | Claims | Cash | Equity |",
+                  "|---|---|---|---|---|---|---|---|"]
+        lines += [f"| {side} | {r['rank_date']} | {r['execution']} | {r['positions']} | {r['costs']:.2f} | "
+                  f"{r['claims']:.2f} | {r['cash']:.2f} | {r['equity']:.2f} |"
+                  for side in ("basket", "benchmark") for r in got[side]["rebalances"]]
         lines.append("")
     lines += ["## Demergers", "", "| Security | Ex-date | P | Open | f | Delay | SPOS circular |",
               "|---|---|---|---|---|---|---|"]

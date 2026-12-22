@@ -173,6 +173,24 @@ class Data:
         order = sorted(names, key=lambda n: (-float(score[n]), n))
         return frozenset(ids[n] for n in names), [ids[n] for n in order]
 
+    def failed_rules(self, rank):
+        """{symbol: the eligibility rules it failed, or "unavailable"} for listed names (protocol §2)."""
+        names, i, out = self.eligible(rank)[0], self.index[rank], {}
+        window = self.m.sessions[max(0, i - LOOKBACK_SESSIONS):i + 1]
+        index = pd.DatetimeIndex(window)
+        for s in sorted(self.m.members[rank] - names):
+            rows = self.m.rows.get(s, {})
+            if rank not in rows:
+                out[s] = ["unavailable"]
+                continue
+            events = self.events.get(s, [])
+            closes = {d: rows[d].close / _factors(events, d) for d in window if self.observed(s, d)}
+            volumes = {d: rows[d].close * rows[d].qty / v for d, v in closes.items()}
+            frames = [pd.DataFrame(_stamped({s: x}), dtype=float).reindex(index) for x in (closes, volumes)]
+            failed = eligibility(*frames, rank)[1]["failed"]
+            out[rows[rank].symbol] = [rule for rule, n in failed.items() if n]
+        return out
+
     def resumed(self, s, previous, day):
         """
         Did a capital reduction with cash on s, not keeping trading, take effect since the execution at
@@ -201,11 +219,18 @@ class Data:
         The record that has replaced s's shares by `day`, or None. Only asked when s has no observation.
         A capital reduction with cash is returned as a swap into s itself (A4 §9); `spent` holds those applied.
         """
-        due = [c for c in self.m.cessations.get(s, []) if c.kind in CONSIDERATION and c.effective and c.effective <= day]
+        records = [c for c in self.m.cessations.get(s, []) if c.kind in CONSIDERATION]
+        if any(not c.effective for c in records):  # ignored, it would let the position fall to 0
+            raise stop(Reason.MISSING_TERMS, "consideration record without a legal effective date", s, day)
+        due = [c for c in records if c.effective <= day]
         cancelled = [c for c in due if c.kind == "cancelled"
                      or (c.kind == "reduction" and not c.ratio and not c.cash_per_share)]  # no consideration: 0
         if cancelled:  # documented cancellation overrides any merger or delisting label
             return replace(cancelled[0], kind="cancelled")
+        # competing records of one consideration, judged on all of them so a later one changes no earlier value
+        if len({(c.kind, c.effective, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date)
+                for c in records if c.kind in ("cash", "swap")}) > 1:
+            raise stop(Reason.CONFLICTING_EVIDENCE, "two different considerations", s, day)
         due = [c for c in due if c.kind != "reduction"
                or (c.cash_per_share and not trading_cash_reduction(self.m, s, c))]
         if not due:

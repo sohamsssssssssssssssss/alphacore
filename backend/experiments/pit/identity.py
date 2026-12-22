@@ -40,6 +40,8 @@ class IsinLink:
 def read_symbol_changes(text):
     out = []
     for cells in list(csv.reader(io.StringIO(text.lstrip("\ufeff"))))[1:]:
+        if len(cells) < 4 and any(c.strip() for c in cells):
+            raise ValueError(f"short symbol change row: {cells}")
         if len(cells) >= 4:
             out.append(SymbolChange(cells[1].strip(), cells[2].strip(),
                                     datetime.strptime(cells[3].strip(), "%d-%b-%Y").date()))
