@@ -173,6 +173,8 @@ public:
         return order_index_.find(order_id) != nullptr;
     }
     bool remove(std::int64_t price, std::uint64_t order_id);
+    // Takes `by` off a resting order's open quantity in place, so it keeps its place in the queue.
+    void reduce(Order& resting, std::uint32_t by);
 
     bool empty() const { return chunks_.empty(); }
     PriceLevel* best_bid();

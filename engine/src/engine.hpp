@@ -119,12 +119,12 @@ private:
     std::deque<Reject> queued_;
 };
 
-// Trades a stopping worker could not fit in the output queue; pop_trade() returns them after the queued ones.
+// Events a stopping worker could not fit in the output queue; pop_event() returns them after the queued ones.
 // While any are left after a restart, workers wait instead of queueing newer trades ahead of them.
 struct TradeOverflow {
     std::mutex mutex;
-    std::deque<Trade> trades;
-    std::atomic<std::size_t> pending{0};  // trades.size(), readable without the mutex
+    std::deque<Event> events;
+    std::atomic<std::size_t> pending{0};  // events.size(), readable without the mutex
     std::atomic<std::uint64_t> popped{0};  // pops made while trades were set aside: the consumer is alive
 };
 
@@ -151,7 +151,7 @@ private:
 class WorkerThread {
 public:
     WorkerThread(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size,
-                 MpscQueue<Trade, (1u << 20)>* out,
+                 MpscQueue<Event, (1u << 20)>* out,
                  RejectLog* rejects,
                  TradeOverflow* overflow,
                  std::int64_t price_band_center = 0,
@@ -184,11 +184,17 @@ private:
 
     void run();
     void handle_order(const Order& incoming);
+    void handle_request(const Order& request);
     Book* find_or_create_book(std::uint32_t symbol_id);
-    void place_order(Book& book, const Order& incoming);
-    void match_bid(Book& book, Order* bid);
-    void match_ask(Book& book, Order* ask);
+    void note_emptiness(const Book& book, std::uint32_t symbol_id);
+    void match_and_rest(Book& book, Order& taker);
+    void match_bid(Book& book, Order& bid);
+    void match_ask(Book& book, Order& ask);
     void publish_trade(std::uint64_t buy_id, std::uint64_t sell_id, std::int64_t px, std::uint32_t qty);
+    void publish_report(const Order& request, ReportKind kind, std::int64_t price, std::uint32_t filled,
+                        std::uint32_t leaves);
+    void refuse(const Order& request, RejectReason reason);
+    void publish(const Event& event);
 
 #ifdef ALPHACORE_FAULT_INJECT
     bool check_order_safety(Book& book, const Order& incoming);
@@ -216,7 +222,7 @@ private:
     mutable TicketMutex books_mutex_;
     std::unique_lock<TicketMutex> books_lock_{books_mutex_, std::defer_lock};  // worker thread only
     Pool<Order, 100000> pool_;
-    MpscQueue<Trade, (1u << 20)>* out_trades_;
+    MpscQueue<Event, (1u << 20)>* out_;
     RejectLog* rejects_;
     TradeOverflow* overflow_;
     bool spilling_{false};  // set while overflowed trades are ahead of this worker's next one
@@ -233,8 +239,9 @@ private:
 //                    (about 700 MiB measured with every order in a chunk of its own). Chunks are kept for reuse.
 //   books            at most max_books_per_worker, under 1 KiB each when empty; more are rejected with BookLimit
 //   order id index   at most 128 MiB for ids below 2^24, plus one hash entry per live larger id
-//   input queue      65,536 orders
-// Per engine: the trade queue (2^20 trades), up to 65,536 queued rejects, and any trades stop() had to set aside.
+//   input queue      65,536 commands
+// Per engine: the event queue (2^20 trades or reports, 56 MiB), up to 65,536 queued rejects and as many reports set
+// aside by pop_trade(), and any events stop() had to set aside.
 // The price range itself costs nothing.
 class MatchingEngine {
 public:
@@ -296,7 +303,9 @@ private:
     std::mutex lifecycle_;  // start() and stop() may be called from different threads
     TradeOverflow overflow_;
     std::vector<std::unique_ptr<WorkerThread>> workers_;
-    MpscQueue<Trade, (1u << 20)> trades_out_;
+    MpscQueue<Event, (1u << 20)> events_out_;
+    std::mutex reports_mutex_;
+    std::deque<Report> reports_aside_;  // set aside by pop_trade()
     std::int64_t price_band_;
     const std::int64_t min_price_;
     const std::int64_t max_price_;
