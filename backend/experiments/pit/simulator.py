@@ -558,7 +558,7 @@ class _Book:
             if not consider:  # the sensitivity values it at its last close: the mark is not a trade (A4 §1)
                 total += shares * data.carry(s, day)[0]
                 continue
-            record = data.consideration(s, end, self.spent, resumed=True)  # even if it takes effect after the mark
+            record = data.consideration(s, end, self.spent)
             if record is not None:
                 if record.kind != "cancelled":  # it counts even if the proceeds arrive later (A4 §10)
                     value = record.cash_per_share
