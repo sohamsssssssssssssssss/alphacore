@@ -70,7 +70,7 @@ def test_the_reading_table_changes_no_number():
     table = reader.load_table(reader.TABLE_PATH)
     assert table
     for original, corrected in table.items():
-        assert reader.numbers(original) == reader.numbers(corrected), original
+        assert reader.numbers(reader._repaired(original)) == reader.numbers(corrected), original
 
 
 @pytest.mark.parametrize("original,corrected", [
@@ -263,7 +263,6 @@ def test_a_scheme_row_becomes_a_value_distribution(tmp_path):
 
 @pytest.mark.parametrize("purpose,reason", [
     ("Interim Dividend", "MISSING_TERMS"),
-    ("Dividend - 40%", "MISSING_TERMS"),
     ("Capital Reduction Rs 10 To Rs 5", "UNCLEAR_SHARE_COUNT"),
     ("Capital Reduction", "UNCLEAR_SHARE_COUNT"),
     ("Dividend - Rs 5 Per Share / Open Offer", "UNREADABLE_PURPOSE"),

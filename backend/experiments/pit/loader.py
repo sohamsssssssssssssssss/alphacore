@@ -1,6 +1,6 @@
 """
 Archive folder -> the simulator's inputs. Layout:
-  MANIFEST.json  {"files": [{"path", "sha256", ("from", "to" for actions)}]}; every file must be listed
+  MANIFEST.json  {"files": [{"path", "sha256", ("from", "to", "retrieved" for actions)}]}; every file is listed
   bhavcopy/cm<DDMONYYYY>bhav.csv.zip (weekend sessions included)   lists/indices_data<Mon><YYYY>.zip
   actions/*.csv  symbolchange.csv
   terms/{actions,cessations,notices,isin_links,reviews}.jsonl  terms/holidays.json
@@ -147,19 +147,13 @@ class Loaded:
     confirmed: dict         # security -> {(ex_date, review flag)}
     text_overrides: list    # typed records that replaced a text reading: both, and whether they disagree
     scheme_rows_to_cessation: list
+    face_values: list       # A5 §9: each derived face value, or why there is none
+    ignored_no_amount: list  # A5 §10
 
     def symbol(self, security, on=None):
         seen = self.symbols.get(security, {})
         days = [d for d in seen if on is None or d <= on]
         return seen[max(days)] if days else (seen[min(seen)] if seen else security)
-
-
-def _text_action(reading, row):
-    """The export row as its own source (A5 §4). A premium or at-par price still needs a dated face value."""
-    return ac.Action(row["symbol"], reading.kind, row["ex_date"], row["source"], component=reading.component,
-                     amount=reading.amount, percent=reading.percent, old_shares=reading.old_shares,
-                     new_shares=reading.new_shares, a=reading.a, b=reading.b, issue_price=reading.issue_price,
-                     premium=reading.premium, row=row["purpose"], from_text=True)
 
 
 def _override(symbol, ex_date, purpose, typed, text):
@@ -275,8 +269,11 @@ def _load(root, universe_path, window):
     export = []
     for path in archive.names("actions/"):
         data = archive.read(path)
-        export += [{**r, "source": f"{path} sha256 {archive.hashes[path]} row {r['row']}"}
+        retrieved = archive.entries[path].get("retrieved")
+        export += [{**r, "source": f"{path} sha256 {archive.hashes[path]} row {r['row']}",
+                    "retrieved": retrieved and date.fromisoformat(retrieved)}
                    for r in ac.read_action_export(data.decode("utf-8-sig"))]
+    history = ac.RowHistory(export, changes)  # every row, including those after the price window
     spans = [(date.fromisoformat(archive.entries[p]["from"]), date.fromisoformat(archive.entries[p]["to"]))
              for p in archive.names("actions/")]
     ac.check_action_coverage(spans)
@@ -321,12 +318,12 @@ def _load(root, universe_path, window):
     for r in mapped:
         if window.start <= r["ex_date"] <= window.end:
             exported.setdefault((r["security"], r["ex_date"]), {}).setdefault(r["purpose"], r)
-    overrides, to_cessation = [], []
+    overrides, to_cessation, face_values, no_amount = [], [], [], []
     for (security, ex_date), purposes in sorted(exported.items()):
         symbol = min(r["symbol"] for r in purposes.values())
         here = typed.get((security, ex_date), [])
         unquoted = [t for t in here if t.row not in purposes]
-        text, unreadable = {}, []  # text: distinct reading -> the action it gives
+        text, payments, unreadable = {}, [], []  # text: distinct non-dividend reading -> its action
         for purpose, r in sorted(purposes.items()):
             readings = reader.read_purpose(purpose)
             if readings and any(x.scheme for x in readings) and _replaced_by_cessation(
@@ -335,28 +332,42 @@ def _load(root, universe_path, window):
                 readings = [x for x in readings if not x.scheme]
                 if not readings:
                     continue
-            mine = {x: _text_action(x, r) for x in readings or ()}
+            mine = []
+            for x in readings or ():
+                action, log = ac.text_action(x, r, history, spans)
+                mine.append((x, action))
+                if log:
+                    face_values.append(log)
             quoted = [t for t in here if t.row == purpose]
-            replacing = quoted or [t for t in unquoted if t.kind in {x.kind for x in mine}]
+            replacing = quoted or [t for t in unquoted if t.kind in {x.kind for x, _ in mine}]
             if replacing:
-                overrides.append(_override(symbol, ex_date, purpose, replacing, mine.values() if readings else None))
+                overrides.append(_override(symbol, ex_date, purpose, replacing, [a for _, a in mine] if readings else None))
             if quoted:
                 continue
             if readings is None:
                 unreadable.append(purpose)
-            for reading, action in mine.items():
-                text.setdefault(reading, action)
+            for reading, action in mine:
+                if reading.kind is ac.Kind.DIVIDEND:
+                    payments.append((purpose, action))
+                else:
+                    text.setdefault(reading, action)
+        dividends, ignored, clash = ac.day_dividends(payments)
+        no_amount += [{"symbol": symbol, "ex_date": ex_date.isoformat(), "row": p} for p in ignored]
+        records = [*text.values(), *dividends]
         if unreadable:
             problems.append(Problem(Reason.UNREADABLE_PURPOSE, f"type not readable: {'; '.join(unreadable)}",
                                     symbol, ex_date))
-        need, have = Counter(x.kind for x in text), Counter(t.kind for t in unquoted)
+        need, have = Counter(x.kind for x in records), Counter(t.kind for t in unquoted)
         detail = (f"export rows name {sorted(k.value for k in need.elements())}, typed records "
                   f"{sorted(k.value for k in have.elements())}: {'; '.join(sorted(purposes))}")
-        if text and set(have) - set(need):
+        if records and set(have) - set(need):
             problems.append(Problem(Reason.ACTION_TYPE_MISMATCH, detail, symbol, ex_date))
         if any(0 < have[k] < need[k] for k in need):
             problems.append(Problem(Reason.MISSING_TERMS, detail, symbol, ex_date))
-        actions.setdefault(security, []).extend(a for x, a in text.items() if not have[x.kind])
+        if clash and not have[ac.Kind.DIVIDEND]:
+            problems.append(Problem(Reason.UNRESOLVED_RECORDS, f"document needed: {clash}", symbol, ex_date))
+            records = [a for a in records if a.kind is not ac.Kind.DIVIDEND]
+        actions.setdefault(security, []).extend(a for a in records if not have[a.kind])
 
     confirmed = {}
     for raw in confirmations:
@@ -410,7 +421,7 @@ def _load(root, universe_path, window):
                    for arm, by_rank in listed.items()}
     out = Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
                   raw_rows(by_day, changes), listed, symbols, changes, problems, logged, logs, not_traded,
-                  digest.hexdigest(), [], differences, confirmed, overrides, to_cessation)
+                  digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount)
     out.exclusions = sorted(out.symbol(s) for s in excluded if s in rows)
     return out
 

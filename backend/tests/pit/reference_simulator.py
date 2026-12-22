@@ -135,6 +135,14 @@ def same_day(group, p):
             raise _Problem("dividends >= price")
         return 1 - total / p, 1.0
     share_events = [a for a in group if a.kind in (Kind.SPLIT, Kind.BONUS)]
+    if (dividends and len(share_events) == 1 == len(others)
+            and not any(a.basis in ("pre", "post") or a.order is not None for a in group)):  # A5 §11
+        cash = sum(cash_of(a) for a in dividends)
+        ratio = one_factor(share_events[0], p)[1]
+        low, high = sorted((ratio - cash * ratio / p, ratio - cash / p))
+        if cash >= p or low <= 0 or high > low * 1.02:
+            raise _Problem("share basis changes the factor by over 2%")
+        return ratio - cash * ratio / p, ratio
     if share_events:
         for d in dividends:
             if d.basis not in ("pre", "post") or not d.announcement:

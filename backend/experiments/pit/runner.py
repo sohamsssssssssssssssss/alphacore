@@ -44,7 +44,7 @@ class Prepared:
         self.problems = list(loaded.problems)
         self.demergers, self.events, self.data, self.walks, self.arm_aborts, self.flagged = [], {}, {}, {}, {}, []
         self.walk_problems = []  # about held names by construction, so never filtered by scope
-        self.priors, self.idle = [], []
+        self.priors, self.idle, self.bases = [], [], []
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
                       loaded.weekend, loaded.reviews, loaded.confirmed)
         for security in sorted(loaded.rows):
@@ -53,6 +53,7 @@ class Prepared:
             self.problems += [self._named(p) for p in got.problems]
             self.demergers += got.demergers
             self.idle += got.idle
+            self.bases += got.bases
         held = {}
         for arm in ARMS:
             market = Market(loaded.sessions, loaded.rows, loaded.actions, loaded.members[arm], loaded.terminal,
@@ -151,6 +152,10 @@ def build_record(prepared, config):
         "reading_table_sha256": reader.TABLE_SHA256,
         "term_overrides": d.text_overrides,
         "scheme_rows_to_cessation": d.scheme_rows_to_cessation,
+        "face_values": d.face_values,
+        "ignored_no_amount": d.ignored_no_amount,
+        "same_day_bases": [{**x, "symbol": d.symbol(x["symbol"], x["ex_date"]), "ex_date": x["ex_date"].isoformat()}
+                           for x in prepared.bases],
         "problems": [_row(p) for p in stop],
         "out_of_scope": [_row(p) for p in listed],
         "arms": arms,

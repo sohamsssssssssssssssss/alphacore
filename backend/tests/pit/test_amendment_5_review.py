@@ -192,7 +192,9 @@ def test_bases_more_than_2_percent_apart_need_a_document(amount):
 def test_the_2_percent_is_of_the_smaller_factor():
     # consolidation 2 into 1: g = 2. pre = (1 - d/100) x 2, post = 2 - d/100: apart by d/100, over the smaller
     consolidation = act(Kind.SPLIT, 1, old_shares=2, new_shares=1)
-    assert ac.combine([dividend(3.9), consolidation], 100)[0] == pytest.approx(1.922)  # 0.039/1.922 = 2.03%
+    assert ac.combine([dividend(3.8), consolidation], 100)[0] == pytest.approx(1.924)  # 0.038/1.924 = 1.98%
+    with pytest.raises(ac.PitError):  # 3.9: 0.039 is 2.03% of the smaller (1.922) and 1.99% of the larger
+        ac.combine([dividend(3.9), consolidation], 100)
 
 
 def test_two_dividends_are_summed_before_the_share_event():
@@ -235,7 +237,7 @@ def test_audit_applies_the_added_decisions(tmp_path):
     write_archive(tmp_path / "a")
     (tmp_path / "nse.csv").write_text(export(rows))
     (tmp_path / "MANIFEST.json").write_text(json.dumps({"files": {"nse.csv": {
-        "url": "x&from_date=01-01-2013&to_date=31-12-2026&csv=true", "retrieved_utc": "2026-12-21T00:00:00+00:00"}}}))
+        "url": "x?from_date=01-01-2013&to_date=31-12-2026&csv=true", "retrieved_utc": "2026-12-21T00:00:00+00:00"}}}))
     lists = sorted((tmp_path / "a" / "lists").iterdir())[:1]
     got = audit.audit([tmp_path / "nse.csv"], lists, manifest=tmp_path / "MANIFEST.json", excluded=["N01"])
     assert got["groups"] == {"readable": 2, "table": 0, "needs document": 4, "decided in phase 1": 2, "unreadable": 0}

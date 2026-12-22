@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from bisect import bisect_left
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta
@@ -24,6 +25,7 @@ MOVED_DAYS = 60
 TOL = 0.005 + 1e-12
 DISTRIBUTION_LIMITS = (0.5, 2.0)  # A5 §1
 MAX_DIVIDEND, MAX_RATIO = 0.2, 20  # A5 §6
+MAX_BASIS_GAP = 0.02  # A5 §11
 
 
 def _error(reason, detail, action=None):
@@ -98,6 +100,129 @@ def _dividend(x):
     elif not x.currency_stated:
         _need(x, x.announcement)
     return _cash(x)
+
+
+def covers(spans, first, last):
+    """Do the (from, to) spans cover every day first..last?"""
+    need = first
+    for a, b in sorted(spans):
+        if a <= need:
+            need = max(need, b + timedelta(days=1))
+    return need > last
+
+
+class RowHistory:
+    """Every export row of a security, matched through symbol changes or by the exact company name (A5 §9)."""
+
+    def __init__(self, rows, symbol_changes):
+        self.changes, self.by_symbol, self.by_name = symbol_changes, {}, {}
+        for r in rows:
+            entry = (r["ex_date"], r["purpose"])
+            self.by_symbol.setdefault(canonical(r["symbol"], r["ex_date"], symbol_changes), set()).add(entry)
+            self.by_name.setdefault(name_key(r["company"]), set()).add(entry)
+
+    def of(self, row):
+        symbol = canonical(row["symbol"], row["ex_date"], self.changes)
+        return sorted(self.by_symbol.get(symbol, set()) | self.by_name.get(name_key(row["company"]), set()))
+
+
+def face_value_on(day, column, history, retrieved):
+    """(face value on `day`, None), or (None, why a document is needed). A5 §9."""
+    if retrieved is None:
+        return None, "export retrieval date not recorded"
+    try:
+        current = float(column)
+    except ValueError:
+        return None, "no FACE VALUE in the export"
+    splits = {}  # date -> {(from, to)}
+    for on, purpose in history:
+        if not day <= on <= retrieved:
+            continue
+        readings = read_purpose(purpose)
+        if readings is None:
+            return None, f"unreadable row on {on}: {purpose}"
+        found = {(x.new_shares, x.old_shares) for x in readings if x.kind is Kind.SPLIT and x.old_shares}
+        if any(x.kind is Kind.REDUCTION for x in readings):
+            return None, f"capital reduction on {on}"
+        if not found and re.search(r"spli?t|sub-?division|consolidat", purpose, re.I):
+            return None, f"split without both values on {on}: {purpose}"
+        if found:
+            splits.setdefault(on, set()).update(found)
+    if day in splits:
+        return None, "split on the day itself"
+    if any(len(v) > 1 for v in splits.values()):
+        return None, "two different splits on one date"
+    chain = [next(iter(splits[on])) for on in sorted(splits)]
+    ends = [new for _, new in chain]
+    if chain and (ends[-1] != current or any(a != old for a, (old, _) in zip(ends, chain[1:]))):
+        return None, f"split chain {chain} does not end at the column value {current:g}"
+    return (chain[0][0] if chain else current), None
+
+
+def text_action(x, row, history, spans):
+    """(Action, face-value log or None): the export row as its own source (A5 §4, §9)."""
+    face, log = None, None
+    par_or_premium = x.kind is Kind.RIGHTS and (x.premium is not None or x.at_par)
+    if par_or_premium or (x.kind is Kind.DIVIDEND and x.percent is not None):
+        retrieved = row.get("retrieved")
+        if retrieved and not covers(spans, row["ex_date"], retrieved):
+            face, why = None, "exports do not cover the day through the retrieval date"
+        else:
+            face, why = face_value_on(row["ex_date"], row["face_value"], history.of(row), retrieved)
+        if face is not None and x.par_value is not None and x.par_value != face:
+            face, why = None, f"stated par {x.par_value:g} differs from the face value {face:g}"
+        log = {"symbol": row["symbol"], "ex_date": row["ex_date"].isoformat(), "row": row["purpose"],
+               "face_value": face, "why": why}
+    premium = 0.0 if x.at_par and x.premium is None else x.premium
+    return Action(row["symbol"], x.kind, row["ex_date"], row["source"], component=x.component, amount=x.amount,
+                  percent=x.percent, old_shares=x.old_shares, new_shares=x.new_shares, a=x.a, b=x.b,
+                  issue_price=x.issue_price, premium=premium, face_value=face,
+                  face_value_source=None if face is None else f"{row['source']}: FACE VALUE and split chain",
+                  row=row["purpose"], from_text=True), log
+
+
+def day_dividends(payments):
+    """
+    A5 §10 over one security's text-read dividends on one date. payments: [(PURPOSE, Action)], one per payment.
+    -> (actions, PURPOSEs ignored for having no amount, why a document is needed or None).
+    """
+    def stated(a):
+        return a.amount is not None or a.percent is not None
+
+    ignored, kept = [], []
+    for purpose, a in payments:
+        if not stated(a) and any(q != purpose and stated(b) and b.component == a.component for q, b in payments):
+            ignored.append(purpose)
+        else:
+            kept.append((purpose, a))
+    untyped = [(p, a) for p, a in kept if not a.component]
+    typed = {}
+    for p, a in kept:
+        if a.component:
+            typed.setdefault((a.component, a.amount, a.percent), a)
+    actions = [a for _, a in untyped] + list(typed.values())
+    if not untyped or len(actions) < 2:
+        return actions, ignored, None
+    if any(q != p and _cash(a) is not None and _cash(a) == _cash(b) for p, a in untyped for q, b in kept):
+        return actions, ignored, "the same amount in two rows, one without a stated type"
+    if any(_cash(a) is None for a in actions) or len({k[0] for k in typed}) != len(typed):
+        return actions, ignored, None  # a missing term, or two amounts of one type: aborts further on
+    return [replace(actions[0], amount=round(sum(map(_cash, actions)), 9), percent=None, component="",
+                    face_value=None, face_value_source=None)], ignored, None
+
+
+def same_day_bases(actions, p):
+    """
+    (pre, post) price factors of an undocumented dividend + split, consolidation or bonus, else None (A5 §11).
+    """
+    dividends = [x for x in actions if x.kind is Kind.DIVIDEND]
+    others = [x for x in actions if x.kind is not Kind.DIVIDEND]
+    if not (dividends and len(others) == 1 and others[0].kind in (Kind.SPLIT, Kind.BONUS)
+            and all(x.basis is None and x.order is None for x in actions)):
+        return None
+    total = sum(_dividend(x) for x in dividends)
+    g = factor(others[0], p)[1]
+    return (1 - total / p) * g, g - total / p
 
 
 def distributes(x):
@@ -216,6 +341,14 @@ def combine(actions, p, open_price=None):
         if len(dividends) == len(actions):
             total = sum(_dividend(x) for x in dividends)
             return factor(replace(dividends[0], amount=total, percent=None, currency_stated=True), p)
+    bases = same_day_bases(actions, p)
+    if bases:
+        pre, post = bases
+        if post <= 0 or abs(pre - post) / min(pre, post) > MAX_BASIS_GAP:
+            raise _error(Reason.SAME_DAY_BASIS,
+                         f"factor {pre:.6f} per pre-event share, {post:.6f} per post-event: document needed",
+                         dividends[0])
+        return pre, factor(next(x for x in actions if x.kind is not Kind.DIVIDEND), p)[1]
     if dividends and len(actions) == 2:
         dividend, = dividends
         other, = [x for x in actions if x is not dividend]
@@ -384,7 +517,7 @@ def read_action_export(text):
             if f["SERIES"] not in SERIES or f["EX-DATE"] == "-":
                 continue
             out.append({"symbol": f["SYMBOL"], "company": f["COMPANY NAME"], "series": f["SERIES"],
-                        "purpose": f["PURPOSE"].strip(), "row": number,
+                        "purpose": f["PURPOSE"].strip(), "row": number, "face_value": f["FACE VALUE"].strip(),
                         "ex_date": datetime.strptime(f["EX-DATE"], "%d-%b-%Y").date()})
     except ValueError as exc:
         raise PitAbort([Problem(Reason.SCHEMA, f"corporate-action export: {exc}")]) from exc
@@ -434,6 +567,7 @@ class SecurityEvents:
     priors: list      # P and its age in sessions on every ex-date (A2 §3)
     prevclose_matches: list  # which close PREVCLOSE matched, where there was more than one (A3 §§1-2)
     idle: list = field(default_factory=list)  # ex-dates of no-effect records dropped (A4: each is logged)
+    bases: list = field(default_factory=list)  # A5 §11 cases, with both factors
 
 
 def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None, held=lambda day: False,
@@ -446,7 +580,7 @@ def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None,
     """
     weekend, reviews = weekend or {}, reviews or {}
     events, problems, demergers, flagged, priors, matches = [], [], [], [], [], []
-    skip, share_at = set(), {}
+    skip, share_at, bases = set(), {}, []
 
     def record(exc, day):
         problems.append(replace(exc.problem, symbol=symbol, on=day))
@@ -508,6 +642,9 @@ def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None,
                         later = sorted(d for d in by_ex_date if day < d <= effective)
                     for d in [day, *later]:
                         review(by_ex_date[d], p, d)
+                    both = None if first else same_day_bases(group, p)
+                    if both:
+                        bases.append({"symbol": symbol, "ex_date": day, "pre": both[0], "post": both[1]})
                     f, g = combine(group, p, opening)
                     # OPEN/P already holds later actions' price effect; only their share basis is kept
                     shares = [(d, prod(_covered(a, p) for a in by_ex_date[d])) for d in later]
@@ -535,4 +672,4 @@ def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None,
                 record(exc, day)
         if observed:
             last = (day, row.close, index)
-    return SecurityEvents(events, problems, demergers, flagged, priors, matches)
+    return SecurityEvents(events, problems, demergers, flagged, priors, matches, bases=bases)

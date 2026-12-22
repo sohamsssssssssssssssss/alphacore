@@ -151,7 +151,10 @@ TRAPS = {
 }
 
 # near-misses: something in the text is not accounted for
-ADDED = {  # Amendment 5, decisions 10, 12 and 13
+ADDED = {  # Amendment 5, decisions 10, 12 and 13; spellings (decision 7) on rows under old symbols
+    "Annual Generalmeeting / Dividend Rs.0.75 Per Equity Share": "div 0.75",
+    "Second Inetrim Dividend - Rs 2.50/- Per Share (Purpose Revised)": "div/interim 2.5",
+    "Annual General Meeting/Dividend - Rs 6/- Per Shre": "div 6",
     "Annual General Meeting/Dividend-Rs.2/- Per Share And Anniversary Celebration Dividend Rs.3/- Per Share":
         "div 2; div/special 3",
     "Silver Jubilee Third Interim Dividend Re 1.75/- Per Equity Share (Purpose Revised)": "div/special 1.75",
@@ -173,7 +176,7 @@ UNREADABLE = [
     "", "Distribution", "Redemption", "Dividend/Something Else", "Annual General Meeting - Scheme Of Arrangement",
     "Bonus Split", "Dividend - Rs 5 Per Share / Open Offer", "Dividend 5", "Dividend - USD 5 Per Share",
     "Dividend - Rs 5 Lakh Per Share", "Dividend - Rs 5 And Rs 3 Per Share", "Dividend - Rs 5 Per Share Subject To Tax",
-    "Dividend - Rs 62..50/- Per Share", "Dividend - Re 0..30 Per Share", "Dividend - Rs 0 .70 Per Share",
+    "Dividend - Rs 62..50/- Per Share", "Dividend - Re 0..30 Per Share", "Dividend - Rs 0 .75 Per Share",
     "Interim Dividend - Rs 5 Per Share Interim Dividend - Rs 5 Per Share", "Dividend On Preference Shares",
     "Bonus 1:2:3", "Bonus 1:1 /", "Rights 1:4 @ Premium",
     "Rights 4:25 Fully Paid Up Shares @ Premium Rs 500 Per Share",

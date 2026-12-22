@@ -38,6 +38,7 @@ class Reading:
     premium: float | None = None
     at_par: bool = False
     scheme: bool = False               # a scheme of arrangement or amalgamation row (§1)
+    par_value: float | None = None     # a stated "at par Rs X", checked against the dated face value (A5 §9)
 
 
 # general normalisation: (pattern, replacement), applied in order to the lower-cased text
@@ -48,9 +49,9 @@ _FIXES = [(re.compile(p), r) for p, r in (
     (r"/(?= ?per\b)", " "),
     (r"\b(?:divdend|dividned|divided|dividiend|divividend|ividend)\b", "dividend"),
     (r"\bspecia ldividend\b", "special dividend"),
-    (r"(?<=interim)(?=dividend)|(?<=meeting)(?=dividend)|(?<=annual)(?=general)", " "),
+    (r"(?<=interim)(?=dividend)|(?<=meeting)(?=dividend)|(?<=annual)(?=general)|(?<=general)(?=meeting)", " "),
     (r"\bfianl\b", "final"),
-    (r"\b(?:inteim|inerim|interm)\b", "interim"),
+    (r"\b(?:inteim|inerim|interm|inetrim)\b", "interim"),
     (r"\bsplecial\b", "special"),
     (r"\b(?:annaul|annnual|annua|anual|annul|annula)\b", "annual"),
     (r"\b(?:genral|genaral|geeneral|genereral)\b", "general"),
@@ -59,7 +60,7 @@ _FIXES = [(re.compile(p), r) for p, r in (
     (r"\bsheme\b", "scheme"),
     (r"\bfv splt frm\b", "face value split from"),
     (r"\bvalus\b", "value"),
-    (r"\b(?:sahre|hsare|hare|shar)\b", "share"),
+    (r"\b(?:sahre|hsare|hare|shar|shre)\b", "share"),
     (r"\bpe r\b|\bpr(?= sh\b)", "per"),
     (r"\bextra- ?ordinary\b", "extra ordinary"),
     (r"\s+", " "),
@@ -69,7 +70,7 @@ _N = r"\d+(?:\.\d+)?"
 _CUR = r"(?:rs|re)(?![a-z])\.?:?"
 _UNIT = r"(?: ?per\b)?(?: ?(?:(?:equity|ordinary|eq) )?(?:share|sh)\b)?"
 _QUALIFIER = (r"(?:(?:first|second|third|fourth|1st|2nd|3rd|4th|ii|iii|iv|final|interim|int|special|spl|one[ -]?time|"
-              r"anniversary celebration|anniversary|silver jubilee|diamond jubilee) )")
+              r"anniversary celebration|anniversary|silver jubilee|diamond jubilee|interest) )")
 _DIVIDEND = re.compile(
     rf"(?P<q>{_QUALIFIER}*)(?:dividend|div)\b(?: of\b)?"
     rf"(?:[ \-:@�]*(?P<q2>(?:final|interim|special)\b))?"
@@ -80,7 +81,7 @@ _DIVIDEND = re.compile(
 _SPECIAL = re.compile(rf"special (?P<cur>{_CUR}) ?(?P<amount>{_N})(?P<unit>{_UNIT})")  # "... + special re 0.20"
 
 _FV = rf"{_CUR} ?({_N})(?: ?per\b)?(?: share\b)?(?: each\b)?"
-_SPLIT = re.compile(rf"(?:face value split|split|sub[- ]?division|consolidation(?: of shares)?)(?: \(sub-division\))?"
+_SPLIT = re.compile(rf"(?:face value split|split|sub[- ]?division|consolidation(?: of (?:equity )?shares)?)(?: \(sub[- ]division\))?"
                     rf"(?:[ :\-]*(?:from )?{_FV} to {_FV})?")
 _REDUCTION = re.compile(rf"(?:capital reduction|reduction of capital)(?: {_FV} to {_FV})?")
 _BONUS = re.compile(r"bonus(?: issue)?(?:[ \-]*(\d+) ?: ?(\d+))?")
@@ -115,6 +116,12 @@ def _events(text):
     return [bool(re.search(p, text.lower())) for p in _EVENT_WORDS]
 
 
+def _repaired(text):
+    """The only number repairs a table entry may make (A5 §13)."""
+    text = re.sub(r"(?<=\d)\.\.(?=\d)|(?<=\d) \.(?=\d)", ".", text)
+    return text.replace("9purpose Revised)", "(Purpose Revised)")
+
+
 def load_table(path):
     """{exact PURPOSE: corrected text}. An entry that could change an amount, ratio or event type is refused."""
     with open(path, newline="") as f:
@@ -123,7 +130,7 @@ def load_table(path):
         raise ValueError("reading table header")
     out = dict(rows[1:])
     for original, corrected in out.items():
-        if numbers(original) != numbers(corrected) or _events(original) != _events(corrected):
+        if numbers(_repaired(original)) != numbers(corrected) or _events(original) != _events(corrected):
             raise ValueError(f"reading table changes more than spelling: {original!r}")
     return out
 
@@ -144,7 +151,8 @@ def _dividend(m, per_share):
     """A Reading, or None if a bare number cannot be shown to be rupees."""
     groups = m.groupdict()
     words = f"{groups.get('q') or ''} {groups.get('q2') or ''}".split() if "q" in groups else ["special"]
-    component = ("special" if {"special", "spl"} & set(words) or groups.get("special") and not
+    component = ("special" if {"special", "spl"} & set(words) or re.search(r"anniversary|jubilee|one[ -]?time",
+                                                                           groups.get("q") or "") or groups.get("special") and not
                  {"interim", "int", "final"} & set(words) else
                  "interim" if {"interim", "int"} & set(words) else "final" if "final" in words else "")
     value = m["amount"] and float(m["amount"])
@@ -175,7 +183,8 @@ def _segment(text, at, per_share, after_dividend):
         if (m["prem"] or m["price"]) and value is None:
             return None
         return Reading(Kind.RIGHTS, a=float(m[1]), b=float(m[2]), premium=value if m["prem"] else None,
-                       issue_price=value if m["price"] else None, at_par=bool(m["par"])), m.end()
+                       issue_price=value if m["price"] else None, at_par=bool(m["par"]),
+                       par_value=value if m["par"] else None), m.end()
     if m := _BONUS.match(text, at):
         return Reading(Kind.BONUS, a=m[1] and float(m[1]), b=m[2] and float(m[2])), m.end()
     if m := _SPLIT.match(text, at):
@@ -212,6 +221,7 @@ def read_purpose(purpose, table=TABLE):
         if marked and at >= len(text):
             return None
     types = [r.component for r in out if r.kind is Kind.DIVIDEND]
-    if len(types) != len(set(types)):  # two dividends of one type in one row cannot be told from a repeat
+    stated = [t for t in types if t]
+    if len(stated) != len(set(stated)):  # two of one stated type cannot be told from a repeat (A5 §10)
         return None
     return out or ([Reading(Kind.NO_EFFECT)] if meeting else None)
