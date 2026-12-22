@@ -8,6 +8,7 @@ import pytest
 
 from experiments.pit import actions as ac
 from experiments.pit import report, simulator
+from experiments.pit.aborts import Reason
 from experiments.pit.actions import Action, Kind
 from experiments.pit.bhavcopy import Row
 from experiments.pit.inputs import Cessation, Config, Market
@@ -331,3 +332,13 @@ def test_recorded_close_without_open_at_the_mark_carries_the_close_before_it():
     m.rows["AAA"][S[MARK]] = replace(m.rows["AAA"][S[MARK]], open=0.0)
     got = simulator.simulate(m, CFG)
     assert got.terminal_equity == pytest.approx(terminal_by_hand(got, m, {}), rel=1e-12)
+
+
+def test_phase_one_checks_shares_delivered_between_the_last_execution_and_the_mark():
+    """Protocol s6 gate: phase 1 ("check") must see every abort phase 2 can raise from availability alone."""
+    m = build({"AAA": E1 + 2, "YYY": E1 + 4},
+              {"AAA": [Cessation("AAA", "swap", "src", effective=S[E1 + 3], ratio=1.0, acquirer="YYY",
+                                 share_date=S[E1 + 4])],
+               "YYY": [Cessation("YYY", "cash", "src", effective=S[E1 + 6])]}, outside=("YYY",))
+    problems = simulator.walk(simulator.Data(m), CFG).problems
+    assert [(p.reason, p.symbol) for p in problems] == [(Reason.MISSING_TERMS, "YYY")]
