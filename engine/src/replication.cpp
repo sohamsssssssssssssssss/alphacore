@@ -1,5 +1,7 @@
 #include "replication.hpp"
 
+#include "command_codec.hpp"
+
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
@@ -468,3 +470,10 @@ void BackupReceiver::run(std::uint16_t port) {
         conn_fd_ = -1;
     }
 }
+
+// stubs
+bool ReplicationLog::append_command(const Order&) { return false; }
+namespace command_codec {
+std::vector<std::uint8_t> encode(const Order&) { return {}; }
+bool decode(const std::uint8_t*, std::size_t, Order&) { return false; }
+}  // namespace command_codec

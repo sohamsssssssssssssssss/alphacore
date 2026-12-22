@@ -10,6 +10,7 @@
 #include <thread>
 #include <unordered_map>
 #include <unordered_set>
+#include <variant>
 #include <vector>
 
 #include "flat_price_map.hpp"
@@ -35,6 +36,8 @@ enum class RejectReason : std::uint8_t {
     SafetyCheck,
     QueueFull,
     EngineStopping,
+    UnknownOrder,
+    NotOwner,
     Count,
 };
 
@@ -42,7 +45,8 @@ inline const char* to_string(RejectReason reason) {
     static constexpr const char* kNames[] = {"price out of range", "price off tick", "zero quantity",
                                              "duplicate order id", "book limit",     "order pool full",
                                              "safety check",       "queue full",
-                                             "engine stopping"};
+                                             "engine stopping",    "unknown or closed order",
+                                             "not the owner"};
     return kNames[static_cast<std::size_t>(reason)];
 }
 
@@ -52,6 +56,23 @@ struct Reject {
     std::uint32_t source;  // Order::source of the rejected order
     RejectReason reason;
 };
+
+enum class ReportKind : std::uint8_t { Cancelled, Replaced, CancelRejected, ModifyRejected };
+
+// The answer to a cancel or modify.
+struct Report {
+    ReportKind kind;
+    RejectReason reason;  // for the two rejects
+    std::uint64_t order_id;
+    std::uint32_t symbol_id;
+    std::uint32_t source;  // of the request
+    std::int64_t price;    // resting price (Cancelled) or new price (Replaced)
+    std::uint32_t filled;  // cumulative
+    std::uint32_t leaves;  // quantity removed (Cancelled) or now open (Replaced)
+};
+
+// Trades and reports, in the order each worker produced them.
+using Event = std::variant<Trade, Report>;
 
 // Rejects counted by reason. Those found on a worker are also queued for pop_reject(); the queue is bounded,
 // and a full one drops the oldest entry rather than block the worker. The mutex is only taken for rejects.
@@ -251,7 +272,20 @@ public:
     // share the same space and can collide with these; the later order is rejected as a duplicate.
     std::uint64_t new_order_id() { return next_order_id_.fetch_add(1, std::memory_order_relaxed); }
 
+    // Cancel / modify, on the same worker queue as adds. owner is Order::source of the resting order; see
+    // CANCEL_MODIFY_SPEC.md. The answer arrives as a Report. False: refused before queueing.
+    bool cancel(std::uint64_t order_id, std::uint32_t symbol_id, std::uint32_t owner = 0,
+                RejectReason* why = nullptr);
+    bool modify(std::uint64_t order_id, std::uint32_t symbol_id, std::int64_t price, std::uint32_t total_qty,
+                std::uint32_t owner = 0, RejectReason* why = nullptr);
+    // route() for a journaled or replicated command: also moves the id and owner counters past the command's.
+    bool replay(const Order& command, RejectReason* why = nullptr);
+
+    bool pop_event(Event& event);
+    // Only trades; reports met on the way are kept for pop_report() (the oldest dropped past 65,536).
     bool pop_trade(Trade& trade);
+    bool pop_report(Report& report);
+    std::uint64_t reports_dropped() const { return reports_dropped_.load(std::memory_order_relaxed); }
     std::vector<BookSnapshot> snapshot_all() const;
 
 private:
@@ -268,6 +302,7 @@ private:
     const std::int64_t max_price_;
     const std::int64_t tick_size_;
     RejectLog rejects_;
+    std::atomic<std::uint64_t> reports_dropped_{0};
     std::atomic<std::uint32_t> next_source_{1};
     std::atomic<std::uint64_t> next_order_id_{1};
 };

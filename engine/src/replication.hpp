@@ -12,6 +12,8 @@
 
 #include "heartbeat.hpp"
 
+struct Order;
+
 // Replication wire frame v1 (big-endian), one per log entry:
 //   [u32 payload_len][u16 version = 1][u64 sender epoch][payload]
 // v0 (before fencing) was [u32 payload_len][payload]. A receiver drops the
@@ -53,6 +55,9 @@ public:
     // serialised, and journaled in the order they are sent. No fsync: a record is
     // not durable against power loss.
     bool append(const std::uint8_t* entry, std::size_t len);
+    // append() for an engine command (command_codec.hpp), sent as a version 2 frame so that a node which
+    // only knows version 1 refuses it. Apply commands to the engine in the same order as they are appended.
+    bool append_command(const Order& command);
     void close_connection();
 
 private:

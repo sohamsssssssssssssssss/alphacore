@@ -18,8 +18,8 @@
 #include <unistd.h>
 #endif
 
-Gateway::Gateway(MatchingEngine& engine, std::uint16_t port)
-    : engine_(engine), port_(port), running_(false), thread_() {}
+Gateway::Gateway(MatchingEngine& engine, std::uint16_t port, std::int64_t units_per_currency)
+    : engine_(engine), port_(port), units_per_currency_(units_per_currency), running_(false), thread_() {}
 
 Gateway::~Gateway() {
     stop();

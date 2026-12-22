@@ -469,3 +469,12 @@ std::vector<BookSnapshot> MatchingEngine::snapshot_all() const {
               [](const BookSnapshot& a, const BookSnapshot& b) { return a.symbol_id < b.symbol_id; });
     return result;
 }
+
+// stubs
+bool MatchingEngine::cancel(std::uint64_t, std::uint32_t, std::uint32_t, RejectReason*) { return false; }
+bool MatchingEngine::modify(std::uint64_t, std::uint32_t, std::int64_t, std::uint32_t, std::uint32_t, RejectReason*) {
+    return false;
+}
+bool MatchingEngine::replay(const Order&, RejectReason*) { return false; }
+bool MatchingEngine::pop_event(Event&) { return false; }
+bool MatchingEngine::pop_report(Report&) { return false; }
