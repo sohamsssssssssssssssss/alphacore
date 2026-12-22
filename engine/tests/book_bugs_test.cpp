@@ -308,7 +308,7 @@ bool map_huge_order_id() {
 }
 bool engine_huge_order_id() {
     auto engine = make_engine();
-    route_accepted(*engine, Order(~0ull, 100, 5, Side::BID, 7));
+    CHECK(engine->replay(Order(~0ull, 100, 5, Side::BID, 7)));  // route() keeps ids from 2^63 for the engine
     route_accepted(*engine, Order(1ull << 48, 100, 5, Side::ASK, 7));
     const auto trades = stop_and_drain(*engine);
     CHECK(trades.size() == 1 && trades[0].buy_order_id == ~0ull && trades[0].sell_order_id == 1ull << 48);
