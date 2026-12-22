@@ -147,10 +147,13 @@ bool partial_fill(std::uint16_t port) {
            expect(c.report(), {"11=REST", "32=6", "39=2"}) && expect(c.report(), {"11=S2", "32=6", "39=2"});
 }
 
-// A rejected order must neither kill the gateway nor reach the book.
-bool bad_field(std::uint16_t port, const std::string& qty, const std::string& px) {
+// A rejected order is answered with a reason, and must neither kill the gateway nor reach the book.
+bool bad_field(std::uint16_t port, const std::string& qty, const std::string& px, const std::string& reason) {
     Client c(port);
     c.order("BAD", "1", qty, px);
+    if (!expect(c.report(), {"11=BAD", "58=" + reason, "39=8"})) {
+        return false;
+    }
     c.order("SELL", "2", "10");
     c.order("GOOD", "1", "10");
     // If BAD reached the book it takes SELL first, so its report comes before GOOD's.
@@ -259,6 +262,14 @@ void restart_same_object(MatchingEngine& engine, std::uint16_t port) {
     std::exit(ok ? 0 : 1);
 }
 
+// Decimals that are whole numbers of engine units are the same price, not a truncation of it.
+bool decimal_price(std::uint16_t port, const std::string& px) {
+    Client c(port);
+    c.order("BUY", "1", "10", px);
+    c.order("SELL", "2", "10", "100");
+    return expect(c.report(), {"11=BUY", "31=100", "39=2"}) && expect(c.report(), {"11=SELL", "39=2"});
+}
+
 struct Case {
     std::string name;
     std::function<bool(std::uint16_t)> run;
@@ -287,20 +298,30 @@ std::vector<Case> cases() {
         {"reject_book_limit", reject_book_limit,
          [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); }},
     };
-    const auto bad = [&all](const std::string& name, const std::string& qty, const std::string& px) {
-        all.push_back({"bad_field_" + name, [qty, px](std::uint16_t port) { return bad_field(port, qty, px); }});
+    const auto bad = [&all](const std::string& name, const std::string& qty, const std::string& px,
+                            const std::string& reason) {
+        all.push_back({"bad_field_" + name,
+                       [qty, px, reason](std::uint16_t port) { return bad_field(port, qty, px, reason); }});
     };
-    bad("qty_text", "abc", "100");
-    bad("qty_empty", "", "100");
-    bad("qty_over_u64", "99999999999999999999", "100");
-    bad("qty_over_u32", "4294967306", "100");  // truncates to 10
-    bad("qty_negative", "-5", "100");
-    bad("qty_trailing", "10abc", "100");
-    bad("px_text", "10", "abc");
-    bad("px_empty", "10", "");
-    bad("px_over_i64", "10", "99999999999999999999");
-    bad("px_trailing", "10", "100abc");
-    bad("px_decimal", "10", "100.5");
+    const std::string q = "invalid quantity", p = "invalid price", frac = "price is not a whole number of engine units";
+    bad("qty_text", "abc", "100", q);
+    bad("qty_empty", "", "100", q);
+    bad("qty_over_u64", "99999999999999999999", "100", q);
+    bad("qty_over_u32", "4294967306", "100", q);  // truncates to 10
+    bad("qty_negative", "-5", "100", q);
+    bad("qty_trailing", "10abc", "100", q);
+    bad("px_text", "10", "abc", p);
+    bad("px_empty", "10", "", p);
+    bad("px_over_i64", "10", "99999999999999999999", p);
+    bad("px_trailing", "10", "100abc", p);
+    bad("px_no_integer_part", "10", ".00", p);
+    bad("px_two_points", "10", "100.0.0", p);
+    bad("px_decimal", "10", "100.5", frac);
+    bad("px_tiny_fraction", "10", "100.0000000000000000000001", frac);
+    for (const char* px : {"100.00", "100.", "100.000000000000000000000000"}) {
+        all.push_back({"decimal_price_" + std::string(px),
+                       [px](std::uint16_t port) { return decimal_price(port, px); }});
+    }
     return all;
 }
 
