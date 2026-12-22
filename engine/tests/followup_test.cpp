@@ -4,12 +4,17 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include <csignal>
 #include <cstdio>
+#include <fstream>
+#include <iterator>
+#include <thread>
 #include <memory>
 #include <string>
 #include <vector>
 
 #include "../src/engine.hpp"
+#include "../src/replication.hpp"
 
 #define CHECK(cond)                                                \
     do {                                                           \
@@ -78,6 +83,112 @@ bool memory_does_not_grow_with_price_history() {
     return true;
 }
 
+// The on-disk format is [u32 big-endian length][payload]. Returns false if the file is not whole records.
+bool parse_journal(const std::string& path, std::vector<std::string>& records) {
+    std::ifstream in(path, std::ios::binary);
+    const std::string data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    records.clear();
+    std::size_t off = 0;
+    while (off + 4 <= data.size()) {
+        std::size_t len = 0;
+        for (int i = 0; i < 4; ++i) len = (len << 8) | static_cast<std::uint8_t>(data[off + i]);
+        if (len > data.size() - off - 4) return false;
+        records.push_back(data.substr(off + 4, len));
+        off += 4 + len;
+    }
+    return off == data.size();
+}
+
+std::string temp_journal(const char* name) {
+    const std::string path = "/tmp/alphacore_followup_" + std::string(name) + "_" + std::to_string(::getpid());
+    std::remove(path.c_str());
+    return path;
+}
+
+bool append(ReplicationLog& log, std::size_t len, char fill) {
+    const std::vector<std::uint8_t> entry(len, static_cast<std::uint8_t>(fill));
+    return log.append(entry.data(), entry.size());
+}
+
+void limit_file_size(rlim_t bytes) {
+    rlimit limit{};
+    ::getrlimit(RLIMIT_FSIZE, &limit);
+    limit.rlim_cur = bytes;
+    ::setrlimit(RLIMIT_FSIZE, &limit);
+}
+
+// A write that fails part way must not leave a partial record for later appends to land after.
+bool journal_failed_write_leaves_no_partial_record() {
+    std::signal(SIGXFSZ, SIG_IGN);
+    const std::string path = temp_journal("torn");
+    LeaderLease lease(0);
+    lease.promote();
+    ReplicationLog log(path, lease);
+    CHECK(append(log, 16, 'a'));
+    limit_file_size(40);  // 20 bytes used: the next record only partly fits
+    CHECK(!append(log, 64, 'b'));
+    limit_file_size(RLIM_INFINITY);
+    CHECK(append(log, 16, 'c'));
+    std::vector<std::string> records;
+    CHECK(parse_journal(path, records));
+    CHECK(records == (std::vector<std::string>{std::string(16, 'a'), std::string(16, 'c')}));
+    std::remove(path.c_str());
+    return true;
+}
+
+// A process that died mid-write left a partial record; the next one must not append after it.
+bool journal_torn_tail_is_trimmed_before_appending() {
+    const std::string path = temp_journal("tail");
+    std::ofstream(path, std::ios::binary) << std::string("\0\0\0\2ok\0\0\0\x20half", 14);
+    LeaderLease lease(0);
+    lease.promote();
+    ReplicationLog log(path, lease);
+    CHECK(append(log, 3, 'n'));
+    std::vector<std::string> records;
+    CHECK(parse_journal(path, records));
+    CHECK(records == (std::vector<std::string>{"ok", "nnn"}));
+    std::remove(path.c_str());
+    return true;
+}
+
+// A length that no record can have is corruption, not a torn tail: touch nothing.
+bool journal_corrupt_file_is_refused_untouched() {
+    const std::string path = temp_journal("corrupt");
+    const std::string bytes("\xff\xff\xff\xffjunk", 8);
+    std::ofstream(path, std::ios::binary) << bytes;
+    LeaderLease lease(0);
+    lease.promote();
+    ReplicationLog log(path, lease);
+    CHECK(!append(log, 3, 'n'));
+    std::ifstream in(path, std::ios::binary);
+    CHECK(std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>()) == bytes);
+    std::remove(path.c_str());
+    return true;
+}
+
+bool journal_concurrent_appends_stay_whole() {
+    constexpr int kThreads = 8, kEach = 100;
+    const std::string path = temp_journal("concurrent");
+    LeaderLease lease(0);
+    lease.promote();
+    {
+        ReplicationLog log(path, lease);
+        std::vector<std::thread> threads;
+        for (int t = 0; t < kThreads; ++t) {
+            threads.emplace_back([&log, t] {
+                for (int i = 0; i < kEach; ++i) append(log, 20'000, static_cast<char>('A' + t));
+            });
+        }
+        for (auto& thread : threads) thread.join();
+    }
+    std::vector<std::string> records;
+    CHECK(parse_journal(path, records));
+    CHECK(records.size() == kThreads * kEach);
+    for (const auto& r : records) CHECK(r == std::string(20'000, r[0]));
+    std::remove(path.c_str());
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*run)();
@@ -88,6 +199,10 @@ const std::vector<Case> kCases = {
     {"reject_zero_qty", reject_zero_qty},
     {"default_range_covers_equities", default_range_covers_equities},
     {"memory_does_not_grow_with_price_history", memory_does_not_grow_with_price_history},
+    {"journal_failed_write_leaves_no_partial_record", journal_failed_write_leaves_no_partial_record},
+    {"journal_torn_tail_is_trimmed_before_appending", journal_torn_tail_is_trimmed_before_appending},
+    {"journal_corrupt_file_is_refused_untouched", journal_corrupt_file_is_refused_untouched},
+    {"journal_concurrent_appends_stay_whole", journal_concurrent_appends_stay_whole},
 };
 
 }  // namespace
