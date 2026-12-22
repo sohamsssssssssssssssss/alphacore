@@ -38,10 +38,6 @@ def stop(reason, detail, security=None, on=None):
     return PitAbort([Problem(reason, detail, security, on)])
 
 
-def unsettled(question, security=None, on=None):
-    return stop(Reason.UNSETTLED_RULE, question, security, on)
-
-
 def action_records(market):
     """
     security -> its typed actions plus one per ledger capital reduction without cash. Records of one reduction
