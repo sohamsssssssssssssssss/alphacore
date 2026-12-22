@@ -169,7 +169,7 @@ def test_covered_split_still_converts_adv_volume():
 
 @pytest.mark.parametrize("companion,reason", [
     (dict(kind=Kind.SPLIT), "MISSING_TERMS"),
-    (dict(kind=Kind.DISTRIBUTION_IN_KIND), "UNSUPPORTED_EVENT"),
+    (dict(kind=Kind.UNCLASSIFIED), "UNSUPPORTED_EVENT"),
     (dict(kind=Kind.DIVIDEND, amount=1, source=""), "UNDOCUMENTED_EVENT"),
 ])
 def test_bad_companion_still_aborts(companion, reason):

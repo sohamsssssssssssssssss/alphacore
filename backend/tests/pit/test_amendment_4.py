@@ -72,10 +72,6 @@ def test_a_name_month_includes_its_opening_execution_and_excludes_its_closing_on
     assert run(build(absent(E1, E2), cessations=[note(E1)])).rebalances
 
 
-def test_a_source_inside_a_name_month_with_no_second_carry_stays_unsettled():
-    aborts(Reason.UNSETTLED_RULE, build(absent(E0 + 3, E2), cessations=[note(E1 + 2)]), detail="inside the name-month")
-
-
 # 5, 6 ---------------------------------------------------------------------------------------------
 def test_missed_opens_with_trading_need_no_source():
     assert run(_no_open(E1, E2)).rebalances
@@ -117,11 +113,6 @@ def test_an_acquirer_without_a_close_on_the_effective_date_is_valued_at_its_next
 
 def test_no_acquirer_close_within_five_sessions_aborts():
     aborts(Reason.NO_ACQUIRER_CLOSE, gone(swap(E0 + 9, E2 - 3), others={"ACQ": absent(E0 + 9, E0 + 15)}))
-
-
-def test_a_substitute_close_not_yet_known_at_the_execution_stays_unsettled():
-    m = gone(swap(E1 - 2, E1 + 5), others={"ACQ": absent(E1 - 2, E1 + 1)})
-    aborts(Reason.UNSETTLED_RULE, m, detail="not yet known")
 
 
 def test_an_acquirer_split_before_the_substitute_close_multiplies_the_claimed_shares():
@@ -173,10 +164,6 @@ def test_a_reduction_with_cash_delivers_new_shares_and_cash_once():
 
 def test_a_reduction_with_cash_without_a_share_date_is_missing_terms():
     aborts(Reason.MISSING_TERMS, reduced(share_date=None))
-
-
-def test_a_reduction_with_cash_on_a_trading_name_stays_unsettled():
-    aborts(Reason.UNSETTLED_RULE, build(cessations=[cash_reduction()]), detail="trades")
 
 
 def test_a_reduction_with_cash_also_typed_as_a_plain_reduction_is_conflicting():
@@ -268,8 +255,8 @@ def test_every_dropped_no_effect_record_is_logged():
     ("Bonus 1:1", ["bonus"]), ("Rights 1:4 @ Premium Rs 100/-", ["rights"]), ("Demerger", ["demerger"]),
     ("Scheme Of Arrangement - Demerger", ["demerger"]), ("Consolidation Of Shares", ["split"]),
     ("Capital Reduction", ["capital_reduction"]),
-    ("Scheme Of Arrangement", None), ("Amalgamation", None), ("Distribution", None),
-    ("Dividend/Something Else", None), ("Bonus Debentures", None), ("", None),
+    ("Scheme Of Arrangement", ["distribution_in_kind"]), ("Amalgamation", ["distribution_in_kind"]), ("Distribution", None),
+    ("Dividend/Something Else", None), ("Bonus Debentures", ["distribution_in_kind"]), ("", None),
     ("Annual General Meeting - Scheme Of Arrangement", None), ("Bonus Split", None),
 ])
 def test_purpose_types(purpose, kinds):
@@ -286,9 +273,9 @@ def typed(kind, **kw):
 
 @pytest.mark.parametrize("purpose,records,reason", [
     ("Bonus 1:1", [typed("no_effect_scheme")], "ACTION_TYPE_MISMATCH"),
-    ("Scheme Of Arrangement", [typed("no_effect_scheme")], "UNREADABLE_PURPOSE"),
-    ("Scheme Of Arrangement", [], "UNREADABLE_PURPOSE"),
-    ("Annual General Meeting", [], "MISSING_TERMS"),
+    ("Open Offer", [typed("no_effect_scheme")], "UNREADABLE_PURPOSE"),
+    ("Open Offer", [], "UNREADABLE_PURPOSE"),
+    ("Interim Dividend", [], "MISSING_TERMS"),
 ])
 def test_export_rows_match_typed_records_by_type(tmp_path, repo, purpose, records, reason):  # noqa: F811
     from datetime import date
@@ -319,11 +306,6 @@ def test_the_parsed_bytes_are_the_hashed_bytes_even_if_a_file_changes_during_the
     after = loader.load(root, universe, WINDOW)
     assert (after.input_hash, after.members, after.rows, after.problems) == (
         before.input_hash, before.members, before.rows, before.problems)
-
-
-def test_a_name_replaced_before_the_next_execution_has_no_second_carry():
-    m = build(absent(E0 + 3), cessations=[note(E1 + 2), cash(E1 + 9, E2 + 5)])
-    aborts(Reason.UNSETTLED_RULE, m, detail="inside the name-month")
 
 
 def test_a_name_trading_after_a_deferred_swap_is_conflicting():

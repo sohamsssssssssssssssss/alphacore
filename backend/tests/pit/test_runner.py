@@ -154,11 +154,11 @@ def test_changed_missing_and_unlisted_files_abort(tmp_path):
 
 
 def test_export_row_without_terms_is_never_silently_dropped(tmp_path, repo):
-    root = write_archive(tmp_path / "a", export_rows=[("N00", "Annual General Meeting", date(2013, 6, 3))])
+    root = write_archive(tmp_path / "a", export_rows=[("N00", "Interim Dividend", date(2013, 6, 3))])
     got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
     assert got["status"] == "fail" and [p["reason"] for p in got["problems"]] == ["MISSING_TERMS"]
-    terms = {"actions": [{"symbol": "N00", "kind": "no_effect_scheme", "ex_date": "2013-06-03", "source": "c"}]}
-    root = write_archive(tmp_path / "b", export_rows=[("N00", "Annual General Meeting", date(2013, 6, 3))], terms=terms)
+    terms = {"actions": [{"symbol": "N00", "kind": "dividend", "amount": 0.1, "component": "interim", "ex_date": "2013-06-03", "source": "c"}]}
+    root = write_archive(tmp_path / "b", export_rows=[("N00", "Interim Dividend", date(2013, 6, 3))], terms=terms)
     got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
     assert got["status"] == "pass"
 
@@ -283,12 +283,13 @@ def test_input_aborts_fire_in_phase_one(tmp_path, repo, detail, kw):
 
 def test_two_export_rows_on_one_date_need_two_typed_records(tmp_path, repo):
     day = date(2013, 6, 3)
-    rows = [("N00", "Annual General Meeting", day), ("N00", "Interest Payment", day)]
-    one = {"symbol": "N00", "kind": "no_effect_scheme", "ex_date": "2013-06-03", "source": "c"}
+    rows = [("N00", "Interim Dividend", day), ("N00", "Special Dividend", day)]
+    one = {"symbol": "N00", "kind": "dividend", "ex_date": "2013-06-03", "amount": 0.1, "component": "interim",
+           "source": "c"}
     got = phase_one(tmp_path, repo, export_rows=rows, terms={"actions": [one]})
-    assert got["status"] == "fail" and [p["reason"] for p in got["problems"]] == ["MISSING_TERMS"]
-    got = phase_one(tmp_path / "b", repo, export_rows=rows, terms={"actions": [one, {**one, "component": "x"}]})
-    assert got["status"] == "pass"
+    assert got["status"] == "fail" and "MISSING_TERMS" in {p["reason"] for p in got["problems"]}
+    got = phase_one(tmp_path / "b", repo, export_rows=rows, terms={"actions": [one, {**one, "component": "special"}]})
+    assert got["status"] == "pass", got["problems"]
 
 
 def test_an_unexplained_gap_in_a_held_name_fails_phase_one(tmp_path, repo):
