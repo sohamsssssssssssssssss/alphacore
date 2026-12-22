@@ -1,0 +1,29 @@
+baseline-P1-S	P1	16	9	4	0.7	TLC error, exit 75
+baseline-P2-S	P2	16	9	4	0.6	TLC error, exit 75
+baseline-P3-S	P3	20	12	4	0.6	TLC error, exit 75
+baseline-P5-S	P5	16	9	4	0.6	TLC error, exit 75
+baseline-P6-S	P6	16	9	4	0.7	TLC error, exit 75
+volatile_kept-P1-S	P1	23	17	4	0.7	violated, trace of 3 states
+volatile_kept-P2-S	P2	26	19	4	0.7	TLC error, exit 75
+volatile_kept-P3-S	P3	42	29	4	0.6	TLC error, exit 75
+volatile_kept-P5-S	P5	30	22	4	0.6	TLC error, exit 75
+volatile_kept-P6-S	P6	30	22	4	0.6	TLC error, exit 75
+volatile_lost-P1-S	P1	23	17	4	0.7	violated, trace of 3 states
+volatile_lost-P2-S	P2	30	22	4	0.6	TLC error, exit 75
+volatile_lost-P3-S	P3	39	28	4	0.6	TLC error, exit 75
+volatile_lost-P5-S	P5	30	22	4	0.6	TLC error, exit 75
+volatile_lost-P6-S	P6	30	22	4	0.6	TLC error, exit 75
+own_lost-P1-S	P1	26	19	4	0.6	TLC error, exit 75
+own_lost-P2-S	P2	45	32	4	0.6	TLC error, exit 75
+own_lost-P3-S	P3	41	29	4	0.6	TLC error, exit 75
+own_lost-P5-S	P5	26	19	5	0.7	TLC error, exit 75
+own_lost-P6-S	P6	30	22	4	0.6	TLC error, exit 75
+all_lost-P1-S	P1	26	19	4	0.6	TLC error, exit 75
+all_lost-P2-S	P2	52	37	4	0.6	TLC error, exit 75
+all_lost-P3-S	P3	30	22	4	0.7	TLC error, exit 75
+all_lost-P5-S	P5	30	22	4	0.7	TLC error, exit 75
+all_lost-P6-S	P6	26	19	4	0.7	TLC error, exit 75
+baseline-P4-S	P4	20	12	4	0.7	TLC error, exit 75
+baseline_recvpos-P3-S	P3	16	9	4	0.7	TLC error, exit 75
+all_lost-P1-S-parity	P1	35	25	4	0.6	TLC error, exit 75
+all_lost-P5-S-fencing	P5	26	19	4	0.7	TLC error, exit 75

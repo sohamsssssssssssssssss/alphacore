@@ -1,0 +1,35 @@
+baseline-P4-S	P4	362	168	7	0.8	violated, trace of 6 states
+baseline-P1-S	P1	5216	1476	15	0.7	no violation, finished
+baseline-P2-S	P2	68	45	5	0.7	violated, trace of 4 states
+baseline-P3-S	P3	5216	1476	15	0.7	no violation, finished
+baseline-P5-S	P5	5216	1476	15	0.8	no violation, finished
+volatile_kept-P1-S	P1	69	53	4	0.7	violated, trace of 3 states
+volatile_kept-P2-S	P2	168	110	5	0.7	violated, trace of 4 states
+volatile_kept-P3-S	P3	59156	15660	20	0.9	no violation, finished
+volatile_kept-P5-S	P5	593	304	7	0.8	violated, trace of 5 states
+volatile_lost-P1-S	P1	65	51	4	0.7	violated, trace of 3 states
+volatile_lost-P2-S	P2	172	115	5	0.7	violated, trace of 4 states
+volatile_lost-P3-S	P3	517	288	6	0.7	violated, trace of 6 states
+volatile_lost-P5-S	P5	431	247	6	0.7	violated, trace of 5 states
+own_lost-P1-S	P1	44616	11298	19	0.8	no violation, finished
+own_lost-P2-S	P2	427	239	6	0.7	violated, trace of 5 states
+own_lost-P3-S	P3	44616	11298	19	0.9	no violation, finished
+own_lost-P5-S	P5	44616	11298	19	0.9	no violation, finished
+all_lost-P1-S	P1	40194	10087	19	0.9	no violation, finished
+all_lost-P2-S	P2	447	237	6	0.7	violated, trace of 5 states
+all_lost-P3-S	P3	40194	10087	19	0.8	no violation, finished
+all_lost-P5-S	P5	40194	10087	19	0.9	no violation, finished
+baseline_recvpos-P3-S	P3	143	83	6	0.6	violated, trace of 5 states
+all_lost-P1-S-parity	P1	1025	468	7	0.7	violated, trace of 5 states
+all_lost-P5-S-fencing	P5	778	379	7	0.7	violated, trace of 5 states
+baseline-P1-M	P1	126518	23102	18	1.1	no violation, finished
+baseline-P3-M	P3	126518	23102	18	1.0	no violation, finished
+baseline-P5-M	P5	126518	23102	18	1.0	no violation, finished
+volatile_kept-P3-M	P3	28385	9684	10	0.8	violated, trace of 10 states
+own_lost-P1-M	P1	890371	153787	22	1.8	no violation, finished
+own_lost-P3-M	P3	890371	153787	22	1.8	no violation, finished
+own_lost-P5-M	P5	890371	153787	22	1.7	no violation, finished
+all_lost-P1-M	P1	812991	139342	22	2.0	no violation, finished
+all_lost-P3-M	P3	812991	139342	22	2.0	no violation, finished
+all_lost-P5-M	P5	812991	139342	22	2.1	no violation, finished
+own_lost-P5-L	P5	13000	5089	9	0.8	violated, trace of 9 states
