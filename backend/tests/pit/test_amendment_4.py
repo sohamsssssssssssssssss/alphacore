@@ -365,13 +365,12 @@ def test_the_symbol_on_a_date_follows_a_rename(tmp_path):
             loaded.symbol("INEX")) == ("N00", "M00", "M00", "M00")
 
 
-@pytest.mark.parametrize("other", [
-    reduction(0.5, E0 - 20),
-    reduction(0.5, E0 - 20, cash_per_share=10, cash_date=S[E1 + 3], share_date=S[E2 - 3]),
+@pytest.mark.parametrize("price,other", [
+    (step(E0 - 20, 200), reduction(0.5, E0 - 20)),  # two old shares become one, so the price doubles
+    (flat, reduction(0.5, E0 - 20, cash_per_share=10, cash_date=S[E1 + 3], share_date=S[E2 - 3])),
 ], ids=["plain ledger reduction", "second with cash"])
-def test_a_reduction_with_cash_near_another_ledger_reduction_is_conflicting(other):
-    m = reduced()
-    m.cessations["AAA"].append(other)
+def test_a_reduction_with_cash_near_another_ledger_reduction_is_conflicting(price, other):
+    m = build(absent(E0 + 10, E2 + 5, price), cessations=[note(E0 + 10), cash_reduction(), other])
     aborts(Reason.CONFLICTING_EVIDENCE, m, detail="within 60 days")
 
 
