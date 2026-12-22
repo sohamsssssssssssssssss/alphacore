@@ -154,7 +154,6 @@ def test_same_day_aborts():
     (Reason.MISSING_TERMS, act(Kind.RIGHTS, a=1, b=2, issue_price=-3)),
     (Reason.MISSING_TERMS, act(Kind.REDUCTION, old_shares=10, new_shares=-1)),
     (Reason.UNCLEAR_SHARE_COUNT, act(Kind.REDUCTION)),
-    (Reason.NO_OPEN_WITHIN_5, act(Kind.DISTRIBUTION_IN_KIND)),  # A5: it needs the ex-date open
     (Reason.UNSUPPORTED_EVENT, act(Kind.UNCLASSIFIED)),
 ])
 def test_term_aborts(reason, action):

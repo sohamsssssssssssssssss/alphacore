@@ -38,16 +38,24 @@ def stop(reason, detail, security=None, on=None):
     return PitAbort([Problem(reason, detail, security, on)])
 
 
+def trading_cash_reduction(market, security, record):
+    return bool(record.kind == "reduction" and record.cash_per_share and record.effective
+                and ac.keeps_trading(market.rows.get(security, {}), market.sessions, record.effective))
+
+
 def action_records(market):
     """
-    security -> its typed actions plus one per ledger capital reduction without cash. Records of one reduction
-    are merged, replaced or refused by the ordinary rules (A3 §11), never by closeness alone.
+    security -> its actions plus one per ledger capital reduction without cash, or with cash on a name that
+    keeps trading (A5 §1). Records of one reduction are merged, replaced or refused by the ordinary rules
+    (A3 §11), never by closeness alone.
     """
     out = {s: list(v) for s, v in market.actions.items()}
     for security, records in market.cessations.items():
         out.setdefault(security, []).extend(
-            ac.Action(security, ac.Kind.REDUCTION, c.effective, c.source, old_shares=1, new_shares=c.ratio)
-            for c in records if c.kind == "reduction" and c.ratio > 0 and not c.cash_per_share and c.effective)
+            ac.Action(security, ac.Kind.REDUCTION, c.effective, c.source, old_shares=1 if c.ratio > 0 else None,
+                      new_shares=c.ratio if c.ratio > 0 else None, with_cash=bool(c.cash_per_share))
+            for c in records if c.kind == "reduction" and c.effective
+            and (trading_cash_reduction(market, security, c) if c.cash_per_share else c.ratio > 0))
     return out
 
 
@@ -70,6 +78,7 @@ def security_events(market, security, held=lambda day: False):
     actions, dropped = _without_idle_records(action_records(market).get(security, []))
     got = ac.security_events(security, market.rows[security], market.sessions, actions,
                              weekend=market.weekend.get(security), held=held,
+                             confirmed=market.confirmed.get(security, frozenset()),
                              reviews={d: v for (s, d), v in market.reviews.items() if s == security})
     return replace(got, idle=[{"symbol": security, "ex_date": d} for d in dropped])
 
@@ -159,7 +168,8 @@ class Data:
                      or (c.kind == "reduction" and not c.ratio and not c.cash_per_share)]  # no consideration: 0
         if cancelled:  # documented cancellation overrides any merger or delisting label
             return replace(cancelled[0], kind="cancelled")
-        due = [c for c in due if c.kind != "reduction" or c.cash_per_share]
+        due = [c for c in due if c.kind != "reduction"
+               or (c.cash_per_share and not trading_cash_reduction(self.m, s, c))]
         if not due:
             return None  # a reduction without cash is the capital-reduction action; counted there, once
         record = due[0]
@@ -299,7 +309,7 @@ def walk(data, config, sensitivity=False):
     def cash_reduction_while_trading(s, previous, day):
         for c in data.m.cessations.get(s, []):
             if (c.kind == "reduction" and c.cash_per_share and c.effective and previous <= c.effective < day
-                    and (s, c.effective) not in spent):
+                    and (s, c.effective) not in spent and not trading_cash_reduction(data.m, s, c)):
                 record = replace(c, kind="swap", acquirer=s)
                 if attempt(data.traded_since, record, s, day):
                     problems.append(Problem(Reason.UNSETTLED_RULE, "trades after a capital reduction with cash "
@@ -338,10 +348,7 @@ def walk(data, config, sensitivity=False):
                 continue
             if record.kind == "swap":
                 got = attempt(data.acquirer_close, record, s)
-                if got and got[0] >= day:  # not known at this open: still carried (A4 §8a)
-                    if record.effective < day:
-                        problems.append(Problem(Reason.UNSETTLED_RULE, "the acquirer's substitute close is not yet "
-                                                "known at this open", s, day))
+                if got and got[0] >= day:  # not known at this open: still carried (A4 §8a, A5 §3)
                     pending.add(s)
                     continue
                 shares_due.append((record.share_date, record.acquirer))
@@ -381,10 +388,7 @@ def walk(data, config, sensitivity=False):
             if (k + 1 < len(plan) and not data.tradeable(s, following) and in_effect(s, following)
                     and not replaced(s, following)):
                 continue  # a second carried execution follows, and the source is in effect there (A4 §4)
-            if any(day < d <= following and not seen(s, d, following) for d in starts(s)):
-                problems.append(Problem(Reason.UNSETTLED_RULE, "the only source starts inside the name-month and no "
-                                        "second carried execution follows", s, day))
-            else:
+            if not any(day < d < following and not seen(s, d, following) for d in starts(s)):  # A5 §2
                 problems.append(Problem(Reason.CARRY_UNDOCUMENTED, "held name-month with no valid observation", s, day))
     mark, end = data.m.terminal, sessions[-1]
     conflicts(mark)

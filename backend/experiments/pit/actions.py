@@ -3,11 +3,9 @@ from __future__ import annotations
 
 import csv
 import io
-import re
 from bisect import bisect_left
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta
-from enum import Enum
 from itertools import combinations
 from math import prod
 
@@ -15,6 +13,7 @@ from .aborts import PitAbort, PitError, Problem, Reason
 from .bhavcopy import SERIES, valid_execution, valid_observation
 from .identity import canonical
 from .monthly_lists import name_key
+from .reader import Kind, read_purpose
 from .views import Event
 
 SHARE_BASIS = ("split", "bonus", "capital_reduction")
@@ -23,49 +22,23 @@ EXPORT_HEADER = ["SYMBOL", "COMPANY NAME", "SERIES", "PURPOSE", "FACE VALUE", "E
 COVERAGE = (date(2012, 4, 1), date(2023, 3, 31))
 MOVED_DAYS = 60
 TOL = 0.005 + 1e-12
+DISTRIBUTION_LIMITS = (0.5, 2.0)  # A5 §1
+MAX_DIVIDEND, MAX_RATIO = 0.2, 20  # A5 §6
 
 
 def _error(reason, detail, action=None):
     return PitError(Problem(reason, detail, action.symbol if action else None, action.ex_date if action else None))
 
 
-class Kind(str, Enum):
-    SPLIT = "split"                    # also consolidation (paid-up capital unchanged)
-    BONUS = "bonus"
-    RIGHTS = "rights"
-    DIVIDEND = "dividend"
-    DEMERGER = "demerger"              # or a scheme distributing value
-    REDUCTION = "capital_reduction"
-    NO_EFFECT = "no_effect_scheme"
-    DISTRIBUTION_IN_KIND = "distribution_in_kind"
-    UNCLASSIFIED = "unclassified"
-
-
-_PURPOSE = ((Kind.DIVIDEND, r"\bdividend\b|\bdiv\b"), (Kind.BONUS, r"\bbonus\b"),
-            (Kind.SPLIT, r"split|sub[- ]?division|consolidation"), (Kind.RIGHTS, r"\brights\b"),
-            (Kind.DEMERGER, r"\bde-?merger\b"), (Kind.REDUCTION, r"capital reduction|reduction of capital"),
-            (Kind.NO_EFFECT, r"annual general meeting|\bagm\b|extra[- ]?ordinary general meeting|\begm\b|"
-                             r"interest payment|book closure|buy[- ]?back"))
-
-
 def purpose_kinds(purpose):
-    """The event types an export PURPOSE names, or None if any part of it cannot be read (A4)."""
-    out, meeting = [], False
-    for part in re.split(r"/|&|\+|\band\b", purpose.lower().replace("/-", "")):
-        hits = [kind for kind, pattern in _PURPOSE if re.search(pattern, part)]
-        if (len(hits) != 1 or re.search(r"debenture|preference|warrant|distribution|partly", part)
-                or (Kind.DEMERGER not in hits and re.search(r"scheme|arrangement|amalgamation", part))):
-            return None
-        if hits[0] is Kind.NO_EFFECT:
-            meeting = True
-        else:
-            out.append(hits[0])
-    return out or ([Kind.NO_EFFECT] if meeting else None)
+    """The event types an export PURPOSE names, or None if any part of it cannot be read (A4, A5)."""
+    readings = read_purpose(purpose)
+    return None if readings is None else [r.kind for r in readings]
 
 
 @dataclass(frozen=True)
 class Action:
-    """Typed, sourced terms. Nothing here is guessed from free-text PURPOSE."""
+    """Sourced terms: a typed record, or an export row's own PURPOSE text (A5 §4)."""
     symbol: str
     kind: Kind
     ex_date: date | None
@@ -91,6 +64,9 @@ class Action:
     spos_circular: bool | None = None  # demerger report only
     revises: date | None = None        # ex-date that a dated official revision replaces
     separate_evidence: str | None = None  # official source showing a similar record is a separate event
+    row: str | None = None             # the export PURPOSE this record reads or replaces
+    from_text: bool = False
+    with_cash: bool = False            # a capital reduction with cash on a name that keeps trading
 
 
 def _validate(x):
@@ -124,6 +100,41 @@ def _dividend(x):
     return _cash(x)
 
 
+def distributes(x):
+    """Is its whole price effect OPEN/P (the A2 demerger row, extended by A5 §1)?"""
+    return (x.kind in (Kind.DEMERGER, Kind.DISTRIBUTION_IN_KIND) or (x.kind is Kind.RIGHTS and x.partly_paid)
+            or (x.kind is Kind.REDUCTION and x.with_cash))
+
+
+def _documented_g(x):
+    return x.old_shares / x.new_shares if x.old_shares and x.new_shares else None
+
+
+def keeps_trading(rows, sessions, on):
+    """A valid observation on one of the 5 sessions after the ex-date session (A5 §1)."""
+    start = bisect_left(sessions, on)
+    return any(day in rows and valid_observation(rows[day]) for day in sessions[start + 1:start + 6])
+
+
+def review_flags(group, p):
+    """(flag, detail) for text-read terms that need a sourced confirmation (A5 §6)."""
+    out = []
+    dividends = sum(_cash(x) or 0 for x in group if x.from_text and x.kind is Kind.DIVIDEND)
+    if dividends > MAX_DIVIDEND * p:
+        out.append(("dividend_over_20pct", f"dividend {dividends} against prior close {p}"))
+    for x in group:
+        if not x.from_text:
+            continue
+        ratio = 0
+        if x.kind is Kind.BONUS and x.a and x.b:
+            ratio = x.a / x.b
+        elif x.kind is Kind.SPLIT and x.old_shares and x.new_shares:
+            ratio = max(x.old_shares / x.new_shares, x.new_shares / x.old_shares)
+        if ratio > MAX_RATIO:
+            out.append(("ratio_over_20", f"{x.kind.value} ratio {ratio:g}"))
+    return out
+
+
 def factor(action, p, open_price=None):
     """(f, g) for one event; p is the adjusted prior close, open_price the (possibly delayed) ex open."""
     x = action
@@ -132,6 +143,14 @@ def factor(action, p, open_price=None):
         _need(x, *values)
 
     _validate(x)
+    if distributes(x):
+        if open_price is None:
+            raise _error(Reason.NO_OPEN_WITHIN_5, "no ex-date or delayed open supplied", x)
+        f, g = open_price / p, _documented_g(x)
+        low, high = DISTRIBUTION_LIMITS
+        if x.kind is not Kind.DEMERGER and g is None and not low <= f <= high:
+            raise _error(Reason.UNCLEAR_SHARE_COUNT, f"OPEN/P = {f:.6f} with an undocumented share count", x)
+        return f, g or 1.0
     if x.kind is Kind.SPLIT:
         need(x.old_shares, x.new_shares)
         f = x.old_shares / x.new_shares
@@ -143,8 +162,6 @@ def factor(action, p, open_price=None):
         need(x.a, x.b)
         f = x.b / (x.a + x.b)
     elif x.kind is Kind.RIGHTS:
-        if x.partly_paid:
-            raise _error(Reason.UNSUPPORTED_EVENT, "partly paid rights", x)
         need(x.a, x.b)
         price = x.issue_price
         if price is None:
@@ -156,10 +173,6 @@ def factor(action, p, open_price=None):
         if amount >= p:
             raise _error(Reason.DIVIDEND_GE_PRICE, f"dividend {amount} >= prior close {p}", x)
         f = 1 - amount / p
-    elif x.kind is Kind.DEMERGER:
-        if open_price is None:
-            raise _error(Reason.NO_OPEN_WITHIN_5, "no ex-date or delayed open supplied", x)
-        f = open_price / p
     elif x.kind is Kind.NO_EFFECT:
         f = 1.0
     else:
@@ -169,20 +182,29 @@ def factor(action, p, open_price=None):
 
 def _covered(x, p):
     """g of an event whose price effect a demerger's OPEN/P already holds (A3 §4)."""
-    if x.kind.value in SHARE_BASIS or x.kind in (Kind.DISTRIBUTION_IN_KIND, Kind.UNCLASSIFIED) or x.partly_paid:
+    if distributes(x):
+        _validate(x)
+        return _documented_g(x) or 1.0
+    if x.kind.value in SHARE_BASIS or x.kind is Kind.UNCLASSIFIED:
         return factor(x, p)[1]  # unsupported kinds and missing share terms still abort
     _validate(x)
     return 1.0
+
+
+def _head(actions):
+    """The record whose OPEN/P prices the day: a demerger if there is one, else another distribution."""
+    found = [x for x in actions if distributes(x)]
+    return next((x for x in found if x.kind is Kind.DEMERGER), found[0] if found else None)
 
 
 def combine(actions, p, open_price=None):
     """All events of one security on one session -> (f, g)."""
     if len(actions) == 1:
         return factor(actions[0], p, open_price)
-    demergers = [x for x in actions if x.kind is Kind.DEMERGER]
-    if demergers:
-        f, _ = factor(demergers[0], p, open_price)
-        return f, prod(_covered(x, p) for x in actions if x is not demergers[0])
+    head = _head(actions)
+    if head:
+        f, g = factor(head, p, open_price)
+        return f, g * prod(_covered(x, p) for x in actions if x is not head)
     dividends = [x for x in actions if x.kind is Kind.DIVIDEND]
     if len(dividends) > 1:
         if not all(x.component for x in dividends):
@@ -224,7 +246,8 @@ def combine(actions, p, open_price=None):
 def _terms(r):
     """What a record says happens, without where or when it was said."""
     out = replace(r, symbol="", source="", ex_date=None, announcement=None, announced=None, established_by=None,
-                  basis=None, order=None, revises=None, separate_evidence=None, spos_circular=None)
+                  basis=None, order=None, revises=None, separate_evidence=None, spos_circular=None, row=None,
+                  from_text=False)
     if r.kind in (Kind.SPLIT, Kind.REDUCTION) and r.old_shares and r.new_shares:
         return replace(out, old_shares=round(r.old_shares / r.new_shares, 9), new_shares=1)
     if r.kind in (Kind.BONUS, Kind.RIGHTS) and r.a and r.b:
@@ -356,12 +379,12 @@ def read_action_export(text):
         if not table or table[0] != EXPORT_HEADER or any(len(r) != len(EXPORT_HEADER) for r in table):
             raise ValueError("header or row width")
         out = []
-        for cells in table[1:]:
+        for number, cells in enumerate(table[1:], start=2):
             f = dict(zip(EXPORT_HEADER, cells))
             if f["SERIES"] not in SERIES or f["EX-DATE"] == "-":
                 continue
             out.append({"symbol": f["SYMBOL"], "company": f["COMPANY NAME"], "series": f["SERIES"],
-                        "purpose": f["PURPOSE"].strip(),
+                        "purpose": f["PURPOSE"].strip(), "row": number,
                         "ex_date": datetime.strptime(f["EX-DATE"], "%d-%b-%Y").date()})
     except ValueError as exc:
         raise PitAbort([Problem(Reason.SCHEMA, f"corporate-action export: {exc}")]) from exc
@@ -413,12 +436,13 @@ class SecurityEvents:
     idle: list = field(default_factory=list)  # ex-dates of no-effect records dropped (A4: each is logged)
 
 
-def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None, held=lambda day: False):
+def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None, held=lambda day: False,
+                    confirmed=frozenset()):
     """
     Walk one security's sessions in order: resolve records, take P (adjusted by earlier events), find the
     delayed open, compose same-day events and cross-check every day against PREVCLOSE.
     rows: {session: Row}; actions: typed terms for this security only; weekend: {date: Row} of weekend
-    special sessions, used for the PREVCLOSE check and nothing else.
+    special sessions, used for the PREVCLOSE check and nothing else; confirmed: {(ex_date, review flag)}.
     """
     weekend, reviews = weekend or {}, reviews or {}
     events, problems, demergers, flagged, priors, matches = [], [], [], [], [], []
@@ -426,6 +450,11 @@ def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None,
 
     def record(exc, day):
         problems.append(replace(exc.problem, symbol=symbol, on=day))
+
+    def review(group, p, day):
+        for flag, detail in review_flags(group, p):
+            if not any((x.ex_date, flag) in confirmed for x in group):
+                problems.append(Problem(Reason.REVIEW_UNCONFIRMED, f"{flag}: {detail}", symbol, day))
 
     def check(row, p, f, share_f, day):
         since = [d for d in weekend if last[0] < d < day and valid_observation(weekend[d])]
@@ -471,11 +500,14 @@ def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None,
                 if day in by_ex_date and day not in skip:
                     group, opening, effective = by_ex_date[day], None, day
                     priors.append({"symbol": symbol, "ex_date": day, "p": p, "age_sessions": index - last[2]})
-                    demerger = any(a.kind is Kind.DEMERGER for a in group)
+                    first = _head(group)
+                    demerger = first is not None
                     later = []
                     if demerger:
                         effective, opening, delay = demerger_open(day, sessions, rows)
                         later = sorted(d for d in by_ex_date if day < d <= effective)
+                    for d in [day, *later]:
+                        review(by_ex_date[d], p, d)
                     f, g = combine(group, p, opening)
                     # OPEN/P already holds later actions' price effect; only their share basis is kept
                     shares = [(d, prod(_covered(a, p) for a in by_ex_date[d])) for d in later]
@@ -485,7 +517,6 @@ def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None,
                     total = g * prod(share for _, share in shares)
                     share_f = total if total != 1.0 else None
                     if demerger:
-                        first = next(a for a in group if a.kind is Kind.DEMERGER)
                         covered = [(a.kind.value, d) for d in [day, *later] for a in by_ex_date[d] if a is not first]
                         demergers.append({"symbol": symbol, "ex_date": day, "p": p, "open": opening, "f": f,
                                           "open_date": effective, "delay_sessions": delay,

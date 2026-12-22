@@ -14,7 +14,7 @@ import subprocess
 from datetime import date
 from pathlib import Path
 
-from . import loader, report, simulator
+from . import loader, reader, report, simulator
 from .aborts import PitAbort, Problem, Reason, Scope, render_abort_md
 from .inputs import Config, Market
 from .loader import Window
@@ -46,7 +46,7 @@ class Prepared:
         self.walk_problems = []  # about held names by construction, so never filtered by scope
         self.priors, self.idle = [], []
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
-                      loaded.weekend, loaded.reviews)
+                      loaded.weekend, loaded.reviews, loaded.confirmed)
         for security in sorted(loaded.rows):
             got = simulator.security_events(base, security)
             self.events[security] = got.events
@@ -56,7 +56,7 @@ class Prepared:
         held = {}
         for arm in ARMS:
             market = Market(loaded.sessions, loaded.rows, loaded.actions, loaded.members[arm], loaded.terminal,
-                            loaded.cessations, loaded.weekend, loaded.reviews)
+                            loaded.cessations, loaded.weekend, loaded.reviews, loaded.confirmed)
             self.data[arm] = simulator.Data(market, self.events)
             try:
                 self.walks[arm] = simulator.walk(self.data[arm], config)
@@ -148,6 +148,9 @@ def build_record(prepared, config):
     return {
         "status": "fail" if stop else "pass",
         "input_hash": d.input_hash,
+        "reading_table_sha256": reader.TABLE_SHA256,
+        "term_overrides": d.text_overrides,
+        "scheme_rows_to_cessation": d.scheme_rows_to_cessation,
         "problems": [_row(p) for p in stop],
         "out_of_scope": [_row(p) for p in listed],
         "arms": arms,

@@ -144,7 +144,13 @@ def test_a_reduction_with_cash_on_a_trading_name_is_a_value_distribution(ratio, 
 
 def test_a_reduction_with_cash_that_resumes_after_five_sessions_unreplaced_stays_unsettled():
     record = replace(cash_reduction(), effective=S[X])
-    aborts(Reason.UNSETTLED_RULE, build(absent(X, X + 8), cessations=[note(X), record]), detail="trades")
+    aborts(Reason.UNSETTLED_RULE, build(absent(X + 1, X + 8), cessations=[note(X + 1), record]), detail="trades")
+
+
+@pytest.mark.parametrize("last_dark,keeps", [(X + 5, True), (X + 6, False)], ids=["fifth session", "sixth session"])
+def test_keeps_trading_means_a_trade_in_the_five_sessions_after_the_ex_date(last_dark, keeps):
+    rows = build(absent(X + 1, last_dark)).rows["AAA"]
+    assert ac.keeps_trading(rows, S, S[X]) is keeps
 
 
 # decision 2 ----------------------------------------------------------------------------------------
@@ -177,6 +183,10 @@ def loaded(tmp_path, purpose_rows, records=(), series=None, **terms):
     return loader.load(root, universe_file(tmp_path, NAMES), WINDOW)
 
 
+def problems(got):  # the filler names are on the lists and never trade
+    return [p for p in got.problems if p.reason is not Reason.UNMATCHED_SYMBOL]
+
+
 def of(got, security="INEN00"):
     return got.actions.get(security, [])
 
@@ -192,7 +202,7 @@ def test_the_export_row_is_the_source_with_file_hash_and_row(tmp_path):
     path = tmp_path / "a" / "actions" / "nse.csv"
     import hashlib
     assert dividend.source == f"actions/nse.csv sha256 {hashlib.sha256(path.read_bytes()).hexdigest()} row 3"
-    assert got.problems == [] and got.text_overrides == []
+    assert problems(got) == [] and got.text_overrides == []
 
 
 @pytest.mark.parametrize("purpose,record,disagrees", [
@@ -204,7 +214,7 @@ def test_the_export_row_is_the_source_with_file_hash_and_row(tmp_path):
 ])
 def test_a_typed_record_overrides_the_text_and_both_are_logged(tmp_path, purpose, record, disagrees):
     got = loaded(tmp_path, [purpose], [record])
-    assert [a.source for a in of(got)] == ["circular 1"] and got.problems == []
+    assert [a.source for a in of(got)] == ["circular 1"] and problems(got) == []
     logged, = got.text_overrides
     assert logged["row"] == purpose and logged["disagrees"] is disagrees and logged["typed"]
 

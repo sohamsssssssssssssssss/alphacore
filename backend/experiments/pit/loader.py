@@ -4,6 +4,7 @@ Archive folder -> the simulator's inputs. Layout:
   bhavcopy/cm<DDMONYYYY>bhav.csv.zip (weekend sessions included)   lists/indices_data<Mon><YYYY>.zip
   actions/*.csv  symbolchange.csv
   terms/{actions,cessations,notices,isin_links,reviews}.jsonl  terms/holidays.json
+  terms/confirmations.jsonl (optional): {symbol, ex_date, flag, source} for a review flag (A5 §6)
 Typed records use symbols; they are matched to securities the same way as export rows.
 """
 from __future__ import annotations
@@ -12,7 +13,7 @@ import hashlib
 import json
 from bisect import bisect_right
 from collections import Counter
-from dataclasses import dataclass, fields, replace
+from dataclasses import asdict, dataclass, fields, replace
 from datetime import date, datetime
 from itertools import combinations, groupby
 from operator import itemgetter
@@ -23,6 +24,7 @@ from universe import UNIVERSE_49  # noqa: E402
 from . import actions as ac
 from . import identity as idn
 from . import monthly_lists as ml
+from . import reader
 from .aborts import PitAbort, PitError, Problem, Reason
 from .bhavcopy import SERIES, parse_bhavcopy, select_rows, valid_observation
 from .inputs import Cessation
@@ -142,11 +144,41 @@ class Loaded:
     input_hash: str
     exclusions: list
     frozen_differences: dict
+    confirmed: dict         # security -> {(ex_date, review flag)}
+    text_overrides: list    # typed records that replaced a text reading: both, and whether they disagree
+    scheme_rows_to_cessation: list
 
     def symbol(self, security, on=None):
         seen = self.symbols.get(security, {})
         days = [d for d in seen if on is None or d <= on]
         return seen[max(days)] if days else (seen[min(seen)] if seen else security)
+
+
+def _text_action(reading, row):
+    """The export row as its own source (A5 §4). A premium or at-par price still needs a dated face value."""
+    return ac.Action(row["symbol"], reading.kind, row["ex_date"], row["source"], component=reading.component,
+                     amount=reading.amount, percent=reading.percent, old_shares=reading.old_shares,
+                     new_shares=reading.new_shares, a=reading.a, b=reading.b, issue_price=reading.issue_price,
+                     premium=0.0 if reading.at_par else reading.premium, row=row["purpose"], from_text=True)
+
+
+def _override(symbol, ex_date, purpose, typed, text):
+    """Both readings of a row a typed record replaces (A5 §5); text is None if the row could not be read."""
+    def say(records):
+        return sorted(str({k: v for k, v in asdict(x).items() if v is not None and v is not False and v != ""
+                           and k != "currency_stated"}) for x in map(ac._terms, records))
+
+    text = None if text is None else list(text)
+    return {"symbol": symbol, "ex_date": ex_date.isoformat(), "row": purpose, "typed": say(typed),
+            "text": None if text is None else say(text),
+            "disagrees": text is not None and {ac._terms(x) for x in typed} != {ac._terms(x) for x in text}}
+
+
+def _replaced_by_cessation(rows, sessions, records, ex_date):
+    """A scheme row on a name that does not keep trading is left to its consideration record (A5 §1)."""
+    return not ac.keeps_trading(rows, sessions, ex_date) and any(
+        c.kind in simulator.CONSIDERATION and c.effective and abs((c.effective - ex_date).days) <= ac.MOVED_DAYS
+        for c in records)
 
 
 def _read_universe(data):
@@ -190,7 +222,10 @@ def _load(root, universe_path, window):
 
     wanted = set(frozen) | set(UNIVERSE_49) | set(idn.OMITTED_SYMBOLS)
     wanted |= {s for l in lists.values() for s in l.symbols}
-    wanted |= {r.get(k) for r in term_actions + cessation_records for k in ("symbol", "security", "acquirer")} - {None}
+    confirmations = (archive.records("terms/confirmations.jsonl")
+                     if "terms/confirmations.jsonl" in archive.entries else [])
+    wanted |= {r.get(k) for r in term_actions + cessation_records + confirmations
+               for k in ("symbol", "security", "acquirer")} - {None}
     for _ in range(3):  # names connected through symbolchange.csv
         wanted |= {c.new for c in changes if c.old in wanted} | {c.old for c in changes if c.new in wanted}
     linked = {isin for k in links for isin in (k.old, k.new)}
@@ -239,7 +274,9 @@ def _load(root, universe_path, window):
 
     export = []
     for path in archive.names("actions/"):
-        export += ac.read_action_export(archive.read(path).decode("utf-8-sig"))
+        data = archive.read(path)
+        export += [{**r, "source": f"{path} sha256 {archive.hashes[path]} row {r['row']}"}
+                   for r in ac.read_action_export(data.decode("utf-8-sig"))]
     spans = [(date.fromisoformat(archive.entries[p]["from"]), date.fromisoformat(archive.entries[p]["to"]))
              for p in archive.names("actions/")]
     ac.check_action_coverage(spans)
@@ -250,36 +287,14 @@ def _load(root, universe_path, window):
             problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, f"{what} matches no security", symbol, on))
         return security
 
-    typed, actions = {}, {}  # typed: (security, date) -> Counter of record types
+    typed, actions = {}, {}  # typed: (security, date) -> typed records
     for raw in term_actions:
         record = _record(ac.Action, raw, kind=ac.Kind(raw["kind"]))
         security = resolve(record.symbol, record.ex_date or window.start, "typed action")
         if security is not None:
             actions.setdefault(security, []).append(record)
             for d in {record.ex_date, record.revises} - {None}:
-                typed.setdefault((security, d), Counter())[record.kind] += 1
-
-    frozen_list = ml.MonthlyList(FROZEN_AS_OF, frozen)
-    mapped, found, logged = ac.map_action_rows(export, lookup, [*lists.values(), frozen_list], changes)
-    problems += found
-    exported = {}  # (security, ex-date) -> distinct rows: every one needs its own typed record
-    for r in mapped:
-        if window.start <= r["ex_date"] <= window.end:
-            exported.setdefault((r["security"], r["ex_date"]), {})[r["purpose"]] = r["symbol"]
-    for (security, ex_date), purposes in sorted(exported.items()):
-        kinds = {purpose: ac.purpose_kinds(purpose) for purpose in sorted(purposes)}
-        need = Counter(k for found in kinds.values() if found for k in found)
-        have, symbol = typed.get((security, ex_date), Counter()), min(purposes.values())
-        unreadable = [purpose for purpose, found in kinds.items() if found is None]
-        if unreadable:
-            problems.append(Problem(Reason.UNREADABLE_PURPOSE, f"type not readable: {'; '.join(unreadable)}",
-                                    symbol, ex_date))
-        if need - have:
-            short = sum(have.values()) < sum(need.values())
-            problems.append(Problem(
-                Reason.MISSING_TERMS if short else Reason.ACTION_TYPE_MISMATCH,
-                f"export rows name {sorted(k.value for k in need.elements())}, typed records "
-                f"{sorted(k.value for k in have.elements())}: {'; '.join(sorted(purposes))}", symbol, ex_date))
+                typed.setdefault((security, d), []).append(record)
 
     cessations = {}
     for raw in cessation_records:
@@ -298,6 +313,59 @@ def _load(root, universe_path, window):
         if security is not None:
             cessations.setdefault(security, []).append(
                 _record(Cessation, raw, security=security, acquirer=acquirer))
+
+    frozen_list = ml.MonthlyList(FROZEN_AS_OF, frozen)
+    mapped, found, logged = ac.map_action_rows(export, lookup, [*lists.values(), frozen_list], changes)
+    problems += found
+    exported = {}  # (security, ex-date) -> {distinct PURPOSE: its first row}
+    for r in mapped:
+        if window.start <= r["ex_date"] <= window.end:
+            exported.setdefault((r["security"], r["ex_date"]), {}).setdefault(r["purpose"], r)
+    overrides, to_cessation = [], []
+    for (security, ex_date), purposes in sorted(exported.items()):
+        symbol = min(r["symbol"] for r in purposes.values())
+        here = typed.get((security, ex_date), [])
+        unquoted = [t for t in here if t.row not in purposes]
+        text, unreadable = {}, []  # text: distinct reading -> the action it gives
+        for purpose, r in sorted(purposes.items()):
+            readings = reader.read_purpose(purpose)
+            if readings and any(x.scheme for x in readings) and _replaced_by_cessation(
+                    rows.get(security, {}), sessions, cessations.get(security, []), ex_date):
+                to_cessation.append({"symbol": r["symbol"], "ex_date": ex_date.isoformat(), "row": purpose})
+                readings = [x for x in readings if not x.scheme]
+                if not readings:
+                    continue
+            mine = {x: _text_action(x, r) for x in readings or ()}
+            quoted = [t for t in here if t.row == purpose]
+            replacing = quoted or [t for t in unquoted if t.kind in {x.kind for x in mine}]
+            if replacing:
+                overrides.append(_override(symbol, ex_date, purpose, replacing, mine.values() if readings else None))
+            if quoted:
+                continue
+            if readings is None:
+                unreadable.append(purpose)
+            for reading, action in mine.items():
+                text.setdefault(reading, action)
+        if unreadable:
+            problems.append(Problem(Reason.UNREADABLE_PURPOSE, f"type not readable: {'; '.join(unreadable)}",
+                                    symbol, ex_date))
+        need, have = Counter(x.kind for x in text), Counter(t.kind for t in unquoted)
+        detail = (f"export rows name {sorted(k.value for k in need.elements())}, typed records "
+                  f"{sorted(k.value for k in have.elements())}: {'; '.join(sorted(purposes))}")
+        if text and set(have) - set(need):
+            problems.append(Problem(Reason.ACTION_TYPE_MISMATCH, detail, symbol, ex_date))
+        if any(0 < have[k] < need[k] for k in need):
+            problems.append(Problem(Reason.MISSING_TERMS, detail, symbol, ex_date))
+        actions.setdefault(security, []).extend(a for x, a in text.items() if not have[x.kind])
+
+    confirmed = {}
+    for raw in confirmations:
+        day = date.fromisoformat(raw["ex_date"])
+        security = resolve(raw["symbol"], day, "confirmation")
+        if not raw.get("source"):
+            problems.append(Problem(Reason.MISSING_TERMS, "confirmation without a source", raw["symbol"], day))
+        elif security is not None:
+            confirmed.setdefault(security, set()).add((day, raw["flag"]))
 
     reviews = {}
     for raw in archive.records("terms/reviews.jsonl"):
@@ -334,14 +402,15 @@ def _load(root, universe_path, window):
     logs = [ml.change_log(lists[a], lists[b], changes, notices)
             for a, b in zip(window.months(), list(window.months())[1:])]
     digest = hashlib.sha256()
-    for name, value in sorted({**archive.hashes, "universe": hashlib.sha256(universe_bytes).hexdigest()}.items()):
+    for name, value in sorted({**archive.hashes, "universe": hashlib.sha256(universe_bytes).hexdigest(),
+                               "reading_table": reader.TABLE_SHA256}.items()):
         digest.update(f"{name}:{value}\n".encode())
     frozen_now = {idn.canonical(s, FROZEN_AS_OF, changes) for s in frozen}
     differences = {arm: idn.frozen_differences(frozen_now, set().union(*by_rank.values()))
                    for arm, by_rank in listed.items()}
     out = Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
                   raw_rows(by_day, changes), listed, symbols, changes, problems, logged, logs, not_traded,
-                  digest.hexdigest(), [], differences)
+                  digest.hexdigest(), [], differences, confirmed, overrides, to_cessation)
     out.exclusions = sorted(out.symbol(s) for s in excluded if s in rows)
     return out
 
