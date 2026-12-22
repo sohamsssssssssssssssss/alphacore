@@ -73,3 +73,13 @@ Probability that TLC finds a violation at some bound up to L.
 ## 6. Mutation check
 
 On copies, against `all` (which should pass P1 and P5): parity rule broken (`max_seen + 1`) must violate P1; rule (d) removed must violate P5.
+
+## 7. Added after the first runs: P6
+
+The first runs (kept in `tla_engine_models/history/EpochReuse/v1/`) showed that the shortest P5 violation is weak: the node that forgot accepts a frame from the *legitimate newer* primary, whose epoch is lower only because it never heard the old one. So P5 alone does not show harm.
+
+- **P6 no deposed primary (added):** no node applies a frame whose epoch is below the highest it has ever seen *and* was taken before that epoch was taken. That is an old primary being obeyed after the receiver had heard of its successor.
+
+Predicted probability of a violation, written before any run with P6: no restarts 0.02; none, journal kept 0.9; none, journal lost 0.9; own 0.85 (probably only at L); all 0.03.
+
+Known when writing this: the v1 results (the runs table in the findings file lists them). P1-P5 and their predictions above are unchanged; every run is repeated because P6 adds history variables to the state.
