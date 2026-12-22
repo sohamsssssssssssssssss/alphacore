@@ -291,9 +291,10 @@ def moved_ex_dates(records):
     kept = [r for r in records if id(r) not in dropped]
     for a, b in combinations(sorted(kept, key=lambda r: r.ex_date), 2):
         if (same_type(a, b) and 0 < (b.ex_date - a.ex_date).days <= MOVED_DAYS
-                and replace(_terms(a), component="") == replace(_terms(b), component="")
+                # A4: two capital reductions this close need evidence even when their ratios differ
+                and (a.kind is Kind.REDUCTION or replace(_terms(a), component="") == replace(_terms(b), component=""))
                 and not (a.separate_evidence or b.separate_evidence)):
-            clashes.append((a, b, "same terms with no revision and no evidence of two events"))
+            clashes.append((a, b, "no revision and no evidence of two events"))
     problems = [Problem(Reason.MOVED_EX_DATE, f"{x.kind.value} on {a.ex_date} and {b.ex_date}: {why}",
                         x.symbol, x.ex_date) for a, b, why in clashes for x in (a, b)]
     return kept, list(dict.fromkeys(problems))

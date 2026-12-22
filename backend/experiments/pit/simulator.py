@@ -170,10 +170,12 @@ class Data:
         if own:
             if (s, record.effective) in spent:
                 return None
-            if any(a.kind is ac.Kind.REDUCTION and a.ex_date
-                   and abs((a.ex_date - record.effective).days) <= ac.MOVED_DAYS for a in self.m.actions.get(s, [])):
-                raise stop(Reason.CONFLICTING_EVIDENCE, "capital reduction with cash also typed as a plain "
-                           "reduction", s, day)
+            others = [a.ex_date for a in self.m.actions.get(s, []) if a.kind is ac.Kind.REDUCTION and a.ex_date]
+            others += [c.effective for c in self.m.cessations.get(s, []) if c.kind == "reduction" and c.effective
+                       and (c.effective != record.effective if c.cash_per_share else c.ratio > 0)]
+            if any(abs((other - record.effective).days) <= ac.MOVED_DAYS for other in others):
+                raise stop(Reason.CONFLICTING_EVIDENCE, "capital reduction with cash and another reduction record "
+                           "within 60 days", s, day)
             record = replace(record, kind="swap", acquirer=s)
         missing = (not record.source
                    or (record.kind == "cash" and (record.cash_per_share <= 0 or record.cash_date is None))
@@ -304,6 +306,12 @@ def walk(data, config, sensitivity=False):
                                             "without having been replaced: how are the cash and new shares booked?",
                                             s, day))
 
+    def not_credited(s, record):  # A4 §8c: acquirer events between the effective date and delivery
+        uncredited.extend(
+            {"security": record.acquirer, "swapped_from": s, "date": e.effective.isoformat()}
+            for e in data.events.get(record.acquirer, [])
+            if record.effective < e.effective <= record.share_date and not math.isclose(e.f, e.g))
+
     def conflicts(day):
         for s in sorted(gone):
             if data.observed(s, day):
@@ -337,10 +345,7 @@ def walk(data, config, sensitivity=False):
                     pending.add(s)
                     continue
                 shares_due.append((record.share_date, record.acquirer))
-                uncredited.extend(
-                    {"security": record.acquirer, "swapped_from": s, "date": e.effective.isoformat()}
-                    for e in data.events.get(record.acquirer, [])
-                    if record.effective < e.effective <= record.share_date and not math.isclose(e.f, e.g))
+                not_credited(s, record)
             held.remove(s)
             pending.discard(s)
             if record.acquirer == s:
@@ -394,6 +399,7 @@ def walk(data, config, sensitivity=False):
         record = attempt(data.consideration, s, end, spent)
         if record is not None and record.kind == "swap":
             attempt(data.acquirer_close, record, s)
+            not_credited(s, record)
     return Walk(intervals, list(cases.values()), list(dict.fromkeys(problems)), uncredited)
 
 

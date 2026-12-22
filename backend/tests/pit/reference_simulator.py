@@ -239,7 +239,7 @@ def clean_records(records, problems):
     kept = [r for r in kept if r not in replaced]
     for n, x in enumerate(kept):
         for y in kept[n + 1:]:
-            if (same_type(x, y) and 0 < abs((x.ex_date - y.ex_date).days) <= 60 and terms(x) == terms(y)
+            if (same_type(x, y) and 0 < abs((x.ex_date - y.ex_date).days) <= 60 and (x.kind is Kind.REDUCTION or terms(x) == terms(y))
                     and not (x.separate_evidence or y.separate_evidence)):
                 problems.extend([(x.ex_date, "moved ex-date"), (y.ex_date, "moved ex-date")])
     return kept
@@ -537,9 +537,11 @@ class Portfolio:
     def as_swap(self, name, record):
         """A4 §9: a capital reduction with cash delivers the company's own new shares."""
         if record.kind == "reduction" and record.cash_per_share and record.ratio:
-            if any(a.kind is Kind.REDUCTION and abs((a.ex_date - record.effective).days) <= 60
-                   for a in self.run.market.actions.get(name, [])):
-                raise ReferenceAbort(f"{name}: reduction with cash also typed as a plain reduction")
+            others = [a.ex_date for a in self.run.market.actions.get(name, []) if a.kind is Kind.REDUCTION]
+            others += [r.effective for r in self.run.market.cessations.get(name, []) if r.kind == "reduction"
+                       and (r.effective != record.effective if r.cash_per_share else r.ratio > 0)]
+            if any(abs((d - record.effective).days) <= 60 for d in others):
+                raise ReferenceAbort(f"{name}: a second reduction record near a reduction with cash")
             if record.share_date is None or record.cash_date is None:
                 raise ReferenceAbort(f"insufficient reduction terms for {name}")
             return replace(record, kind="swap", acquirer=name)

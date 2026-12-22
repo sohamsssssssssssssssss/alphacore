@@ -28,7 +28,7 @@ The section numbers follow the numbering of the open rules in PR #43.
 
 ## Changes to choices made in the first build
 
-- **Capital reductions within 60 days** are not merged into one event. A3 §11 applies: a dated revision, evidence of separate events, or abort.
+- **Capital reductions within 60 days** are not merged into one event. A3 §11 applies: a dated revision, evidence of separate events, or abort. This covers two reductions whose ratios differ.
 - **Export rows** match typed records by security, date and type, not by count. A type mismatch, or a `PURPOSE` text whose type cannot be read, is listed in phase 1 and aborts if in scope.
 - **No-effect records** dropped because another record exists that day are still dropped, and each one is logged.
 
@@ -42,7 +42,7 @@ Each is fixed here, before data.
 - §8a: nothing of the old holding is replaced at that open, so a cash component is not claimed there either. It is claimed with the shares from the next point of valuation. The terminal mark keeps A2 §1 terminal rule 1.
 - §8b: the 5 sessions are those strictly after the effective date. With a substitute close, an acquirer share-basis change between the effective date and that close multiplies the claimed shares before they are valued.
 - §8c: a share-basis change is the share-basis factor of the resolved event. An event is listed as not credited if its price factor differs from its share-basis factor.
-- §9: for a capital reduction with cash, the delivered security is the company's own new shares (swap ratio = new shares per old share), valued as in §8b from its own closes. It needs a share-availability date. It is not an end of trading. A typed capital-reduction action for the same security within 60 days of it is conflicting evidence: a reduction that pays cash is not A2 §3's "no other distribution", so the share change would be counted twice.
+- §9: for a capital reduction with cash, the delivered security is the company's own new shares (swap ratio = new shares per old share), valued as in §8b from its own closes. It needs a share-availability date. It is not an end of trading. Another reduction record for the same security within 60 days of it (a typed capital-reduction action, a ledger reduction without cash, or a second one with cash) is conflicting evidence: a reduction that pays cash is not A2 §3's "no other distribution", and its share change would be counted twice.
 - §12: annualised mean = 12 × the arithmetic mean of the monthly net returns.
 - **Export types.** A `PURPOSE` is read part by part. Meetings, interest payments, book closures and buy-backs change no holding and are read as a no-effect record; a meeting named together with an event needs no record of its own. A text that names a scheme of arrangement or amalgamation without saying "demerger", and any part not recognised, cannot be read.
 
