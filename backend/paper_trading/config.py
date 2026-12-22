@@ -106,7 +106,7 @@ def fill_sanity_max_deviation() -> float:
 
 def slack_notify(text: str) -> None:
     """Best-effort Slack alert (optional; matches repo convention in
-    backend/monitoring/health_check.py). Never raises."""
+    archive/health_check/health_check.py). Never raises."""
     hook = slack_webhook()
     if not hook:
         return

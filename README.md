@@ -6,13 +6,79 @@
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C)
 ![MIT License](https://img.shields.io/badge/License-MIT-green)
 
-AlphaCore is a solo research project on NSE equities with three parts:
+AlphaCore is a solo research project on NSE equities: signals tested under written protocols,
+a C++20 matching engine, and bounded TLA+ model checks of its concurrency and replication.
+No result here is a trading edge that a forward test or real fills have confirmed.
 
-1. **A C++20 matching engine**: flat-array price map, lock-free MPSC queue, primary–backup replication and a pybind11 bridge to Python.
-2. **Model checking**: bounded TLA+ models of the queue, replication, matching and order-book logic, checked with TLC.
-3. **A signal research program**: nine experiments on NIFTY 50 daily data with pre-committed protocols and stationary-bootstrap confidence intervals. **Frozen-data v2 reruns do not establish a statistically significant, cost-surviving edge.**
+## The three core parts
 
-A Python backend (FastAPI, order-book detectors, backtester, paper-trading harness) and a React/Vite dashboard sit around these parts.
+Run from the repository root with Python 3.11 and the dependencies in [Setup](#setup).
+
+**1. Research discipline.** Every test gets a row in [`research/REGISTRY.md`](research/REGISTRY.md), failures
+included. For experiments 1–9 the protocol files were committed after the runs, so prior registration cannot be shown.
+
+```sh
+python3.11 -m pip install -r report/requirements.txt
+python3.11 scripts/report/build_assets.py --check   # report and generated README numbers trace to tracked files
+make fetch-data && make experiments                 # frozen-data reruns; fails if the source data was revised
+```
+
+**2. C++ matching engine** ([`engine/`](engine/)): price-time matching with cancel and modify, a lock-free
+MPSC queue, primary–backup replication and a Python bridge. Needs CMake, a C++20 compiler and `pybind11==3.0.1`.
+
+```sh
+make engine-build engine-test
+```
+
+**3. Model checking** ([`specs/`](specs/README.md)): TLA+ models checked with TLC. Needs Java and curl.
+
+```sh
+make tla
+```
+
+Side projects (dashboard, docs site, monitoring config, health checker, PPO agent) are in
+[`archive/`](archive/README.md).
+
+## Results, including failures
+
+<!-- BEGIN generated:headline (scripts/report/build_assets.py --update-readme; do not edit) -->
+**Result: the original signals show no cost-surviving edge in the frozen-data reruns; one later
+pre-registered test, twelve-month momentum on a broad NSE universe, is a candidate with a known survivorship caveat.** Of 8 distinct re-run
+configurations, 7 have primary-convention 95% CIs entirely below zero.
+Long/short K=1 on the expanded universe has zero-rf Sharpe **-1.94**,
+CI **[-3.32, -0.34]**; with rf=0.065 it is -3.78,
+CI [-5.17, -2.23] ([raw JSON](research/v2/experiment_7_universe_49.json)).
+Post-earnings drift is inconclusive: zero-rf Sharpe 0.02, CI [-1.66, 1.41],
+on 30 events, before explicit model fees ([raw JSON](research/v2/experiment_6_pead.json)).
+The long-only K=12 basket was restated with a corrected simulator (the original let the
+basket drift into cash): excess-return Sharpe **0.59**, CI **[-0.22,
+1.43]**, against 0.92 for an equal-weight benchmark from the same
+simulator ([raw JSON](research/oos/k12_restated.json); in-sample, descriptive). A pre-registered
+out-of-sample test on 101 US stocks was registered as **Fail** (IR -0.84, CI [-1.33,
+-0.38]) and, after the same correction, shows no evidence of an edge (IR 0.16,
+CI [-0.33, 0.62]; post hoc) ([protocol](research/OOS_BASKET_PROTOCOL.md),
+[amendment](research/OOS_BASKET_AMENDMENT_1.md)). The basket is retired as a candidate.
+A second pre-registered test, twelve-month momentum on 451 broad-index NSE stocks outside the original
+universe, came out as **Candidate**: IR **1.01**, CI **[0.53, 1.58]** against an
+equal-weight benchmark on 200 months ([result](research/momentum/RESULT.md),
+[protocol](research/MOMENTUM_12_1_PROTOCOL.md)). The universe is today's index membership applied to
+the past, which can flatter momentum; the protocol allows no stronger word than candidate, and a
+forward paper test is the next step.
+Values are rounded to two decimals; full precision is in the linked JSON.
+<!-- END generated:headline -->
+The basket Sharpe is not comparable to the
+long/short experiments. See the [complete v2 table with both conventions, deployed fractions and limitations](research/v2/SUMMARY.md).
+Also on record:
+
+- A units error in the impact-cost model was corrected post hoc. The momentum result stays a candidate:
+  IR 1.00, interval [0.52, 1.57] ([erratum 1 result](research/momentum/ERRATUM_1_RESULT.md)). The survivorship
+  caveat still applies.
+- The forward paper test of that momentum rule is running. There is no result until after the November 2028
+  rebalance ([registry #15](research/REGISTRY.md)).
+- Model checking found a replication bug that could leave two primaries in one epoch. It is fixed, but two
+  nodes can still both be primary across a partition ([finding](specs/REPLICATION_FINDING.md)).
+- Paper orders in the sandbox have **no confirmed fills** ([log](PAPER_TRADING_LOG.md#addendum-2026-11-13)), so
+  execution costs are unvalidated.
 
 Every number below links to the file that produced it. The full honest-status audit is in [`ALPHACORE_STATUS_REPORT.md`](ALPHACORE_STATUS_REPORT.md).
 
@@ -25,13 +91,16 @@ Every number below links to the file that produced it. The full honest-status au
 | `specs/tla/` | TLA+ specs checked in CI (MpscQueue, PrimaryBackup, plus KillSwitch, DetectionQueue, OrderBook) |
 | `specs/tla_engine_models/` | A second, differently-configured set of TLA+ models (MpscQueue, MatchingEngine, OrderBook, PrimaryBackup) |
 | `backend/` | Python: detectors, signals, backtester, experiments, paper-trading harness, tests |
-| `frontend/` | React/Vite dashboard |
+| `archive/` | Side projects, unmaintained ([what each was](archive/README.md)) |
 | `research/` | Experiment protocols, reports and result JSONs |
 | `benchmarks/` | Legacy HTTP-layer load test (see below) |
 
 ## Matching engine (C++)
 
 Components in `engine/src/`: `FlatPriceMap` (array-indexed price levels), `MatchingEngine` with worker threads, a lock-free MPSC ring buffer, an object pool, primary–backup replication with heartbeats, an ITCH parser/gateway and pybind11 bindings (`alphacore_cpp`).
+
+**The speed figures below predate the engine rewrite** (the 2026-12-22 bug fixes and cancel/modify). The run
+record names no commit of its own; it was committed in `8229762`.
 
 **Benchmarks** ([measured record](engine/benchmarks/RESULTS.md)): Apple M5,
 macOS 27.2 arm64, Apple Clang 21.0.0 (clang-2100.4.1.1), Release build,
@@ -49,7 +118,7 @@ Those earlier-run figures are historical, not the measurements in this table.
 
 **Tests:** `engine_test`, `replication_test`, `gateway_test`, `fault_test`, `ha_chaos_test`, `deterministic_replay_test`, plus `mpsc_tsan_test` built under ThreadSanitizer. Linux CI passes these Release tests and the TSan test; the macOS gateway test uses a stub.
 
-**Differential test** (`engine/tests/differential_test.cpp`, rules in [DIFFERENTIAL_SPEC.md](engine/tests/DIFFERENTIAL_SPEC.md)): the same seeded stream of limit buys and sells goes to `MatchingEngine` and a naive `std::map` reference; per symbol it compares the ordered trades (buy id, sell id, price, qty) and the final books (per level: order ids, prices, qty, queue order). Run locally on 4 symbols / 4 workers: 10,000 ops × 5 seeds and 1,000,000 ops × 3 seeds, in Release and ASan + UBSan builds, all matching; CI runs the 10,000-op mode in both builds. The engine has no cancel or modify, so those paths are not tested.
+**Differential test** (`engine/tests/differential_test.cpp`, rules in [DIFFERENTIAL_SPEC.md](engine/tests/DIFFERENTIAL_SPEC.md)): the same seeded stream of limit buys and sells goes to `MatchingEngine` and a naive `std::map` reference; per symbol it compares the ordered trades (buy id, sell id, price, qty) and the final books (per level: order ids, prices, qty, queue order). Run locally on 4 symbols / 4 workers: 10,000 ops × 5 seeds and 1,000,000 ops × 3 seeds, in Release and ASan + UBSan builds, all matching; CI runs the 10,000-op mode in both builds. Cancel and modify were added later ([spec](engine/CANCEL_MODIFY_SPEC.md)) and have their own differential test, `engine/tests/cancel_differential_test.cpp`, run in CI.
 
 ## Model checking (TLA+)
 
@@ -91,33 +160,8 @@ The [metrics erratum](research/METRICS_ERRATUM.md) identifies inconsistent v1
 pairs and the already-consistent exceptions. No strategy, cost model, seed or
 locked configuration was tuned or reselected.
 
-<!-- BEGIN generated:headline (scripts/report/build_assets.py --update-readme; do not edit) -->
-**Result: the original signals show no cost-surviving edge in the frozen-data reruns; one later
-pre-registered test, twelve-month momentum on a broad NSE universe, is a candidate with a known survivorship caveat.** Of 8 distinct re-run
-configurations, 7 have primary-convention 95% CIs entirely below zero.
-Long/short K=1 on the expanded universe has zero-rf Sharpe **-1.94**,
-CI **[-3.32, -0.34]**; with rf=0.065 it is -3.78,
-CI [-5.17, -2.23] ([raw JSON](research/v2/experiment_7_universe_49.json)).
-Post-earnings drift is inconclusive: zero-rf Sharpe 0.02, CI [-1.66, 1.41],
-on 30 events, before explicit model fees ([raw JSON](research/v2/experiment_6_pead.json)).
-The long-only K=12 basket was restated with a corrected simulator (the original let the
-basket drift into cash): excess-return Sharpe **0.59**, CI **[-0.22,
-1.43]**, against 0.92 for an equal-weight benchmark from the same
-simulator ([raw JSON](research/oos/k12_restated.json); in-sample, descriptive). A pre-registered
-out-of-sample test on 101 US stocks was registered as **Fail** (IR -0.84, CI [-1.33,
--0.38]) and, after the same correction, shows no evidence of an edge (IR 0.16,
-CI [-0.33, 0.62]; post hoc) ([protocol](research/OOS_BASKET_PROTOCOL.md),
-[amendment](research/OOS_BASKET_AMENDMENT_1.md)). The basket is retired as a candidate.
-A second pre-registered test, twelve-month momentum on 451 broad-index NSE stocks outside the original
-universe, came out as **Candidate**: IR **1.01**, CI **[0.53, 1.58]** against an
-equal-weight benchmark on 200 months ([result](research/momentum/RESULT.md),
-[protocol](research/MOMENTUM_12_1_PROTOCOL.md)). The universe is today's index membership applied to
-the past, which can flatter momentum; the protocol allows no stronger word than candidate, and a
-forward paper test is the next step.
-Values are rounded to two decimals; full precision is in the linked JSON.
-<!-- END generated:headline -->
-The basket Sharpe is not comparable to the
-long/short experiments. See the [complete v2 table with both conventions, deployed fractions and limitations](research/v2/SUMMARY.md).
+The headline result is under [Results](#results-including-failures).
+
 V1 reports/results below are historical and remain unchanged. Experiment 9 is
 **not reproducible: source data no longer obtainable** under Yahoo's hourly
 retention limit; no substitute window was used.
@@ -156,7 +200,7 @@ The backend includes a rule-based iceberg detector (repeated refills at one pric
 
 From [`ALPHACORE_STATUS_REPORT.md`](ALPHACORE_STATUS_REPORT.md):
 
-- **RL:** the "multi-agent" PPO code is single-agent (independent copies, no interaction) and runs on synthetic data only.
+- **RL:** the "multi-agent" PPO code (now in `archive/rl/`) is single-agent (independent copies, no interaction) and runs on synthetic data only.
 - **NSGA-II:** an earlier Sharpe 1.70 / Calmar 3.33 figure was **not reproduced**; its origin is unclear.
 - **Fault injection:** only 2 of the 10 fault types in `engine/src/fault_injector.hpp` (`POOL_EXHAUSTION`, `QUEUE_FULL`) are wired into production code.
 - **Verification found and fixed a replication fencing bug:** TLC showed stale-local-epoch promotion could leave two primaries in one epoch, and a C++ regression reproduced it. Promotion is now fenced with node-owned epochs and stale-epoch rejection, checked by TLC and C++ tests. Two nodes have no quorum: both can still be primary across a partition (in different epochs), and the epoch is not persisted across restarts. See [REPLICATION_FINDING.md](specs/REPLICATION_FINDING.md).
@@ -165,7 +209,7 @@ From [`ALPHACORE_STATUS_REPORT.md`](ALPHACORE_STATUS_REPORT.md):
 
 ## Tests
 
-Recorded counts from `report/data/test_counts.json` (recorded 2026-11-13 at commit `e345ffa3`, macOS arm64, Python 3.11.15):
+Recorded counts from `report/data/test_counts.json` (recorded 2026-11-13 at commit `e345ffa3`, macOS arm64, Python 3.11.15). They predate later work and the move of side projects to `archive/`, so current counts differ:
 
 | Suite | Kind | Passed | Skipped | Failed |
 |---|---|---:|---:|---:|
@@ -209,8 +253,8 @@ cd ../tla_engine_models
 java -Xmx8g -cp /path/to/tla2tools.jar tlc2.TLC PrimaryBackup.tla -config ModelPrimaryBackup.cfg -deadlock -workers auto
 cd ../..
 
-# Dashboard
-cd frontend && npm ci && npm run build
+# Archived dashboard
+cd archive/frontend && npm ci && npm run build
 ```
 
 ## License

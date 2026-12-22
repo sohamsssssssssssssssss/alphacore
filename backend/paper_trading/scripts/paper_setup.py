@@ -38,7 +38,7 @@ PAPER_MARKETDATA_TOKEN_EXPIRY=
 # PAPER_SANDBOX_URL=https://sandbox.upstox.com   (refuses anything else)
 # PAPER_STATE_DIR=states/paper_trading
 
-# Optional Slack alerts (repo convention: backend/monitoring/health_check.py)
+# Optional Slack alerts (repo convention: archive/health_check/health_check.py)
 # SLACK_WEBHOOK_URL=
 """
 
