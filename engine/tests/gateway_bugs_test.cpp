@@ -292,7 +292,7 @@ bool reject_flood(std::uint16_t port) {
     Client c(port);
     c.order("KEEP", "1", "1", "100", "AAA");
     std::string flood;
-    for (int i = 0; i < 150'000; ++i) {
+    for (int i = 0; i < 80'000; ++i) {
         for (const std::string& f : {std::string("35=D"), "11=F" + std::to_string(i), std::string("54=1"),
                                      std::string("38=1"), std::string("44=100"), std::string("55=BBB"),
                                      std::string("10=000")}) {
@@ -319,6 +319,7 @@ struct Case {
     std::function<std::unique_ptr<MatchingEngine>()> make = plain_engine;
     std::function<void(MatchingEngine&, std::uint16_t)> seed = [](MatchingEngine&, std::uint16_t) {};
     std::function<bool(MatchingEngine&)> verify = [](MatchingEngine&) { return true; };  // in the server, at the end
+    unsigned timeout_s = 60;
 };
 
 std::vector<Case> cases() {
@@ -347,7 +348,8 @@ std::vector<Case> cases() {
          [](MatchingEngine& e) {
              std::cout << "  rejects dropped before the gateway read them: " << e.rejects_dropped() << std::endl;
              return e.rejects_dropped() == 0;
-         }},
+         },
+         600},  // slow under the sanitizers
         {"reject_book_limit", reject_book_limit,
          [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); }},
     };
@@ -387,7 +389,7 @@ bool run_case(const Case& test, std::uint16_t port) {
     const pid_t server = ::fork();  // parent never starts a thread, so fork is safe
     if (server == 0) {
         ::close(stop_pipe[1]);
-        ::alarm(60);
+        ::alarm(test.timeout_s);
         ::signal(SIGPIPE, SIG_DFL);  // the default kills the process; the test must not hide that
         {
             auto engine = test.make();

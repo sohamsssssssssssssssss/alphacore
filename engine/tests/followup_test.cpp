@@ -355,21 +355,23 @@ bool no_queue_full_while_the_consumer_is_popping() {
     auto e = std::make_unique<MatchingEngine>(1, 1, 1000, 1);
     std::uint64_t id = fill_and_stop(*e);
     e->start();
-    std::atomic<bool> quit{false};
+    std::atomic<bool> quit{false}, hurry{false};
     std::thread consumer([&] {
         Trade t;
         while (!quit) {
             e->pop_trade(t);
-            std::this_thread::sleep_for(std::chrono::microseconds(20));
+            if (!hurry) std::this_thread::sleep_for(std::chrono::microseconds(20));
         }
     });
     e->route(Order(id++, 100, 1, Side::ASK, 2));
     e->route(Order(id++, 100, 1, Side::BID, 2));
-    int refused = 0;
-    const auto end = std::chrono::steady_clock::now() + std::chrono::seconds(3);
-    while (refused == 0 && std::chrono::steady_clock::now() < end) {
-        refused += !e->route(Order(id++, 50, 1, Side::BID, 3));
-    }
+    std::atomic<int> refused{0};
+    std::thread producer([&] {  // blocks, as back-pressure, until the consumer has got through the queue
+        while (refused == 0 && !hurry) refused += !e->route(Order(id++, 50, 1, Side::BID, 3));
+    });
+    std::this_thread::sleep_for(std::chrono::seconds(3));
+    hurry = true;
+    producer.join();
     quit = true;
     consumer.join();
     CHECK(refused == 0);
