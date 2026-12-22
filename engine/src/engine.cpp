@@ -31,13 +31,13 @@ WorkerThread::WorkerThread(std::int64_t min_price,
                            std::int64_t max_price,
                            std::int64_t tick_size,
                            MpscQueue<Trade, (1u << 20)>* out,
-                           std::atomic<std::uint64_t>* rejected,
+                           RejectLog* rejects,
                            TradeOverflow* overflow,
                            std::int64_t price_band_center,
                            std::int64_t price_band_half_width,
                            std::size_t max_books)
     : running_(false), thread_(), in_queue_(), min_price_(min_price), max_price_(max_price), tick_size_(tick_size),
-      max_books_(max_books), pool_(), out_trades_(out), rejected_(rejected), overflow_(overflow)
+      max_books_(max_books), pool_(), out_trades_(out), rejects_(rejects), overflow_(overflow)
 #ifdef ALPHACORE_FAULT_INJECT
       , price_band_center_(price_band_center), price_band_half_width_(price_band_half_width)
 #endif
@@ -54,6 +54,7 @@ bool WorkerThread::enqueue(const Order& order) {
 
 void WorkerThread::start() {
     spilling_ = overflow_->pending.load(std::memory_order_acquire) > 0;
+    stalled_.store(false, std::memory_order_relaxed);
     running_.store(true, std::memory_order_release);
     thread_ = std::thread([this]() {
         set_perf_qos();
@@ -165,13 +166,13 @@ void WorkerThread::run() {
 void WorkerThread::handle_order(const Order& incoming) {
     // A second live order with the same id would make remove() unlink the wrong one.
     if (order_index_.find(incoming.order_id) != nullptr) {
-        rejected_->fetch_add(1, std::memory_order_relaxed);
+        rejects_->queue(incoming, RejectReason::DuplicateOrderId);
         return;
     }
 
     Book* book = find_or_create_book(incoming.symbol_id);
     if (book == nullptr) {
-        rejected_->fetch_add(1, std::memory_order_relaxed);
+        rejects_->queue(incoming, RejectReason::BookLimit);
         return;
     }
     place_order(*book, incoming);
@@ -189,7 +190,8 @@ WorkerThread::Book* WorkerThread::find_or_create_book(std::uint32_t symbol_id) {
     }
     if (books_.size() < max_books_) {
         try {
-            return books_.emplace(symbol_id, std::make_unique<Book>(min_price_, max_price_, tick_size_, &order_index_))
+            return books_.emplace(symbol_id, std::make_unique<Book>(min_price_, max_price_, tick_size_, &order_index_,
+                                                              &chunk_pool_))
                 .first->second.get();
         } catch (const std::bad_alloc&) {
             // Out of memory: fall through and reuse an empty book.
@@ -207,9 +209,8 @@ WorkerThread::Book* WorkerThread::find_or_create_book(std::uint32_t symbol_id) {
 
 void WorkerThread::place_order(Book& book, const Order& incoming) {
 #ifdef ALPHACORE_FAULT_INJECT
-    // Run real safety checks. If any check fails, the order is silently dropped
-    // (in a real system this would send a rejection message to the client).
     if (!check_order_safety(book, incoming)) {
+        rejects_->queue(incoming, RejectReason::SafetyCheck);
         return;
     }
 #endif
@@ -217,7 +218,9 @@ void WorkerThread::place_order(Book& book, const Order& incoming) {
     Order* live = pool_.acquire(incoming.order_id, incoming.price, incoming.qty, incoming.side,
                                 incoming.symbol_id, incoming.timestamp_ns,
                                 incoming.session_id, incoming.account_id);
+    // Before any matching, so a rejected order never trades.
     if (live == nullptr) {
+        rejects_->queue(incoming, RejectReason::OrderPoolFull);
         return;
     }
 
@@ -302,9 +305,17 @@ void WorkerThread::publish_trade(std::uint64_t buy_id,
                                  std::int64_t px,
                                  std::uint32_t qty) {
     Trade t{buy_id, sell_id, px, qty, now_ns()};
+    bool waited = false;
+    std::size_t unread = 0;                                 // overflowed trades, when last seen
+    std::uint64_t popped = 0;                               // consumer pops, when last seen
+    std::chrono::steady_clock::time_point stuck_since{};
     for (;;) {
-        spilling_ = spilling_ && overflow_->pending.load(std::memory_order_acquire) > 0;
+        const std::size_t pending = spilling_ ? overflow_->pending.load(std::memory_order_acquire) : 0;
+        spilling_ = pending > 0;
         if (!spilling_ && out_trades_->push(t)) {
+            if (waited) {
+                stalled_.store(false, std::memory_order_relaxed);
+            }
             return;
         }
         // Stopping: the consumer may be the thread waiting in stop(), so never block it.
@@ -314,6 +325,17 @@ void WorkerThread::publish_trade(std::uint64_t buy_id,
             overflow_->trades.push_back(t);
             overflow_->pending.store(overflow_->trades.size(), std::memory_order_release);
             return;
+        }
+        const auto now = std::chrono::steady_clock::now();
+        const std::uint64_t pops = overflow_->popped.load(std::memory_order_relaxed);
+        if (!waited || pending < unread || pops != popped) {  // first wait, or the consumer is still popping
+            waited = true;
+            unread = pending;
+            popped = pops;
+            stuck_since = now;
+            stalled_.store(false, std::memory_order_relaxed);
+        } else if (now - stuck_since >= kStallLimit) {
+            stalled_.store(true, std::memory_order_relaxed);
         }
         books_lock_.unlock();  // the consumer may be in snapshot_all()
         std::this_thread::yield();
@@ -334,7 +356,7 @@ MatchingEngine::MatchingEngine(std::size_t num_threads,
     const std::size_t threads = (num_threads == 0) ? 1 : num_threads;
     workers_.reserve(threads);
     for (std::size_t i = 0; i < threads; ++i) {
-        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &trades_out_, &rejected_, &overflow_, 500,
+        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &trades_out_, &rejects_, &overflow_, 500,
                                                           price_band_, max_books_per_worker));
     }
 }
@@ -344,6 +366,7 @@ MatchingEngine::~MatchingEngine() {
 }
 
 void MatchingEngine::start() {
+    std::lock_guard<std::mutex> lifecycle(lifecycle_);
     bool expected = false;
     if (!started_.compare_exchange_strong(expected, true, std::memory_order_acq_rel)) {
         return;
@@ -355,31 +378,61 @@ void MatchingEngine::start() {
 }
 
 void MatchingEngine::stop() {
+    std::lock_guard<std::mutex> lifecycle(lifecycle_);
     bool expected = true;
     if (!started_.compare_exchange_strong(expected, false, std::memory_order_acq_rel)) {
         return;
     }
 
+    // Refuse new orders while draining, or producers could keep a worker busy for ever.
+    stopping_.store(true, std::memory_order_release);
     for (auto& w : workers_) {
         w->request_stop();
     }
     for (auto& w : workers_) {
         w->join();
     }
+    stopping_.store(false, std::memory_order_release);
 }
 
 std::size_t MatchingEngine::route_worker(std::uint32_t symbol_id) const {
     return static_cast<std::size_t>(std::hash<std::uint32_t>{}(symbol_id) % workers_.size());
 }
 
-bool MatchingEngine::route(const Order& order) {
-    // Checked here because a bad price would otherwise throw on the worker thread.
-    if (order.price < min_price_ || order.price >= max_price_ || (order.price - min_price_) % tick_size_ != 0) {
-        rejected_.fetch_add(1, std::memory_order_relaxed);
+std::uint64_t MatchingEngine::rejected_orders() const {
+    std::uint64_t total = 0;
+    for (std::size_t i = 0; i < static_cast<std::size_t>(RejectReason::Count); ++i) {
+        total += rejects_.counted(static_cast<RejectReason>(i));
+    }
+    return total;
+}
+
+bool MatchingEngine::route(const Order& order, RejectReason* why) {
+    const auto reject = [&](RejectReason reason) {
+        rejects_.count(reason);
+        if (why != nullptr) {
+            *why = reason;
+        }
         return false;
+    };
+    // Checked here because a bad price would otherwise throw on the worker thread.
+    if (order.price < min_price_ || order.price >= max_price_) {
+        return reject(RejectReason::PriceOutOfRange);
+    }
+    if ((order.price - min_price_) % tick_size_ != 0) {
+        return reject(RejectReason::PriceOffTick);
+    }
+    if (order.qty == 0) {
+        return reject(RejectReason::ZeroQty);
+    }
+    if (stopping_.load(std::memory_order_acquire)) {
+        return reject(RejectReason::EngineStopping);
     }
     const std::size_t idx = route_worker(order.symbol_id);
     while (!workers_[idx]->enqueue(order)) {
+        if (!started_.load(std::memory_order_acquire) || workers_[idx]->stalled()) {
+            return reject(RejectReason::QueueFull);
+        }
         std::this_thread::yield();
     }
     return true;
@@ -389,6 +442,9 @@ bool MatchingEngine::pop_trade(Trade& trade) {
     // Read the count first: a worker's queued trades are then visible before its overflowed ones.
     const bool overflowed = overflow_.pending.load(std::memory_order_acquire) > 0;
     if (trades_out_.pop(trade)) {
+        if (overflowed) {
+            overflow_.popped.fetch_add(1, std::memory_order_relaxed);
+        }
         return true;
     }
     if (!overflowed) {

@@ -2,8 +2,7 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <cstdlib>
-#include <memory>
+#include <map>
 #include <stdexcept>
 #include <unordered_map>
 #include <vector>
@@ -22,6 +21,7 @@ struct Order {
     std::int64_t price;
     std::uint32_t qty;
     Side side;
+    std::uint32_t source{0};  // submitter tag echoed back on a reject (MatchingEngine::new_source)
     std::uint64_t timestamp_ns;
 
     Order* prev;
@@ -128,11 +128,23 @@ struct BookSnapshot {
     BookSideSnapshot asks;
 };
 
+// A run of consecutive price levels. A book holds only the chunks that have an order resting in them, so its
+// memory follows what is in the book, not the width of the price range.
+struct LevelChunk {
+    static constexpr std::size_t kLevels = 256;
+    PriceLevel levels[kLevels];
+    std::uint64_t active[kLevels / 64]{};  // one bit per non-empty level
+};
+
+using LevelChunks = std::map<std::size_t, LevelChunk>;  // by price index / kLevels
+// Emptied chunks (with their map nodes) kept for reuse, so a price that comes and goes does not allocate.
+using ChunkPool = std::vector<LevelChunks::node_type>;
+
 class FlatPriceMap {
 public:
     // Books that share an index (all of a worker's books) also share id uniqueness.
     FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, bool owns_orders = true,
-                 OrderIndex* shared_index = nullptr);
+                 OrderIndex* shared_index = nullptr, ChunkPool* shared_pool = nullptr);
     ~FlatPriceMap();
 
     // Throws std::invalid_argument for a range no book can be built on.
@@ -148,7 +160,7 @@ public:
     }
     bool remove(std::int64_t price, std::uint64_t order_id);
 
-    bool empty() const { return best_bid_idx_.value < 0; }
+    bool empty() const { return chunks_.empty(); }
     PriceLevel* best_bid();
     PriceLevel* best_ask();
     std::int64_t best_bid_price() const;
@@ -161,26 +173,19 @@ public:
 private:
     BookSideSnapshot snapshot_side(bool is_bid) const;
     std::size_t price_to_index(std::int64_t price) const;
+    std::int64_t index_to_price(std::size_t index) const {
+        return min_price_ + static_cast<std::int64_t>(index) * tick_size_;
+    }
 
     const std::int64_t min_price_;
     const std::int64_t max_price_;
     const std::int64_t tick_size_;
     const bool owns_orders_;
-    std::size_t slots_;
     bool unit_tick_;
 
-    // calloc'd so a book only occupies the pages it has used (there is one book per symbol).
-    struct Free {
-        void operator()(void* p) const { std::free(p); }
-    };
-    std::unique_ptr<PriceLevel[], Free> levels_;
-    std::unique_ptr<std::uint8_t[], Free> level_active_;
     OrderIndex own_index_;
     OrderIndex& order_index_;
-
-    struct alignas(64) CacheIndex {
-        std::ptrdiff_t value;
-    };
-    CacheIndex best_bid_idx_;
-    CacheIndex best_ask_idx_;
+    ChunkPool own_pool_;
+    ChunkPool& pool_;
+    LevelChunks chunks_;
 };

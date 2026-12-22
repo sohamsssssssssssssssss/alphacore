@@ -99,7 +99,9 @@ public:
     void on_add(const AddMessage& msg) override {
         const Side side = (msg.side == 'S') ? Side::ASK : Side::BID;
         Order order(msg.order_id, msg.price, msg.qty, side, msg.symbol_id);
-        engine_.route(order);
+        if (!engine_.route(order)) {
+            ++rejected_;
+        }
         ++count_;
     }
 
@@ -108,10 +110,12 @@ public:
     void on_trade(const TradeMessage&) override { ++count_; }
 
     std::size_t count() const { return count_; }
+    std::size_t rejected() const { return rejected_; }
 
 private:
     MatchingEngine& engine_;
     std::size_t count_;
+    std::size_t rejected_{0};
 };
 
 ItchReplayer::ItchReplayer(MatchingEngine& engine) : engine_(engine) {}
@@ -132,6 +136,7 @@ std::size_t ItchReplayer::replay_file_count(const std::string& path, std::size_t
 
     ItchParser parser;
     EngineHandler handler(engine_);
+    rejected_ = 0;
 
     std::vector<std::uint8_t> buf(chunk_size + ItchParser::kTradeSize);
     std::size_t carry = 0;
@@ -145,6 +150,7 @@ std::size_t ItchReplayer::replay_file_count(const std::string& path, std::size_t
 
         const std::size_t total = carry + static_cast<std::size_t>(got);
         const std::size_t consumed = parser.parse(buf.data(), total, handler);
+        rejected_ = handler.rejected();
         carry = total - consumed;
         // A truncated message is shorter than the largest one; more means an unknown type byte,
         // and carrying it would overflow buf on the next read.
