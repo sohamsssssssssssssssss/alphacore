@@ -89,9 +89,11 @@ class Scope:
         self.changes, self.intervals = list(symbol_changes), {}
 
     def _key(self, symbol, on):
-        from .identity import FORMATION_START, canonical  # identity imports this module
+        from .identity import FORMATION_START, canonical, untagged  # identity imports this module
 
-        return canonical(symbol, on or FORMATION_START, self.changes)
+        if on is None:
+            return untagged(canonical(symbol, FORMATION_START, self.changes))
+        return canonical(symbol, on, self.changes)
 
     def add(self, symbols, start, end):
         for symbol in symbols:

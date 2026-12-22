@@ -29,6 +29,7 @@ from .aborts import PitAbort, PitError, Problem, Reason
 from .bhavcopy import SERIES, parse_bhavcopy, select_rows, valid_observation
 from .inputs import Cessation
 from .sessions import build_sessions, check_coverage
+from .views import passes_raw_checks
 
 FROZEN_AS_OF = date(2026, 11, 14)
 
@@ -114,8 +115,17 @@ class SymbolIndex:
                     days.append(day)
                     answers.append(found)
 
+    def displaced(self, symbol, on):
+        """Did `symbol` have a holder of its own on `on` that another security has replaced since?"""
+        key = idn.canonical(symbol, on, self.changes)
+        days, _ = self.by_key.get(key, ((), ()))
+        return "~" in key and bisect_right(days, on) > 0
+
     def __call__(self, symbol, on):
-        days, answers = self.by_key.get(idn.canonical(symbol, on, self.changes), ((), ()))
+        key = idn.canonical(symbol, on, self.changes)
+        if "~" in key and not self.displaced(symbol, on):
+            key = idn.untagged(key)  # no holder of that date: a later name of the security
+        days, answers = self.by_key.get(key, ((), ()))
         i = bisect_right(days, on)
         if not i:
             return None
@@ -149,6 +159,7 @@ class Loaded:
     scheme_rows_to_cessation: list
     face_values: list       # A5 §9: each derived face value, or why there is none
     ignored_no_amount: list  # A5 §10
+    unmatched: dict         # arm -> {rank date: {raw key}}: listed names no security was found for
 
     def symbol(self, security, on=None):
         seen = self.symbols.get(security, {})
@@ -232,6 +243,8 @@ def _load(root, universe_path, window):
             raise _abort(Reason.SCHEMA, f"bhavcopy file name {path}") from exc
         if not window.start <= day <= window.end:
             continue
+        if day in by_day or day in weekend_rows:  # A2 §2: a second file is a second row for every name
+            raise _abort(Reason.DUPLICATE_ROW, f"two bhavcopy files for {day}: {path}")
         parsed = parse_bhavcopy(archive.read(path), day)
         kept = [r for r in parsed if r.symbol in wanted or r.isin in linked]
         (weekend_rows if day.weekday() >= 5 else by_day)[day] = kept
@@ -290,7 +303,9 @@ def _load(root, universe_path, window):
         security = resolve(record.symbol, record.ex_date or window.start, "typed action")
         if security is not None:
             actions.setdefault(security, []).append(record)
-            for d in {record.ex_date, record.revises} - {None}:
+            # an unevidenced revision must not remove the old record unseen (A3 §11)
+            evidenced = record.revises and ac._dated(record) and record.announced < record.revises
+            for d in {record.ex_date, record.revises if evidenced else None} - {None}:
                 typed.setdefault((security, d), []).append(record)
 
     cessations = {}
@@ -397,6 +412,8 @@ def _load(root, universe_path, window):
     members = {"point_in_time": {}, "frozen_list": {}}
     listed = {"point_in_time": {}, "frozen_list": {}}
     not_traded = sorted(s for s in frozen if lookup(s, window.end) is None)
+    raw = raw_rows(by_day, changes)
+    unmatched = {"point_in_time": {}, "frozen_list": {}}
     for ym, rank in rank_dates.items():
         for arm, names, as_of in (("point_in_time", lists[ym].symbols, lists[ym].as_of),
                                   ("frozen_list", frozen, FROZEN_AS_OF)):
@@ -405,9 +422,13 @@ def _load(root, universe_path, window):
                 security = lookup(symbol, min(as_of, window.end) if arm == "frozen_list" else as_of)
                 if security is not None:
                     found[idn.canonical(symbol, as_of, changes)] = security
-                elif arm == "point_in_time":
+                    continue
+                key = idn.canonical(symbol, as_of, changes)
+                unmatched[arm].setdefault(rank, set()).add(key)
+                # a frozen name that never traded is normal; one passing the raw checks is not (A2 scope)
+                if arm == "point_in_time" or (key in raw and passes_raw_checks(raw[key], sessions, rank)):
                     problems.append(Problem(Reason.UNMATCHED_SYMBOL, "unmatched or ambiguous at list date",
-                                            symbol, as_of))
+                                            symbol, as_of if arm == "point_in_time" else rank))
             keep = idn.arm_securities(found.values(), excluded, change_points, chains)
             members[arm][rank] = frozenset(keep)
             listed[arm][rank] = {k: s for k, s in found.items() if s in keep}
@@ -422,8 +443,8 @@ def _load(root, universe_path, window):
     differences = {arm: idn.frozen_differences(frozen_now, set().union(*by_rank.values()))
                    for arm, by_rank in listed.items()}
     out = Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
-                  raw_rows(by_day, changes), listed, symbols, changes, problems, logged, logs, not_traded,
-                  digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount)
+                  raw, listed, symbols, changes, problems, logged, logs, not_traded,
+                  digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount, unmatched)
     out.exclusions = sorted(out.symbol(s) for s in excluded if s in rows)
     return out
 
@@ -437,7 +458,8 @@ def raw_rows(by_day, changes):
             if valid_observation(row):
                 if row.symbol not in key:
                     key[row.symbol] = (idn.canonical(row.symbol, day, changes)
-                                       if row.symbol in changes.by_old else row.symbol)
+                                       if row.symbol in changes.by_old or row.symbol in changes.by_new
+                                       else row.symbol)
                 out.setdefault(key[row.symbol], {}).setdefault(day, row)
     return out
 

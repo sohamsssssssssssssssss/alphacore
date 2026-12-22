@@ -616,10 +616,16 @@ def map_action_rows(rows, security_of, lists, symbol_changes):
     names = {name_key(n) for m in lists for n in m.names}
     unsplit = [name_key(n) for m in lists for n in m.unsplit_names]
     mapped, problems, logged = [], [], []
+    displaced = getattr(security_of, "displaced", lambda symbol, on: False)
     for r in rows:
         security = security_of(r["symbol"], r["ex_date"])
         key = name_key(r["company"])
-        if security is not None:
+        # the export uses later symbols for earlier events: under a taken-over symbol either holder may be meant
+        two = security is not None and displaced(r["symbol"], r["ex_date"])
+        if two and COVERAGE[0] <= r["ex_date"] <= COVERAGE[1] and r["symbol"] in symbols:
+            problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, f"symbol has had two holders: {r['purpose']}",
+                                    r["symbol"], r["ex_date"]))
+        elif security is not None:
             mapped.append({**r, "security": security})
         elif not COVERAGE[0] <= r["ex_date"] <= COVERAGE[1]:
             logged.append(r)  # no price in the window can take its factor

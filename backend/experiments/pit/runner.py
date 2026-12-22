@@ -17,6 +17,7 @@ from pathlib import Path
 from . import actions as ac
 from . import loader, reader, report, simulator
 from .aborts import PitAbort, Problem, Reason, Scope, render_abort_md
+from .identity import untagged
 from .inputs import Config, Market
 from .loader import Window
 from .views import passes_raw_checks
@@ -98,6 +99,14 @@ class Prepared:
                     rows = d.raw.get(key)
                     if rows and passes_raw_checks(rows, d.sessions, rank):
                         scope.add({key, d.symbol(security, rank)}, d.sessions[max(0, i - 252)],
+                                  d.sessions[min(i + 1, len(d.sessions) - 1)])
+        for arm in ARMS:  # a listed name nothing was matched to is in scope on the raw checks alone
+            for rank, keys in d.unmatched[arm].items():
+                i = index[rank]
+                for key in keys:
+                    rows = d.raw.get(key)
+                    if rows and passes_raw_checks(rows, d.sessions, rank):
+                        scope.add({untagged(key)}, d.sessions[max(0, i - 252)],
                                   d.sessions[min(i + 1, len(d.sessions) - 1)])
         for security, spans in held.items():
             for start, end in spans:

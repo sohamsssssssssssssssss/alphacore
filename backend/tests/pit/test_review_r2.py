@@ -38,8 +38,9 @@ def test_a_later_symbol_change_does_not_alter_earlier_membership(tmp_path):
     for n, changes in enumerate(("", LATER_RENAME)):
         root = write_archive(tmp_path / f"a{n}", series=reused_symbol(), changes=changes)
         loaded = loader.load(root, universe_file(tmp_path, NAMES[:55]), window=WINDOW)
-        members.append({arm: by_rank[FIRST_RANK] for arm, by_rank in loaded.members.items()})
-    assert {"INEN00", "INEN59"} <= members[0]["point_in_time"]  # control
+        # point-in-time only: the frozen list holds today's symbols, so after a takeover its names mean other holders
+        members.append(loaded.members["point_in_time"][FIRST_RANK])
+    assert {"INEN00", "INEN59"} <= members[0]  # control
     assert members[1] == members[0]
 
 

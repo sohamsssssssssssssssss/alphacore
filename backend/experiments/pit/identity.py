@@ -51,20 +51,31 @@ class SymbolChanges(list):
 
     def __init__(self, changes=()):
         super().__init__(changes)
-        self.by_old = {}
+        self.by_old, self.by_new = {}, {}
         for c in self:
             self.by_old.setdefault(c.old, []).append(c)
+            self.by_new.setdefault(c.new, []).append(c)
 
 
 def canonical(symbol, on, changes):
-    """Latest symbol of the security that traded as `symbol` on `on`."""
+    """
+    Latest symbol of the security that traded as `symbol` on `on`; `SYMBOL~date` if another security takes
+    that symbol over on that later date, so a later change never merges two holders (protocol §2).
+    """
     while True:
         pool = changes.by_old.get(symbol, ()) if isinstance(changes, SymbolChanges) else changes
         later = [c for c in pool if c.old == symbol and c.effective > on]
         if not later:
-            return symbol
+            into = changes.by_new.get(symbol, ()) if isinstance(changes, SymbolChanges) else changes
+            taken = [c.effective for c in into if c.new == symbol and c.effective > on]
+            return f"{symbol}~{min(taken)}" if taken else symbol
         first = min(later, key=lambda c: c.effective)
         symbol, on = first.new, first.effective
+
+
+def untagged(key):
+    """The symbol of a canonical key, whichever holder of it was meant."""
+    return key.split("~")[0]
 
 
 def build_chains(observations, changes, links):
@@ -99,9 +110,10 @@ def build_chains(observations, changes, links):
         successors.setdefault(k.old, set()).add(k.new)
     for isin, others in successors.items():
         if len(others) > 1:
-            symbol, day = name_of.get(isin, (isin, None))
+            symbol = name_of.get(isin, (isin, None))[0]
+            # undated: the chain shapes every date of this security's history
             problems.append(Problem(Reason.MULTIPLE_SUCCESSORS, f"{isin} has two successors: {sorted(others)}",
-                                    symbol, day))
+                                    symbol))
     for k in sorted(continuing, key=lambda k: k.effective):
         if (k.old, k.new) not in merged:
             parent[find(k.new)] = find(k.old)
@@ -118,7 +130,8 @@ def build_chains(observations, changes, links):
 
 
 def excluded_securities(observations, chains, changes, names):
-    targets = {canonical(n, FORMATION_START, changes) for n in names}
+    # the names are today's symbols: they mean the latest holder
+    targets = {untagged(canonical(n, FORMATION_START, changes)) for n in names}
     return {chains.security_of[isin] for day, symbol, isin in observations
             if canonical(symbol, day, changes) in targets}
 
@@ -134,8 +147,10 @@ def security_for(symbol, on, observations, chains, changes):
     before `on`. None if unmatched or if two securities qualify.
     """
     key = canonical(symbol, on, changes)
-    hits = [(day, chains.security_of[isin]) for day, s, isin in observations
-            if day <= on and canonical(s, day, changes) == key]
+    seen = [(day, canonical(s, day, changes), isin) for day, s, isin in observations if day <= on]
+    if not any(k == key for _, k, _ in seen):
+        key = untagged(key)  # no holder of that date: a later name of the security
+    hits = [(day, chains.security_of[isin]) for day, k, isin in seen if k == key]
     if not hits:
         return None
     latest = max(day for day, _ in hits)
