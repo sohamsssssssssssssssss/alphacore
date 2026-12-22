@@ -306,8 +306,19 @@ def test_the_walk_sees_a_reduction_resumed_before_the_terminal_mark():
     assert Reason.MISSING_TERMS in {p.reason for p in simulator.walk(simulator.Data(m), FREE).problems}
 
 
-def test_a_reduction_after_the_mark_counts_for_a_name_dark_at_the_mark():
+def test_a_reduction_after_the_mark_is_left_to_the_first_close_after_it():
     price = lambda i: None if T - 3 <= i < T + 3 or T + 3 < i < T + 12 else 100 if i <= T + 3 else 112.5  # noqa: E731
     m = build(price, cessations=[note(T - 3), replace(cash_reduction(), effective=S[T + 3], ratio=0.8,
                                                      cash_date=S[T + 5], share_date=S[T + 6])])
-    assert run(m).returns[-1] == pytest.approx(-0.1 * 0.995 / 6, rel=1e-2)  # 0.8 x 100 + 10 = 90
+    flat_equity(run(m))  # the first close after the mark, 100, is still the old share's
+
+
+def test_a_reduction_long_before_the_purchase_is_not_applied_at_the_mark():
+    old = 40  # before the first purchase, its signal year and its ADV window
+    price = lambda i: (100 if i <= old else None if i < old + 8 or T - 3 <= i < T + 3 else 112.5)  # noqa: E731
+    m = build(price, cessations=[note(T - 3), replace(cash_reduction(), effective=S[old], ratio=0.8,
+                                                     cash_date=S[old + 5], share_date=S[old + 6])])
+    result = run(m)
+    assert "AAA" in result.rebalances[-1].holdings
+    flat_equity(result)  # valued at the later close of 112.5, not at 0.8 x 100 + 10
+
