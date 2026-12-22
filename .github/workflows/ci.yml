@@ -288,7 +288,7 @@ jobs:
 
       - name: Install and build
         run: |
-          cd frontend
+          cd archive/frontend
           npm ci
           npm run build
 
@@ -304,7 +304,7 @@ jobs:
         run: docker build ./backend -t alphacore-backend
 
       - name: Build frontend image
-        run: docker build ./frontend -t alphacore-frontend
+        run: docker build ./archive/frontend -t alphacore-frontend
 
       - name: Docker build status
         run: echo "All Docker images built successfully"

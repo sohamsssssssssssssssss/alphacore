@@ -29,7 +29,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    build: ./frontend
+    build: ./archive/frontend
     ports:
       - "3000:80"
     depends_on:
@@ -41,7 +41,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./archive/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
     restart: unless-stopped
 
   grafana:
@@ -53,8 +53,8 @@ services:
       GF_USERS_ALLOW_SIGN_UP: false
     volumes:
       - grafana_data:/var/lib/grafana
-      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
-      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+      - ./archive/monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./archive/monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
     depends_on:
       - prometheus
     restart: unless-stopped
