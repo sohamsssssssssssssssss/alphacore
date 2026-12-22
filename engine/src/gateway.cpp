@@ -8,6 +8,7 @@
 #include <string>
 #include <thread>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #ifdef __linux__
@@ -20,8 +21,10 @@
 #include <unistd.h>
 #endif
 
-Gateway::Gateway(MatchingEngine& engine, std::uint16_t port, std::int64_t units_per_currency)
-    : engine_(engine), port_(port), units_per_currency_(units_per_currency), running_(false), thread_() {}
+Gateway::Gateway(MatchingEngine& engine, std::uint16_t port, std::int64_t units_per_currency,
+                 bool cancel_on_disconnect)
+    : engine_(engine), port_(port), units_per_currency_(units_per_currency),
+      cancel_on_disconnect_(cancel_on_disconnect), running_(false), thread_() {}
 
 Gateway::~Gateway() {
     stop();
@@ -532,7 +535,41 @@ void Gateway::run() {
         refuse(oid, request, error);
     };
 
-    while (running_.load(std::memory_order_acquire)) {
+    // Orders of closed connections still to be cancelled. They wait here while the engine cannot take a
+    // command; queueing behind the order's New, on its symbol's worker, means it cannot come to rest afterwards.
+    struct Orphan {
+        int fd;
+        std::uint64_t session;
+        std::uint64_t oid;
+    };
+    std::deque<Orphan> orphans;
+    auto orphan = [&](const ConnState& conn) {
+        if (!cancel_on_disconnect_) {
+            return;
+        }
+        std::unordered_set<std::uint64_t> seen;  // an order has one name per replace
+        for (const auto& [name, oid] : conn.names) {
+            if (order_meta.count(oid) != 0 && seen.insert(oid).second) {
+                orphans.push_back({conn.fd, conn.session, oid});
+            }
+        }
+    };
+    // A batch at a time, so that events are read between batches. The reply is handled like any cancel's.
+    auto cancel_orphans = [&] {
+        for (int i = 0; i < 4096 && !orphans.empty(); ++i) {
+            const Orphan& next = orphans.front();
+            const auto meta = order_meta.find(next.oid);
+            if (meta != order_meta.end()) {  // else it has closed meanwhile
+                if (!engine_.cancel(next.oid, meta->second.symbol_id, source)) {
+                    return false;
+                }
+                requests[next.oid].push_back({next.fd, next.session, "", "", meta->second.side, false});
+            }
+            orphans.pop_front();
+        }
+        return true;
+    };
+    auto drain_events = [&] {
         drain_rejects();
         Event event;
         while (engine_.pop_event(event)) {
@@ -542,8 +579,13 @@ void Gateway::run() {
                 on_report(std::get<Report>(event));
             }
         }
+    };
 
-        const int n = epoll_wait(epoll_fd, events.data(), static_cast<int>(events.size()), 20);
+    while (running_.load(std::memory_order_acquire)) {
+        drain_events();
+        const bool more = cancel_orphans() && !orphans.empty();  // else wait, as after a refusal
+
+        const int n = epoll_wait(epoll_fd, events.data(), static_cast<int>(events.size()), more ? 0 : 20);
         if (n < 0) {
             if (errno == EINTR) {
                 continue;
@@ -632,10 +674,23 @@ void Gateway::run() {
             }
 
             if (close_conn) {
+                orphan(cit->second);
                 epoll_ctl(epoll_fd, EPOLL_CTL_DEL, fd, nullptr);
                 ::close(fd);
                 conns.erase(fd);
             }
+        }
+    }
+
+    // Stopping closes every connection too. Give up after a while if the engine is not taking commands.
+    for (const auto& kv : conns) {
+        orphan(kv.second);
+    }
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+    while (!orphans.empty() && std::chrono::steady_clock::now() < deadline) {
+        drain_events();
+        if (!cancel_orphans()) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
     }
 

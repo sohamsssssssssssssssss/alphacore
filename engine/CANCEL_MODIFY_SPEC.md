@@ -111,7 +111,14 @@ A cancel or modify may name any id; the owner tag decides whether it may act.
   bounds the list. To go on replacing, cancel and send a new order (it gets a new issued id).
 - After a `35=G` is sent, later requests may use either its `11` or an earlier one as `41`; fills carry the
   old ClOrdID until the replace is acknowledged.
-- Orders left resting by a disconnected client **cannot be cancelled by anyone**; they can still trade.
+- **Cancel on disconnect** (constructor argument, on by default). When a connection closes for any reason (end of
+  stream, socket error, slow-client drop, `stop()`), its resting orders are cancelled with ordinary `Cancel`
+  commands, so a sequencer sees nothing different from a client's `35=F`; the gateway journals neither. A `New`
+  still queued is ahead of its cancel on the same worker, so it cannot stay resting; like any resting order it can
+  trade until the cancel is applied, and it is not told. Cancels the engine cannot take yet (queue full, engine
+  stopped) are kept and retried. `stop()` retries for up to 2 seconds, then gives up on what is left.
+  Orders of other connections are not touched.
+- With it off, orders left resting by a disconnected client **cannot be cancelled by anyone**; they can still trade.
 - Replies a slow client has not read are queued, up to 16 MiB per connection; past that it is disconnected.
 - Gateway order ids come from the engine's counter and are **issued ids** (section 8): no caller's order can
   sit under one, so a client cannot act on, or be told of fills for, an order it did not send.
