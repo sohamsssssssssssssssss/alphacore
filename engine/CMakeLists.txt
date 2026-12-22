@@ -187,3 +187,13 @@ endif()
 enable_testing()
 add_test(NAME split_brain_counterexample COMMAND split_brain_counterexample)
 add_test(NAME fencing_test COMMAND fencing_test)
+
+# ── NASDAQ ITCH 5.0 (engine/ITCH50.md) ───────────────────────────────
+add_executable(itch50_test tests/itch50_test.cpp)
+add_executable(itch50_fuzz_test tests/itch50_fuzz_test.cpp)
+add_executable(itch50_check src/itch50/itch50_check.cpp)
+foreach(target itch50_test itch50_fuzz_test itch50_check)
+    target_compile_features(${target} PRIVATE cxx_std_20)
+    target_include_directories(${target} PRIVATE src/)
+endforeach()
+target_compile_options(itch50_check PRIVATE -O3)
