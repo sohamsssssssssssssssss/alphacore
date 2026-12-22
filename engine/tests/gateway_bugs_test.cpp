@@ -287,11 +287,38 @@ bool reject_goes_to_its_submitter(std::uint16_t port) {
     return expect(a.report(), {"11=A1", "32=9", "39=2"}) && expect(b.report(), {"11=B2", "32=9", "39=2"});
 }
 
+// More worker-side rejects in one write than the engine queues: the gateway must keep up and drop none.
+bool reject_flood(std::uint16_t port) {
+    Client c(port);
+    c.order("KEEP", "1", "1", "100", "AAA");
+    std::string flood;
+    for (int i = 0; i < 150'000; ++i) {
+        for (const std::string& f : {std::string("35=D"), "11=F" + std::to_string(i), std::string("54=1"),
+                                     std::string("38=1"), std::string("44=100"), std::string("55=BBB"),
+                                     std::string("10=000")}) {
+            flood += f;
+            flood += '\x01';
+        }
+    }
+    for (std::size_t off = 0; off < flood.size();) {
+        const ssize_t n = ::send(c.fd, flood.data() + off, flood.size() - off, MSG_NOSIGNAL);
+        if (n <= 0) {
+            return false;
+        }
+        off += static_cast<std::size_t>(n);
+    }
+    while (!c.report(2000).empty()) {  // until the gateway has gone quiet
+        c.buf.clear();
+    }
+    return true;
+}
+
 struct Case {
     std::string name;
     std::function<bool(std::uint16_t)> run;
     std::function<std::unique_ptr<MatchingEngine>()> make = plain_engine;
     std::function<void(MatchingEngine&, std::uint16_t)> seed = [](MatchingEngine&, std::uint16_t) {};
+    std::function<bool(MatchingEngine&)> verify = [](MatchingEngine&) { return true; };  // in the server, at the end
 };
 
 std::vector<Case> cases() {
@@ -314,6 +341,13 @@ std::vector<Case> cases() {
         {"restart_same_object", [](std::uint16_t) { return true; }, plain_engine, restart_same_object},
         {"reject_goes_to_its_submitter", reject_goes_to_its_submitter,
          [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); }},
+        {"reject_flood", reject_flood,
+         [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); },
+         [](MatchingEngine&, std::uint16_t) {},
+         [](MatchingEngine& e) {
+             std::cout << "  rejects dropped before the gateway read them: " << e.rejects_dropped() << std::endl;
+             return e.rejects_dropped() == 0;
+         }},
         {"reject_book_limit", reject_book_limit,
          [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); }},
     };
@@ -365,6 +399,9 @@ bool run_case(const Case& test, std::uint16_t port) {
             (void)!::read(stop_pipe[0], &byte, 1);  // EOF when the parent is done
             gateway.stop();
             engine->stop();
+            if (!test.verify(*engine)) {
+                std::exit(1);
+            }
         }
         std::exit(0);
     }

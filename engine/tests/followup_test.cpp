@@ -1,9 +1,13 @@
 // Follow-up regressions for the engine and journal. Each case runs in a forked child under alarm(), so a
 // hang or crash fails that case only. Usage: followup_test [case-name-prefix]
+#include <arpa/inet.h>
+#include <netinet/in.h>
 #include <sys/resource.h>
+#include <sys/socket.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include <atomic>
 #include <csignal>
 #include <cstdio>
 #include <fstream>
@@ -257,6 +261,121 @@ bool slow_consumer_causes_no_rejects() {
     return true;
 }
 
+std::string slurp(const std::string& path) {
+    std::ifstream in(path, std::ios::binary);
+    return {std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
+}
+
+// A length that runs past the end of the file looks like a torn tail, but may be damage with good records
+// behind it. Whatever is cut from the journal must still exist somewhere.
+bool journal_trim_keeps_the_cut_bytes() {
+    const std::string path = temp_journal("aside");
+    const std::string good("\0\0\0\2ok", 6);
+    const std::string cut = std::string("\0\0\x03\xe8half", 8) + good + good;  // claims 1000 bytes
+    std::ofstream(path, std::ios::binary) << good + cut;
+    const std::string aside = path + ".tail-" + std::to_string(good.size());
+    std::remove(aside.c_str());
+    LeaderLease lease(0);
+    lease.promote();
+    ReplicationLog log(path, lease);
+    CHECK(append(log, 3, 'n'));
+    CHECK(slurp(aside) == cut);
+    CHECK(slurp(path) == good + std::string("\0\0\0\3nnn", 7));
+    std::remove(path.c_str());
+    std::remove(aside.c_str());
+    return true;
+}
+
+// An append that waits behind a blocked send must not be journaled if the lease lapses while it waits.
+bool journal_nothing_after_the_lease_lapses() {
+    const int server = ::socket(AF_INET, SOCK_STREAM, 0);
+    sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    ::inet_pton(AF_INET, "127.0.0.1", &addr.sin_addr);
+    socklen_t len = sizeof(addr);
+    CHECK(::bind(server, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) == 0 && ::listen(server, 1) == 0);
+    CHECK(::getsockname(server, reinterpret_cast<sockaddr*>(&addr), &len) == 0);
+    const std::string path = temp_journal("lapse");
+    LeaderLease lease(0);
+    lease.promote();
+    ReplicationLog log(path, lease);
+    CHECK(log.connect_to_backup("127.0.0.1", ntohs(addr.sin_port)));
+    const int conn = ::accept(server, nullptr, nullptr);  // never read from
+    std::thread filler([&log] {
+        for (int i = 0; i < 64; ++i) append(log, 1 << 20, 'b');
+    });
+    ::usleep(500'000);  // the filler is now blocked in send()
+    std::atomic<int> late{-1};
+    std::thread waiter([&] { late = append(log, 7, 'M'); });
+    ::usleep(200'000);
+    lease.accept(lease.epoch() + 1);
+    ::close(conn);
+    ::close(server);
+    waiter.join();
+    filler.join();
+    CHECK(late == 0);
+    CHECK(slurp(path).find("MMMMMMM") == std::string::npos);
+    std::remove(path.c_str());
+    return true;
+}
+
+// stop() drains the input queue, so route() has to refuse once it has begun or it may never finish.
+bool stop_returns_while_producers_keep_submitting() {
+    auto e = std::make_unique<MatchingEngine>(2, 1, 1000, 1, 0, 1);
+    e->start();
+    std::atomic<bool> quit{false};
+    std::atomic<std::uint64_t> id{1};
+    std::vector<std::thread> threads;
+    for (int p = 0; p < 3; ++p) {
+        threads.emplace_back([&] {
+            while (!quit) {
+                const std::uint64_t i = id++;
+                e->route(Order(i, 100, 1, Side::BID, static_cast<std::uint32_t>(i % 12)));  // most hit the book cap
+            }
+        });
+    }
+    threads.emplace_back([&] {
+        Reject r{};
+        Trade t{};
+        while (!quit) {
+            e->pop_reject(r);
+            e->pop_trade(t);
+        }
+    });
+    ::usleep(300'000);
+    ::alarm(20);
+    e->stop();
+    quit = true;
+    for (auto& thread : threads) thread.join();
+    return true;
+}
+
+// A consumer still working through the trade queue is making progress, even while the overflow waits.
+bool no_queue_full_while_the_consumer_is_popping() {
+    auto e = std::make_unique<MatchingEngine>(1, 1, 1000, 1);
+    std::uint64_t id = fill_and_stop(*e);
+    e->start();
+    std::atomic<bool> quit{false};
+    std::thread consumer([&] {
+        Trade t;
+        while (!quit) {
+            e->pop_trade(t);
+            std::this_thread::sleep_for(std::chrono::microseconds(20));
+        }
+    });
+    e->route(Order(id++, 100, 1, Side::ASK, 2));
+    e->route(Order(id++, 100, 1, Side::BID, 2));
+    int refused = 0;
+    const auto end = std::chrono::steady_clock::now() + std::chrono::seconds(3);
+    while (refused == 0 && std::chrono::steady_clock::now() < end) {
+        refused += !e->route(Order(id++, 50, 1, Side::BID, 3));
+    }
+    quit = true;
+    consumer.join();
+    CHECK(refused == 0);
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*run)();
@@ -274,6 +393,10 @@ const std::vector<Case> kCases = {
     {"producer_is_not_blocked_after_restart", producer_is_not_blocked_after_restart},
     {"producer_is_not_blocked_by_a_stopped_engine", producer_is_not_blocked_by_a_stopped_engine},
     {"slow_consumer_causes_no_rejects", slow_consumer_causes_no_rejects},
+    {"journal_trim_keeps_the_cut_bytes", journal_trim_keeps_the_cut_bytes},
+    {"journal_nothing_after_the_lease_lapses", journal_nothing_after_the_lease_lapses},
+    {"stop_returns_while_producers_keep_submitting", stop_returns_while_producers_keep_submitting},
+    {"no_queue_full_while_the_consumer_is_popping", no_queue_full_while_the_consumer_is_popping},
 };
 
 }  // namespace
