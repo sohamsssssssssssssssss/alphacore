@@ -68,7 +68,7 @@ Values are rounded to two decimals; full precision is in the linked JSON.
 <!-- END generated:headline -->
 The basket Sharpe is not comparable to the
 long/short experiments. See the [complete v2 table with both conventions, deployed fractions and limitations](research/v2/SUMMARY.md).
-Since that headline was generated:
+Also on record:
 
 - A units error in the impact-cost model was corrected post hoc. The momentum result stays a candidate:
   IR 1.00, interval [0.52, 1.57] ([erratum 1 result](research/momentum/ERRATUM_1_RESULT.md)). The survivorship
