@@ -270,6 +270,23 @@ bool decimal_price(std::uint16_t port, const std::string& px) {
     return expect(c.report(), {"11=BUY", "31=100", "39=2"}) && expect(c.report(), {"11=SELL", "39=2"});
 }
 
+// End to end: a worker-side reject reaches only the client that sent the order, and both carry on trading.
+bool reject_goes_to_its_submitter(std::uint16_t port) {
+    Client a(port);
+    a.order("A1", "1", "10", "100", "AAA");
+    a.order("A2", "2", "1", "100", "AAA");  // its fill shows A1 has been routed
+    if (!expect(a.report(), {"11=A1", "39=1"}) || !expect(a.report(), {"11=A2", "39=2"})) {
+        return false;
+    }
+    Client b(port);
+    b.order("B1", "1", "5", "100", "BBB");  // the one book the engine allows is taken
+    if (!expect(b.report(), {"11=B1", "58=book limit", "39=8"})) {
+        return false;
+    }
+    b.order("B2", "2", "9", "100", "AAA");
+    return expect(a.report(), {"11=A1", "32=9", "39=2"}) && expect(b.report(), {"11=B2", "32=9", "39=2"});
+}
+
 struct Case {
     std::string name;
     std::function<bool(std::uint16_t)> run;
@@ -295,6 +312,8 @@ std::vector<Case> cases() {
              }
          }},
         {"restart_same_object", [](std::uint16_t) { return true; }, plain_engine, restart_same_object},
+        {"reject_goes_to_its_submitter", reject_goes_to_its_submitter,
+         [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); }},
         {"reject_book_limit", reject_book_limit,
          [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); }},
     };
