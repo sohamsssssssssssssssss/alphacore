@@ -63,11 +63,15 @@ public:
 
     bool replay_file(const std::string& path, std::size_t chunk_size = (1u << 20));
     std::size_t replay_file_count(const std::string& path, std::size_t chunk_size = (1u << 20));
+    // Adds the engine refused outright during the last replay. Rejects found on a worker thread are not
+    // included: see MatchingEngine::pop_reject().
+    std::size_t rejected() const { return rejected_; }
 
 private:
     class EngineHandler;
 
     MatchingEngine& engine_;
+    std::size_t rejected_{0};
 };
 
 }  // namespace itch

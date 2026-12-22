@@ -22,6 +22,7 @@ struct Order {
     std::int64_t price;
     std::uint32_t qty;
     Side side;
+    std::uint32_t source{0};  // submitter tag echoed back on a reject (MatchingEngine::new_source)
     std::uint64_t timestamp_ns;
 
     Order* prev;

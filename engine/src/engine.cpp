@@ -31,13 +31,13 @@ WorkerThread::WorkerThread(std::int64_t min_price,
                            std::int64_t max_price,
                            std::int64_t tick_size,
                            MpscQueue<Trade, (1u << 20)>* out,
-                           std::atomic<std::uint64_t>* rejected,
+                           RejectLog* rejects,
                            TradeOverflow* overflow,
                            std::int64_t price_band_center,
                            std::int64_t price_band_half_width,
                            std::size_t max_books)
     : running_(false), thread_(), in_queue_(), min_price_(min_price), max_price_(max_price), tick_size_(tick_size),
-      max_books_(max_books), pool_(), out_trades_(out), rejected_(rejected), overflow_(overflow)
+      max_books_(max_books), pool_(), out_trades_(out), rejects_(rejects), overflow_(overflow)
 #ifdef ALPHACORE_FAULT_INJECT
       , price_band_center_(price_band_center), price_band_half_width_(price_band_half_width)
 #endif
@@ -165,13 +165,13 @@ void WorkerThread::run() {
 void WorkerThread::handle_order(const Order& incoming) {
     // A second live order with the same id would make remove() unlink the wrong one.
     if (order_index_.find(incoming.order_id) != nullptr) {
-        rejected_->fetch_add(1, std::memory_order_relaxed);
+        rejects_->queue(incoming, RejectReason::DuplicateOrderId);
         return;
     }
 
     Book* book = find_or_create_book(incoming.symbol_id);
     if (book == nullptr) {
-        rejected_->fetch_add(1, std::memory_order_relaxed);
+        rejects_->queue(incoming, RejectReason::BookLimit);
         return;
     }
     place_order(*book, incoming);
@@ -207,9 +207,8 @@ WorkerThread::Book* WorkerThread::find_or_create_book(std::uint32_t symbol_id) {
 
 void WorkerThread::place_order(Book& book, const Order& incoming) {
 #ifdef ALPHACORE_FAULT_INJECT
-    // Run real safety checks. If any check fails, the order is silently dropped
-    // (in a real system this would send a rejection message to the client).
     if (!check_order_safety(book, incoming)) {
+        rejects_->queue(incoming, RejectReason::SafetyCheck);
         return;
     }
 #endif
@@ -217,7 +216,9 @@ void WorkerThread::place_order(Book& book, const Order& incoming) {
     Order* live = pool_.acquire(incoming.order_id, incoming.price, incoming.qty, incoming.side,
                                 incoming.symbol_id, incoming.timestamp_ns,
                                 incoming.session_id, incoming.account_id);
+    // Before any matching, so a rejected order never trades.
     if (live == nullptr) {
+        rejects_->queue(incoming, RejectReason::OrderPoolFull);
         return;
     }
 
@@ -334,7 +335,7 @@ MatchingEngine::MatchingEngine(std::size_t num_threads,
     const std::size_t threads = (num_threads == 0) ? 1 : num_threads;
     workers_.reserve(threads);
     for (std::size_t i = 0; i < threads; ++i) {
-        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &trades_out_, &rejected_, &overflow_, 500,
+        workers_.push_back(std::make_unique<WorkerThread>(min_price, max_price, tick_size, &trades_out_, &rejects_, &overflow_, 500,
                                                           price_band_, max_books_per_worker));
     }
 }
@@ -372,11 +373,31 @@ std::size_t MatchingEngine::route_worker(std::uint32_t symbol_id) const {
     return static_cast<std::size_t>(std::hash<std::uint32_t>{}(symbol_id) % workers_.size());
 }
 
-bool MatchingEngine::route(const Order& order) {
-    // Checked here because a bad price would otherwise throw on the worker thread.
-    if (order.price < min_price_ || order.price >= max_price_ || (order.price - min_price_) % tick_size_ != 0) {
-        rejected_.fetch_add(1, std::memory_order_relaxed);
+std::uint64_t MatchingEngine::rejected_orders() const {
+    std::uint64_t total = 0;
+    for (std::size_t i = 0; i < static_cast<std::size_t>(RejectReason::Count); ++i) {
+        total += rejects_.counted(static_cast<RejectReason>(i));
+    }
+    return total;
+}
+
+bool MatchingEngine::route(const Order& order, RejectReason* why) {
+    const auto reject = [&](RejectReason reason) {
+        rejects_.count(reason);
+        if (why != nullptr) {
+            *why = reason;
+        }
         return false;
+    };
+    // Checked here because a bad price would otherwise throw on the worker thread.
+    if (order.price < min_price_ || order.price >= max_price_) {
+        return reject(RejectReason::PriceOutOfRange);
+    }
+    if ((order.price - min_price_) % tick_size_ != 0) {
+        return reject(RejectReason::PriceOffTick);
+    }
+    if (order.qty == 0) {
+        return reject(RejectReason::ZeroQty);
     }
     const std::size_t idx = route_worker(order.symbol_id);
     while (!workers_[idx]->enqueue(order)) {

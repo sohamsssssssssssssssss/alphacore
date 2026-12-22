@@ -28,6 +28,8 @@ public:
         return static_cast<int>(replayer_.replay_file_count(filepath_));
     }
 
+    std::size_t rejected() const { return replayer_.rejected(); }
+
 private:
     std::string filepath_;
     itch::ItchReplayer replayer_;
@@ -61,6 +63,11 @@ PYBIND11_MODULE(alphacore_cpp, m) {
         .def_readwrite("qty", &Trade::qty)
         .def_readwrite("timestamp_ns", &Trade::timestamp_ns);
 
+    py::class_<Reject>(m, "Reject")
+        .def_readonly("order_id", &Reject::order_id)
+        .def_readonly("symbol_id", &Reject::symbol_id)
+        .def_property_readonly("reason", [](const Reject& r) { return to_string(r.reason); });
+
     py::class_<MatchingEngine>(m, "MatchingEngine")
         .def(py::init<std::size_t>(), py::arg("num_threads"))
         .def("start", &MatchingEngine::start)
@@ -72,8 +79,29 @@ PYBIND11_MODULE(alphacore_cpp, m) {
             if (o.price <= 0) {
                 throw std::runtime_error("price must be > 0");
             }
-            eng.route(o);
+            // None: queued. Otherwise the reason it was refused; worker-side rejects arrive via pop_reject().
+            RejectReason why{};
+            return eng.route(o, &why) ? py::object(py::none()) : py::object(py::str(to_string(why)));
         }, py::arg("order"))
+        .def_property_readonly("rejected_orders", &MatchingEngine::rejected_orders)
+        .def_property_readonly("rejects_dropped", &MatchingEngine::rejects_dropped)
+        .def("reject_counts", [](const MatchingEngine& eng) {
+            py::dict counts;
+            for (std::size_t i = 0; i < static_cast<std::size_t>(RejectReason::Count); ++i) {
+                const auto reason = static_cast<RejectReason>(i);
+                if (const auto n = eng.reject_count(reason)) {
+                    counts[to_string(reason)] = n;
+                }
+            }
+            return counts;
+        })
+        .def("pop_reject", [](MatchingEngine& eng) -> py::object {
+            Reject r{};
+            if (eng.pop_reject(r)) {
+                return py::cast(r);
+            }
+            return py::none();
+        })
         .def("pop_trade", [](MatchingEngine& eng) -> py::object {
             Trade t{};
             if (eng.pop_trade(t)) {
@@ -85,7 +113,8 @@ PYBIND11_MODULE(alphacore_cpp, m) {
     py::class_<PyItchReplayer>(m, "ItchReplayer")
         .def(py::init<std::string, MatchingEngine&>(), py::arg("filepath"), py::arg("engine"),
              py::keep_alive<1, 3>())  // the replayer holds a reference to the engine
-        .def("replay", &PyItchReplayer::replay);
+        .def("replay", &PyItchReplayer::replay)
+        .def_property_readonly("rejected", &PyItchReplayer::rejected);
 
     py::class_<FlatPriceMap>(m, "FlatPriceMap")
         .def(py::init<std::int64_t, std::int64_t, std::int64_t>(),

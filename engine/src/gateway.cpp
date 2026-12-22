@@ -165,6 +165,16 @@ std::string build_exec_report(const std::string& cl_ord_id, Side side, std::uint
     return fix;
 }
 
+std::string build_reject(const std::string& cl_ord_id, Side side, const char* reason) {
+    std::string fix = "35=8\x01";
+    fix += "11=" + cl_ord_id + "\x01";
+    fix += "54=";
+    fix += (side == Side::BID ? "1\x01" : "2\x01");
+    fix += std::string("58=") + reason + "\x01";
+    fix += "39=8\x01";  // last, like the other reports
+    return fix;
+}
+
 }  // namespace
 
 void Gateway::run() {
@@ -174,6 +184,7 @@ void Gateway::run() {
     std::unordered_map<std::uint64_t, OrderMeta> order_meta;
     std::uint64_t next_order_id = 1;
     std::uint64_t next_session = 1;
+    const std::uint32_t source = engine_.new_source();
 
     server_fd = ::socket(AF_INET, SOCK_STREAM, 0);
     if (server_fd < 0) {
@@ -220,7 +231,29 @@ void Gateway::run() {
 
     std::vector<epoll_event> events(128);
 
+    // Nothing is sent once the submitting connection has gone, even if its descriptor was reused.
+    auto send_to = [&](const OrderMeta& meta, const std::string& msg) {
+        const auto conn = conns.find(meta.fd);
+        if (conn != conns.end() && conn->second.session == meta.session) {
+            (void)::send(meta.fd, msg.data(), msg.size(), 0);
+        }
+    };
+    auto send_reject = [&](std::uint64_t oid, RejectReason reason) {
+        const auto it = order_meta.find(oid);
+        if (it != order_meta.end()) {
+            send_to(it->second, build_reject(it->second.cl_ord_id, it->second.side, to_string(reason)));
+            order_meta.erase(it);
+        }
+    };
+
     while (running_.load(std::memory_order_acquire)) {
+        Reject rejected{};
+        while (engine_.pop_reject(rejected)) {
+            if (rejected.source == source) {
+                send_reject(rejected.order_id, rejected.reason);
+            }
+        }
+
         Trade tr{};
         while (engine_.pop_trade(tr)) {
             auto send_fill = [&](std::uint64_t oid) {
@@ -232,10 +265,7 @@ void Gateway::run() {
                 const bool filled = it->second.leaves_qty == 0;
                 const std::string msg =
                     build_exec_report(it->second.cl_ord_id, it->second.side, tr.qty, tr.price, filled);
-                const auto conn = conns.find(it->second.fd);
-                if (conn != conns.end() && conn->second.session == it->second.session) {
-                    (void)::send(it->second.fd, msg.data(), msg.size(), 0);
-                }
+                send_to(it->second, msg);
                 if (filled) {
                     order_meta.erase(it);
                 }
@@ -327,7 +357,12 @@ void Gateway::run() {
 
                 const std::uint64_t oid = next_order_id++;
                 order_meta.emplace(oid, OrderMeta{fd, cit->second.session, cl_ord_id, side, qty});
-                engine_.route(Order(oid, price, qty, side, symbol_id));
+                Order order(oid, price, qty, side, symbol_id);
+                order.source = source;
+                RejectReason why{};
+                if (!engine_.route(order, &why)) {
+                    send_reject(oid, why);
+                }
             }
 
             if (close_conn) {

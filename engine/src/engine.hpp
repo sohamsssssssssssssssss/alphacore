@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <atomic>
 #include <cstdint>
 #include <deque>
@@ -21,6 +22,76 @@ struct Trade {
     std::int64_t price;
     std::uint32_t qty;
     std::uint64_t timestamp_ns;
+};
+
+enum class RejectReason : std::uint8_t {
+    PriceOutOfRange,
+    PriceOffTick,
+    ZeroQty,
+    DuplicateOrderId,
+    BookLimit,
+    OrderPoolFull,
+    SafetyCheck,
+    Count,
+};
+
+inline const char* to_string(RejectReason reason) {
+    static constexpr const char* kNames[] = {"price out of range", "price off tick", "zero quantity",
+                                             "duplicate order id", "book limit",     "order pool full",
+                                             "safety check"};
+    return kNames[static_cast<std::size_t>(reason)];
+}
+
+struct Reject {
+    std::uint64_t order_id;
+    std::uint32_t symbol_id;
+    std::uint32_t source;  // Order::source of the rejected order
+    RejectReason reason;
+};
+
+// Rejects counted by reason. Those found on a worker are also queued for pop_reject(); the queue is bounded,
+// and a full one drops the oldest entry rather than block the worker. The mutex is only taken for rejects.
+class RejectLog {
+public:
+    static constexpr std::size_t kMaxQueued = 65536;
+
+    void count(RejectReason reason) {
+        counts_[static_cast<std::size_t>(reason)].fetch_add(1, std::memory_order_relaxed);
+    }
+    void queue(const Order& order, RejectReason reason) {
+        count(reason);
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (queued_.size() == kMaxQueued) {
+            queued_.pop_front();
+            dropped_.fetch_add(1, std::memory_order_relaxed);
+        }
+        queued_.push_back({order.order_id, order.symbol_id, order.source, reason});
+        pending_.store(queued_.size(), std::memory_order_release);
+    }
+    bool pop(Reject& out) {
+        if (pending_.load(std::memory_order_acquire) == 0) {
+            return false;
+        }
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (queued_.empty()) {
+            return false;
+        }
+        out = queued_.front();
+        queued_.pop_front();
+        pending_.store(queued_.size(), std::memory_order_release);
+        return true;
+    }
+    std::uint64_t counted(RejectReason reason) const {
+        return counts_[static_cast<std::size_t>(reason)].load(std::memory_order_relaxed);
+    }
+    std::uint64_t dropped() const { return dropped_.load(std::memory_order_relaxed); }
+
+private:
+    std::array<std::atomic<std::uint64_t>, static_cast<std::size_t>(RejectReason::Count)> counts_{};
+    std::atomic<std::uint64_t> dropped_{0};
+    std::atomic<std::size_t> pending_{0};
+    std::mutex mutex_;
+    std::deque<Reject> queued_;
 };
 
 // Trades a stopping worker could not fit in the output queue; pop_trade() returns them after the queued ones.
@@ -55,7 +126,7 @@ class WorkerThread {
 public:
     WorkerThread(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size,
                  MpscQueue<Trade, (1u << 20)>* out,
-                 std::atomic<std::uint64_t>* rejected,
+                 RejectLog* rejects,
                  TradeOverflow* overflow,
                  std::int64_t price_band_center = 0,
                  std::int64_t price_band_half_width = 0,
@@ -113,7 +184,7 @@ private:
     std::unique_lock<TicketMutex> books_lock_{books_mutex_, std::defer_lock};  // worker thread only
     Pool<Order, 100000> pool_;
     MpscQueue<Trade, (1u << 20)>* out_trades_;
-    std::atomic<std::uint64_t>* rejected_;
+    RejectLog* rejects_;
     TradeOverflow* overflow_;
     bool spilling_{false};  // set while overflowed trades are ahead of this worker's next one
 
@@ -139,10 +210,17 @@ public:
 
     void start();
     void stop();
-    // False means rejected and not queued: price outside [min_price, max_price) or off the tick grid.
-    bool route(const Order& order);
-    // Orders rejected so far, by route() or (duplicate live order id) by a worker.
-    std::uint64_t rejected_orders() const { return rejected_.load(std::memory_order_relaxed); }
+    // False means rejected and not queued, with the reason in *why. True means queued: a worker can still
+    // reject it (duplicate id, book limit, full pool), which pop_reject() reports.
+    bool route(const Order& order, RejectReason* why = nullptr);
+    bool pop_reject(Reject& reject) { return rejects_.pop(reject); }
+    std::uint64_t reject_count(RejectReason reason) const { return rejects_.counted(reason); }
+    // All rejects so far, from route() and from workers.
+    std::uint64_t rejected_orders() const;
+    // Worker-side rejects that fell off the full queue before anyone popped them (still counted).
+    std::uint64_t rejects_dropped() const { return rejects_.dropped(); }
+    // A tag for Order::source, so that a submitter can pick its own rejects out of pop_reject().
+    std::uint32_t new_source() { return next_source_.fetch_add(1, std::memory_order_relaxed); }
 
     bool pop_trade(Trade& trade);
     std::vector<BookSnapshot> snapshot_all() const;
@@ -158,5 +236,6 @@ private:
     const std::int64_t min_price_;
     const std::int64_t max_price_;
     const std::int64_t tick_size_;
-    std::atomic<std::uint64_t> rejected_{0};
+    RejectLog rejects_;
+    std::atomic<std::uint32_t> next_source_{1};
 };
