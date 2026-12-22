@@ -132,6 +132,16 @@ jobs:
           fi
           grep "N must be at least 2" cap1.log
 
+      - name: Run engine follow-up tests (Release, ASan + UBSan, TSan)
+        env:
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: |
+          cd engine
+          for dir in build build_asan build_tsan; do
+            cmake --build $dir -j$(nproc) --target followup_test
+            ./$dir/followup_test
+          done
+
       - name: Run differential test (fast mode, Release and ASan + UBSan)
         env:
           UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1

@@ -54,11 +54,12 @@ struct Client {
         }
     }
 
-    void order(const std::string& id, const char* side, const std::string& qty, const std::string& px = "100") {
+    void order(const std::string& id, const char* side, const std::string& qty, const std::string& px = "100",
+               const std::string& symbol = "TEST") {
         std::string m;
         for (const std::string& f : {std::string("8=FIX.4.4"), std::string("35=D"), "11=" + id,
                                      std::string("54=") + side, "38=" + qty, "44=" + px,
-                                     std::string("55=TEST"), std::string("10=000")}) {
+                                     "55=" + symbol, std::string("10=000")}) {
             m += f;
             m += '\x01';
         }
@@ -159,9 +160,41 @@ bool fd_reuse(std::uint16_t port) {
     return expect(b.report(), {"11=B", "32=10", "39=2"});
 }
 
+// The engine said no: the submitter gets 39=8 with a reason, and later orders still work.
+bool reject_price(std::uint16_t port) {
+    Client c(port);
+    c.order("HIGH", "1", "10", "5000");
+    if (!expect(c.report(), {"11=HIGH", "58=price out of range", "39=8"})) {
+        return false;
+    }
+    c.order("BUY", "1", "10");
+    c.order("SELL", "2", "10");
+    return expect(c.report(), {"11=BUY", "39=2"}) && expect(c.report(), {"11=SELL", "39=2"});
+}
+
+// The gateway's first order id is 1, which the test server has already put in the book.
+bool reject_duplicate(std::uint16_t port) {
+    Client c(port);
+    c.order("DUP", "1", "10");
+    return expect(c.report(), {"11=DUP", "54=1", "58=duplicate order id", "39=8"});
+}
+
+bool reject_book_limit(std::uint16_t port) {
+    Client c(port);
+    c.order("ONE", "1", "10", "100", "AAA");
+    c.order("TWO", "1", "10", "100", "BBB");
+    return expect(c.report(), {"11=TWO", "58=book limit", "39=8"});
+}
+
+std::unique_ptr<MatchingEngine> plain_engine() {
+    return std::make_unique<MatchingEngine>(1, 1, 1000, 1);
+}
+
 struct Case {
     std::string name;
     std::function<bool(std::uint16_t)> run;
+    std::function<std::unique_ptr<MatchingEngine>()> make = plain_engine;
+    std::function<void(MatchingEngine&)> seed = [](MatchingEngine&) {};
 };
 
 std::vector<Case> cases() {
@@ -169,6 +202,11 @@ std::vector<Case> cases() {
         {"partial_fill", partial_fill},
         {"max_u32_qty", max_u32_qty},
         {"fd_reuse", fd_reuse},
+        {"reject_price", reject_price},
+        {"reject_duplicate", reject_duplicate, plain_engine,
+         [](MatchingEngine& e) { e.route(Order(1, 50, 1, Side::BID, 999)); }},
+        {"reject_book_limit", reject_book_limit,
+         [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); }},
     };
     const auto bad = [&all](const std::string& name, const std::string& qty, const std::string& px) {
         all.push_back({"bad_field_" + name, [qty, px](std::uint16_t port) { return bad_field(port, qty, px); }});
@@ -198,8 +236,9 @@ bool run_case(const Case& test, std::uint16_t port) {
         ::close(stop_pipe[1]);
         ::alarm(60);
         {
-            auto engine = std::make_unique<MatchingEngine>(1, 1, 1000, 1);
+            auto engine = test.make();
             engine->start();
+            test.seed(*engine);
             Gateway gateway(*engine, port);
             gateway.start();
             char byte;

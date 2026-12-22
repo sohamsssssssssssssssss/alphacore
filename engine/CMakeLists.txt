@@ -83,6 +83,11 @@ target_compile_options(engine_test PRIVATE -O3 -march=native)
 target_compile_features(engine_test PRIVATE cxx_std_20)
 target_include_directories(engine_test PRIVATE src/)
 
+# Follow-up regressions (rejects, price range, blocked producer, journal).
+add_executable(followup_test tests/followup_test.cpp src/engine.cpp src/flat_price_map.cpp src/replication.cpp src/heartbeat.cpp)
+target_compile_features(followup_test PRIVATE cxx_std_20)
+target_include_directories(followup_test PRIVATE src/)
+
 # Order-book regression tests (tests/book_bugs_test.cpp); also run under ASan+UBSan and TSan in CI.
 add_executable(book_bugs_test tests/book_bugs_test.cpp src/engine.cpp src/flat_price_map.cpp)
 target_compile_features(book_bugs_test PRIVATE cxx_std_20)
