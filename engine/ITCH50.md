@@ -110,7 +110,8 @@ The checks test the price-time rule and this book builder against what NASDAQ pu
 
 No NASDAQ data file has been downloaded, so checks 1-6 have no results and no prediction is tested yet.
 The task requires 15 GB of free disk before downloading; the machine had 15.5 GB when work started and
-12.8 GB once the code was ready, because other work was writing to the same disk.
+12.8 GB once the code was ready. The disk is shared and the cause of the fall is not confirmed (swap grew by
+a 1 GB file in that time, which explains only part of it).
 
 Done without data: tests on hand-made messages (Release, ASan + UBSan), a truncation and corruption fuzz,
 and the Python book (`tests/itch50_independent.py`, written by a separate agent from the spec only) giving
@@ -122,7 +123,8 @@ that the two books agree with each other, not that either agrees with NASDAQ.
 ```sh
 D=~/alphacore-wt/itch-data; mkdir -p $D
 F='07302019.NASDAQ_ITCH50.gz'; U='https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH'
-curl -C - -o $D/$F $U/$F && curl -o $D/$F.md5sum $U/$F.md5sum && md5 $D/$F && cat $D/$F.md5sum
+curl -C - -o $D/$F $U/$F && curl -o $D/$F.md5sum $U/$F.md5sum
+grep -qi "$(md5 -q $D/$F)" $D/$F.md5sum && echo md5 ok || echo MD5 MISMATCH
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --target itch50_check
 set -o pipefail
 gzip -dc $D/$F | /usr/bin/time -l build/itch50_check $D/snap_cpp.txt $D/detail.log | tee $D/results.txt
