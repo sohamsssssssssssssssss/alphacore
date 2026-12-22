@@ -159,7 +159,7 @@ def _text_action(reading, row):
     return ac.Action(row["symbol"], reading.kind, row["ex_date"], row["source"], component=reading.component,
                      amount=reading.amount, percent=reading.percent, old_shares=reading.old_shares,
                      new_shares=reading.new_shares, a=reading.a, b=reading.b, issue_price=reading.issue_price,
-                     premium=0.0 if reading.at_par else reading.premium, row=row["purpose"], from_text=True)
+                     premium=reading.premium, row=row["purpose"], from_text=True)
 
 
 def _override(symbol, ex_date, purpose, typed, text):

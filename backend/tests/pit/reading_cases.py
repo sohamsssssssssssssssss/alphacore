@@ -145,6 +145,7 @@ TRAPS = {
     "Adjourned Annual General Meeting": "none",
     "Annual General Meeting/ Final Dividend Rs 20.50 Per Shar/ Special Dividend - Rs 10 Per Share": "div/final 20.5; div/special 10",
     "Interest Payment": "none",
+    "Int Div - Rs 5/- Per Share": "div/interim 5",
     "Book Closure": "none",
     "Record Date Change": "none",
 }
@@ -156,7 +157,9 @@ UNREADABLE = [
     "Dividend - Rs 5 Lakh Per Share", "Dividend - Rs 5 And Rs 3 Per Share", "Dividend - Rs 5 Per Share Subject To Tax",
     "Dividend - Rs 62..50/- Per Share", "Dividend - Re 0..30 Per Share", "Dividend - Rs 0 .70 Per Share",
     "Interim Dividend - Rs 5 Per Share Interim Dividend - Rs 5 Per Share", "Dividend On Preference Shares",
-    "Bonus 1:2:3", "Bonus 1:2 Shares Of Another Kind", "Rights 1:2 @ Premium Rs 50 Plus 3",
+    "Bonus 1:2:3", "Bonus 1:1 /", "Rights 1:4 @ Premium",
+    "Rights 4:25 Fully Paid Up Shares @ Premium Rs 500 Per Share",
+    "Bonus 1:2 Shares Of Another Kind", "Rights 1:2 @ Premium Rs 50 Plus 3",
     "Face Value Split From Rs 10", "Face Value Split From Rs 10 To Rs 2 And Something", "Interest Dividend - Re 1 Per Share",
     "Annual General Meeting/Dividend - Rs 5 Per Share - 2", "Demerger 1:1 Of Something",
 ]

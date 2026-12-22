@@ -153,6 +153,28 @@ def test_keeps_trading_means_a_trade_in_the_five_sessions_after_the_ex_date(last
     assert ac.keeps_trading(rows, S, S[X]) is keeps
 
 
+def test_a_demerger_prices_the_day_whatever_order_the_records_come_in():
+    assert ac.combine([act(DIK, 1), act(Kind.DEMERGER, 1)], 100, 40) == (pytest.approx(0.4), 1.0)
+
+
+def test_a_covered_distribution_keeps_its_documented_share_basis():
+    group = [act(Kind.DEMERGER, 1), act(DIK, 1, old_shares=1, new_shares=2)]
+    assert ac.combine(group, 100, 60) == (pytest.approx(0.6), 0.5)
+
+
+def test_a_trading_cash_reduction_is_never_also_booked_as_new_shares():
+    # ex-date the session before an execution, then dark at that execution and back two sessions later
+    record = replace(cash_reduction(), effective=S[E1 - 1])
+    result = run(build(absent(E1, E1 + 2), cessations=[note(E1), record]))
+    assert [r.claims for r in result.rebalances] == [0, 0, 0]
+    flat_equity(result)
+
+
+def test_a_deferred_swap_stays_held_through_the_execution_that_cannot_value_it():
+    m = gone(swap(E1 - 2, E2 + 5), others={"ACQ": absent(E1 - 2, E1 + 1)})
+    assert S[E1] in [start for start, _ in simulator.walk(simulator.Data(m), FREE).held["AAA"]]
+
+
 # decision 2 ----------------------------------------------------------------------------------------
 def test_a_source_inside_a_name_month_is_enough():
     # no observation in [E1, E2) and no second carried execution: the source starts inside that month
@@ -301,7 +323,60 @@ def test_a_scheme_row_on_a_name_that_stops_trading_is_governed_by_its_cessation(
     assert [a.kind for a in of(loaded(tmp_path / "y", ["Scheme Of Amalgamation"], series=series))] == [DIK]
 
 
+def stopping(day):
+    series = closes()
+    series["N00"] = {d: p for d, p in series["N00"].items() if d < day}
+    return series
+
+
+def cash_record(effective):
+    return {"security": "N00", "kind": "cash", "source": "c", "effective": effective, "cash_per_share": 50,
+            "cash_date": "2013-12-02"}
+
+
+@pytest.mark.parametrize("purpose,series,effective,kind", [
+    ("Bonus 1:1", stopping(DAY), "2013-06-05", Kind.BONUS),           # not a scheme row
+    ("Scheme Of Amalgamation", None, "2013-06-05", DIK),              # the name keeps trading
+    ("Scheme Of Amalgamation", stopping(DAY), "2013-09-02", DIK),     # the record is over 60 days away
+], ids=["not a scheme", "keeps trading", "record too far"])
+def test_only_a_scheme_row_that_a_nearby_record_governs_is_left_unread(tmp_path, purpose, series, effective, kind):
+    got = loaded(tmp_path, [purpose], series=series, cessations=[cash_record(effective)])
+    assert [a.kind for a in of(got)] == [kind] and got.scheme_rows_to_cessation == []
+
+
+def test_the_input_hash_covers_the_reading_table(tmp_path, monkeypatch):
+    root = write_archive(tmp_path / "a")
+    universe = universe_file(tmp_path, NAMES)
+    before = loader.load(root, universe, WINDOW).input_hash
+    monkeypatch.setattr(reader, "TABLE_SHA256", "another table")
+    assert loader.load(root, universe, WINDOW).input_hash != before
+
+
 # audit ---------------------------------------------------------------------------------------------
+def test_audit_applies_the_same_day_rules_across_rows(tmp_path):
+    days = [date(2013, 6, d) for d in (3, 4, 5, 6, 7, 10, 11, 12)]
+    rows = [("N00", "Dividend - Rs 1 Per Share / Special Dividend - Rs 2 Per Share", days[0]),
+            ("N00", "Bonus 1:1", days[1]), ("N00", "Face Value Split From Rs 10 To Rs 2", days[1]),
+            ("N00", "Scheme Of Arrangement", days[2]), ("N00", "Interim Dividend", days[2]),
+            ("N00", "Rights 1:4 @ Price Rs 50 Per Share", days[3]),
+            ("N00", "Rights 1:4 @ Premium Rs 50 Per Share", days[4]),
+            ("N00", "Interim Dividend - Rs 1 Per Share", days[5]), ("N00", "Interim Dividend - Rs 2 Per Share", days[5]),
+            ("N00", "Interim Dividend - Rs 1 Per Share / Special Dividend - Rs 2 Per Share", days[6]),
+            ("N00", "Bonus 1:1", days[7]), ("N00", "Bonus 1:1 (Purpose Revised)", days[7])]
+    (tmp_path / "nse.csv").write_text(export(rows))
+    write_archive(tmp_path / "a")
+    got = audit.audit([tmp_path / "nse.csv"], sorted((tmp_path / "a" / "lists").iterdir())[:1])
+    assert [(r["ex_date"][-2:], r["reason"]) for r in got["needs document"]] == [
+        ("03", "several dividends and one has no stated type"),
+        ("04", "same-day events without a documented order"), ("04", "same-day events without a documented order"),
+        ("07", "a term is not in the text"),
+        ("10", "two dividends of one type with different amounts"),
+        ("10", "two dividends of one type with different amounts")]
+    assert got["groups"] == {"readable": 6, "table": 0, "needs document": 6, "unreadable": 0}
+    assert got["same_day_order_needed"] == []
+    assert "[same-day events without a documented order]" in audit.render(got)
+
+
 def test_audit_counts_and_lists(tmp_path):
     rows = [("N00", "Bonus 1:1", DAY), ("N00", "Interim Dividend - Rs 1 Per Share", DAY),
             ("N01", "Interim Dividend", DAY), ("N01", "Open Offer", DAY), ("N02", "Annual General Meeting", DAY),
@@ -310,9 +385,10 @@ def test_audit_counts_and_lists(tmp_path):
     write_archive(tmp_path / "a")
     got = audit.audit([tmp_path / "nse.csv"], sorted((tmp_path / "a" / "lists").iterdir())[:1])
     assert got["rows"] == 5  # ZZZ is on no list
-    assert got["groups"] == {"readable": 3, "table": 0, "needs document": 1, "unreadable": 1}
+    assert got["groups"] == {"readable": 1, "table": 0, "needs document": 3, "unreadable": 1}
     assert got["types"] == {"bonus": 1, "dividend": 2, "no_effect_scheme": 1, "unreadable": 1}
-    assert [r["purpose"] for r in got["needs document"]] == ["Interim Dividend"]
+    assert [r["purpose"] for r in got["needs document"]] == [
+        "Bonus 1:1", "Interim Dividend - Rs 1 Per Share", "Interim Dividend"]
     assert [r["purpose"] for r in got["unreadable"]] == ["Open Offer"]
     assert got["same_day_order_needed"] == [{"symbol": "N00", "ex_date": DAY.isoformat()}]
     assert "Open Offer" in audit.render(got)
