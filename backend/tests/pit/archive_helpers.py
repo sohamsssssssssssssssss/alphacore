@@ -32,7 +32,7 @@ def _zip(name, text):
     return buf.getvalue()
 
 
-def bhavcopy(day, series):
+def bhavcopy(day, series, no_open=()):
     """series: {symbol: {day: close}}; PREVCLOSE is the previous raw close."""
     lines = [",".join(HEADER)]
     for symbol, by_day in series.items():
@@ -40,7 +40,8 @@ def bhavcopy(day, series):
             earlier = [d for d in by_day if d < day]
             prev = by_day[max(earlier)] if earlier else by_day[day]
             c = by_day[day]
-            lines.append(f"{symbol},EQ,{c},{c},{c},{c},{c},{prev},1000000,0,{day:%d-%b-%Y},1,INE{symbol},")
+            o = 0 if (symbol, day) in no_open else c
+            lines.append(f"{symbol},EQ,{o},{c},{c},{c},{c},{prev},1000000,0,{day:%d-%b-%Y},1,INE{symbol},")
     return _zip("cm.csv", "\n".join(lines) + "\n")
 
 
@@ -57,12 +58,12 @@ def export(rows):
                                for s, p, d in rows]) + "\n"
 
 
-def write_archive(root, series=None, days=DAYS, lists=None, export_rows=(), terms=None, weekend=()):
+def write_archive(root, series=None, days=DAYS, lists=None, export_rows=(), terms=None, no_open=()):
     series = series or closes()
     files = {}
     for day in days:
         files[f"bhavcopy/cm{day:%d%b%Y}bhav.csv.zip".replace(day.strftime("%b"), day.strftime("%b").upper())] = (
-            bhavcopy(day, series))
+            bhavcopy(day, series, no_open))
     for y, m in MONTHS:
         last = max(d for d in days if (d.year, d.month) == (y, m))
         files[f"lists/indices_data{last:%b%Y}.zip"] = monthly_list(last, lists[(y, m)] if lists else NAMES + FILLER)

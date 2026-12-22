@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import sys
 from bisect import bisect_right
+import math
 from dataclasses import asdict, dataclass, replace
 from datetime import date
 from pathlib import Path
@@ -41,10 +42,34 @@ def unsettled(question, security=None, on=None):
     return stop(Reason.UNSETTLED_RULE, question, security, on)
 
 
+def _with_ledger_reductions(market, security):
+    """
+    A ledger capital reduction without cash changes the share count once: an action record for it (same ratio,
+    ex-date within the moved-date window) is that one change, otherwise the ledger supplies it.
+    """
+    actions = list(market.actions.get(security, []))
+    recorded = [a for a in actions if a.kind is ac.Kind.REDUCTION and a.ex_date]
+    ledger = {(c.effective, c.ratio): c for c in market.cessations.get(security, [])
+              if c.kind == "reduction" and c.ratio > 0 and not c.cash_per_share and c.effective}
+    problems = []
+    for (effective, ratio), c in sorted(ledger.items()):
+        near = [a for a in recorded if abs((a.ex_date - effective).days) <= ac.MOVED_DAYS]
+        if not near:
+            added = ac.Action(security, ac.Kind.REDUCTION, effective, c.source, old_shares=1, new_shares=ratio)
+            actions.append(added)
+            recorded.append(added)
+        elif not any(math.isclose(a.new_shares / a.old_shares, ratio) for a in near):
+            problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "two different ratios for one capital reduction",
+                                    security, effective))
+    return actions, problems
+
+
 def security_events(market, security, held=lambda day: False):
-    return ac.security_events(security, market.rows[security], market.sessions, market.actions.get(security, []),
-                              weekend=market.weekend.get(security), held=held,
-                              reviews={d: v for (s, d), v in market.reviews.items() if s == security})
+    actions, conflicts = _with_ledger_reductions(market, security)
+    got = ac.security_events(security, market.rows[security], market.sessions, actions,
+                             weekend=market.weekend.get(security), held=held,
+                             reviews={d: v for (s, d), v in market.reviews.items() if s == security})
+    return replace(got, problems=got.problems + conflicts)
 
 
 class Data:
@@ -125,9 +150,10 @@ class Data:
     def consideration(self, s, day):
         """The record that has replaced s's shares by `day`, or None. Only asked when s has no observation."""
         due = [c for c in self.m.cessations.get(s, []) if c.kind in CONSIDERATION and c.effective and c.effective <= day]
-        cancelled = [c for c in due if c.kind == "cancelled"]
+        cancelled = [c for c in due if c.kind == "cancelled"
+                     or (c.kind == "reduction" and not c.ratio and not c.cash_per_share)]  # no consideration: 0
         if cancelled:  # documented cancellation overrides any merger or delisting label
-            return cancelled[0]
+            return replace(cancelled[0], kind="cancelled")
         due = [c for c in due if c.kind != "reduction" or c.cash_per_share]
         if not due:
             return None  # a reduction without cash is the capital-reduction action; counted there, once
@@ -203,7 +229,7 @@ def walk(data, config):
     """
     plan = started(data, config)
     days = [day for _, day in plan] + [data.m.terminal]
-    held, shares_due, carried = set(), [], {}
+    held, shares_due, carried, gone = set(), [], {}, set()
     intervals, cases, problems = {}, {}, []
 
     def attempt(fn, *args):
@@ -224,13 +250,19 @@ def walk(data, config):
         return False
 
     for k, (rank, day) in enumerate(plan):
+        for s in sorted(gone):
+            if data.observed(s, day):
+                problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "trades after its consideration took effect",
+                                        s, day))
         for s in sorted(held):
             if data.observed(s, day):
                 continue
+            cases.setdefault(s, _case(data, s, day))  # before it can leave holdings
             record = attempt(data.consideration, s, day)
             if record is None:
                 continue
             held.remove(s)
+            gone.add(s)
             if record.kind == "swap":
                 attempt(data.acquirer_close, record, s, day)
                 shares_due.append((record.share_date, record.acquirer))
@@ -245,6 +277,10 @@ def walk(data, config):
                 if s in held:
                     attempt(data.adv, s, rank, day, True)
                 held.add(s) if s in eligible else held.discard(s)
+        order = data.eligible(rank)[1]
+        if not any(data.tradeable(s, day) for s in order[:len(order) // config.top_divisor]):
+            problems.append(Problem(Reason.UNSETTLED_RULE, f"no target can be traded at {day}: the rules do not say "
+                                    "whether to still sell", on=day))
         following = days[k + 1]
         for s in sorted(held):
             intervals.setdefault(s, []).append((day, following))
@@ -260,8 +296,8 @@ def walk(data, config):
                             "carried across two executions with no documented source" if both else
                             "two executions without a valid open but with an observation: is that a carry?", s, day))
                 carried[s] = (k, day, not data.observed(s, day))
-                if not data.observed(s, day) and s not in cases:
-                    cases[s] = _case(data, s, day)
+                if not data.observed(s, day):
+                    cases.setdefault(s, _case(data, s, day))
             month = data.m.sessions[data.index[day]:data.index[following]]
             if not any(data.observed(s, d) for d in month) and not documented(s, day, following):
                 if data.observed(s, following):
@@ -274,6 +310,19 @@ def walk(data, config):
         if s in held and k == last and not data.tradeable(s, data.m.terminal) and not documented(s, first, data.m.terminal):
             problems.append(Problem(Reason.UNSETTLED_RULE, "carried at the last execution and at the terminal mark: "
                                     "is the mark a scheduled execution for the two-execution rule?", s, data.m.terminal))
+    mark, end = data.m.terminal, data.m.sessions[-1]
+    for s in sorted(held):  # evidence that only the terminal mark consults
+        if data.observed(s, mark):
+            continue
+        cases.setdefault(s, _case(data, s, mark))
+        record = attempt(data.consideration, s, end)
+        if record is None or record.kind == "cancelled":
+            continue
+        if max((d for d in (record.cash_date, record.share_date) if d), default=end) > end:
+            problems.append(Problem(Reason.UNSETTLED_RULE, "effective by the data end but proceeds after it: is the "
+                                    "case resolved?", s, mark))
+        elif record.kind == "swap":
+            attempt(data.acquirer_close, record, s, mark if record.effective != mark else end)
     return Walk(intervals, list(cases.values()), list(dict.fromkeys(problems)))
 
 

@@ -240,3 +240,86 @@ def test_verdict_is_decided_on_the_unrounded_lower_endpoint(lower, label):
     outcome, wording = report.verdict({"ci_lower": lower, "ci_upper": 0.9})
     assert outcome == label and wording[0] == report.POST_HOC
     assert (report.FALSIFIED in wording) == (label == "No evidence of an edge")
+
+
+# ---------- every input abort fires in phase 1 ----------
+
+def stopped(symbol, start, stop=date(2099, 1, 1)):
+    series = closes()
+    series[symbol] = {d: p for d, p in series[symbol].items() if not start <= d < stop}
+    return series
+
+
+def event(kind, effective, **kw):
+    return {"security": "N05", "kind": kind, "source": "c", "effective": effective, **kw}
+
+
+def phase_one(tmp_path, repo, **kw):
+    root = write_archive(tmp_path / "a", **kw)
+    return runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
+
+
+NOTE = {"security": "N05", "kind": "suspension", "source": "c", "suspended": "2013-09-16"}
+
+
+@pytest.mark.parametrize("detail,kw", [
+    ("trades after its consideration", dict(
+        series=stopped("N05", date(2013, 5, 10), date(2013, 6, 20)), terms={"cessations": [
+            {**NOTE, "suspended": "2013-05-10"},
+            event("cash", "2013-05-20", cash_per_share=50, cash_date="2013-05-28")]})),
+    ("proceeds after it", dict(series=stopped("N05", date(2013, 9, 16)), terms={"cessations": [
+        NOTE, event("cash", "2013-10-10", cash_per_share=50, cash_date="2014-03-03")]})),
+    ("two different considerations", dict(series=stopped("N05", date(2013, 9, 16)), terms={"cessations": [
+        NOTE, event("cash", "2013-10-10", cash_per_share=50, cash_date="2013-11-01"),
+        event("cash", "2013-10-10", cash_per_share=60, cash_date="2013-11-01")]})),
+    ("insufficient", dict(series=stopped("N05", date(2013, 9, 16)), terms={"cessations": [
+        NOTE, event("cash", "2013-10-10", cash_per_share=50)]})),
+    ("no valid close on the legal effective date", dict(
+        series={**stopped("N05", date(2013, 9, 16)), "N06": stopped("N06", date(2013, 10, 10), date(2013, 10, 11))["N06"]},
+        terms={"cessations": [NOTE, event("swap", "2013-10-10", ratio=1, acquirer="N06", share_date="2013-11-01")]})),
+    ("no target can be traded", dict(no_open={(n, date(2013, 6, 3)) for n in NAMES})),
+])
+def test_input_aborts_fire_in_phase_one(tmp_path, repo, detail, kw):
+    got = phase_one(tmp_path, repo, **kw)
+    assert got["status"] == "fail" and any(detail in p["detail"] for p in got["problems"]), got["problems"][:4]
+
+
+def test_two_export_rows_on_one_date_need_two_typed_records(tmp_path, repo):
+    day = date(2013, 6, 3)
+    rows = [("N00", "Annual General Meeting", day), ("N00", "Interest Payment", day)]
+    one = {"symbol": "N00", "kind": "no_effect_scheme", "ex_date": "2013-06-03", "source": "c"}
+    got = phase_one(tmp_path, repo, export_rows=rows, terms={"actions": [one]})
+    assert got["status"] == "fail" and [p["reason"] for p in got["problems"]] == ["MISSING_TERMS"]
+    got = phase_one(tmp_path / "b", repo, export_rows=rows, terms={"actions": [one, {**one, "component": "x"}]})
+    assert got["status"] == "pass"
+
+
+def test_an_unexplained_gap_in_a_held_name_fails_phase_one(tmp_path, repo):
+    series = closes()
+    series["N00"] = {d: (p / 2 if d >= date(2013, 6, 14) else p) for d, p in series["N00"].items()}
+    got = phase_one(tmp_path, repo, series=series)
+    assert got["status"] == "fail" and "MISSING_ACTION_UNCHECKED" in {p["reason"] for p in got["problems"]}
+
+
+def test_a_ledger_reduction_without_a_stated_ratio_is_missing_terms(tmp_path, repo):
+    got = phase_one(tmp_path, repo, terms={"cessations": [event("reduction", "2013-06-03")]})
+    assert got["status"] == "fail" and "MISSING_TERMS" in {p["reason"] for p in got["problems"]}
+
+
+@pytest.mark.parametrize("path,payload", [
+    ("bhavcopy/cm03JUN2013bhav.csv.zip", b"not a zip"),
+    ("lists/indices_dataJun2013.zip", b"not a zip"),
+    ("actions/nse.csv", b"\xff\xfe nonsense"),
+    ("symbolchange.csv", b"\xff\xfe"),
+    ("terms/notices.jsonl", b'{"nope": 1}\n'),
+    ("terms/reviews.jsonl", b'{"nope": 1}\n'),
+])
+def test_a_malformed_file_gives_a_fail_record_not_a_traceback(tmp_path, repo, path, payload):
+    import hashlib
+    root = write_archive(tmp_path / "a")
+    manifest = json.loads((root / "MANIFEST.json").read_text())
+    (root / path).write_bytes(payload)
+    next(e for e in manifest["files"] if e["path"] == path)["sha256"] = hashlib.sha256(payload).hexdigest()
+    (root / "MANIFEST.json").write_text(json.dumps(manifest))
+    got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
+    assert got["status"] == "fail" and got["problems"]

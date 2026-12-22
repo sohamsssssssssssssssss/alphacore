@@ -114,12 +114,12 @@ def parse_pdf_lines(lines):
     return _build(datetime.strptime(dates.pop(), "%B %d, %Y").date(), symbols, *split_names(rests))
 
 
-def read_zip(path, year, month):
+def read_zip(path, year, month, data=None):
     """The CNX/Nifty 500 file of one indices_data<Mon><YYYY>.zip."""
-    if not path.is_file():
+    if data is None and not path.is_file():
         raise _stop(Reason.LIST_MISSING, f"{path.name} not found")
     try:
-        with zipfile.ZipFile(path) as z:
+        with zipfile.ZipFile(path if data is None else io.BytesIO(data)) as z:
             names = [n for n in z.namelist() if INDEX_FILE.search(n)]
             data = z.read(names[0]) if len(names) == 1 else None
         if data is None:

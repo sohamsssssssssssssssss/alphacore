@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 from bisect import bisect_right
+from collections import Counter
 from dataclasses import dataclass, fields, replace
 from datetime import date, datetime
 from itertools import combinations
@@ -145,6 +146,18 @@ def _read_universe(data):
 
 
 def load(root, universe_path, window=Window()):
+    """Any unreadable or ill-formed input becomes a PitAbort, never a bare traceback."""
+    try:
+        return _load(root, universe_path, window)
+    except PitAbort:
+        raise
+    except PitError as exc:
+        raise PitAbort([exc.problem]) from exc
+    except Exception as exc:  # parsers raise many types; any of them means an unusable file
+        raise _abort(Reason.SCHEMA, f"{type(exc).__name__}: {exc}") from exc
+
+
+def _load(root, universe_path, window):
     archive = Archive(root)
     try:
         changes = idn.SymbolChanges(idn.read_symbol_changes(archive.read("symbolchange.csv").decode("utf-8-sig")))
@@ -159,8 +172,7 @@ def load(root, universe_path, window=Window()):
         path = f"lists/indices_data{date(y, m, 1):%b%Y}.zip"
         if path not in archive.entries:
             raise _abort(Reason.LIST_MISSING, f"{path} is not in the archive")
-        archive.read(path)  # checksum
-        lists[(y, m)] = ml.read_zip(root / path, y, m)
+        lists[(y, m)] = ml.read_zip(root / path, y, m, data=archive.read(path))
 
     term_actions = archive.records("terms/actions.jsonl")
     cessation_records = archive.records("terms/cessations.jsonl")
@@ -230,24 +242,33 @@ def load(root, universe_path, window=Window()):
             problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, f"{what} matches no security", symbol, on))
         return security
 
-    typed, actions = {}, {}
+    typed, actions = Counter(), {}
     for raw in term_actions:
         record = _record(ac.Action, raw, kind=ac.Kind(raw["kind"]))
         security = resolve(record.symbol, record.ex_date or window.start, "typed action")
         if security is not None:
             actions.setdefault(security, []).append(record)
-            typed.setdefault(security, set()).update({record.ex_date, record.revises})
+            typed.update((security, d) for d in {record.ex_date, record.revises} if d)
 
     frozen_list = ml.MonthlyList(FROZEN_AS_OF, frozen)
     mapped, found, logged = ac.map_action_rows(export, lookup, [*lists.values(), frozen_list], changes)
     problems += found
+    exported = {}  # (security, ex-date) -> distinct rows: every one needs its own typed record
     for r in mapped:
-        if window.start <= r["ex_date"] <= window.end and r["ex_date"] not in typed.get(r["security"], ()):
-            problems.append(Problem(Reason.MISSING_TERMS, f"export row without typed terms: {r['purpose']}",
-                                    r["symbol"], r["ex_date"]))
+        if window.start <= r["ex_date"] <= window.end:
+            exported.setdefault((r["security"], r["ex_date"]), {})[r["purpose"]] = r["symbol"]
+    for (security, ex_date), purposes in sorted(exported.items()):
+        if typed[security, ex_date] < len(purposes):
+            problems.append(Problem(Reason.MISSING_TERMS, f"{len(purposes)} export rows, {typed[security, ex_date]} "
+                                    f"typed records: {'; '.join(sorted(purposes))}",
+                                    min(purposes.values()), ex_date))
 
     cessations = {}
     for raw in cessation_records:
+        if raw.get("kind") == "reduction" and "ratio" not in raw:  # an absent ratio must not read as zero
+            problems.append(Problem(Reason.MISSING_TERMS, "capital reduction without new shares per old share",
+                                    raw.get("security")))
+            continue
         on = raw.get("suspended") or raw.get("effective")
         if not on or not raw.get("source"):
             problems.append(Problem(Reason.MISSING_TERMS, "cessation record without a date or source",

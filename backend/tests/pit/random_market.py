@@ -28,19 +28,29 @@ def make(seed):
     rows, actions, cessations, reviews, tags = {}, {}, {}, {}, []
     for name in [*names, ACQUIRER, OUTSIDER]:
         plain = name in (ACQUIRER, OUTSIDER)
-        events, gone, dead_from = {}, set(), None
+        events, gone, dead_from, rebased = {}, set(), None, {}
         if not plain:
             for _ in range(rng.choice([0, 1, 1, 2, 3])):
                 day = rng.randrange(EXEC[0] - 20, TERMINAL - 2)
                 if all(abs(day - other) > 48 for other in events):  # same terms within 60 days would abort
                     events[day] = rng.choice(["split", "bonus", "dividend", "dividend", "two_dividends",
                                               "dividend_bonus", "rights", "demerger"])
-            fate = rng.choice([None] * 9 + ["gap", "gap_quiet", "cancelled", "cash", "swap", "swap"])
+            fate = rng.choice([None] * 11 + ["gap", "gap_quiet", "cancelled", "cash", "swap", "swap", "reduction_zero",
+                                             "reduction_ratio", "reduction_ratio"])
             start = rng.randrange(EXEC[0] + 2, EXEC[-1] - 6)
             if fate and all(abs(start - d) > 8 for d in events):
                 if fate == "gap":  # suspended across one or more executions, then resumes
                     gone = set(range(start, start + rng.choice([25, 45, 60])))
                     cessations[name] = [Cessation(name, "suspension", "circular", effective=S[start])]
+                elif fate == "reduction_ratio":  # suspended, share count changes, resumes
+                    gone = set(range(start, start + rng.choice([25, 45])))
+                    ratio, effective = rng.choice([0.25, 0.5]), start + 10
+                    cessations[name] = [Cessation(name, "suspension", "circular", effective=S[start]),
+                                        Cessation(name, "reduction", "order", effective=S[effective], ratio=ratio)]
+                    rebased[effective] = ratio
+                    if rng.random() < 0.5:  # the same event also typed as an action
+                        actions.setdefault(name, []).append(
+                            Action(name, Kind.REDUCTION, S[effective], "c", old_shares=1, new_shares=ratio))
                 elif fate == "gap_quiet":  # one execution missed, no documented event
                     k = rng.randrange(1, len(EXEC))
                     gone = set(range(EXEC[k] - 3, EXEC[k] + 3))
@@ -54,6 +64,8 @@ def make(seed):
                     due = S[effective + rng.choice([0, 3, 25, 40])]
                     if fate == "cancelled":
                         records.append(Cessation(name, "cancelled", "order", effective=S[effective]))
+                    elif fate == "reduction_zero":
+                        records.append(Cessation(name, "reduction", "order", effective=S[effective], ratio=0.0))
                     elif fate == "cash":
                         records.append(Cessation(name, "cash", "offer", effective=S[effective],
                                                  cash_per_share=round(rng.uniform(20, 400), 2), cash_date=due))
@@ -63,7 +75,7 @@ def make(seed):
                                                  acquirer=rng.choice([ACQUIRER, OUTSIDER]), share_date=due))
                     cessations[name] = records
                     tags.append((fate, name, start))
-                if fate.startswith("gap"):
+                if fate.startswith("gap") or fate == "reduction_ratio":
                     tags.append((fate, name, min(gone)))
                     events = {d: k for d, k in events.items() if not (k == "demerger" and d - 6 <= max(gone) and d >= min(gone) - 6)}
         events = {d: k for d, k in events.items() if dead_from is None or d < dead_from - 10}
@@ -109,6 +121,7 @@ def make(seed):
                     skip_until = i + delay
                 tags.append((kind if not delay else "delayed_demerger", name, i))
                 price *= factor_today
+            price /= rebased.get(i, 1.0)
             if i in gone or (skip_until and i < skip_until):
                 continue
             price *= 1 + rng.gauss(drift, 0.012)

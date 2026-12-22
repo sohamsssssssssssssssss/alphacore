@@ -12,7 +12,7 @@ from .random_market import S, make
 
 SEEDS = range(200)
 FEATURES = ("split", "bonus", "dividend", "two_dividends", "dividend_bonus", "rights", "demerger",
-            "delayed_demerger", "gap", "gap_quiet", "cancelled", "cash", "swap", "list_removal", "missing_open")
+            "delayed_demerger", "gap", "gap_quiet", "reduction_zero", "reduction_ratio", "cancelled", "cash", "swap", "list_removal", "missing_open")
 BASKET, BENCHMARK = Config(min_eligible=5, top_divisor=3), Config(min_eligible=5, top_divisor=1)
 RUNS = [("basket", BASKET, False), ("benchmark", BENCHMARK, False),
         ("sensitivity basket", BASKET, True), ("sensitivity benchmark", BENCHMARK, True)]

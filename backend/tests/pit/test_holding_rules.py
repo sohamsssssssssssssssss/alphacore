@@ -384,3 +384,45 @@ def test_a_swap_acquirer_is_held_for_every_phase_one_check():
     short = gone(swap(E0 + 9, E1 - 3, acquirer="NEW"))
     short.rows["NEW"] = bars("NEW", lambda i: 100 if i >= E0 else None, days=S[:T + 40])
     assert Reason.NO_ADV in {p.reason for p in simulator.walk(simulator.Data(short), FREE).problems}
+
+
+# ---------- ledger capital reductions (A2 §1) ----------
+
+def reduction(ratio, i=E0 + 9, **kw):
+    return Cessation("AAA", "reduction", "c", effective=S[i], ratio=ratio, **kw)
+
+
+def test_a_ledger_reduction_to_zero_shares_writes_the_position_off():
+    result = run(gone(reduction(0.0)))
+    assert result.returns[0] == pytest.approx(-0.995 / 6)
+    assert "AAA" not in result.rebalances[1].holdings
+
+
+@pytest.mark.parametrize("also_an_action", [False, True])
+def test_a_ledger_reduction_changes_the_share_count_exactly_once(also_an_action):
+    actions = [act(Kind.REDUCTION, X, old_shares=4, new_shares=1)] if also_an_action else []
+    result = run(build(absent(X - 2, E1 + 5, step(X, 400)), actions, [note(X - 2), reduction(0.25, X)]))
+    flat_equity(result)
+
+
+def test_a_reduction_whose_ledger_and_action_ratios_differ_is_conflicting():
+    m = build(absent(X - 2, E1 + 5, step(X, 400)), [act(Kind.REDUCTION, X, old_shares=4, new_shares=1)],
+              [note(X - 2), reduction(0.5, X)])
+    found = simulator.security_events(m, "AAA").problems
+    assert [p.reason for p in found] == [Reason.CONFLICTING_EVIDENCE]
+
+
+# ---------- case ledger (A2 §1: every case) ----------
+
+def cases(m):
+    return {c["security"]: c for c in simulator.walk(simulator.Data(m), FREE).cases}
+
+
+def test_a_name_paid_out_before_its_first_frozen_execution_is_in_the_case_ledger():
+    got = cases(gone(cash(E0 + 9, E0 + 12)))
+    assert got["AAA"]["first_frozen"] == S[E1].isoformat() and len(got["AAA"]["records"]) == 2
+
+
+def test_a_name_first_frozen_at_the_terminal_mark_is_in_the_case_ledger():
+    got = cases(build(absent(E2 + 3), cessations=[note(E2 + 3)]))
+    assert got["AAA"]["first_frozen"] == S[T].isoformat()
