@@ -103,3 +103,9 @@ Predictions, written before any run of the fixed model (the other rows of sectio
 | P3, journal position, journal lost | 0.97 |
 
 A larger bound XL (max epoch 8, 4 appends, 3 restarts, 3 frames, 2 heartbeats) is run for the configs that pass at L, for up to 60 minutes each.
+
+## 9. Added after review: promote() on a node that is already primary
+
+`LeaderLease::promote()` has no role check (`heartbeat.cpp:96-110`); only `backup_loop` checks `!is_primary()` (`:350`). The model allows promotion from backup only. The reviewer's scenario: under `own`, node 0 promotes again while primary with a frame still buffered, so the receiver can forget an epoch that the live sender has moved past.
+
+Run `own_lost` P5 and P6 at S with the model's role guard removed (runner option `--mutant repromote`). Predicted violation: P5 0.95, P6 0.95. Also run, to close gaps the reviewer named: rule (d) removed against P6, and the P4 reachability check under `own`.
