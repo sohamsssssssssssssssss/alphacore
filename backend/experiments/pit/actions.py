@@ -5,6 +5,7 @@ import csv
 import io
 import re
 from bisect import bisect_left
+from collections import Counter
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta
 from itertools import combinations
@@ -69,6 +70,7 @@ class Action:
     row: str | None = None             # the export PURPOSE this record reads or replaces
     from_text: bool = False
     with_cash: bool = False            # a capital reduction with cash on a name that keeps trading
+    parts: tuple = ()                  # the payments a summed dividend holds, for A3 §11
 
 
 def _validate(x):
@@ -181,10 +183,18 @@ def text_action(x, row, history, spans):
                   row=row["purpose"], from_text=True), log
 
 
+def occurrences(rows):
+    """{(security, ex-date, PURPOSE): rows in whichever export file holds the most}. rows carry "file"."""
+    out = {}
+    for (_, *key), n in Counter((r["file"], r["security"], r["ex_date"], r["purpose"]) for r in rows).items():
+        out[tuple(key)] = max(n, out.get(tuple(key), 0))
+    return out
+
+
 def day_dividends(payments):
     """
-    A5 §10 over one security's text-read dividends on one date. payments: [(PURPOSE, Action)], one per payment.
-    -> (actions, PURPOSEs ignored for having no amount, why a document is needed or None).
+    A5 §10 over one security's text-read dividends on one date. payments: [(row, Action)], one per payment.
+    -> (actions, rows ignored for having no amount, why a document is needed or None).
     """
     def stated(a):
         return a.amount is not None or a.percent is not None
@@ -208,7 +218,7 @@ def day_dividends(payments):
     if any(_cash(a) is None for a in actions) or len({k[0] for k in typed}) != len(typed):
         return actions, ignored, None  # a missing term, or two amounts of one type: aborts further on
     return [replace(actions[0], amount=round(sum(map(_cash, actions)), 9), percent=None, component="",
-                    face_value=None, face_value_source=None)], ignored, None
+                    face_value=None, face_value_source=None, parts=tuple(actions))], ignored, None
 
 
 def same_day_bases(actions, p):
@@ -344,7 +354,7 @@ def combine(actions, p, open_price=None):
     bases = same_day_bases(actions, p)
     if bases:
         pre, post = bases
-        if post <= 0 or abs(pre - post) / min(pre, post) > MAX_BASIS_GAP:
+        if min(pre, post) <= 0 or abs(pre - post) / min(pre, post) > MAX_BASIS_GAP:
             raise _error(Reason.SAME_DAY_BASIS,
                          f"factor {pre:.6f} per pre-event share, {post:.6f} per post-event: document needed",
                          dividends[0])
@@ -380,7 +390,7 @@ def _terms(r):
     """What a record says happens, without where or when it was said."""
     out = replace(r, symbol="", source="", ex_date=None, announcement=None, announced=None, established_by=None,
                   basis=None, order=None, revises=None, separate_evidence=None, spos_circular=None, row=None,
-                  from_text=False)
+                  from_text=False, parts=())
     if r.kind in (Kind.SPLIT, Kind.REDUCTION) and r.old_shares and r.new_shares:
         return replace(out, old_shares=round(r.old_shares / r.new_shares, 9), new_shares=1)
     if r.kind in (Kind.BONUS, Kind.RIGHTS) and r.a and r.b:
@@ -433,6 +443,7 @@ def moved_ex_dates(records):
     def same_type(a, b):  # an unstated dividend type cannot be told apart from any other
         return a.kind is b.kind and (a.component == b.component or not a.component or not b.component)
 
+    whole, records = records, [p for r in records for p in r.parts or (r,)]
     dropped, clashes = set(), []
     for new in records:
         for old in records:
@@ -451,6 +462,12 @@ def moved_ex_dates(records):
                 and (a.kind is Kind.REDUCTION or replace(_terms(a), component="") == replace(_terms(b), component=""))
                 and not (a.separate_evidence or b.separate_evidence)):
             clashes.append((a, b, "no revision and no evidence of two events"))
+    kept = []
+    for r in whole:
+        gone = [p for p in r.parts or (r,) if id(p) in dropped]
+        if len(gone) < len(r.parts or (r,)):
+            kept.append(r)
+            clashes += [(p, p, "one payment of a summed dividend is revised") for p in gone]
     problems = [Problem(Reason.MOVED_EX_DATE, f"{x.kind.value} on {a.ex_date} and {b.ex_date}: {why}",
                         x.symbol, x.ex_date) for a, b, why in clashes for x in (a, b)]
     return kept, list(dict.fromkeys(problems))

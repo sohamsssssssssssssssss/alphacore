@@ -63,7 +63,7 @@ def audit(exports, lists, chain=(), manifest=None, symbolchange=None, excluded=(
     known = _manifest(Path(manifest) if manifest else None, exports + chain)
     spans = [(a, b) for a, b, _ in known.values()]
     read = {p: ac.read_action_export(p.read_text("utf-8-sig")) for p in exports + chain}
-    every = [{**r, "source": p.name, "retrieved": known[p][2] if p in known else None}
+    every = [{**r, "source": p.name, "file": p.as_posix(), "retrieved": known[p][2] if p in known else None}
              for p, rows in read.items() for r in rows]
     history = ac.RowHistory(every, changes)
 
@@ -83,8 +83,10 @@ def audit(exports, lists, chain=(), manifest=None, symbolchange=None, excluded=(
         readings = reader.read_purpose(r["purpose"])
         out["types"].update(["unreadable"] if readings is None else [x.kind.value for x in readings])
         rows.append((security, r))
+        r["security"] = security
         days.setdefault((security, r["ex_date"]), {}).setdefault(r["purpose"], (r, readings))
 
+    times = ac.occurrences([r for _, r in rows])
     reasons, records, faces = {}, {}, []  # (security, ex-date) -> [why]
     for (security, on), purposes in days.items():
         others, payments = {}, []
@@ -93,7 +95,7 @@ def audit(exports, lists, chain=(), manifest=None, symbolchange=None, excluded=(
                 action, log = ac.text_action(x, r, history, spans)
                 faces += [log] if log else []
                 if x.kind is Kind.DIVIDEND:
-                    payments.append((purpose, action))
+                    payments += [((purpose, i), action) for i in range(times[security, on, purpose])]
                 else:
                     others.setdefault(x, action)
         dividends, _, clash = ac.day_dividends(payments)

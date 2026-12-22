@@ -160,7 +160,7 @@ def _override(symbol, ex_date, purpose, typed, text):
     """Both readings of a row a typed record replaces (A5 §5); text is None if the row could not be read."""
     def say(records):
         return sorted(str({k: v for k, v in asdict(x).items() if v is not None and v is not False and v != ""
-                           and k != "currency_stated"}) for x in map(ac._terms, records))
+                           and k not in ("currency_stated", "parts")}) for x in map(ac._terms, records))
 
     text = None if text is None else list(text)
     return {"symbol": symbol, "ex_date": ex_date.isoformat(), "row": purpose, "typed": say(typed),
@@ -271,7 +271,7 @@ def _load(root, universe_path, window):
         data = archive.read(path)
         retrieved = archive.entries[path].get("retrieved")
         export += [{**r, "source": f"{path} sha256 {archive.hashes[path]} row {r['row']}",
-                    "retrieved": retrieved and date.fromisoformat(retrieved)}
+                    "retrieved": retrieved and date.fromisoformat(retrieved), "file": path}
                    for r in ac.read_action_export(data.decode("utf-8-sig"))]
     history = ac.RowHistory(export, changes)  # every row, including those after the price window
     spans = [(date.fromisoformat(archive.entries[p]["from"]), date.fromisoformat(archive.entries[p]["to"]))
@@ -319,6 +319,7 @@ def _load(root, universe_path, window):
         if window.start <= r["ex_date"] <= window.end:
             exported.setdefault((r["security"], r["ex_date"]), {}).setdefault(r["purpose"], r)
     overrides, to_cessation, face_values, no_amount = [], [], [], []
+    times = ac.occurrences(mapped)
     for (security, ex_date), purposes in sorted(exported.items()):
         symbol = min(r["symbol"] for r in purposes.values())
         here = typed.get((security, ex_date), [])
@@ -348,11 +349,11 @@ def _load(root, universe_path, window):
                 unreadable.append(purpose)
             for reading, action in mine:
                 if reading.kind is ac.Kind.DIVIDEND:
-                    payments.append((purpose, action))
+                    payments += [((purpose, i), action) for i in range(times[security, ex_date, purpose])]
                 else:
                     text.setdefault(reading, action)
         dividends, ignored, clash = ac.day_dividends(payments)
-        no_amount += [{"symbol": symbol, "ex_date": ex_date.isoformat(), "row": p} for p in ignored]
+        no_amount += [{"symbol": symbol, "ex_date": ex_date.isoformat(), "row": p} for p in dict.fromkeys(row for row, _ in ignored)]
         records = [*text.values(), *dividends]
         if unreadable:
             problems.append(Problem(Reason.UNREADABLE_PURPOSE, f"type not readable: {'; '.join(unreadable)}",
