@@ -115,12 +115,28 @@ class Data:
         raise stop(Reason.CARRY_UNDOCUMENTED, "no earlier close at all", s, day)
 
     def adv(self, s, rank, day, held, used=None):
-        got = impact_adv(self.m.rows[s], self.m.sessions, self.events.get(s, []), rank, day, held=held)
+        start = self.history_start(s, day)
+        rows = {d: r for d, r in self.m.rows[s].items() if d >= start}
+        got = impact_adv(rows, self.m.sessions, self.events.get(s, []), rank, day, held=held)
         if got is None:
             raise stop(Reason.NO_ADV, "no complete 63-session ADV window to cost a trade", s, day)
         if used is not None and got[1] != self.m.sessions[bisect_right(self.m.sessions, rank) - 1]:
             used.append((s, got[1]))
         return got[0]
+
+    def history_start(self, s, day):
+        """
+        The effective date of the last cash reduction s has resumed from by `day`; nothing earlier is used
+        (A6). Eligibility needs no cut: the 5 sessions without trading already break any window across it.
+        """
+        start = date.min
+        for c in self.m.cessations.get(s, []):
+            if (c.kind == "reduction" and c.cash_per_share and c.effective and c.effective > start
+                    and not trading_cash_reduction(self.m, s, c)
+                    and any(self.observed(s, d) for d in self.m.sessions[
+                        bisect_left(self.m.sessions, c.effective) + 6:bisect_right(self.m.sessions, day)])):
+                start = c.effective
+        return start
 
     def eligible(self, rank):
         """(eligible ids, ids ordered best signal first, ties by the symbol of the rank date)."""
