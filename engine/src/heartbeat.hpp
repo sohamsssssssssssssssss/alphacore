@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <functional>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <thread>
 
@@ -20,7 +21,10 @@ public:
     std::uint64_t max_seen() const;
     bool is_primary() const;
     bool is_current() const;  // primary and no newer epoch seen
+    // epoch() if is_current(), else nullopt, read under one lock.
+    std::optional<std::uint64_t> current_epoch() const;
 
+    // Returns the new epoch, or 0 (and changes nothing) if it would wrap.
     std::uint64_t promote();
     // Rule (e): a primary steps down on any epoch >= its own from another node.
     bool should_step_down(std::uint64_t other_epoch) const;
@@ -28,10 +32,20 @@ public:
     // changes nothing if other_epoch < max_seen; otherwise records it and steps
     // down if should_step_down(other_epoch).
     bool accept(std::uint64_t other_epoch);
+    // accept(), then apply() if it succeeded, with no epoch change in between:
+    // promote() and state-changing accept() calls on other threads wait until
+    // apply() returns. apply() may read the lease, but must not wait on a thread
+    // that calls promote()/accept() (including HeartbeatMonitor::stop()), and
+    // callers of promote()/accept() must not hold a lock that apply() takes.
+    bool accept_and_apply(std::uint64_t other_epoch, const std::function<void()>& apply);
 
 private:
     bool should_step_down_locked(std::uint64_t other_epoch) const;
 
+    // Lock order: gate_ then mu_. gate_ is held by anything that changes epoch
+    // state and across apply(); reads take only mu_. Recursive so that a call
+    // back into the lease from apply() cannot self-deadlock.
+    std::recursive_mutex gate_;
     mutable std::mutex mu_;
     const std::uint32_t node_id_;
     std::uint64_t epoch_;

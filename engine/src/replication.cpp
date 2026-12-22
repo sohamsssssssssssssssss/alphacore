@@ -15,10 +15,16 @@
 
 namespace {
 
+#ifdef MSG_NOSIGNAL
+constexpr int kSendFlags = MSG_NOSIGNAL;  // Linux: EPIPE instead of SIGPIPE
+#else
+constexpr int kSendFlags = 0;  // macOS uses SO_NOSIGPIPE on the socket
+#endif
+
 bool send_all(int fd, const std::uint8_t* data, std::size_t len) {
     std::size_t off = 0;
     while (off < len) {
-        const ssize_t n = ::send(fd, data + off, len - off, 0);
+        const ssize_t n = ::send(fd, data + off, len - off, kSendFlags);
         if (n <= 0) {
             return false;
         }
@@ -95,6 +101,13 @@ bool ReplicationLog::connect_locked() {
     if (fd < 0) {
         return false;
     }
+#ifdef SO_NOSIGPIPE
+    const int no_sigpipe = 1;
+    if (::setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &no_sigpipe, sizeof(no_sigpipe)) != 0) {
+        ::close(fd);
+        return false;
+    }
+#endif
 
     sockaddr_in addr{};
     addr.sin_family = AF_INET;
@@ -141,23 +154,27 @@ bool ReplicationLog::append(const std::uint8_t* entry, std::size_t len) {
     }
     // Buffered frames keep the epoch they were appended under, so a receiver
     // that has since seen a newer epoch rejects them after a heal.
-    const std::uint64_t epoch = lease_.epoch();
-    if (!lease_.is_current()) {
+    const std::optional<std::uint64_t> epoch = lease_.current_epoch();
+#ifdef ALPHACORE_TEST_HOOKS
+    if (replication_test_hooks::after_lease_read) replication_test_hooks::after_lease_read();
+#endif
+    if (!epoch) {
         return false;
     }
     std::vector<std::uint8_t> frame(kFrameHeaderBytes + len);
     put_be(frame.data(), len, 4);
     put_be(frame.data() + 4, kReplicationFrameVersion, 2);
-    put_be(frame.data() + 6, epoch, 8);
+    put_be(frame.data() + 6, *epoch, 8);
     std::memcpy(frame.data() + kFrameHeaderBytes, entry, len);
 
     {
         std::ofstream out(journal_path_, std::ios::binary | std::ios::app);
-        if (out) {
-            const std::uint32_t be_len = htonl(static_cast<std::uint32_t>(len));
-            out.write(reinterpret_cast<const char*>(&be_len), sizeof(be_len));
-            out.write(reinterpret_cast<const char*>(entry), static_cast<std::streamsize>(len));
-            out.flush();
+        const std::uint32_t be_len = htonl(static_cast<std::uint32_t>(len));
+        out.write(reinterpret_cast<const char*>(&be_len), sizeof(be_len));
+        out.write(reinterpret_cast<const char*>(entry), static_cast<std::streamsize>(len));
+        out.flush();
+        if (!out) {
+            return false;  // open, write or flush failed: do not replicate
         }
     }
 
@@ -314,11 +331,10 @@ void BackupReceiver::run(std::uint16_t port) {
             if (!recv_exact(conn_fd_, entry.data(), len)) {
                 break;
             }
-            if (!lease_.accept(epoch)) {  // rule (d): epoch < max_seen
+            // rule (d): epoch < max_seen is rejected
+            if (!lease_.accept_and_apply(epoch, [&] { apply_entry(entry); })) {
                 rejected_stale_.fetch_add(1, std::memory_order_acq_rel);
-                continue;
             }
-            apply_entry(entry);
         }
 
         ::close(conn_fd_);
