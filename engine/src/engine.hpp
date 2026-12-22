@@ -34,13 +34,15 @@ enum class RejectReason : std::uint8_t {
     OrderPoolFull,
     SafetyCheck,
     QueueFull,
+    EngineStopping,
     Count,
 };
 
 inline const char* to_string(RejectReason reason) {
     static constexpr const char* kNames[] = {"price out of range", "price off tick", "zero quantity",
                                              "duplicate order id", "book limit",     "order pool full",
-                                             "safety check",       "queue full"};
+                                             "safety check",       "queue full",
+                                             "engine stopping"};
     return kNames[static_cast<std::size_t>(reason)];
 }
 
@@ -102,6 +104,7 @@ struct TradeOverflow {
     std::mutex mutex;
     std::deque<Trade> trades;
     std::atomic<std::size_t> pending{0};  // trades.size(), readable without the mutex
+    std::atomic<std::uint64_t> popped{0};  // pops made while trades were set aside: the consumer is alive
 };
 
 // FIFO lock: whoever asks first gets it next, so neither side of a hand-off can be starved.
@@ -217,7 +220,8 @@ public:
     explicit MatchingEngine(std::size_t num_threads = std::thread::hardware_concurrency(),
                             std::int64_t min_price = 1,
                             // Exclusive. In ITCH units (1/10000 dollar) the default takes $0.0001 to $10,000;
-                            // dearer stocks need a wider range or a coarser tick. Unused prices cost nothing.
+                            // dearer stocks need a wider range (at most 2^28 ticks) or a coarser tick.
+                            // Unused prices cost nothing.
                             std::int64_t max_price = 100'000'001,
                             std::int64_t tick_size = 1,
                             std::int64_t price_band = 0,
@@ -254,6 +258,8 @@ private:
     std::size_t route_worker(std::uint32_t symbol_id) const;
 
     std::atomic<bool> started_;
+    std::atomic<bool> stopping_{false};
+    std::mutex lifecycle_;  // start() and stop() may be called from different threads
     TradeOverflow overflow_;
     std::vector<std::unique_ptr<WorkerThread>> workers_;
     MpscQueue<Trade, (1u << 20)> trades_out_;

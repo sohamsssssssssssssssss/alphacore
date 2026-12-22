@@ -267,14 +267,17 @@ void Gateway::run() {
         }
     };
 
-    while (running_.load(std::memory_order_acquire)) {
+    auto drain_rejects = [&] {
         Reject rejected{};
         while (engine_.pop_reject(rejected)) {
             if (rejected.source == source) {
                 send_reject(rejected.order_id, rejected.reason);
             }
         }
+    };
 
+    while (running_.load(std::memory_order_acquire)) {
+        drain_rejects();
         Trade tr{};
         while (engine_.pop_trade(tr)) {
             auto send_fill = [&](std::uint64_t oid) {
@@ -390,6 +393,7 @@ void Gateway::run() {
                 if (!engine_.route(order, &why)) {
                     send_reject(oid, why);
                 }
+                drain_rejects();  // one write can hold more orders than the engine queues rejects
             }
 
             if (close_conn) {

@@ -47,8 +47,9 @@ public:
     // Refused (returns false, nothing journaled or sent) unless lease.is_current().
     // Also returns false, sending nothing, if the journal cannot be written. A
     // partial write is cut off again; if that fails too, or the file holds bytes
-    // that are not a record, every later append is refused. An incomplete last
-    // record left by a crash is cut off before the first append. Appends are
+    // that are not a record, every later append is refused. A file ending part way
+    // through a record is cut back to the last whole one before the first append;
+    // what is cut is saved to <journal>.tail-<offset> first. Appends are
     // serialised, and journaled in the order they are sent. No fsync: a record is
     // not durable against power loss.
     bool append(const std::uint8_t* entry, std::size_t len);

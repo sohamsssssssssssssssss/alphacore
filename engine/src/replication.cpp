@@ -15,6 +15,7 @@
 #include <cstring>
 #include <fstream>
 #include <functional>
+#include <iterator>
 
 namespace {
 
@@ -105,6 +106,40 @@ JournalScan scan_journal(const std::string& path,
     return {JournalTail::Whole, off};
 }
 
+bool write_all(int fd, const std::uint8_t* data, std::size_t len) {
+    for (std::size_t off = 0; off < len;) {
+        const ssize_t n = ::write(fd, data + off, len - off);
+        if (n > 0) {
+            off += static_cast<std::size_t>(n);
+        } else if (n == 0 || errno != EINTR) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// Cuts the journal at `keep`, after saving what follows to <path>.tail-<keep>: those bytes may be a torn
+// record, or damage with good records behind it, and the length-only format cannot tell which.
+bool set_tail_aside(const std::string& path, std::uint64_t keep) {
+    std::ifstream in(path, std::ios::binary);
+    if (!in || !in.seekg(static_cast<std::streamoff>(keep))) {
+        return false;
+    }
+    const std::vector<std::uint8_t> tail((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    const std::string aside = path + ".tail-" + std::to_string(keep);
+    const int fd = ::open(aside.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0666);
+    if (fd < 0) {
+        return false;  // never overwrite an earlier one
+    }
+    const bool saved = write_all(fd, tail.data(), tail.size());
+    ::close(fd);
+    if (!saved) {
+        ::unlink(aside.c_str());
+        return false;
+    }
+    return ::truncate(path.c_str(), static_cast<off_t>(keep)) == 0;
+}
+
 }  // namespace
 
 JournalContents ReplicationLog::read_journal(const std::string& path) {
@@ -126,8 +161,7 @@ bool ReplicationLog::journal_locked(const std::uint8_t* entry, std::size_t len) 
             return false;
         }
         if (scan.tail == JournalTail::Unreadable ||
-            (scan.tail == JournalTail::Torn &&
-             ::truncate(journal_path_.c_str(), static_cast<off_t>(scan.whole_bytes)) != 0)) {
+            (scan.tail == JournalTail::Torn && !set_tail_aside(journal_path_, scan.whole_bytes))) {
             return false;  // try again on the next append
         }
         journal_checked_ = true;
@@ -143,15 +177,10 @@ bool ReplicationLog::journal_locked(const std::uint8_t* entry, std::size_t len) 
     }
     struct stat st{};
     bool ok = ::fstat(fd, &st) == 0;
-    for (std::size_t off = 0; ok && off < record.size();) {
-        const ssize_t n = ::write(fd, record.data() + off, record.size() - off);
-        if (n > 0) {
-            off += static_cast<std::size_t>(n);
-        } else if (n == 0 || errno != EINTR) {
-            ok = false;
-            // Cut the partial record off; if that fails, nothing more may be written after it.
-            journal_broken_ = off > 0 && ::ftruncate(fd, st.st_size) != 0;
-        }
+    if (ok && !write_all(fd, record.data(), record.size())) {
+        ok = false;
+        // Cut the partial record off; if that fails, nothing more may be written after it.
+        journal_broken_ = ::ftruncate(fd, st.st_size) != 0;
     }
     ::close(fd);
     return ok;
@@ -257,6 +286,8 @@ bool ReplicationLog::append(const std::uint8_t* entry, std::size_t len) {
     if (entry == nullptr || len == 0 || len > kMaxEntryBytes) {
         return false;
     }
+    // The lease is read under mu_: an append that waited behind a blocked send must see a lapse.
+    std::lock_guard<std::mutex> lock(mu_);
     // Buffered frames keep the epoch they were appended under, so a receiver
     // that has since seen a newer epoch rejects them after a heal.
     const std::optional<std::uint64_t> epoch = lease_.current_epoch();
@@ -272,7 +303,6 @@ bool ReplicationLog::append(const std::uint8_t* entry, std::size_t len) {
     put_be(frame.data() + 6, *epoch, 8);
     std::memcpy(frame.data() + kFrameHeaderBytes, entry, len);
 
-    std::lock_guard<std::mutex> lock(mu_);
     if (!journal_locked(entry, len)) {
         return false;  // do not replicate what is not journaled
     }

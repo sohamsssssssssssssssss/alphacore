@@ -306,7 +306,8 @@ void WorkerThread::publish_trade(std::uint64_t buy_id,
                                  std::uint32_t qty) {
     Trade t{buy_id, sell_id, px, qty, now_ns()};
     bool waited = false;
-    std::size_t unread = 0;                                 // overflowed trades, when last seen to shrink
+    std::size_t unread = 0;                                 // overflowed trades, when last seen
+    std::uint64_t popped = 0;                               // consumer pops, when last seen
     std::chrono::steady_clock::time_point stuck_since{};
     for (;;) {
         const std::size_t pending = spilling_ ? overflow_->pending.load(std::memory_order_acquire) : 0;
@@ -326,9 +327,11 @@ void WorkerThread::publish_trade(std::uint64_t buy_id,
             return;
         }
         const auto now = std::chrono::steady_clock::now();
-        if (!waited || pending < unread) {  // first wait, or the consumer is working through the overflow
+        const std::uint64_t pops = overflow_->popped.load(std::memory_order_relaxed);
+        if (!waited || pending < unread || pops != popped) {  // first wait, or the consumer is still popping
             waited = true;
             unread = pending;
+            popped = pops;
             stuck_since = now;
             stalled_.store(false, std::memory_order_relaxed);
         } else if (now - stuck_since >= kStallLimit) {
@@ -363,6 +366,7 @@ MatchingEngine::~MatchingEngine() {
 }
 
 void MatchingEngine::start() {
+    std::lock_guard<std::mutex> lifecycle(lifecycle_);
     bool expected = false;
     if (!started_.compare_exchange_strong(expected, true, std::memory_order_acq_rel)) {
         return;
@@ -374,17 +378,21 @@ void MatchingEngine::start() {
 }
 
 void MatchingEngine::stop() {
+    std::lock_guard<std::mutex> lifecycle(lifecycle_);
     bool expected = true;
     if (!started_.compare_exchange_strong(expected, false, std::memory_order_acq_rel)) {
         return;
     }
 
+    // Refuse new orders while draining, or producers could keep a worker busy for ever.
+    stopping_.store(true, std::memory_order_release);
     for (auto& w : workers_) {
         w->request_stop();
     }
     for (auto& w : workers_) {
         w->join();
     }
+    stopping_.store(false, std::memory_order_release);
 }
 
 std::size_t MatchingEngine::route_worker(std::uint32_t symbol_id) const {
@@ -417,6 +425,9 @@ bool MatchingEngine::route(const Order& order, RejectReason* why) {
     if (order.qty == 0) {
         return reject(RejectReason::ZeroQty);
     }
+    if (stopping_.load(std::memory_order_acquire)) {
+        return reject(RejectReason::EngineStopping);
+    }
     const std::size_t idx = route_worker(order.symbol_id);
     while (!workers_[idx]->enqueue(order)) {
         if (!started_.load(std::memory_order_acquire) || workers_[idx]->stalled()) {
@@ -431,6 +442,9 @@ bool MatchingEngine::pop_trade(Trade& trade) {
     // Read the count first: a worker's queued trades are then visible before its overflowed ones.
     const bool overflowed = overflow_.pending.load(std::memory_order_acquire) > 0;
     if (trades_out_.pop(trade)) {
+        if (overflowed) {
+            overflow_.popped.fetch_add(1, std::memory_order_relaxed);
+        }
         return true;
     }
     if (!overflowed) {
