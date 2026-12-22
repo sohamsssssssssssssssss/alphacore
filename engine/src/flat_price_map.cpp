@@ -178,6 +178,12 @@ bool FlatPriceMap::remove(std::int64_t price, std::uint64_t order_id) {
     return true;
 }
 
+void FlatPriceMap::reduce(Order& resting, std::uint32_t by) {
+    const std::size_t idx = price_to_index(resting.price);
+    chunks_.at(idx / LevelChunk::kLevels).levels[idx % LevelChunk::kLevels].total_qty -= by;
+    resting.qty -= by;
+}
+
 PriceLevel* FlatPriceMap::best_bid() {
     if (chunks_.empty()) {
         return nullptr;
@@ -218,7 +224,7 @@ BookSideSnapshot FlatPriceMap::snapshot_side(bool is_bid) const {
         ls.total_qty = lvl.total_qty;
         for (const Order* o = lvl.head; o != nullptr; o = o->next) {
             ls.orders.push_back({o->order_id, o->price, o->qty, is_bid ? Side::BID : Side::ASK, o->timestamp_ns,
-                                 o->session_id, o->account_id});
+                                 o->session_id, o->account_id, o->filled});
         }
         snap.levels.push_back(std::move(ls));
     };
