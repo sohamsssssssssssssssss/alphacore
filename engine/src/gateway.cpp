@@ -182,7 +182,6 @@ void Gateway::run() {
     int epoll_fd = -1;
     std::unordered_map<int, ConnState> conns;
     std::unordered_map<std::uint64_t, OrderMeta> order_meta;
-    std::uint64_t next_order_id = 1;
     std::uint64_t next_session = 1;
     const std::uint32_t source = engine_.new_source();
 
@@ -356,7 +355,7 @@ void Gateway::run() {
                     continue;
                 }
 
-                const std::uint64_t oid = next_order_id++;
+                const std::uint64_t oid = engine_.new_order_id();
                 order_meta.emplace(oid, OrderMeta{fd, cit->second.session, cl_ord_id, side, qty});
                 Order order(oid, price, qty, side, symbol_id);
                 order.source = source;

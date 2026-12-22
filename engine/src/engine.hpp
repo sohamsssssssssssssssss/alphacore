@@ -225,6 +225,9 @@ public:
     std::uint64_t rejects_dropped() const { return rejects_.dropped(); }
     // A tag for Order::source, so that a submitter can pick its own rejects out of pop_reject().
     std::uint32_t new_source() { return next_source_.fetch_add(1, std::memory_order_relaxed); }
+    // Unique for this engine's lifetime, so ids survive a gateway restart. Callers who choose their own ids
+    // share the same space and can collide with these; the later order is rejected as a duplicate.
+    std::uint64_t new_order_id() { return next_order_id_.fetch_add(1, std::memory_order_relaxed); }
 
     bool pop_trade(Trade& trade);
     std::vector<BookSnapshot> snapshot_all() const;
@@ -242,4 +245,5 @@ private:
     const std::int64_t tick_size_;
     RejectLog rejects_;
     std::atomic<std::uint32_t> next_source_{1};
+    std::atomic<std::uint64_t> next_order_id_{1};
 };
