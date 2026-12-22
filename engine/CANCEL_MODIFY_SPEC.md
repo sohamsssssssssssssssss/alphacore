@@ -98,6 +98,10 @@ A cancel or modify may name any id; the owner tag decides whether it may act.
   `44` new price). `55` (symbol) and `54` (side) are required and must match the order.
 - Replies: `39=4` cancelled, `39=5` replaced (`14` filled, `151` open), and `35=9` cancel reject (`434=1`
   cancel, `434=2` replace, `58` reason). `39=` is always the last field.
+- A D, F or G without a usable `54`, a `55`, or (D and G) a `38` or `44` is refused with `58=missing or invalid
+  side`, `missing symbol`, `missing quantity` or `missing price`: `39=8` for D, `35=9` for F and G. The reject of
+  a D with no usable side carries no `54`. A message with no `11` (or F/G with no `41`) is still ignored: there
+  is nothing to name in a reply.
 - A client can only name its own orders: ClOrdIDs are looked up per connection.
 - A new order, or a new `11` on F/G, must not equal a ClOrdID still in use on that connection
   (`duplicate ClOrdID`).

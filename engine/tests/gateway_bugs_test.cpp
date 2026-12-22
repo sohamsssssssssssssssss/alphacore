@@ -243,6 +243,38 @@ bool caller_id_is_not_the_gateways(std::uint16_t port) {
     return expect(c.report(), {"11=TAKE", "31=50", "39=2"}) && c.report(500).empty();
 }
 
+// A D, F or G short of a price, quantity, symbol or usable side is answered, not dropped.
+bool missing_fields(std::uint16_t port) {
+    Client c(port);
+    auto send = [&](std::vector<std::string> fields) {
+        fields.push_back("10=000");
+        c.write(Client::frame(fields));
+        return c.report();
+    };
+    const std::string d = "35=D", side = "54=1", qty = "38=10", px = "44=100", sym = "55=TEST";
+    if (!expect(send({d, "11=A", side, qty, sym}), {"11=A", "54=1", "58=missing price", "39=8"}) ||
+        !expect(send({d, "11=A", side, px, sym}), {"11=A", "58=missing quantity", "39=8"}) ||
+        !expect(send({d, "11=A", side, qty, px}), {"11=A", "58=missing symbol", "39=8"}) ||
+        !expect(send({d, "11=A", side, qty, px, "55="}), {"11=A", "58=missing symbol", "39=8"})) {
+        return false;
+    }
+    for (const std::vector<std::string>& fields : {std::vector<std::string>{d, "11=A", qty, px, sym},
+                                                  std::vector<std::string>{d, "11=A", "54=7", qty, px, sym}}) {
+        const std::string r = send(fields);
+        if (!expect(r, {"11=A", "58=missing or invalid side", "39=8"}) || r.find("\x01" "54=") != std::string::npos) {
+            return false;  // there is no side to echo
+        }
+    }
+    c.order("A", "1", "10");  // none of the rejects took the ClOrdID
+    if (!expect(send({"35=F", "11=C", "41=A", side}), {"35=9", "11=C", "434=1", "58=missing symbol", "39=0"}) ||
+        !expect(send({"35=F", "11=C", "41=A", "54=7", sym}), {"35=9", "58=missing or invalid side", "39=0"}) ||
+        !expect(send({"35=G", "11=C", "41=A", side, qty, sym}), {"35=9", "434=2", "58=missing price", "39=0"})) {
+        return false;
+    }
+    c.cancel("C", "A");
+    return expect(c.report(), {"11=C", "41=A", "39=4"});
+}
+
 bool reject_book_limit(std::uint16_t port) {
     Client c(port);
     c.order("ONE", "1", "10", "100", "AAA");
@@ -583,6 +615,7 @@ std::vector<Case> cases() {
              const auto symbol = static_cast<std::uint32_t>(std::hash<std::string>{}("TEST"));
              e.route(Order(1, 50, 1, Side::BID, symbol));
          }},
+        {"missing_fields", missing_fields},
         {"sigpipe", sigpipe, plain_engine, [](MatchingEngine&, std::uint16_t) {},
          [](MatchingEngine&) { return true; }, 600},
         {"restart_new_object", after_restart, plain_engine,

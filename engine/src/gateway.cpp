@@ -168,15 +168,15 @@ struct Message {
     std::string cl_ord_id;
     std::string orig_cl_ord_id;
     Side side{Side::BID};
+    bool has_side{false};  // 54 was 1 or 2
     std::uint32_t qty{0};
     std::int64_t price{0};
     std::uint32_t symbol_id{0};
-    const char* error{nullptr};  // a quantity or price that cannot be taken
+    const char* error{nullptr};  // a field that is missing or cannot be taken
 };
 
-// False: not a complete D, F or G, ignore it.
+// False: not a D, F or G, or without the ids a reply would name, ignore it.
 bool parse_message(const std::string& text, std::int64_t units, Message& out) {
-    bool has_side = false;
     std::string symbol, qty, price;
     bool has_qty = false;
     bool has_price = false;
@@ -198,7 +198,7 @@ bool parse_message(const std::string& text, std::int64_t units, Message& out) {
         } else if (tag == "54") {
             if (val == "1" || val == "2") {
                 out.side = val == "1" ? Side::BID : Side::ASK;
-                has_side = true;
+                out.has_side = true;
             }
         } else if (tag == "38") {
             qty = val;
@@ -212,11 +212,18 @@ bool parse_message(const std::string& text, std::int64_t units, Message& out) {
     }
 
     const bool priced = out.type == 'D' || out.type == 'G';
-    if (out.type == 0 || out.cl_ord_id.empty() || !has_side || symbol.empty() ||
-        (priced && !(has_qty && has_price)) || (out.type != 'D' && out.orig_cl_ord_id.empty())) {
+    if (out.type == 0 || out.cl_ord_id.empty() || (out.type != 'D' && out.orig_cl_ord_id.empty())) {
         return false;
     }
-    if (priced) {
+    if (!out.has_side) {
+        out.error = "missing or invalid side";
+    } else if (symbol.empty()) {
+        out.error = "missing symbol";
+    } else if (priced && !has_qty) {
+        out.error = "missing quantity";
+    } else if (priced && !has_price) {
+        out.error = "missing price";
+    } else if (priced) {
         if (!parse_int(qty, out.qty)) {
             out.error = "invalid quantity";
         }
@@ -244,10 +251,12 @@ std::string build_exec_report(const std::string& cl_ord_id, Side side, std::uint
     return fix;
 }
 
-std::string build_reject(const std::string& cl_ord_id, Side side, const char* reason) {
+std::string build_reject(const std::string& cl_ord_id, Side side, const char* reason, bool has_side = true) {
     std::string fix = "35=8\x01";
     fix += "11=" + cl_ord_id + "\x01";
-    fix += side_field(side);
+    if (has_side) {
+        fix += side_field(side);
+    }
     fix += std::string("58=") + reason + "\x01";
     fix += "39=8\x01";
     return fix;
@@ -468,7 +477,7 @@ void Gateway::run() {
             error = "duplicate ClOrdID";
         }
         if (error != nullptr) {
-            send_to(conn.fd, conn.session, build_reject(msg.cl_ord_id, msg.side, error));
+            send_to(conn.fd, conn.session, build_reject(msg.cl_ord_id, msg.side, error, msg.has_side));
             return;
         }
         const std::uint64_t oid = engine_.new_order_id();
@@ -494,7 +503,7 @@ void Gateway::run() {
             error = "duplicate ClOrdID";
         } else if (meta == order_meta.end()) {
             error = to_string(RejectReason::UnknownOrder);
-        } else if (meta->second.side != msg.side || meta->second.symbol_id != msg.symbol_id) {
+        } else if (error == nullptr && (meta->second.side != msg.side || meta->second.symbol_id != msg.symbol_id)) {
             error = "does not match the order";
         }
         if (error == nullptr) {
