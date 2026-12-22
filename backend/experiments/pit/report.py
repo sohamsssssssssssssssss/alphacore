@@ -48,13 +48,12 @@ def _side(data, result):
     invested = [(r.equity - r.cash) / r.equity for r in rebalances]
     turnover = [sum(abs(v) for v in r.trades.values()) / (r.equity + r.costs) for r in rebalances[1:]]
     carried = []
-    for r in [*rebalances, None]:
-        day = r.day if r else data.m.terminal
-        for security in (r.holdings if r else rebalances[-1].holdings):
-            if not data.tradeable(security, day):
-                price_day = data.carry(security, day)[1]
-                carried.append({"date": day.isoformat(), "security": security, "source_date": price_day.isoformat(),
-                                "age_sessions": data.index[day] - data.index[price_day]})
+    used = [(r.day, security, data.carry(security, r.day)[1])
+            for r in rebalances for security in r.holdings if not data.tradeable(security, r.day)]
+    used += [(data.m.terminal, security, source) for security, source in result.carried_at_mark]
+    for day, security, price_day in used:
+        carried.append({"date": day.isoformat(), "security": security, "source_date": price_day.isoformat(),
+                        "age_sessions": data.index[day] - data.index[price_day]})
     return {"standalone_ir": _ir(np.asarray(result.returns)),
             "total_costs": sum(r.costs for r in rebalances),
             "turnover_after_entry": float(np.mean(turnover)) if turnover else 0.0,

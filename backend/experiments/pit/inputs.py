@@ -73,3 +73,4 @@ class Result:
     rebalances: list                # [Rebalance], from the first month-end that meets the start gate
     terminal_equity: float
     returns: list                   # one per rebalance: next equity / this equity - 1; the last uses terminal
+    carried_at_mark: tuple | list = ()  # (security, source day) of each carried price the terminal mark used
