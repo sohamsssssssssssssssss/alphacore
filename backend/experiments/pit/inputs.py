@@ -51,6 +51,7 @@ class Market:
     cessations: dict = field(default_factory=dict)  # id -> [Cessation]
     weekend: dict = field(default_factory=dict)     # id -> {weekend date: Row}
     reviews: dict = field(default_factory=dict)     # (id, day) -> "no_missing_action" | "action_missing"
+    confirmed: dict = field(default_factory=dict)   # id -> {(ex_date, review flag)} (A5 §6)
 
 
 @dataclass(frozen=True)

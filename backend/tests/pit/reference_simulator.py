@@ -135,6 +135,27 @@ def same_day(group, p):
             raise _Problem("dividends >= price")
         return 1 - total / p, 1.0
     share_events = [a for a in group if a.kind in (Kind.SPLIT, Kind.BONUS)]
+    undocumented = not any(a.basis in ("pre", "post") or a.order is not None for a in group)
+    if undocumented and len(group) == 2 and sorted(a.kind.value for a in group) == ["bonus", "split"]:  # A5 §16
+        (f1, g1), (f2, g2) = (one_factor(a, p) for a in group)
+        return f1 * f2, g1 * g2
+    if (undocumented and dividends and len(others) == 1 and others[0].kind is Kind.RIGHTS
+            and not others[0].partly_paid):  # A5 §17: both orders, by rupee value of one old share
+        cash = sum(cash_of(a) for a in dividends)
+        if cash >= p:
+            raise _Problem("dividend >= price")
+        first = (p - cash) / p * one_factor(others[0], p - cash)[0]
+        second = (p * one_factor(others[0], p)[0] - cash) / p
+        if min(first, second) <= 0 or max(first, second) > min(first, second) * 1.02:
+            raise _Problem("dividend and rights order changes the factor by over 2%")
+        return first, 1.0
+    if dividends and len(share_events) == 1 == len(others) and undocumented:  # A5 §11
+        cash = sum(cash_of(a) for a in dividends)
+        ratio = one_factor(share_events[0], p)[1]
+        low, high = sorted((ratio - cash * ratio / p, ratio - cash / p))
+        if cash >= p or low <= 0 or high > low * 1.02:
+            raise _Problem("share basis changes the factor by over 2%")
+        return ratio - cash * ratio / p, ratio
     if share_events:
         for d in dividends:
             if d.basis not in ("pre", "post") or not d.announcement:

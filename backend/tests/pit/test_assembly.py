@@ -54,7 +54,7 @@ def test_difference_with_no_matching_action_aborts():
 
 
 def test_factor_and_record_problems_carry_security_and_date():
-    kind = [act(Kind.DISTRIBUTION_IN_KIND, 1)]
+    kind = [act(Kind.UNCLASSIFIED, 1)]
     assert reasons(ac.security_events("AAA", bars(100, 97), S[:2], kind)) == [(Reason.UNSUPPORTED_EVENT, "AAA", S[1])]
     conflict = [act(Kind.DIVIDEND, 1, amount=1), act(Kind.DIVIDEND, 1, amount=2)]
     assert reasons(ac.security_events("AAA", bars(100, 99), S[:2], conflict)) == [

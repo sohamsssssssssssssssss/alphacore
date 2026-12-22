@@ -69,7 +69,7 @@ def write_archive(root, series=None, days=DAYS, lists=None, export_rows=(), term
         files[f"lists/indices_data{last:%b%Y}.zip"] = monthly_list(last, lists[(y, m)] if lists else NAMES + FILLER)
     files["actions/nse.csv"] = export(export_rows).encode()
     files["symbolchange.csv"] = ("NAME,OLD,NEW,DATE\n" + changes).encode()
-    for name in ("actions", "cessations", "notices", "isin_links", "reviews"):
+    for name in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations"):
         records = (terms or {}).get(name, [])
         files[f"terms/{name}.jsonl"] = "".join(json.dumps(r) + "\n" for r in records).encode()
     files["terms/holidays.json"] = b"{}"
@@ -79,7 +79,7 @@ def write_archive(root, series=None, days=DAYS, lists=None, export_rows=(), term
         (root / path).write_bytes(data)
         entry = {"path": path, "sha256": hashlib.sha256(data).hexdigest()}
         if path.startswith("actions/"):
-            entry.update({"from": "2012-04-01", "to": "2023-03-31"})
+            entry.update({"from": "2012-04-01", "to": "2023-03-31", "retrieved": "2023-03-31"})
         entries.append(entry)
     (root / "MANIFEST.json").write_text(json.dumps({"files": entries}))
     return root
