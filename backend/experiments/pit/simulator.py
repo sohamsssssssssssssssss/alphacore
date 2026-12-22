@@ -157,14 +157,14 @@ class Data:
         order = sorted(names, key=lambda n: (-float(score[n]), n))
         return frozenset(ids[n] for n in names), [ids[n] for n in order]
 
-    def resumed(self, s, previous, day, spent):
+    def resumed(self, s, previous, day):
         """
         Did a capital reduction with cash on s, not keeping trading, take effect since the execution at
         `previous` and s trade again by `day`? Then A4 §9 applies from the effective date (A5, last case).
         """
         for c in self.m.cessations.get(s, []):
             if not (c.kind == "reduction" and c.cash_per_share and c.effective and previous <= c.effective < day
-                    and (s, c.effective) not in spent and not trading_cash_reduction(self.m, s, c)):
+                    and not trading_cash_reduction(self.m, s, c)):
                 continue
             record = replace(c, kind="swap", acquirer=s)
             if not self.traded_since(record, s, day):
@@ -347,7 +347,7 @@ def walk(data, config, sensitivity=False):
     for k, (rank, day) in enumerate(plan):
         conflicts(day)
         for s in sorted(held):
-            resumed = k and attempt(data.resumed, s, plan[k - 1][1], day, spent)
+            resumed = k and attempt(data.resumed, s, plan[k - 1][1], day)
             if data.observed(s, day) and not resumed:
                 continue
             if not data.observed(s, day):
@@ -405,7 +405,7 @@ def walk(data, config, sensitivity=False):
     mark, end = data.m.terminal, sessions[-1]
     conflicts(mark)
     for s in sorted(held):  # evidence that only the terminal mark consults
-        resumed = attempt(data.resumed, s, plan[-1][1], mark, spent)
+        resumed = attempt(data.resumed, s, plan[-1][1], mark)
         if data.observed(s, mark) and not resumed:
             continue
         if not data.observed(s, mark):
@@ -460,7 +460,7 @@ class _Book:
         for claim in [c for c in self.claims if c["due"] <= day]:
             self._settle(claim, day)
         for s in sorted(self.holdings):
-            resumed = previous is not None and data.resumed(s, previous, day, self.spent)
+            resumed = previous is not None and data.resumed(s, previous, day)
             if data.observed(s, day) and not resumed:
                 continue
             record = data.consideration(s, day, self.spent, resumed) if consider or resumed else None

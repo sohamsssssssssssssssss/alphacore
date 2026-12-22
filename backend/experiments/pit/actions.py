@@ -236,8 +236,7 @@ def day_dividends(payments):
         found = [a for payments_of in rows.values() for a in payments_of]
         if len(rows) < 2 or all(a.component for a in found):
             continue
-        types = {a.component for a in found if a.component}
-        if len(types) > 1 or len(rows) > 2 or any(sum(r == row for r, _ in kept) > 1 for row in rows):
+        if len(rows) > 2 or any(sum(r == row for r, _ in kept) > 1 for row in rows):
             clash = "one amount in more than two rows or payments, one without a stated type"
             continue
         one = next((x for x in found if x.component), found[0])
@@ -271,17 +270,15 @@ def same_day_bases(actions, p):
     dividends = [x for x in actions if x.kind is Kind.DIVIDEND]
     others = [x for x in actions if x.kind is not Kind.DIVIDEND]
     if not (dividends and len(others) == 1 and others[0].kind in (Kind.SPLIT, Kind.BONUS, Kind.RIGHTS)
-            and not distributes(others[0]) and all(x.basis is None and x.order is None for x in actions)):
+            and all(x.basis is None and x.order is None for x in actions)):
         return None
     total = sum(_dividend(x) for x in dividends)
     other, share = others[0], total / p
     if other.kind is not Kind.RIGHTS:
         g = factor(other, p)[1]
         return (1 - share) * g, g - share
-    first = 1 - share
-    if first > 0:
-        first *= factor(other, p - total)[0]
-    return first, factor(other, p)[0] - share
+    # at or below a price of zero the right lapses, so a dividend that big stays zero or less
+    return (1 - share) * factor(other, p - total)[0], factor(other, p)[0] - share
 
 
 def distributes(x):
@@ -409,8 +406,7 @@ def combine(actions, p, open_price=None):
                          dividends[0])
         return pre, factor(next(x for x in actions if x.kind is not Kind.DIVIDEND), p)[1]
     # 16: two ratios of one share count, so no order is needed
-    if (len(actions) == 2 and {x.kind for x in actions} == {Kind.BONUS, Kind.SPLIT}
-            and all(x.order is None for x in actions)):
+    if len(actions) == 2 and {x.kind for x in actions} == {Kind.BONUS, Kind.SPLIT}:
         (f1, g1), (f2, g2) = (factor(x, p) for x in actions)
         return f1 * f2, g1 * g2
     if dividends and len(actions) == 2:

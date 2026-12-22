@@ -12,7 +12,7 @@ from experiments.pit.actions import Kind
 from .archive_helpers import closes, export, write_archive
 from .test_amendment_4 import cash_reduction
 from .test_amendment_5 import loaded, of, problems
-from .test_holding_rules import E1, FREE, S, aborts, act, build, flat_equity, note, run, step
+from .test_holding_rules import E1, FREE, S, T, aborts, act, build, flat_equity, note, run, step
 from .test_runner import phase_one, repo  # noqa: F401  (fixture)
 
 DAY = date(2013, 6, 3)
@@ -272,3 +272,42 @@ def test_the_reference_agrees_on_16_and_17(group):
     from . import reference_simulator as reference
     group = [replace(x, component=c) for x, c in zip(group, ("interim", "special", "", ""))]
     assert reference.same_day(group, 100) == pytest.approx(ac.combine(group, 100))
+
+
+def test_a_consolidation_that_comes_first_links_too(tmp_path):
+    got = loaded(tmp_path, ["Capital Reduction Rs 10 To Rs 3 / Consolidation Rs 5 To Rs 10"])
+    assert ac.combine(of(got), 100) == (pytest.approx(2), pytest.approx(2))
+
+
+def test_two_consolidations_beside_a_reduction_are_not_linked(tmp_path):
+    row = "Capital Reduction Rs 10 To Rs 5 / Consolidation Rs 5 To Rs 10 / Consolidation Rs 10 To Rs 20"
+    assert [a.order for a in of(loaded(tmp_path, [row]))] == [None] * 3  # none of them is given an order
+
+
+def test_no_effect_rows_are_not_listed_as_repeats():
+    pair = [act(Kind.NO_EFFECT, i, from_text=True) for i in (1, 9)]
+    assert ac.export_repeats(pair) == []
+
+
+def test_a_share_date_on_the_first_resumed_day_is_booked():
+    flat_equity(run(reduced(share_date=S[X + 8])))
+
+
+@pytest.mark.parametrize("sensitivity", [False, True])
+def test_phase_one_sees_bad_terms_of_a_resumed_reduction(sensitivity):
+    found = simulator.walk(simulator.Data(reduced(ratio=0.0)), FREE, sensitivity=sensitivity).problems
+    assert Reason.MISSING_TERMS in {p.reason for p in found}
+
+
+def test_the_walk_sees_a_reduction_resumed_before_the_terminal_mark():
+    last = max(i for i in range(E1, T) if S[i] < S[T] and S[i].month != S[T].month) - 8  # after the last execution
+    price = lambda i: 100 if i <= last else None if i < last + 7 else 112.5  # noqa: E731
+    m = reduced(price, effective=S[last], ratio=0.0, cash_date=S[last + 2], share_date=S[last + 3])
+    assert Reason.MISSING_TERMS in {p.reason for p in simulator.walk(simulator.Data(m), FREE).problems}
+
+
+def test_a_reduction_after_the_mark_counts_for_a_name_dark_at_the_mark():
+    price = lambda i: None if T - 3 <= i < T + 3 or T + 3 < i < T + 12 else 100 if i <= T + 3 else 112.5  # noqa: E731
+    m = build(price, cessations=[note(T - 3), replace(cash_reduction(), effective=S[T + 3], ratio=0.8,
+                                                     cash_date=S[T + 5], share_date=S[T + 6])])
+    assert run(m).returns[-1] == pytest.approx(-0.1 * 0.995 / 6, rel=1e-2)  # 0.8 x 100 + 10 = 90
