@@ -71,6 +71,7 @@ class Action:
     from_text: bool = False
     with_cash: bool = False            # a capital reduction with cash on a name that keeps trading
     parts: tuple = ()                  # the payments a summed dividend holds, for A3 §11
+    listed_twice: tuple = ()           # amounts two rows list and that count once (A5 §19)
 
 
 def _validate(x):
@@ -183,6 +184,27 @@ def text_action(x, row, history, spans):
                   row=row["purpose"], from_text=True), log
 
 
+def linked_reduction(pairs):
+    """
+    A5 §18 over one row's [(Reading, Action)]: a face-value cut and a consolidation that share a value are
+    ordered by it, and the cut leaves the share count unchanged.
+    """
+    cuts = [i for i, (x, _) in enumerate(pairs) if x.kind is Kind.REDUCTION]
+    joins = [i for i, (x, _) in enumerate(pairs) if x.kind is Kind.SPLIT and x.old_shares]
+    if len(cuts) != 1 or len(joins) != 1:
+        return pairs
+    cut, join = pairs[cuts[0]][0], pairs[joins[0]][0]
+    old, new = join.new_shares, join.old_shares  # face values: a consolidation raises them
+    if cut.face_to is None or cut.face_to >= cut.face_from or new <= old or not (
+            cut.face_to == old or new == cut.face_from):
+        return pairs
+    first = cut.face_to == old  # the order changes no factor: the cut's f is 1
+    out = list(pairs)
+    out[cuts[0]] = (cut, replace(out[cuts[0]][1], old_shares=1, new_shares=1, order=1 if first else 2))
+    out[joins[0]] = (join, replace(out[joins[0]][1], order=2 if first else 1))
+    return out
+
+
 def occurrences(rows):
     """{(security, ex-date, PURPOSE): rows in whichever export file holds the most}. rows carry "file"."""
     out = {}
@@ -205,6 +227,27 @@ def day_dividends(payments):
             ignored.append(purpose)
         else:
             kept.append((purpose, a))
+    amounts = {}  # rupees -> {row: its payments of that amount}
+    for row, a in kept:
+        if _cash(a) is not None:
+            amounts.setdefault(round(_cash(a), 9), {}).setdefault(row, []).append(a)
+    twice, clash = [], None
+    for amount, rows in amounts.items():
+        found = [a for payments_of in rows.values() for a in payments_of]
+        if len(rows) < 2 or all(a.component for a in found):
+            continue
+        types = {a.component for a in found if a.component}
+        if len(types) > 1 or len(rows) > 2 or any(sum(r == row for r, _ in kept) > 1 for row in rows):
+            clash = "one amount in more than two rows or payments, one without a stated type"
+            continue
+        one = next((x for x in found if x.component), found[0])
+        row = next(r for r, payments_of in rows.items() if one in payments_of)
+        kept = [(r, a) for r, a in kept if not any(a is x for x in found)] + [(row, one)]
+        twice.append(amount)
+
+    def marked(actions):
+        return [replace(actions[0], listed_twice=tuple(twice)), *actions[1:]] if twice else actions
+
     untyped = [(p, a) for p, a in kept if not a.component]
     typed = {}
     for p, a in kept:
@@ -212,27 +255,33 @@ def day_dividends(payments):
             typed.setdefault((a.component, a.amount, a.percent), a)
     actions = [a for _, a in untyped] + list(typed.values())
     if not untyped or len(actions) < 2:
-        return actions, ignored, None
-    if any(q != p and _cash(a) is not None and _cash(a) == _cash(b) for p, a in untyped for q, b in kept):
-        return actions, ignored, "the same amount in two rows, one without a stated type"
-    if any(_cash(a) is None for a in actions) or len({k[0] for k in typed}) != len(typed):
-        return actions, ignored, None  # a missing term, or two amounts of one type: aborts further on
-    return [replace(actions[0], amount=round(sum(map(_cash, actions)), 9), percent=None, component="",
-                    face_value=None, face_value_source=None, parts=tuple(actions))], ignored, None
+        return marked(actions), ignored, clash
+    if clash or any(_cash(a) is None for a in actions) or len({k[0] for k in typed}) != len(typed):
+        return marked(actions), ignored, clash  # a missing term, or two amounts of one type: aborts further on
+    return marked([replace(actions[0], amount=round(sum(map(_cash, actions)), 9), percent=None, component="",
+                    face_value=None, face_value_source=None, parts=tuple(actions))]), ignored, None
 
 
 def same_day_bases(actions, p):
     """
-    (pre, post) price factors of an undocumented dividend + split, consolidation or bonus, else None (A5 §11).
+    The two price factors of an undocumented day, else None. A dividend with a split, consolidation or bonus
+    (A5 §11): (per pre-event share, per post-event share). A dividend with rights (§17): (dividend first,
+    rights first).
     """
     dividends = [x for x in actions if x.kind is Kind.DIVIDEND]
     others = [x for x in actions if x.kind is not Kind.DIVIDEND]
-    if not (dividends and len(others) == 1 and others[0].kind in (Kind.SPLIT, Kind.BONUS)
-            and all(x.basis is None and x.order is None for x in actions)):
+    if not (dividends and len(others) == 1 and others[0].kind in (Kind.SPLIT, Kind.BONUS, Kind.RIGHTS)
+            and not distributes(others[0]) and all(x.basis is None and x.order is None for x in actions)):
         return None
     total = sum(_dividend(x) for x in dividends)
-    g = factor(others[0], p)[1]
-    return (1 - total / p) * g, g - total / p
+    other, share = others[0], total / p
+    if other.kind is not Kind.RIGHTS:
+        g = factor(other, p)[1]
+        return (1 - share) * g, g - share
+    first = 1 - share
+    if first > 0:
+        first *= factor(other, p - total)[0]
+    return first, factor(other, p)[0] - share
 
 
 def distributes(x):
@@ -356,9 +405,14 @@ def combine(actions, p, open_price=None):
         pre, post = bases
         if min(pre, post) <= 0 or abs(pre - post) / min(pre, post) > MAX_BASIS_GAP:
             raise _error(Reason.SAME_DAY_BASIS,
-                         f"factor {pre:.6f} per pre-event share, {post:.6f} per post-event: document needed",
+                         f"factor {pre:.6f} (pre: dividend first), {post:.6f} (post: the other order): document needed",
                          dividends[0])
         return pre, factor(next(x for x in actions if x.kind is not Kind.DIVIDEND), p)[1]
+    # 16: two ratios of one share count, so no order is needed
+    if (len(actions) == 2 and {x.kind for x in actions} == {Kind.BONUS, Kind.SPLIT}
+            and all(x.order is None for x in actions)):
+        (f1, g1), (f2, g2) = (factor(x, p) for x in actions)
+        return f1 * f2, g1 * g2
     if dividends and len(actions) == 2:
         dividend, = dividends
         other, = [x for x in actions if x is not dividend]
@@ -390,7 +444,7 @@ def _terms(r):
     """What a record says happens, without where or when it was said."""
     out = replace(r, symbol="", source="", ex_date=None, announcement=None, announced=None, established_by=None,
                   basis=None, order=None, revises=None, separate_evidence=None, spos_circular=None, row=None,
-                  from_text=False, parts=())
+                  from_text=False, parts=(), listed_twice=())
     if r.kind in (Kind.SPLIT, Kind.REDUCTION) and r.old_shares and r.new_shares:
         return replace(out, old_shares=round(r.old_shares / r.new_shares, 9), new_shares=1)
     if r.kind in (Kind.BONUS, Kind.RIGHTS) and r.a and r.b:
@@ -438,16 +492,34 @@ def resolve_records(records):
     return out
 
 
+def _same_type(a, b):  # an unstated dividend type cannot be told apart from any other
+    return a.kind is b.kind and (a.component == b.component or not a.component or not b.component)
+
+
+def _near(a, b):
+    """Same type, different ex-dates within 60 days, and the same terms (two reductions whatever theirs)."""
+    return (_same_type(a, b) and 0 < (b.ex_date - a.ex_date).days <= MOVED_DAYS
+            # A4: two capital reductions this close need evidence even when their ratios differ
+            and (a.kind is Kind.REDUCTION or replace(_terms(a), component="") == replace(_terms(b), component="")))
+
+
+def _by_date(records):
+    return sorted((p for r in records for p in r.parts or (r,) if p.ex_date), key=lambda r: r.ex_date)
+
+
+def export_repeats(records):
+    """[(kind, first ex-date, second)]: two export rows that A5 §15 counts as two events."""
+    return list(dict.fromkeys((a.kind.value, a.ex_date, b.ex_date) for a, b in combinations(_by_date(records), 2)
+                              if a.from_text and b.from_text and a.kind is not Kind.NO_EFFECT and _near(a, b)))
+
+
 def moved_ex_dates(records):
     """(kept, problems) for one security's records of one type on different ex-dates (A3 §11)."""
-    def same_type(a, b):  # an unstated dividend type cannot be told apart from any other
-        return a.kind is b.kind and (a.component == b.component or not a.component or not b.component)
-
     whole, records = records, [p for r in records for p in r.parts or (r,)]
     dropped, clashes = set(), []
     for new in records:
         for old in records:
-            if old is new or not same_type(old, new) or new.revises != old.ex_date:
+            if old is new or not _same_type(old, new) or new.revises != old.ex_date:
                 continue
             if not (_dated(new) and new.announced < old.ex_date):
                 clashes.append((old, new, "revision not announced before both ex-dates"))
@@ -457,9 +529,7 @@ def moved_ex_dates(records):
                 dropped.add(id(old))
     kept = [r for r in records if id(r) not in dropped]
     for a, b in combinations(sorted(kept, key=lambda r: r.ex_date), 2):
-        if (same_type(a, b) and 0 < (b.ex_date - a.ex_date).days <= MOVED_DAYS
-                # A4: two capital reductions this close need evidence even when their ratios differ
-                and (a.kind is Kind.REDUCTION or replace(_terms(a), component="") == replace(_terms(b), component=""))
+        if (_near(a, b) and not (a.from_text and b.from_text)  # A5 §15: two export rows are two events
                 and not (a.separate_evidence or b.separate_evidence)):
             clashes.append((a, b, "no revision and no evidence of two events"))
     kept = []
@@ -584,7 +654,8 @@ class SecurityEvents:
     priors: list      # P and its age in sessions on every ex-date (A2 §3)
     prevclose_matches: list  # which close PREVCLOSE matched, where there was more than one (A3 §§1-2)
     idle: list = field(default_factory=list)  # ex-dates of no-effect records dropped (A4: each is logged)
-    bases: list = field(default_factory=list)  # A5 §11 cases, with both factors
+    bases: list = field(default_factory=list)  # A5 §11 and §17 cases, with both factors
+    twice: list = field(default_factory=list)  # A5 §19 cases
 
 
 def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None, held=lambda day: False,
@@ -597,12 +668,18 @@ def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None,
     """
     weekend, reviews = weekend or {}, reviews or {}
     events, problems, demergers, flagged, priors, matches = [], [], [], [], [], []
-    skip, share_at, bases = set(), {}, []
+    skip, share_at, bases, twice = set(), {}, [], []
 
     def record(exc, day):
         problems.append(replace(exc.problem, symbol=symbol, on=day))
 
     def review(group, p, day):
+        for amount in (v for x in group for v in x.listed_twice):
+            over = amount > MAX_BASIS_GAP * p
+            twice.append({"symbol": symbol, "ex_date": day, "amount": amount, "over_2pct": over})
+            if over:
+                problems.append(Problem(Reason.UNRESOLVED_RECORDS, "document needed: an amount two rows list "
+                                        "is over 2% of the prior close", symbol, day))
         for flag, detail in review_flags(group, p):
             if not any((x.ex_date, flag) in confirmed for x in group):
                 problems.append(Problem(Reason.REVIEW_UNCONFIRMED, f"{flag}: {detail}", symbol, day))
@@ -661,7 +738,9 @@ def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None,
                         review(by_ex_date[d], p, d)
                     both = None if first else same_day_bases(group, p)
                     if both:
-                        bases.append({"symbol": symbol, "ex_date": day, "pre": both[0], "post": both[1]})
+                        event = next(a.kind.value for a in group if a.kind is not Kind.DIVIDEND)
+                        bases.append({"symbol": symbol, "ex_date": day, "event": event,
+                                      "pre": both[0], "post": both[1]})
                     f, g = combine(group, p, opening)
                     # OPEN/P already holds later actions' price effect; only their share basis is kept
                     shares = [(d, prod(_covered(a, p) for a in by_ex_date[d])) for d in later]
@@ -689,4 +768,4 @@ def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None,
                 record(exc, day)
         if observed:
             last = (day, row.close, index)
-    return SecurityEvents(events, problems, demergers, flagged, priors, matches, bases=bases)
+    return SecurityEvents(events, problems, demergers, flagged, priors, matches, bases=bases, twice=twice)

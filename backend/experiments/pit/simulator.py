@@ -2,7 +2,6 @@
 Registry #17 simulator (protocol §§1-6, Amendments 2 and 3). Selection, sizing and the cost model are
 #14's own functions; this file supplies their inputs from point-in-time data and applies the holding rules.
 
-Where the rules do not settle a case it raises UNSETTLED_RULE; nothing is chosen.
 """
 from __future__ import annotations
 
@@ -158,7 +157,30 @@ class Data:
         order = sorted(names, key=lambda n: (-float(score[n]), n))
         return frozenset(ids[n] for n in names), [ids[n] for n in order]
 
-    def consideration(self, s, day, spent=()):
+    def resumed(self, s, previous, day, spent):
+        """
+        Did a capital reduction with cash on s, not keeping trading, take effect since the execution at
+        `previous` and s trade again by `day`? Then A4 §9 applies from the effective date (A5, last case).
+        """
+        for c in self.m.cessations.get(s, []):
+            if not (c.kind == "reduction" and c.cash_per_share and c.effective and previous <= c.effective < day
+                    and (s, c.effective) not in spent and not trading_cash_reduction(self.m, s, c)):
+                continue
+            record = replace(c, kind="swap", acquirer=s)
+            if not self.traded_since(record, s, day):
+                continue
+            if c.effective == previous:
+                raise stop(Reason.CONFLICTING_EVIDENCE, "capital reduction effective on an execution day: "
+                           "entitlement at that open is not stated", s, previous)
+            valued = self.acquirer_close(record, s)[0]
+            first = next(d for d in self.m.sessions[bisect_right(self.m.sessions, valued):] if self.observed(s, d))
+            if c.share_date and c.share_date > first:
+                raise stop(Reason.CONFLICTING_EVIDENCE, "trades again before the share date of the new shares",
+                           s, first)
+            return True
+        return False
+
+    def consideration(self, s, day, spent=(), resumed=False):
         """
         The record that has replaced s's shares by `day`, or None. Only asked when s has no observation.
         A capital reduction with cash is returned as a swap into s itself (A4 §9); `spent` holds those applied.
@@ -193,7 +215,7 @@ class Data:
                                                   or (record.cash_per_share and record.cash_date is None))))
         if missing:
             raise stop(Reason.MISSING_TERMS, f"{record.kind}: insufficient evidence", s, day)
-        if own and self.traded_since(record, s, day):
+        if own and not resumed and self.traded_since(record, s, day):
             return None  # it resumed, so this is no longer consideration for a frozen holding
         return record
 
@@ -306,16 +328,6 @@ def walk(data, config, sensitivity=False):
         except PitAbort:
             return False
 
-    def cash_reduction_while_trading(s, previous, day):
-        for c in data.m.cessations.get(s, []):
-            if (c.kind == "reduction" and c.cash_per_share and c.effective and previous <= c.effective < day
-                    and (s, c.effective) not in spent and not trading_cash_reduction(data.m, s, c)):
-                record = replace(c, kind="swap", acquirer=s)
-                if attempt(data.traded_since, record, s, day):
-                    problems.append(Problem(Reason.UNSETTLED_RULE, "trades after a capital reduction with cash "
-                                            "without having been replaced: how are the cash and new shares booked?",
-                                            s, day))
-
     def not_credited(s, record):  # A4 §8c: acquirer events between the effective date and delivery
         uncredited.extend(
             {"security": record.acquirer, "swapped_from": s, "date": e.effective.isoformat()}
@@ -335,15 +347,15 @@ def walk(data, config, sensitivity=False):
     for k, (rank, day) in enumerate(plan):
         conflicts(day)
         for s in sorted(held):
-            if k and not sensitivity:
-                cash_reduction_while_trading(s, plan[k - 1][1], day)
-            if data.observed(s, day):
+            resumed = k and attempt(data.resumed, s, plan[k - 1][1], day, spent)
+            if data.observed(s, day) and not resumed:
                 continue
-            cases.setdefault(s, _case(data, s, day))  # before it can leave holdings
-            if sensitivity:
+            if not data.observed(s, day):
+                cases.setdefault(s, _case(data, s, day))  # before it can leave holdings
+            if sensitivity and not resumed:  # a resumed reduction is booked in the sensitivity too
                 held.remove(s)
                 continue
-            record = attempt(data.consideration, s, day, spent)
+            record = attempt(data.consideration, s, day, spent, bool(resumed))
             if record is None:
                 continue
             if record.kind == "swap":
@@ -393,14 +405,14 @@ def walk(data, config, sensitivity=False):
     mark, end = data.m.terminal, sessions[-1]
     conflicts(mark)
     for s in sorted(held):  # evidence that only the terminal mark consults
-        if not sensitivity:
-            cash_reduction_while_trading(s, plan[-1][1], mark)
-        if data.observed(s, mark):
+        resumed = attempt(data.resumed, s, plan[-1][1], mark, spent)
+        if data.observed(s, mark) and not resumed:
             continue
-        cases.setdefault(s, _case(data, s, mark))
-        if sensitivity:
+        if not data.observed(s, mark):
+            cases.setdefault(s, _case(data, s, mark))
+        if sensitivity and not resumed:
             continue
-        record = attempt(data.consideration, s, end, spent)
+        record = attempt(data.consideration, s, end, spent, bool(resumed))
         if record is not None and record.kind == "swap":
             attempt(data.acquirer_close, record, s)
             not_credited(s, record)
@@ -448,15 +460,17 @@ class _Book:
         for claim in [c for c in self.claims if c["due"] <= day]:
             self._settle(claim, day)
         for s in sorted(self.holdings):
-            if data.observed(s, day):
+            resumed = previous is not None and data.resumed(s, previous, day, self.spent)
+            if data.observed(s, day) and not resumed:
                 continue
-            record = data.consideration(s, day, self.spent) if consider else None
+            record = data.consideration(s, day, self.spent, resumed) if consider or resumed else None
             if record is None:
                 continue
             if record.kind == "swap" and not mark and data.acquirer_close(record, s)[0] >= day:
                 continue  # the close that values it comes after this open: still carried (A4 §8a)
             shares = self.holdings.pop(s)
-            if record.acquirer == s:
+            if record.acquirer == s:  # the claim is on the effective-date holding; later events hit the new shares
+                shares /= data.shares_after(s, 1.0, record.effective, day)
                 self.spent.add((s, record.effective))
             else:
                 self.gone[s] = record
@@ -544,7 +558,7 @@ class _Book:
             if not consider:  # the sensitivity values it at its last close: the mark is not a trade (A4 §1)
                 total += shares * data.carry(s, day)[0]
                 continue
-            record = data.consideration(s, end, self.spent)
+            record = data.consideration(s, end, self.spent, resumed=True)  # even if it takes effect after the mark
             if record is not None:
                 if record.kind != "cancelled":  # it counts even if the proceeds arrive later (A4 §10)
                     value = record.cash_per_share

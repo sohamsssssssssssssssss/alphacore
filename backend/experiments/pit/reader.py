@@ -39,6 +39,8 @@ class Reading:
     at_par: bool = False
     scheme: bool = False               # a scheme of arrangement or amalgamation row (§1)
     par_value: float | None = None     # a stated "at par Rs X", checked against the dated face value (A5 §9)
+    face_from: float | None = None     # a capital reduction's face values (A5 §18)
+    face_to: float | None = None
 
 
 # general normalisation: (pattern, replacement), applied in order to the lower-cased text
@@ -190,7 +192,8 @@ def _segment(text, at, per_share, after_dividend):
     if m := _SPLIT.match(text, at):
         return Reading(Kind.SPLIT, old_shares=m[2] and float(m[2]), new_shares=m[1] and float(m[1])), m.end()
     if m := _REDUCTION.match(text, at):
-        return Reading(Kind.REDUCTION), m.end()  # face values alone never give a share ratio
+        return Reading(Kind.REDUCTION, face_from=m[1] and float(m[1]),  # face values alone give no share ratio
+                       face_to=m[2] and float(m[2])), m.end()
     if m := _MEETING.match(text, at) or _NOTHING.match(text, at):
         return None, m.end()
     return None

@@ -134,7 +134,7 @@ def test_a_linked_reduction_and_consolidation_compose(tmp_path, row):
 
 
 @pytest.mark.parametrize("row", [
-    "Capital Reduction Rs 10 To Rs 3 / Consolidation Rs 5 To Rs 10",   # the values do not link
+    "Capital Reduction Rs 10 To Rs 3 / Consolidation Rs 5 To Rs 20",   # the values do not link
     "Capital Reduction Rs 10 To Rs 5 / Face Value Split From Rs 5 To Rs 1",  # a split, not a consolidation
     "Capital Reduction Rs 1 To Rs 5 / Consolidation Rs 5 To Rs 10",    # not a cut
     "Capital Reduction / Consolidation Rs 5 To Rs 10",
@@ -263,3 +263,12 @@ def test_audit_under_the_final_decisions(tmp_path):
     assert got["repeated_export_rows"] == [
         {"symbol": "N03", "kind": "dividend", "ex_dates": ["2013-06-03", "2013-07-01"]}]
     assert "N03" in audit.render(got)
+
+
+@pytest.mark.parametrize("group", [
+    [BONUS, SPLIT], [cash(1), rights(49.5)], [cash(1), rights(99.5)], [cash(2), cash(3), rights(60)],
+], ids=["bonus and split", "subscribed", "lapsed", "two dividends and rights"])
+def test_the_reference_agrees_on_16_and_17(group):
+    from . import reference_simulator as reference
+    group = [replace(x, component=c) for x, c in zip(group, ("interim", "special", "", ""))]
+    assert reference.same_day(group, 100) == pytest.approx(ac.combine(group, 100))

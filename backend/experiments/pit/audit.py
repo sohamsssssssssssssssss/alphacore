@@ -87,18 +87,23 @@ def audit(exports, lists, chain=(), manifest=None, symbolchange=None, excluded=(
         days.setdefault((security, r["ex_date"]), {}).setdefault(r["purpose"], (r, readings))
 
     times = ac.occurrences([r for _, r in rows])
-    reasons, records, faces = {}, {}, []  # (security, ex-date) -> [why]
+    reasons, records, faces, twice = {}, {}, [], []  # (security, ex-date) -> [why]
     for (security, on), purposes in days.items():
         others, payments = {}, []
         for purpose, (r, readings) in sorted(purposes.items()):
+            mine = []
             for x in readings or ():
                 action, log = ac.text_action(x, r, history, spans)
                 faces += [log] if log else []
+                mine.append((x, action))
+            for x, action in ac.linked_reduction(mine):
                 if x.kind is Kind.DIVIDEND:
                     payments += [((purpose, i), action) for i in range(times[security, on, purpose])]
                 else:
                     others.setdefault(x, action)
         dividends, _, clash = ac.day_dividends(payments)
+        twice += [{"symbol": security, "ex_date": on.isoformat(), "amount": v}
+                  for a in dividends for v in a.listed_twice]
         reasons[security, on] = _day_reasons(dividends, list(others.values()), clash)
         records.setdefault(security, []).extend(a for a in [*others.values(), *dividends] if a.kind is not Kind.NO_EFFECT)
     for security, found in records.items():
@@ -114,10 +119,10 @@ def audit(exports, lists, chain=(), manifest=None, symbolchange=None, excluded=(
     same_day = []
     for (security, on), purposes in sorted(days.items()):
         kinds = {x.kind for _, readings in purposes.values() for x in readings or ()}
-        if (Kind.DIVIDEND in kinds and kinds & {Kind.SPLIT, Kind.BONUS}
+        if (Kind.DIVIDEND in kinds and kinds & {Kind.SPLIT, Kind.BONUS, Kind.RIGHTS}
                 and not kinds & {Kind.DEMERGER, Kind.DISTRIBUTION_IN_KIND}):
             same_day.append({"symbol": security, "ex_date": on.isoformat()})
-    decided = {(x["symbol"], x["ex_date"]) for x in same_day}
+    decided = {(x["symbol"], x["ex_date"]) for x in same_day + twice}
     for security, r in rows:
         on = r["ex_date"]
         why = list(dict.fromkeys(reasons.get((security, on), [])))
@@ -137,7 +142,10 @@ def audit(exports, lists, chain=(), manifest=None, symbolchange=None, excluded=(
                                **({"reason": "; ".join(why)} if why else {}), **({"tag": tag} if tag else {})})
     for group in ("needs document", "unreadable"):
         out[group].sort(key=lambda r: (r["symbol"], r["ex_date"], r["purpose"]))
-    out["same_day_order_needed"] = same_day
+    out["same_day"], out["listed_twice"] = same_day, twice
+    out["repeated_export_rows"] = [{"symbol": security, "kind": kind, "ex_dates": [a.isoformat(), b.isoformat()]}
+                                   for security, found in sorted(records.items())
+                                   for kind, a, b in ac.export_repeats(found)]
     out["face_values"] = faces
     out["types"], out["groups"] = dict(out["types"]), dict(out["groups"])
     return out
@@ -149,14 +157,19 @@ def render(result):
              "by type: " + ", ".join(f"{k} {v}" for k, v in sorted(result["types"].items())),
              "by group: " + ", ".join(f"{g} {result['groups'][g]}" for g in GROUPS),
              f"face values needed: {len(faces)}; not derivable: {sum(x['face_value'] is None for x in faces)}",
-             f"same-day dividend + split/bonus: {len(result['same_day_order_needed'])}"]
+             f"same-day dividend + split/bonus/rights: {len(result['same_day'])}",
+             f"one payment listed twice: {len(result['listed_twice'])}",
+             f"repeated export rows within 60 days: {len(result['repeated_export_rows'])}"]
     for group in ("needs document", "unreadable"):
         lines.append(f"\n{group}:")
         lines += [f"  {r['symbol']} {r['ex_date']} {r['purpose']}" + (f"  [{r['reason']}]" if "reason" in r else "")
                   + (f"  ({r['tag']})" if "tag" in r else "") for r in result[group]]
     lines += ["\nface value not derivable:"] + [f"  {x['symbol']} {x['ex_date']} {x['row']}  [{x['why']}]"
                                               for x in faces if x["face_value"] is None]
-    lines += ["\nsame day:"] + [f"  {r['symbol']} {r['ex_date']}" for r in result["same_day_order_needed"]]
+    lines += ["\nsame day:"] + [f"  {r['symbol']} {r['ex_date']}" for r in result["same_day"]]
+    lines += ["\nlisted twice:"] + [f"  {r['symbol']} {r['ex_date']} {r['amount']:g}" for r in result["listed_twice"]]
+    lines += ["\nrepeated within 60 days:"] + [f"  {r['symbol']} {r['kind']} {' '.join(r['ex_dates'])}"
+                                              for r in result["repeated_export_rows"]]
     return "\n".join(lines)
 
 

@@ -14,6 +14,7 @@ import subprocess
 from datetime import date
 from pathlib import Path
 
+from . import actions as ac
 from . import loader, reader, report, simulator
 from .aborts import PitAbort, Problem, Reason, Scope, render_abort_md
 from .inputs import Config, Market
@@ -44,7 +45,7 @@ class Prepared:
         self.problems = list(loaded.problems)
         self.demergers, self.events, self.data, self.walks, self.arm_aborts, self.flagged = [], {}, {}, {}, {}, []
         self.walk_problems = []  # about held names by construction, so never filtered by scope
-        self.priors, self.idle, self.bases = [], [], []
+        self.priors, self.idle, self.bases, self.twice = [], [], [], []
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
                       loaded.weekend, loaded.reviews, loaded.confirmed)
         for security in sorted(loaded.rows):
@@ -54,6 +55,7 @@ class Prepared:
             self.demergers += got.demergers
             self.idle += got.idle
             self.bases += got.bases
+            self.twice += got.twice
         held = {}
         for arm in ARMS:
             market = Market(loaded.sessions, loaded.rows, loaded.actions, loaded.members[arm], loaded.terminal,
@@ -156,6 +158,12 @@ def build_record(prepared, config):
         "ignored_no_amount": d.ignored_no_amount,
         "same_day_bases": [{**x, "symbol": d.symbol(x["symbol"], x["ex_date"]), "ex_date": x["ex_date"].isoformat()}
                            for x in prepared.bases],
+        "dividends_listed_twice": [
+            {**x, "symbol": d.symbol(x["symbol"], x["ex_date"]), "ex_date": x["ex_date"].isoformat()}
+            for x in prepared.twice],
+        "repeated_export_rows": [
+            {"symbol": d.symbol(s, a), "kind": kind, "ex_dates": [a.isoformat(), b.isoformat()]}
+            for s, records in sorted(d.actions.items()) for kind, a, b in ac.export_repeats(records)],
         "problems": [_row(p) for p in stop],
         "out_of_scope": [_row(p) for p in listed],
         "arms": arms,

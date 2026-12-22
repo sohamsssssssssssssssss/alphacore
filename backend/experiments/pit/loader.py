@@ -160,7 +160,7 @@ def _override(symbol, ex_date, purpose, typed, text):
     """Both readings of a row a typed record replaces (A5 §5); text is None if the row could not be read."""
     def say(records):
         return sorted(str({k: v for k, v in asdict(x).items() if v is not None and v is not False and v != ""
-                           and k not in ("currency_stated", "parts")}) for x in map(ac._terms, records))
+                           and k not in ("currency_stated", "parts", "listed_twice")}) for x in map(ac._terms, records))
 
     text = None if text is None else list(text)
     return {"symbol": symbol, "ex_date": ex_date.isoformat(), "row": purpose, "typed": say(typed),
@@ -339,6 +339,7 @@ def _load(root, universe_path, window):
                 mine.append((x, action))
                 if log:
                     face_values.append(log)
+            mine = ac.linked_reduction(mine)
             quoted = [t for t in here if t.row == purpose]
             replacing = quoted or [t for t in unquoted if t.kind in {x.kind for x, _ in mine}]
             if replacing:

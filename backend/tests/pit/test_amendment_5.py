@@ -359,5 +359,5 @@ def test_audit_counts_and_lists(tmp_path):
     assert got["types"] == {"bonus": 1, "dividend": 2, "no_effect_scheme": 1, "unreadable": 1}
     assert [r["purpose"] for r in got["needs document"]] == ["Interim Dividend"]
     assert [r["purpose"] for r in got["unreadable"]] == ["Open Offer"]
-    assert got["same_day_order_needed"] == [{"symbol": "N00", "ex_date": DAY.isoformat()}]
+    assert got["same_day"] == [{"symbol": "N00", "ex_date": DAY.isoformat()}]
     assert "Open Offer" in audit.render(got)
