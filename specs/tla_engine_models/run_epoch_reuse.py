@@ -25,6 +25,7 @@ MODES = {  # Persist, KeepJournal, restarts allowed, PosMode
     "volatile_lost_jpos": ("none", False, True, "journal"),
     "own_kept": ("own", True, True, "sender"),
     "own_lost": ("own", False, True, "sender"),
+    "all_kept": ("all", True, True, "sender"),
     "all_lost": ("all", False, True, "sender"),
 }
 MIN_FREE_BYTES = 6 * 2**30  # TLC spills states to disk; leave room for everything else

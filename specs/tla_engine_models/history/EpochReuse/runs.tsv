@@ -63,3 +63,7 @@ volatile_lost-P3-S-w1	P3	647	336	6	0.8	violated, trace of 6 states
 baseline-P2-S-w1	P2	35	25	4	0.8	violated, trace of 4 states
 volatile_kept-P3-M-w1	P3	36710	12779	10	1.0	violated, trace of 10 states
 all_lost-P5P6-S-repromote	P5,P6	137772	32333	15	1.2	no violation, finished
+all_lost-P1P3P5P6-L-repromote	P1,P3,P5,P6	254158188	37596391	23	301.6	no violation, finished
+all_kept-P1P3P5P6-L-repromote	P1,P3,P5,P6	231112692	33502724	23	293.2	no violation, finished
+own_lost-P1P3-L-repromote	P1,P3	327413474	49153239	25	372.5	no violation, finished
+all_kept-P1P3P5P6-L	P1,P3,P5,P6	46411731	7361469	30	52.3	no violation, finished
