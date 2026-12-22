@@ -118,6 +118,20 @@ jobs:
           OB_FAULT_POOL_EXHAUSTION=1 OB_FAULT_QUEUE_FULL=1 ./fault_test
           ./concurrent_invariant_test
 
+      - name: Run order-book regression tests (Release, ASan + UBSan, TSan, capacity-1 compile check)
+        run: |
+          cd engine
+          cmake --build build -j$(nproc) --target book_bugs_test
+          cmake --build build_asan -j$(nproc) --target book_bugs_test
+          cmake --build build_tsan -j$(nproc) --target book_bugs_test
+          ./build/book_bugs_test
+          ./build_asan/book_bugs_test
+          ./build_tsan/book_bugs_test
+          if c++ -std=c++20 -fsyntax-only -Isrc tests/mpsc_capacity1_compile_fail.cpp 2> cap1.log; then
+            echo "MpscQueue<T, 1> compiled"; exit 1
+          fi
+          grep "N must be at least 2" cap1.log
+
       - name: Run differential test (fast mode, Release and ASan + UBSan)
         env:
           UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1

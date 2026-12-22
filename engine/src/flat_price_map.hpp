@@ -2,7 +2,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstdlib>
+#include <memory>
 #include <stdexcept>
+#include <unordered_map>
 #include <vector>
 
 enum class Side : std::uint8_t {
@@ -60,6 +63,41 @@ struct PriceLevel {
     bool empty() const;
 };
 
+// order id -> resting order. Small ids index a vector; ids >= kDenseIds go to a hash map, so the
+// vector stays bounded (128 MiB) and any 64-bit id works.
+struct OrderIndex {
+    static constexpr std::uint64_t kDenseIds = 1ull << 24;
+
+    std::vector<Order*> dense;
+    std::unordered_map<std::uint64_t, Order*> sparse;
+
+    Order* find(std::uint64_t id) const {
+        if (id < dense.size()) return dense[id];
+        if (id < kDenseIds) return nullptr;
+        const auto it = sparse.find(id);
+        return it == sparse.end() ? nullptr : it->second;
+    }
+    void set(std::uint64_t id, Order* order) {
+        if (id >= kDenseIds) {
+            sparse[id] = order;
+            return;
+        }
+        if (id >= dense.size()) {
+            std::size_t size = dense.empty() ? 1024 : dense.size();
+            while (size <= id) size <<= 1u;
+            dense.resize(size, nullptr);
+        }
+        dense[id] = order;
+    }
+    void erase(std::uint64_t id) {
+        if (id >= kDenseIds) {
+            sparse.erase(id);
+        } else if (id < dense.size()) {
+            dense[id] = nullptr;
+        }
+    }
+};
+
 // Snapshot of a single order (used for book-state comparison)
 struct OrderSnapshot {
     std::uint64_t order_id;
@@ -74,7 +112,7 @@ struct OrderSnapshot {
 // Snapshot of a single price level
 struct LevelSnapshot {
     std::int64_t price;
-    std::uint32_t total_qty;
+    std::uint64_t total_qty;
     std::vector<OrderSnapshot> orders;
 };
 
@@ -92,15 +130,25 @@ struct BookSnapshot {
 
 class FlatPriceMap {
 public:
-    FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, bool owns_orders = true);
+    // Books that share an index (all of a worker's books) also share id uniqueness.
+    FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, bool owns_orders = true,
+                 OrderIndex* shared_index = nullptr);
     ~FlatPriceMap();
+
+    // Throws std::invalid_argument for a range no book can be built on.
+    static void check_range(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size);
 
     FlatPriceMap(const FlatPriceMap&) = delete;
     FlatPriceMap& operator=(const FlatPriceMap&) = delete;
 
-    void insert(std::int64_t price, Order* order);
+    // False (book unchanged) if order->order_id is already resting here.
+    bool insert(std::int64_t price, Order* order);
+    bool contains(std::uint64_t order_id) const {
+        return order_index_.find(order_id) != nullptr;
+    }
     bool remove(std::int64_t price, std::uint64_t order_id);
 
+    bool empty() const { return best_bid_idx_.value < 0; }
     PriceLevel* best_bid();
     PriceLevel* best_ask();
     std::int64_t best_bid_price() const;
@@ -121,9 +169,14 @@ private:
     std::size_t slots_;
     bool unit_tick_;
 
-    std::vector<PriceLevel> levels_;
-    std::vector<std::uint8_t> level_active_;
-    std::vector<Order*> order_index_;
+    // calloc'd so a book only occupies the pages it has used (there is one book per symbol).
+    struct Free {
+        void operator()(void* p) const { std::free(p); }
+    };
+    std::unique_ptr<PriceLevel[], Free> levels_;
+    std::unique_ptr<std::uint8_t[], Free> level_active_;
+    OrderIndex own_index_;
+    OrderIndex& order_index_;
 
     struct alignas(64) CacheIndex {
         std::ptrdiff_t value;
