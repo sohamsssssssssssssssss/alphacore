@@ -673,7 +673,7 @@ std::string buys(int n, const char* prefix, const char* px) {
 bool gateway_has_read(Client& c) {
     c.write(Client::frame({"35=D", "11=PROBE", "10=000"}));
     for (;;) {
-        const std::string r = c.report(20'000);
+        const std::string r = c.report(300'000);  // tens of thousands of orders can be ahead of it under ASan
         if (r.empty()) {
             return false;
         }
@@ -716,6 +716,8 @@ bool queued_new(MatchingEngine& engine, Gateway&, std::uint16_t port) {
         Client a(port);
         a.write(buys(70'000, "A", "50"));  // more than the queue holds
         if (!gateway_has_read(a) || engine.reject_count(RejectReason::QueueFull) == 0) {
+            std::cout << "  no probe reply, or the queue never filled: " << engine.reject_count(RejectReason::QueueFull)
+                      << " queue-full rejects\n";
             return false;
         }
     }
@@ -727,7 +729,11 @@ bool queued_new(MatchingEngine& engine, Gateway&, std::uint16_t port) {
     }
     std::this_thread::sleep_for(std::chrono::milliseconds(500));
     const auto books = engine.snapshot_all();
-    return resting(engine) == 1 && books.size() == 1 && books[0].bids.levels.at(0).price == 60;
+    const bool only_keep = resting(engine) == 1 && books.size() == 1 && books[0].bids.levels.at(0).price == 60;
+    if (!only_keep) {
+        std::cout << "  " << resting(engine) << " orders resting in " << books.size() << " books\n";
+    }
+    return only_keep;
 }
 
 // stop() closes the connections, so it cancels their orders too.
