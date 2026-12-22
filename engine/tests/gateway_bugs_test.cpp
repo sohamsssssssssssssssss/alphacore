@@ -260,7 +260,8 @@ bool sigpipe(std::uint16_t port) {
     Client after(port);
     after.order("BUY", "1", "1", "500", "OTHER");
     after.order("SELL", "2", "1", "500", "OTHER");
-    return expect(after.report(), {"11=BUY", "39=2"});
+    // The gateway may still be working through the bursts, which takes tens of seconds in an ASan build.
+    return expect(after.report(120'000), {"11=BUY", "39=2"});
 }
 
 // Leaves a buy of 9 at price 50 resting. The fill of 1 shows the gateway has routed both orders.
@@ -571,7 +572,8 @@ std::vector<Case> cases() {
         {"reject_price", reject_price},
         {"reject_duplicate", reject_duplicate, plain_engine,
          [](MatchingEngine& e, std::uint16_t) { e.route(Order(1, 50, 1, Side::BID, 999)); }},
-        {"sigpipe", sigpipe},
+        {"sigpipe", sigpipe, plain_engine, [](MatchingEngine&, std::uint16_t) {},
+         [](MatchingEngine&) { return true; }, 600},
         {"restart_new_object", after_restart, plain_engine,
          [](MatchingEngine& e, std::uint16_t port) {
              const std::uint16_t own = port + 1000;  // so the case's client cannot reach this one
