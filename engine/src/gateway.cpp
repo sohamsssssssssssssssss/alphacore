@@ -66,6 +66,10 @@ struct ConnState {
     bool want_write{false};
 };
 
+// Replaces one order takes, accepted and waiting together. Each adds a ClOrdID that is held until the order
+// closes, so this bounds them.
+constexpr std::uint32_t kMaxReplaces = 1000;
+
 struct OrderMeta {
     int fd;
     std::uint64_t session;
@@ -75,6 +79,7 @@ struct OrderMeta {
     std::uint32_t leaves_qty;
     std::uint32_t filled;
     std::vector<std::string> names;  // every ClOrdID that refers to this order
+    std::uint32_t replaces{0};  // accepted or waiting for the engine
 };
 
 // A cancel or replace the engine has not answered yet. It answers each order's requests in turn, and can do
@@ -467,6 +472,9 @@ void Gateway::run() {
             send_to(request.fd, request.session, head + filled + "151=0\x01" "39=4\x01");
             close_order(report.order_id);
         } else {
+            if (request.replace && meta != order_meta.end()) {
+                --meta->second.replaces;
+            }
             refuse(report.order_id, request, to_string(report.reason));
         }
     };
@@ -505,6 +513,8 @@ void Gateway::run() {
             error = to_string(RejectReason::UnknownOrder);
         } else if (error == nullptr && (meta->second.side != msg.side || meta->second.symbol_id != msg.symbol_id)) {
             error = "does not match the order";
+        } else if (error == nullptr && request.replace && meta->second.replaces >= kMaxReplaces) {
+            error = "too many replaces";
         }
         if (error == nullptr) {
             RejectReason why{};
@@ -514,6 +524,7 @@ void Gateway::run() {
             if (queued) {
                 conn.names.emplace(msg.cl_ord_id, oid);
                 requests[oid].push_back(request);
+                meta->second.replaces += request.replace ? 1 : 0;
                 return;
             }
             error = to_string(why);

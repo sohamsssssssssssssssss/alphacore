@@ -105,6 +105,10 @@ A cancel or modify may name any id; the owner tag decides whether it may act.
 - A client can only name its own orders: ClOrdIDs are looked up per connection.
 - A new order, or a new `11` on F/G, must not equal a ClOrdID still in use on that connection
   (`duplicate ClOrdID`).
+- An order takes at most **1,000 replaces**, counting those not yet answered; a refused one does not count.
+  Further ones get `35=9`, `434=2`, `58=too many replaces`; cancel is always allowed. No ClOrdID is ever dropped
+  from a live order, so none can be used again while its order is open: the limit, not forgetting, is what
+  bounds the list. To go on replacing, cancel and send a new order (it gets a new issued id).
 - After a `35=G` is sent, later requests may use either its `11` or an earlier one as `41`; fills carry the
   old ClOrdID until the replace is acknowledged.
 - Orders left resting by a disconnected client **cannot be cancelled by anyone**; they can still trade.

@@ -275,6 +275,39 @@ bool missing_fields(std::uint16_t port) {
     return expect(c.report(), {"11=C", "41=A", "39=4"});
 }
 
+// An order takes 1,000 replaces, sent here without waiting for replies, then refuses more. Every ClOrdID it has
+// taken stays in use until it closes, and it can still be cancelled.
+bool replace_limit(std::uint16_t port) {
+    Client c(port);
+    c.order("R0", "1", "10", "50");
+    std::string burst;
+    for (int i = 1; i <= 1001; ++i) {
+        burst += Client::replace_msg("R" + std::to_string(i), "R" + std::to_string(i - 1), "10", i % 2 ? "51" : "50");
+    }
+    c.write(burst);
+    int replaced = 0, refused = 0;
+    for (int i = 1; i <= 1001; ++i) {
+        const std::string r = c.report();
+        replaced += has(r, "39=5");
+        refused += has(r, "35=9") && has(r, "11=R1001") && has(r, "58=too many replaces");
+    }
+    if (replaced != 1000 || refused != 1) {
+        std::cout << "  replaced " << replaced << ", refused " << refused << "\n";
+        return false;
+    }
+    c.order("R0", "1", "1", "40");
+    if (!expect(c.report(), {"11=R0", "58=duplicate ClOrdID", "39=8"})) {
+        return false;
+    }
+    c.cancel("C", "R0");  // an early name still names the order
+    if (!expect(c.report(), {"11=C", "41=R0", "39=4"})) {
+        return false;
+    }
+    c.order("R0", "1", "1", "40");  // closed: its names are free, and the count starts again
+    c.replace("R1", "R0", "1", "41");
+    return expect(c.report(), {"11=R1", "41=R0", "39=5"});
+}
+
 bool reject_book_limit(std::uint16_t port) {
     Client c(port);
     c.order("ONE", "1", "10", "100", "AAA");
@@ -616,6 +649,7 @@ std::vector<Case> cases() {
              e.route(Order(1, 50, 1, Side::BID, symbol));
          }},
         {"missing_fields", missing_fields},
+        {"replace_limit", replace_limit},
         {"sigpipe", sigpipe, plain_engine, [](MatchingEngine&, std::uint16_t) {},
          [](MatchingEngine&) { return true; }, 600},
         {"restart_new_object", after_restart, plain_engine,
