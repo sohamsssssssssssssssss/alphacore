@@ -95,7 +95,9 @@ def _assert_close(got, want, path="out"):
 
 def test_legacy_path_output_unchanged():
     # Golden output of simulate() on this synthetic set, generated from the
-    # pre-change code on main (cdc5485). Compared field by field: integers,
+    # pre-change code on main (cdc5485); period_returns and final_equity were
+    # regenerated after Erratum 2 (impact ADV in shares), nothing else moved.
+    # Compared field by field: integers,
     # strings and basket membership must match exactly, floats to rel 1e-9.
     # (An exact hash of the float JSON differed between macOS and Linux CI
     # although the outputs agree to the last few bits.)

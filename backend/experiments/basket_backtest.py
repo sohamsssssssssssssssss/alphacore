@@ -196,13 +196,16 @@ def simulate(
     cm = CostModel()  # repo defaults: k_impact=0.0015, brokerage 20, STT 0.1% sell
     total_costs = 0.0
 
-    def _adv_for(sym: str, rb: date) -> float | None:
+    def _adv_for(sym: str, rb: date, price: float) -> float | None:
         if adv_by_date is None:
-            return adv.get(sym)  # legacy single ADV, unchanged
-        day_adv = adv_by_date.get(rb, {})
-        if sym not in day_adv:
-            raise ValueError(f"no point-in-time ADV for {sym} at {rb}; refusing to substitute")
-        return day_adv[sym]
+            value = adv.get(sym)  # legacy single ADV
+        else:
+            day_adv = adv_by_date.get(rb, {})
+            if sym not in day_adv:
+                raise ValueError(f"no point-in-time ADV for {sym} at {rb}; refusing to substitute")
+            value = day_adv[sym]
+        # Erratum 2: ADV arrives as currency turnover; market_impact needs shares, at this trade's price.
+        return None if value is None else value / price
 
     cash = float(budget)
     holdings: dict[str, float] = {}
@@ -245,7 +248,7 @@ def simulate(
             qty = max(1, int(per_position // price))
             holdings[sym] = float(qty)
             buy_notional += float(qty) * price
-            buy_costs += cm.total_cost(price=price, qty=float(qty), adv=_adv_for(sym, rb),
+            buy_costs += cm.total_cost(price=price, qty=float(qty), adv=_adv_for(sym, rb, price),
                                        spread_bps=spread_bps, side="BUY")
 
         # Sells: names leaving the basket, valued at next-session open.
@@ -262,7 +265,7 @@ def simulate(
             if price is None or price <= 0:
                 continue
             sell_notional += float(qty) * price
-            sell_costs += cm.total_cost(price=price, qty=float(qty), adv=_adv_for(sym, rb),
+            sell_costs += cm.total_cost(price=price, qty=float(qty), adv=_adv_for(sym, rb, price),
                                         spread_bps=spread_bps, side="SELL")
 
         if not holdings:
