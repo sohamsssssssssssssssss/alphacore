@@ -49,6 +49,12 @@ pybind11_add_module(alphacore_cpp
 
 target_compile_options(alphacore_cpp PRIVATE -O3 -march=native)
 
+# Truncated / corrupt ITCH corpus; run under ASan+UBSan.
+add_executable(itch_corpus_test tests/itch_corpus_test.cpp src/itch_parser.cpp src/engine.cpp src/flat_price_map.cpp)
+target_compile_features(itch_corpus_test PRIVATE cxx_std_20)
+target_include_directories(itch_corpus_test PRIVATE src/)
+target_compile_definitions(itch_corpus_test PRIVATE ITCH_CORPUS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/itch_corpus")
+
 add_executable(flat_price_map_bench benchmarks/flat_price_map_bench.cpp src/flat_price_map.cpp)
 target_compile_options(flat_price_map_bench PRIVATE -O3 -march=native)
 target_compile_features(flat_price_map_bench PRIVATE cxx_std_20)
@@ -77,6 +83,16 @@ target_compile_options(engine_test PRIVATE -O3 -march=native)
 target_compile_features(engine_test PRIVATE cxx_std_20)
 target_include_directories(engine_test PRIVATE src/)
 
+# Follow-up regressions (rejects, price range, blocked producer, journal).
+add_executable(followup_test tests/followup_test.cpp src/engine.cpp src/flat_price_map.cpp src/replication.cpp src/heartbeat.cpp)
+target_compile_features(followup_test PRIVATE cxx_std_20)
+target_include_directories(followup_test PRIVATE src/)
+
+# Order-book regression tests (tests/book_bugs_test.cpp); also run under ASan+UBSan and TSan in CI.
+add_executable(book_bugs_test tests/book_bugs_test.cpp src/engine.cpp src/flat_price_map.cpp)
+target_compile_features(book_bugs_test PRIVATE cxx_std_20)
+target_include_directories(book_bugs_test PRIVATE src/)
+
 add_executable(replication_test tests/replication_test.cpp src/replication.cpp src/heartbeat.cpp)
 target_compile_options(replication_test PRIVATE -O3 -march=native)
 target_compile_features(replication_test PRIVATE cxx_std_20)
@@ -87,6 +103,13 @@ target_compile_options(fencing_test PRIVATE -O3 -march=native)
 target_compile_features(fencing_test PRIVATE cxx_std_20)
 target_include_directories(fencing_test PRIVATE src/)
 
+# Replication bug regressions (SIGPIPE, lease races, journal errors, epoch wrap).
+add_executable(replication_bugs_test tests/replication_bugs_test.cpp src/replication.cpp src/heartbeat.cpp)
+target_compile_options(replication_bugs_test PRIVATE -O3 -march=native)
+target_compile_features(replication_bugs_test PRIVATE cxx_std_20)
+target_include_directories(replication_bugs_test PRIVATE src/)
+target_compile_definitions(replication_bugs_test PRIVATE ALPHACORE_TEST_HOOKS)
+
 # Former split-brain counterexample; must pass since epoch fencing (specs/REPLICATION_FINDING.md).
 add_executable(split_brain_counterexample tests/split_brain_counterexample.cpp src/heartbeat.cpp)
 target_compile_features(split_brain_counterexample PRIVATE cxx_std_20)
@@ -96,6 +119,10 @@ add_executable(gateway_test tests/gateway_test.cpp src/engine.cpp src/flat_price
 target_compile_options(gateway_test PRIVATE -O3 -march=native)
 target_compile_features(gateway_test PRIVATE cxx_std_20)
 target_include_directories(gateway_test PRIVATE src/)
+
+add_executable(gateway_bugs_test tests/gateway_bugs_test.cpp src/engine.cpp src/flat_price_map.cpp src/gateway.cpp)
+target_compile_features(gateway_bugs_test PRIVATE cxx_std_20)
+target_include_directories(gateway_bugs_test PRIVATE src/)
 
 add_executable(fault_test tests/chaos/fault_test.cpp)
 target_compile_options(fault_test PRIVATE -O3 -march=native -DALPHACORE_FAULT_INJECT)

@@ -5,20 +5,30 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+#include <fcntl.h>
 #include <poll.h>
+#include <sys/stat.h>
 #include <sys/time.h>
 
 #include <cerrno>
 #include <chrono>
 #include <cstring>
 #include <fstream>
+#include <functional>
+#include <iterator>
 
 namespace {
+
+#ifdef MSG_NOSIGNAL
+constexpr int kSendFlags = MSG_NOSIGNAL;  // Linux: EPIPE instead of SIGPIPE
+#else
+constexpr int kSendFlags = 0;  // macOS uses SO_NOSIGPIPE on the socket
+#endif
 
 bool send_all(int fd, const std::uint8_t* data, std::size_t len) {
     std::size_t off = 0;
     while (off < len) {
-        const ssize_t n = ::send(fd, data + off, len - off, 0);
+        const ssize_t n = ::send(fd, data + off, len - off, kSendFlags);
         if (n <= 0) {
             return false;
         }
@@ -44,7 +54,137 @@ std::uint64_t get_be(const std::uint8_t* in, int bytes) {
     return v;
 }
 
+enum class JournalTail {
+    Whole,    // ends on a record boundary (or does not exist)
+    Torn,     // ends part way through a record
+    Corrupt,  // holds a length that no record can have
+    Unreadable,
+};
+
+struct JournalScan {
+    JournalTail tail;
+    std::uint64_t whole_bytes;  // length of the leading run of whole records
+};
+
+// Walks [u32 length][payload] records, loading payloads only if `record` wants them.
+JournalScan scan_journal(const std::string& path,
+                         const std::function<void(std::vector<std::uint8_t>&&)>& record = nullptr) {
+    struct stat st{};
+    if (::stat(path.c_str(), &st) != 0) {
+        return {errno == ENOENT ? JournalTail::Whole : JournalTail::Unreadable, 0};
+    }
+    const auto size = static_cast<std::uint64_t>(st.st_size);
+    std::ifstream in(path, std::ios::binary);
+    if (!in) {
+        return {JournalTail::Unreadable, 0};
+    }
+    std::uint64_t off = 0;
+    while (off < size) {
+        std::uint8_t header[4];
+        if (size - off < sizeof(header)) {
+            return {JournalTail::Torn, off};
+        }
+        if (!in.seekg(static_cast<std::streamoff>(off)) || !in.read(reinterpret_cast<char*>(header), sizeof(header))) {
+            return {JournalTail::Unreadable, off};
+        }
+        const std::uint64_t len = get_be(header, 4);
+        if (len == 0 || len > kMaxEntryBytes) {
+            return {JournalTail::Corrupt, off};
+        }
+        if (len > size - off - sizeof(header)) {
+            return {JournalTail::Torn, off};
+        }
+        if (record) {
+            std::vector<std::uint8_t> payload(len);
+            if (!in.read(reinterpret_cast<char*>(payload.data()), static_cast<std::streamsize>(len))) {
+                return {JournalTail::Unreadable, off};
+            }
+            record(std::move(payload));
+        }
+        off += sizeof(header) + len;
+    }
+    return {JournalTail::Whole, off};
+}
+
+bool write_all(int fd, const std::uint8_t* data, std::size_t len) {
+    for (std::size_t off = 0; off < len;) {
+        const ssize_t n = ::write(fd, data + off, len - off);
+        if (n > 0) {
+            off += static_cast<std::size_t>(n);
+        } else if (n == 0 || errno != EINTR) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// Cuts the journal at `keep`, after saving what follows to <path>.tail-<keep>: those bytes may be a torn
+// record, or damage with good records behind it, and the length-only format cannot tell which.
+bool set_tail_aside(const std::string& path, std::uint64_t keep) {
+    std::ifstream in(path, std::ios::binary);
+    if (!in || !in.seekg(static_cast<std::streamoff>(keep))) {
+        return false;
+    }
+    const std::vector<std::uint8_t> tail((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    const std::string aside = path + ".tail-" + std::to_string(keep);
+    const int fd = ::open(aside.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0666);
+    if (fd < 0) {
+        return false;  // never overwrite an earlier one
+    }
+    const bool saved = write_all(fd, tail.data(), tail.size());
+    ::close(fd);
+    if (!saved) {
+        ::unlink(aside.c_str());
+        return false;
+    }
+    return ::truncate(path.c_str(), static_cast<off_t>(keep)) == 0;
+}
+
 }  // namespace
+
+JournalContents ReplicationLog::read_journal(const std::string& path) {
+    JournalContents out{{}, false};
+    const JournalScan scan = scan_journal(
+        path, [&](std::vector<std::uint8_t>&& payload) { out.records.push_back(std::move(payload)); });
+    out.complete = scan.tail == JournalTail::Whole;
+    return out;
+}
+
+bool ReplicationLog::journal_locked(const std::uint8_t* entry, std::size_t len) {
+    if (journal_broken_) {
+        return false;
+    }
+    if (!journal_checked_) {
+        const JournalScan scan = scan_journal(journal_path_);
+        if (scan.tail == JournalTail::Corrupt) {
+            journal_broken_ = true;
+            return false;
+        }
+        if (scan.tail == JournalTail::Unreadable ||
+            (scan.tail == JournalTail::Torn && !set_tail_aside(journal_path_, scan.whole_bytes))) {
+            return false;  // try again on the next append
+        }
+        journal_checked_ = true;
+    }
+
+    std::vector<std::uint8_t> record(4 + len);
+    put_be(record.data(), len, 4);
+    std::memcpy(record.data() + 4, entry, len);
+
+    const int fd = ::open(journal_path_.c_str(), O_WRONLY | O_APPEND | O_CREAT | O_CLOEXEC, 0666);
+    if (fd < 0) {
+        return false;
+    }
+    struct stat st{};
+    bool ok = ::fstat(fd, &st) == 0;
+    if (ok && !write_all(fd, record.data(), record.size())) {
+        ok = false;
+        // Cut the partial record off; if that fails, nothing more may be written after it.
+        journal_broken_ = ::ftruncate(fd, st.st_size) != 0;
+    }
+    ::close(fd);
+    return ok;
+}
 
 ReplicationLog::ReplicationLog(const std::string& journal_path, LeaderLease& lease)
     : journal_path_(journal_path),
@@ -95,6 +235,13 @@ bool ReplicationLog::connect_locked() {
     if (fd < 0) {
         return false;
     }
+#ifdef SO_NOSIGPIPE
+    const int no_sigpipe = 1;
+    if (::setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &no_sigpipe, sizeof(no_sigpipe)) != 0) {
+        ::close(fd);
+        return false;
+    }
+#endif
 
     sockaddr_in addr{};
     addr.sin_family = AF_INET;
@@ -139,29 +286,26 @@ bool ReplicationLog::append(const std::uint8_t* entry, std::size_t len) {
     if (entry == nullptr || len == 0 || len > kMaxEntryBytes) {
         return false;
     }
+    // The lease is read under mu_: an append that waited behind a blocked send must see a lapse.
+    std::lock_guard<std::mutex> lock(mu_);
     // Buffered frames keep the epoch they were appended under, so a receiver
     // that has since seen a newer epoch rejects them after a heal.
-    const std::uint64_t epoch = lease_.epoch();
-    if (!lease_.is_current()) {
+    const std::optional<std::uint64_t> epoch = lease_.current_epoch();
+#ifdef ALPHACORE_TEST_HOOKS
+    if (replication_test_hooks::after_lease_read) replication_test_hooks::after_lease_read();
+#endif
+    if (!epoch) {
         return false;
     }
     std::vector<std::uint8_t> frame(kFrameHeaderBytes + len);
     put_be(frame.data(), len, 4);
     put_be(frame.data() + 4, kReplicationFrameVersion, 2);
-    put_be(frame.data() + 6, epoch, 8);
+    put_be(frame.data() + 6, *epoch, 8);
     std::memcpy(frame.data() + kFrameHeaderBytes, entry, len);
 
-    {
-        std::ofstream out(journal_path_, std::ios::binary | std::ios::app);
-        if (out) {
-            const std::uint32_t be_len = htonl(static_cast<std::uint32_t>(len));
-            out.write(reinterpret_cast<const char*>(&be_len), sizeof(be_len));
-            out.write(reinterpret_cast<const char*>(entry), static_cast<std::streamsize>(len));
-            out.flush();
-        }
+    if (!journal_locked(entry, len)) {
+        return false;  // do not replicate what is not journaled
     }
-
-    std::lock_guard<std::mutex> lock(mu_);
     if (!send_frame_locked(frame)) {
         buffered_.push_back(std::move(frame));
     }
@@ -314,11 +458,10 @@ void BackupReceiver::run(std::uint16_t port) {
             if (!recv_exact(conn_fd_, entry.data(), len)) {
                 break;
             }
-            if (!lease_.accept(epoch)) {  // rule (d): epoch < max_seen
+            // rule (d): epoch < max_seen is rejected
+            if (!lease_.accept_and_apply(epoch, [&] { apply_entry(entry); })) {
                 rejected_stale_.fetch_add(1, std::memory_order_acq_rel);
-                continue;
             }
-            apply_entry(entry);
         }
 
         ::close(conn_fd_);

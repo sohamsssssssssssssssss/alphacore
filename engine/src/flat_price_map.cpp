@@ -1,5 +1,7 @@
 #include "flat_price_map.hpp"
 
+#include <bit>
+
 void PriceLevel::push_back(Order* order) {
     order->prev = tail;
     order->next = nullptr;
@@ -36,41 +38,63 @@ bool PriceLevel::empty() const {
     return head == nullptr;
 }
 
-FlatPriceMap::FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, bool owns_orders)
+namespace {
+constexpr std::size_t kWords = LevelChunk::kLevels / 64;
+
+// Lowest / highest non-empty level of a chunk that has at least one.
+std::size_t lowest(const LevelChunk& chunk) {
+    std::size_t w = 0;
+    while (chunk.active[w] == 0) ++w;
+    return w * 64 + static_cast<std::size_t>(std::countr_zero(chunk.active[w]));
+}
+std::size_t highest(const LevelChunk& chunk) {
+    std::size_t w = kWords - 1;
+    while (chunk.active[w] == 0) --w;
+    return w * 64 + 63 - static_cast<std::size_t>(std::countl_zero(chunk.active[w]));
+}
+bool is_active(const LevelChunk& chunk, std::size_t i) { return (chunk.active[i / 64] >> (i % 64)) & 1u; }
+}  // namespace
+
+FlatPriceMap::FlatPriceMap(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, bool owns_orders,
+                           OrderIndex* shared_index, ChunkPool* shared_pool)
     : min_price_(min_price),
       max_price_(max_price),
       tick_size_(tick_size),
       owns_orders_(owns_orders),
-      slots_(0),
       unit_tick_(tick_size == 1),
-      levels_(),
-      level_active_(),
-      order_index_(),
-      best_bid_idx_{-1},
-      best_ask_idx_{-1} {
-    if (tick_size_ <= 0) {
+      own_index_(),
+      order_index_(shared_index != nullptr ? *shared_index : own_index_),
+      own_pool_(),
+      pool_(shared_pool != nullptr ? *shared_pool : own_pool_),
+      chunks_() {
+    check_range(min_price_, max_price_, tick_size_);
+}
+
+void FlatPriceMap::check_range(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size) {
+    // Unused prices cost nothing; the limit only catches a mistyped range.
+    constexpr std::uint64_t kMaxSlots = 1ull << 28;
+    if (tick_size <= 0) {
         throw std::invalid_argument("tick_size must be positive");
     }
-    if (max_price_ <= min_price_) {
+    if (max_price <= min_price) {
         throw std::invalid_argument("max_price must be greater than min_price");
     }
-    if ((max_price_ - min_price_) % tick_size_ != 0) {
+    const std::uint64_t range = static_cast<std::uint64_t>(max_price) - static_cast<std::uint64_t>(min_price);
+    if (range % static_cast<std::uint64_t>(tick_size) != 0) {
         throw std::invalid_argument("price range must be divisible by tick_size");
     }
-
-    slots_ = static_cast<std::size_t>((max_price_ - min_price_) / tick_size_);
-    levels_.assign(slots_, PriceLevel{});
-    level_active_.assign(slots_, 0);
+    if (range / static_cast<std::uint64_t>(tick_size) > kMaxSlots) {
+        throw std::invalid_argument("price range has too many ticks");
+    }
 }
 
 FlatPriceMap::~FlatPriceMap() {
-    if (owns_orders_) {
-        for (std::size_t i = 0; i < slots_; ++i) {
-            if (level_active_[i] == 0) {
-                continue;
-            }
-            Order* curr = levels_[i].head;
-            while (curr != nullptr) {
+    if (!owns_orders_) {
+        return;
+    }
+    for (auto& [key, chunk] : chunks_) {
+        for (PriceLevel& level : chunk.levels) {
+            for (Order* curr = level.head; curr != nullptr;) {
                 Order* next = curr->next;
                 delete curr;
                 curr = next;
@@ -92,190 +116,124 @@ std::size_t FlatPriceMap::price_to_index(std::int64_t price) const {
     return unit_tick_ ? static_cast<std::size_t>(diff) : static_cast<std::size_t>(diff / tick_size_);
 }
 
-void FlatPriceMap::insert(std::int64_t price, Order* order) {
+bool FlatPriceMap::insert(std::int64_t price, Order* order) {
     if (order == nullptr) {
         throw std::invalid_argument("order must not be null");
     }
 
     const std::size_t idx = price_to_index(price);
-
-    PriceLevel& level = levels_[idx];
-    if (level_active_[idx] == 0) {
-        level_active_[idx] = 1;
+    if (contains(order->order_id)) {
+        return false;
     }
 
-    level.push_back(order);
-    const std::size_t oid = static_cast<std::size_t>(order->order_id);
-    if (oid >= order_index_.size()) {
-        std::size_t new_size = order_index_.empty() ? 1024 : order_index_.size();
-        while (new_size <= oid) {
-            new_size <<= 1u;
+    const std::size_t key = idx / LevelChunk::kLevels;
+    auto it = chunks_.find(key);
+    if (it == chunks_.end()) {
+        if (pool_.empty()) {
+            it = chunks_.try_emplace(key).first;
+        } else {
+            auto node = std::move(pool_.back());
+            pool_.pop_back();
+            node.key() = key;
+            it = chunks_.insert(std::move(node)).position;
         }
-        order_index_.resize(new_size, nullptr);
     }
-    order_index_[oid] = order;
 
-    const std::ptrdiff_t pidx = static_cast<std::ptrdiff_t>(idx);
-    if (best_bid_idx_.value < pidx) {
-        best_bid_idx_.value = pidx;
-    }
-    if (best_ask_idx_.value == -1 || pidx < best_ask_idx_.value) {
-        best_ask_idx_.value = pidx;
-    }
+    LevelChunk& chunk = it->second;
+    const std::size_t i = idx % LevelChunk::kLevels;
+    chunk.active[i / 64] |= std::uint64_t{1} << (i % 64);
+    chunk.levels[i].push_back(order);
+    order_index_.set(order->order_id, order);
+    return true;
 }
 
 bool FlatPriceMap::remove(std::int64_t price, std::uint64_t order_id) {
-    const std::size_t oid = static_cast<std::size_t>(order_id);
-    if (oid >= order_index_.size()) {
-        return false;
-    }
-    Order* order = order_index_[oid];
+    Order* order = order_index_.find(order_id);
     if (order == nullptr) {
         return false;
     }
     const std::size_t idx = price_to_index(price);
-    if (level_active_[idx] == 0) {
+    const auto it = chunks_.find(idx / LevelChunk::kLevels);
+    const std::size_t i = idx % LevelChunk::kLevels;
+    if (it == chunks_.end() || !is_active(it->second, i)) {
         return false;
     }
-    PriceLevel& level = levels_[idx];
+    LevelChunk& chunk = it->second;
+    PriceLevel& level = chunk.levels[i];
 
     level.unlink(order);
-    order_index_[oid] = nullptr;
+    order_index_.erase(order_id);
     if (owns_orders_) {
         delete order;
     }
 
     if (level.empty()) {
-        level_active_[idx] = 0;
-
-        if (best_bid_idx_.value == static_cast<std::ptrdiff_t>(idx)) {
-            // Scan downward to preserve nearby best-bid locality.
-            best_bid_idx_.value = -1;
-            for (std::ptrdiff_t i = static_cast<std::ptrdiff_t>(idx) - 1; i >= 0; --i) {
-                if (level_active_[static_cast<std::size_t>(i)] != 0) {
-                    best_bid_idx_.value = i;
-                    break;
-                }
-            }
-        }
-        if (best_ask_idx_.value == static_cast<std::ptrdiff_t>(idx)) {
-            // Scan upward to preserve nearby best-ask locality.
-            best_ask_idx_.value = -1;
-            for (std::ptrdiff_t i = static_cast<std::ptrdiff_t>(idx) + 1; i < static_cast<std::ptrdiff_t>(slots_); ++i) {
-                if (level_active_[static_cast<std::size_t>(i)] != 0) {
-                    best_ask_idx_.value = i;
-                    break;
-                }
-            }
+        chunk.active[i / 64] &= ~(std::uint64_t{1} << (i % 64));
+        std::uint64_t any = 0;
+        for (const std::uint64_t word : chunk.active) any |= word;
+        if (any == 0) {
+            pool_.push_back(chunks_.extract(it));  // every level is empty again, ready for reuse
         }
     }
-
     return true;
 }
 
 PriceLevel* FlatPriceMap::best_bid() {
-    if (levels_.empty()) {
+    if (chunks_.empty()) {
         return nullptr;
     }
-
-    std::ptrdiff_t start = best_bid_idx_.value;
-    if (start < 0 || start >= static_cast<std::ptrdiff_t>(slots_)) {
-        start = static_cast<std::ptrdiff_t>(slots_) - 1;
-    }
-
-    for (std::ptrdiff_t i = start; i >= 0; --i) {
-        if (level_active_[static_cast<std::size_t>(i)] != 0) {
-            best_bid_idx_.value = i;
-            return &levels_[static_cast<std::size_t>(i)];
-        }
-    }
-
-    best_bid_idx_.value = -1;
-    return nullptr;
+    LevelChunk& chunk = chunks_.rbegin()->second;
+    return &chunk.levels[highest(chunk)];
 }
 
 PriceLevel* FlatPriceMap::best_ask() {
-    if (levels_.empty()) {
+    if (chunks_.empty()) {
         return nullptr;
     }
-
-    std::ptrdiff_t start = best_ask_idx_.value;
-    if (start < 0 || start >= static_cast<std::ptrdiff_t>(slots_)) {
-        start = 0;
-    }
-
-    for (std::ptrdiff_t i = start; i < static_cast<std::ptrdiff_t>(slots_); ++i) {
-        if (level_active_[static_cast<std::size_t>(i)] != 0) {
-            best_ask_idx_.value = i;
-            return &levels_[static_cast<std::size_t>(i)];
-        }
-    }
-
-    best_ask_idx_.value = -1;
-    return nullptr;
+    LevelChunk& chunk = chunks_.begin()->second;
+    return &chunk.levels[lowest(chunk)];
 }
 
 std::int64_t FlatPriceMap::best_bid_price() const {
-    for (std::ptrdiff_t i = static_cast<std::ptrdiff_t>(slots_) - 1; i >= 0; --i) {
-        if (level_active_[static_cast<std::size_t>(i)] != 0) {
-            return min_price_ + static_cast<std::int64_t>(i) * tick_size_;
-        }
+    if (chunks_.empty()) {
+        return -1;
     }
-    return -1;
+    const auto& [key, chunk] = *chunks_.rbegin();
+    return index_to_price(key * LevelChunk::kLevels + highest(chunk));
 }
 
 std::int64_t FlatPriceMap::best_ask_price() const {
-    for (std::size_t i = 0; i < slots_; ++i) {
-        if (level_active_[i] != 0) {
-            return min_price_ + static_cast<std::int64_t>(i) * tick_size_;
-        }
+    if (chunks_.empty()) {
+        return -1;
     }
-    return -1;
+    const auto& [key, chunk] = *chunks_.begin();
+    return index_to_price(key * LevelChunk::kLevels + lowest(chunk));
 }
 
 BookSideSnapshot FlatPriceMap::snapshot_side(bool is_bid) const {
     BookSideSnapshot snap;
+    const auto add = [&](const PriceLevel& lvl, std::size_t idx) {
+        LevelSnapshot ls;
+        ls.price = index_to_price(idx);
+        ls.total_qty = lvl.total_qty;
+        for (const Order* o = lvl.head; o != nullptr; o = o->next) {
+            ls.orders.push_back({o->order_id, o->price, o->qty, is_bid ? Side::BID : Side::ASK, o->timestamp_ns,
+                                 o->session_id, o->account_id});
+        }
+        snap.levels.push_back(std::move(ls));
+    };
+    // Best price first: bids downwards, asks upwards.
     if (is_bid) {
-        for (std::ptrdiff_t i = static_cast<std::ptrdiff_t>(slots_) - 1; i >= 0; --i) {
-            if (level_active_[static_cast<std::size_t>(i)] == 0) continue;
-            const PriceLevel& lvl = levels_[static_cast<std::size_t>(i)];
-            if (lvl.head == nullptr) continue;
-            LevelSnapshot ls;
-            ls.price = min_price_ + static_cast<std::int64_t>(i) * tick_size_;
-            ls.total_qty = static_cast<std::uint32_t>(lvl.total_qty);
-            for (const Order* o = lvl.head; o != nullptr; o = o->next) {
-                OrderSnapshot os;
-                os.order_id = o->order_id;
-                os.price = o->price;
-                os.qty = o->qty;
-                os.side = Side::BID;
-                os.timestamp_ns = o->timestamp_ns;
-                os.session_id = o->session_id;
-                os.account_id = o->account_id;
-                ls.orders.push_back(os);
+        for (auto it = chunks_.rbegin(); it != chunks_.rend(); ++it) {
+            for (std::size_t i = LevelChunk::kLevels; i-- > 0;) {
+                if (is_active(it->second, i)) add(it->second.levels[i], it->first * LevelChunk::kLevels + i);
             }
-            snap.levels.push_back(std::move(ls));
         }
     } else {
-        for (std::size_t i = 0; i < slots_; ++i) {
-            if (level_active_[i] == 0) continue;
-            const PriceLevel& lvl = levels_[i];
-            if (lvl.head == nullptr) continue;
-            LevelSnapshot ls;
-            ls.price = min_price_ + static_cast<std::int64_t>(i) * tick_size_;
-            ls.total_qty = static_cast<std::uint32_t>(lvl.total_qty);
-            for (const Order* o = lvl.head; o != nullptr; o = o->next) {
-                OrderSnapshot os;
-                os.order_id = o->order_id;
-                os.price = o->price;
-                os.qty = o->qty;
-                os.side = Side::ASK;
-                os.timestamp_ns = o->timestamp_ns;
-                os.session_id = o->session_id;
-                os.account_id = o->account_id;
-                ls.orders.push_back(os);
+        for (const auto& [key, chunk] : chunks_) {
+            for (std::size_t i = 0; i < LevelChunk::kLevels; ++i) {
+                if (is_active(chunk, i)) add(chunk.levels[i], key * LevelChunk::kLevels + i);
             }
-            snap.levels.push_back(std::move(ls));
         }
     }
     return snap;

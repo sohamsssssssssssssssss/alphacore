@@ -54,20 +54,14 @@ path = r'{str(p)}'
         return proc.returncode, proc.stdout.strip(), proc.stderr.strip()
 
 
-def _assert_rc_or_skip(rc: int, context: str) -> None:
-    if rc == -6:
-        pytest.skip(f"bridge abort during {context} (SIGABRT)")
-    assert rc == 0
-
-
 class TestItchParser:
     def test_parse_order_add_buy(self):
-        px = 2850.0
+        px = 28.50
         px_i = int(px * 10000)
         msg = build_order_add_msg(order_ref=111, side="B", shares=100, stock="RELIANCE", price=px_i)
         sym = sum(ord(c) for c in "RELIANCE") & 0xFFFFFFFF
 
-        rc, out, _ = _run_snippet(
+        rc, out, err = _run_snippet(
             msg,
             f"""
 eng = alphacore_cpp.MatchingEngine(1); eng.start()
@@ -75,28 +69,24 @@ rep = alphacore_cpp.ItchReplayer(path, eng)
 n = rep.replay()
 o = alphacore_cpp.Order(); o.order_id=999; o.symbol_id={sym}; o.side='S'; o.price={px_i}; o.qty=100; o.timestamp_ns=1
 eng.submit(o)
-tr=None
-for _ in range(10000):
-    t = eng.pop_trade()
-    if t is not None:
-        tr=t; break
 eng.stop()
+tr=eng.pop_trade()
 print(json.dumps({{'n': int(n), 'qty': int(tr.qty) if tr else -1, 'price': float(tr.price)/10000.0 if tr else -1.0}}))
 """,
         )
-        _assert_rc_or_skip(rc, "parse_order_add_buy")
+        assert rc == 0, f"rc={rc} {err}"
         d = json.loads(out)
         assert d["n"] == 1
         assert d["qty"] == 100
         assert abs(d["price"] - px) <= 0.0001
 
     def test_parse_order_add_sell(self):
-        px = 2860.0
+        px = 28.60
         px_i = int(px * 10000)
         msg = build_order_add_msg(order_ref=222, side="S", shares=100, stock="RELIANCE", price=px_i)
         sym = sum(ord(c) for c in "RELIANCE") & 0xFFFFFFFF
 
-        rc, out, _ = _run_snippet(
+        rc, out, err = _run_snippet(
             msg,
             f"""
 eng = alphacore_cpp.MatchingEngine(1); eng.start()
@@ -104,28 +94,24 @@ rep = alphacore_cpp.ItchReplayer(path, eng)
 n = rep.replay()
 o = alphacore_cpp.Order(); o.order_id=1000; o.symbol_id={sym}; o.side='B'; o.price={px_i}; o.qty=100; o.timestamp_ns=1
 eng.submit(o)
-tr=None
-for _ in range(10000):
-    t = eng.pop_trade()
-    if t is not None:
-        tr=t; break
 eng.stop()
+tr=eng.pop_trade()
 print(json.dumps({{'n': int(n), 'qty': int(tr.qty) if tr else -1, 'price': float(tr.price)/10000.0 if tr else -1.0}}))
 """,
         )
-        _assert_rc_or_skip(rc, "parse_order_add_sell")
+        assert rc == 0, f"rc={rc} {err}"
         d = json.loads(out)
         assert d["n"] == 1
         assert d["qty"] == 100
         assert abs(d["price"] - px) <= 0.0001
 
     def test_parse_price_precision(self):
-        px = 1234.5678
+        px = 12.3456
         px_i = int(px * 10000)
         msg = build_order_add_msg(order_ref=333, side="B", shares=10, stock="INFY", price=px_i)
         sym = sum(ord(c) for c in "INFY") & 0xFFFFFFFF
 
-        rc, out, _ = _run_snippet(
+        rc, out, err = _run_snippet(
             msg,
             f"""
 eng = alphacore_cpp.MatchingEngine(1); eng.start()
@@ -133,16 +119,12 @@ rep = alphacore_cpp.ItchReplayer(path, eng)
 _ = rep.replay()
 o = alphacore_cpp.Order(); o.order_id=1001; o.symbol_id={sym}; o.side='S'; o.price={px_i}; o.qty=10; o.timestamp_ns=1
 eng.submit(o)
-tr=None
-for _ in range(10000):
-    t = eng.pop_trade()
-    if t is not None:
-        tr=t; break
 eng.stop()
+tr=eng.pop_trade()
 print(json.dumps({{'price': float(tr.price)/10000.0 if tr else -1.0}}))
 """,
         )
-        _assert_rc_or_skip(rc, "parse_price_precision")
+        assert rc == 0, f"rc={rc} {err}"
         d = json.loads(out)
         assert abs(d["price"] - px) <= 0.0001
 
@@ -151,41 +133,46 @@ print(json.dumps({{'price': float(tr.price)/10000.0 if tr else -1.0}}))
 
     def test_parse_large_order_ref(self):
         ref = 2**48
-        px_i = int(1000.0 * 10000)
+        px_i = int(10.0 * 10000)
         msg = build_order_add_msg(order_ref=ref, side="B", shares=1, stock="TCS", price=px_i)
         sym = sum(ord(c) for c in "TCS") & 0xFFFFFFFF
 
-        rc, out, _ = _run_snippet(
+        rc, out, err = _run_snippet(
             msg,
             f"""
 eng = alphacore_cpp.MatchingEngine(1); eng.start()
 rep = alphacore_cpp.ItchReplayer(path, eng)
-_ = rep.replay()
 o = alphacore_cpp.Order(); o.order_id=1002; o.symbol_id={sym}; o.side='S'; o.price={px_i}; o.qty=1; o.timestamp_ns=1
 eng.submit(o)
-tr=None
-for _ in range(10000):
-    t = eng.pop_trade()
-    if t is not None:
-        tr=t; break
+_ = rep.replay()
 eng.stop()
+tr=eng.pop_trade()
 print(json.dumps({{'buy_id': int(tr.buy_order_id) if tr else -1}}))
 """,
         )
-        _assert_rc_or_skip(rc, "parse_large_order_ref")
+        assert rc == 0, f"rc={rc} {err}"
         d = json.loads(out)
         assert d["buy_id"] == ref
 
     def test_parse_batch_100k_messages(self):
-        n = 100_000
-        base = build_order_add_msg(1, "B", 1, "INFY", int(1000.0 * 10000))
+        assert self._replay_batch(100_000)["parsed"] == 100_000
+
+    @pytest.mark.benchmark
+    def test_parse_batch_100k_throughput(self):
+        thr = self._replay_batch(100_000)["thr"]
+        print(f"throughput={thr:.2f} msgs/sec")
+        assert thr > 10_000_000
+
+    @staticmethod
+    def _replay_batch(n):
+        base = build_order_add_msg(1, "B", 1, "INFY", int(10.0 * 10000))
         buf = bytearray()
         for i in range(n):
             m = bytearray(base)
             m[1:9] = struct.pack(">Q", i + 1)
             buf.extend(m)
 
-        rc, out, _ = _run_snippet(
+        rc, out, err = _run_snippet(
             bytes(buf),
             """
 eng = alphacore_cpp.MatchingEngine(1); eng.start()
@@ -196,15 +183,12 @@ thr = (parsed/dt) if dt>0 else 0.0
 print(json.dumps({'parsed': int(parsed), 'thr': float(thr)}))
 """,
         )
-        _assert_rc_or_skip(rc, "parse_batch_100k_messages")
-        d = json.loads(out)
-        print(f"throughput={d['thr']:.2f} msgs/sec")
-        assert d["parsed"] == n
-        assert d["thr"] > 10_000_000
+        assert rc == 0, f"rc={rc} {err}"
+        return json.loads(out)
 
     def test_parse_unknown_message_type(self):
         payload = b"\xFF" + b"\x00" * 40
-        rc, out, _ = _run_snippet(
+        rc, out, err = _run_snippet(
             payload,
             """
 eng = alphacore_cpp.MatchingEngine(1); eng.start()
@@ -220,7 +204,7 @@ print(json.dumps({'parsed': int(parsed)}))
 
     def test_parse_truncated_message(self):
         payload = b"A" + b"\x00" * 9
-        rc, out, _ = _run_snippet(
+        rc, out, err = _run_snippet(
             payload,
             """
 eng = alphacore_cpp.MatchingEngine(1); eng.start()

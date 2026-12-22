@@ -114,11 +114,11 @@ class TestOrderSubmission:
     @pytest.mark.parametrize("bad_price", [0, -1])
     def test_submit_invalid_price_rejected(self, bad_price):
         rc = _run_bad_input_subprocess(price=float(bad_price), qty=1)
-        assert rc != 0
+        assert rc == 1  # a Python exception; a crash would be a negative code
 
     def test_submit_invalid_qty_rejected(self):
         rc = _run_bad_input_subprocess(price=100.0, qty=0)
-        assert rc != 0
+        assert rc == 1  # a Python exception; a crash would be a negative code
 
     def test_submit_large_order(self):
         eng = _mk_engine()

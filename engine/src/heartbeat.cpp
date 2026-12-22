@@ -85,11 +85,23 @@ bool LeaderLease::is_current() const {
     return primary_ && epoch_ == max_seen_;
 }
 
+std::optional<std::uint64_t> LeaderLease::current_epoch() const {
+    std::lock_guard<std::mutex> lock(mu_);
+    if (primary_ && epoch_ == max_seen_) {
+        return epoch_;
+    }
+    return std::nullopt;
+}
+
 std::uint64_t LeaderLease::promote() {
+    std::lock_guard<std::recursive_mutex> gate(gate_);
     std::lock_guard<std::mutex> lock(mu_);
     std::uint64_t next = max_seen_ + 1;
     if (next % 2 != node_id_) {
         ++next;
+    }
+    if (next <= max_seen_) {
+        return 0;  // wrapped: no larger owned epoch exists
     }
     epoch_ = next;
     max_seen_ = next;
@@ -107,6 +119,18 @@ bool LeaderLease::should_step_down(std::uint64_t other_epoch) const {
 }
 
 bool LeaderLease::accept(std::uint64_t other_epoch) {
+    {
+        // A call that changes nothing does not wait for an in-flight apply, so
+        // same-epoch heartbeats are never stalled by a slow handler.
+        std::lock_guard<std::mutex> lock(mu_);
+        if (other_epoch < max_seen_) {
+            return false;
+        }
+        if (other_epoch == max_seen_ && !should_step_down_locked(other_epoch)) {
+            return true;
+        }
+    }
+    std::lock_guard<std::recursive_mutex> gate(gate_);
     std::lock_guard<std::mutex> lock(mu_);
     if (other_epoch < max_seen_) {
         return false;
@@ -115,6 +139,15 @@ bool LeaderLease::accept(std::uint64_t other_epoch) {
     if (should_step_down_locked(other_epoch)) {
         primary_ = false;
     }
+    return true;
+}
+
+bool LeaderLease::accept_and_apply(std::uint64_t other_epoch, const std::function<void()>& apply) {
+    std::lock_guard<std::recursive_mutex> gate(gate_);
+    if (!accept(other_epoch)) {
+        return false;
+    }
+    apply();
     return true;
 }
 
@@ -314,8 +347,7 @@ void HeartbeatMonitor::backup_loop() {
             }
         } else {
             ++misses;
-            if (misses >= 3 && !lease_.is_primary()) {
-                (void)lease_.promote();
+            if (misses >= 3 && !lease_.is_primary() && lease_.promote() != 0) {
                 promoted_.store(true, std::memory_order_release);
                 if (promote_cb_) {
                     promote_cb_();

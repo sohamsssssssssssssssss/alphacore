@@ -33,7 +33,7 @@ Why multiple producers are safe:
 
 template <typename T, std::size_t N>
 class MpscQueue {
-    static_assert(N > 0, "N must be > 0");
+    static_assert(N > 1, "N must be at least 2: with one slot a full queue looks empty and is overwritten");
     static_assert((N & (N - 1)) == 0, "N must be a power of 2");
 
     struct Cell {

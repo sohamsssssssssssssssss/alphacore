@@ -1,5 +1,6 @@
 #include "gateway.hpp"
 
+#include <charconv>
 #include <chrono>
 #include <cstring>
 #include <string>
@@ -47,13 +48,16 @@ namespace {
 
 struct ConnState {
     int fd;
+    std::uint64_t session;  // never reused, unlike fd
     std::string buffer;
 };
 
 struct OrderMeta {
     int fd;
+    std::uint64_t session;
     std::string cl_ord_id;
     Side side;
+    std::uint32_t leaves_qty;
 };
 
 bool set_nonblocking(int fd) {
@@ -80,12 +84,41 @@ std::vector<std::string> split_fix_fields(const std::string& msg) {
     return fields;
 }
 
+// Whole field must be an integer that fits T; `out` is untouched otherwise.
+template <typename T>
+bool parse_int(const std::string& val, T& out) {
+    const char* end = val.data() + val.size();
+    const auto [ptr, ec] = std::from_chars(val.data(), end, out);
+    return ec == std::errc() && ptr == end;
+}
+
+// A FIX decimal that is a whole number of engine price units: "100", "100.", "100.00". Never truncates.
+// Returns null, or the reason it cannot be taken.
+const char* parse_price(const std::string& val, std::int64_t& out) {
+    const auto point = val.find('.');
+    if (!parse_int(val.substr(0, point), out)) {
+        return "invalid price";
+    }
+    if (point != std::string::npos) {
+        const std::string fraction = val.substr(point + 1);
+        if (fraction.find_first_not_of("0123456789") != std::string::npos) {
+            return "invalid price";
+        }
+        if (fraction.find_first_not_of('0') != std::string::npos) {
+            return "price is not a whole number of engine units";
+        }
+    }
+    return nullptr;
+}
+
+// False: not a complete NewOrderSingle, ignore it. With `error` set, reject it for that reason.
 bool parse_new_order(const std::string& msg,
                      std::string& cl_ord_id,
                      Side& side,
                      std::uint32_t& qty,
                      std::int64_t& price,
-                     std::uint32_t& symbol_id) {
+                     std::uint32_t& symbol_id,
+                     const char*& error) {
     bool has_msg_type = false;
     bool has_cl_ord_id = false;
     bool has_side = false;
@@ -116,10 +149,14 @@ bool parse_new_order(const std::string& msg,
                 has_side = true;
             }
         } else if (tag == "38") {
-            qty = static_cast<std::uint32_t>(std::stoul(val));
+            if (!parse_int(val, qty)) {
+                error = "invalid quantity";
+            }
             has_qty = true;
         } else if (tag == "44") {
-            price = static_cast<std::int64_t>(std::stoll(val));
+            if (const char* why = parse_price(val, price)) {
+                error = why;
+            }
             has_price = true;
         } else if (tag == "55") {
             symbol = val;
@@ -135,7 +172,8 @@ bool parse_new_order(const std::string& msg,
     return true;
 }
 
-std::string build_exec_report(const std::string& cl_ord_id, Side side, std::uint32_t qty, std::int64_t px) {
+std::string build_exec_report(const std::string& cl_ord_id, Side side, std::uint32_t qty, std::int64_t px,
+                              bool filled) {
     std::string fix;
     fix.reserve(128);
     fix += "35=8\x01";
@@ -144,7 +182,17 @@ std::string build_exec_report(const std::string& cl_ord_id, Side side, std::uint
     fix += (side == Side::BID ? "1\x01" : "2\x01");
     fix += "32=" + std::to_string(qty) + "\x01";
     fix += "31=" + std::to_string(px) + "\x01";
-    fix += "39=2\x01";
+    fix += filled ? "39=2\x01" : "39=1\x01";
+    return fix;
+}
+
+std::string build_reject(const std::string& cl_ord_id, Side side, const char* reason) {
+    std::string fix = "35=8\x01";
+    fix += "11=" + cl_ord_id + "\x01";
+    fix += "54=";
+    fix += (side == Side::BID ? "1\x01" : "2\x01");
+    fix += std::string("58=") + reason + "\x01";
+    fix += "39=8\x01";  // last, like the other reports
     return fix;
 }
 
@@ -155,7 +203,8 @@ void Gateway::run() {
     int epoll_fd = -1;
     std::unordered_map<int, ConnState> conns;
     std::unordered_map<std::uint64_t, OrderMeta> order_meta;
-    std::uint64_t next_order_id = 1;
+    std::uint64_t next_session = 1;
+    const std::uint32_t source = engine_.new_source();
 
     server_fd = ::socket(AF_INET, SOCK_STREAM, 0);
     if (server_fd < 0) {
@@ -202,7 +251,33 @@ void Gateway::run() {
 
     std::vector<epoll_event> events(128);
 
+    // Nothing is sent once the submitting connection has gone, even if its descriptor was reused.
+    auto send_to = [&](const OrderMeta& meta, const std::string& msg) {
+        const auto conn = conns.find(meta.fd);
+        if (conn != conns.end() && conn->second.session == meta.session) {
+            // A client that has reset gives EPIPE, not a process-killing SIGPIPE. Linux only, like the gateway.
+            (void)::send(meta.fd, msg.data(), msg.size(), MSG_NOSIGNAL);
+        }
+    };
+    auto send_reject = [&](std::uint64_t oid, RejectReason reason) {
+        const auto it = order_meta.find(oid);
+        if (it != order_meta.end()) {
+            send_to(it->second, build_reject(it->second.cl_ord_id, it->second.side, to_string(reason)));
+            order_meta.erase(it);
+        }
+    };
+
+    auto drain_rejects = [&] {
+        Reject rejected{};
+        while (engine_.pop_reject(rejected)) {
+            if (rejected.source == source) {
+                send_reject(rejected.order_id, rejected.reason);
+            }
+        }
+    };
+
     while (running_.load(std::memory_order_acquire)) {
+        drain_rejects();
         Trade tr{};
         while (engine_.pop_trade(tr)) {
             auto send_fill = [&](std::uint64_t oid) {
@@ -210,9 +285,14 @@ void Gateway::run() {
                 if (it == order_meta.end()) {
                     return;
                 }
-                const std::string msg = build_exec_report(it->second.cl_ord_id, it->second.side, tr.qty, tr.price);
-                (void)::send(it->second.fd, msg.data(), msg.size(), 0);
-                order_meta.erase(it);
+                it->second.leaves_qty -= tr.qty;
+                const bool filled = it->second.leaves_qty == 0;
+                const std::string msg =
+                    build_exec_report(it->second.cl_ord_id, it->second.side, tr.qty, tr.price, filled);
+                send_to(it->second, msg);
+                if (filled) {
+                    order_meta.erase(it);
+                }
             };
             send_fill(tr.buy_order_id);
             send_fill(tr.sell_order_id);
@@ -251,7 +331,7 @@ void Gateway::run() {
                         ::close(cfd);
                         continue;
                     }
-                    conns[cfd] = ConnState{cfd, ""};
+                    conns[cfd] = ConnState{cfd, next_session++, ""};
                 }
                 continue;
             }
@@ -295,13 +375,25 @@ void Gateway::run() {
                 std::uint32_t qty = 0;
                 std::int64_t price = 0;
                 std::uint32_t symbol_id = 0;
-                if (!parse_new_order(one_msg, cl_ord_id, side, qty, price, symbol_id)) {
+                const char* error = nullptr;
+                if (!parse_new_order(one_msg, cl_ord_id, side, qty, price, symbol_id, error)) {
+                    continue;
+                }
+                if (error != nullptr) {
+                    send_to(OrderMeta{fd, cit->second.session, cl_ord_id, side, 0},
+                            build_reject(cl_ord_id, side, error));
                     continue;
                 }
 
-                const std::uint64_t oid = next_order_id++;
-                order_meta.emplace(oid, OrderMeta{fd, cl_ord_id, side});
-                engine_.route(Order(oid, price, qty, side, symbol_id));
+                const std::uint64_t oid = engine_.new_order_id();
+                order_meta.emplace(oid, OrderMeta{fd, cit->second.session, cl_ord_id, side, qty});
+                Order order(oid, price, qty, side, symbol_id);
+                order.source = source;
+                RejectReason why{};
+                if (!engine_.route(order, &why)) {
+                    send_reject(oid, why);
+                }
+                drain_rejects();  // one write can hold more orders than the engine queues rejects
             }
 
             if (close_conn) {
