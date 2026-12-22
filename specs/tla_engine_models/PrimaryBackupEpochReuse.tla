@@ -4,8 +4,9 @@ Epoch reuse after a restart (2 nodes). Plan, properties and predictions:
 ../EPOCH_REUSE_PLAN.md. Line numbers are engine/src at origin/main d85a8eb.
 Bounded model checking only; nothing here is a proof.
 
-A frame in flight survives a restart of its sender (already on the wire) or of
-its receiver (still in buffered_), not both.
+A frame survives a restart of its sender (already on the wire) or of its
+receiver (still in buffered_). It is lost if the sender restarts first and the
+receiver after.
 
 Over-approximations: a backup may promote at any time (heartbeat.cpp:349 waits
 for 3 receive timeouts). Model-only: each entry carries `pos` and `id`; the C++

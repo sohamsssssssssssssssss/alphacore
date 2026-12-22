@@ -32,6 +32,8 @@ PROPS = ["P1_OneOwner", "P2_NoLostEntry", "P3_Agreement", "P4_NoFailover", "P5_N
 MUTANTS = {  # line to replace -> replacement
     "parity": (r"^NextOwned\(m, n\) == .*$", "NextOwned(m, n) == m + 1"),
     "fencing": (r"^RuleD\(e, d\) == .*$", "RuleD(e, d) == TRUE"),
+    # not a broken copy: promote() has no role check in the C++ (heartbeat.cpp:96)
+    "repromote": (r'^(Promote\(n\) ==\n)    /\\ role\[n\] = "backup"\n', r"\1"),
 }
 
 
@@ -43,6 +45,7 @@ def main():
     p.add_argument("bound", choices=BOUNDS)
     p.add_argument("--mutant", choices=MUTANTS)
     p.add_argument("--out")
+    p.add_argument("--workers", type=int, default=4, help="1 gives a shortest trace")
     p.add_argument("--minutes", type=float, default=60)
     a = p.parse_args()
 
@@ -58,13 +61,14 @@ def main():
         spec, n = re.subn(*MUTANTS[a.mutant], spec, flags=re.M)
         assert n == 1, "mutation did not apply"
 
-    run = "-".join([a.mode, "".join(x[:2] for x in props), a.bound] + ([a.mutant] if a.mutant else []))
+    run = "-".join([a.mode, "".join(x[:2] for x in props), a.bound] + ([a.mutant] if a.mutant else []) +
+                   ([f"w{a.workers}"] if a.workers != 4 else []))
     work = Path(tempfile.mkdtemp(prefix="epoch-reuse-"))
     (work / f"{NAME}.tla").write_text(spec)
     (work / "run.cfg").write_text(cfg)
     log = work / "tlc.log"
     cmd = ["java", "-Xmx8g", "-XX:+UseParallelGC", "-cp", str(Path(a.jar).resolve()), "tlc2.TLC",
-           f"{NAME}.tla", "-config", "run.cfg", "-deadlock", "-workers", "4",
+           f"{NAME}.tla", "-config", "run.cfg", "-deadlock", "-workers", str(a.workers),
            "-metadir", str(work / "states")]
     start = time.time()
     with log.open("w") as f:

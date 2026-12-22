@@ -1,0 +1,39 @@
+SPECIFICATION Spec
+CONSTANTS
+  MaxEpoch = 6
+  MaxEntries = 3
+  MaxRestarts = 2
+  MaxFrames = 3
+  MaxHbs = 2
+  Persist = "own"
+  KeepJournal = FALSE
+  PosMode = "sender"
+INVARIANT P1_OneOwner
+INVARIANT P3_Agreement
+INVARIANT P5_NoStaleApply
+INVARIANT P6_NoDeposedPrimary
+
+----
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 78 and seed 3487307566601070204 with 4 workers on 10 cores with 7282MB heap and 64MB offheap memory [pid: 88838] (Mac OS X 27.2.1 aarch64, Homebrew 25.0.2 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/epoch-reuse-w90db6ak/PrimaryBackupEpochReuse.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/Naturals.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/Sequences.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module PrimaryBackupEpochReuse
+Starting... (2026-12-23 03:23:56)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 03:23:56.
+Progress(16) at 2026-12-23 03:23:59: 2,432,311 states generated (2,432,311 s/min), 625,387 distinct states found (625,387 ds/min), 246,160 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 2.2E-5
+  based on the actual fingerprints:  val = 1.4E-6
+54206110 states generated, 8745482 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 31.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
+Finished in 01min 03s at (2026-12-23 03:24:59)
