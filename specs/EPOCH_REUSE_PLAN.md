@@ -83,3 +83,23 @@ The first runs (kept in `tla_engine_models/history/EpochReuse/v1/`) showed that 
 Predicted probability of a violation, written before any run with P6: no restarts 0.02; none, journal kept 0.9; none, journal lost 0.9; own 0.85 (probably only at L); all 0.03.
 
 Known when writing this: the v1 results (the runs table in the findings file lists them). P1-P5 and their predictions above are unchanged; every run is repeated because P6 adds history variables to the state.
+
+## 8. Model error found in v2, and a second position rule
+
+**Error.** `Restart` left frames in flight untouched, so a frame could be delivered after *both* its sender and its receiver had restarted. TCP cannot do that: the sender's restart loses `buffered_`, and the receiver's restart kills the connection that held anything already sent. The `own` P5 and P6 violations at L used such a delivery. The v2 runs are kept in `history/EpochReuse/v2_frames_outlive_both_ends/` and are **superseded**.
+
+**Fix.** Each frame records its sender's incarnation. `Restart(n)` drops frames on their way to `n` whose sender has restarted since sending them.
+
+**Position, second rule.** `PosMode = "journal"` stamps the sender's journal length, the nearest thing the C++ has to a position. It is run for P3 with the journal kept and lost.
+
+Predictions, written before any run of the fixed model (the other rows of section 5 and P6 in section 7 stand):
+
+| Run | Violation probability |
+|---|---|
+| `own`, P5 | 0.05 |
+| `own`, P6 | 0.05 |
+| `none` P5 and P6, kept and lost | 0.97 |
+| P3, journal position, journal kept | 0.03 |
+| P3, journal position, journal lost | 0.97 |
+
+A larger bound XL (max epoch 8, 4 appends, 3 restarts, 3 frames, 2 heartbeats) is run for the configs that pass at L, for up to 60 minutes each.
