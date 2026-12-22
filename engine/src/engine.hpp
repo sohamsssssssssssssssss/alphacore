@@ -203,6 +203,15 @@ private:
 #endif
 };
 
+// Memory is bounded per worker, whatever is sent:
+//   resting orders   at most 100,000 (the order pool); more are rejected with OrderPoolFull
+//   price levels     one 6 KiB chunk per 256 prices with a resting order, so at most 100,000 chunks
+//                    (about 700 MiB measured with every order in a chunk of its own). Chunks are kept for reuse.
+//   books            at most max_books_per_worker, under 1 KiB each when empty; more are rejected with BookLimit
+//   order id index   at most 128 MiB for ids below 2^24, plus one hash entry per live larger id
+//   input queue      65,536 orders
+// Per engine: the trade queue (2^20 trades), up to 65,536 queued rejects, and any trades stop() had to set aside.
+// The price range itself costs nothing.
 class MatchingEngine {
 public:
     explicit MatchingEngine(std::size_t num_threads = std::thread::hardware_concurrency(),
