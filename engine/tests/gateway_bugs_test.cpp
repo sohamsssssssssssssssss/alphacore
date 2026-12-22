@@ -66,6 +66,27 @@ struct Client {
         (void)::send(fd, m.data(), m.size(), MSG_NOSIGNAL);
     }
 
+    // Writes many crossing orders at once, then resets the connection without reading the reports.
+    void burst_and_reset(int orders) {
+        std::string m;
+        for (int i = 0; i < orders; ++i) {
+            const bool buy = i == 0;
+            for (const std::string& f : {std::string("35=D"), "11=X" + std::to_string(i), std::string(buy ? "54=1" : "54=2"),
+                                         std::string(buy ? "38=100000" : "38=1"), std::string("44=100"),
+                                         std::string("55=TEST"), std::string("10=000")}) {
+                m += f;
+                m += '\x01';
+            }
+        }
+        (void)::send(fd, m.data(), m.size(), MSG_NOSIGNAL);
+        pollfd first{fd, POLLIN, 0};  // reset as soon as the fills start, while the rest are being sent
+        (void)::poll(&first, 1, 1000);
+        const linger reset{1, 0};
+        ::setsockopt(fd, SOL_SOCKET, SO_LINGER, &reset, sizeof(reset));
+        ::close(fd);
+        fd = -1;
+    }
+
     // Next execution report (39= is its last field), or "" on timeout / EOF.
     std::string report(int timeout_ms = 3000) {
         const auto deadline = Clock::now() + std::chrono::milliseconds(timeout_ms);
@@ -190,6 +211,21 @@ std::unique_ptr<MatchingEngine> plain_engine() {
     return std::make_unique<MatchingEngine>(1, 1, 1000, 1);
 }
 
+// Fills for a client that has reset must not raise SIGPIPE in the gateway's process.
+bool sigpipe(std::uint16_t port) {
+    for (int round = 0; round < 20; ++round) {
+        Client c(port);
+        if (c.fd < 0) {
+            return false;  // the gateway is gone
+        }
+        c.burst_and_reset(2000);
+    }
+    Client after(port);
+    after.order("BUY", "1", "1", "500", "OTHER");
+    after.order("SELL", "2", "1", "500", "OTHER");
+    return expect(after.report(), {"11=BUY", "39=2"});
+}
+
 struct Case {
     std::string name;
     std::function<bool(std::uint16_t)> run;
@@ -205,6 +241,7 @@ std::vector<Case> cases() {
         {"reject_price", reject_price},
         {"reject_duplicate", reject_duplicate, plain_engine,
          [](MatchingEngine& e) { e.route(Order(1, 50, 1, Side::BID, 999)); }},
+        {"sigpipe", sigpipe},
         {"reject_book_limit", reject_book_limit,
          [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); }},
     };
@@ -235,6 +272,7 @@ bool run_case(const Case& test, std::uint16_t port) {
     if (server == 0) {
         ::close(stop_pipe[1]);
         ::alarm(60);
+        ::signal(SIGPIPE, SIG_DFL);  // the default kills the process; the test must not hide that
         {
             auto engine = test.make();
             engine->start();
