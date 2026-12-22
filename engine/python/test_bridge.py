@@ -23,13 +23,8 @@ def main() -> int:
     eng.submit(bid)
     eng.submit(ask)
 
-    trade = None
-    for _ in range(10000):
-        trade = eng.pop_trade()
-        if trade is not None:
-            break
-
-    eng.stop()
+    eng.stop()  # drains the order queue, so the trade is published by now
+    trade = eng.pop_trade()
 
     if trade is None:
         print("FAIL: no trade returned")
