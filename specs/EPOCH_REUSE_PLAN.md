@@ -109,3 +109,5 @@ A larger bound XL (max epoch 8, 4 appends, 3 restarts, 3 frames, 2 heartbeats) i
 `LeaderLease::promote()` has no role check (`heartbeat.cpp:96-110`); only `backup_loop` checks `!is_primary()` (`:350`). The model allows promotion from backup only. The reviewer's scenario: under `own`, node 0 promotes again while primary with a frame still buffered, so the receiver can forget an epoch that the live sender has moved past.
 
 Run `own_lost` P5 and P6 at S with the model's role guard removed (runner option `--mutant repromote`). Predicted violation: P5 0.95, P6 0.95. Also run, to close gaps the reviewer named: rule (d) removed against P6, and the P4 reachability check under `own`.
+
+Both came out violated. One more, predicted before running: `all` with the same re-promotion (P5, P6, S) is violated with probability 0.03, so persisting every higher epoch seen would also close it.
