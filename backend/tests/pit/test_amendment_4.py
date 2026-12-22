@@ -333,7 +333,8 @@ def test_a_name_trading_after_a_deferred_swap_is_conflicting():
 def test_an_old_reduction_with_cash_is_not_applied_to_a_later_holding():
     old = reduction(0.5, E0 - 20, cash_per_share=10, cash_date=S[E0], share_date=S[E0])
     result = run(build(absent(E2 - 5), cessations=[note(E2 - 5), old]))
-    assert result.rebalances[2].claims == 0 and "AAA" in result.rebalances[2].holdings
+    second, third = result.rebalances[1:]
+    assert third.claims == 0 and third.holdings["AAA"] == pytest.approx(second.holdings["AAA"])
 
 
 def test_phase_one_warns_about_a_ledger_reduction_near_a_typed_one(tmp_path, repo):  # noqa: F811
