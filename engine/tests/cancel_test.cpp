@@ -562,6 +562,30 @@ bool itch_duplicate_add_does_not_hide_the_first_order() {
     return true;
 }
 
+// At the book cap a new symbol takes over an empty book, including one emptied by a cancel.
+bool a_book_emptied_by_cancel_is_reusable() {
+    auto e = std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1);
+    e->start();
+    add(*e, 1, Side::BID, 100, 10);
+    e->cancel(1, 1);
+    add(*e, 2, Side::BID, 100, 10, 0, 2);
+    events(*e);
+    CHECK(e->rejected_orders() == 0);
+    CHECK(book(*e) == "2:10/0@100 ");
+    return true;
+}
+
+// M carries the new open quantity: what was executed before does not come off it again.
+bool itch_modify_after_an_execution_sets_the_open_quantity() {
+    auto e = engine();
+    Itch feed;
+    feed.add(1, 'B', 100, 10).trade(1, 999, 4).modify(1, 7, 100);
+    CHECK(feed.replay(*e));
+    events(*e);
+    CHECK(book(*e) == "1:7/4@100 ");
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*run)();
@@ -600,6 +624,8 @@ const std::vector<Case> kCases = {
     C(itch_executed_between_two_added_orders_is_not_applied_twice),
     C(order_stays_visible_while_its_modify_waits_to_publish),
     C(itch_duplicate_add_does_not_hide_the_first_order),
+    C(a_book_emptied_by_cancel_is_reusable),
+    C(itch_modify_after_an_execution_sets_the_open_quantity),
 };
 
 }  // namespace

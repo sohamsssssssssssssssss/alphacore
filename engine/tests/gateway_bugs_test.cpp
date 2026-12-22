@@ -390,7 +390,9 @@ bool gw_cancel_after_fill(std::uint16_t port) {
         for (const auto& r : got) std::cout << "  got " << printable(r) << "\n";
         return false;
     }
-    return true;
+    c.order("C", "1", "1");  // the refused cancel's ClOrdID is free again
+    c.order("S", "2", "1");
+    return expect(c.report(), {"11=C", "39=2"}) && expect(c.report(), {"11=S", "39=2"});
 }
 
 bool gw_cancel_other_clients_order(std::uint16_t port) {
