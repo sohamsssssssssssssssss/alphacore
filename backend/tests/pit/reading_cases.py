@@ -151,7 +151,7 @@ TRAPS = {
 }
 
 # near-misses: something in the text is not accounted for
-ADDED = {  # Amendment 5, decisions 10, 12 and 13; spellings (decision 7) on rows under old symbols
+ADDED = {  # Amendment 5, decisions 10, 12 and 13; spellings (decision 7) on rows filed under later symbols than the lists
     "Annual Generalmeeting / Dividend Rs.0.75 Per Equity Share": "div 0.75",
     "Second Inetrim Dividend - Rs 2.50/- Per Share (Purpose Revised)": "div/interim 2.5",
     "Annual General Meeting/Dividend - Rs 6/- Per Shre": "div 6",

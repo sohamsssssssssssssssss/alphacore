@@ -287,3 +287,40 @@ def test_audit_follows_a_rename_and_reports_clashes_and_face_values(tmp_path):
     assert [r["reason"] for r in got["needs document"]].count(
         "the same amount in two rows, one without a stated type") == 2
     assert [(x["symbol"], x["face_value"]) for x in got["face_values"]] == [("WAS", None)]
+
+
+@pytest.mark.parametrize("amount", [100, 150], ids=["pre basis is zero", "pre basis below zero"])
+def test_a_dividend_at_or_above_the_price_with_a_consolidation_needs_a_document(amount):
+    consolidation = act(Kind.SPLIT, 1, old_shares=2, new_shares=1)  # g = 2: post stays above zero
+    with pytest.raises(ac.PitError) as e:
+        ac.combine([dividend(amount), consolidation], 100)
+    assert e.value.problem.reason == Reason.SAME_DAY_BASIS
+
+
+def test_an_identical_untyped_row_twice_needs_a_document(tmp_path):
+    got = loaded(tmp_path, ["Dividend - Rs 5 Per Share"] * 2)
+    assert [p.reason for p in problems(got)] == [Reason.UNRESOLVED_RECORDS]
+
+
+def test_an_identical_typed_row_twice_counts_once(tmp_path):
+    got = loaded(tmp_path, ["Interim Dividend - Rs 5 Per Share"] * 2)
+    assert problems(got) == [] and total(got) == pytest.approx(0.95)
+
+
+def test_the_same_row_in_two_export_files_is_one_row(tmp_path):
+    root = write_archive(tmp_path / "a", export_rows=[("N00", "Dividend - Rs 5 Per Share", DAY)])
+    manifest = json.loads((root / "MANIFEST.json").read_text())
+    entry = next(e for e in manifest["files"] if e["path"].startswith("actions/"))
+    (root / "actions" / "again.csv").write_bytes((root / entry["path"]).read_bytes())
+    manifest["files"].append({**entry, "path": "actions/again.csv"})
+    (root / "MANIFEST.json").write_text(json.dumps(manifest))
+    got = loader.load(root, universe_file(tmp_path, NAMES), WINDOW)
+    assert problems(got) == [] and total(got) == pytest.approx(0.95)
+
+
+@pytest.mark.parametrize("later_row", ["Special Dividend - Rs 3 Per Share", "Dividend - Rs 5 Per Share"])
+def test_a_summed_dividend_is_still_compared_payment_by_payment_within_60_days(tmp_path, repo, later_row):  # noqa: F811
+    rows = [("N00", "Dividend - Rs 5 Per Share / Special Dividend - Rs 3 Per Share", DAY),
+            ("N00", later_row, date(2013, 7, 1))]
+    got = phase_one(tmp_path, repo, export_rows=rows)
+    assert "MOVED_EX_DATE" in {p["reason"] for p in got["problems"]}, got["problems"]
