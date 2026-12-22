@@ -61,3 +61,9 @@ def test_eligibility_needs_a_full_window_after_the_effective_date(x, eligible):
     assert (E0 - 253 > x) is eligible
     assert ("AAA" in simulator.Data(m).eligible(rank)[0]) is eligible
 
+
+
+def test_a_reduction_and_resumption_inside_the_skip_month_still_make_the_name_ineligible():
+    m = market(x=E0 - 15)  # resumes 7 sessions before the rank; the signal's own window is all pre-effective
+    rank = m.sessions[E0 - 1]
+    assert "AAA" not in simulator.Data(m).eligible(rank)[0]
