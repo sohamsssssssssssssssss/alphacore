@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+from datetime import date
 from pathlib import Path
 
 from . import loader, report, simulator
@@ -43,7 +44,7 @@ class Prepared:
         self.problems = list(loaded.problems)
         self.demergers, self.events, self.data, self.walks, self.arm_aborts, self.flagged = [], {}, {}, {}, {}, []
         self.walk_problems = []  # about held names by construction, so never filtered by scope
-        self.priors = []
+        self.priors, self.idle = [], []
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
                       loaded.weekend, loaded.reviews)
         for security in sorted(loaded.rows):
@@ -51,6 +52,7 @@ class Prepared:
             self.events[security] = got.events
             self.problems += [self._named(p) for p in got.problems]
             self.demergers += got.demergers
+            self.idle += got.idle
         held = {}
         for arm in ARMS:
             market = Market(loaded.sessions, loaded.rows, loaded.actions, loaded.members[arm], loaded.terminal,
@@ -142,6 +144,7 @@ def build_record(prepared, config):
                   "held_in": [arm for arm, names in held.items() if x["symbol"] in names],
                   "eligible_in": [arm for arm, names in eligible.items() if x["symbol"] in names]}
                  for x in prepared.demergers]
+    uncredited = {(x["security"], x["swapped_from"], x["date"]) for w in prepared.walks.values() for x in w.uncredited}
     return {
         "status": "fail" if stop else "pass",
         "input_hash": d.input_hash,
@@ -160,7 +163,12 @@ def build_record(prepared, config):
         "exclusions": d.exclusions,
         "frozen_list_differences": d.frozen_differences,
         "revision_warnings": [{"symbol": d.symbol(s), "kind": k, "ex_dates": [a.isoformat(), b.isoformat()]}
-                              for s, k, a, b in loader.revision_warnings(d.actions)],
+                              for s, k, a, b in loader.revision_warnings(simulator.action_records(d))],
+        "dropped_no_effect": [{"symbol": d.symbol(x["symbol"], x["ex_date"]),
+                               "ex_date": x["ex_date"] and x["ex_date"].isoformat()} for x in prepared.idle],
+        "uncredited_acquirer_events": [
+            {"security": d.symbol(a, date.fromisoformat(on)), "swapped_from": d.symbol(s), "date": on}
+            for a, s, on in sorted(uncredited)],
     }
 
 

@@ -3,8 +3,9 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from bisect import bisect_left
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta
 from enum import Enum
 from itertools import combinations
@@ -38,6 +39,28 @@ class Kind(str, Enum):
     NO_EFFECT = "no_effect_scheme"
     DISTRIBUTION_IN_KIND = "distribution_in_kind"
     UNCLASSIFIED = "unclassified"
+
+
+_PURPOSE = ((Kind.DIVIDEND, r"\bdividend\b|\bdiv\b"), (Kind.BONUS, r"\bbonus\b"),
+            (Kind.SPLIT, r"split|sub[- ]?division|consolidation"), (Kind.RIGHTS, r"\brights\b"),
+            (Kind.DEMERGER, r"\bde-?merger\b"), (Kind.REDUCTION, r"capital reduction|reduction of capital"),
+            (Kind.NO_EFFECT, r"annual general meeting|\bagm\b|extra[- ]?ordinary general meeting|\begm\b|"
+                             r"interest payment|book closure|buy[- ]?back"))
+
+
+def purpose_kinds(purpose):
+    """The event types an export PURPOSE names, or None if any part of it cannot be read (A4)."""
+    out, meeting = [], False
+    for part in re.split(r"/|&|\+|\band\b", purpose.lower().replace("/-", "")):
+        hits = [kind for kind, pattern in _PURPOSE if re.search(pattern, part)]
+        if (len(hits) != 1 or re.search(r"debenture|preference|warrant|distribution|partly", part)
+                or (Kind.DEMERGER not in hits and re.search(r"scheme|arrangement|amalgamation", part))):
+            return None
+        if hits[0] is Kind.NO_EFFECT:
+            meeting = True
+        else:
+            out.append(hits[0])
+    return out or ([Kind.NO_EFFECT] if meeting else None)
 
 
 @dataclass(frozen=True)
@@ -386,6 +409,7 @@ class SecurityEvents:
     flagged: list     # days with a >40% gap that documented review cleared
     priors: list      # P and its age in sessions on every ex-date (A2 §3)
     prevclose_matches: list  # which close PREVCLOSE matched, where there was more than one (A3 §§1-2)
+    idle: list = field(default_factory=list)  # ex-dates of no-effect records dropped (A4: each is logged)
 
 
 def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None, held=lambda day: False):

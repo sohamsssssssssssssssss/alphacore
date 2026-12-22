@@ -130,6 +130,8 @@ def make(seed, variant=None):
                 if fate.startswith("gap") or fate in ("reduction_ratio", "open_then_gap"):
                     tags.append((fate, name, min(gone)))
                     events = {d: k for d, k in events.items() if not (k == "demerger" and d - 6 <= max(gone) and d >= min(gone) - 6)}
+        if variant in ("all_no_open", "few_targets"):  # a demerger needs its open, which these remove
+            events = {d: "dividend" if k == "demerger" else k for d, k in events.items()}
         events = {d: k for d, k in events.items() if dead_from is None or d < dead_from - 10}
         events = {d: k for d, k in events.items() if all(abs(d - r) > 6 for r in rebased)}  # one event per date
 

@@ -242,13 +242,14 @@ def _load(root, universe_path, window):
             problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, f"{what} matches no security", symbol, on))
         return security
 
-    typed, actions = Counter(), {}
+    typed, actions = {}, {}  # typed: (security, date) -> Counter of record types
     for raw in term_actions:
         record = _record(ac.Action, raw, kind=ac.Kind(raw["kind"]))
         security = resolve(record.symbol, record.ex_date or window.start, "typed action")
         if security is not None:
             actions.setdefault(security, []).append(record)
-            typed.update((security, d) for d in {record.ex_date, record.revises} if d)
+            for d in {record.ex_date, record.revises} - {None}:
+                typed.setdefault((security, d), Counter())[record.kind] += 1
 
     frozen_list = ml.MonthlyList(FROZEN_AS_OF, frozen)
     mapped, found, logged = ac.map_action_rows(export, lookup, [*lists.values(), frozen_list], changes)
@@ -258,10 +259,19 @@ def _load(root, universe_path, window):
         if window.start <= r["ex_date"] <= window.end:
             exported.setdefault((r["security"], r["ex_date"]), {})[r["purpose"]] = r["symbol"]
     for (security, ex_date), purposes in sorted(exported.items()):
-        if typed[security, ex_date] < len(purposes):
-            problems.append(Problem(Reason.MISSING_TERMS, f"{len(purposes)} export rows, {typed[security, ex_date]} "
-                                    f"typed records: {'; '.join(sorted(purposes))}",
-                                    min(purposes.values()), ex_date))
+        kinds = {purpose: ac.purpose_kinds(purpose) for purpose in sorted(purposes)}
+        need = Counter(k for found in kinds.values() if found for k in found)
+        have, symbol = typed.get((security, ex_date), Counter()), min(purposes.values())
+        unreadable = [purpose for purpose, found in kinds.items() if found is None]
+        if unreadable:
+            problems.append(Problem(Reason.UNREADABLE_PURPOSE, f"type not readable: {'; '.join(unreadable)}",
+                                    symbol, ex_date))
+        if need - have:
+            short = sum(have.values()) < sum(need.values())
+            problems.append(Problem(
+                Reason.MISSING_TERMS if short else Reason.ACTION_TYPE_MISMATCH,
+                f"export rows name {sorted(k.value for k in need.elements())}, typed records "
+                f"{sorted(k.value for k in have.elements())}: {'; '.join(sorted(purposes))}", symbol, ex_date))
 
     cessations = {}
     for raw in cessation_records:

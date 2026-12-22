@@ -493,7 +493,8 @@ class Portfolio:
                 continue                                    # A4 §3, §7
             if self.in_effect(name, self.previous):
                 continue
-            if scheduled and not executable(sec.rows.get(day)) and self.in_effect(name, day):
+            if (scheduled and not executable(sec.rows.get(day)) and self.in_effect(name, day)
+                    and not self.replaced(name, day)):
                 continue                                    # A4 §4: a second carried execution
             if any(self.previous < s <= day and not any(s <= d < day and observed(sec.rows.get(d))
                                                         for d in sec.sessions) for s in self.starts(name)):
@@ -543,6 +544,16 @@ class Portfolio:
                 raise ReferenceAbort(f"insufficient reduction terms for {name}")
             return replace(record, kind="swap", acquirer=name)
         return record
+
+    def replaced(self, name, day):
+        try:
+            record = self.consideration(name, self.positions[name], day)
+            if record is None:
+                return False
+            record = self.as_swap(name, record)
+            return record.kind != "swap" or self.valuation_close(record.acquirer, record.effective)[0] < day
+        except (ReferenceAbort, ReferenceUnsure):
+            return False
 
     def terms_of(self, name, record, shares):
         """(cash, acquirer shares on the effective basis, their value) for `shares` of `name`."""

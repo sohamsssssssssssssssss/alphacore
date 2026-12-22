@@ -126,26 +126,26 @@ def test_a_substitute_close_not_yet_known_at_the_execution_stays_unsettled():
 
 def test_an_acquirer_split_before_the_substitute_close_multiplies_the_claimed_shares():
     price = absent(E0 + 9, E0 + 11, step(E0 + 10, 100, 200))
-    m = with_acquirer(gone(swap(E0 + 9, E2 - 3), others={"ACQ": price}),
+    m = with_acquirer(gone(swap(E0 + 9, E2 - 3, ratio=0.5), others={"ACQ": price}),
                       acq_action(Kind.SPLIT, E0 + 10, old_shares=1, new_shares=2))
     result = run(m)
-    assert result.rebalances[1].claims == pytest.approx(result.rebalances[0].holdings["AAA"] * 2 * 100)
+    assert result.rebalances[1].claims == pytest.approx(result.rebalances[0].holdings["AAA"] * 0.5 * 2 * 100)
     flat_equity(result)
 
 
 # 8c -----------------------------------------------------------------------------------------------
 def test_an_acquirer_split_before_delivery_multiplies_the_shares_and_keeps_the_claim_value():
-    m = with_acquirer(gone(swap(E0 + 9, E1 + 5), others={"ACQ": step(E1 - 2, 100, 200)}),
+    m = with_acquirer(gone(swap(E0 + 9, E1 + 5, ratio=0.5), others={"ACQ": step(E1 - 2, 100, 200)}),
                       acq_action(Kind.SPLIT, E1 - 2, old_shares=1, new_shares=2))
     result = run(m)
     first, second = result.rebalances[:2]
-    assert second.claims == pytest.approx(first.holdings["AAA"] * 200)
+    assert second.claims == pytest.approx(first.holdings["AAA"] * 0.5 * 200)
     flat_equity(result)
     assert simulator.walk(simulator.Data(m), FREE).uncredited == []
 
 
 def test_an_acquirer_dividend_before_delivery_is_not_credited_and_is_listed():
-    m = with_acquirer(gone(swap(E0 + 9, E1 + 5), others={"ACQ": step(E1 - 2, 190, 200)}),
+    m = with_acquirer(gone(swap(E0 + 9, E1 + 5, ratio=0.5), others={"ACQ": step(E1 - 2, 190, 200)}),
                       acq_action(Kind.DIVIDEND, E1 - 2, amount=10))
     result = run(m)
     assert result.returns[1] < 0 and result.returns[0] == pytest.approx(0, abs=1e-12)
@@ -254,7 +254,7 @@ def test_every_dropped_no_effect_record_is_logged():
     m = build(step(X, 96), [act(Kind.DIVIDEND, X, amount=4), act(Kind.NO_EFFECT, X),
                             act(Kind.NO_EFFECT, X + 5), act(Kind.NO_EFFECT, X + 5, component="x")])
     got = simulator.security_events(m, "AAA")
-    assert [d.isoformat() for d in got.idle] == [S[X].isoformat(), S[X + 5].isoformat()]
+    assert [x["ex_date"].isoformat() for x in got.idle] == [S[X].isoformat(), S[X + 5].isoformat()]
 
 
 # export rows by type -------------------------------------------------------------------------------

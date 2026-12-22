@@ -77,9 +77,12 @@ def run_arm(data, config, last_close_exit=False):
     stats = statistics(basket.returns, benchmark.returns)
     active = [a - b for a, b in zip(basket.returns, benchmark.returns)]
     stats["autocorrelation"] = autocorrelation(active)
+    means = [PERIODS_PER_YEAR * float(np.mean(r.returns)) for r in (basket, benchmark)]
     skipped = [{"rank_date": d.isoformat(), "eligible": len(data.eligible(d)[0])}
                for d in sorted(data.m.members) if d < dates[0]]
-    return {"statistics": stats, "periods": periods, "start_skips": skipped,
+    return {"statistics": stats,
+            "contributions": {"basket": means[0], "benchmark": means[1], "difference": means[0] - means[1]},
+            "periods": periods, "start_skips": skipped,
             "eligible_counts": {d.isoformat(): len(data.eligible(d)[0]) for d in dates},
             "monthly": [{"rank_date": d.isoformat(), "period_end": end, "basket_net": b, "benchmark_net": m,
                          "active": b - m}
@@ -144,7 +147,8 @@ def assemble(arms, aborted, sensitivity, yahoo, record, prepared):
         "list_changes": record["list_changes"],
         "out_of_scope": record["out_of_scope"],
         "case_ledger": {arm: record["arms"][arm]["cases"] for arm in record["arms"]},
-        "contributions": "not produced: A2 §8 does not define 'basket and benchmark contributions'",
+        "dropped_no_effect": record["dropped_no_effect"],
+        "uncredited_acquirer_events": record["uncredited_acquirer_events"],
     }
 
 
@@ -210,6 +214,14 @@ def render(result):
     lines += [f"| {arm} | {c['symbol']} | {c['first_frozen']} | {c['last_trade']} | "
               + "; ".join(f"{r['kind']}: {r['source']}" for r in c["records"]) + " |"
               for arm, cases in result["case_ledger"].items() for c in cases]
-    lines += ["", f"Contributions: {result['contributions']}.", "",
+    lines += ["", "## Contributions (12 x mean monthly net return)", "",
+              "| Arm | Basket | Benchmark | Difference |", "|---|---|---|---|"]
+    lines += [f"| {arm} | {c['basket']:.6f} | {c['benchmark']:.6f} | {c['difference']:.6f} |"
+              for arm, c in ((arm, got["contributions"]) for arm, got in result["arms"].items())]
+    lines += ["", "## Acquirer events not credited before delivery", "",
+              ", ".join(f"{x['security']} {x['date']} (from {x['swapped_from']})"
+                        for x in result["uncredited_acquirer_events"]) or "none",
+              "", f"No-effect records dropped beside another record that day: {len(result['dropped_no_effect'])}, "
+              "each listed in result.json.", "",
               f"Code commit {result['code_commit']}; input hash {result['input_hash']}.", "", POST_HOC, ""]
     return "\n".join(lines)

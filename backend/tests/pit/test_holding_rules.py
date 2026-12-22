@@ -247,7 +247,7 @@ def scramble(m, k, seed):
 def test_later_inputs_change_no_earlier_trade(change):
     """The one allowed exception is terminal valuation, which may use information up to 31 March 2023."""
     compared = 0
-    for seed in range(60):
+    for seed in range(90):
         m, _ = random_market.make(seed)
         config = Config(min_eligible=5, top_divisor=3)
         full = run(m, config)
