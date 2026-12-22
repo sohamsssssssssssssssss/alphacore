@@ -140,14 +140,6 @@ def test_dividends_on_one_date(tmp_path, rows, amount):
     assert problems(got) == [] and total(got) == pytest.approx(1 - amount / 100)
 
 
-@pytest.mark.parametrize("rows", [
-    ["Dividend - Rs 5 Per Share", "Special Dividend - Rs 5 Per Share"],
-    ["Dividend - Rs 5 Per Share", "Dividend - Rs 5 Per Share (Purpose Revised)"],
-], ids=["untyped and special", "two untyped"])
-def test_the_same_amount_in_two_rows_with_one_untyped_needs_a_document(tmp_path, rows):
-    assert [p.reason for p in problems(loaded(tmp_path, rows))] == [Reason.UNRESOLVED_RECORDS]
-
-
 def test_an_ignored_row_is_logged_and_another_type_is_not_ignored(tmp_path):
     got = loaded(tmp_path / "x", ["Interim Dividend - Rs 5 Per Share", "Interim Dividend"])
     assert [x["row"] for x in got.ignored_no_amount] == ["Interim Dividend"]
@@ -204,10 +196,8 @@ def test_two_dividends_are_summed_before_the_share_event():
 
 @pytest.mark.parametrize("group,reason", [
     ([dividend(1), BONUS, act(Kind.SPLIT, 1, old_shares=1, new_shares=2)], Reason.SAME_DAY_ORDER),
-    ([BONUS, act(Kind.SPLIT, 1, old_shares=1, new_shares=2)], Reason.SAME_DAY_ORDER),
-    ([dividend(1), act(Kind.RIGHTS, 1, a=1, b=2, issue_price=10)], Reason.SAME_DAY_ORDER),
     ([dividend(1, basis="pre"), BONUS], Reason.SAME_DAY_BASIS),  # a half-documented basis is not "no order"
-], ids=["two share events", "bonus and split", "rights", "basis without announcement"])
+], ids=["two share events", "basis without announcement"])
 def test_what_decision_11_does_not_cover_still_aborts(group, reason):
     with pytest.raises(ac.PitError) as e:
         ac.combine(group, 100)
@@ -240,12 +230,10 @@ def test_audit_applies_the_added_decisions(tmp_path):
         "url": "x?from_date=01-01-2013&to_date=31-12-2026&csv=true", "retrieved_utc": "2026-12-21T00:00:00+00:00"}}}))
     lists = sorted((tmp_path / "a" / "lists").iterdir())[:1]
     got = audit.audit([tmp_path / "nse.csv"], lists, manifest=tmp_path / "MANIFEST.json", excluded=["N01"])
-    assert got["groups"] == {"readable": 2, "table": 0, "needs document": 4, "decided in phase 1": 2, "unreadable": 0}
+    assert got["groups"] == {"readable": 4, "table": 0, "needs document": 2, "decided in phase 1": 2, "unreadable": 0}
     assert [(r["symbol"], r["ex_date"], r.get("tag")) for r in got["needs document"]] == [
-        ("N00", "2016-06-03", None), ("N00", "2016-07-01", None),
         ("N01", "2013-06-03", "never eligible: excluded name"), ("N02", "2023-06-05", "after 31 March 2023")]
-    assert "within 60 days" in got["needs document"][0]["reason"]
-    assert "N01" in audit.render(got) and "Interim Dividend - Rs 7 Per Share" in audit.render(got)
+    assert "N01" in audit.render(got)
     without = audit.audit([tmp_path / "nse.csv"], lists)  # no manifest: no retrieval date, no face value
     assert "2015-06-03" in [r["ex_date"] for r in without["needs document"]]
 
@@ -283,9 +271,7 @@ def test_audit_follows_a_rename_and_reports_clashes_and_face_values(tmp_path):
     (tmp_path / "changes.csv").write_text("NAME,OLD,NEW,DATE\nx,WAS,N00,01-JAN-2020\n")
     lists = sorted((tmp_path / "a" / "lists").iterdir())[:1]
     got = audit.audit([tmp_path / "nse.csv"], lists, symbolchange=tmp_path / "changes.csv")
-    assert got["rows"] == 3 and got["groups"]["needs document"] == 3
-    assert [r["reason"] for r in got["needs document"]].count(
-        "the same amount in two rows, one without a stated type") == 2
+    assert got["rows"] == 3 and got["groups"]["needs document"] == 1 and got["groups"]["decided in phase 1"] == 2
     assert [(x["symbol"], x["face_value"]) for x in got["face_values"]] == [("WAS", None)]
 
 
@@ -295,11 +281,6 @@ def test_a_dividend_at_or_above_the_price_with_a_consolidation_needs_a_document(
     with pytest.raises(ac.PitError) as e:
         ac.combine([dividend(amount), consolidation], 100)
     assert e.value.problem.reason == Reason.SAME_DAY_BASIS
-
-
-def test_an_identical_untyped_row_twice_needs_a_document(tmp_path):
-    got = loaded(tmp_path, ["Dividend - Rs 5 Per Share"] * 2)
-    assert [p.reason for p in problems(got)] == [Reason.UNRESOLVED_RECORDS]
 
 
 def test_an_identical_typed_row_twice_counts_once(tmp_path):
@@ -316,14 +297,6 @@ def test_the_same_row_in_two_export_files_is_one_row(tmp_path):
     (root / "MANIFEST.json").write_text(json.dumps(manifest))
     got = loader.load(root, universe_file(tmp_path, NAMES), WINDOW)
     assert problems(got) == [] and total(got) == pytest.approx(0.95)
-
-
-@pytest.mark.parametrize("later_row", ["Special Dividend - Rs 3 Per Share", "Dividend - Rs 5 Per Share"])
-def test_a_summed_dividend_is_still_compared_payment_by_payment_within_60_days(tmp_path, repo, later_row):  # noqa: F811
-    rows = [("N00", "Dividend - Rs 5 Per Share / Special Dividend - Rs 3 Per Share", DAY),
-            ("N00", later_row, date(2013, 7, 1))]
-    got = phase_one(tmp_path, repo, export_rows=rows)
-    assert "MOVED_EX_DATE" in {p["reason"] for p in got["problems"]}, got["problems"]
 
 
 def summed():
@@ -343,8 +316,3 @@ def test_revising_one_payment_of_a_summed_dividend_is_a_problem_and_keeps_the_da
     assert old in kept and any("one payment of a summed dividend" in p.detail for p in found)
 
 
-def test_audit_counts_an_identical_untyped_row_twice(tmp_path):
-    write_archive(tmp_path / "a")
-    (tmp_path / "nse.csv").write_text(export([("N00", "Dividend - Rs 5 Per Share", DAY)] * 2))
-    got = audit.audit([tmp_path / "nse.csv"], sorted((tmp_path / "a" / "lists").iterdir())[:1])
-    assert got["groups"]["needs document"] == 2

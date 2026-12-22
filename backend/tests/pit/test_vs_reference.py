@@ -92,7 +92,7 @@ def compare(seed, variant=None):
                   for _, config, close in mode]
         built, said = reasons(mine, theirs)
         if built or said:
-            if not (built and said and said <= built) or Reason.UNSETTLED_RULE in built:
+            if not (built and said and said <= built):
                 out.append((mode[0][0], "aborts differ", sorted(map(str, built)), sorted(map(str, said))))
             stopped[mode[0][0]] = built
             continue

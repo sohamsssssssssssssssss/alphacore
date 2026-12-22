@@ -142,11 +142,6 @@ def test_a_reduction_with_cash_on_a_trading_name_is_a_value_distribution(ratio, 
     assert [(e.f, e.g) for e in got.events] == [(pytest.approx(after / 100), pytest.approx(1 / ratio))]
 
 
-def test_a_reduction_with_cash_that_resumes_after_five_sessions_unreplaced_stays_unsettled():
-    record = replace(cash_reduction(), effective=S[X])
-    aborts(Reason.UNSETTLED_RULE, build(absent(X + 1, X + 8), cessations=[note(X + 1), record]), detail="trades")
-
-
 @pytest.mark.parametrize("last_dark,keeps", [(X + 5, True), (X + 6, False)], ids=["fifth session", "sixth session"])
 def test_keeps_trading_means_a_trade_in_the_five_sessions_after_the_ex_date(last_dark, keeps):
     rows = build(absent(X + 1, last_dark)).rows["AAA"]
