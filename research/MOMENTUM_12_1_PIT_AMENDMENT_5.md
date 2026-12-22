@@ -46,3 +46,37 @@ Each is fixed here, before data. Where there was a choice, the one that aborts w
 - §6, "two readings": the text reading and a typed record for the same row that disagree. The typed record applies, its source is the confirmation, and the disagreement is listed.
 - §6: the dividend test uses the sum of the text-read dividends on that ex-date. The ratio is new shares per held share for a bonus, and the larger of `f` and `1/f` for a split. A confirmation is a sourced record naming the security, ex-date and flag.
 - A3 §11 (moved ex-dates) applies to text-read records.
+
+## Decisions added on review
+
+Added 2026-12-22 (IST), before any #17 price data download or run, after the audit of the rules above left 186 rows needing a typed record and 10 unreadable. The #17 snapshot directory `data_snapshots/nse500-pit-2013-2022/` is still absent. Signal, costs, statistics, pass bar and predictions are unchanged.
+
+The "keeps trading" reading under §1, as corrected, is confirmed.
+
+These decisions replace the matching "Readings" above: that a premium or "at par" price needs a face value from a dated document and the export's `FACE VALUE` column is not used; that malformed numbers are not repaired; and, under dividend types, that a row with an unstated type and another dividend aborts. They also replace the A2 §3 and A3 §6 abort for the case in decision 11.
+
+### Evidence on the `FACE VALUE` column
+
+Over the committed exports `nse-2013.csv` to `nse-2023.csv`, `FACE VALUE` on the 323 split rows with readable terms equals the new value in 289, the old value in 2 and another value in 32. Over `nse-2013.csv` to `nse-2026.csv` the counts are 484 rows: 443, 4 and 37. Of 2,852 rows dated before a later split of the same symbol, 2,846 show the value after the last such split. So the column is the value at export time, not on the ex-date.
+
+The exports for 2024, 2025 and 2026 were already committed, retrieved 2026-12-21; nothing was downloaded for this section.
+
+### Decisions
+
+9. **Face value on the ex-date.** The face value on date `d` is the "from" value of the security's first split or consolidation row after `d`. If there is none up to the export's retrieval date, it is the `FACE VALUE` column. Check: following the split chain forward must end at the column value, else a document is needed. This applies to rights at a premium or at par and to percentage dividends.
+10. **Dividend with no stated type next to another dividend.** In the same row: a separate payment; sum them. In different rows on one ex-date with different amounts: separate payments; sum them. In different rows with the same amount: document needed. A row with no amount is ignored if another row for the same security and date states the amount for that type; it is logged.
+11. **Same-day cash dividend with a split, consolidation or bonus, no documented order.** The dividend is per pre-event share and is applied first. Phase 1 computes the factor under both bases; if they differ by more than 2%, a document is needed. Every case is listed with both values.
+12. "Anniversary", "jubilee", "one-time" and similar dividends count as special. "Interest Dividend" is a dividend with no stated type.
+13. The reading table may repair a malformed number only where one reading is possible: a doubled decimal point ("62..50", "0..30") or a stray space before it ("0 .70"). Also "9purpose Revised)", and "Agm/Spl Div- Rs.5/- Div-7.5/-" as special 5 plus dividend 7.5.
+14. A document is still needed where there is no amount anywhere, for a "Per Share" amount with no event named, for "pursuant to scheme", and for anything the rules above do not cover.
+
+### Readings of the added decisions
+
+Where there was a choice, the one that aborts was taken unless the text of a decision or the arithmetic settles it.
+
+- §9, chain: it is built over every split or consolidation row of the security in all exports, matched through symbol changes or by the exact company name, including rows after 31 March 2023. Rows dated after the retrieval date of the row's export are ignored. Each "to" must equal the next "from", and the last must equal the column value.
+- §9, a document is also needed when: the security has a split on `d` itself; on or after `d` it has a capital reduction row, an unreadable row, or a row naming a split or consolidation without both values; two different splits share a date; the retrieval date is not recorded or the exports do not cover `d` through it; the column is blank; or a stated par value differs from the derived face value.
+- §10: the same `PURPOSE` string twice on one date is one row. Otherwise two rows are two rows even if they read alike. Two dividends of one stated type in one row, or of one stated type with different amounts, still need a document (A3 §3). "That type" means exactly the same type, "unstated" included.
+- §11: the two factors are `(1 − D/P) × g` (dividend per pre-event share) and `g − D/P` (per post-event share), with `D` the sum of that day's cash dividends. They differ by more than 2% when their difference divided by the smaller is above 0.02. A post-event factor of 0 or less is such a difference. The rule covers one split, consolidation or bonus. Two share events with a dividend, a bonus with a split, and a dividend with rights still need a documented order. A documented order or basis still governs.
+- §12: "similar" covers only anniversary (including "anniversary celebration"), jubilee and one-time. A dividend that is both, such as "Silver Jubilee Third Interim", counts as special.
+- §13: the repairs are exact entries in the reading table, not general normalisation.
