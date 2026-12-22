@@ -116,7 +116,8 @@ A cancel or modify may name any id; the owner tag decides whether it may act.
   commands, so a sequencer sees nothing different from a client's `35=F`; the gateway journals neither. A `New`
   still queued is ahead of its cancel on the same worker, so it cannot stay resting; like any resting order it can
   trade until the cancel is applied, and it is not told. Cancels the engine cannot take yet (queue full, engine
-  stopped) are kept and retried. `stop()` retries for up to 2 seconds, then gives up on what is left.
+  stopped) are kept and retried. `stop()` retries until 2 seconds pass without progress, then gives up on what is
+  left.
   Orders of other connections are not touched.
 - With it off, orders left resting by a disconnected client **cannot be cancelled by anyone**; they can still trade.
 - Replies a slow client has not read are queued, up to 16 MiB per connection; past that it is disconnected.
@@ -140,7 +141,7 @@ A cancel or modify may name any id; the owner tag decides whether it may act.
 the last 65,536 that closed without a `D`. The engine tells the replayer when one of its orders leaves
 (`Order::tracked`, `take_closed()`); it collects this after each `A` and at the end of a replay. `M` and `D` for a
 closed id are not sent (so no longer count as `unknown or closed order`). A `T` may follow the fill the engine
-made itself, so a recently closed id still counts as added. **Limit:** a `T` naming an id that closed more than
+made itself, so a recently closed id still counts as added (until a `D` names it). **Limit:** a `T` naming an id that closed more than
 65,536 closes earlier treats it as not added, and would apply the execution to the other side a second time.
 
 `M`, `D` and `T` carry no symbol, so the replayer remembers id -> symbol for the orders it added. The

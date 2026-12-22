@@ -129,6 +129,7 @@ public:
             for (auto it = first; it != last; ++it) {
                 it->second.deleted = true;
             }
+            replayer_.recent_.erase(msg.order_id);  // closed before this D was seen
         }
         ++count_;
     }
@@ -205,7 +206,9 @@ void ItchReplayer::collect_closed() {
             recent_.insert(order_id);
             recent_order_.push_back(order_id);
             if (recent_order_.size() > kRecentClosed) {
-                recent_.erase(recent_.find(recent_order_.front()));
+                if (const auto old = recent_.find(recent_order_.front()); old != recent_.end()) {  // a D drops ids
+                    recent_.erase(old);
+                }
                 recent_order_.pop_front();
             }
         }

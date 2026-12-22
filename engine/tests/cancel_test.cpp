@@ -647,6 +647,30 @@ bool itch_ids_of_closed_orders_are_dropped() {
     return true;
 }
 
+// A deleted id counts as not added, also when its fill had already been collected.
+bool itch_delete_of_a_filled_order_forgets_it() {
+    auto e = engine();
+    const std::string path = "/tmp/alphacore_cancel_itch_filled_del_" + std::to_string(::getpid());
+    itch::ItchReplayer replayer(*e);
+    const auto replay = [&](const std::string& bytes) {
+        std::ofstream(path, std::ios::binary | std::ios::trunc) << bytes;
+        replayer.replay_file(path);
+        std::remove(path.c_str());
+    };
+    Itch cross;
+    cross.add(1, 'B', 100, 10).add(2, 'S', 100, 10);
+    replay(cross.bytes);
+    e->stop();
+    replay("");  // collects the two closes
+    e->start();
+    Itch then;
+    then.del(1).add(3, 'S', 105, 10).trade(1, 3, 4);  // one side is added: 4 of order 3 executed
+    replay(then.bytes);
+    e->stop();
+    CHECK(book(*e) == "3:6/4@105 ");
+    return true;
+}
+
 // An id closed and then used again is still the replayer's to act on.
 bool itch_reused_id_can_still_be_deleted() {
     auto e = engine();
@@ -743,6 +767,7 @@ const std::vector<Case> kCases = {
     C(itch_modify_after_an_execution_sets_the_open_quantity),
     C(itch_ids_of_closed_orders_are_dropped),
     C(itch_reused_id_can_still_be_deleted),
+    C(itch_delete_of_a_filled_order_forgets_it),
     C(cancel_is_refused_when_the_queue_cannot_clear),
     C(cancel_is_refused_while_the_engine_stops),
 };
