@@ -526,6 +526,42 @@ bool itch_executed_between_two_added_orders_is_not_applied_twice() {
     return true;
 }
 
+// A worker that has to wait for the consumer releases the books; the order being modified must still be there.
+bool order_stays_visible_while_its_modify_waits_to_publish() {
+    auto e = engine();
+    add(*e, 1, Side::BID, 500, 5);
+    for (std::uint64_t i = 0; i < (1u << 20); ++i) {  // fill the event queue
+        add(*e, 10 + 2 * i, Side::ASK, 900, 1, 0, 2);
+        add(*e, 11 + 2 * i, Side::BID, 900, 1, 0, 2);
+    }
+    CHECK(e->modify(1, 1, 600, 5));
+    std::this_thread::sleep_for(std::chrono::seconds(2));
+    CHECK(book(*e) == "1:5/0@500 ");
+    Event event;
+    while (e->pop_event(event)) {
+    }
+    events(*e);
+    CHECK(book(*e) == "1:5/0@600 ");
+    return true;
+}
+
+// The feed reuses a live id on another symbol; the engine (one worker) refuses it. The first order is
+// still the replayer's to delete.
+bool itch_duplicate_add_does_not_hide_the_first_order() {
+    auto e = engine();
+    Itch feed;
+    feed.add(1, 'B', 100, 10);
+    feed.bytes += 'A';
+    feed.be(1, 8).be(0, 8).be(2, 4);
+    feed.bytes += 'B';
+    feed.be(100, 8).be(10, 4);
+    feed.del(1);
+    CHECK(feed.replay(*e));
+    events(*e);
+    CHECK(book(*e).empty());
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*run)();
@@ -562,6 +598,8 @@ const std::vector<Case> kCases = {
     C(live_replication_gives_the_same_book),
     C(itch_replace_delete_and_executed_change_the_book),
     C(itch_executed_between_two_added_orders_is_not_applied_twice),
+    C(order_stays_visible_while_its_modify_waits_to_publish),
+    C(itch_duplicate_add_does_not_hide_the_first_order),
 };
 
 }  // namespace

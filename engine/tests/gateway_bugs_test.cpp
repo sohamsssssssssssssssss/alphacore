@@ -522,6 +522,37 @@ bool gw_start_needs_a_price_scale(std::uint16_t port) {
     return false;
 }
 
+// A client that reads late still gets every reply, the confirmation of its cancel among them.
+bool gw_slow_reader(std::uint16_t port) {
+    Client c(port);
+    const int small = 4096;
+    ::setsockopt(c.fd, SOL_SOCKET, SO_RCVBUF, &small, sizeof(small));
+    c.order("REAL", "1", "10");
+    constexpr int kUnknown = 60'000;
+    std::string flood;
+    for (int i = 0; i < kUnknown; ++i) {
+        flood += Client::cancel_msg("U" + std::to_string(i), "nothing");
+    }
+    flood += Client::cancel_msg("DONE", "REAL");
+    for (std::size_t off = 0; off < flood.size();) {
+        const ssize_t n = ::send(c.fd, flood.data() + off, flood.size() - off, MSG_NOSIGNAL);
+        if (n <= 0) {
+            return false;
+        }
+        off += static_cast<std::size_t>(n);
+    }
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+    int replies = 0;
+    for (std::string r = c.report(); !r.empty(); r = c.report()) {
+        ++replies;
+        if (has(r, "11=DONE")) {
+            return expect(r, {"39=4"}) && replies == kUnknown + 1;
+        }
+    }
+    std::cout << "  " << replies << " replies, none for the cancel\n";
+    return false;
+}
+
 struct Case {
     std::string name;
     std::function<bool(std::uint16_t)> run;
@@ -577,6 +608,8 @@ std::vector<Case> cases() {
              {"start_needs_a_price_scale", gw_start_needs_a_price_scale}}) {
         all.push_back({"gw_" + name, run});
     }
+    all.push_back({"gw_slow_reader", gw_slow_reader});
+    all.back().timeout_s = 600;  // slow under the sanitizers
     all.push_back({"gw_scaled_price", gw_scaled_price, [] { return std::make_unique<MatchingEngine>(1); }});
     all.back().units = 10'000;
     all.push_back({"gw_off_tick_price", gw_off_tick_price,
