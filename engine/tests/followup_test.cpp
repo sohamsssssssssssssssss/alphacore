@@ -192,6 +192,71 @@ bool journal_concurrent_appends_stay_whole() {
     return true;
 }
 
+// Fills the trade queue and leaves 5 trades spilled by stop(), with nothing popped.
+std::uint64_t fill_and_stop(MatchingEngine& e) {
+    std::uint64_t id = 1;
+    e.start();
+    for (int i = 0; i < (1 << 20) + 5; ++i) {
+        e.route(Order(id++, 100, 1, Side::ASK, 1));
+        e.route(Order(id++, 100, 1, Side::BID, 1));
+    }
+    e.stop();
+    return id;
+}
+
+// After a restart with unread overflow the worker cannot progress: a producer must get an error, not hang,
+// and must be able to carry on once it has drained the trades.
+bool producer_is_not_blocked_after_restart() {
+    auto e = std::make_unique<MatchingEngine>(1, 1, 1000, 1);
+    std::uint64_t id = fill_and_stop(*e);
+    e->start();
+    bool refused = false;
+    // Crossing pairs: only a worker with a trade to publish has to wait.
+    for (int i = 0; i < 200'000 && !refused; ++i) {
+        refused = !e->route(Order(id++, 100, 1, i % 2 == 0 ? Side::ASK : Side::BID, 2));
+    }
+    CHECK(refused);
+    Trade t;
+    while (e->pop_trade(t)) {
+    }
+    ::usleep(100'000);
+    CHECK(e->route(Order(id++, 100, 1, Side::BID, 3)));
+    e->stop();
+    return true;
+}
+
+bool producer_is_not_blocked_by_a_stopped_engine() {
+    auto e = std::make_unique<MatchingEngine>(1, 1, 1000, 1);
+    int accepted = 0;
+    while (accepted < 100'000 && e->route(Order(accepted + 1, 100, 1, Side::BID, 1))) ++accepted;
+    CHECK(accepted > 0 && accepted < 100'000);
+    return true;
+}
+
+// Ordinary back-pressure still blocks: a consumer that pauses must not cause rejects.
+bool slow_consumer_causes_no_rejects() {
+    auto e = std::make_unique<MatchingEngine>(1, 1, 1000, 1);
+    e->start();
+    constexpr int kPairs = (1 << 20) + 100'000;
+    std::thread consumer([&] {
+        std::this_thread::sleep_for(std::chrono::milliseconds(300));
+        Trade t;
+        for (int n = 0; n < kPairs;) {
+            if (e->pop_trade(t)) ++n;
+        }
+    });
+    std::uint64_t id = 1;
+    int refused = 0;
+    for (int i = 0; i < kPairs; ++i) {
+        refused += !e->route(Order(id++, 100, 1, Side::ASK, 1));
+        refused += !e->route(Order(id++, 100, 1, Side::BID, 1));
+    }
+    consumer.join();
+    e->stop();
+    CHECK(refused == 0);
+    return true;
+}
+
 struct Case {
     const char* name;
     bool (*run)();
@@ -206,6 +271,9 @@ const std::vector<Case> kCases = {
     {"journal_torn_tail_is_trimmed_before_appending", journal_torn_tail_is_trimmed_before_appending},
     {"journal_corrupt_file_is_refused_untouched", journal_corrupt_file_is_refused_untouched},
     {"journal_concurrent_appends_stay_whole", journal_concurrent_appends_stay_whole},
+    {"producer_is_not_blocked_after_restart", producer_is_not_blocked_after_restart},
+    {"producer_is_not_blocked_by_a_stopped_engine", producer_is_not_blocked_by_a_stopped_engine},
+    {"slow_consumer_causes_no_rejects", slow_consumer_causes_no_rejects},
 };
 
 }  // namespace
