@@ -14,7 +14,8 @@ from bisect import bisect_right
 from collections import Counter
 from dataclasses import dataclass, fields, replace
 from datetime import date, datetime
-from itertools import combinations
+from itertools import combinations, groupby
+from operator import itemgetter
 
 from . import simulator  # noqa: F401  (puts backend/ paths in place)
 from universe import UNIVERSE_49  # noqa: E402
@@ -99,17 +100,24 @@ class SymbolIndex:
     """identity.security_for over indexed observations: (symbol, date) -> security or None."""
 
     def __init__(self, observations, chains, changes):
-        self.changes, by_key = changes, {}
-        for day, symbol, isin in observations:  # keyed by the name each observation leads to, from its own date
-            by_key.setdefault(idn.canonical(symbol, day, changes), {}).setdefault(day, set()).add(chains.security_of[isin])
-        self.by_key = {k: (sorted(v), v) for k, v in by_key.items()}
+        self.changes, self.by_key = changes, {}
+        # in date order; keyed by the name each observation leads to, keeping only the days the answer changes
+        for day, group in groupby(observations, key=itemgetter(0)):
+            today = {}
+            for _, symbol, isin in group:
+                today.setdefault(idn.canonical(symbol, day, changes), set()).add(chains.security_of[isin])
+            for key, found in today.items():
+                days, answers = self.by_key.setdefault(key, ([], []))
+                if not answers or answers[-1] != found:
+                    days.append(day)
+                    answers.append(found)
 
     def __call__(self, symbol, on):
-        days, found = self.by_key.get(idn.canonical(symbol, on, self.changes), ((), {}))
+        days, answers = self.by_key.get(idn.canonical(symbol, on, self.changes), ((), ()))
         i = bisect_right(days, on)
         if not i:
             return None
-        latest = found[days[i - 1]]
+        latest = answers[i - 1]
         return next(iter(latest)) if len(latest) == 1 else None
 
 
@@ -187,7 +195,7 @@ def _load(root, universe_path, window):
         wanted |= {c.new for c in changes if c.old in wanted} | {c.old for c in changes if c.new in wanted}
     linked = {isin for k in links for isin in (k.old, k.new)}
 
-    by_day, weekend_rows, closes, observations = {}, {}, {}, []
+    by_day, weekend_rows, closes = {}, {}, {}
     for path in archive.names("bhavcopy/"):
         try:
             day = datetime.strptime(path.rsplit("/", 1)[1][2:11], "%d%b%Y").date()
@@ -205,29 +213,29 @@ def _load(root, universe_path, window):
 
     sessions = build_sessions(by_day.keys(), holidays, window.start, window.end)
     check_coverage(closes, sessions, holidays.keys())
+    del closes
 
-    seen = {}
-    for day in sessions:
-        for r in by_day[day]:
-            if r.series != "BZ":
-                observations.append((day, r.symbol, r.isin))
-    change_points = []
-    for day, symbol, isin in observations:
+    def observations():
+        return ((day, r.symbol, r.isin) for day in sessions for r in by_day[day] if r.series != "BZ")
+
+    seen, change_points = {}, []
+    for day, symbol, isin in observations():
         if seen.get(symbol) != isin:
             change_points.append((day, symbol, isin))
             seen[symbol] = isin
     chains = idn.build_chains(change_points, changes, links)
-    lookup = SymbolIndex(observations, chains, changes)
+    lookup = SymbolIndex(observations(), chains, changes)
     problems = list(chains.problems)
 
-    rows, weekend, symbols = {}, {}, {}
+    rows, weekend, symbols, current = {}, {}, {}, {}
     for target, days in ((rows, by_day), (weekend, weekend_rows)):
         for day, parsed in sorted(days.items()):
             chosen, found, _ = select_rows(parsed, day, chains.security_of.get)
             problems += found
             for security, row in chosen.items():
                 target.setdefault(security, {})[day] = row
-                symbols.setdefault(security, {})[day] = row.symbol
+                if current.get(security) != row.symbol:  # only the days the name changes
+                    symbols.setdefault(security, {})[day] = current[security] = row.symbol
 
     export = []
     for path in archive.names("actions/"):
@@ -340,14 +348,15 @@ def _load(root, universe_path, window):
 
 def raw_rows(by_day, changes):
     """views.raw_series with an indexed change list: latest symbol -> {day: Row}."""
-    out, key = {}, {}
+    out = {}
     for day, rows in by_day.items():
+        key = {}
         for row in sorted(rows, key=lambda r: SERIES.index(r.series)):
             if valid_observation(row):
-                if (row.symbol, day) not in key:
-                    key[(row.symbol, day)] = (idn.canonical(row.symbol, day, changes)
-                                              if row.symbol in changes.by_old else row.symbol)
-                out.setdefault(key[(row.symbol, day)], {}).setdefault(day, row)
+                if row.symbol not in key:
+                    key[row.symbol] = (idn.canonical(row.symbol, day, changes)
+                                       if row.symbol in changes.by_old else row.symbol)
+                out.setdefault(key[row.symbol], {}).setdefault(day, row)
     return out
 
 
