@@ -324,3 +324,27 @@ def test_a_summed_dividend_is_still_compared_payment_by_payment_within_60_days(t
             ("N00", later_row, date(2013, 7, 1))]
     got = phase_one(tmp_path, repo, export_rows=rows)
     assert "MOVED_EX_DATE" in {p["reason"] for p in got["problems"]}, got["problems"]
+
+
+def summed():
+    parts = (act(Kind.DIVIDEND, 1, amount=5), act(Kind.DIVIDEND, 1, amount=1, component="interim"))
+    return replace(act(Kind.DIVIDEND, 1, amount=6), parts=parts)
+
+
+def test_a_summed_dividend_says_what_a_single_one_of_the_same_total_says():
+    assert ac._terms(summed()) == ac._terms(act(Kind.DIVIDEND, 1, amount=6))
+
+
+def test_revising_one_payment_of_a_summed_dividend_is_a_problem_and_keeps_the_day():
+    old = summed()
+    new = act(Kind.DIVIDEND, 1, amount=3, component="special", announced=date(2013, 5, 1), established_by="circular")
+    new = replace(new, ex_date=date(2013, 7, 1), revises=old.ex_date)
+    kept, found = ac.moved_ex_dates([old, new])
+    assert old in kept and any("one payment of a summed dividend" in p.detail for p in found)
+
+
+def test_audit_counts_an_identical_untyped_row_twice(tmp_path):
+    write_archive(tmp_path / "a")
+    (tmp_path / "nse.csv").write_text(export([("N00", "Dividend - Rs 5 Per Share", DAY)] * 2))
+    got = audit.audit([tmp_path / "nse.csv"], sorted((tmp_path / "a" / "lists").iterdir())[:1])
+    assert got["groups"]["needs document"] == 2
