@@ -269,6 +269,7 @@ def test_every_dropped_no_effect_record_is_logged():
     ("Capital Reduction", ["capital_reduction"]),
     ("Scheme Of Arrangement", None), ("Amalgamation", None), ("Distribution", None),
     ("Dividend/Something Else", None), ("Bonus Debentures", None), ("", None),
+    ("Annual General Meeting - Scheme Of Arrangement", None), ("Bonus Split", None),
 ])
 def test_purpose_types(purpose, kinds):
     got = ac.purpose_kinds(purpose)
@@ -317,3 +318,45 @@ def test_the_parsed_bytes_are_the_hashed_bytes_even_if_a_file_changes_during_the
     after = loader.load(root, universe, WINDOW)
     assert (after.input_hash, after.members, after.rows, after.problems) == (
         before.input_hash, before.members, before.rows, before.problems)
+
+
+def test_a_name_replaced_before_the_next_execution_has_no_second_carry():
+    m = build(absent(E0 + 3), cessations=[note(E1 + 2), cash(E1 + 9, E2 + 5)])
+    aborts(Reason.UNSETTLED_RULE, m, detail="inside the name-month")
+
+
+def test_a_name_trading_after_a_deferred_swap_is_conflicting():
+    m = build(absent(E0 + 5, E2 - 3), cessations=[note(E0 + 5), swap(E1, E2 + 5)], others=acq())
+    aborts(Reason.CONFLICTING_EVIDENCE, m, detail="trades after its consideration")
+
+
+def test_an_old_reduction_with_cash_is_not_applied_to_a_later_holding():
+    old = reduction(0.5, E0 - 20, cash_per_share=10, cash_date=S[E0], share_date=S[E0])
+    result = run(build(absent(E2 - 5), cessations=[note(E2 - 5), old]))
+    assert result.rebalances[2].claims == 0 and "AAA" in result.rebalances[2].holdings
+
+
+def test_phase_one_warns_about_a_ledger_reduction_near_a_typed_one(tmp_path, repo):  # noqa: F811
+    ledger = {"security": "N05", "kind": "reduction", "source": "c", "effective": "2013-06-03", "ratio": 0.5}
+    action = {"symbol": "N05", "kind": "capital_reduction", "ex_date": "2013-06-20", "old_shares": 4,
+              "new_shares": 1, "source": "c"}
+    got = phase_one(tmp_path, repo, terms={"cessations": [ledger], "actions": [action]})
+    assert got["revision_warnings"] == [{"symbol": "N05", "kind": "capital_reduction",
+                                         "ex_dates": ["2013-06-03", "2013-06-20"]}]
+
+
+def test_the_symbol_on_a_date_follows_a_rename(tmp_path):
+    from datetime import date
+
+    from .archive_helpers import DAYS, closes
+    renamed = date(2013, 6, 3)
+    series = closes()
+    old = series.pop("N00")
+    series["N00"] = {d: p for d, p in old.items() if d < renamed}
+    series["M00"] = {d: p for d, p in old.items() if d >= renamed}
+    root = write_archive(tmp_path / "a", series=series, isins={"N00": "INEX", "M00": "INEX"},
+                         changes="N00,N00,M00,03-JUN-2013\n")
+    loaded = loader.load(root, universe_file(tmp_path, NAMES), WINDOW)
+    before, after = DAYS[DAYS.index(renamed) - 1], DAYS[-1]
+    assert (loaded.symbol("INEX", before), loaded.symbol("INEX", renamed), loaded.symbol("INEX", after),
+            loaded.symbol("INEX")) == ("N00", "M00", "M00", "M00")

@@ -365,14 +365,13 @@ def walk(data, config, sensitivity=False):
                 carried.pop(s, None)
             else:
                 first = carried.get(s)
-                if (first and first[0] == k - 1 and not sensitivity and not seen(s, first[1], day)
-                        and not in_effect(s, day)):
+                if first and first[0] == k - 1 and not seen(s, first[1], day) and not in_effect(s, day):
                     problems.append(Problem(Reason.CARRY_UNDOCUMENTED, "carried across two executions with no "
                                             "documented source", s, day))
                 carried[s] = (k, day)
                 if not data.observed(s, day):
                     cases.setdefault(s, _case(data, s, day))
-            if sensitivity or seen(s, day, following) or in_effect(s, day):
+            if seen(s, day, following) or in_effect(s, day):
                 continue
             if (k + 1 < len(plan) and not data.tradeable(s, following) and in_effect(s, following)
                     and not replaced(s, following)):
