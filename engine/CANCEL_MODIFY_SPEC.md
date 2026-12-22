@@ -1,0 +1,134 @@
+# Cancel and modify
+
+## 1. Commands
+
+A command is `New`, `Cancel`, `Modify`, `Replace` or `Execute`. All commands for a symbol go through that
+symbol's worker queue, so they are applied in the order they were queued. Every command carries an order id
+and a symbol id (the symbol picks the worker).
+
+- `Cancel(order_id, symbol_id, owner)`
+- `Modify(order_id, symbol_id, price, qty, owner)`: `qty` is the new **total** quantity, filled part included.
+- `Replace(order_id, symbol_id, price, qty, owner)`: as Modify, but `qty` is the new **open** quantity. For
+  feeds that do not report fills (ITCH).
+- `Execute(order_id, symbol_id, qty, owner)`: a fill that happened elsewhere. Reduces the resting order by
+  min(qty, open), adds that to its filled quantity, keeps priority, removes it at zero. Matches nothing and
+  publishes no trade. For feeds only.
+
+## 2. Which order is meant
+
+A request refers to the order that is **resting** under that id on that symbol when the worker processes the
+request. Otherwise it is rejected as `unknown or closed order`: never existed, fully filled, already
+cancelled, not yet arrived, or resting under a different symbol. A rejected request changes nothing and never
+creates a book.
+
+**Owner.** Each order carries an owner tag (`Order::source`, from `MatchingEngine::new_source()`). If the
+resting order's tag is not 0, a request with a different tag is rejected as `not the owner`. Tag 0 means
+unowned: any request may act on it.
+
+## 3. Cancel
+
+Removes the open quantity and reports `Cancelled` with `filled` (cumulative) and `leaves` (the quantity
+removed). Cost does not depend on the number of orders in the book.
+
+## 4. Modify
+
+Checks, in this order; any failure rejects the whole request and leaves the order untouched: known id, owner,
+price in range and on tick (checked by `route()` before queueing).
+
+Then, with `filled` the quantity already filled and `open` the quantity resting:
+
+1. New total <= `filled` (including 0): treated as a cancel; reports `Cancelled`.
+2. Same price and new total - `filled` <= `open`: the open quantity is reduced in place (or unchanged).
+   **Priority is kept.** Reports `Replaced`.
+3. Otherwise (more quantity, or any price change): **priority is lost.** Reports `Replaced`, then matches the
+   new open quantity at the new price like an incoming order; a remainder rests at the back of its level.
+
+`Replaced` is published before the trades it causes. Its `leaves` is the new open quantity before matching.
+`filled` carries over: it is cumulative for the life of the order. The side cannot be changed.
+
+## 5. Output order
+
+Trades, `Cancelled`, `Replaced` and the two request rejects (`CancelRejected`, `ModifyRejected`) from one
+worker leave through one queue, in the order the worker produced them. `pop_event()` returns that stream.
+`pop_trade()` returns only trades and moves reports aside for `pop_report()` (at most 65,536; the oldest is
+dropped and counted). A reader that uses `pop_event()` must not also use the other two.
+
+Rejects of a `New` order are reported by `pop_reject()`, as before.
+
+## 6. Races
+
+| Request arrives | Result |
+|---|---|
+| Cancel or modify after the order fully filled | reject, `unknown or closed order` |
+| Cancel after a partial fill | open remainder cancelled; report carries the filled quantity |
+| Modify after a partial fill, new total > filled | open becomes new total - filled (rules 4.2 / 4.3) |
+| Modify after a partial fill, new total <= filled | cancelled |
+| Cancel or modify after a cancel | reject |
+| Request queued before its order (another thread) | reject; the order then rests normally |
+| Cancel and modify queued back to back | applied in queue order |
+| Request while the engine is stopping or the queue cannot clear | refused by `route()` with that reason |
+
+## 7. A full order pool
+
+A worker holds at most 100,000 resting orders. A slot is taken only for a quantity that has to **rest**:
+
+- An incoming order that can trade does trade. Its remainder, if any, is rejected with `order pool full` only
+  when no slot is free.
+- A remainder left after trading means a resting order was consumed, which freed a slot; so a `New` rejected
+  as `order pool full` has no fills.
+- Slots freed by a cancel or a fill are reusable at once.
+- A modify never fails for lack of a slot: it uses the one its order already holds.
+
+## 8. Reusing an order id
+
+An id may be reused as soon as the order holding it has closed (filled, cancelled, or rejected). A request
+applies to whatever rests under the id when it is processed, so a submitter who reuses ids must not have
+requests still in flight for the old order. Two resting orders with one id are refused per worker, as before.
+The gateway never reuses ids.
+
+## 9. Gateway (FIX)
+
+- `35=D` new, `35=F` cancel (`41` OrigClOrdID, `11`), `35=G` replace (`41`, `11`, `38` new total quantity,
+  `44` new price). `55` (symbol) and `54` (side) are required and must match the order.
+- Replies: `39=4` cancelled, `39=5` replaced (`14` filled, `151` open), and `35=9` cancel reject (`434=1`
+  cancel, `434=2` replace, `58` reason). `39=` is always the last field.
+- A client can only name its own orders: ClOrdIDs are looked up per connection.
+- A new order, or a new `11` on F/G, must not equal a ClOrdID still in use on that connection
+  (`duplicate ClOrdID`).
+- After a `35=G` is sent, later requests may use either its `11` or an earlier one as `41`; fills carry the
+  old ClOrdID until the replace is acknowledged.
+- Orders left resting by a disconnected client **cannot be cancelled by anyone**; they can still trade.
+- **Price scale.** `units_per_currency` (a power of ten, 1 to 10^9) says how many engine price units make one
+  unit of currency. `start()` throws without it. `44=` is in currency and is converted with integer
+  arithmetic; a price that is not a whole number of units, or not on the engine's tick, is rejected. `31=` is
+  reported in currency. Quantities are not scaled.
+
+## 10. ITCH replay
+
+| Message | Fields | Applied as |
+|---|---|---|
+| `A` | id, symbol, side, price, qty | New |
+| `M` | id, new_qty, new_price | Replace (`new_qty` is read as the new open quantity; the format does not say); 0 cancels |
+| `D` | id | Cancel |
+| `T` | buy id, sell id, qty | Execute on the one side this replayer added. **Ignored when both sides were added**, because the engine has already matched them, and when neither was |
+
+`M`, `D` and `T` carry no symbol, so the replayer remembers id -> symbol for the orders it added. The format
+has no partial-cancel message. The replayer's requests carry its own owner tag and produce no reports.
+
+## 11. Replication and journal
+
+The engine does not replicate or journal by itself, and the gateway does not either (neither did before). A
+sequencer uses:
+
+- `ReplicationLog::append_command(order)` then `MatchingEngine::replay(order)` or `route(order)`, **in the
+  same order** on one thread.
+- The payload is self-describing: magic, format version, command type, then fixed big-endian fields. Unknown
+  magic, version, type or length is refused.
+- Every command frame, adds included, is replication frame **version 2**. A node that only knows version 1
+  drops the connection at the first one, so it can never apply part of a command stream. A new node accepts 1
+  and 2. The epoch rules and the journal's `[length][payload]` layout are unchanged.
+- A command may be journaled and then refused by the engine. Replay on an identically configured engine
+  refuses it the same way. A refusal for `queue full` or `engine stopping` depends on timing: a replayer must
+  stop and retry, not skip.
+- `replay()` also moves the engine's id and owner counters past those in the command, so a promoted backup
+  does not issue them again.
