@@ -235,7 +235,8 @@ void Gateway::run() {
     auto send_to = [&](const OrderMeta& meta, const std::string& msg) {
         const auto conn = conns.find(meta.fd);
         if (conn != conns.end() && conn->second.session == meta.session) {
-            (void)::send(meta.fd, msg.data(), msg.size(), 0);
+            // A client that has reset gives EPIPE, not a process-killing SIGPIPE. Linux only, like the gateway.
+            (void)::send(meta.fd, msg.data(), msg.size(), MSG_NOSIGNAL);
         }
     };
     auto send_reject = [&](std::uint64_t oid, RejectReason reason) {
