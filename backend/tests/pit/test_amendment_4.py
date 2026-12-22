@@ -242,9 +242,10 @@ def test_a_dated_revision_replaces_the_ledger_reduction():
     assert got.problems == [] and [(e.effective, e.g) for e in got.events] == [(S[X + 10], 2.0)]
 
 
-def test_ledger_reductions_reach_the_revision_warning():
+def test_two_reductions_with_different_ratios_and_no_evidence_abort():
     m = build(absent(X - 2, E1 + 5), [act(Kind.REDUCTION, X + 10, old_shares=4, new_shares=1)],
               [note(X - 2), reduction(0.5, X)])
+    assert [p.reason for p in simulator.security_events(m, "AAA").problems] == [Reason.MOVED_EX_DATE] * 2
     assert loader.revision_warnings(simulator.action_records(m)) == [
         ("AAA", "capital_reduction", S[X], S[X + 10])]
 
@@ -337,13 +338,14 @@ def test_an_old_reduction_with_cash_is_not_applied_to_a_later_holding():
     assert third.claims == 0 and third.holdings["AAA"] == pytest.approx(second.holdings["AAA"])
 
 
-def test_phase_one_warns_about_a_ledger_reduction_near_a_typed_one(tmp_path, repo):  # noqa: F811
+def test_phase_one_fails_and_warns_about_a_ledger_reduction_near_a_typed_one(tmp_path, repo):  # noqa: F811
     ledger = {"security": "N05", "kind": "reduction", "source": "c", "effective": "2013-06-03", "ratio": 0.5}
     action = {"symbol": "N05", "kind": "capital_reduction", "ex_date": "2013-06-20", "old_shares": 4,
               "new_shares": 1, "source": "c"}
     got = phase_one(tmp_path, repo, terms={"cessations": [ledger], "actions": [action]})
     assert got["revision_warnings"] == [{"symbol": "N05", "kind": "capital_reduction",
                                          "ex_dates": ["2013-06-03", "2013-06-20"]}]
+    assert got["status"] == "fail" and "MOVED_EX_DATE" in {p["reason"] for p in got["problems"]}
 
 
 def test_the_symbol_on_a_date_follows_a_rename(tmp_path):
@@ -361,3 +363,20 @@ def test_the_symbol_on_a_date_follows_a_rename(tmp_path):
     before, after = DAYS[DAYS.index(renamed) - 1], DAYS[-1]
     assert (loaded.symbol("INEX", before), loaded.symbol("INEX", renamed), loaded.symbol("INEX", after),
             loaded.symbol("INEX")) == ("N00", "M00", "M00", "M00")
+
+
+@pytest.mark.parametrize("other", [
+    reduction(0.5, E0 - 20),
+    reduction(0.5, E0 - 20, cash_per_share=10, cash_date=S[E1 + 3], share_date=S[E2 - 3]),
+], ids=["plain ledger reduction", "second with cash"])
+def test_a_reduction_with_cash_near_another_ledger_reduction_is_conflicting(other):
+    m = reduced()
+    m.cessations["AAA"].append(other)
+    aborts(Reason.CONFLICTING_EVIDENCE, m, detail="within 60 days")
+
+
+def test_acquirer_events_are_listed_for_a_swap_that_takes_effect_after_the_last_execution():
+    m = build(absent(E2 + 1), cessations=[note(E2 + 1), swap(E2 + 3, E2 + 6, ratio=0.5)], others=acq())
+    m = with_acquirer(m, acq_action(Kind.DIVIDEND, E2 + 4, amount=10))
+    assert simulator.walk(simulator.Data(m), FREE).uncredited == [
+        {"security": "ACQ", "swapped_from": "AAA", "date": S[E2 + 4].isoformat()}]
