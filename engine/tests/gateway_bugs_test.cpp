@@ -226,11 +226,44 @@ bool sigpipe(std::uint16_t port) {
     return expect(after.report(), {"11=BUY", "39=2"});
 }
 
+// Leaves a buy of 9 at price 50 resting. The fill of 1 shows the gateway has routed both orders.
+bool leave_resting_order(Gateway& gateway, std::uint16_t port) {
+    gateway.start();
+    Client c(port);
+    c.order("OLD", "1", "10", "50");
+    c.order("OLDSELL", "2", "1", "50");
+    const bool ok = expect(c.report(), {"11=OLD", "39=1"}) && expect(c.report(), {"11=OLDSELL", "39=2"});
+    gateway.stop();
+    return ok;
+}
+
+// Orders after a restart must be accepted, and a fill of the old resting order must not reach them.
+bool after_restart(std::uint16_t port) {
+    Client c(port);
+    c.order("NEW", "2", "5", "60");
+    c.order("TAKE", "1", "5", "60");
+    c.order("HIT", "2", "9", "50");  // takes what is left of the order from before the restart
+    return expect(c.report(), {"11=TAKE", "39=2"}) && expect(c.report(), {"11=NEW", "39=2"}) &&
+           expect(c.report(), {"11=HIT", "32=9", "39=2"});
+}
+
+void restart_same_object(MatchingEngine& engine, std::uint16_t port) {
+    Gateway gateway(engine, port);
+    if (!leave_resting_order(gateway, port)) {
+        std::exit(1);
+    }
+    gateway.start();
+    const bool ok = after_restart(port);
+    gateway.stop();
+    engine.stop();
+    std::exit(ok ? 0 : 1);
+}
+
 struct Case {
     std::string name;
     std::function<bool(std::uint16_t)> run;
     std::function<std::unique_ptr<MatchingEngine>()> make = plain_engine;
-    std::function<void(MatchingEngine&)> seed = [](MatchingEngine&) {};
+    std::function<void(MatchingEngine&, std::uint16_t)> seed = [](MatchingEngine&, std::uint16_t) {};
 };
 
 std::vector<Case> cases() {
@@ -240,8 +273,17 @@ std::vector<Case> cases() {
         {"fd_reuse", fd_reuse},
         {"reject_price", reject_price},
         {"reject_duplicate", reject_duplicate, plain_engine,
-         [](MatchingEngine& e) { e.route(Order(1, 50, 1, Side::BID, 999)); }},
+         [](MatchingEngine& e, std::uint16_t) { e.route(Order(1, 50, 1, Side::BID, 999)); }},
         {"sigpipe", sigpipe},
+        {"restart_new_object", after_restart, plain_engine,
+         [](MatchingEngine& e, std::uint16_t port) {
+             const std::uint16_t own = port + 1000;  // so the case's client cannot reach this one
+             Gateway first(e, own);
+             if (!leave_resting_order(first, own)) {
+                 std::exit(1);
+             }
+         }},
+        {"restart_same_object", [](std::uint16_t) { return true; }, plain_engine, restart_same_object},
         {"reject_book_limit", reject_book_limit,
          [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); }},
     };
@@ -276,7 +318,7 @@ bool run_case(const Case& test, std::uint16_t port) {
         {
             auto engine = test.make();
             engine->start();
-            test.seed(*engine);
+            test.seed(*engine, port);
             Gateway gateway(*engine, port);
             gateway.start();
             char byte;
