@@ -200,7 +200,9 @@ class MatchingEngine {
 public:
     explicit MatchingEngine(std::size_t num_threads = std::thread::hardware_concurrency(),
                             std::int64_t min_price = 1,
-                            std::int64_t max_price = 1'000'001,
+                            // Exclusive. In ITCH units (1/10000 dollar) the default takes $0.0001 to $10,000;
+                            // dearer stocks need a wider range or a coarser tick. Unused prices cost nothing.
+                            std::int64_t max_price = 100'000'001,
                             std::int64_t tick_size = 1,
                             std::int64_t price_band = 0,
                             // Symbols per worker. At the cap a new symbol takes over an empty book, else is rejected.

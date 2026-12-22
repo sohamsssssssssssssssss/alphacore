@@ -69,7 +69,14 @@ PYBIND11_MODULE(alphacore_cpp, m) {
         .def_property_readonly("reason", [](const Reject& r) { return to_string(r.reason); });
 
     py::class_<MatchingEngine>(m, "MatchingEngine")
-        .def(py::init<std::size_t>(), py::arg("num_threads"))
+        // Prices are integers; an ItchReplayer takes the range of the engine it is given.
+        .def(py::init([](std::size_t num_threads, std::int64_t min_price, std::int64_t max_price,
+                         std::int64_t tick_size, std::size_t max_books_per_worker) {
+                 return std::make_unique<MatchingEngine>(num_threads, min_price, max_price, tick_size, 0,
+                                                         max_books_per_worker);
+             }),
+             py::arg("num_threads"), py::arg("min_price") = 1, py::arg("max_price") = 100'000'001,
+             py::arg("tick_size") = 1, py::arg("max_books_per_worker") = 16384)
         .def("start", &MatchingEngine::start)
         .def("stop", &MatchingEngine::stop)
         .def("submit", [](MatchingEngine& eng, const Order& o) {
