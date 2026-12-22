@@ -92,12 +92,33 @@ bool parse_int(const std::string& val, T& out) {
     return ec == std::errc() && ptr == end;
 }
 
+// A FIX decimal that is a whole number of engine price units: "100", "100.", "100.00". Never truncates.
+// Returns null, or the reason it cannot be taken.
+const char* parse_price(const std::string& val, std::int64_t& out) {
+    const auto point = val.find('.');
+    if (!parse_int(val.substr(0, point), out)) {
+        return "invalid price";
+    }
+    if (point != std::string::npos) {
+        const std::string fraction = val.substr(point + 1);
+        if (fraction.find_first_not_of("0123456789") != std::string::npos) {
+            return "invalid price";
+        }
+        if (fraction.find_first_not_of('0') != std::string::npos) {
+            return "price is not a whole number of engine units";
+        }
+    }
+    return nullptr;
+}
+
+// False: not a complete NewOrderSingle, ignore it. With `error` set, reject it for that reason.
 bool parse_new_order(const std::string& msg,
                      std::string& cl_ord_id,
                      Side& side,
                      std::uint32_t& qty,
                      std::int64_t& price,
-                     std::uint32_t& symbol_id) {
+                     std::uint32_t& symbol_id,
+                     const char*& error) {
     bool has_msg_type = false;
     bool has_cl_ord_id = false;
     bool has_side = false;
@@ -129,12 +150,12 @@ bool parse_new_order(const std::string& msg,
             }
         } else if (tag == "38") {
             if (!parse_int(val, qty)) {
-                return false;
+                error = "invalid quantity";
             }
             has_qty = true;
         } else if (tag == "44") {
-            if (!parse_int(val, price)) {
-                return false;
+            if (const char* why = parse_price(val, price)) {
+                error = why;
             }
             has_price = true;
         } else if (tag == "55") {
@@ -351,7 +372,13 @@ void Gateway::run() {
                 std::uint32_t qty = 0;
                 std::int64_t price = 0;
                 std::uint32_t symbol_id = 0;
-                if (!parse_new_order(one_msg, cl_ord_id, side, qty, price, symbol_id)) {
+                const char* error = nullptr;
+                if (!parse_new_order(one_msg, cl_ord_id, side, qty, price, symbol_id, error)) {
+                    continue;
+                }
+                if (error != nullptr) {
+                    send_to(OrderMeta{fd, cit->second.session, cl_ord_id, side, 0},
+                            build_reject(cl_ord_id, side, error));
                     continue;
                 }
 

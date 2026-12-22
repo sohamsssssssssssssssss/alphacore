@@ -28,8 +28,15 @@ inline std::function<void()> after_lease_read;
 }
 #endif
 
+struct JournalContents {
+    std::vector<std::vector<std::uint8_t>> records;  // the whole records, in order
+    bool complete;  // false: the file could not be read, or bytes that are not a whole record follow them
+};
+
 class ReplicationLog {
 public:
+    static JournalContents read_journal(const std::string& path);
+
     ReplicationLog(const std::string& journal_path, LeaderLease& lease);
     ~ReplicationLog();
 
@@ -38,12 +45,17 @@ public:
 
     bool connect_to_backup(const std::string& host, std::uint16_t port);
     // Refused (returns false, nothing journaled or sent) unless lease.is_current().
-    // Also returns false, sending nothing, if the journal cannot be written; a
-    // partial record may then remain at the end of the journal.
+    // Also returns false, sending nothing, if the journal cannot be written. A
+    // partial write is cut off again; if that fails too, or the file holds bytes
+    // that are not a record, every later append is refused. An incomplete last
+    // record left by a crash is cut off before the first append. Appends are
+    // serialised, and journaled in the order they are sent. No fsync: a record is
+    // not durable against power loss.
     bool append(const std::uint8_t* entry, std::size_t len);
     void close_connection();
 
 private:
+    bool journal_locked(const std::uint8_t* entry, std::size_t len);
     bool connect_locked();
     bool send_frame_locked(const std::vector<std::uint8_t>& frame);
     void flush_buffered_locked();
@@ -58,8 +70,10 @@ private:
     std::atomic<bool> running_;
     std::thread retry_thread_;
 
-    std::mutex mu_;
+    std::mutex mu_;  // socket, buffered_ and journal
     std::deque<std::vector<std::uint8_t>> buffered_;
+    bool journal_checked_{false};  // the existing file has been scanned
+    bool journal_broken_{false};
 };
 
 class BackupReceiver {

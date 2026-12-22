@@ -140,10 +140,13 @@ bool journal_failed_write_leaves_no_partial_record() {
 bool journal_torn_tail_is_trimmed_before_appending() {
     const std::string path = temp_journal("tail");
     std::ofstream(path, std::ios::binary) << std::string("\0\0\0\2ok\0\0\0\x20half", 14);
+    CHECK(!ReplicationLog::read_journal(path).complete);
+    CHECK(ReplicationLog::read_journal(path).records.size() == 1);
     LeaderLease lease(0);
     lease.promote();
     ReplicationLog log(path, lease);
     CHECK(append(log, 3, 'n'));
+    CHECK(ReplicationLog::read_journal(path).complete);
     std::vector<std::string> records;
     CHECK(parse_journal(path, records));
     CHECK(records == (std::vector<std::string>{"ok", "nnn"}));
