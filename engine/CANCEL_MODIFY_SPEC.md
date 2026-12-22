@@ -98,6 +98,9 @@ The gateway never reuses ids.
 - After a `35=G` is sent, later requests may use either its `11` or an earlier one as `41`; fills carry the
   old ClOrdID until the replace is acknowledged.
 - Orders left resting by a disconnected client **cannot be cancelled by anyone**; they can still trade.
+- Gateway order ids come from the engine's counter. A caller who also submits its own ids in that range can
+  collide with them: the later order is rejected as a duplicate, and a cancel already sent behind it in the
+  same write acts on the order holding that id, if that one is unowned.
 - **Price scale.** `units_per_currency` (a power of ten, 1 to 10^9) says how many engine price units make one
   unit of currency. `start()` throws without it. `44=` is in currency and is converted with integer
   arithmetic; a price that is not a whole number of units, or not on the engine's tick, is rejected. `31=` is
@@ -112,8 +115,13 @@ The gateway never reuses ids.
 | `D` | id | Cancel |
 | `T` | buy id, sell id, qty | Execute on the one side this replayer added. **Ignored when both sides were added**, because the engine has already matched them, and when neither was |
 
-`M`, `D` and `T` carry no symbol, so the replayer remembers id -> symbol for the orders it added. The format
-has no partial-cancel message. The replayer's requests carry its own owner tag and produce no reports.
+`M`, `D` and `T` carry no symbol, so the replayer remembers id -> symbol for the orders it added. The
+replayer's orders and requests carry its own owner tag, so no one else can cancel them; its requests produce
+no reports.
+
+Still ignored: `T` between two orders it added, or between two it did not add; `T`'s price; every message's
+timestamp; `M` and `D` for an id it did not add. The format is this repo's own (`A M D T`), not NASDAQ ITCH
+5.0: it has no partial-cancel, separate replace or other message, and any other type byte stops the replay.
 
 ## 11. Replication and journal
 

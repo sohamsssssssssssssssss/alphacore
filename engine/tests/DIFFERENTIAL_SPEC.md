@@ -1,5 +1,7 @@
 # Differential test: the engine rules being compared
 
+Line numbers below are from the commit that added this file and have since moved.
+
 Rules below are read from the code at the commit this file was added in. Each rule
 cites file:line. The reference matcher (`reference_matcher.hpp`) implements these
 rules with `std::map<price, std::deque<order>>` per side per symbol; the test
@@ -23,8 +25,8 @@ rules with `std::map<price, std::deque<order>>` per side per symbol; the test
 | # | Rule | Source |
 |---|------|--------|
 | T1 | `route()` sends an order to worker `std::hash<uint32_t>(symbol_id) % workers` and spins until the input queue accepts it. | `engine/src/engine.cpp:289-298` |
-| T2 | **Books are per worker, not per symbol.** Each worker owns one bid book and one ask book; `symbol_id` is not read during matching. Two symbols that hash to the same worker match against each other. | `engine/src/engine.hpp:57-58`, `engine/src/engine.cpp:144-235` |
-| T3 | `snapshot_all()` returns one entry per worker; its `symbol_id` field is the worker index, not a symbol. | `engine/src/engine.cpp:304-315` |
+| T2 | Books are per symbol; a worker holds the books of the symbols that hash to it. | `WorkerThread::find_or_create_book` |
+| T3 | `snapshot_all()` returns one entry per book, sorted by `symbol_id`. | `MatchingEngine::snapshot_all` |
 | T4 | Within one worker, orders are processed in the order they were pushed by a single producer (bounded MPSC ring, FIFO by ticket). | `engine/src/mpsc_queue.hpp:54-84`, `engine/src/mpsc_queue.hpp:118-133`, `engine/src/engine.cpp:125-142` |
 | T5 | Trades from all workers go to one shared queue; per worker they appear in publish order. A full trade queue makes the worker spin until the consumer pops. | `engine/src/engine.cpp:237-245`, `engine/src/engine.hpp:92` |
 | T6 | Order `timestamp_ns` is carried but not used for priority; arrival order decides. Trade `timestamp_ns` is `steady_clock` at publish time. | `engine/src/engine.cpp:13-18`, `engine/src/engine.cpp:241` |
@@ -36,16 +38,16 @@ rules with `std::map<price, std::deque<order>>` per side per symbol; the test
 |---|------|--------|
 | C1 | Input queue per worker holds 65,536 orders; `route()` spins while it is full. | `engine/src/engine.hpp:56`, `engine/src/engine.cpp:295-297` |
 | C2 | Trade queue holds 2^20 trades; the worker spins while it is full (the consumer must pop to make progress). | `engine/src/engine.hpp:92`, `engine/src/engine.cpp:242-244` |
-| C3 | Order pool holds 100,000 live orders per worker. When it is empty the incoming order is dropped with no trade and no error. | `engine/src/engine.hpp:59`, `engine/src/engine.cpp:153-158`, `engine/src/pool.hpp:30-32` |
-| C4 | Valid prices are `[min_price, max_price)`; the defaults are 1 and 1,000,001, so the highest valid price is 1,000,000. A resting order outside that range makes `price_to_index` throw `std::out_of_range` on the worker thread, which is not caught (the process terminates). | `engine/src/engine.hpp:71-72`, `engine/src/flat_price_map.cpp:82-85`, `engine/src/flat_price_map.cpp:95-100` |
+| C3 | A worker rests at most 100,000 orders. An order that can trade still does; only a remainder that would have to rest is rejected (`order pool full`). | `WorkerThread::match_and_rest` |
+| C4 | Valid prices are `[min_price, max_price)`, defaults 1 and 100,000,001. `route()` rejects anything else before queueing. | `MatchingEngine::route` |
 | C5 | Qty 0: no match loop runs and the order is released without resting. | `engine/src/engine.cpp:168`, `engine/src/engine.cpp:195-199` |
-| C6 | The per-book order index is a vector sized by the raw `order_id`, so memory grows with the largest id seen; ids must be unique per book. | `engine/src/flat_price_map.cpp:108-116` |
+| C6 | Ids below 2^24 index a vector, larger ones a hash map; an id must be unique among a worker's resting orders. | `OrderIndex` |
 | C7 | The Python `submit` binding rejects qty 0 and price <= 0 but not price >= max_price. | `engine/src/bindings.cpp:68-76` |
 | C8 | Self-trade, wash-trade and price-band checks exist only under `ALPHACORE_FAULT_INJECT`; they skip orders whose session/account id is 0. | `engine/src/engine.cpp:68-123`, `engine/src/engine.cpp:145-151` |
 
 ## What the test does with these rules
 
-- Generates limit buys and sells only. The engine has no cancel or modify, so those are a known gap, not tested.
+- Generates limit buys and sells only. Cancel, modify, replace and execute are compared by `cancel_differential_test.cpp` against `cancel_reference.hpp` (rules: `../CANCEL_MODIFY_SPEC.md`).
 - Uses 4 symbols (0..3) on 4 workers. `std::hash<uint32_t>` is the identity on libc++ and libstdc++, so symbol i maps to worker i and per-worker books equal per-symbol books (T2, T3). The test checks this mapping before it runs.
 - Prices stay in `[1, 1,000,000]` (C4); qty in 1..1000 (C5); ids are 1..ops (C6).
 - The test pops trades while it routes, so the trade queue cannot fill (C2).

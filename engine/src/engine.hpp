@@ -240,6 +240,7 @@ private:
 //   books            at most max_books_per_worker, under 1 KiB each when empty; more are rejected with BookLimit
 //   order id index   at most 128 MiB for ids below 2^24, plus one hash entry per live larger id
 //   input queue      65,536 commands
+//   request rejects  counted only; their reports share the event queue
 // Per engine: the event queue (2^20 trades or reports, 56 MiB), up to 65,536 queued rejects and as many reports set
 // aside by pop_trade(), and any events stop() had to set aside.
 // The price range itself costs nothing.
