@@ -650,13 +650,13 @@ std::size_t resting(const MatchingEngine& e) {
 }
 
 bool wait_resting(const MatchingEngine& e, std::size_t want) {
-    const auto deadline = Clock::now() + std::chrono::seconds(60);
+    const auto deadline = Clock::now() + std::chrono::seconds(300);
     while (resting(e) != want) {
         if (Clock::now() > deadline) {
             std::cout << "  " << resting(e) << " orders resting, want " << want << "\n";
             return false;
         }
-        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));  // a snapshot holds the book lock
     }
     return true;
 }
@@ -733,8 +733,8 @@ bool queued_new(MatchingEngine& engine, Gateway&, std::uint16_t port) {
 // stop() closes the connections, so it cancels their orders too.
 bool stop_cancels(MatchingEngine& engine, Gateway& gateway, std::uint16_t port) {
     Client a(port);
-    a.write(buys(1000, "A", "50"));
-    if (!wait_resting(engine, 1000)) {
+    a.write(buys(100'000, "A", "50"));
+    if (!wait_resting(engine, 100'000)) {
         return false;
     }
     gateway.stop();
@@ -806,7 +806,8 @@ std::vector<Case> cases() {
          [](MatchingEngine&) { return true; }, 600},
         {"disconnect_with_news_queued", [](std::uint16_t) { return true; }, plain_engine, scenario(queued_new),
          [](MatchingEngine&) { return true; }, 600},
-        {"disconnect_on_stop", [](std::uint16_t) { return true; }, plain_engine, scenario(stop_cancels)},
+        {"disconnect_on_stop", [](std::uint16_t) { return true; }, plain_engine, scenario(stop_cancels),
+         [](MatchingEngine&) { return true; }, 600},
         {"disconnect_leaves_others", disconnect_leaves_others},
         {"missing_fields", missing_fields},
         {"replace_limit", replace_limit},

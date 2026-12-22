@@ -48,7 +48,8 @@ inline const char* to_string(RejectReason reason) {
                                              "duplicate order id", "book limit",     "order pool full",
                                              "safety check",       "queue full",
                                              "engine stopping",    "unknown or closed order",
-                                             "not the owner",                "reserved order id"};
+                                             "not the owner",
+                                             "reserved order id"};
     return kNames[static_cast<std::size_t>(reason)];
 }
 

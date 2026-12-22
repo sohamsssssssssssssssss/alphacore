@@ -569,16 +569,20 @@ void Gateway::run() {
         }
         return true;
     };
+    // True if there was any event.
     auto drain_events = [&] {
         drain_rejects();
         Event event;
+        bool any = false;
         while (engine_.pop_event(event)) {
+            any = true;
             if (const Trade* trade = std::get_if<Trade>(&event)) {
                 on_trade(*trade);
             } else {
                 on_report(std::get<Report>(event));
             }
         }
+        return any;
     };
 
     while (running_.load(std::memory_order_acquire)) {
@@ -686,10 +690,16 @@ void Gateway::run() {
     for (const auto& kv : conns) {
         orphan(kv.second);
     }
-    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+    constexpr auto kPatience = std::chrono::seconds(2);  // without any progress
+    auto deadline = std::chrono::steady_clock::now() + kPatience;
     while (!orphans.empty() && std::chrono::steady_clock::now() < deadline) {
-        drain_events();
-        if (!cancel_orphans()) {
+        const std::size_t before = orphans.size();
+        const bool read = drain_events();
+        const bool taken = cancel_orphans();
+        if (read || orphans.size() < before) {
+            deadline = std::chrono::steady_clock::now() + kPatience;
+        }
+        if (!taken) {
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
     }
