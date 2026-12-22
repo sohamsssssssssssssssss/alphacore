@@ -177,6 +177,9 @@ jobs:
           ./build_asan/cancel_concurrent_test --seeds 1 --ops 100000
           ./build_tsan/cancel_concurrent_test --seeds 1 --ops 100000
 
+      - name: Run long cancel / modify differential test (50 seeds x 20,000 commands)
+        run: ./engine/build/cancel_differential_test --seeds 50 --ops 20000
+
       - name: Run HA chaos tests
         run: |
           cd engine/build
