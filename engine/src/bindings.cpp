@@ -78,7 +78,7 @@ PYBIND11_MODULE(alphacore_cpp, m) {
              py::arg("num_threads"), py::arg("min_price") = 1, py::arg("max_price") = 100'000'001,
              py::arg("tick_size") = 1, py::arg("max_books_per_worker") = 16384)
         .def("start", &MatchingEngine::start)
-        .def("stop", &MatchingEngine::stop)
+        .def("stop", &MatchingEngine::stop, py::call_guard<py::gil_scoped_release>())
         .def("submit", [](MatchingEngine& eng, const Order& o) {
             if (o.qty == 0) {
                 throw std::runtime_error("qty must be > 0");
@@ -87,8 +87,14 @@ PYBIND11_MODULE(alphacore_cpp, m) {
                 throw std::runtime_error("price must be > 0");
             }
             // None: queued. Otherwise the reason it was refused; worker-side rejects arrive via pop_reject().
+            const Order order = o;  // another thread may change the Python object while we wait
             RejectReason why{};
-            return eng.route(o, &why) ? py::object(py::none()) : py::object(py::str(to_string(why)));
+            bool queued = false;
+            {
+                py::gil_scoped_release release;  // a Python consumer thread has to be able to drain the trades
+                queued = eng.route(order, &why);
+            }
+            return queued ? py::object(py::none()) : py::object(py::str(to_string(why)));
         }, py::arg("order"))
         .def_property_readonly("rejected_orders", &MatchingEngine::rejected_orders)
         .def_property_readonly("rejects_dropped", &MatchingEngine::rejects_dropped)
@@ -120,7 +126,7 @@ PYBIND11_MODULE(alphacore_cpp, m) {
     py::class_<PyItchReplayer>(m, "ItchReplayer")
         .def(py::init<std::string, MatchingEngine&>(), py::arg("filepath"), py::arg("engine"),
              py::keep_alive<1, 3>())  // the replayer holds a reference to the engine
-        .def("replay", &PyItchReplayer::replay)
+        .def("replay", &PyItchReplayer::replay, py::call_guard<py::gil_scoped_release>())
         .def_property_readonly("rejected", &PyItchReplayer::rejected);
 
     py::class_<FlatPriceMap>(m, "FlatPriceMap")

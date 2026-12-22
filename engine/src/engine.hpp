@@ -2,6 +2,7 @@
 
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <cstdint>
 #include <deque>
 #include <memory>
@@ -32,13 +33,14 @@ enum class RejectReason : std::uint8_t {
     BookLimit,
     OrderPoolFull,
     SafetyCheck,
+    QueueFull,
     Count,
 };
 
 inline const char* to_string(RejectReason reason) {
     static constexpr const char* kNames[] = {"price out of range", "price off tick", "zero quantity",
                                              "duplicate order id", "book limit",     "order pool full",
-                                             "safety check"};
+                                             "safety check",       "queue full"};
     return kNames[static_cast<std::size_t>(reason)];
 }
 
@@ -137,6 +139,8 @@ public:
     WorkerThread& operator=(const WorkerThread&) = delete;
 
     bool enqueue(const Order& order);
+    // True while no trade has left this worker for kStallLimit because nobody is popping them.
+    bool stalled() const { return stalled_.load(std::memory_order_relaxed); }
     void start();
     void request_stop();
     void join();
@@ -166,7 +170,10 @@ private:
     bool check_order_safety(Book& book, const Order& incoming);
 #endif
 
+    static constexpr std::chrono::seconds kStallLimit{1};
+
     std::atomic<bool> running_;
+    std::atomic<bool> stalled_{false};
     std::thread thread_;
 
     MpscQueue<Order, 65536> in_queue_;
@@ -216,6 +223,8 @@ public:
     void stop();
     // False means rejected and not queued, with the reason in *why. True means queued: a worker can still
     // reject it (duplicate id, book limit, full pool), which pop_reject() reports.
+    // A full input queue blocks, as back-pressure, unless it cannot clear: the engine is not running, or the
+    // worker's trades have gone unpopped for a second. Then this returns false with QueueFull.
     bool route(const Order& order, RejectReason* why = nullptr);
     bool pop_reject(Reject& reject) { return rejects_.pop(reject); }
     std::uint64_t reject_count(RejectReason reason) const { return rejects_.counted(reason); }

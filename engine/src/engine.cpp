@@ -54,6 +54,7 @@ bool WorkerThread::enqueue(const Order& order) {
 
 void WorkerThread::start() {
     spilling_ = overflow_->pending.load(std::memory_order_acquire) > 0;
+    stalled_.store(false, std::memory_order_relaxed);
     running_.store(true, std::memory_order_release);
     thread_ = std::thread([this]() {
         set_perf_qos();
@@ -304,9 +305,16 @@ void WorkerThread::publish_trade(std::uint64_t buy_id,
                                  std::int64_t px,
                                  std::uint32_t qty) {
     Trade t{buy_id, sell_id, px, qty, now_ns()};
+    bool waited = false;
+    std::size_t unread = 0;                                 // overflowed trades, when last seen to shrink
+    std::chrono::steady_clock::time_point stuck_since{};
     for (;;) {
-        spilling_ = spilling_ && overflow_->pending.load(std::memory_order_acquire) > 0;
+        const std::size_t pending = spilling_ ? overflow_->pending.load(std::memory_order_acquire) : 0;
+        spilling_ = pending > 0;
         if (!spilling_ && out_trades_->push(t)) {
+            if (waited) {
+                stalled_.store(false, std::memory_order_relaxed);
+            }
             return;
         }
         // Stopping: the consumer may be the thread waiting in stop(), so never block it.
@@ -316,6 +324,15 @@ void WorkerThread::publish_trade(std::uint64_t buy_id,
             overflow_->trades.push_back(t);
             overflow_->pending.store(overflow_->trades.size(), std::memory_order_release);
             return;
+        }
+        const auto now = std::chrono::steady_clock::now();
+        if (!waited || pending < unread) {  // first wait, or the consumer is working through the overflow
+            waited = true;
+            unread = pending;
+            stuck_since = now;
+            stalled_.store(false, std::memory_order_relaxed);
+        } else if (now - stuck_since >= kStallLimit) {
+            stalled_.store(true, std::memory_order_relaxed);
         }
         books_lock_.unlock();  // the consumer may be in snapshot_all()
         std::this_thread::yield();
@@ -402,6 +419,9 @@ bool MatchingEngine::route(const Order& order, RejectReason* why) {
     }
     const std::size_t idx = route_worker(order.symbol_id);
     while (!workers_[idx]->enqueue(order)) {
+        if (!started_.load(std::memory_order_acquire) || workers_[idx]->stalled()) {
+            return reject(RejectReason::QueueFull);
+        }
         std::this_thread::yield();
     }
     return true;
