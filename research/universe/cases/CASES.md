@@ -16,7 +16,7 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L1-GRINFRA-2022-11-17 | UNCHECKED | event_type=none_declared; record_date=2022-11-18; ex_date=2022-11-17 |  |
 | L1-NFL-2017-09-19 | UNCHECKED | event_type=dividend; dividend_type=final; dividend_per_share=0.85; dividend_percent=8.5; face_value=10; ex_date=2017-09-19 |  |
 
-## List 2: Stopped trading (25 of 109 recorded)
+## List 2: Stopped trading (31 of 109 recorded)
 
 | Case | Status | Terms (finder's reading) | Missing / disputed |
 |---|---|---|---|
@@ -45,6 +45,12 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L2-MONNETISPA | UNCHECKED | event_type=capital_reduction; suspended_date=2018-08-29; last_trade_date=2018-08-28; announced_date=2018-07-19; holder_outcome=continues; old_face_value=10; record_date=2018-08-30; trading_resumed=yes | effective_date, swap_new_shares, swap_old_shares, resumed_date |
 | L2-MONSANTO | UNCHECKED | event_type=merger; suspended_date=2019-09-27; last_trade_date=2019-09-26; announced_date=2018-11-14; effective_date=2019-09-16; holder_outcome=swap; swap_new_shares=2; swap_old_shares=3; acquirer=BAYERCROP; old_face_value=10; acquirer_face_value=10; record_date=2019-09-30; trading_resumed=no | shares_available_date |
 | L2-ONELIFECAP | UNCHECKED | event_type=no_cessation; holder_outcome=continues |  |
+| L2-ORIENTBANK | UNCHECKED | event_type=merger; suspended_date=2020-03-23; last_trade_date=2020-03-20; announced_date=2019-08-30; effective_date=2020-04-01; holder_outcome=swap; swap_new_shares=1150; swap_old_shares=1000; acquirer=PNB; old_face_value=10; acquirer_face_value=2; record_date=2020-03-25; shares_available_date=2020-04-15; trading_resumed=no |  |
+| L2-SBBJ | UNCHECKED | event_type=merger; suspended_date=2017-03-16; last_trade_date=2017-03-15; announced_date=2016-05-17; effective_date=2017-04-01; holder_outcome=swap; swap_new_shares=28; swap_old_shares=10; acquirer=SBIN; old_face_value=10; acquirer_face_value=1; record_date=2017-03-17; trading_resumed=no | shares_available_date |
+| L2-SBT | UNCHECKED | event_type=merger; suspended_date=2017-03-16; last_trade_date=2017-03-15; announced_date=2016-05-17; effective_date=2017-04-01; holder_outcome=swap; swap_new_shares=22; swap_old_shares=10; acquirer=SBIN; old_face_value=10; acquirer_face_value=1; record_date=2017-03-17; trading_resumed=no | shares_available_date |
+| L2-SYNDIBANK | UNCHECKED | event_type=merger; suspended_date=2020-03-20; last_trade_date=2020-03-19; announced_date=2019-08-30; effective_date=2020-04-01; holder_outcome=swap; swap_new_shares=158; swap_old_shares=1000; acquirer=CANBK; old_face_value=10; acquirer_face_value=10; record_date=2020-03-23; trading_resumed=no | shares_available_date |
+| L2-UNITEDBNK | UNCHECKED | event_type=merger; suspended_date=2020-03-23; last_trade_date=2020-03-20; announced_date=2019-08-31; effective_date=2020-04-01; holder_outcome=swap; swap_new_shares=121; swap_old_shares=1000; acquirer=PNB; old_face_value=10; acquirer_face_value=2; record_date=2020-03-25; shares_available_date=2020-04-15; trading_resumed=no |  |
+| L2-VIJAYABANK | UNCHECKED | event_type=merger; suspended_date=2019-03-08; last_trade_date=2019-03-07; announced_date=2018-09-26; effective_date=2019-04-01; holder_outcome=swap; swap_new_shares=402; swap_old_shares=1000; acquirer=BANKBARODA; old_face_value=10; acquirer_face_value=2; record_date=2019-03-11; shares_available_date=2019-04-08; trading_resumed=no |  |
 
 ## List 3: Schemes (0 of 28 recorded)
 
@@ -86,6 +92,12 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - L2-MONNETISPA: UNCHECKED; missing effective_date, swap_new_shares, swap_old_shares, resumed_date
 - L2-MONSANTO: UNCHECKED; missing shares_available_date
 - L2-ONELIFECAP: UNCHECKED
+- L2-ORIENTBANK: UNCHECKED
+- L2-SBBJ: UNCHECKED; missing shares_available_date
+- L2-SBT: UNCHECKED; missing shares_available_date
+- L2-SYNDIBANK: UNCHECKED; missing shares_available_date
+- L2-UNITEDBNK: UNCHECKED
+- L2-VIJAYABANK: UNCHECKED
 - Not yet recorded: L2-KSOILS
 - Not yet recorded: L2-FKONCO
 - Not yet recorded: L2-SHREEASHTA
@@ -139,15 +151,12 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - Not yet recorded: L2-OPTOCIRCUI
 - Not yet recorded: L2-ORBITCORP
 - Not yet recorded: L2-ORCHIDPHAR
-- Not yet recorded: L2-ORIENTBANK
 - Not yet recorded: L2-POLARIS
 - Not yet recorded: L2-PSL
 - Not yet recorded: L2-RANBAXY
 - Not yet recorded: L2-RCOM
 - Not yet recorded: L2-REIAGROLTD
 - Not yet recorded: L2-RUCHISOYA
-- Not yet recorded: L2-SBBJ
-- Not yet recorded: L2-SBT
 - Not yet recorded: L2-SECURKLOUD
 - Not yet recorded: L2-SHASUNPHAR
 - Not yet recorded: L2-SHILPI
@@ -159,15 +168,12 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - Not yet recorded: L2-SUJANATOW
 - Not yet recorded: L2-SUPPETRO
 - Not yet recorded: L2-SUPREMEINF
-- Not yet recorded: L2-SYNDIBANK
 - Not yet recorded: L2-TATASTLBSL
 - Not yet recorded: L2-TECHNO
 - Not yet recorded: L2-TUBEINVEST
-- Not yet recorded: L2-UNITEDBNK
 - Not yet recorded: L2-UTTAMSTL
 - Not yet recorded: L2-VARUNSHIP
 - Not yet recorded: L2-VIDEOIND
-- Not yet recorded: L2-VIJAYABANK
 - Not yet recorded: L2-WABCOINDIA
 - Not yet recorded: L2-WYETH
 - Not yet recorded: L3-WIPRO-2013-04-09

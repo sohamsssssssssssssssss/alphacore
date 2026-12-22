@@ -3416,5 +3416,840 @@
   },
   "checker": null,
   "resolutions": {}
+ },
+ {
+  "id": "L2-ORIENTBANK",
+  "list": 2,
+  "symbol": "ORIENTBANK",
+  "list_symbols": [
+   "ORIENTBANK"
+  ],
+  "company": "Oriental Bank of Commerce",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-ORIENTBANK",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Scheme of Amalgamation"
+    },
+    "suspended_date": {
+     "value": "2020-03-23",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 23, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-03-20",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 20, 2020"
+    },
+    "announced_date": {
+     "value": "2019-08-30",
+     "src": 2,
+     "page": 1,
+     "quote": "wherein consolidation of Punjab National Bank, Oriental Bank of Commerce and United Bank of India has been announced"
+    },
+    "effective_date": {
+     "value": "2020-04-01",
+     "src": 3,
+     "page": 9,
+     "quote": "It shall come into force on the 1st day of April, 2020."
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 3,
+     "page": 1,
+     "quote": "1150 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of Oriental Bank of Commerce."
+    },
+    "swap_new_shares": {
+     "value": 1150,
+     "src": 3,
+     "page": 1,
+     "quote": "1150 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of Oriental Bank of Commerce."
+    },
+    "swap_old_shares": {
+     "value": 1000,
+     "src": 3,
+     "page": 1,
+     "quote": "1150 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of Oriental Bank of Commerce."
+    },
+    "acquirer": {
+     "value": "PNB",
+     "src": 3,
+     "page": 1,
+     "quote": "Punjab National Bank (Transferee Bank)"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 1,
+     "quote": "1150 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of Oriental Bank of Commerce."
+    },
+    "acquirer_face_value": {
+     "value": 2,
+     "src": 3,
+     "page": 1,
+     "quote": "1150 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of Oriental Bank of Commerce."
+    },
+    "record_date": {
+     "value": "2020-03-25",
+     "src": 3,
+     "page": 1,
+     "quote": "have fixed Wednesday, 25 th March, 2020 as Record Date"
+    },
+    "shares_available_date": {
+     "value": "2020-04-15",
+     "src": 4,
+     "page": 4,
+     "quote": "permitted to trade on the exchange with effect from Wednesday, April 15, 2020"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 23, 2020"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ORIENTBANK&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "08b66ac978cd090edb7f7fb871935ebab776402b877b8fa252a9270a35a0e5c0",
+     "retrieved_utc": "2026-12-22T22:28:50Z",
+     "title": "corporate-announcements?index=equities&symbol=ORIENTBANK&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/ORIENTBANK_30082019192148_Reg30_515.pdf",
+     "sha256": "037189eedc81cbcb975f3e73c042deb0b07dab50ab3c52c55a889f6858e1267c",
+     "retrieved_utc": "2026-12-22T23:00:24Z",
+     "title": "ORIENTBANK_30082019192148_Reg30_515.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+     "sha256": "f49bee578bbfa019ae0c8673c6e3f02e49bdb8c655321e5894eb46a91d929528",
+     "retrieved_utc": "2026-12-22T22:59:00Z",
+     "title": "PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+     "n": 3
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/PNB_14042020130900_Intimation_trading_14042020.pdf",
+     "sha256": "410f9935bedd284564702df58be678dc0620a0362214eb619cd726daea8baf88",
+     "retrieved_utc": "2026-12-22T22:59:14Z",
+     "title": "PNB_14042020130900_Intimation_trading_14042020.pdf",
+     "n": 4
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for ORIENTBANK, PNB"
+   ],
+   "notes": "shares_available_date quote is the BSE notice 20200413-42 enclosed in the PNB filing; the same filing states NSE also granted trading approval on 2020-04-13."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SBBJ",
+  "list": 2,
+  "symbol": "SBBJ",
+  "list_symbols": [
+   "SBBJ"
+  ],
+  "company": "State Bank of Bikaner and Jaipur",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-SBBJ",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Scheme of Amalgamation."
+    },
+    "suspended_date": {
+     "value": "2017-03-16",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 16, 2017"
+    },
+    "last_trade_date": {
+     "value": "2017-03-15",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 15, 2017"
+    },
+    "announced_date": {
+     "value": "2016-05-17",
+     "src": 1,
+     "page": 1,
+     "quote": "in-principle approval of the Board of Directors of the Bank accorded to enter into negotiation with State Bank of India"
+    },
+    "effective_date": {
+     "value": "2017-04-01",
+     "src": 2,
+     "page": 1,
+     "quote": "shall stand transferred to and vested in the State Bank of India with effect from 1st April, 2017"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "For shareholders of SBBJ – 28 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBBJ of the Face Value of Rs. 10 each."
+    },
+    "swap_new_shares": {
+     "value": 28,
+     "src": 2,
+     "page": 1,
+     "quote": "For shareholders of SBBJ – 28 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBBJ of the Face Value of Rs. 10 each."
+    },
+    "swap_old_shares": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "For shareholders of SBBJ – 28 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBBJ of the Face Value of Rs. 10 each."
+    },
+    "acquirer": {
+     "value": "SBIN",
+     "src": 2,
+     "page": 1,
+     "quote": "receive shares of State Bank of India"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "For shareholders of SBBJ – 28 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBBJ of the Face Value of Rs. 10 each."
+    },
+    "acquirer_face_value": {
+     "value": 1,
+     "src": 2,
+     "page": 1,
+     "quote": "For shareholders of SBBJ – 28 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBBJ of the Face Value of Rs. 10 each."
+    },
+    "record_date": {
+     "value": "2017-03-17",
+     "src": 2,
+     "page": 1,
+     "quote": "has today fixed 17th March, 2017 as the Record Date"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 16, 2017"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SBBJ&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "85729943eef2cc425903433fa914f408a6dff6430d067c441f6196a5251e9e74",
+     "retrieved_utc": "2026-12-22T22:29:22Z",
+     "title": "corporate-announcements?index=equities&symbol=SBBJ&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/SBIN_03032017193305.zip",
+     "sha256": "83d3b8325a9d0991bebc941749077ccc54fbea8b473409fd2a25191bdde117db",
+     "retrieved_utc": "2026-12-22T22:59:30Z",
+     "title": "SBIN_03032017193305.zip",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SBBJ, SBIN; web search for the SBI listing notice"
+   ],
+   "notes": "SBI letter dated 2017-03-03 is a scanned image; quotes transcribed."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SBT",
+  "list": 2,
+  "symbol": "SBT",
+  "list_symbols": [
+   "SBT"
+  ],
+  "company": "State Bank of Travancore",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-SBT",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Scheme of Amalgamation."
+    },
+    "suspended_date": {
+     "value": "2017-03-16",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 16, 2017"
+    },
+    "last_trade_date": {
+     "value": "2017-03-15",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 15, 2017"
+    },
+    "announced_date": {
+     "value": "2016-05-17",
+     "src": 1,
+     "page": 1,
+     "quote": "in-principle approval of the Board of Directors of the Bank accorded to enter into negotiation with State Bank of India"
+    },
+    "effective_date": {
+     "value": "2017-04-01",
+     "src": 2,
+     "page": 1,
+     "quote": "shall stand transferred to and vested in the State Bank of India with effect from 1st April, 2017"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "For shareholders of SBT – 22 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBT of the Face Value of Rs. 10 each."
+    },
+    "swap_new_shares": {
+     "value": 22,
+     "src": 2,
+     "page": 1,
+     "quote": "For shareholders of SBT – 22 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBT of the Face Value of Rs. 10 each."
+    },
+    "swap_old_shares": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "For shareholders of SBT – 22 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBT of the Face Value of Rs. 10 each."
+    },
+    "acquirer": {
+     "value": "SBIN",
+     "src": 2,
+     "page": 1,
+     "quote": "receive shares of State Bank of India"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "For shareholders of SBT – 22 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBT of the Face Value of Rs. 10 each."
+    },
+    "acquirer_face_value": {
+     "value": 1,
+     "src": 2,
+     "page": 1,
+     "quote": "For shareholders of SBT – 22 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBT of the Face Value of Rs. 10 each."
+    },
+    "record_date": {
+     "value": "2017-03-17",
+     "src": 2,
+     "page": 1,
+     "quote": "has today fixed 17th March, 2017 as the Record Date"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 16, 2017"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SBT&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "9626c2caead02671e4f7b2788eb9e2cb9c7252d7f795dfc06a8d56c69b0b2bce",
+     "retrieved_utc": "2026-12-22T22:29:26Z",
+     "title": "corporate-announcements?index=equities&symbol=SBT&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/SBIN_03032017193305.zip",
+     "sha256": "83d3b8325a9d0991bebc941749077ccc54fbea8b473409fd2a25191bdde117db",
+     "retrieved_utc": "2026-12-22T22:59:30Z",
+     "title": "SBIN_03032017193305.zip",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SBT, SBIN; web search for the SBI listing notice"
+   ],
+   "notes": "SBI letter dated 2017-03-03 is a scanned image; quotes transcribed."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SYNDIBANK",
+  "list": 2,
+  "symbol": "SYNDIBANK",
+  "list_symbols": [
+   "SYNDIBANK"
+  ],
+  "company": "Syndicate Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-SYNDIBANK",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Scheme of Amalgamation"
+    },
+    "suspended_date": {
+     "value": "2020-03-20",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 20, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-03-19",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 19, 2020"
+    },
+    "announced_date": {
+     "value": "2019-08-30",
+     "src": 2,
+     "page": 1,
+     "quote": "may conslder amalgamation of the two Banks"
+    },
+    "effective_date": {
+     "value": "2020-04-01",
+     "src": 3,
+     "page": 9,
+     "quote": "It shall come into force on the 1 st day of April, 2020."
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 3,
+     "page": 1,
+     "quote": "158 equity shares of Rs. 10/ - each of Canara Bank for every 1000 equity shares of Rs.10/ - each of Syndicate Bank."
+    },
+    "swap_new_shares": {
+     "value": 158,
+     "src": 3,
+     "page": 1,
+     "quote": "158 equity shares of Rs. 10/ - each of Canara Bank for every 1000 equity shares of Rs.10/ - each of Syndicate Bank."
+    },
+    "swap_old_shares": {
+     "value": 1000,
+     "src": 3,
+     "page": 1,
+     "quote": "158 equity shares of Rs. 10/ - each of Canara Bank for every 1000 equity shares of Rs.10/ - each of Syndicate Bank."
+    },
+    "acquirer": {
+     "value": "CANBK",
+     "src": 3,
+     "page": 1,
+     "quote": "Canara Bank (Transferee Bank)"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 1,
+     "quote": "158 equity shares of Rs. 10/ - each of Canara Bank for every 1000 equity shares of Rs.10/ - each of Syndicate Bank."
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 1,
+     "quote": "158 equity shares of Rs. 10/ - each of Canara Bank for every 1000 equity shares of Rs.10/ - each of Syndicate Bank."
+    },
+    "record_date": {
+     "value": "2020-03-23",
+     "src": 3,
+     "page": 2,
+     "quote": "have fixed Monday, 23rd March 2020 as record date"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 20, 2020"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SYNDIBANK&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "391d92e371565505e7ad406ec7cc8892ceacc897d6bf3efa3d451736184c9831",
+     "retrieved_utc": "2026-12-22T22:30:17Z",
+     "title": "corporate-announcements?index=equities&symbol=SYNDIBANK&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/SYNDIBANK_30082019222758_bse_588.pdf",
+     "sha256": "54cdc3540bad7582b09d4f024f21d9d043fd8490400d2ddbfe8c24420af41056",
+     "retrieved_utc": "2026-12-22T23:00:31Z",
+     "title": "SYNDIBANK_30082019222758_bse_588.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/CANBK_05032020180828_amalgamation.pdf",
+     "sha256": "80454b8b4fce0a2dd7660d376233dff0d8df037d9d8d0fcd64f95b7328d6e151",
+     "retrieved_utc": "2026-12-22T22:59:05Z",
+     "title": "CANBK_05032020180828_amalgamation.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SYNDIBANK, CANBK; web search for the listing notice"
+   ],
+   "notes": "Canara allotted shares on 2020-04-01 (allotment, not listing)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-UNITEDBNK",
+  "list": 2,
+  "symbol": "UNITEDBNK",
+  "list_symbols": [
+   "UNITEDBNK"
+  ],
+  "company": "United Bank of India",
+  "on_lists": [
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-UNITEDBNK",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Scheme of Amalgamation of United Bank of India with Punjab Nationa"
+    },
+    "suspended_date": {
+     "value": "2020-03-23",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 23, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-03-20",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 20, 2020"
+    },
+    "announced_date": {
+     "value": "2019-08-31",
+     "src": 1,
+     "page": 1,
+     "quote": "Disclosure of information under Regulation 30 of SEBI (LODR) Regulations, 2015"
+    },
+    "effective_date": {
+     "value": "2020-04-01",
+     "src": 2,
+     "page": 9,
+     "quote": "It shall come into force on the 1st day of April, 2020."
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "121 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of United Bank of India."
+    },
+    "swap_new_shares": {
+     "value": 121,
+     "src": 2,
+     "page": 1,
+     "quote": "121 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of United Bank of India."
+    },
+    "swap_old_shares": {
+     "value": 1000,
+     "src": 2,
+     "page": 1,
+     "quote": "121 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of United Bank of India."
+    },
+    "acquirer": {
+     "value": "PNB",
+     "src": 2,
+     "page": 1,
+     "quote": "Punjab National Bank (Transferee Bank)"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "121 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of United Bank of India."
+    },
+    "acquirer_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 1,
+     "quote": "121 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of United Bank of India."
+    },
+    "record_date": {
+     "value": "2020-03-25",
+     "src": 2,
+     "page": 1,
+     "quote": "have fixed Wednesday, 25 th March, 2020 as Record Date"
+    },
+    "shares_available_date": {
+     "value": "2020-04-15",
+     "src": 3,
+     "page": 4,
+     "quote": "permitted to trade on the exchange with effect from Wednesday, April 15, 2020"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 23, 2020"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=UNITEDBNK&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "4245fc3978d12bd85df118691a1bd6c24543d38f0916923a78ed76b08c2e0680",
+     "retrieved_utc": "2026-12-22T22:30:34Z",
+     "title": "corporate-announcements?index=equities&symbol=UNITEDBNK&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+     "sha256": "f49bee578bbfa019ae0c8673c6e3f02e49bdb8c655321e5894eb46a91d929528",
+     "retrieved_utc": "2026-12-22T22:59:00Z",
+     "title": "PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/PNB_14042020130900_Intimation_trading_14042020.pdf",
+     "sha256": "410f9935bedd284564702df58be678dc0620a0362214eb619cd726daea8baf88",
+     "retrieved_utc": "2026-12-22T22:59:14Z",
+     "title": "PNB_14042020130900_Intimation_trading_14042020.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for UNITEDBNK, PNB"
+   ],
+   "notes": "shares_available_date quote is the BSE notice 20200413-42 enclosed in the PNB filing; the same filing states NSE also granted trading approval on 2020-04-13."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-VIJAYABANK",
+  "list": 2,
+  "symbol": "VIJAYABANK",
+  "list_symbols": [
+   "VIJAYABANK"
+  ],
+  "company": "Vijaya Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-VIJAYABANK",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Scheme of Amalgamation"
+    },
+    "suspended_date": {
+     "value": "2019-03-08",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 08, 2019"
+    },
+    "last_trade_date": {
+     "value": "2019-03-07",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 07, 2019"
+    },
+    "announced_date": {
+     "value": "2018-09-26",
+     "src": 1,
+     "page": 1,
+     "quote": "consider the amalgamation proposal of Bank of Baroda, Vijaya Bank and Dena Bank"
+    },
+    "effective_date": {
+     "value": "2019-04-01",
+     "src": 2,
+     "page": 8,
+     "quote": "It shall come into force on the 1st day of April, 2019."
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "-402- equity shares of Rs. 2/- each of BOB for every -1000- equity shares of Rs.1 0/ - each of Vijaya Bank."
+    },
+    "swap_new_shares": {
+     "value": 402,
+     "src": 2,
+     "page": 1,
+     "quote": "-402- equity shares of Rs. 2/- each of BOB for every -1000- equity shares of Rs.1 0/ - each of Vijaya Bank."
+    },
+    "swap_old_shares": {
+     "value": 1000,
+     "src": 2,
+     "page": 1,
+     "quote": "-402- equity shares of Rs. 2/- each of BOB for every -1000- equity shares of Rs.1 0/ - each of Vijaya Bank."
+    },
+    "acquirer": {
+     "value": "BANKBARODA",
+     "src": 2,
+     "page": 1,
+     "quote": "Bank of Baroda"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "-402- equity shares of Rs. 2/- each of BOB for every -1000- equity shares of Rs.1 0/ - each of Vijaya Bank."
+    },
+    "acquirer_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 1,
+     "quote": "-402- equity shares of Rs. 2/- each of BOB for every -1000- equity shares of Rs.1 0/ - each of Vijaya Bank."
+    },
+    "record_date": {
+     "value": "2019-03-11",
+     "src": 2,
+     "page": 1,
+     "quote": "have fixed Monday, 11th March 2019 as Record Date"
+    },
+    "shares_available_date": {
+     "value": "2019-04-08",
+     "src": 3,
+     "page": 1,
+     "quote": "listed and permitted for trading on the Exchange with effect from Monday, April 8, 2019"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 08, 2019"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=VIJAYABANK&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "b131b16d892dee7528263e64cb1113053c45fc429de57a0db37d3fc68cea103c",
+     "retrieved_utc": "2026-12-22T22:30:55Z",
+     "title": "corporate-announcements?index=equities&symbol=VIJAYABANK&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_2022019174427_BOBAmal_211.pdf",
+     "sha256": "dfb1b0edd7a7b23a020770a1473263b9c04a76a7df74f50cad1fcf948a8b64e1",
+     "retrieved_utc": "2026-12-22T22:59:10Z",
+     "title": "listcontract3_2022019174427_BOBAmal_211.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20190405-46",
+     "sha256": "1049613d46236a001522d19335ab8766cf1989117a139ea023f760c38b05e010",
+     "retrieved_utc": "2026-12-22T22:59:51Z",
+     "title": "DispNewNoticesCirculars.aspx?page=20190405-46",
+     "n": 3
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for VIJAYABANK, BANKBARODA; BSE notice 20190405-46"
+   ],
+   "notes": "shares_available_date is from the BSE listing notice 20190405-46; no NSE circular located."
+  },
+  "checker": null,
+  "resolutions": {}
  }
 ]
