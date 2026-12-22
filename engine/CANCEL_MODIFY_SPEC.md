@@ -32,8 +32,9 @@ removed). Cost does not depend on the number of orders in the book.
 
 ## 4. Modify
 
-Checks, in this order; any failure rejects the whole request and leaves the order untouched: known id, owner,
-price in range and on tick (checked by `route()` before queueing).
+Any failed check rejects the whole request and leaves the order untouched. `route()` checks the price (range and
+tick) before queueing, so a bad price is reported even for an unknown id; the worker then checks the id and the
+owner.
 
 Then, with `filled` the quantity already filled and `open` the quantity resting:
 
@@ -98,9 +99,11 @@ The gateway never reuses ids.
 - After a `35=G` is sent, later requests may use either its `11` or an earlier one as `41`; fills carry the
   old ClOrdID until the replace is acknowledged.
 - Orders left resting by a disconnected client **cannot be cancelled by anyone**; they can still trade.
+- Replies a slow client has not read are queued, up to 16 MiB per connection; past that it is disconnected.
 - Gateway order ids come from the engine's counter. A caller who also submits its own ids in that range can
-  collide with them: the later order is rejected as a duplicate, and a cancel already sent behind it in the
-  same write acts on the order holding that id, if that one is unowned.
+  collide with them. On the same worker the later order is rejected as a duplicate, and a cancel already sent
+  behind it in the same write acts on the order holding that id, if that one is unowned. On different workers
+  both are accepted, and the other order's fills are credited to the gateway client's.
 - **Price scale.** `units_per_currency` (a power of ten, 1 to 10^9) says how many engine price units make one
   unit of currency. `start()` throws without it. `44=` is in currency and is converted with integer
   arithmetic; a price that is not a whole number of units, or not on the engine's tick, is rejected. `31=` is
@@ -117,7 +120,7 @@ The gateway never reuses ids.
 
 `M`, `D` and `T` carry no symbol, so the replayer remembers id -> symbol for the orders it added. The
 replayer's orders and requests carry its own owner tag, so no one else can cancel them; its requests produce
-no reports.
+no reports. If the feed reuses a live id under a second symbol, `M` and `D` go to both.
 
 Still ignored: `T` between two orders it added, or between two it did not add; `T`'s price; every message's
 timestamp; `M` and `D` for an id it did not add. The format is this repo's own (`A M D T`), not NASDAQ ITCH
@@ -137,6 +140,8 @@ sequencer uses:
   and 2. The epoch rules and the journal's `[length][payload]` layout are unchanged.
 - A command may be journaled and then refused by the engine. Replay on an identically configured engine
   refuses it the same way. A refusal for `queue full` or `engine stopping` depends on timing: a replayer must
-  stop and retry, not skip.
+  stop and retry, not skip. The sequencer must likewise retry such a command on the primary until it is
+  accepted before appending the next.
 - `replay()` also moves the engine's id and owner counters past those in the command, so a promoted backup
-  does not issue them again.
+  does not issue them again. Create the replayer, and start the gateway, only after the replay: a tag they took
+  earlier can equal one in the journal.

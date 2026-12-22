@@ -101,7 +101,10 @@ public:
         Order order(msg.order_id, msg.price, msg.qty, side, msg.symbol_id);
         order.source = replayer_.source_;
         if (send(order)) {
-            replayer_.symbols_[msg.order_id] = msg.symbol_id;
+            const auto [first, last] = replayer_.symbols_.equal_range(msg.order_id);
+            if (std::none_of(first, last, [&](const auto& e) { return e.second == msg.symbol_id; })) {
+                replayer_.symbols_.emplace(msg.order_id, msg.symbol_id);
+            }
         }
         ++count_;
     }
@@ -114,8 +117,9 @@ public:
     }
 
     void on_delete(const DeleteMessage& msg) override {
-        request(msg.order_id, CommandType::Cancel, 0, 0);
-        replayer_.symbols_.erase(msg.order_id);
+        if (request(msg.order_id, CommandType::Cancel, 0, 0)) {
+            replayer_.symbols_.erase(msg.order_id);  // kept if the delete was refused, so it can be retried
+        }
         ++count_;
     }
 
@@ -141,20 +145,22 @@ private:
         return false;
     }
 
-    void request(std::uint64_t order_id, CommandType type, std::int64_t price, std::uint32_t qty) {
-        const auto it = replayer_.symbols_.find(order_id);
-        if (it == replayer_.symbols_.end()) {
-            return;  // not an order this replayer added
+    // Nothing is sent for an id this replayer did not add. False if the engine refused to queue it.
+    bool request(std::uint64_t order_id, CommandType type, std::int64_t price, std::uint32_t qty) {
+        const auto [first, last] = replayer_.symbols_.equal_range(order_id);
+        bool sent = true;
+        for (auto it = first; it != last; ++it) {
+            Order order;
+            order.command = type;
+            order.order_id = order_id;
+            order.symbol_id = it->second;
+            order.price = price;
+            order.qty = qty;
+            order.source = replayer_.source_;
+            order.quiet = true;  // a replay has nobody waiting for reports
+            sent = send(order) && sent;
         }
-        Order order;
-        order.command = type;
-        order.order_id = order_id;
-        order.symbol_id = it->second;
-        order.price = price;
-        order.qty = qty;
-        order.source = replayer_.source_;
-        order.quiet = true;  // a replay has nobody waiting for reports
-        send(order);
+        return sent;
     }
 
     ItchReplayer& replayer_;

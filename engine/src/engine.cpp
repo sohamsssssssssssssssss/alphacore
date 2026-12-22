@@ -253,9 +253,10 @@ void WorkerThread::handle_request(const Order& request) {
         return;
     }
 #endif
+    // Before the order leaves the book: publishing may release books_lock_, and a snapshot must still see it.
+    publish_report(request, ReportKind::Replaced, taker.price, taker.filled, open);
     side.remove(live->price, live->order_id);
     pool_.release(live);  // match_and_rest takes it back if anything has to rest
-    publish_report(request, ReportKind::Replaced, taker.price, taker.filled, open);
     match_and_rest(book, taker);
     note_emptiness(book, request.symbol_id);
 }

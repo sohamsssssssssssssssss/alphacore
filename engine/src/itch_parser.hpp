@@ -75,7 +75,8 @@ private:
     std::size_t rejected_{0};
     std::uint32_t source_;  // owner of the orders this replayer adds
     // Modify, delete and executed messages name no symbol: order id -> symbol, for the orders added here.
-    std::unordered_map<std::uint64_t, std::uint32_t> symbols_;
+    // More than one symbol only if the feed reused a live id; the request then goes to each.
+    std::unordered_multimap<std::uint64_t, std::uint32_t> symbols_;
 };
 
 }  // namespace itch

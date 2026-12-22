@@ -61,6 +61,9 @@ struct ConnState {
     std::string buffer;
     // ClOrdIDs in use on this connection -> engine order id. A client can only name orders listed here.
     std::unordered_map<std::string, std::uint64_t> names;
+    std::string out;       // replies; [sent, end) is still waiting for the socket
+    std::size_t sent{0};
+    bool want_write{false};
 };
 
 struct OrderMeta {
@@ -321,11 +324,46 @@ void Gateway::run() {
         const auto it = conns.find(fd);
         return it != conns.end() && it->second.session == session ? &it->second : nullptr;
     };
+    // A client this far behind is disconnected, so that it knows it has missed replies.
+    constexpr std::size_t kMaxUnsent = 16u << 20;
+    auto flush = [&](ConnState& conn) {
+        while (conn.sent < conn.out.size()) {
+            // A client that has reset gives EPIPE, not a process-killing SIGPIPE. Linux only, like the gateway.
+            const ssize_t n = ::send(conn.fd, conn.out.data() + conn.sent, conn.out.size() - conn.sent, MSG_NOSIGNAL);
+            if (n > 0) {
+                conn.sent += static_cast<std::size_t>(n);
+                continue;
+            }
+            if (n < 0 && errno == EINTR) {
+                continue;
+            }
+            if (n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK) && conn.out.size() - conn.sent <= kMaxUnsent) {
+                break;
+            }
+            ::shutdown(conn.fd, SHUT_RDWR);  // broken or too far behind; the read side then closes it
+            conn.sent = conn.out.size();
+        }
+        if (conn.sent == conn.out.size()) {
+            conn.out.clear();
+            conn.sent = 0;
+        } else if (conn.sent > conn.out.size() / 2) {
+            conn.out.erase(0, conn.sent);
+            conn.sent = 0;
+        }
+        const bool want_write = !conn.out.empty();
+        if (want_write != conn.want_write) {
+            epoll_event change{};
+            change.events = want_write ? EPOLLIN | EPOLLOUT : EPOLLIN;
+            change.data.fd = conn.fd;
+            (void)epoll_ctl(epoll_fd, EPOLL_CTL_MOD, conn.fd, &change);
+            conn.want_write = want_write;
+        }
+    };
     // Nothing is sent once the submitting connection has gone, even if its descriptor was reused.
     auto send_to = [&](int fd, std::uint64_t session, const std::string& msg) {
-        if (find_conn(fd, session) != nullptr) {
-            // A client that has reset gives EPIPE, not a process-killing SIGPIPE. Linux only, like the gateway.
-            (void)::send(fd, msg.data(), msg.size(), MSG_NOSIGNAL);
+        if (ConnState* conn = find_conn(fd, session)) {
+            conn->out += msg;
+            flush(*conn);
         }
     };
     auto close_order = [&](std::uint64_t oid) {
@@ -518,7 +556,7 @@ void Gateway::run() {
                         ::close(cfd);
                         continue;
                     }
-                    conns[cfd] = ConnState{cfd, next_session++, "", {}};
+                    conns[cfd] = ConnState{cfd, next_session++, "", {}, "", 0, false};
                 }
                 continue;
             }
@@ -526,6 +564,10 @@ void Gateway::run() {
             auto cit = conns.find(fd);
             if (cit == conns.end()) {
                 continue;
+            }
+
+            if (events[static_cast<std::size_t>(i)].events & EPOLLOUT) {
+                flush(cit->second);
             }
 
             bool close_conn = false;
