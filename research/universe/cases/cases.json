@@ -1,0 +1,1955 @@
+[
+ {
+  "id": "L1-JSWENERGY-2017-06-30",
+  "list": 1,
+  "symbol": "JSWENERGY",
+  "list_symbols": [
+   "JSWENERGY"
+  ],
+  "company": "JSW Energy Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2017-06-30",
+  "purpose": "Annual General Meeting/ Dividend - Re 0.0 Per Share",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L1-JSWENERGY-2017-06-30",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 2,
+     "quote": "Recommended payment of dividend of ₹0.50 per Equity Share of ₹10 each (5%)"
+    },
+    "dividend_type": {
+     "value": "unstated",
+     "src": 1,
+     "page": 2,
+     "quote": "Recommended payment of dividend of ₹0.50 per Equity Share of ₹10 each (5%)"
+    },
+    "dividend_per_share": {
+     "value": 0.5,
+     "src": 1,
+     "page": 2,
+     "quote": "Recommended payment of dividend of ₹0.50 per Equity Share of ₹10 each (5%)"
+    },
+    "dividend_percent": {
+     "value": 5,
+     "src": 1,
+     "page": 2,
+     "quote": "Recommended payment of dividend of ₹0.50 per Equity Share of ₹10 each (5%)"
+    },
+    "face_value": {
+     "value": 10,
+     "src": 1,
+     "page": 2,
+     "quote": "Recommended payment of dividend of ₹0.50 per Equity Share of ₹10 each (5%)"
+    },
+    "ex_date": {
+     "value": "2017-06-30",
+     "src": 2,
+     "page": 1,
+     "quote": "\"JSWENERGY\",\"JSW Energy Limited\",\"EQ\",\" Annual General Meeting/ Dividend - Re 0.0 Per Share\",\"10\",\"30-Jun-2017\""
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/JSWENERGY_29042017191740.zip",
+     "sha256": "1a5d0fa85fa16b6b7306ce9af9305e2f623d4f11b2df02e2d56d078f597dae62",
+     "retrieved_utc": "2026-12-22T22:25:52Z",
+     "title": "JSW Energy outcome of board meeting 29 Apr 2017 (zip: JSWENERGY.pdf)"
+    },
+    {
+     "n": 2,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true",
+     "sha256": "743baa52b4d2d0ac5353e989e3ddbbe4c4cd4dad99b0b4500d540b7cd3af651a",
+     "retrieved_utc": "2026-12-21T17:36:08+00:00",
+     "title": "NSE corporate actions 2017"
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate announcements API for the symbol around the ex-date",
+    "NSE corporate actions export nse-YYYY.csv"
+   ],
+   "rules_gap": "",
+   "notes": "No record date: book closure 4 to 13 July 2017. NSE row prints Re 0.0; the company filing states Rs 0.50. AGM outcome of 13 July 2017 not separately checked for approval."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L1-LAKSHVILAS-2014-07-25",
+  "list": 1,
+  "symbol": "LAKSHVILAS",
+  "list_symbols": [
+   "LAKSHVILAS"
+  ],
+  "company": "Lakshmi Vilas Bank Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2014-07-25",
+  "purpose": "Dividend Re1/- Per Share + Rights Issue 5:6",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "dividend_share_basis"
+  ],
+  "finder": {
+   "id": "L1-LAKSHVILAS-2014-07-25",
+   "fields": {
+    "event_type": {
+     "value": "dividend+rights",
+     "src": 1,
+     "page": 1,
+     "quote": "has fixed Record Date as July 28, 2014 for the purpose of dividend and Rights Issue"
+    },
+    "dividend_type": {
+     "value": "unstated",
+     "src": 1,
+     "page": 1,
+     "quote": "recommend dividend @ 10% (Rs. 1.00/- per share) for the year 2013-2014"
+    },
+    "dividend_per_share": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "recommend dividend @ 10% (Rs. 1.00/- per share) for the year 2013-2014"
+    },
+    "dividend_percent": {
+     "value": 10,
+     "src": 1,
+     "page": 1,
+     "quote": "recommend dividend @ 10% (Rs. 1.00/- per share) for the year 2013-2014"
+    },
+    "rights_new": {
+     "value": 5,
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 5 Equity shares for every 6 Equity shares."
+    },
+    "rights_held": {
+     "value": 6,
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 5 Equity shares for every 6 Equity shares."
+    },
+    "rights_issue_price": {
+     "value": 50,
+     "src": 1,
+     "page": 1,
+     "quote": "approved the Rights Issue of equity shares at Rs.50/- per Rights Equity share (including premium of Rs.40/- per right equity share)"
+    },
+    "rights_premium": {
+     "value": 40,
+     "src": 1,
+     "page": 1,
+     "quote": "approved the Rights Issue of equity shares at Rs.50/- per Rights Equity share (including premium of Rs.40/- per right equity share)"
+    },
+    "face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 36,
+     "quote": "Face Value per Equity Share ` 10"
+    },
+    "record_date": {
+     "value": "2014-07-28",
+     "src": 1,
+     "page": 1,
+     "quote": "has fixed Record Date as July 28, 2014 for the purpose of dividend and Rights Issue"
+    },
+    "ex_date": {
+     "value": "2014-07-25",
+     "src": 3,
+     "page": 1,
+     "quote": "\"LAKSHVILAS\",\"Lakshmi Vilas Bank Limited\",\"EQ\",\"Dividend Re1/- Per Share + Rights Issue 5:6\",\"10\",\"25-Jul-2014\""
+    },
+    "dividend_share_basis": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=LAKSHVILAS&from_date=01-04-2014&to_date=30-09-2014",
+     "sha256": "d88b3a2a3b37918bc3cefd779c6367c9f6d43de84be435f13d30f47705eb4a7e",
+     "retrieved_utc": "2026-12-22T22:28:21Z",
+     "title": "NSE corporate announcements LAKSHVILAS Apr-Sep 2014"
+    },
+    {
+     "n": 2,
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1407492759261.pdf",
+     "sha256": "ffd16c89838aca4517e8c49ba37293a4a058d64cb28426d6f1b5c16ba770bf2c",
+     "retrieved_utc": "2026-12-22T22:29:39Z",
+     "title": "LVB letter of offer, rights issue 2014 (SEBI)"
+    },
+    {
+     "n": 3,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2014&to_date=31-12-2014&csv=true",
+     "sha256": "92e5a24f2f800d312b0bbb212fc10d7b8a8bf58ae45b8e2ade5d0abf7717d413",
+     "retrieved_utc": "2026-12-21T17:36:02+00:00",
+     "title": "NSE corporate actions 2014"
+    }
+   ],
+   "missing": [
+    "dividend_share_basis"
+   ],
+   "searched": [
+    "NSE announcements API",
+    "SEBI letter of offer 1407492759261.pdf: searched for dividend near record date / rights shares / 2013-14 and pari passu",
+    "NSE corporate actions export 2014"
+   ],
+   "rules_gap": "",
+   "notes": "Basis: no sentence says whether the FY2013-14 Re 1 is paid on rights shares. LOF p170 says only \"shall rank pari passu, in all respects including dividend, with our existing Equity Shares\". Record date for dividend and rights was the same (28-Jul-2014)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L1-SINTEX-2016-08-08",
+  "list": 1,
+  "symbol": "SINTEX",
+  "list_symbols": [
+   "SINTEX"
+  ],
+  "company": "Sintex Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "ex_date": "2016-08-08",
+  "purpose": "Dividend - Re 0.70/- Per Share/ Right 26:151",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "dividend_share_basis"
+  ],
+  "finder": {
+   "id": "L1-SINTEX-2016-08-08",
+   "fields": {
+    "event_type": {
+     "value": "dividend+rights",
+     "src": 1,
+     "page": 1,
+     "quote": "the Company has fixed the record date as below"
+    },
+    "dividend_type": {
+     "value": "unstated",
+     "src": 2,
+     "page": 1,
+     "quote": "recommended a dividend @ 70% i.e. Rs. 0.70 per equity share of Re. 1/- each"
+    },
+    "dividend_per_share": {
+     "value": 0.7,
+     "src": 2,
+     "page": 1,
+     "quote": "recommended a dividend @ 70% i.e. Rs. 0.70 per equity share of Re. 1/- each"
+    },
+    "dividend_percent": {
+     "value": 70,
+     "src": 2,
+     "page": 1,
+     "quote": "recommended a dividend @ 70% i.e. Rs. 0.70 per equity share of Re. 1/- each"
+    },
+    "face_value": {
+     "value": 1,
+     "src": 2,
+     "page": 1,
+     "quote": "recommended a dividend @ 70% i.e. Rs. 0.70 per equity share of Re. 1/- each"
+    },
+    "rights_new": {
+     "value": 26,
+     "src": 1,
+     "page": 2,
+     "quote": "26 Rights Equity Shares for every 151 equity shares held by the shareholders"
+    },
+    "rights_held": {
+     "value": 151,
+     "src": 1,
+     "page": 2,
+     "quote": "26 Rights Equity Shares for every 151 equity shares held by the shareholders"
+    },
+    "rights_issue_price": {
+     "value": 65,
+     "src": 1,
+     "page": 1,
+     "quote": "at a price of ₹ 65/- per equity share (including a premium of ₹ 64/- per equity share)"
+    },
+    "rights_premium": {
+     "value": 64,
+     "src": 1,
+     "page": 1,
+     "quote": "at a price of ₹ 65/- per equity share (including a premium of ₹ 64/- per equity share)"
+    },
+    "record_date": {
+     "value": "2016-08-09",
+     "src": 1,
+     "page": 2,
+     "quote": "Record Date 9th August, 2016"
+    },
+    "ex_date": {
+     "value": "2016-08-08",
+     "src": 3,
+     "page": 1,
+     "quote": "\"SINTEX\",\"Sintex Industries Limited\",\"EQ\",\" Dividend - Re 0.70/- Per Share/ Right 26:151\",\"1\",\"08-Aug-2016\""
+    },
+    "dividend_share_basis": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/SINTEX01_28072016151539_300.zip",
+     "sha256": "a938934ca39218b328cd88a2ef50ed0cdc911dc67ca499ba16e0e25d6827dc61",
+     "retrieved_utc": "2026-12-22T22:28:52Z",
+     "title": "Sintex record date intimation, 28 Jul 2016 (zip: SINTEX01.pdf, scanned)"
+    },
+    {
+     "n": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/SINTEX_dividend1_30052016142940.zip",
+     "sha256": "ce034f668451a1d37fe71c84899d84b3d1b8766d6d0deb73dbd3351ea126e1cb",
+     "retrieved_utc": "2026-12-22T22:28:45Z",
+     "title": "Sintex board outcome recommending dividend, 30 May 2016 (zip, scanned)"
+    },
+    {
+     "n": 3,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+     "sha256": "afa0dda743f2f141722e7d9535cd33bc09f100c57f0307d5e52f1ddd4b58450b",
+     "retrieved_utc": "2026-12-21T17:36:06+00:00",
+     "title": "NSE corporate actions 2016"
+    }
+   ],
+   "missing": [
+    "dividend_share_basis"
+   ],
+   "searched": [
+    "NSE announcements API May-Sep 2016",
+    "Sintex annual report/AGM notice 2015-16 (company site): no sentence linking rights shares and dividend",
+    "SEBI site search for the Sintex letter of offer: not found",
+    "NSE corporate actions export 2016"
+   ],
+   "rules_gap": "",
+   "notes": "Basis: record date 9-Aug-2016 served both; rights shares were allotted later (announced 26-Sep-2016). No sentence found saying whether the Rs 0.70 is paid on rights shares."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L1-MOIL-2022-02-17",
+  "list": 1,
+  "symbol": "MOIL",
+  "list_symbols": [
+   "MOIL"
+  ],
+  "company": "MOIL Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-02-17",
+  "purpose": "Interim Divdend",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L1-MOIL-2022-02-17",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 1,
+     "quote": "Declared interim dividend Rs. 3 per equity share of face value Rs.10"
+    },
+    "dividend_type": {
+     "value": "interim",
+     "src": 1,
+     "page": 1,
+     "quote": "Declared interim dividend Rs. 3 per equity share of face value Rs.10"
+    },
+    "dividend_per_share": {
+     "value": 3,
+     "src": 1,
+     "page": 1,
+     "quote": "Declared interim dividend Rs. 3 per equity share of face value Rs.10"
+    },
+    "face_value": {
+     "value": 10,
+     "src": 1,
+     "page": 1,
+     "quote": "Declared interim dividend Rs. 3 per equity share of face value Rs.10"
+    },
+    "record_date": {
+     "value": "2022-02-26",
+     "src": 2,
+     "page": 1,
+     "quote": "Pl ease note the correct record date is 26.02.2022."
+    },
+    "ex_date": {
+     "value": "2022-02-24",
+     "src": 3,
+     "page": 1,
+     "quote": "\"MOIL\",\"MOIL Limited\",\"EQ\",\"Interim Dividend - Rs 3 Per Share\",\"10\",\"24-Feb-2022\""
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/MOIL_11022022150819_RESULTS_Q3.pdf",
+     "sha256": "05e588cceacbd508b78b947dd07c909ac490cd70ac84369d6c5df251292b6ac6",
+     "retrieved_utc": "2026-12-22T22:25:59Z",
+     "title": "MOIL results and interim dividend, 11 Feb 2022"
+    },
+    {
+     "n": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/MOIL_03022022224600_Record_date_03022022.pdf",
+     "sha256": "17f8c39cd9de57d0c66e1519b74fb82fa84eb504ed8cfbade7eb2615f549716f",
+     "retrieved_utc": "2026-12-22T22:26:05Z",
+     "title": "MOIL revised record date, 3 Feb 2022"
+    },
+    {
+     "n": 3,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true",
+     "sha256": "707e3e37a1089da0c28c55c234622e76c93abcf0b272b71c3e85beda9e231895",
+     "retrieved_utc": "2026-12-21T17:36:18+00:00",
+     "title": "NSE corporate actions 2022"
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate announcements API for the symbol around the ex-date",
+    "NSE corporate actions export nse-YYYY.csv"
+   ],
+   "rules_gap": "The 17-Feb-2022 row (record date 19-Feb-2022) carries a record date the company withdrew on 3-Feb-2022 (\"inadvertently intimated the 19.02.2022\"). NSE also lists a second row, ex 24-Feb-2022 / record 26-Feb-2022, Rs 3, for the same interim dividend. One dividend, two export rows.",
+   "notes": "ex_date given is the row matching the corrected record date, not the 17-Feb row."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L1-VEDL-2022-03-09",
+  "list": 1,
+  "symbol": "VEDL",
+  "list_symbols": [
+   "SESAGOA",
+   "VEDL"
+  ],
+  "company": "Vedanta Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-03-09",
+  "purpose": "Interim Dividend",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L1-VEDL-2022-03-09",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 1,
+     "quote": "Third Interim Dividend of ₹ 13 per equity share i.e. 1300% on face value of Re. 1/- per share"
+    },
+    "dividend_type": {
+     "value": "interim",
+     "src": 1,
+     "page": 1,
+     "quote": "Third Interim Dividend of ₹ 13 per equity share i.e. 1300% on face value of Re. 1/- per share"
+    },
+    "dividend_per_share": {
+     "value": 13,
+     "src": 1,
+     "page": 1,
+     "quote": "Third Interim Dividend of ₹ 13 per equity share i.e. 1300% on face value of Re. 1/- per share"
+    },
+    "dividend_percent": {
+     "value": 1300,
+     "src": 1,
+     "page": 1,
+     "quote": "Third Interim Dividend of ₹ 13 per equity share i.e. 1300% on face value of Re. 1/- per share"
+    },
+    "face_value": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "Third Interim Dividend of ₹ 13 per equity share i.e. 1300% on face value of Re. 1/- per share"
+    },
+    "record_date": {
+     "value": "2022-03-10",
+     "src": 1,
+     "page": 1,
+     "quote": "The record date for the purpose of payment of dividend is Thursday, March 10, 2022"
+    },
+    "ex_date": {
+     "value": "2022-03-09",
+     "src": 2,
+     "page": 1,
+     "quote": "\"VEDL\",\"Vedanta Limited\",\"EQ\",\"Interim Dividend\",\"1\",\"09-Mar-2022\""
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/VEDL_02032022161728_VEDLIntimationOfDeclarationOfDividedn2March2022.pdf",
+     "sha256": "911f4ae5eeef6d87b02f1eb44881fbefe479dcabc39cd6fa04ea47da08bc5c54",
+     "retrieved_utc": "2026-12-22T22:26:12Z",
+     "title": "Vedanta declaration of third interim dividend, 2 Mar 2022"
+    },
+    {
+     "n": 2,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true",
+     "sha256": "707e3e37a1089da0c28c55c234622e76c93abcf0b272b71c3e85beda9e231895",
+     "retrieved_utc": "2026-12-21T17:36:18+00:00",
+     "title": "NSE corporate actions 2022"
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate announcements API for the symbol around the ex-date",
+    "NSE corporate actions export nse-YYYY.csv"
+   ],
+   "rules_gap": "",
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L1-VIPIND-2022-03-08",
+  "list": 1,
+  "symbol": "VIPIND",
+  "list_symbols": [
+   "VIPIND"
+  ],
+  "company": "VIP Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-03-08",
+  "purpose": "Interim Dividend",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L1-VIPIND-2022-03-08",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 1,
+     "quote": "declared an Interim Dividend of  Rs. 2.50/- (Rupees Two and Fifty Paise) per equity share of face value of Rs. 2/- each"
+    },
+    "dividend_type": {
+     "value": "interim",
+     "src": 1,
+     "page": 1,
+     "quote": "declared an Interim Dividend of  Rs. 2.50/- (Rupees Two and Fifty Paise) per equity share of face value of Rs. 2/- each"
+    },
+    "dividend_per_share": {
+     "value": 2.5,
+     "src": 1,
+     "page": 1,
+     "quote": "declared an Interim Dividend of  Rs. 2.50/- (Rupees Two and Fifty Paise) per equity share of face value of Rs. 2/- each"
+    },
+    "face_value": {
+     "value": 2,
+     "src": 1,
+     "page": 1,
+     "quote": "declared an Interim Dividend of  Rs. 2.50/- (Rupees Two and Fifty Paise) per equity share of face value of Rs. 2/- each"
+    },
+    "record_date": {
+     "value": "2022-03-09",
+     "src": 1,
+     "page": 1,
+     "quote": "the Board has fixed Wednesday, 9th March, 2022 as the \"record date\""
+    },
+    "ex_date": {
+     "value": "2022-03-08",
+     "src": 2,
+     "page": 1,
+     "quote": "\"VIPIND\",\"VIP Industries Limited\",\"EQ\",\"Interim Dividend\",\"2\",\"08-Mar-2022\""
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/VIPIND_01032022173523_Outcome_1.pdf",
+     "sha256": "8c59089baeaa56533c53288e1b6097f511ecfdaaadd62294ee39e76f4d3b958e",
+     "retrieved_utc": "2026-12-22T22:26:23Z",
+     "title": "VIP Industries declaration of interim dividend, 1 Mar 2022"
+    },
+    {
+     "n": 2,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true",
+     "sha256": "707e3e37a1089da0c28c55c234622e76c93abcf0b272b71c3e85beda9e231895",
+     "retrieved_utc": "2026-12-21T17:36:18+00:00",
+     "title": "NSE corporate actions 2022"
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate announcements API for the symbol around the ex-date",
+    "NSE corporate actions export nse-YYYY.csv"
+   ],
+   "rules_gap": "",
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L1-GRINFRA-2022-11-17",
+  "list": 1,
+  "symbol": "GRINFRA",
+  "list_symbols": [
+   "GRINFRA"
+  ],
+  "company": "G R Infraprojects Limited",
+  "on_lists": [
+   "Mar2022"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-11-17",
+  "purpose": "Interim Dividend",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L1-GRINFRA-2022-11-17",
+   "fields": {
+    "event_type": {
+     "value": "none_declared",
+     "src": 1,
+     "page": 1,
+     "quote": "the Company has deferred the proposal of declaration of Interim dividend."
+    },
+    "record_date": {
+     "value": "2022-11-18",
+     "src": 2,
+     "page": 1,
+     "quote": "is being fixed as Friday, 18th November 2022."
+    },
+    "ex_date": {
+     "value": "2022-11-17",
+     "src": 3,
+     "page": 1,
+     "quote": "\"GRINFRA\",\"G R Infraprojects Limited\",\"EQ\",\"Interim Dividend\",\"5\",\"17-Nov-2022\""
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/GRINFRA_10112022181433_Updateondividend.2.pdf",
+     "sha256": "b69168ed11673c184090f90dd373e6c2e329190be40410f78fcb29e4ce68f261",
+     "retrieved_utc": "2026-12-22T22:26:47Z",
+     "title": "GR Infraprojects update on proposed interim dividend, 10 Nov 2022"
+    },
+    {
+     "n": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/GRINFRA_01112022192015_IntimationofBoardMeeting.pdf",
+     "sha256": "37e9fd521cfd0efa3b3f8f6bf9244bc8b5d6ff7fd90fb77314df556dcf2e96b7",
+     "retrieved_utc": "2026-12-22T22:26:54Z",
+     "title": "GR Infraprojects board meeting intimation with record date, 1 Nov 2022"
+    },
+    {
+     "n": 3,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true",
+     "sha256": "707e3e37a1089da0c28c55c234622e76c93abcf0b272b71c3e85beda9e231895",
+     "retrieved_utc": "2026-12-21T17:36:18+00:00",
+     "title": "NSE corporate actions 2022"
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate announcements API for the symbol around the ex-date",
+    "NSE corporate actions export nse-YYYY.csv",
+    "NSE announcements 10-11-2022 to 28-02-2023: no later dividend declaration listed; outcomes of 30 Nov 2022 and 13 Feb 2023 show no dividend text"
+   ],
+   "rules_gap": "The NSE export has an \"Interim Dividend\" row (ex 17-Nov-2022, record 18-Nov-2022) but the board deferred the declaration on 10-Nov-2022; no dividend was declared for that record date in the filings searched.",
+   "notes": "The record date was fixed only \"for the said dividend, if declared\". NSE announcement text of 10 Nov reads \"declared Dividend of Rs. 0 per equity share\"; the attachment says deferred."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L1-NFL-2017-09-19",
+  "list": 1,
+  "symbol": "NFL",
+  "list_symbols": [
+   "NFL"
+  ],
+  "company": "National Fertilizers Limited",
+  "on_lists": [
+   "Feb2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2017-09-19",
+  "purpose": "Annual General Meeting- Re 0.85 Per Share (Purpose Revised)",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L1-NFL-2017-09-19",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 1,
+     "quote": "recommended a dividend of 8.50% on its paid up equity capital"
+    },
+    "dividend_type": {
+     "value": "final",
+     "src": 2,
+     "page": 1,
+     "quote": "recommended Final Dividend of Rs. 0.85 per equity share."
+    },
+    "dividend_per_share": {
+     "value": 0.85,
+     "src": 1,
+     "page": 1,
+     "quote": "₹0.85 per equity share of ₹10 each."
+    },
+    "dividend_percent": {
+     "value": 8.5,
+     "src": 1,
+     "page": 1,
+     "quote": "recommended a dividend of 8.50% on its paid up equity capital"
+    },
+    "face_value": {
+     "value": 10,
+     "src": 1,
+     "page": 1,
+     "quote": "₹0.85 per equity share of ₹10 each."
+    },
+    "ex_date": {
+     "value": "2017-09-19",
+     "src": 3,
+     "page": 1,
+     "quote": "\"NFL\",\"National Fertilizers Limited\",\"EQ\",\" Annual General Meeting- Re 0.85 Per Share (Purpose Revised)\",\"10\",\"19-Sep-2017\""
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/NSEIntimation_05092017140735_532.zip",
+     "sha256": "5decb992e8e29f28119886a9b90eb1ba0885e188c75004a76ae1ee1e315e5fc9",
+     "retrieved_utc": "2026-12-22T22:27:01Z",
+     "title": "NFL board recommendation of dividend FY2016-17, 5 Sep 2017 (zip: NSEIntimation.pdf, scanned)"
+    },
+    {
+     "n": 2,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=NFL&from_date=01-05-2017&to_date=30-09-2017",
+     "sha256": "150ebfad1beee3b833b157e105791c495459ad8ab8ecab50812ec94241d1dad2",
+     "retrieved_utc": "2026-12-22T22:25:40Z",
+     "title": "NSE corporate announcements NFL May-Sep 2017"
+    },
+    {
+     "n": 3,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true",
+     "sha256": "743baa52b4d2d0ac5353e989e3ddbbe4c4cd4dad99b0b4500d540b7cd3af651a",
+     "retrieved_utc": "2026-12-21T17:36:08+00:00",
+     "title": "NSE corporate actions 2017"
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate announcements API for the symbol around the ex-date",
+    "NSE corporate actions export nse-YYYY.csv"
+   ],
+   "rules_gap": "",
+   "notes": "No record date: book closure 21 to 27 Sep 2017. The AGM notice was revised on 5 Sep 2017 to add the dividend recommended that day (hence \"Purpose Revised\")."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-GUJNRECOKE",
+  "list": 2,
+  "symbol": "GUJNRECOKE",
+  "list_symbols": [
+   "GUJNRECOKE"
+  ],
+  "company": "Gujarat NRE Coke Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-GUJNRECOKE",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 1,
+     "quote": "Company Compulsorily Delisted Due to Liquidation"
+    },
+    "announced_date": {
+     "value": "2018-11-01",
+     "src": 2,
+     "page": 1,
+     "quote": "the Exchange on November 01, 2018 has issued public notice in the newspaper for proposed delisting of equity shares"
+    },
+    "suspended_date": {
+     "value": "2018-02-12",
+     "src": 3,
+     "page": 1,
+     "quote": "is suspended with effect from February 12, 2018"
+    },
+    "effective_date": {
+     "value": "2021-09-24",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the company w.e.f September 24, 2021"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "The onus of giving exit to the public shareholders and providing information to the Stock Exchanges for fair valuation is on the promoters"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "it has been decided to delist (withdraw the admission to dealings in) the equity shares of the company w.e.f September 24, 2021"
+    },
+    "last_trade_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/GUJNRECOKE_27092021193237_Final_Public_Notice_English.pdf",
+     "sha256": "4a49ba4141fd8c8f57213dc666404b48c2a950d867553575121b12ada6d1d845",
+     "retrieved_utc": "2026-12-22T22:34:20Z",
+     "title": "GUJNRECOKE_27092021193237_Final_Public_Notice_English.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJNRECOKE&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "e9d645485121c62c0cf2f123ae37d3da36203aba1d4ac863f1c34175d903ed1b",
+     "retrieved_utc": "2026-12-22T22:26:03Z",
+     "title": "corporate-announcements?index=equities&symbol=GUJNRECOKE&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Gujarat_NRE_Coke.pdf",
+     "sha256": "266943c018ddacb5b81ad51107493dfb397ad48c6c3cee25d0ca892696fe63a9",
+     "retrieved_utc": "2026-12-22T22:34:53Z",
+     "title": "Gujarat_NRE_Coke.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE announcements API for GUJNRECOKE; NSE delisting committee order (inline-files/Gujarat_NRE_Coke.pdf); no document states a last trading date"
+   ],
+   "notes": "NCLT Kolkata liquidation order dated 2018-01-11. DVR shares (GUJNREDVR) delisted in the same notice. Public notice is a scanned image; quotes transcribed from it."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-GUJRATGAS",
+  "list": 2,
+  "symbol": "GUJRATGAS",
+  "list_symbols": [
+   "GUJRATGAS"
+  ],
+  "company": "Gujarat Gas Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-GUJRATGAS",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Scheme of Amalgamation with GSPC Distribution Netwo"
+    },
+    "suspended_date": {
+     "value": "2015-05-27",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. May 27, 2015"
+    },
+    "last_trade_date": {
+     "value": "2015-05-26",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on May 26, 2015"
+    },
+    "announced_date": {
+     "value": "2014-02-24",
+     "src": 1,
+     "page": 1,
+     "quote": "at its meeting held on February 24, 2014 have granted its in-principle approval to the proposed consolidation by way of amalgamation"
+    },
+    "effective_date": {
+     "value": "2015-05-14",
+     "src": 2,
+     "page": 20,
+     "quote": "The Scheme of Amalgamation became effective on 1 4th May, 201 5"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 25,
+     "quote": "1 (one) equity share of Rs.1 0/- each, credited as fully-paid up of GGL, for every 1 (one) equity share of Rs. 2/- each held by equity shareholders of the GGCL"
+    },
+    "swap_new_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 25,
+     "quote": "1 (one) equity share of Rs.1 0/- each, credited as fully-paid up of GGL, for every 1 (one) equity share of Rs. 2/- each held by equity shareholders of the GGCL"
+    },
+    "swap_old_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 25,
+     "quote": "1 (one) equity share of Rs.1 0/- each, credited as fully-paid up of GGL, for every 1 (one) equity share of Rs. 2/- each held by equity shareholders of the GGCL"
+    },
+    "acquirer": {
+     "value": "GUJGASLTD",
+     "src": 2,
+     "page": 25,
+     "quote": "the company's name has been changed from GSPC Distribution Networks Limited to Gujarat Gas Limited"
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 25,
+     "quote": "1 (one) equity share of Rs.1 0/- each, credited as fully-paid up of GGL, for every 1 (one) equity share of Rs. 2/- each held by equity shareholders of the GGCL"
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 25,
+     "quote": "1 (one) equity share of Rs.1 0/- each, credited as fully-paid up of GGL, for every 1 (one) equity share of Rs. 2/- each held by equity shareholders of the GGCL"
+    },
+    "record_date": {
+     "value": "2015-05-28",
+     "src": 2,
+     "page": 21,
+     "quote": "Record Date being 28th May 201 5"
+    },
+    "shares_available_date": {
+     "value": "2015-09-15",
+     "src": 2,
+     "page": 21,
+     "quote": "listed and traded on BSE Limited (BSE), National Stock Exchange of India Limited (NSE), Ahmedabad Stock Exchange Limited (ASE) and Vadodara Stock Exchange (VSE) with effect from 1 5th September, 201 5"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. May 27, 2015"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJRATGAS&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "9f82e2d48e02a3afd17541a5b6c419de1cd8755a0a9a89b3d1f7694c9f2485b8",
+     "retrieved_utc": "2026-12-22T22:26:09Z",
+     "title": "corporate-announcements?index=equities&symbol=GUJRATGAS&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.bseindia.com/bseplus/annualreport/539336/5393360315.pdf",
+     "sha256": "aaa14236656e66ff0a9b92437b29917c96b8ca8be77016c8f71cf0b8941fff91",
+     "retrieved_utc": "2026-12-22T22:36:10Z",
+     "title": "5393360315.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for GUJRATGAS, GUJGASLTD; Gujarat Gas Limited annual report on BSE"
+   ],
+   "notes": "New GGL shares were credited to demat accounts on 2015-06-25 but listed for trading only on 2015-09-15. GGL symbol GUJGASLTD is not stated in the quoted text; the quote supports the company name."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-GVKPIL",
+  "list": 2,
+  "symbol": "GVKPIL",
+  "list_symbols": [
+   "GVKPIL"
+  ],
+  "company": "GVK Power & Infrastructure Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-GVKPIL",
+   "fields": {
+    "event_type": {
+     "value": "no_cessation",
+     "src": 1,
+     "page": 1,
+     "quote": "GVKPIL,GVK Power & Infrastructure Limited,BE"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "GVKPIL,GVK Power & Infrastructure Limited,BE"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
+     "retrieved_utc": "2026-12-22T22:47:07Z",
+     "title": "EQUITY_L.csv",
+     "n": 1
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for GVKPIL (no equity suspension or delisting notice for 2013-04-01 to 2023-03-31)",
+    "NSE EQUITY_L.csv (current list)",
+    "not in NSE delisted-companies file for the window"
+   ],
+   "notes": "no_cessation rests on current NSE listing plus absence of any suspension/delisting notice; no document affirmatively states continuous trading. Month-start gaps were not used as evidence. CIRP announcements on NSE are dated 2024."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-HDIL",
+  "list": 2,
+  "symbol": "HDIL",
+  "list_symbols": [
+   "HDIL"
+  ],
+  "company": "Housing Development and Infrastructure Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-HDIL",
+   "fields": {
+    "event_type": {
+     "value": "no_cessation",
+     "src": 1,
+     "page": 1,
+     "quote": "HDIL,Housing Development and Infrastructure Limited,BZ"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "HDIL,Housing Development and Infrastructure Limited,BZ"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
+     "retrieved_utc": "2026-12-22T22:47:07Z",
+     "title": "EQUITY_L.csv",
+     "n": 1
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for HDIL (no equity suspension or delisting notice for 2013-04-01 to 2023-03-31)",
+    "NSE EQUITY_L.csv (current list)",
+    "not in NSE delisted-companies file for the window"
+   ],
+   "notes": "no_cessation rests on current NSE listing plus absence of any suspension/delisting notice; no document affirmatively states continuous trading. Month-start gaps were not used as evidence. NSE circular CML75688 (2026) restricts HDIL trading from 2026, after the window."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-HEXAWARE",
+  "list": 2,
+  "symbol": "HEXAWARE",
+  "list_symbols": [
+   "HEXAWARE"
+  ],
+  "company": "Hexaware Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "announced_date"
+  ],
+  "finder": {
+   "id": "L2-HEXAWARE",
+   "fields": {
+    "event_type": {
+     "value": "voluntary_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "the admission to dealings in the security, shall be withdrawn"
+    },
+    "suspended_date": {
+     "value": "2020-11-02",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended w.e.f. November 02, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-10-30",
+     "src": 2,
+     "page": 1,
+     "quote": "closing hours of trading on October 30, 2020"
+    },
+    "announced_date": {
+     "value": null
+    },
+    "effective_date": {
+     "value": "2020-11-09",
+     "src": 1,
+     "page": 1,
+     "quote": "shall be withdrawn (delisted) from NSE with effect from November 9, 2020"
+    },
+    "holder_outcome": {
+     "value": "cash",
+     "src": 3,
+     "page": 2,
+     "quote": "the Discovered Price is Rs. 475 per Equity Share. The Acquirer and Promoter have accepted the Discovered Price of Rs. 475 per Equity Share as the final price for the Delisting Offer"
+    },
+    "cash_per_share": {
+     "value": 475,
+     "src": 3,
+     "page": 2,
+     "quote": "accepted the Discovered Price of Rs. 475 per Equity Share as the final price"
+    },
+    "acquirer": {
+     "value": "HT Global Holdings B.V.",
+     "src": 3,
+     "page": 2,
+     "quote": "HT Global Holdings B.V. (“Acquirer”)"
+    },
+    "cash_available_date": {
+     "value": "2020-09-30",
+     "src": 3,
+     "page": 2,
+     "quote": "The last date for payment of consideration to all the Public Shareholders (in respect of whom no regulatory approvals are required) and whose Bids have been accepted will be Wednesday, September 30, 2020."
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "shall be withdrawn (delisted) from NSE with effect from November 9, 2020"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_19102020223622_Intimation.pdf",
+     "sha256": "385210daa0f482cf10dcbd66aa62b257fff4a0c4f02920c59f09be7cd220917a",
+     "retrieved_utc": "2026-12-22T22:47:35Z",
+     "title": "HEXAWARE_19102020223622_Intimation.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=HEXAWARE&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "7a11d7101fae216cba155424ec0f6c0fbc1fc18c5a4d5cbfd6efa08253b514de",
+     "retrieved_utc": "2026-12-22T22:26:27Z",
+     "title": "corporate-announcements?index=equities&symbol=HEXAWARE&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_23092020091131_SubmissionofNewsPaperClippingsmadebyHTGlobal.pdf",
+     "sha256": "b3f8a5b28e334c7db8f3c67c7e1f0212c60d699605ff24d82755c9cbbc2a54ec",
+     "retrieved_utc": "2026-12-22T22:48:31Z",
+     "title": "HEXAWARE_23092020091131_SubmissionofNewsPaperClippingsmadebyHTGlobal.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "announced_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for HEXAWARE",
+    "post-offer public announcement clipping dated 2020-09-22 (scanned; quotes transcribed)"
+   ],
+   "notes": "cash_available_date applies only to shares tendered in the reverse book build. Holders who did not tender could sell to the acquirer at Rs 475 for one year after delisting (exit window, Regulation 21)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-INGVYSYABK",
+  "list": 2,
+  "symbol": "INGVYSYABK",
+  "list_symbols": [
+   "INGVYSYABK"
+  ],
+  "company": "ING Vysya Bank Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-INGVYSYABK",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Scheme of Amalgamation with Kotak Mahindra Bank Lim"
+    },
+    "suspended_date": {
+     "value": "2015-04-16",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. April 16, 2015"
+    },
+    "last_trade_date": {
+     "value": "2015-04-15",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on April 15, 2015"
+    },
+    "announced_date": {
+     "value": "2014-11-20",
+     "src": 1,
+     "page": 1,
+     "quote": "at its meeting held on November 20, 2014 has considered and granted its approval for the amalgamation of ING Vysya Bank with Kotak Mahindra Bank"
+    },
+    "effective_date": {
+     "value": "2015-04-01",
+     "src": 1,
+     "page": 1,
+     "quote": "The scheme of amalgamation shall come into effect from April 01, 2015."
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "in the ratio of 725 equity shares of Rs. 5/- each in the transferee Bank i.e. Kotak Mahindra Bank Limited for every 1000 equity shares of Rs. 10/- each held in transferor Bank"
+    },
+    "swap_new_shares": {
+     "value": 725,
+     "src": 2,
+     "page": 1,
+     "quote": "in the ratio of 725 equity shares of Rs. 5/- each in the transferee Bank i.e. Kotak Mahindra Bank Limited for every 1000 equity shares of Rs. 10/- each held in transferor Bank"
+    },
+    "swap_old_shares": {
+     "value": 1000,
+     "src": 2,
+     "page": 1,
+     "quote": "in the ratio of 725 equity shares of Rs. 5/- each in the transferee Bank i.e. Kotak Mahindra Bank Limited for every 1000 equity shares of Rs. 10/- each held in transferor Bank"
+    },
+    "acquirer": {
+     "value": "KOTAKBANK",
+     "src": 2,
+     "page": 1,
+     "quote": "Kotak Mahindra Bank Limited"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "in the ratio of 725 equity shares of Rs. 5/- each in the transferee Bank i.e. Kotak Mahindra Bank Limited for every 1000 equity shares of Rs. 10/- each held in transferor Bank"
+    },
+    "acquirer_face_value": {
+     "value": 5,
+     "src": 2,
+     "page": 1,
+     "quote": "in the ratio of 725 equity shares of Rs. 5/- each in the transferee Bank i.e. Kotak Mahindra Bank Limited for every 1000 equity shares of Rs. 10/- each held in transferor Bank"
+    },
+    "record_date": {
+     "value": "2015-04-17",
+     "src": 2,
+     "page": 1,
+     "quote": "fixed Record Date as April 17, 2015"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. April 16, 2015"
+    },
+    "shares_available_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INGVYSYABK&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "4966cb8d4798851aaafcea3b1b2777d8ed317d0d6088b0dbc0eb4abf1b4da5d1",
+     "retrieved_utc": "2026-12-22T22:26:34Z",
+     "title": "corporate-announcements?index=equities&symbol=INGVYSYABK&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KOTAKBANK&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "302a11dcc4a6b6d2ffe2a0ed0d32576c5406a91fe978a0adbbe16e3ad83bcb5f",
+     "retrieved_utc": "2026-12-22T22:31:53Z",
+     "title": "corporate-announcements?index=equities&symbol=KOTAKBANK&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for INGVYSYABK, KOTAKBANK (allotment on 2015-04-21 found; no trading-approval announcement)"
+   ],
+   "notes": "Kotak allotted the shares on 2015-04-21 (allotment, not credit/listing)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-INOXLEISUR",
+  "list": 2,
+  "symbol": "INOXLEISUR",
+  "list_symbols": [
+   "INOXLEISUR"
+  ],
+  "company": "INOX Leisure Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-INOXLEISUR",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 17, 2023 (i.e., closing hours of trading on February 16, 2023) on account of Scheme of Amalgamation"
+    },
+    "suspended_date": {
+     "value": "2023-02-17",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 17, 2023"
+    },
+    "last_trade_date": {
+     "value": "2023-02-16",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on February 16, 2023"
+    },
+    "announced_date": {
+     "value": "2022-03-27",
+     "src": 1,
+     "page": 1,
+     "quote": "INOX Leisure Limited and PVR Limited Announce Merger"
+    },
+    "effective_date": {
+     "value": "2023-02-06",
+     "src": 2,
+     "page": 1,
+     "quote": "with the Registrar of Companies, Mumbai (MCA website) on February 6, 2023"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 3,
+     "page": 1,
+     "quote": "holding 10 equity shares of INR 10 each fully paid up of the Company as on the Record Date (as defined in the Scheme) will receive 3 equity shares of INR 10"
+    },
+    "swap_new_shares": {
+     "value": 3,
+     "src": 3,
+     "page": 1,
+     "quote": "holding 10 equity shares of INR 10 each fully paid up of the Company as on the Record Date (as defined in the Scheme) will receive 3 equity shares of INR 10"
+    },
+    "swap_old_shares": {
+     "value": 10,
+     "src": 3,
+     "page": 1,
+     "quote": "holding 10 equity shares of INR 10 each fully paid up of the Company as on the Record Date (as defined in the Scheme) will receive 3 equity shares of INR 10"
+    },
+    "acquirer": {
+     "value": "PVR",
+     "src": 2,
+     "page": 1,
+     "quote": "PVR Limited"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 1,
+     "quote": "holding 10 equity shares of INR 10 each fully paid up"
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 1,
+     "quote": "3 equity shares of INR 10"
+    },
+    "record_date": {
+     "value": "2023-02-17",
+     "src": 2,
+     "page": 1,
+     "quote": "February 17, 2023 as the"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 17, 2023"
+    },
+    "shares_available_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INOXLEISUR&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "ba9d1be82ba78405db67f8d2e12c45e371d55870d02185552c0de1a79a8f3a2f",
+     "retrieved_utc": "2026-12-22T22:26:45Z",
+     "title": "corporate-announcements?index=equities&symbol=INOXLEISUR&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/INOXLEISUR_07022023131742_Intimation_se.pdf",
+     "sha256": "a0f7d0ae4aa5300f7298b4bfed469f8beb867484bfc64fe8c0a4d14891a1f50f",
+     "retrieved_utc": "2026-12-22T22:32:49Z",
+     "title": "INOXLEISUR_07022023131742_Intimation_se.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/INOXLEISUR_27032022150059_Regn_30_ILL_27032022.pdf",
+     "sha256": "5956af3fff94dae4c8b0611667d6d2e8483594ac0a21a046bd7a5ac285fc8da0",
+     "retrieved_utc": "2026-12-22T22:33:37Z",
+     "title": "INOXLEISUR_27032022150059_Regn_30_ILL_27032022.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for INOXLEISUR and PVRINOX (PVR allotment intimation 2023-02-23; no trading-approval announcement)"
+   ],
+   "notes": "Acquirer PVR Limited was renamed PVR INOX Limited (announcement 2023-04-20); NSE symbol at the time PVR, now PVRINOX."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-IVRCLINFRA",
+  "list": 2,
+  "symbol": "IVRCLINFRA",
+  "list_symbols": [
+   "IVRCLINFRA"
+  ],
+  "company": "IVRCL Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-IVRCLINFRA",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 21,
+     "quote": "due to Liquidation of the Company as a going concern"
+    },
+    "suspended_date": {
+     "value": "2019-09-03",
+     "src": 1,
+     "page": 41,
+     "quote": "The Trading in the shares of the Company has been suspended by NSE & BSE w.e.f. 3rd September 2019."
+    },
+    "announced_date": {
+     "value": "2019-07-29",
+     "src": 2,
+     "page": 1,
+     "quote": "NCLT Order on Liquidation"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 21,
+     "quote": "The trading in the shares has been suspended by NSE & BSE from 3rd September 2019"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 41,
+     "quote": "The Trading in the shares of the Company has been suspended by NSE & BSE w.e.f. 3rd September 2019."
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/9366fa7d-cf4c-4d09-8622-1b7859479e4e.pdf",
+     "sha256": "2421b7fba7ecb233a5568fb0bbe573ecfcd2f0aa5ccde5b81392db3cbf2ee875",
+     "retrieved_utc": "2026-12-22T22:49:19Z",
+     "title": "9366fa7d-cf4c-4d09-8622-1b7859479e4e.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=IVRCLINFRA&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "d1826a55c7914bd29b183955a31c44d9cc0b982c0f003ffec4f4ec5216f964df",
+     "retrieved_utc": "2026-12-22T22:26:52Z",
+     "title": "corporate-announcements?index=equities&symbol=IVRCLINFRA&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for IVRCLINFRA; BSE notice 20190823-29; company annual report 2023-24 on BSE; no NSE delisting notice in window"
+   ],
+   "notes": "BSE notice 20190823-29 gives the same suspension date for BSE. NCLT Hyderabad liquidation order 2019-07-26. NSE issued a proposed-compulsory-delisting public notice dated 2020-08-27. Not in NSE delisted file."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-JPINFRATEC",
+  "list": 2,
+  "symbol": "JPINFRATEC",
+  "list_symbols": [
+   "JPINFRATEC"
+  ],
+  "company": "Jaypee Infratech Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "announced_date",
+   "last_trade_date",
+   "effective_date",
+   "cash_per_share",
+   "cash_available_date"
+  ],
+  "finder": {
+   "id": "L2-JPINFRATEC",
+   "fields": {
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 1,
+     "quote": "pursuant to approval of the resolution plan by the"
+    },
+    "suspended_date": {
+     "value": "2023-03-08",
+     "src": 1,
+     "page": 1,
+     "quote": "have been suspended w.e.f. March 08, 2023"
+    },
+    "announced_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "effective_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "cash",
+     "src": 2,
+     "page": 1,
+     "quote": "the Record Date for determining the names of the shareholders to whom the exit price will be paid"
+    },
+    "cash_per_share": {
+     "value": null
+    },
+    "cash_available_date": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2024-06-21",
+     "src": 2,
+     "page": 1,
+     "quote": "has fixed June 21, 2024, as the Record Date"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "have been suspended w.e.f. March 08, 2023"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JPINFRATEC&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "a955f8320e096b80eb5899aa1c4d3f8e7fe9d78024f7c70420e179d93d1b5bef",
+     "retrieved_utc": "2026-12-22T22:26:58Z",
+     "title": "corporate-announcements?index=equities&symbol=JPINFRATEC&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_08062024162537_2024_06_08_JIL_BM_Outcome.pdf",
+     "sha256": "a8cccf71d60c5eb18adb01fa2f260a2adfa9c16c0ff6eebf0649896ef431391c",
+     "retrieved_utc": "2026-12-22T22:50:37Z",
+     "title": "JPINFRATEC_08062024162537_2024_06_08_JIL_BM_Outcome.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "announced_date",
+    "last_trade_date",
+    "effective_date",
+    "cash_per_share",
+    "cash_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for JPINFRATEC; board outcome 2024-06-08 and record-date clarification 2024-06-20"
+   ],
+   "notes": "Only an aggregate is stated: public shareholders holding 54,19,33,497 shares get an aggregate exit price of Rs. 0.14 crore (clarification dated 2024-06-20, page 1). No per-share figure computed. Record date and delisting fall after 2023-03-31. NCLT approval order dated 2023-03-07 is not recorded as effective date.",
+   "rules_gap": "Suspended 2023-03-08, inside the valuation window; the only payment to holders is an aggregate exit price (Rs 0.14 crore for 54,19,33,497 shares) with record date 2024-06-21, after the window."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-JSLHISAR",
+  "list": 2,
+  "symbol": "JSLHISAR",
+  "list_symbols": [
+   "JSLHISAR"
+  ],
+  "company": "Jindal Stainless (Hisar) Limited",
+  "on_lists": [
+   "Feb2022",
+   "Mar2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date",
+   "old_face_value",
+   "acquirer_face_value"
+  ],
+  "finder": {
+   "id": "L2-JSLHISAR",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "shall be suspended w.e.f. March 09, 2023 (i.e., closing hours of trading on March 08, 2023) on account of Scheme of Amalgamation"
+    },
+    "suspended_date": {
+     "value": "2023-03-09",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 09, 2023"
+    },
+    "last_trade_date": {
+     "value": "2023-03-08",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 08, 2023"
+    },
+    "announced_date": {
+     "value": "2020-12-29",
+     "src": 2,
+     "page": 2,
+     "quote": "approved the merger of JSHL into JSL"
+    },
+    "effective_date": {
+     "value": "2023-03-02",
+     "src": 3,
+     "page": 1,
+     "quote": "so that the Composite Scheme will become effective from March 02, 2023"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 2,
+     "quote": "195 equity shares of JSL will be issued for every 100 equity shares of JSHL"
+    },
+    "swap_new_shares": {
+     "value": 195,
+     "src": 2,
+     "page": 2,
+     "quote": "195 equity shares of JSL will be issued for every 100 equity shares of JSHL"
+    },
+    "swap_old_shares": {
+     "value": 100,
+     "src": 2,
+     "page": 2,
+     "quote": "195 equity shares of JSL will be issued for every 100 equity shares of JSHL"
+    },
+    "acquirer": {
+     "value": "JSL",
+     "src": 2,
+     "page": 2,
+     "quote": "approved the merger of JSHL into JSL"
+    },
+    "record_date": {
+     "value": "2023-03-09",
+     "src": 3,
+     "page": 1,
+     "quote": "March 9, 2023 as the Record Date"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 09, 2023"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "old_face_value": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSLHISAR&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "960367acbfd530005a389b4e40766b80fddbcc3767f21f861b6a212ebcb5293a",
+     "retrieved_utc": "2026-12-22T22:27:05Z",
+     "title": "corporate-announcements?index=equities&symbol=JSLHISAR&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/JSLHISAR_29122020174713_JSHLPR.pdf",
+     "sha256": "df0cde220233e8b054af25e83448ffd570b13e4dfd379ce40f8f4c883b1e553f",
+     "retrieved_utc": "2026-12-22T22:33:51Z",
+     "title": "JSLHISAR_29122020174713_JSHLPR.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/JSLHISAR_23022023191319_JSHLoutcome.pdf",
+     "sha256": "70574b5d76d98b5f88e21483130095b49e5abc7d6dda817d815bce4b6ac726fc",
+     "retrieved_utc": "2026-12-22T22:33:06Z",
+     "title": "JSLHISAR_23022023191319_JSHLoutcome.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "shares_available_date",
+    "old_face_value",
+    "acquirer_face_value"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for JSLHISAR and JSL (no trading-approval/listing announcement for the new JSL shares)"
+   ],
+   "notes": "JSL allotted the merger shares on 2023-03-16 (allotment, not credit/listing)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-MANPASAND",
+  "list": 2,
+  "symbol": "MANPASAND",
+  "list_symbols": [
+   "MANPASAND"
+  ],
+  "company": "Manpasand Beverages Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "announced_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-MANPASAND",
+   "fields": {
+    "event_type": {
+     "value": "suspension",
+     "src": 1,
+     "page": 1,
+     "quote": "these companies are already suspended as per SEBI SOP Circular"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "announced_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 2,
+     "page": 1,
+     "quote": "trading in the equity shares has been suspended due to non-compliance with various provisions of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "these companies are already suspended as per SEBI SOP Circular"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML61734.pdf",
+     "sha256": "6eb7a093f48b6737cf61c6ea23c459e77aa32d91292c69c11c4478726f855149",
+     "retrieved_utc": "2026-12-22T22:49:45Z",
+     "title": "CML61734.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/IVRCLINFRA_31082020212345_notice.pdf",
+     "sha256": "dca9762fc7f6a4314c3f8114e74fb37c593663403437aab72801c3ccd58f2ba7",
+     "retrieved_utc": "2026-12-22T22:34:27Z",
+     "title": "IVRCLINFRA_31082020212345_notice.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "announced_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for MANPASAND; NSE circulars CML61734, CML69785; NSE public notice 2020-08-27; web search for the suspension circular and date"
+   ],
+   "notes": "Suspended by 2020-08-27 (NSE public notice, scanned) and still suspended on 2024-04-25 (CML61734). Compulsory delisting/dissemination board only in 2025 (CML69785, effective 2025-08-27)."
+  },
+  "checker": null,
+  "resolutions": {}
+ }
+]
