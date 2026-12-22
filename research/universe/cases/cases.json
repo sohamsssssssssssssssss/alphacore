@@ -1870,6 +1870,787 @@
   "resolutions": {}
  },
  {
+  "id": "L2-JSWISPAT",
+  "list": 2,
+  "symbol": "JSWISPAT",
+  "list_symbols": [
+   "JSWISPAT"
+  ],
+  "company": null,
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-JSWISPAT",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Scheme of Amalgamation with JSW Steel Limited"
+    },
+    "suspended_date": {
+     "value": "2013-06-11",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. June 11, 2013"
+    },
+    "last_trade_date": {
+     "value": "2013-06-10",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on June 10, 2013"
+    },
+    "announced_date": {
+     "value": "2012-09-01",
+     "src": 1,
+     "page": 1,
+     "quote": "held on September 01 2012, the Board has considered and unanimously approved a 'Composite Scheme of Arrangement and Amalgamation'"
+    },
+    "effective_date": {
+     "value": "2013-06-01",
+     "src": 2,
+     "page": 1,
+     "quote": "the Scheme has become effective from today, 1st June 2013"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "For every 72 (Seventy Two) fully paid-up equity shares of face value of Rs 10/- (Rupees Ten only) each held in JSWISL"
+    },
+    "swap_new_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 1,
+     "quote": "receive 1 (One) equity share of face value of Rs 10/- (Rupees Ten only) each of JSW Steel Limited"
+    },
+    "swap_old_shares": {
+     "value": 72,
+     "src": 2,
+     "page": 1,
+     "quote": "For every 72 (Seventy Two) fully paid-up equity shares of face value of Rs 10/- (Rupees Ten only) each held in JSWISL"
+    },
+    "acquirer": {
+     "value": "JSWSTEEL",
+     "src": 2,
+     "page": 1,
+     "quote": "will be issued shares of JSW Steel Limited"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "For every 72 (Seventy Two) fully paid-up equity shares of face value of Rs 10/- (Rupees Ten only) each held in JSWISL"
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "receive 1 (One) equity share of face value of Rs 10/- (Rupees Ten only) each of JSW Steel Limited"
+    },
+    "record_date": {
+     "value": "2013-06-12",
+     "src": 3,
+     "page": 1,
+     "quote": "fixed June 12, 2013 as the record date"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. June 11, 2013"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSWISPAT&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "090b1a4b7fe98b32475e3a7c58fcfd8c9b21462f2c00e7eb25f19f63cf1ad4c5",
+     "retrieved_utc": "2026-12-22T22:27:18Z",
+     "title": "corporate-announcements?index=equities&symbol=JSWISPAT&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/JSWISPAT_update_03062013_06032013114402_2.zip",
+     "sha256": "2f838ed1918a898e878606d334420b123d1a253b9a7f63d98724628d85b3c14a",
+     "retrieved_utc": "2026-12-22T22:51:08Z",
+     "title": "JSWISPAT_update_03062013_06032013114402_2.zip",
+     "n": 2
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSWSTEEL&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "3df07f44587ecd76a9cd54d4b4b08a82f5953c59d9256ade793c0e0091374c80",
+     "retrieved_utc": "2026-12-22T22:51:41Z",
+     "title": "corporate-announcements?index=equities&symbol=JSWSTEEL&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for JSWISPAT, JSWSTEEL (allotment 2013-06-18; no listing/trading-approval announcement)"
+   ],
+   "notes": "Scanned company letter; quotes transcribed. The scheme also moved the Kalmeshwar undertaking to a JSW Steel subsidiary without consideration to holders. JSW ISPAT 0.01% preference shares swapped 1:1 (separate instrument). JSW Steel face value is pre-2017 split (record date for split 2017-01-05)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-JYOTISTRUC",
+  "list": 2,
+  "symbol": "JYOTISTRUC",
+  "list_symbols": [
+   "JYOTISTRUC"
+  ],
+  "company": "Jyoti Structures Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-JYOTISTRUC",
+   "fields": {
+    "event_type": {
+     "value": "no_cessation",
+     "src": 1,
+     "page": 1,
+     "quote": "JYOTISTRUC,Jyoti Structures Limited,EQ"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "JYOTISTRUC,Jyoti Structures Limited,EQ"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
+     "retrieved_utc": "2026-12-22T22:47:07Z",
+     "title": "EQUITY_L.csv",
+     "n": 1
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for JYOTISTRUC (no equity suspension or delisting notice for 2013-04-01 to 2023-03-31)",
+    "NSE EQUITY_L.csv (current list)",
+    "not in NSE delisted-companies file for the window"
+   ],
+   "notes": "no_cessation rests on current NSE listing plus absence of any suspension/delisting notice; no document affirmatively states continuous trading. Month-start gaps were not used as evidence. CIRP with resolution plan approved in 2019; new shares got trading approval in December 2021."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-KEMROCK",
+  "list": 2,
+  "symbol": "KEMROCK",
+  "list_symbols": [
+   "KEMROCK"
+  ],
+  "company": "Kemrock Industries and Exports Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-KEMROCK",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "compulsorily delisted by BSE Limited"
+    },
+    "announced_date": {
+     "value": "2018-02-28",
+     "src": 2,
+     "page": 1,
+     "quote": "on February 28, 2018 has issued public notice in the newspaper for"
+    },
+    "effective_date": {
+     "value": "2018-05-30",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the companies w.e.f. May 30, 2018"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "The onus of giving exit to the public shareholders and providing information to the stock exchanges for fair valuation is on the promoters"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "The above company cease to be listed on the stock exchange with effect from May 30, 2018."
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/12th_Final_Public_Notice_18052018_English_18052018215432.zip",
+     "sha256": "f3d98943ac9992665df00c24dabfaf3ec030c5bfb088987b2f8e28001444d21e",
+     "retrieved_utc": "2026-12-22T22:55:18Z",
+     "title": "12th_Final_Public_Notice_18052018_English_18052018215432.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KEMROCK&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "7464ec3d6b9dc69357332920d3e2c996bc15123bcbfa4144917bf14d4e81735b",
+     "retrieved_utc": "2026-12-22T22:27:30Z",
+     "title": "corporate-announcements?index=equities&symbol=KEMROCK&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for KEMROCK (no equity suspension notice)",
+    "NSE final public notice dated 2018-05-19 (scanned)"
+   ],
+   "notes": "Shares to be moved to the dissemination board per the notice."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-KGL",
+  "list": 2,
+  "symbol": "KGL",
+  "list_symbols": [
+   "KGL"
+  ],
+  "company": "Karuturi Global Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date",
+   "announced_date"
+  ],
+  "finder": {
+   "id": "L2-KGL",
+   "fields": {
+    "event_type": {
+     "value": "suspension",
+     "src": 1,
+     "page": 1,
+     "quote": "these companies are already suspended as per SEBI SOP Circular"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "announced_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 4,
+     "quote": "No action as per the Exchange Circular dated June 25, 2021, shall be initiated"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "these companies are already suspended as per SEBI SOP Circular"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML61734.pdf",
+     "sha256": "6eb7a093f48b6737cf61c6ea23c459e77aa32d91292c69c11c4478726f855149",
+     "retrieved_utc": "2026-12-22T22:49:45Z",
+     "title": "CML61734.pdf",
+     "n": 1
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date",
+    "announced_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for KGL (no suspension notice; CIRP updates 2019-2020)",
+    "NSE circular CML61734 (2024)",
+    "web search for the suspension circular"
+   ],
+   "notes": "Only evidence found: NSE lists KGL as already suspended on 2024-04-25. Suspension start date not found, so whether it fell inside 2013-2023 is not established."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-KSK",
+  "list": 2,
+  "symbol": "KSK",
+  "list_symbols": [
+   "KSK"
+  ],
+  "company": "KSK Energy Ventures Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-KSK",
+   "fields": {
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 10,
+     "quote": "for acquiring the Corporate Debtor as a going concern"
+    },
+    "announced_date": {
+     "value": "2021-06-22",
+     "src": 2,
+     "page": 1,
+     "quote": "KSK Energy Ventures Limited has informed the Exchange about Voluntary Delisting"
+    },
+    "effective_date": {
+     "value": "2021-04-28",
+     "src": 1,
+     "page": 5,
+     "quote": "permitted the Corporate Debtor to delist its securities with effect from the date of passing the order i.e., w.e.f. April 28, 2021"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "cancelled",
+     "src": 1,
+     "page": 4,
+     "quote": "the existing equity shares of 42,39,85,774 of INR 10 each shall be extinguished and existing shareholders will become claimants from liquidation proceeds"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 1,
+     "page": 4,
+     "quote": "the existing equity shares of 42,39,85,774 of INR 10 each shall be extinguished"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 3,
+     "page": 1,
+     "quote": "these companies are already suspended as per SEBI SOP Circular"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/KSK_22062021105337_3_Delisting_of_securities.pdf",
+     "sha256": "e600cc85ec5ba3f90e428d5fc04d4e2d42401e3fd9a9da24d356fc29dc74f6fd",
+     "retrieved_utc": "2026-12-22T22:50:08Z",
+     "title": "KSK_22062021105337_3_Delisting_of_securities.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KSK&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "ec69c59323c3011428686d541e66d2d35e66548195b11eae2864b15f3d4a0388",
+     "retrieved_utc": "2026-12-22T22:27:40Z",
+     "title": "corporate-announcements?index=equities&symbol=KSK&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML61734.pdf",
+     "sha256": "6eb7a093f48b6737cf61c6ea23c459e77aa32d91292c69c11c4478726f855149",
+     "retrieved_utc": "2026-12-22T22:49:45Z",
+     "title": "CML61734.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for KSK",
+    "NSE circular CML61734",
+    "web search for suspension date"
+   ],
+   "notes": "announced_date is the date of the company intimation of the NCLT order. CML61734 (2024) still lists KSK as suspended although NCLT permitted delisting from 2021-04-28. Liquidation as going concern."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-KWALITY",
+  "list": 2,
+  "symbol": "KWALITY",
+  "list_symbols": [
+   "KWALITY"
+  ],
+  "company": "kwality limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-KWALITY",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 1,
+     "quote": "E-auction sale process of Kwality Limited (In Liquidation)"
+    },
+    "announced_date": {
+     "value": "2021-01-12",
+     "src": 2,
+     "page": 1,
+     "quote": "ordered for initiation of Liquidation Process"
+    },
+    "effective_date": {
+     "value": "2022-02-28",
+     "src": 2,
+     "page": 1,
+     "quote": "shall be withdrawn (delisted) w.e.f. February 28, 2022"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "cancelled",
+     "src": 3,
+     "page": 1,
+     "quote": "shall be entirely cancelled and extinguished (“Capital Reduction”), for a consideration equivalent to the amount to be received by the shareholders under Section 53 of the IBC, if any"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 2,
+     "page": 1,
+     "quote": "shall be withdrawn (delisted) w.e.f. February 28, 2022"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/KWALITY_28092021112313_Intimationforsaleprocess.pdf",
+     "sha256": "e976314a756f89db7f2e0992574ee34aa316c27c15d033ac3703f5e2541ceafa",
+     "retrieved_utc": "2026-12-22T22:55:32Z",
+     "title": "KWALITY_28092021112313_Intimationforsaleprocess.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KWALITY&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "9a9df32a4729b1145f086ff86af09505005795e913add1546f0c324bff3c88cf",
+     "retrieved_utc": "2026-12-22T22:27:45Z",
+     "title": "corporate-announcements?index=equities&symbol=KWALITY&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    },
+    {
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6ca4a395-7614-4346-837c-c2b128384169.pdf",
+     "sha256": "f33c987736cd73fb6bb3bb32d7365040ddf1c6a3cf9bc495c14f61d74ee8d09f",
+     "retrieved_utc": "2026-12-22T22:55:59Z",
+     "title": "6ca4a395-7614-4346-837c-c2b128384169.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for KWALITY",
+    "BSE filing 2022-01-25",
+    "web search for a suspension notice"
+   ],
+   "notes": "NCLT order 2021-12-21 (sale as going concern). Consideration is only whatever s.53 waterfall gives shareholders, \"if any\"; no amount stated. NSE delisted file labels it Voluntary Delisting.",
+   "rules_gap": "Old equity cancelled for a consideration \"equivalent to the amount to be received by the shareholders under Section 53 of the IBC, if any\"; no amount is stated."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-LITL",
+  "list": 2,
+  "symbol": "LITL",
+  "list_symbols": [
+   "LITL"
+  ],
+  "company": "Lanco Infratech Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-LITL",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 1,
+     "quote": "Companies Delisted due to liquidation."
+    },
+    "announced_date": {
+     "value": "2018-08-29",
+     "src": 2,
+     "page": 1,
+     "quote": "Hon'ble NCLT, Hyderabad Bench passed an Order on August 27, 2018"
+    },
+    "effective_date": {
+     "value": "2019-10-17",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealing in) the equity shares of the companies w.e.f. October 17, 2019"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "This company is under liquidation"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealing in) the equity shares of the companies w.e.f. October 17, 2019"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/rrai_24092019184528_19th_Final_Public_Notice_19092019_English_254.pdf",
+     "sha256": "e25ee1aeb2e877522ebbba3c414462850b2f05fa069e9e5974944759d3e9d968",
+     "retrieved_utc": "2026-12-22T22:55:24Z",
+     "title": "rrai_24092019184528_19th_Final_Public_Notice_19092019_English_254.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.bseindia.com/xml-data/corpfiling/CorpAttachment/2018/8/a4e55661-4931-4789-9ac9-b7776e8dc926.pdf",
+     "sha256": "0f2b0d214ce1a11f9f68a05bf9108b33a2cfd681b0e311a6f892155c9fc04b31",
+     "retrieved_utc": "2026-12-22T22:56:02Z",
+     "title": "a4e55661-4931-4789-9ac9-b7776e8dc926.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for LITL (no suspension notice)",
+    "web search for BSE/NSE suspension notice"
+   ],
+   "notes": "NCLT liquidation order 2018-08-27."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-MANDHANA",
+  "list": 2,
+  "symbol": "MANDHANA",
+  "list_symbols": [
+   "MANDHANA"
+  ],
+  "company": "Mandhana Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L2-MANDHANA",
+   "fields": {
+    "event_type": {
+     "value": "capital_reduction",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Reduction of Share Capital"
+    },
+    "suspended_date": {
+     "value": "2019-02-14",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 14, 2019"
+    },
+    "last_trade_date": {
+     "value": "2019-02-13",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on February 13, 2019"
+    },
+    "announced_date": {
+     "value": "2018-12-04",
+     "src": 1,
+     "page": 1,
+     "quote": "Approval of the resolution plan under Section 31"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 2,
+     "page": 1,
+     "quote": "the number of Equity Shares existing as on record date shall be reduced to 1/10th (One Tenth) and any fractional share arising out such reduction would be rounded to 1 (One) share."
+    },
+    "swap_new_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 1,
+     "quote": "the number of Equity Shares existing as on record date shall be reduced to 1/10th (One Tenth) and any fractional share arising out such reduction would be rounded to 1 (One) share."
+    },
+    "swap_old_shares": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "the number of Equity Shares existing as on record date shall be reduced to 1/10th (One Tenth) and any fractional share arising out such reduction would be rounded to 1 (One) share."
+    },
+    "record_date": {
+     "value": "2019-02-15",
+     "src": 2,
+     "page": 1,
+     "quote": "15th February, 2019 as the RECORD DATE"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 3,
+     "page": 1,
+     "quote": "shall continue to remain suspended w.e.f. June 03, 2021"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MANDHANA&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "c40fb639db85e916c4af18bd18a66ac757e5ba12751c286ebc7b54649f1588c1",
+     "retrieved_utc": "2026-12-22T22:27:53Z",
+     "title": "corporate-announcements?index=equities&symbol=MANDHANA&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_04022019120904_Mandhna_073.PDF",
+     "sha256": "b601488a10cf6216d0e883b108246c6799bd7e479d0c8c8e9451e05b9225289b",
+     "retrieved_utc": "2026-12-22T22:53:41Z",
+     "title": "listcontract1_04022019120904_Mandhna_073.PDF",
+     "n": 2
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GBGLOBAL&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "3c21a5e72306c7eb8cf5b091ea729efd99fbefbc00686c92a44c4ad61b817108",
+     "retrieved_utc": "2026-12-22T22:53:56Z",
+     "title": "corporate-announcements?index=equities&symbol=GBGLOBAL&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for MANDHANA and GBGLOBAL (successor symbol; no relisting notice before 2023-03-31)"
+   ],
+   "notes": "Company renamed GB Global Limited. Still suspended in June 2021 (a second reduction under a 2021 plan, record date 2021-06-05); NSE in-principle listing approval for 33,143 reduced shares dated 2022-12-21, so no resumption date found in window.",
+   "rules_gap": "Capital reduction 10:1 with trading suspended from 2019-02-14 and no resumption found by 2023-03-31; a second reduction followed (record date 2021-06-05)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
   "id": "L2-MANPASAND",
   "list": 2,
   "symbol": "MANPASAND",
@@ -1948,6 +2729,690 @@
     "NSE corporate-announcements API (2012-2024) for MANPASAND; NSE circulars CML61734, CML69785; NSE public notice 2020-08-27; web search for the suspension circular and date"
    ],
    "notes": "Suspended by 2020-08-27 (NSE public notice, scanned) and still suspended on 2024-04-25 (CML61734). Compulsory delisting/dissemination board only in 2025 (CML69785, effective 2025-08-27)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-MAXINDIA",
+  "list": 2,
+  "symbol": "MAXINDIA",
+  "list_symbols": [
+   "MAXINDIA"
+  ],
+  "company": "Max India Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-MAXINDIA",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Scheme of Amalgama"
+    },
+    "suspended_date": {
+     "value": "2020-06-12",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. June 12, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-06-11",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on June 11, 2020"
+    },
+    "announced_date": {
+     "value": "2018-12-24",
+     "src": 1,
+     "page": 1,
+     "quote": "our letter dated December 24, 2018 intimating the Stock Exchanges about approval of Board of directors"
+    },
+    "effective_date": {
+     "value": "2020-06-01",
+     "src": 2,
+     "page": 1,
+     "quote": "has fixed Monday, 1st June 2020 as the Effective Date of the Scheme"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "99 Equity Shares, of a face value of Rs. 10 each. of Max Healthcare Institute Limited, for every 100 Equity Shares, of a face value of Rs. 2 each, held by them in Max India."
+    },
+    "swap_new_shares": {
+     "value": 99,
+     "src": 2,
+     "page": 1,
+     "quote": "99 Equity Shares, of a face value of Rs. 10 each. of Max Healthcare Institute Limited, for every 100 Equity Shares, of a face value of Rs. 2 each, held by them in Max India."
+    },
+    "swap_old_shares": {
+     "value": 100,
+     "src": 2,
+     "page": 1,
+     "quote": "99 Equity Shares, of a face value of Rs. 10 each. of Max Healthcare Institute Limited, for every 100 Equity Shares, of a face value of Rs. 2 each, held by them in Max India."
+    },
+    "acquirer": {
+     "value": "MAXHEALTH",
+     "src": 2,
+     "page": 1,
+     "quote": "Max Healthcare Instituted Limited (\"Max Healthcare\")"
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 1,
+     "quote": "99 Equity Shares, of a face value of Rs. 10 each. of Max Healthcare Institute Limited, for every 100 Equity Shares, of a face value of Rs. 2 each, held by them in Max India."
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "99 Equity Shares, of a face value of Rs. 10 each. of Max Healthcare Institute Limited, for every 100 Equity Shares, of a face value of Rs. 2 each, held by them in Max India."
+    },
+    "record_date": {
+     "value": "2020-06-15",
+     "src": 2,
+     "page": 1,
+     "quote": "Monday, 15th June, 2020 has been fixed as the Record Date 1 and Record Date 3"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. June 12, 2020"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MAXINDIA&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "67e8d3114909a26ec5d437f8529658cadb6a60c60114036fa904f726cf9f706e",
+     "retrieved_utc": "2026-12-22T22:28:02Z",
+     "title": "corporate-announcements?index=equities&symbol=MAXINDIA&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/MAXINDIA_01062020145346_DISMAXRECDATEINTIMATION01062020.pdf",
+     "sha256": "6acc3e1a63e37b19ee4e7cdfd0ccc8674c1f48dc06b54861894f7cd3cec1ceda",
+     "retrieved_utc": "2026-12-22T22:56:37Z",
+     "title": "MAXINDIA_01062020145346_DISMAXRECDATEINTIMATION01062020.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for MAXINDIA, MAXHEALTH",
+    "Max Healthcare annual report filing (no listing date found)"
+   ],
+   "notes": "Two legs: (1) demerger, 1 share (FV 10) of Advaita Allied Health Services (renamed Max India Limited) for every 5 Max India shares (FV 2); (2) merger, 99 Max Healthcare shares for every 100. MAXINDIA symbol reused by the new company; its trading is not a resumption of the old equity.",
+   "rules_gap": "One old share gives two different listed securities (99/100 Max Healthcare and 1/5 new Max India); the single swap fields hold only the Max Healthcare leg."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-MERCATOR",
+  "list": 2,
+  "symbol": "MERCATOR",
+  "list_symbols": [
+   "MERCATOR"
+  ],
+  "company": "Mercator Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-MERCATOR",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 1,
+     "quote": "regarding commencement of Liquidation Process"
+    },
+    "announced_date": {
+     "value": "2023-03-08",
+     "src": 1,
+     "page": 1,
+     "quote": "regarding commencement of Liquidation Process"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 2,
+     "page": 1,
+     "quote": "due to suspension of trading in the securities of the company from the Stock Exchanges (BSE Limited & National Stock Exchange of India Limited) on account receipt of liquidation order dated February 21, 2023."
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 2,
+     "page": 1,
+     "quote": "due to suspension of trading in the securities of the company from the Stock Exchanges (BSE Limited & National Stock Exchange of India Limited) on account receipt of liquidation order dated February 21, 2023."
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MERCATOR&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "6eda32935a09a7dc7399ed38a14392d4b108213515248bb86dcaa5cae53f1fa4",
+     "retrieved_utc": "2026-12-22T22:28:06Z",
+     "title": "corporate-announcements?index=equities&symbol=MERCATOR&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/cee3a188-ed7c-4973-bdb1-0c7c9dce4929.pdf",
+     "sha256": "96a5509e2c5141889e244b998b5711fcd2cbce2b382531b0cc5ce45f09fba03d",
+     "retrieved_utc": "2026-12-22T22:56:12Z",
+     "title": "cee3a188-ed7c-4973-bdb1-0c7c9dce4929.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for MERCATOR",
+    "NSE circular CML61734",
+    "company BSE filing 2025-05-26",
+    "web search for the exchange suspension notice (not found)"
+   ],
+   "notes": "NCLT liquidation order dated 2023-02-21. The filing ties the suspension to that order but gives no suspension date; it may fall before or after 2023-03-31. Liquidation commencement intimated 2023-03-08."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-MINDTREE",
+  "list": 2,
+  "symbol": "MINDTREE",
+  "list_symbols": [
+   "MINDTREE"
+  ],
+  "company": "MindTree Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-MINDTREE",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "the Scheme has become effective from Monday, November 14, 2022"
+    },
+    "suspended_date": {
+     "value": "2022-11-23",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended w.e.f. November 23, 2022"
+    },
+    "last_trade_date": {
+     "value": "2022-11-22",
+     "src": 2,
+     "page": 1,
+     "quote": "closing hours of trading on November 22, 2022"
+    },
+    "announced_date": {
+     "value": "2022-05-06",
+     "src": 2,
+     "page": 1,
+     "quote": "Mindtree and LTI announce merger"
+    },
+    "effective_date": {
+     "value": "2022-11-14",
+     "src": 1,
+     "page": 1,
+     "quote": "the Scheme has become effective from Monday, November 14, 2022"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 1,
+     "page": 3,
+     "quote": "73 fully paid up equity shares of Re. 1/- each of LTI shall be issued and allotted for every 100 fully paid up equity shares of Rs. 10/- each held in Mindtree"
+    },
+    "swap_new_shares": {
+     "value": 73,
+     "src": 1,
+     "page": 3,
+     "quote": "73 fully paid up equity shares of Re. 1/- each of LTI shall be issued and allotted for every 100 fully paid up equity shares of Rs. 10/- each held in Mindtree"
+    },
+    "swap_old_shares": {
+     "value": 100,
+     "src": 1,
+     "page": 3,
+     "quote": "73 fully paid up equity shares of Re. 1/- each of LTI shall be issued and allotted for every 100 fully paid up equity shares of Rs. 10/- each held in Mindtree"
+    },
+    "acquirer": {
+     "value": "LTI",
+     "src": 1,
+     "page": 3,
+     "quote": "each of LTI shall be issued and allotted"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 1,
+     "page": 3,
+     "quote": "73 fully paid up equity shares of Re. 1/- each of LTI shall be issued and allotted for every 100 fully paid up equity shares of Rs. 10/- each held in Mindtree"
+    },
+    "acquirer_face_value": {
+     "value": 1,
+     "src": 1,
+     "page": 3,
+     "quote": "73 fully paid up equity shares of Re. 1/- each of LTI shall be issued and allotted for every 100 fully paid up equity shares of Rs. 10/- each held in Mindtree"
+    },
+    "record_date": {
+     "value": "2022-11-24",
+     "src": 1,
+     "page": 1,
+     "quote": "fixed Thursday, November 24, 2022 as the"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended w.e.f. November 23, 2022"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/MINDTREE_14112022163157_StockExchangeIntimationNovember142022.pdf",
+     "sha256": "3eaae19109c32dd259b5067d7198212b5e0d7104d9815fffa0790232c3067004",
+     "retrieved_utc": "2026-12-22T22:51:19Z",
+     "title": "MINDTREE_14112022163157_StockExchangeIntimationNovember142022.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MINDTREE&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "00ac7a00724ff003c387d7c6fd5e12e7b2ef5fba1522113400186defc283ad59",
+     "retrieved_utc": "2026-12-22T22:28:10Z",
+     "title": "corporate-announcements?index=equities&symbol=MINDTREE&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for MINDTREE, LTI, LTIM (LTI/LTIM queries returned no records, so allotment/listing of new shares not checked there)"
+   ],
+   "notes": "Acquirer symbol at the time LTI (Larsen & Toubro Infotech), later LTIMindtree (LTIM)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-MONNETISPA",
+  "list": 2,
+  "symbol": "MONNETISPA",
+  "list_symbols": [
+   "MONNETISPA"
+  ],
+  "company": "Monnet Ispat and Energy Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date",
+   "swap_new_shares",
+   "swap_old_shares",
+   "resumed_date"
+  ],
+  "finder": {
+   "id": "L2-MONNETISPA",
+   "fields": {
+    "event_type": {
+     "value": "capital_reduction",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Reduction of Share Capital and Consolidation of Share Capital"
+    },
+    "suspended_date": {
+     "value": "2018-08-29",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. August 29, 2018"
+    },
+    "last_trade_date": {
+     "value": "2018-08-28",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on August 28, 2018"
+    },
+    "announced_date": {
+     "value": "2018-07-19",
+     "src": 1,
+     "page": 1,
+     "quote": "Approval of the resolution plan under Section 31"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 2,
+     "page": 5,
+     "quote": "the equity shares with the reduced face value of INR 3.3 per equity share will be consolidated into equity shares of face value of INR 10 each"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "one equity share of the Company of INR 10 each, held as on the record date, will be reduced to one equity share of INR 3.30 each"
+    },
+    "record_date": {
+     "value": "2018-08-30",
+     "src": 2,
+     "page": 1,
+     "quote": "has fixed August 30, 2018 (Thursday) as the Record Date"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "swap_new_shares": {
+     "value": null
+    },
+    "swap_old_shares": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 3,
+     "page": 1,
+     "quote": "the trading in equity shares of JSW Ispat Special Products Limited shall be suspended w.e.f. August 10, 2023"
+    },
+    "resumed_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MONNETISPA&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "1a22181edf00bb42adafad165a7f077ccd46914c8a8df87efd0272735128e22b",
+     "retrieved_utc": "2026-12-22T22:28:15Z",
+     "title": "corporate-announcements?index=equities&symbol=MONNETISPA&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/MONNETISPA.pdf",
+     "sha256": "9adfcf4c0dd304a95ebbb427d88617fe66ed58091ee11b4e522c2a9586ba169b",
+     "retrieved_utc": "2026-12-22T22:53:47Z",
+     "title": "MONNETISPA.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSWISPL&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "9a1d9740fa4d8e942f03faf63206da2bd9aeda827c1ed11d07d5293ad5fcb052",
+     "retrieved_utc": "2026-12-22T22:54:19Z",
+     "title": "corporate-announcements?index=equities&symbol=JSWISPL&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "effective_date",
+    "swap_new_shares",
+    "swap_old_shares",
+    "resumed_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for MONNETISPA, AIONJSW, JSWISPL (no relisting/trading-approval notice)",
+    "company annual report on BSE",
+    "web search"
+   ],
+   "notes": "Non-promoter holdings reduced to 33.06% of original value without payout (each Rs 10 share to Rs 3.30), then consolidated into Rs 10 shares; no old-to-new share count ratio is stated in words, so swap fields left null. Company later renamed JSW Ispat Special Products (JSWISPL); resumption inferred only from a later suspension notice, date not found.",
+   "rules_gap": "Capital reduction without payout followed by consolidation (Rs 10 -> Rs 3.30 -> Rs 10 face) with trading suspended from 2018-08-29 and resumption date not found."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-MONSANTO",
+  "list": 2,
+  "symbol": "MONSANTO",
+  "list_symbols": [
+   "MONSANTO"
+  ],
+  "company": "Monsanto India Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-MONSANTO",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Sch"
+    },
+    "suspended_date": {
+     "value": "2019-09-27",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. September 27, 2019"
+    },
+    "last_trade_date": {
+     "value": "2019-09-26",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on September 26, 2019"
+    },
+    "announced_date": {
+     "value": "2018-11-14",
+     "src": 1,
+     "page": 1,
+     "quote": "held on November 14, 2018. for Approval of the Scheme of Amalgamation of Monsanto India Limited with Bayer CropScience"
+    },
+    "effective_date": {
+     "value": "2019-09-16",
+     "src": 2,
+     "page": 1,
+     "quote": "Monday, September 16, 2019 has been fixed as the Effective Date of the Scheme"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 2,
+     "quote": "2 (Two) equity shares of INR. 10/-(Rupees Ten only) each credited as fully paid-up of the Company for every 3 (Three) equity shares of INR. 10/-(Rupees Ten only) held in the Company"
+    },
+    "swap_new_shares": {
+     "value": 2,
+     "src": 2,
+     "page": 2,
+     "quote": "2 (Two) equity shares of INR. 10/-(Rupees Ten only) each credited as fully paid-up of the Company for every 3 (Three) equity shares of INR. 10/-(Rupees Ten only) held in the Company"
+    },
+    "swap_old_shares": {
+     "value": 3,
+     "src": 2,
+     "page": 2,
+     "quote": "2 (Two) equity shares of INR. 10/-(Rupees Ten only) each credited as fully paid-up of the Company for every 3 (Three) equity shares of INR. 10/-(Rupees Ten only) held in the Company"
+    },
+    "acquirer": {
+     "value": "BAYERCROP",
+     "src": 3,
+     "page": 1,
+     "quote": "Bayer CropScience Limited (the \"Transferee Company/BCSL"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 2,
+     "quote": "2 (Two) equity shares of INR. 10/-(Rupees Ten only) each credited as fully paid-up of the Company for every 3 (Three) equity shares of INR. 10/-(Rupees Ten only) held in the Company"
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 2,
+     "quote": "2 (Two) equity shares of INR. 10/-(Rupees Ten only) each credited as fully paid-up of the Company for every 3 (Three) equity shares of INR. 10/-(Rupees Ten only) held in the Company"
+    },
+    "record_date": {
+     "value": "2019-09-30",
+     "src": 3,
+     "page": 1,
+     "quote": "extend the Record Date to Monday, September 30, 2019"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. September 27, 2019"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MONSANTO&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "880d9ce46cff2e8761f18e37f3abff9f102e7ec77ae6ff2f7ff6d89ee049326c",
+     "retrieved_utc": "2026-12-22T22:28:19Z",
+     "title": "corporate-announcements?index=equities&symbol=MONSANTO&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/MONSANTO_16092019144455_SEintimationeffectivedate_146.pdf",
+     "sha256": "8e47e8d562a3ddf55298a7cc87f3cb38c7fb9f323556ecc9f1f68c45451f8f99",
+     "retrieved_utc": "2026-12-22T22:53:06Z",
+     "title": "MONSANTO_16092019144455_SEintimationeffectivedate_146.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_24092019192406_Monsanto_RD_276.pdf",
+     "sha256": "56c9c6cd0f7d7e0f3a7ade0ab4583b1811e7e996c2ea7ec614d8989e551d6eca",
+     "retrieved_utc": "2026-12-22T22:53:13Z",
+     "title": "listcontract3_24092019192406_Monsanto_RD_276.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for MONSANTO, BAYERCROP (only 2 records returned for BAYERCROP; no allotment/listing announcement)"
+   ],
+   "notes": "Record date was revised from 2019-09-26 to 2019-09-30 on 2019-09-24, but the exchange suspension notice of 2019-09-25 stands at suspended w.e.f. 2019-09-27. Appointed date 2019-04-01 (not the effective date)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ONELIFECAP",
+  "list": 2,
+  "symbol": "ONELIFECAP",
+  "list_symbols": [
+   "ONELIFECAP"
+  ],
+  "company": "Onelife Capital Advisors Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-ONELIFECAP",
+   "fields": {
+    "event_type": {
+     "value": "no_cessation",
+     "src": 1,
+     "page": 1,
+     "quote": "ONELIFECAP,Onelife Capital Advisors Limited,BE"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "ONELIFECAP,Onelife Capital Advisors Limited,BE"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
+     "retrieved_utc": "2026-12-22T22:47:07Z",
+     "title": "EQUITY_L.csv",
+     "n": 1
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for ONELIFECAP (no equity suspension or delisting notice for 2013-04-01 to 2023-03-31)",
+    "NSE EQUITY_L.csv (current list)",
+    "not in NSE delisted-companies file for the window"
+   ],
+   "notes": "no_cessation rests on current NSE listing plus absence of any suspension/delisting notice; no document affirmatively states continuous trading. Month-start gaps were not used as evidence. "
   },
   "checker": null,
   "resolutions": {}

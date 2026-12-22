@@ -16,7 +16,7 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L1-GRINFRA-2022-11-17 | UNCHECKED | event_type=none_declared; record_date=2022-11-18; ex_date=2022-11-17 |  |
 | L1-NFL-2017-09-19 | UNCHECKED | event_type=dividend; dividend_type=final; dividend_per_share=0.85; dividend_percent=8.5; face_value=10; ex_date=2017-09-19 |  |
 
-## List 2: Stopped trading (11 of 109 recorded)
+## List 2: Stopped trading (25 of 109 recorded)
 
 | Case | Status | Terms (finder's reading) | Missing / disputed |
 |---|---|---|---|
@@ -30,7 +30,21 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L2-IVRCLINFRA | UNCHECKED | event_type=liquidation; suspended_date=2019-09-03; announced_date=2019-07-29; holder_outcome=none_documented; trading_resumed=no | last_trade_date |
 | L2-JPINFRATEC | UNCHECKED | event_type=insolvency_resolution; suspended_date=2023-03-08; holder_outcome=cash; record_date=2024-06-21; trading_resumed=no | announced_date, last_trade_date, effective_date, cash_per_share, cash_available_date |
 | L2-JSLHISAR | UNCHECKED | event_type=merger; suspended_date=2023-03-09; last_trade_date=2023-03-08; announced_date=2020-12-29; effective_date=2023-03-02; holder_outcome=swap; swap_new_shares=195; swap_old_shares=100; acquirer=JSL; record_date=2023-03-09; trading_resumed=no | shares_available_date, old_face_value, acquirer_face_value |
+| L2-JSWISPAT | UNCHECKED | event_type=merger; suspended_date=2013-06-11; last_trade_date=2013-06-10; announced_date=2012-09-01; effective_date=2013-06-01; holder_outcome=swap; swap_new_shares=1; swap_old_shares=72; acquirer=JSWSTEEL; old_face_value=10; acquirer_face_value=10; record_date=2013-06-12; trading_resumed=no | shares_available_date |
+| L2-JYOTISTRUC | UNCHECKED | event_type=no_cessation; holder_outcome=continues |  |
+| L2-KEMROCK | UNCHECKED | event_type=compulsory_delisting; announced_date=2018-02-28; effective_date=2018-05-30; holder_outcome=none_documented; trading_resumed=no | suspended_date, last_trade_date |
+| L2-KGL | UNCHECKED | event_type=suspension; holder_outcome=none_documented; trading_resumed=no | suspended_date, last_trade_date, announced_date |
+| L2-KSK | UNCHECKED | event_type=insolvency_resolution; announced_date=2021-06-22; effective_date=2021-04-28; holder_outcome=cancelled; old_face_value=10; trading_resumed=no | suspended_date, last_trade_date |
+| L2-KWALITY | UNCHECKED | event_type=liquidation; announced_date=2021-01-12; effective_date=2022-02-28; holder_outcome=cancelled; trading_resumed=no | suspended_date, last_trade_date |
+| L2-LITL | UNCHECKED | event_type=liquidation; announced_date=2018-08-29; effective_date=2019-10-17; holder_outcome=none_documented; trading_resumed=no | suspended_date, last_trade_date |
+| L2-MANDHANA | UNCHECKED | event_type=capital_reduction; suspended_date=2019-02-14; last_trade_date=2019-02-13; announced_date=2018-12-04; holder_outcome=continues; swap_new_shares=1; swap_old_shares=10; record_date=2019-02-15; trading_resumed=no | effective_date |
 | L2-MANPASAND | UNCHECKED | event_type=suspension; holder_outcome=none_documented; trading_resumed=no | suspended_date, announced_date, last_trade_date |
+| L2-MAXINDIA | UNCHECKED | event_type=merger; suspended_date=2020-06-12; last_trade_date=2020-06-11; announced_date=2018-12-24; effective_date=2020-06-01; holder_outcome=swap; swap_new_shares=99; swap_old_shares=100; acquirer=MAXHEALTH; old_face_value=2; acquirer_face_value=10; record_date=2020-06-15; trading_resumed=no | shares_available_date |
+| L2-MERCATOR | UNCHECKED | event_type=liquidation; announced_date=2023-03-08; holder_outcome=none_documented; trading_resumed=no | suspended_date, last_trade_date |
+| L2-MINDTREE | UNCHECKED | event_type=merger; suspended_date=2022-11-23; last_trade_date=2022-11-22; announced_date=2022-05-06; effective_date=2022-11-14; holder_outcome=swap; swap_new_shares=73; swap_old_shares=100; acquirer=LTI; old_face_value=10; acquirer_face_value=1; record_date=2022-11-24; trading_resumed=no | shares_available_date |
+| L2-MONNETISPA | UNCHECKED | event_type=capital_reduction; suspended_date=2018-08-29; last_trade_date=2018-08-28; announced_date=2018-07-19; holder_outcome=continues; old_face_value=10; record_date=2018-08-30; trading_resumed=yes | effective_date, swap_new_shares, swap_old_shares, resumed_date |
+| L2-MONSANTO | UNCHECKED | event_type=merger; suspended_date=2019-09-27; last_trade_date=2019-09-26; announced_date=2018-11-14; effective_date=2019-09-16; holder_outcome=swap; swap_new_shares=2; swap_old_shares=3; acquirer=BAYERCROP; old_face_value=10; acquirer_face_value=10; record_date=2019-09-30; trading_resumed=no | shares_available_date |
+| L2-ONELIFECAP | UNCHECKED | event_type=no_cessation; holder_outcome=continues |  |
 
 ## List 3: Schemes (0 of 28 recorded)
 
@@ -57,7 +71,21 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - L2-IVRCLINFRA: UNCHECKED; missing last_trade_date
 - L2-JPINFRATEC: UNCHECKED; missing announced_date, last_trade_date, effective_date, cash_per_share, cash_available_date
 - L2-JSLHISAR: UNCHECKED; missing shares_available_date, old_face_value, acquirer_face_value
+- L2-JSWISPAT: UNCHECKED; missing shares_available_date
+- L2-JYOTISTRUC: UNCHECKED
+- L2-KEMROCK: UNCHECKED; missing suspended_date, last_trade_date
+- L2-KGL: UNCHECKED; missing suspended_date, last_trade_date, announced_date
+- L2-KSK: UNCHECKED; missing suspended_date, last_trade_date
+- L2-KWALITY: UNCHECKED; missing suspended_date, last_trade_date
+- L2-LITL: UNCHECKED; missing suspended_date, last_trade_date
+- L2-MANDHANA: UNCHECKED; missing effective_date
 - L2-MANPASAND: UNCHECKED; missing suspended_date, announced_date, last_trade_date
+- L2-MAXINDIA: UNCHECKED; missing shares_available_date
+- L2-MERCATOR: UNCHECKED; missing suspended_date, last_trade_date
+- L2-MINDTREE: UNCHECKED; missing shares_available_date
+- L2-MONNETISPA: UNCHECKED; missing effective_date, swap_new_shares, swap_old_shares, resumed_date
+- L2-MONSANTO: UNCHECKED; missing shares_available_date
+- L2-ONELIFECAP: UNCHECKED
 - Not yet recorded: L2-KSOILS
 - Not yet recorded: L2-FKONCO
 - Not yet recorded: L2-SHREEASHTA
@@ -108,20 +136,6 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - Not yet recorded: L2-GRUH
 - Not yet recorded: L2-GSKCONS
 - Not yet recorded: L2-GTOFFSHORE
-- Not yet recorded: L2-JSWISPAT
-- Not yet recorded: L2-JYOTISTRUC
-- Not yet recorded: L2-KEMROCK
-- Not yet recorded: L2-KGL
-- Not yet recorded: L2-KSK
-- Not yet recorded: L2-KWALITY
-- Not yet recorded: L2-LITL
-- Not yet recorded: L2-MANDHANA
-- Not yet recorded: L2-MAXINDIA
-- Not yet recorded: L2-MERCATOR
-- Not yet recorded: L2-MINDTREE
-- Not yet recorded: L2-MONNETISPA
-- Not yet recorded: L2-MONSANTO
-- Not yet recorded: L2-ONELIFECAP
 - Not yet recorded: L2-OPTOCIRCUI
 - Not yet recorded: L2-ORBITCORP
 - Not yet recorded: L2-ORCHIDPHAR
@@ -190,3 +204,7 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - L1-MOIL-2022-02-17: The 17-Feb-2022 row (record date 19-Feb-2022) carries a record date the company withdrew on 3-Feb-2022 ("inadvertently intimated the 19.02.2022"). NSE also lists a second row, ex 24-Feb-2022 / record 26-Feb-2022, Rs 3, for the same interim dividend. One dividend, two export rows.
 - L1-GRINFRA-2022-11-17: The NSE export has an "Interim Dividend" row (ex 17-Nov-2022, record 18-Nov-2022) but the board deferred the declaration on 10-Nov-2022; no dividend was declared for that record date in the filings searched.
 - L2-JPINFRATEC: Suspended 2023-03-08, inside the valuation window; the only payment to holders is an aggregate exit price (Rs 0.14 crore for 54,19,33,497 shares) with record date 2024-06-21, after the window.
+- L2-KWALITY: Old equity cancelled for a consideration "equivalent to the amount to be received by the shareholders under Section 53 of the IBC, if any"; no amount is stated.
+- L2-MANDHANA: Capital reduction 10:1 with trading suspended from 2019-02-14 and no resumption found by 2023-03-31; a second reduction followed (record date 2021-06-05).
+- L2-MAXINDIA: One old share gives two different listed securities (99/100 Max Healthcare and 1/5 new Max India); the single swap fields hold only the Max Healthcare leg.
+- L2-MONNETISPA: Capital reduction without payout followed by consolidation (Rs 10 -> Rs 3.30 -> Rs 10 face) with trading suspended from 2018-08-29 and resumption date not found.
