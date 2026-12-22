@@ -103,3 +103,30 @@ The checks test the price-time rule and this book builder against what NASDAQ pu
 | Runtime, gzip pipe plus checker | 2 to 8 minutes | about 9 GB unpacked, one hash lookup per message |
 | Peak memory of the checker | under 600 MB | a few million live orders at about 100 bytes |
 | Symbols in the directory | 8,000 to 9,500 | all Nasdaq, NYSE, Arca and Cboe listings plus test symbols |
+
+---
+
+## 2026-12-23: status, real day not yet run
+
+No NASDAQ data file has been downloaded, so checks 1-6 have no results and no prediction is tested yet.
+The task requires 15 GB of free disk before downloading; the machine had 15.5 GB when work started and
+12.8 GB once the code was ready, because other work was writing to the same disk.
+
+Done without data: tests on hand-made messages (Release, ASan + UBSan), a truncation and corruption fuzz,
+and the Python book (`tests/itch50_independent.py`, written by a separate agent from the spec only) giving
+identical snapshots to the C++ book on five made-up days (`tests/itch50_synthetic.py`). Made-up days test
+that the two books agree with each other, not that either agrees with NASDAQ.
+
+### Run (from `engine/`, with at least 15 GB free)
+
+```sh
+D=~/alphacore-wt/itch-data; mkdir -p $D
+F='07302019.NASDAQ_ITCH50.gz'; U='https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH'
+curl -C - -o $D/$F $U/$F && curl -o $D/$F.md5sum $U/$F.md5sum && md5 $D/$F && cat $D/$F.md5sum
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --target itch50_check
+set -o pipefail
+gzip -dc $D/$F | /usr/bin/time -l build/itch50_check $D/snap_cpp.txt $D/detail.log | tee $D/results.txt
+gzip -dc $D/$F | python3 -I tests/itch50_independent.py $D/snap_py.txt && cmp $D/snap_cpp.txt $D/snap_py.txt
+```
+
+The development file is `Nasdaq%20BX%20ITCH/20190730.BX_ITCH_50.gz` (391 MB), run the same way.
