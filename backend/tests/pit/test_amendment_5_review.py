@@ -248,3 +248,42 @@ def test_audit_applies_the_added_decisions(tmp_path):
     assert "N01" in audit.render(got) and "Interim Dividend - Rs 7 Per Share" in audit.render(got)
     without = audit.audit([tmp_path / "nse.csv"], lists)  # no manifest: no retrieval date, no face value
     assert "2015-06-03" in [r["ex_date"] for r in without["needs document"]]
+
+
+def test_a_gap_between_exports_is_not_coverage():
+    a, b = (date(2013, 1, 1), date(2013, 12, 31)), (date(2015, 1, 1), date(2015, 12, 31))
+    assert not ac.covers([a, b], date(2013, 6, 1), date(2015, 6, 1))
+    assert ac.covers([a, (date(2014, 1, 1), date(2014, 12, 31)), b], date(2013, 6, 1), date(2015, 6, 1))
+
+
+def test_two_splits_on_one_date_need_a_document_even_if_both_end_at_the_column():
+    history = [split(date(2015, 1, 5), 10, 2), split(date(2015, 1, 5), 5, 2)]
+    assert ac.face_value_on(DAY, "2", history, RETRIEVED) == (None, "two different splits on one date")
+
+
+def test_an_untyped_dividend_does_not_hide_two_amounts_of_one_type(tmp_path, repo):  # noqa: F811
+    rows = [("N00", p, DAY) for p in ("Dividend - Rs 0.05 Per Share", "Interim Dividend - Rs 0.10 Per Share",
+                                      "Interim Dividend - Rs 0.20 Per Share")]
+    got = phase_one(tmp_path, repo, export_rows=rows)
+    assert got["status"] == "fail", got["problems"]
+
+
+def test_the_record_lists_face_values_and_ignored_rows(tmp_path, repo):  # noqa: F811
+    rows = [("N00", "Dividend - 1%", DAY), ("N00", "Dividend", DAY)]
+    got = phase_one(tmp_path, repo, export_rows=rows)
+    assert [x["face_value"] for x in got["face_values"]] == [10]
+    assert [x["row"] for x in got["ignored_no_amount"]] == ["Dividend"]
+
+
+def test_audit_follows_a_rename_and_reports_clashes_and_face_values(tmp_path):
+    rows = [("WAS", "Dividend - Rs 5 Per Share", DAY), ("WAS", "Special Dividend - Rs 5 Per Share", DAY),
+            ("WAS", "Dividend - 40%", date(2015, 6, 3))]
+    write_archive(tmp_path / "a")
+    (tmp_path / "nse.csv").write_text(export(rows))
+    (tmp_path / "changes.csv").write_text("NAME,OLD,NEW,DATE\nx,WAS,N00,01-JAN-2020\n")
+    lists = sorted((tmp_path / "a" / "lists").iterdir())[:1]
+    got = audit.audit([tmp_path / "nse.csv"], lists, symbolchange=tmp_path / "changes.csv")
+    assert got["rows"] == 3 and got["groups"]["needs document"] == 3
+    assert [r["reason"] for r in got["needs document"]].count(
+        "the same amount in two rows, one without a stated type") == 2
+    assert [(x["symbol"], x["face_value"]) for x in got["face_values"]] == [("WAS", None)]

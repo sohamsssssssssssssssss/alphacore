@@ -46,8 +46,6 @@ def _day_reasons(payments, others, clash):
     try:
         records = ac.resolve_records(records)
         if records:
-            if not ac._head(records) and ac.same_day_bases(records, PLACEHOLDER):
-                return []
             ac.combine(records, PLACEHOLDER, PLACEHOLDER)
     except ac.PitError as exc:
         return [exc.problem.detail]
