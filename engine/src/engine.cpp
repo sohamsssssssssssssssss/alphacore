@@ -189,7 +189,8 @@ WorkerThread::Book* WorkerThread::find_or_create_book(std::uint32_t symbol_id) {
     }
     if (books_.size() < max_books_) {
         try {
-            return books_.emplace(symbol_id, std::make_unique<Book>(min_price_, max_price_, tick_size_, &order_index_))
+            return books_.emplace(symbol_id, std::make_unique<Book>(min_price_, max_price_, tick_size_, &order_index_,
+                                                              &chunk_pool_))
                 .first->second.get();
         } catch (const std::bad_alloc&) {
             // Out of memory: fall through and reuse an empty book.

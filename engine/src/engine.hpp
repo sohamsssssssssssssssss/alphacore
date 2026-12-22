@@ -146,9 +146,10 @@ public:
 
 private:
     struct Book {
-        Book(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, OrderIndex* index)
-            : bids(min_price, max_price, tick_size, false, index),
-              asks(min_price, max_price, tick_size, false, index) {}
+        Book(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size, OrderIndex* index,
+             ChunkPool* chunks)
+            : bids(min_price, max_price, tick_size, false, index, chunks),
+              asks(min_price, max_price, tick_size, false, index, chunks) {}
         FlatPriceMap bids;
         FlatPriceMap asks;
     };
@@ -173,6 +174,7 @@ private:
     const std::int64_t max_price_;
     const std::int64_t tick_size_;
     OrderIndex order_index_;  // shared by all books: one lookup finds any live id
+    ChunkPool chunk_pool_;    // shared too; chunks in use or pooled never exceed the order pool's size
     std::unordered_map<std::uint32_t, std::unique_ptr<Book>> books_;
     std::unordered_set<std::uint32_t> empty_books_;  // symbols whose book holds no order: reusable at the cap
     const std::size_t max_books_;
