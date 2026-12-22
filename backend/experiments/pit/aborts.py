@@ -91,9 +91,8 @@ class Scope:
     def _key(self, symbol, on):
         from .identity import FORMATION_START, canonical, untagged  # identity imports this module
 
-        if on is None:
-            return untagged(canonical(symbol, FORMATION_START, self.changes))
-        return canonical(symbol, on, self.changes)
+        # every holder of a symbol counts: a filter that can only widen never drops a held name's problem
+        return untagged(canonical(symbol, on or FORMATION_START, self.changes))
 
     def add(self, symbols, start, end):
         for symbol in symbols:

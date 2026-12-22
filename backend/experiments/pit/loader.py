@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from dataclasses import asdict, dataclass, fields, replace
 from datetime import date, datetime, timedelta
@@ -185,6 +185,13 @@ def _replaced_by_cessation(rows, sessions, records, ex_date):
     return not ac.keeps_trading(rows, sessions, ex_date) and any(
         c.kind in simulator.CONSIDERATION and c.effective and abs((c.effective - ex_date).days) <= ac.MOVED_DAYS
         for c in records)
+
+
+def _stops_after_ex_date(rows, sessions, ex_date):
+    """Traded on the ex-date session but not after: without a trade that day the delayed-open rule aborts itself."""
+    i = bisect_left(sessions, ex_date)
+    day = sessions[i] if i < len(sessions) else None
+    return day in rows and valid_observation(rows[day]) and not ac.keeps_trading(rows, sessions, ex_date)
 
 
 def _resumed_reduction(rows, sessions, records, ex_date):
@@ -364,11 +371,10 @@ def _load(root, universe_path, window):
                 readings = [x for x in readings if not x.scheme]
                 if not readings:
                     continue
-            elif readings and any(x.scheme for x in readings) and not ac.keeps_trading(
+            elif readings and any(x.scheme for x in readings) and _stops_after_ex_date(
                     rows.get(security, {}), sessions, ex_date):  # A5 §1: the ex-date open may not price it
                 problems.append(Problem(Reason.NO_OPEN_WITHIN_5, "scheme row on a name that does not keep trading "
                                         "and has no consideration record", symbol, ex_date))
-                continue
             if readings and _resumed_reduction(rows.get(security, {}), sessions, cessations.get(security, []), ex_date):
                 to_cessation += [{"symbol": r["symbol"], "ex_date": ex_date.isoformat(), "row": purpose}
                                  for x in readings if x.kind is ac.Kind.REDUCTION]
