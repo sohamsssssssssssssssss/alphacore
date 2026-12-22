@@ -68,6 +68,21 @@ PYBIND11_MODULE(alphacore_cpp, m) {
         .def_readonly("symbol_id", &Reject::symbol_id)
         .def_property_readonly("reason", [](const Reject& r) { return to_string(r.reason); });
 
+    py::class_<Report>(m, "Report")
+        .def_property_readonly("kind", [](const Report& r) {
+            static constexpr const char* kKinds[] = {"cancelled", "replaced", "cancel rejected", "modify rejected"};
+            return kKinds[static_cast<std::size_t>(r.kind)];
+        })
+        .def_readonly("order_id", &Report::order_id)
+        .def_readonly("symbol_id", &Report::symbol_id)
+        .def_readonly("price", &Report::price)
+        .def_readonly("filled", &Report::filled)
+        .def_readonly("leaves", &Report::leaves)
+        .def_property_readonly("reason", [](const Report& r) -> py::object {
+            const bool rejected = r.kind == ReportKind::CancelRejected || r.kind == ReportKind::ModifyRejected;
+            return rejected ? py::object(py::str(to_string(r.reason))) : py::object(py::none());
+        });
+
     py::class_<MatchingEngine>(m, "MatchingEngine")
         // Prices are integers; an ItchReplayer takes the range of the engine it is given.
         .def(py::init([](std::size_t num_threads, std::int64_t min_price, std::int64_t max_price,
@@ -96,6 +111,35 @@ PYBIND11_MODULE(alphacore_cpp, m) {
             }
             return queued ? py::object(py::none()) : py::object(py::str(to_string(why)));
         }, py::arg("order"))
+        // cancel/modify return None when queued, else the reason; the answer arrives through pop_report(),
+        // which holds what pop_trade() has passed over, so drain the trades first.
+        .def("cancel", [](MatchingEngine& eng, std::uint64_t order_id, std::uint32_t symbol_id) {
+            RejectReason why{};
+            bool queued = false;
+            {
+                py::gil_scoped_release release;
+                queued = eng.cancel(order_id, symbol_id, 0, &why);
+            }
+            return queued ? py::object(py::none()) : py::object(py::str(to_string(why)));
+        }, py::arg("order_id"), py::arg("symbol_id"))
+        .def("modify", [](MatchingEngine& eng, std::uint64_t order_id, std::uint32_t symbol_id, std::int64_t price,
+                          std::uint32_t qty) {
+            RejectReason why{};
+            bool queued = false;
+            {
+                py::gil_scoped_release release;
+                queued = eng.modify(order_id, symbol_id, price, qty, 0, &why);
+            }
+            return queued ? py::object(py::none()) : py::object(py::str(to_string(why)));
+        }, py::arg("order_id"), py::arg("symbol_id"), py::arg("price"), py::arg("qty"))
+        .def("pop_report", [](MatchingEngine& eng) -> py::object {
+            Report r{};
+            if (eng.pop_report(r)) {
+                return py::cast(r);
+            }
+            return py::none();
+        })
+        .def_property_readonly("reports_dropped", &MatchingEngine::reports_dropped)
         .def_property_readonly("rejected_orders", &MatchingEngine::rejected_orders)
         .def_property_readonly("rejects_dropped", &MatchingEngine::rejects_dropped)
         .def("reject_counts", [](const MatchingEngine& eng) {
