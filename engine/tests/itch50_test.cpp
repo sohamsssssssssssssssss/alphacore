@@ -58,7 +58,8 @@ static void test_lengths_and_framing() {
     std::string error;
     for (const auto& [type, length] : table) {
         CHECK(itch50::message_length(static_cast<std::uint8_t>(type)) == length);
-        const std::string good = std::string(1, type) + std::string(length - 1, '\0');
+        std::string good = std::string(1, type) + std::string(length - 1, '\0');
+        if (type == 'A' || type == 'F') good[19] = 'B';  // the one field the parser validates
         itch50::Checker ok;
         CHECK(run(framed(good) + kEnd, ok, error));
         CHECK(ok.results().count[static_cast<std::uint8_t>(type)] == 1);

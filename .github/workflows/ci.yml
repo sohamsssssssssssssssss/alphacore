@@ -212,6 +212,17 @@ jobs:
           ./build/itch_corpus_test
           ./build_asan/itch_corpus_test
 
+      - name: Run ITCH 5.0 tests (Release and ASan + UBSan; hand-made messages only)
+        env:
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: |
+          cd engine
+          for dir in build build_asan; do
+            cmake --build $dir -j$(nproc) --target itch50_test itch50_fuzz_test itch50_check
+            ./$dir/itch50_test
+            ./$dir/itch50_fuzz_test 20000
+          done
+
       - name: Build C++ bridge and run its smoke test
         run: |
           cmake --build engine/build -j$(nproc) --target alphacore_cpp
