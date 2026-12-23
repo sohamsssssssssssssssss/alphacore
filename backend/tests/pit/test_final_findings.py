@@ -7,12 +7,12 @@ import pytest
 from experiments.pit import simulator
 from experiments.pit.aborts import PitAbort
 from experiments.pit.bhavcopy import Row
-from experiments.pit.inputs import Cessation, Config
-from experiments.pit.loader import Window  # noqa: F401
+from experiments.pit.inputs import Cessation, Config, Market
 from engines.cost_model import CostModel
 
 from . import random_market
 from .random_market import EXEC, S
+from .test_amendment_5 import DAY, DIK, cash_record, loaded
 
 BASKET = Config(min_eligible=5, top_divisor=3)
 
@@ -154,3 +154,17 @@ def test_a_holder_into_an_execution_on_the_effective_date():
     assert a[:3] == b[:3] and a[2][3].holdings == walk_to(gone, config, last)[2][3].holdings
     held = walk_to(traded, config, following)[3][3].holdings
     assert held == walk_to(gone, config, following)[3][3].holdings
+
+
+# the loader's half of 1: a scheme row beside a consideration record is a factor only if the name keeps trading
+def test_a_scheme_row_factor_waits_for_the_trade_that_decides_it(tmp_path):
+    record = cash_record("2013-06-05")
+    got = loaded(tmp_path, ["Scheme Of Amalgamation"], cessations=[record])
+    market = Market(got.sessions, got.rows, got.actions, got.members["point_in_time"], got.terminal, got.cessations)
+    security = next(s for s in got.cessations)
+
+    def kinds(through):
+        return [a.kind for a in simulator.action_records(market, through).get(security, [])]
+
+    assert kinds(DAY) == []  # it traded on the ex-date; nothing after is known yet
+    assert kinds(got.sessions[got.sessions.index(DAY) + 1]) == [DIK] == kinds(None)
