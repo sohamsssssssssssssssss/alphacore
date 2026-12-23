@@ -265,7 +265,9 @@ def _load(root, universe_path, window):
                      if "terms/confirmations.jsonl" in archive.entries else [])
     wanted |= {r.get(k) for r in term_actions + cessation_records + confirmations
                for k in ("symbol", "security", "acquirer")} - {None}
-    for _ in range(3):  # names connected through symbolchange.csv
+    known = 0
+    while len(wanted) > known:  # names connected through symbolchange.csv, however long the chain
+        known = len(wanted)
         wanted |= {c.new for c in changes if c.old in wanted} | {c.old for c in changes if c.new in wanted}
     linked = {isin for k in links for isin in (k.old, k.new)}
 
