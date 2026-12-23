@@ -3418,6 +3418,129 @@
   "resolutions": {}
  },
  {
+  "id": "L2-ORCHIDPHAR",
+  "list": 2,
+  "symbol": "ORCHIDPHAR",
+  "list_symbols": [
+   "ORCHIDCHEM"
+  ],
+  "company": "Orchid Pharma Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-ORCHIDPHAR",
+   "fields": {
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 1,
+     "quote": "post capital reduction pursuant to Resolution Plan approved by"
+    },
+    "suspended_date": {
+     "value": "2019-07-25",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended w.e.f. July 25, 2019"
+    },
+    "last_trade_date": {
+     "value": "2019-07-24",
+     "src": 2,
+     "page": 1,
+     "quote": "closing hours of trading on July 24, 2019"
+    },
+    "record_date": {
+     "value": "2019-07-27",
+     "src": 2,
+     "page": 1,
+     "quote": "has fixed Record Date as July 27, 2019"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 3,
+     "page": 2,
+     "quote": "8,89,64,327 equity shares of Rs.10 each to Rs.40,81,640 divided into 4,08,164 equity shares of Rs.10 each"
+    },
+    "swap_new_shares": {
+     "value": 408164,
+     "src": 3,
+     "page": 2,
+     "quote": "8,89,64,327 equity shares of Rs.10 each to Rs.40,81,640 divided into 4,08,164 equity shares of Rs.10 each"
+    },
+    "swap_old_shares": {
+     "value": 88964327,
+     "src": 3,
+     "page": 2,
+     "quote": "8,89,64,327 equity shares of Rs.10 each to Rs.40,81,640 divided into 4,08,164 equity shares of Rs.10 each"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 2,
+     "quote": "8,89,64,327 equity shares of Rs.10 each to Rs.40,81,640 divided into 4,08,164 equity shares of Rs.10 each"
+    },
+    "shares_available_date": {
+     "value": "2020-11-02",
+     "src": 1,
+     "page": 1,
+     "quote": "with effect from November 02, 2020"
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 1,
+     "page": 1,
+     "quote": "with effect from November 02, 2020"
+    },
+    "resumed_date": {
+     "value": "2020-11-02",
+     "src": 1,
+     "page": 1,
+     "quote": "with effect from November 02, 2020"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML46195.zip",
+     "sha256": "88b60e35026e4975f9abd24bedf040d47b5d3000fd81b66bb7f415bc8b06fd1a",
+     "retrieved_utc": "2026-12-22T22:51:06Z",
+     "title": "CML46195.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ORCHIDPHAR&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "33033593c7769b9e3714ef5e9c29e07e4df1cd1faa0843f24015eddc3a847e07",
+     "retrieved_utc": "2026-12-22T22:28:43Z",
+     "title": "corporate-announcements?index=equities&symbol=ORCHIDPHAR&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_17072019173458_Orchid_RD_250.pdf",
+     "sha256": "a98e59baae330fc47d2e830aca9d688586032cc828afcb5a863a3b0b2c6300d2",
+     "retrieved_utc": "2026-12-23T07:20:43Z",
+     "title": "listcontract3_17072019173458_Orchid_RD_250.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for ORCHIDPHAR",
+    "NSE circular CML46195",
+    "record-date letter of 2019-07-17"
+   ],
+   "notes": "swap_new/old are aggregate totals stated; fractions go to a trust for sale. Relisted as ORCHPHARMA."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
   "id": "L2-ORIENTBANK",
   "list": 2,
   "symbol": "ORIENTBANK",
@@ -3561,6 +3684,269 @@
     "NSE corporate-announcements API (2012-2024) for ORIENTBANK, PNB"
    ],
    "notes": "shares_available_date quote is the BSE notice 20200413-42 enclosed in the PNB filing; the same filing states NSE also granted trading approval on 2020-04-13."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-RANBAXY",
+  "list": 2,
+  "symbol": "RANBAXY",
+  "list_symbols": [
+   "RANBAXY"
+  ],
+  "company": "Ranbaxy Laboratories Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-RANBAXY",
+   "fields": {
+    "announced_date": {
+     "value": "2014-04-07",
+     "src": 1,
+     "page": 1,
+     "quote": "\"Sun Pharma to acquire Ranbaxy in a US$ 4 Billion Landmark transaction.\""
+    },
+    "effective_date": {
+     "value": "2015-03-24",
+     "src": 2,
+     "page": 1,
+     "quote": "on March 24, 2015 and with these filings the merger of Ranbaxy into Sun Pharma has been consummated."
+    },
+    "record_date": {
+     "value": "2015-04-07",
+     "src": 1,
+     "page": 1,
+     "quote": "fixed Record Date as April 7, 2015"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 1,
+     "page": 1,
+     "quote": "8 ( eight) equity shares of Re.1 each of the Company for every 10 (ten) equity shares of Rs.5 each of erstwhile Ranbaxy"
+    },
+    "swap_new_shares": {
+     "value": 8,
+     "src": 1,
+     "page": 1,
+     "quote": "8 ( eight) equity shares of Re.1 each of the Company for every 10 (ten) equity shares of Rs.5 each of erstwhile Ranbaxy"
+    },
+    "swap_old_shares": {
+     "value": 10,
+     "src": 1,
+     "page": 1,
+     "quote": "8 ( eight) equity shares of Re.1 each of the Company for every 10 (ten) equity shares of Rs.5 each of erstwhile Ranbaxy"
+    },
+    "acquirer": {
+     "value": "SUNPHARMA",
+     "src": 1,
+     "page": 1,
+     "quote": "8 ( eight) equity shares of Re.1 each of the Company for every 10 (ten) equity shares of Rs.5 each of erstwhile Ranbaxy"
+    },
+    "old_face_value": {
+     "value": 5,
+     "src": 1,
+     "page": 1,
+     "quote": "8 ( eight) equity shares of Re.1 each of the Company for every 10 (ten) equity shares of Rs.5 each of erstwhile Ranbaxy"
+    },
+    "acquirer_face_value": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "8 ( eight) equity shares of Re.1 each of the Company for every 10 (ten) equity shares of Rs.5 each of erstwhile Ranbaxy"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "suspended_date": {
+     "value": "2015-04-06",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. April 06, 2015"
+    },
+    "last_trade_date": {
+     "value": "2015-04-01",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on April 1, 2015"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. April 06, 2015"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. April 06, 2015"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RANBAXY&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "137a6509be65f30d77fc2d60f9d0169eaa089aadccde57eddb2a3bf01e6cf8db",
+     "retrieved_utc": "2026-12-22T22:29:05Z",
+     "title": "corporate-announcements?index=equities&symbol=RANBAXY&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SUNPHARMA&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "d832e47743c27e2eaf244b89f0565d0acdfcd593877b35f4eadcc1f8c1a0c456",
+     "retrieved_utc": "2026-12-22T23:02:21Z",
+     "title": "corporate-announcements?index=equities&symbol=SUNPHARMA&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for RANBAXY and the acquirer (no listing/trading-approval notice found for the new shares)",
+    ""
+   ],
+   "notes": "Allotment 2015-04-10 (allotment, not listing). Appointed date 2014-04-01 differs from effective date."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-RUCHISOYA",
+  "list": 2,
+  "symbol": "RUCHISOYA",
+  "list_symbols": [
+   "RUCHISOYA"
+  ],
+  "company": "Ruchi Soya Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "announced_date",
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L2-RUCHISOYA",
+   "fields": {
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 1,
+     "quote": "post capital reduction pursuant to Resolution Plan approved by NCLT"
+    },
+    "suspended_date": {
+     "value": "2019-11-14",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended w.e.f. November 14, 2019"
+    },
+    "last_trade_date": {
+     "value": "2019-11-13",
+     "src": 2,
+     "page": 1,
+     "quote": "closing hours of trading on November 13, 2019"
+    },
+    "announced_date": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2019-11-16",
+     "src": 2,
+     "page": 1,
+     "quote": "has fixed Record Date as November 16, 2019"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 3,
+     "quote": "33 ,41,00,722 equity shares of Rs. 2/ - each to Rs. 66,82,014/- divided into 33,41,007 equity shares of Rs. 2/- each"
+    },
+    "swap_new_shares": {
+     "value": 3341007,
+     "src": 1,
+     "page": 3,
+     "quote": "33 ,41,00,722 equity shares of Rs. 2/ - each to Rs. 66,82,014/- divided into 33,41,007 equity shares of Rs. 2/- each"
+    },
+    "swap_old_shares": {
+     "value": 334100722,
+     "src": 1,
+     "page": 3,
+     "quote": "33 ,41,00,722 equity shares of Rs. 2/ - each to Rs. 66,82,014/- divided into 33,41,007 equity shares of Rs. 2/- each"
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 1,
+     "page": 3,
+     "quote": "33 ,41,00,722 equity shares of Rs. 2/ - each to Rs. 66,82,014/- divided into 33,41,007 equity shares of Rs. 2/- each"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "shares_available_date": {
+     "value": "2020-01-24",
+     "src": 1,
+     "page": 1,
+     "quote": "with effect from January 24, 2020"
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 1,
+     "page": 1,
+     "quote": "with effect from January 24, 2020"
+    },
+    "resumed_date": {
+     "value": "2020-01-24",
+     "src": 1,
+     "page": 1,
+     "quote": "with effect from January 24, 2020"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML43307.zip",
+     "sha256": "db0a7abe190773484b442ed1d9278496dc9412417b6c7d6c96c046712b35cfc3",
+     "retrieved_utc": "2026-12-22T22:51:49Z",
+     "title": "CML43307.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RUCHISOYA&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "14df6e5a8943a1803bda2abee06a56ffb19309b9269913ccd58d16ce70e79e2c",
+     "retrieved_utc": "2026-12-22T22:29:17Z",
+     "title": "corporate-announcements?index=equities&symbol=RUCHISOYA&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "announced_date",
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for RUCHISOYA",
+    "NSE circular CML43307",
+    "scanned record-date letter of 2019-11-05 (no ratio stated)"
+   ],
+   "notes": "swap_new/old are the aggregate share totals stated in the circular (about 1 per 100); no per-holder ratio wording or fraction rule found. Company later renamed Patanjali Foods."
   },
   "checker": null,
   "resolutions": {}
@@ -3832,6 +4218,684 @@
   "resolutions": {}
  },
  {
+  "id": "L2-SHASUNPHAR",
+  "list": 2,
+  "symbol": "SHASUNPHAR",
+  "list_symbols": [
+   "SHASUNPHAR"
+  ],
+  "company": "Shasun Pharmaceuticals Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date",
+   "trading_resumed",
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-SHASUNPHAR",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "Scheme of Amalgamation of Shasun Pharmaceuticals Limited with Strides Arcolab Limited"
+    },
+    "announced_date": {
+     "value": "2014-09-29",
+     "src": 2,
+     "page": 1,
+     "quote": "has approved a scheme of amalgamation between the Company and Strides Arcolab"
+    },
+    "effective_date": {
+     "value": "2015-11-19",
+     "src": 1,
+     "page": 1,
+     "quote": "the Scheme of Amalgamation is effective as of November 19, 2015."
+    },
+    "record_date": {
+     "value": "2015-11-19",
+     "src": 1,
+     "page": 1,
+     "quote": "November 19, 2015 shall be the Record Date"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 1,
+     "page": 1,
+     "quote": "in the exchange ratio of 5 (five) equity shares of Rs. 10/- each of Strides for every 16 (sixteen) equity shares of Rs. 2/- each held in Shasun."
+    },
+    "swap_new_shares": {
+     "value": 5,
+     "src": 1,
+     "page": 1,
+     "quote": "in the exchange ratio of 5 (five) equity shares of Rs. 10/- each of Strides for every 16 (sixteen) equity shares of Rs. 2/- each held in Shasun."
+    },
+    "swap_old_shares": {
+     "value": 16,
+     "src": 1,
+     "page": 1,
+     "quote": "in the exchange ratio of 5 (five) equity shares of Rs. 10/- each of Strides for every 16 (sixteen) equity shares of Rs. 2/- each held in Shasun."
+    },
+    "acquirer": {
+     "value": "STAR",
+     "src": 1,
+     "page": 1,
+     "quote": "Scrip code: STAR"
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 1,
+     "page": 1,
+     "quote": "in the exchange ratio of 5 (five) equity shares of Rs. 10/- each of Strides for every 16 (sixteen) equity shares of Rs. 2/- each held in Shasun."
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 1,
+     "page": 1,
+     "quote": "in the exchange ratio of 5 (five) equity shares of Rs. 10/- each of Strides for every 16 (sixteen) equity shares of Rs. 2/- each held in Shasun."
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": null
+    },
+    "shares_available_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Shasun_Star_06112015185754.zip",
+     "sha256": "69dda5bc5019be5d8200326934cc598e616b545455d74f77fe69342560d6bd95",
+     "retrieved_utc": "2026-12-22T23:02:07Z",
+     "title": "Shasun_Star_06112015185754.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHASUNPHAR&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "631772843f3de6890a51a2511068525d58ab4f584b69fd728226f867f2637bd4",
+     "retrieved_utc": "2026-12-22T22:29:34Z",
+     "title": "corporate-announcements?index=equities&symbol=SHASUNPHAR&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date",
+    "trading_resumed",
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SHASUNPHAR and STAR (no suspension or listing notice)",
+    "grep of cached NSE circulars for \"Shasun Pharma\""
+   ],
+   "notes": "Quotes marked img were transcribed from the scanned letter dated 2015-11-05 inside the zip."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SHRIRAMCIT",
+  "list": 2,
+  "symbol": "SHRIRAMCIT",
+  "list_symbols": [
+   "SHRIRAMCIT"
+  ],
+  "company": "Shriram City Union Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date",
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-SHRIRAMCIT",
+   "fields": {
+    "announced_date": {
+     "value": "2021-12-13",
+     "src": 1,
+     "page": 1,
+     "quote": "In continuation to our intimations dated December 13, 2021"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2022-11-30",
+     "src": 2,
+     "page": 1,
+     "quote": "Record date for the purpose of Merger/HiveOff  is 30-Nov-2022."
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 3,
+     "page": 1,
+     "quote": "for every 100 equity shares of Rs.10/ - each fully paid up of SCUF, 155 equity shares of Rs.10/ - each fully paid up of the Company"
+    },
+    "swap_new_shares": {
+     "value": 155,
+     "src": 3,
+     "page": 1,
+     "quote": "for every 100 equity shares of Rs.10/ - each fully paid up of SCUF, 155 equity shares of Rs.10/ - each fully paid up of the Company"
+    },
+    "swap_old_shares": {
+     "value": 100,
+     "src": 3,
+     "page": 1,
+     "quote": "for every 100 equity shares of Rs.10/ - each fully paid up of SCUF, 155 equity shares of Rs.10/ - each fully paid up of the Company"
+    },
+    "acquirer": {
+     "value": "SHRIRAMFIN",
+     "src": 3,
+     "page": 1,
+     "quote": "for every 100 equity shares of Rs.10/ - each fully paid up of SCUF, 155 equity shares of Rs.10/ - each fully paid up of the Company"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 1,
+     "quote": "for every 100 equity shares of Rs.10/ - each fully paid up of SCUF, 155 equity shares of Rs.10/ - each fully paid up of the Company"
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 1,
+     "quote": "for every 100 equity shares of Rs.10/ - each fully paid up of SCUF, 155 equity shares of Rs.10/ - each fully paid up of the Company"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "suspended_date": {
+     "value": "2022-11-29",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended w.e.f. November 29, 2022"
+    },
+    "last_trade_date": {
+     "value": "2022-11-28",
+     "src": 2,
+     "page": 1,
+     "quote": "closing hours of trading on November 28, 2022"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended w.e.f. November 29, 2022"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended w.e.f. November 29, 2022"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_16112022172154_NSEBSEDisclosureunderReg30BoardMeeting16112022.pdf",
+     "sha256": "82bdf4861668afcf44d7a5c53aaa1767fa66dd6f8de521d036a34b8b65dcfbf2",
+     "retrieved_utc": "2026-12-23T07:17:59Z",
+     "title": "SRTRANSFIN_16112022172154_NSEBSEDisclosureunderReg30BoardMeeting16112022.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHRIRAMCIT&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "81af2ea73007c166663ea2432ffe4e2ddc48851256ef4db362835951f013760f",
+     "retrieved_utc": "2026-12-22T22:29:47Z",
+     "title": "corporate-announcements?index=equities&symbol=SHRIRAMCIT&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_12122022193215_OutcomeofBMNSEBSE.pdf",
+     "sha256": "2666c8dfb0d648c22e1653840c6505d46b36c8fa5a65ee5c27d7266867c62854",
+     "retrieved_utc": "2026-12-23T07:18:30Z",
+     "title": "SRTRANSFIN_12122022193215_OutcomeofBMNSEBSE.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "effective_date",
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SHRIRAMCIT and the acquirer (no listing/trading-approval notice found for the new shares)",
+    ""
+   ],
+   "notes": "Acquirer was Shriram Transport Finance (SRTRANSFIN, renamed Shriram Finance). Company letter of 2022-11-19 says Form INC-28 for the SCUF amalgamation has been filed but states no filing date, so effective_date is null. Shares allotted 2022-12-12 (allotment, not listing)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SINTEX",
+  "list": 2,
+  "symbol": "SINTEX",
+  "list_symbols": [
+   "SINTEX"
+  ],
+  "company": "Sintex Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-SINTEX",
+   "fields": {
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 1,
+     "quote": "pursuant to the approval of the resolution plan"
+    },
+    "suspended_date": {
+     "value": "2022-03-22",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended w.e.f. March 22, 2022"
+    },
+    "holder_outcome": {
+     "value": "cancelled",
+     "src": 1,
+     "page": 1,
+     "quote": "existing share capital of the Company shall be reduced to Zero and the Company will be delisted"
+    },
+    "effective_date": {
+     "value": "2023-03-10",
+     "src": 2,
+     "page": 1,
+     "quote": "shall be withdrawn (delisted) w.e.f. March 10, 2023"
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 1,
+     "page": 1,
+     "quote": "the suspension of trading in equity shares of Sintex Industries Limited will be revoked w.e.f. December 12, 2022."
+    },
+    "resumed_date": {
+     "value": "2022-12-12",
+     "src": 1,
+     "page": 1,
+     "quote": "will be revoked w.e.f. December 12, 2022"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML54777.pdf",
+     "sha256": "d88ebbefaebb22a82682ec8fc7a22593a72aefdf55595488a118e1213f49e240",
+     "retrieved_utc": "2026-12-22T22:53:49Z",
+     "title": "CML54777.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SINTEX&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "1beea3f753d0172e0f6e12139a205d25ffb39355310bf906116724d2f31b8fd7",
+     "retrieved_utc": "2026-12-22T22:29:52Z",
+     "title": "corporate-announcements?index=equities&symbol=SINTEX&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SINTEX",
+    "NSE circular CML54777 (revocation per SAT order 2022-11-30)"
+   ],
+   "notes": "Suspended 2022-03-22, traded again from 2022-12-12, delisted 2023-03-10 (date from NSE delisting message). The circular describes the plan as proposed; the NCLT approval was filed 2023-02. The delisting message did not give a new last trading date. suspended_date/last_trade_date are for the first suspension only.",
+   "rules_gap": "Suspended, then resumed under a tribunal order, then delisted on 2023-03-10 with share capital to be reduced to zero; the final last trading date before delisting is not stated."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SREINFRA",
+  "list": 2,
+  "symbol": "SREINFRA",
+  "list_symbols": [
+   "SREINFRA"
+  ],
+  "company": "SREI Infrastructure Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-SREINFRA",
+   "fields": {
+    "event_type": {
+     "value": "no_cessation",
+     "src": 1,
+     "page": 1,
+     "quote": "Trading in the equity shares of SREI Infrastructure Finance Limited shall stand suspended w.e.f August 14, 2023"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "shall stand suspended w.e.f August 14, 2023"
+    },
+    "suspended_date": {
+     "value": "2023-08-14",
+     "src": 1,
+     "page": 1,
+     "quote": "shall stand suspended w.e.f August 14, 2023"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "shall stand suspended w.e.f August 14, 2023"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SREINFRA&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "1fb2aa4e7800859d74f613eb9e1f0961d063840ddb60e240167d4e0860d601f8",
+     "retrieved_utc": "2026-12-22T22:30:00Z",
+     "title": "corporate-announcements?index=equities&symbol=SREINFRA&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SREINFRA",
+    "NSE delisting message of 2023-12-07",
+    "no equity suspension notice dated inside 2013-04-01 to 2023-03-31"
+   ],
+   "notes": "Events fall AFTER the window: suspension 2023-08-14 and delisting under an insolvency resolution plan (NSE message 2023-12-07). Within the window no equity suspension was found."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SUJANATOW",
+  "list": 2,
+  "symbol": "SUJANATOW",
+  "list_symbols": [
+   "SUJANATOW"
+  ],
+  "company": null,
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-SUJANATOW",
+   "fields": {
+    "event_type": {
+     "value": "other",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Consolidation of equity shares from Re.1/- to Rs.10/-."
+    },
+    "suspended_date": {
+     "value": "2013-08-07",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. August 07, 2013"
+    },
+    "last_trade_date": {
+     "value": "2013-08-06",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on August 06, 2013"
+    },
+    "record_date": {
+     "value": "2013-08-10",
+     "src": 1,
+     "page": 1,
+     "quote": "has fixed Record Date as August 10, 2013"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 2,
+     "page": 1,
+     "quote": "Recommencement of trading in the equity share"
+    },
+    "swap_new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "consolidation of 79,00,00,000 equity shares of the nominal value of Re. 1/- each in the authorised share capital of the Company, into 7,90,00,000 equity shares of Rs. 10/- each"
+    },
+    "swap_old_shares": {
+     "value": 10,
+     "src": 1,
+     "page": 1,
+     "quote": "consolidation of 79,00,00,000 equity shares of the nominal value of Re. 1/- each in the authorised share capital of the Company, into 7,90,00,000 equity shares of Rs. 10/- each"
+    },
+    "old_face_value": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "Consolidation of face value of equity shares from Re.1/- each to Rs.10/- each."
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 2,
+     "page": 1,
+     "quote": "with effect from September 11, 2013"
+    },
+    "resumed_date": {
+     "value": "2013-09-11",
+     "src": 2,
+     "page": 1,
+     "quote": "with effect from September 11, 2013"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SUJANATOW&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "1f5f3c91991780323e56723264ee97b3113af6030456663a10d168c3b3289f26",
+     "retrieved_utc": "2026-12-22T22:30:04Z",
+     "title": "corporate-announcements?index=equities&symbol=SUJANATOW&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML24364.pdf",
+     "sha256": "d771350894b64d295c88c9939331dad1d890b879026b3e8c26d84020523b54b4",
+     "retrieved_utc": "2026-12-22T22:48:52Z",
+     "title": "CML24364.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SUJANATOW",
+    "NSE circular CML24364"
+   ],
+   "notes": "Face-value consolidation; symbol at recommencement SUJANATWR, later NTL (Neueon Towers, renamed 2017 per symbolchange.csv), suspended again in 2021 under insolvency (NSE circular CML50803; not researched further here: successor symbol NTL may need its own check)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SUPPETRO",
+  "list": 2,
+  "symbol": "SUPPETRO",
+  "list_symbols": [
+   "SUPPETRO"
+  ],
+  "company": "Supreme Petrochem Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date",
+   "suspended_date",
+   "last_trade_date",
+   "cash_available_date"
+  ],
+  "finder": {
+   "id": "L2-SUPPETRO",
+   "fields": {
+    "event_type": {
+     "value": "capital_reduction",
+     "src": 1,
+     "page": 1,
+     "quote": "Recommencement of trading in equity shares of Supreme Petrochem Limited post capital reduction"
+    },
+    "holder_outcome": {
+     "value": "shares_and_cash",
+     "src": 2,
+     "page": 1,
+     "quote": "refund of Rs. 6/- per share"
+    },
+    "cash_per_share": {
+     "value": 6,
+     "src": 2,
+     "page": 1,
+     "quote": "entitled for obtaining refund of Rs. 6/- per share"
+    },
+    "record_date": {
+     "value": "2022-04-08",
+     "src": 2,
+     "page": 1,
+     "quote": "related to record date of 8th April, 2022"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 1,
+     "page": 3,
+     "quote": "9,40,20,671 equity shares of Rs 10/-"
+    },
+    "acquirer_face_value": {
+     "value": 4,
+     "src": 1,
+     "page": 3,
+     "quote": "9,40,20,671 equity shares of Rs. 4/- each."
+    },
+    "swap_new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 3,
+     "quote": "comprising of 9,40,20,671 equity shares of Rs 10/- to Rs. 37,60,82,684/- comprising of 9,40,20,671 equity shares of Rs. 4/- each"
+    },
+    "swap_old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 3,
+     "quote": "comprising of 9,40,20,671 equity shares of Rs 10/- to Rs. 37,60,82,684/- comprising of 9,40,20,671 equity shares of Rs. 4/- each"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "cash_available_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 1,
+     "page": 1,
+     "quote": "with effect from May 24, 2022"
+    },
+    "resumed_date": {
+     "value": "2022-05-24",
+     "src": 1,
+     "page": 1,
+     "quote": "with effect from May 24, 2022"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML52352.zip",
+     "sha256": "b8c9ee9513489b666dcc1846bf939e83c24e505b2b86f85c6a6212d8ab9a1b05",
+     "retrieved_utc": "2026-12-22T22:54:35Z",
+     "title": "CML52352.zip",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_04042022174004_SHARE_CAPITAL_RECORD_DATE_BSE_NSE.pdf",
+     "sha256": "ce4f06107c9c20bf998d8ed7b1c3e9802ced284c58dae997ca2302327c80985c",
+     "retrieved_utc": "2026-12-23T07:20:00Z",
+     "title": "SUPPETRO_04042022174004_SHARE_CAPITAL_RECORD_DATE_BSE_NSE.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date",
+    "suspended_date",
+    "last_trade_date",
+    "cash_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SUPPETRO",
+    "NSE circular CML52352",
+    "company filings of 2022-03-29, 03-30, 04-01, 04-04 (no payment date or suspension date)",
+    "grep of cached NSE circulars for SUPPETRO"
+   ],
+   "notes": "Share count unchanged, face value 10 to 4 with Rs.6 returned. Symbol became SPLPETRO. The 2022-04-08 record date is stated in the d letter. acquirer_face_value holds the new face value."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
   "id": "L2-SYNDIBANK",
   "list": 2,
   "symbol": "SYNDIBANK",
@@ -3969,6 +5033,433 @@
     "NSE corporate-announcements API (2012-2024) for SYNDIBANK, CANBK; web search for the listing notice"
    ],
    "notes": "Canara allotted shares on 2020-04-01 (allotment, not listing)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-TATASTLBSL",
+  "list": 2,
+  "symbol": "TATASTLBSL",
+  "list_symbols": [
+   "BHUSANSTL"
+  ],
+  "company": "Tata Steel Bsl Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "announced_date",
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-TATASTLBSL",
+   "fields": {
+    "announced_date": {
+     "value": null
+    },
+    "effective_date": {
+     "value": "2021-11-11",
+     "src": 1,
+     "page": 1,
+     "quote": "has become operative from today i.e., November 11, 2021"
+    },
+    "record_date": {
+     "value": "2021-11-16",
+     "src": 2,
+     "page": 1,
+     "quote": "Approved Tuesday, November 16, 2021 as the Record Date"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "1 (one) fully paid-up equity share of ₹10/- (Rupees Ten) each of Tata Steel Limited, for every 15 (fifteen) equity shares"
+    },
+    "swap_new_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 1,
+     "quote": "1 (one) fully paid-up equity share of ₹10/- (Rupees Ten) each of Tata Steel Limited, for every 15 (fifteen) equity shares"
+    },
+    "swap_old_shares": {
+     "value": 15,
+     "src": 2,
+     "page": 1,
+     "quote": "1 (one) fully paid-up equity share of ₹10/- (Rupees Ten) each of Tata Steel Limited, for every 15 (fifteen) equity shares"
+    },
+    "acquirer": {
+     "value": "TATASTEEL",
+     "src": 2,
+     "page": 1,
+     "quote": "1 (one) fully paid-up equity share of ₹10/- (Rupees Ten) each of Tata Steel Limited, for every 15 (fifteen) equity shares"
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 1,
+     "quote": "1 (one) fully paid-up equity share of ₹10/- (Rupees Ten) each of Tata Steel Limited, for every 15 (fifteen) equity shares"
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "1 (one) fully paid-up equity share of ₹10/- (Rupees Ten) each of Tata Steel Limited, for every 15 (fifteen) equity shares"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "suspended_date": {
+     "value": "2021-11-15",
+     "src": 3,
+     "page": 1,
+     "quote": "suspended w.e.f. November 15, 2021"
+    },
+    "last_trade_date": {
+     "value": "2021-11-12",
+     "src": 3,
+     "page": 1,
+     "quote": "closing hours of trading on November 12, 2021"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 3,
+     "page": 1,
+     "quote": "suspended w.e.f. November 15, 2021"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 3,
+     "page": 1,
+     "quote": "suspended w.e.f. November 15, 2021"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/TATASTLBSL_11112021225813_TSBSL_Reg30_Scheme_of_Amalgamation11112021.pdf",
+     "sha256": "8d0d77d91ac12e48384ea011f8541d92895b8b6c156942b7fb81d9d865efd3f7",
+     "retrieved_utc": "2026-12-22T23:01:29Z",
+     "title": "TATASTLBSL_11112021225813_TSBSL_Reg30_Scheme_of_Amalgamation11112021.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/TATASTLBSL_02112021215543_TSBSL_Reg42_IntimationofRecordDatevr.pdf",
+     "sha256": "95507e6a7e600a2f3a8e6e26bd1d53538d1684cba29a0d7e4cb12630c66a1dd5",
+     "retrieved_utc": "2026-12-22T23:01:25Z",
+     "title": "TATASTLBSL_02112021215543_TSBSL_Reg42_IntimationofRecordDatevr.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TATASTLBSL&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "28c99a51eeaac799e3d13f6b0c33d3510f83cd929381b84ded673a0ff67744d1",
+     "retrieved_utc": "2026-12-22T22:30:22Z",
+     "title": "corporate-announcements?index=equities&symbol=TATASTLBSL&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "announced_date",
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for TATASTLBSL and the acquirer (no listing/trading-approval notice found for the new shares)",
+    ""
+   ],
+   "notes": "Formerly BHUSANSTL (renamed 2018)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-TECHNO",
+  "list": 2,
+  "symbol": "TECHNO",
+  "list_symbols": [
+   "TECHNO"
+  ],
+  "company": "Techno Electric & Engineering Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-TECHNO",
+   "fields": {
+    "announced_date": {
+     "value": "2017-07-06",
+     "src": 1,
+     "page": 1,
+     "quote": "Intimation of Scheme of Amalgamation pursuant to Regulation 30"
+    },
+    "effective_date": {
+     "value": "2018-07-24",
+     "src": 2,
+     "page": 1,
+     "quote": "vide INC-28 with the Registrar of Companies, Uttar Pradesh on 24th July, 2018."
+    },
+    "record_date": {
+     "value": "2018-08-09",
+     "src": 1,
+     "page": 1,
+     "quote": "has fixed August 09, 2018 as the Record Date"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 1,
+     "page": 1,
+     "quote": "1 equity share of Rs. 2/- each fully paid up for every 1 equity share of Rs. 2/- each fully paid up held in the Company"
+    },
+    "swap_new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "1 equity share of Rs. 2/- each fully paid up for every 1 equity share of Rs. 2/- each fully paid up held in the Company"
+    },
+    "swap_old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "1 equity share of Rs. 2/- each fully paid up for every 1 equity share of Rs. 2/- each fully paid up held in the Company"
+    },
+    "acquirer": {
+     "value": "TECHNOE",
+     "src": 1,
+     "page": 1,
+     "quote": "1 equity share of Rs. 2/- each fully paid up for every 1 equity share of Rs. 2/- each fully paid up held in the Company"
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 1,
+     "page": 1,
+     "quote": "1 equity share of Rs. 2/- each fully paid up for every 1 equity share of Rs. 2/- each fully paid up held in the Company"
+    },
+    "acquirer_face_value": {
+     "value": 2,
+     "src": 1,
+     "page": 1,
+     "quote": "1 equity share of Rs. 2/- each fully paid up for every 1 equity share of Rs. 2/- each fully paid up held in the Company"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "suspended_date": {
+     "value": "2018-08-08",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. August 08, 2018"
+    },
+    "last_trade_date": {
+     "value": "2018-08-07",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on August 07, 2018"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. August 08, 2018"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. August 08, 2018"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TECHNO&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "c9faa820994ae01bb9423d91f48c5f16e1171ae437a857b06b9bb22ba3bf0c30",
+     "retrieved_utc": "2026-12-22T22:30:26Z",
+     "title": "corporate-announcements?index=equities&symbol=TECHNO&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/StockExchangeUpdate30072018_30072018163408_006.zip",
+     "sha256": "0a01defc4224747e7e5377661291f3efcfae5e04d29b16d9961a9123e26d9e89",
+     "retrieved_utc": "2026-12-22T23:01:40Z",
+     "title": "StockExchangeUpdate30072018_30072018163408_006.zip",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for TECHNO and the acquirer (no listing/trading-approval notice found for the new shares)",
+    ""
+   ],
+   "notes": "Acquirer is the subsidiary Simran Wind Project Limited, later renamed Techno Electric & Engineering Company Limited (TECHNOE; NSE listing 2018-12-04 per EQUITY_L.csv, not recorded as shares_available_date without a notice). Company letter calls the scheme effective from appointed date 2017-04-01; effective_date here is the INC-28 filing date."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-TUBEINVEST",
+  "list": 2,
+  "symbol": "TUBEINVEST",
+  "list_symbols": [
+   "TUBEINVEST"
+  ],
+  "company": "Tube Investments of India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-TUBEINVEST",
+   "fields": {
+    "event_type": {
+     "value": "capital_reduction",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Reduction of Share Capital (as integral part of Scheme of Arrangement of Demerger)"
+    },
+    "suspended_date": {
+     "value": "2017-08-24",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. August 24, 2017"
+    },
+    "last_trade_date": {
+     "value": "2017-08-23",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on August 23, 2017"
+    },
+    "effective_date": {
+     "value": "2017-08-01",
+     "src": 2,
+     "page": 1,
+     "quote": "has become effective today (1st August, 2017)"
+    },
+    "record_date": {
+     "value": "2017-08-28",
+     "src": 3,
+     "page": 1,
+     "quote": "has fixed Monday, the 28th August, 2017 as the \"Record Date\""
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 4,
+     "page": 1,
+     "quote": "Recommencement of trading in equity shares of TI Financial Holdings Limited (Formerly known as Tube Investments of India Limited)"
+    },
+    "swap_new_shares": {
+     "value": 1,
+     "src": 3,
+     "page": 1,
+     "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company"
+    },
+    "swap_old_shares": {
+     "value": 1,
+     "src": 3,
+     "page": 1,
+     "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company"
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 3,
+     "page": 1,
+     "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company"
+    },
+    "acquirer": {
+     "value": "TIINDIA",
+     "src": 3,
+     "page": 1,
+     "quote": "1 (One) fully paid up equity share of Re.1/- of the Resulting Company"
+    },
+    "acquirer_face_value": {
+     "value": 1,
+     "src": 3,
+     "page": 1,
+     "quote": "1 (One) fully paid up equity share of Re.1/- of the Resulting Company"
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 4,
+     "page": 1,
+     "quote": "with effect from September 25, 2017"
+    },
+    "resumed_date": {
+     "value": "2017-09-25",
+     "src": 4,
+     "page": 1,
+     "quote": "with effect from September 25, 2017"
+    },
+    "shares_available_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TUBEINVEST&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "ee678c4316a6f7a3046c418a149f7110499c21f924a115b52caefb62b00b6c92",
+     "retrieved_utc": "2026-12-22T22:30:30Z",
+     "title": "corporate-announcements?index=equities&symbol=TUBEINVEST&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/SchofArrgEffectiveDateIntioBSENSE_01082017195842_542.zip",
+     "sha256": "f34f0fb375f2e7dbcb6ecd6389a06893a18a8d32d948522d5dcf5c78589f57fa",
+     "retrieved_utc": "2026-12-23T07:18:45Z",
+     "title": "SchofArrgEffectiveDateIntioBSENSE_01082017195842_542.zip",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/TUBEINVEST_14082017092547.zip",
+     "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
+     "retrieved_utc": "2026-12-23T07:18:40Z",
+     "title": "TUBEINVEST_14082017092547.zip",
+     "n": 3
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML35867.pdf",
+     "sha256": "89a90dcb51f48ea1bec44601f68b98487ac8953abbcc3d91259bc14d757bfc01",
+     "retrieved_utc": "2026-12-23T07:19:30Z",
+     "title": "CML35867.pdf",
+     "n": 4
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for TUBEINVEST",
+    "cached NSE circular CML35867",
+    "no listing notice fetched for the resulting company TI Investments"
+   ],
+   "notes": "Demerger: each Rs.2 share became 1 Re.1 share of TI Financial Holdings (the continuing listed company, symbol TIFIN) plus 1 Re.1 share of the resulting company (later Tube Investments of India, TIINDIA; NSE listing 2017-11-02 per EQUITY_L.csv). swap_* 1:1 applies to each leg. Scanned-letter quotes transcribed from images."
   },
   "checker": null,
   "resolutions": {}
@@ -4112,6 +5603,272 @@
   "resolutions": {}
  },
  {
+  "id": "L2-UTTAMSTL",
+  "list": 2,
+  "symbol": "UTTAMSTL",
+  "list_symbols": [
+   "UTTAMSTL"
+  ],
+  "company": "Uttam Galva Steels Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-UTTAMSTL",
+   "fields": {
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 1,
+     "quote": "pursuant to approval of the resolution plan by the"
+    },
+    "suspended_date": {
+     "value": "2022-10-17",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. October 17, 2022"
+    },
+    "holder_outcome": {
+     "value": "cancelled",
+     "src": 1,
+     "page": 1,
+     "quote": "the entire existing paid-up equity share capital of the Company will stand extinguished."
+    },
+    "effective_date": {
+     "value": "2022-12-08",
+     "src": 1,
+     "page": 1,
+     "quote": "shall be withdrawn w.e.f December 08, 2022"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "shall be withdrawn w.e.f December 08, 2022"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=UTTAMSTL&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "3487e9d8551d5f979f43bece4bec273241e13af5ea4c91963a87fd5c2bed6409",
+     "retrieved_utc": "2026-12-22T22:30:39Z",
+     "title": "corporate-announcements?index=equities&symbol=UTTAMSTL&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for UTTAMSTL",
+    "NSE announcements only"
+   ],
+   "notes": "effective_date is the NSE delisting (withdrawal) date; the plan effective date is not stated."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-VARUNSHIP",
+  "list": 2,
+  "symbol": "VARUNSHIP",
+  "list_symbols": [
+   "VARUNSHIP"
+  ],
+  "company": "Varun Shipping Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "swap_new_shares",
+   "swap_old_shares",
+   "trading_resumed",
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-VARUNSHIP",
+   "fields": {
+    "event_type": {
+     "value": "other",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of Composite Scheme of Arrangement and Amalgamation."
+    },
+    "suspended_date": {
+     "value": "2015-07-30",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. July 30, 2015"
+    },
+    "last_trade_date": {
+     "value": "2015-07-29",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on July 29, 2015"
+    },
+    "record_date": {
+     "value": "2015-07-31",
+     "src": 1,
+     "page": 1,
+     "quote": "decided to fix July 31, 2015 as the 'Demerger Record Date'"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "determining the shareholders entitled for the issue and allotment of equity shares by Varun Resources Limited and Varun Global Limited"
+    },
+    "swap_new_shares": {
+     "value": null
+    },
+    "swap_old_shares": {
+     "value": null
+    },
+    "acquirer": {
+     "value": "Varun Resources Limited; Varun Global Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "issue and allotment of equity shares by Varun Resources Limited and Varun Global Limited"
+    },
+    "trading_resumed": {
+     "value": null
+    },
+    "shares_available_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=VARUNSHIP&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "b83f200f44271b9a28b9421b249c838cd74ec1a16495104021ee1747064d90d3",
+     "retrieved_utc": "2026-12-22T22:30:43Z",
+     "title": "corporate-announcements?index=equities&symbol=VARUNSHIP&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    }
+   ],
+   "missing": [
+    "swap_new_shares",
+    "swap_old_shares",
+    "trading_resumed",
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for VARUNSHIP",
+    "NSE circulars CML28763 (conditional non-compliance suspension from 2015-02-25)",
+    "Varun_RD.zip (scheme profile and scanned record-date letter; neither states the entitlement ratio)",
+    "no recommencement circular or later announcement found"
+   ],
+   "notes": "Demerger. Suspended from 2015-07-30; no resumption found. holder_outcome continues refers to the legal share position (entitled to demerged-company shares), not to trading.",
+   "rules_gap": "Held stock suspended for a demerger from 2015-07-30 with no resumption found; entitlement ratio for the two resulting companies not found."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-VIDEOIND",
+  "list": 2,
+  "symbol": "VIDEOIND",
+  "list_symbols": [
+   "VIDEOIND"
+  ],
+  "company": "Videocon Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L2-VIDEOIND",
+   "fields": {
+    "event_type": {
+     "value": "suspension",
+     "src": 1,
+     "page": 1,
+     "quote": "shall be suspended w.e.f June 16, 2021 pursuant to order dated June 08, 2021"
+    },
+    "suspended_date": {
+     "value": "2021-06-16",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f June 16, 2021"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "Imposition of stay by the Hon"
+    },
+    "record_date": {
+     "value": "2021-06-18",
+     "src": 2,
+     "page": 1,
+     "quote": "has fixed Friday, 18th June 2021 as the Record Date for the purpose of delisting"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "shall be suspended w.e.f June 16, 2021"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=VIDEOIND&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "8f07263e953c0c13dc10cd2f0d92a9261f55cf61df87a05275d3553216411041",
+     "retrieved_utc": "2026-12-22T22:30:47Z",
+     "title": "corporate-announcements?index=equities&symbol=VIDEOIND&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/VIDEOIND_15062021194518_VILRecordDateIntimation.pdf",
+     "sha256": "5c5dde59d26f3879c3d325fb310eb09fca2ab79161cf660ecc697d7837d3285e",
+     "retrieved_utc": "2026-12-23T07:20:06Z",
+     "title": "VIDEOIND_15062021194518_VILRecordDateIntimation.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for VIDEOIND",
+    "NCLAT stay filing of 2021-07-19 and filing of 2022-01-19 (NCLAT order of 2022-01-05)",
+    "no recommencement circular found"
+   ],
+   "notes": "The NCLT-approved plan would have delisted the shares without consideration, but NCLAT stayed it (July 2021) and by order of 2022-01-05 the CoC was to take the process up again. No cancellation or delisting occurred in the window. trading_resumed=no rests on the suspension plus absence of any revocation circular.",
+   "rules_gap": "Suspended from 2021-06-16; the plan that would have cancelled the shares for no consideration was stayed and then reopened by NCLAT; no delisting, payment or resumption documented by 2023-03-31."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
   "id": "L2-VIJAYABANK",
   "list": 2,
   "symbol": "VIJAYABANK",
@@ -4248,6 +6005,140 @@
     "NSE corporate-announcements API (2012-2024) for VIJAYABANK, BANKBARODA; BSE notice 20190405-46"
    ],
    "notes": "shares_available_date is from the BSE listing notice 20190405-46; no NSE circular located."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-WYETH",
+  "list": 2,
+  "symbol": "WYETH",
+  "list_symbols": [
+   "WYETH"
+  ],
+  "company": "Wyeth Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-WYETH",
+   "fields": {
+    "announced_date": {
+     "value": "2013-11-25",
+     "src": 1,
+     "page": 1,
+     "quote": "considered and approved the Scheme of Amalgamation of Wyeth Ltd"
+    },
+    "effective_date": {
+     "value": "2014-12-01",
+     "src": 2,
+     "page": 1,
+     "quote": "\"Wyeth Ltd. amalgamated with Pfzer Ltd. effective December 1, 2014\""
+    },
+    "record_date": {
+     "value": "2014-12-11",
+     "src": 2,
+     "page": 1,
+     "quote": "has fixed December 11, 2014 as the \"Record Date\""
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "7 (seven) equity shares of Rs. 10 (Rupees Ten only) each fully paid up of the Company, will be issued for every 10 (ten) equity shares of Rs.10"
+    },
+    "swap_new_shares": {
+     "value": 7,
+     "src": 2,
+     "page": 1,
+     "quote": "7 (seven) equity shares of Rs. 10 (Rupees Ten only) each fully paid up of the Company, will be issued for every 10 (ten) equity shares of Rs.10"
+    },
+    "swap_old_shares": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "7 (seven) equity shares of Rs. 10 (Rupees Ten only) each fully paid up of the Company, will be issued for every 10 (ten) equity shares of Rs.10"
+    },
+    "acquirer": {
+     "value": "PFIZER",
+     "src": 2,
+     "page": 1,
+     "quote": "7 (seven) equity shares of Rs. 10 (Rupees Ten only) each fully paid up of the Company, will be issued for every 10 (ten) equity shares of Rs.10"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "7 (seven) equity shares of Rs. 10 (Rupees Ten only) each fully paid up of the Company, will be issued for every 10 (ten) equity shares of Rs.10"
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "7 (seven) equity shares of Rs. 10 (Rupees Ten only) each fully paid up of the Company, will be issued for every 10 (ten) equity shares of Rs.10"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "suspended_date": {
+     "value": "2014-12-10",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. December 10, 2014"
+    },
+    "last_trade_date": {
+     "value": "2014-12-09",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on December 9, 2014"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. December 10, 2014"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. December 10, 2014"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=WYETH&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "a504f3562963783aac6d401d5534ca8a3456e8c3b80bd6c4227572a60dcff6b4",
+     "retrieved_utc": "2026-12-22T22:31:10Z",
+     "title": "corporate-announcements?index=equities&symbol=WYETH&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=PFIZER&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "7e495cbdb3a479d85a96d032b45248592786bbc34c79744d97c1aa42dd8077f7",
+     "retrieved_utc": "2026-12-22T23:02:49Z",
+     "title": "corporate-announcements?index=equities&symbol=PFIZER&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for WYETH and the acquirer (no listing/trading-approval notice found for the new shares)",
+    ""
+   ],
+   "notes": ""
   },
   "checker": null,
   "resolutions": {}
