@@ -428,7 +428,9 @@ bool Sequencer::commit(const Done& done, const Idle& idle) {
         // Never flush again: after a failed flush the kernel may have dropped the data. Cut the batch off so
         // that a later reader does not take it for durable.
         failed_ = true;
-        (void)::ftruncate(fd_, static_cast<off_t>(bytes_));
+        if (::ftruncate(fd_, static_cast<off_t>(bytes_)) != 0) {
+            // Nothing more to try: the batch was not acknowledged, so it may or may not be there after a restart.
+        }
         return false;
     }
     (void)step("flushed");

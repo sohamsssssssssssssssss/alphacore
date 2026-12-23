@@ -42,6 +42,7 @@ pybind11_add_module(alphacore_cpp
     src/engine.cpp
     src/flat_price_map.cpp
     src/gateway.cpp
+    src/sequencer.cpp
     src/itch_parser.cpp
     src/replication.cpp
     src/heartbeat.cpp
@@ -130,12 +131,12 @@ add_executable(split_brain_counterexample tests/split_brain_counterexample.cpp s
 target_compile_features(split_brain_counterexample PRIVATE cxx_std_20)
 target_include_directories(split_brain_counterexample PRIVATE src/)
 
-add_executable(gateway_test tests/gateway_test.cpp src/engine.cpp src/flat_price_map.cpp src/gateway.cpp src/replication.cpp src/heartbeat.cpp)
+add_executable(gateway_test tests/gateway_test.cpp src/engine.cpp src/flat_price_map.cpp src/gateway.cpp src/sequencer.cpp src/replication.cpp src/heartbeat.cpp)
 target_compile_options(gateway_test PRIVATE -O3 -march=native)
 target_compile_features(gateway_test PRIVATE cxx_std_20)
 target_include_directories(gateway_test PRIVATE src/)
 
-add_executable(gateway_bugs_test tests/gateway_bugs_test.cpp src/engine.cpp src/flat_price_map.cpp src/gateway.cpp)
+add_executable(gateway_bugs_test tests/gateway_bugs_test.cpp src/engine.cpp src/flat_price_map.cpp src/gateway.cpp src/sequencer.cpp src/replication.cpp src/heartbeat.cpp)
 target_compile_features(gateway_bugs_test PRIVATE cxx_std_20)
 target_include_directories(gateway_bugs_test PRIVATE src/)
 

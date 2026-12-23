@@ -417,8 +417,14 @@ void scenario(std::uint64_t seed, Totals& totals) {
 void test_random_kills(std::uint64_t seed, int scenarios) {
     Totals t;
     const int before = failures;
-    for (int i = 0; i < scenarios && failures == before; ++i) scenario(seed + static_cast<std::uint64_t>(i), t);
     int kills = 0;
+    // A fast machine finishes some lifetimes before their kill, so the full run goes on until it has its 500.
+    const auto more = [&](int i) {
+        int n = 0;
+        for (const auto& [step, count] : t.kills) n += count;
+        return i < scenarios || (scenarios >= 110 && n < 500 && i < 4 * scenarios);
+    };
+    for (int i = 0; more(i) && failures == before; ++i) scenario(seed + static_cast<std::uint64_t>(i), t);
     std::printf("kills by point:");
     for (const auto& [step, n] : t.kills) {
         std::printf(" %s=%d", step.c_str(), n);
