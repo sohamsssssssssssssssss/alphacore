@@ -7,16 +7,16 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 
 | Case | Status | Terms (finder's reading) | Missing / disputed |
 |---|---|---|---|
-| L1-JSWENERGY-2017-06-30 | UNCHECKED | event_type=dividend; dividend_type=unstated; dividend_per_share=0.5; dividend_percent=5; face_value=10; ex_date=2017-06-30 |  |
-| L1-LAKSHVILAS-2014-07-25 | UNCHECKED | event_type=dividend+rights; dividend_type=unstated; dividend_per_share=1; dividend_percent=10; rights_new=5; rights_held=6; rights_issue_price=50; rights_premium=40; face_value=10; record_date=2014-07-28; ex_date=2014-07-25 | dividend_share_basis |
-| L1-SINTEX-2016-08-08 | UNCHECKED | event_type=dividend+rights; dividend_type=unstated; dividend_per_share=0.7; dividend_percent=70; face_value=1; rights_new=26; rights_held=151; rights_issue_price=65; rights_premium=64; record_date=2016-08-09; ex_date=2016-08-08 | dividend_share_basis |
-| L1-MOIL-2022-02-17 | UNCHECKED | event_type=dividend; dividend_type=interim; dividend_per_share=3; face_value=10; record_date=2022-02-26; ex_date=2022-02-24 |  |
-| L1-VEDL-2022-03-09 | UNCHECKED | event_type=dividend; dividend_type=interim; dividend_per_share=13; dividend_percent=1300; face_value=1; record_date=2022-03-10; ex_date=2022-03-09 |  |
-| L1-VIPIND-2022-03-08 | UNCHECKED | event_type=dividend; dividend_type=interim; dividend_per_share=2.5; face_value=2; record_date=2022-03-09; ex_date=2022-03-08 |  |
-| L1-GRINFRA-2022-11-17 | UNCHECKED | event_type=none_declared; record_date=2022-11-18; ex_date=2022-11-17 |  |
-| L1-NFL-2017-09-19 | UNCHECKED | event_type=dividend; dividend_type=final; dividend_per_share=0.85; dividend_percent=8.5; face_value=10; ex_date=2017-09-19 |  |
+| L1-JSWENERGY-2017-06-30 | DISPUTED | event_type=dividend; dividend_type=unstated; dividend_per_share=0.5; dividend_percent=5; face_value=10; ex_date=2017-06-30 | dividend_type: UNSTATED vs FINAL |
+| L1-LAKSHVILAS-2014-07-25 | DISPUTED | event_type=dividend+rights; dividend_type=unstated; dividend_per_share=1; dividend_percent=10; rights_new=5; rights_held=6; rights_issue_price=50; rights_premium=40; face_value=10; record_date=2014-07-28; ex_date=2014-07-25 | dividend_share_basis, dividend_type: UNSTATED vs FINAL, dividend_percent: 10 vs None |
+| L1-SINTEX-2016-08-08 | DISPUTED | event_type=dividend+rights; dividend_type=unstated; dividend_per_share=0.7; dividend_percent=70; face_value=1; rights_new=26; rights_held=151; rights_issue_price=65; rights_premium=64; record_date=2016-08-09; ex_date=2016-08-08 | dividend_share_basis, dividend_type: UNSTATED vs FINAL |
+| L1-MOIL-2022-02-17 | DISPUTED | event_type=dividend; dividend_type=interim; dividend_per_share=3; face_value=10; record_date=2022-02-26; ex_date=2022-02-24 | ex_date: 2022-02-24 vs 2022-02-17 |
+| L1-VEDL-2022-03-09 | CONFIRMED | event_type=dividend; dividend_type=interim; dividend_per_share=13; dividend_percent=1300; face_value=1; record_date=2022-03-10; ex_date=2022-03-09 |  |
+| L1-VIPIND-2022-03-08 | CONFIRMED | event_type=dividend; dividend_type=interim; dividend_per_share=2.5; face_value=2; record_date=2022-03-09; ex_date=2022-03-08 |  |
+| L1-GRINFRA-2022-11-17 | DISPUTED | event_type=none_declared; record_date=2022-11-18; ex_date=2022-11-17 | face_value: None vs 5 |
+| L1-NFL-2017-09-19 | CONFIRMED | event_type=dividend; dividend_type=final; dividend_per_share=0.85; dividend_percent=8.5; face_value=10; ex_date=2017-09-19 |  |
 
-## List 2: Stopped trading (109 of 109 recorded)
+## List 2: Stopped trading (109 of 110 recorded)
 
 | Case | Status | Terms (finder's reading) | Missing / disputed |
 |---|---|---|---|
@@ -130,21 +130,46 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L2-WABCOINDIA | UNCHECKED | event_type=rename; holder_outcome=continues; effective_date=2022-04-01 |  |
 | L2-WYETH | UNCHECKED | announced_date=2013-11-25; effective_date=2014-12-01; record_date=2014-12-11; holder_outcome=swap; swap_new_shares=7; swap_old_shares=10; acquirer=PFIZER; old_face_value=10; acquirer_face_value=10; suspended_date=2014-12-10; last_trade_date=2014-12-09; event_type=merger; trading_resumed=no | shares_available_date |
 
-## List 3: Schemes (0 of 28 recorded)
+## List 3: Schemes (28 of 28 recorded)
 
 | Case | Status | Terms (finder's reading) | Missing / disputed |
 |---|---|---|---|
+| L3-WIPRO-2013-04-09 | UNCHECKED | scheme_effect=other; what_holder_got=Option per 5 WIPRO shares (Rs.2): 1 unlisted resulting-company share (Rs.10), or (residents) 1 7% redeemable preference share (Rs.50), or exchange into WIPRO shares from promoters at 1 per 1.65 resulting shares; default is the exchange. WIPRO shares retained.; entity=Azim Premji Custodial Services (to be renamed Wipro Enterprises), unlisted; new_shares=1; old_shares=5; record_date=2013-04-11; effective_date=2013-03-31; ex_date=2013-04-09 |  |
+| L3-CENTURYPLY-2013-07-18 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Star Ferro and Cement share (Re.1) for every 1 share held; entity=Star Ferro and Cement Limited; new_shares=1; old_shares=1; record_date=2013-07-19; ex_date=2013-07-18 | effective_date |
+| L3-MARICO-2013-11-01 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Marico Kaya Enterprises share (Rs.10) for every 50 Marico shares (Re.1); the row also carries a first interim dividend; entity=Marico Kaya Enterprises Limited; new_shares=1; old_shares=50; record_date=2013-11-05; ex_date=2013-11-01 | effective_date |
+| L3-WELCORP-2014-02-18 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Welspun Enterprises share (Rs.10) for every 20 shares (Rs.5); entity=Welspun Enterprises Limited; new_shares=1; old_shares=20; record_date=2014-02-20; effective_date=2014-01-24; ex_date=2014-02-18 |  |
+| L3-BALKRISIND-2015-03-24 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Nirvikara Paper Mills share (Rs.10) for every 9 shares held; entity=Nirvikara Paper Mills Limited; new_shares=1; old_shares=9; record_date=2015-03-25; effective_date=2015-02-10; ex_date=2015-03-24 |  |
+| L3-ARVIND-2015-05-28 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Arvind Infrastructure share (Rs.10) for every 10 shares (Rs.10); entity=Arvind Infrastructure Limited; new_shares=1; old_shares=10; record_date=2015-05-29; ex_date=2015-05-28 | effective_date |
+| L3-ADANIENT-2015-06-03 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Three legs: 14,123 APSEZ shares per 10,000 AEL; 18,596 Adani Power shares per 10,000 AEL; 1 Adani Transmission share per 1 AEL. AEL shares retained.; entity=Adani Ports and SEZ; Adani Power; Adani Transmission; record_date=2015-06-04; ex_date=2015-06-03 | new_shares, old_shares, effective_date |
+| L3-MASTEK-2015-06-12 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Shares of Minefields Computers Limited in ratio 1:1; entity=Minefields Computers Limited; new_shares=1; old_shares=1; record_date=2015-06-15; ex_date=2015-06-12 | effective_date |
+| L3-JSL-2015-11-19 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Jindal Stainless (Hisar) share (Rs.2) for every 1 share held; entity=Jindal Stainless (Hisar) Limited; new_shares=1; old_shares=1; record_date=2015-11-21; ex_date=2015-11-19 | effective_date |
+| L3-ABIRLANUVO-2016-01-20 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=26 Pantaloons Fashion & Retail shares (Rs.10) for every 5 shares (Rs.10); entity=Pantaloons Fashion & Retail Limited; new_shares=26; old_shares=5; record_date=2016-01-21; ex_date=2016-01-20 | effective_date |
+| L3-MFSL-2016-01-27 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Two legs: 1 new Max India (Resulting Co 1) share (Rs.2) per 1 share held, and 1 Max Ventures and Industries share (Rs.10) per 5 shares (Rs.2). Listed company (later Max Financial Services) retained.; entity=Max India (new, ex-Taurus Ventures); Max Ventures and Industries (ex-Capricorn Ventures); record_date=2016-01-28; effective_date=2016-01-15; ex_date=2016-01-27 | new_shares, old_shares |
+| L3-CGPOWER-2016-03-15 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Crompton Greaves Consumer Electricals shares 1:1; entity=Crompton Greaves Consumer Electricals Limited; new_shares=1; old_shares=1; record_date=2016-03-16; ex_date=2016-03-15 | effective_date |
+| L3-STLTECH-2016-06-15 | UNCHECKED | scheme_effect=other; what_holder_got=Per 5 shares (Rs.2): residents choose 1 SPTL equity share or 1 redeemable preference share (Rs.2 at Rs.110.30 premium, with voluntary exit option); non-residents other than FIIs get 1 SPTL equity share. SPTL equity is unlisted. Listed shares retained.; entity=Sterlite Power Transmission Limited; new_shares=1; old_shares=5; record_date=2016-06-16; effective_date=2016-05-23; ex_date=2016-06-15 |  |
+| L3-JINDALSAW-2016-08-25 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=50 JITF Infralogistics shares (Rs.2) for every 622 shares (Rs.2); entity=JITF Infralogistics Limited; new_shares=50; old_shares=622; record_date=2016-08-27; effective_date=2016-08-05; ex_date=2016-08-25 |  |
+| L3-SINTEX-2017-05-25 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Sintex Plastics Technology share (Re.1) for every 2 shares (Re.1); entity=Sintex Plastics Technology Limited; new_shares=1; old_shares=2; record_date=2017-05-26; ex_date=2017-05-25 | effective_date |
+| L3-GRASIM-2017-07-19 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=7 Aditya Birla Capital shares (Rs.10) for every 5 shares (Rs.2); entity=Aditya Birla Capital Limited; new_shares=7; old_shares=5; record_date=2017-07-20; ex_date=2017-07-19 | effective_date |
+| L3-RELCAPITAL-2017-09-05 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Reliance Home Finance shares 1:1; entity=Reliance Home Finance Limited; new_shares=1; old_shares=1; record_date=2017-09-06; ex_date=2017-09-05 | effective_date |
+| L3-IIFL-2017-10-17 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 5Paisa Capital share (Rs.10) for every 25 shares (Rs.2); entity=5Paisa Capital Limited; new_shares=1; old_shares=25; record_date=2017-10-18; ex_date=2017-10-17 | effective_date |
+| L3-FRETAIL-2017-11-29 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Praxis Home Retail share (Rs.5) for every 20 shares (Rs.2); entity=Praxis Home Retail Limited; new_shares=1; old_shares=20; record_date=2017-11-30; effective_date=2017-11-20; ex_date=2017-11-29 |  |
+| L3-GAYAPROJ-2018-01-30 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Gayatri Highways share for each share held (ratio stated on Rs.10 basis; shares since split to Rs.2); entity=Gayatri Highways Limited (formerly Gayatri Domicile Private Limited); new_shares=1; old_shares=1; record_date=2018-01-31; effective_date=2017-11-23; ex_date=2018-01-30 |  |
+| L3-SUNDARMFIN-2018-02-01 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Sundaram Finance Holdings share (Rs.5) for every 1 share held; entity=Sundaram Finance Holdings Limited; new_shares=1; old_shares=1; record_date=2018-02-02; ex_date=2018-02-01 | effective_date |
+| L3-ADANIENT-2018-04-05 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=761 Adani Green Energy shares (Rs.10) for every 1000 AEL shares (Re.1); entity=Adani Green Energy Limited; new_shares=761; old_shares=1000; record_date=2018-04-06; ex_date=2018-04-05 | effective_date |
+| L3-STAR-2018-04-06 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Solara Active Pharma share (Rs.10) for every 6 Strides shares (Rs.10); entity=Solara Active Pharma Sciences Limited; new_shares=1; old_shares=6; record_date=2018-04-09; ex_date=2018-04-06 | effective_date |
+| L3-VIYASH-2018-04-06 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Solara Active Pharma share (Rs.10) for every 25 SeQuent shares (Rs.2); entity=Solara Active Pharma Sciences Limited; new_shares=1; old_shares=25; record_date=2018-04-09; ex_date=2018-04-06 | effective_date |
+| L3-ADANIENT-2018-09-06 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Adani Gas share (Re.1) for every 1 AEL share; entity=Adani Gas Limited; new_shares=1; old_shares=1; record_date=2018-09-07; ex_date=2018-09-06 | effective_date |
+| L3-CESC-2018-10-30 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Two legs per 10 CESC shares: 6 RP-SG Retail shares (Rs.5) and 2 RP-SG Business Process Services shares (Rs.10); entity=RP-SG Retail Limited; RP-SG Business Process Services Limited; record_date=2018-10-31; ex_date=2018-10-30 | new_shares, old_shares, effective_date |
+| L3-BSOFT-2019-01-24 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 KPIT Engineering share for every 1 share held (ratio 1:1); entity=KPIT Engineering Limited; new_shares=1; old_shares=1; record_date=2019-01-25; effective_date=2019-01-15; ex_date=2019-01-24 |  |
+| L3-IIFL-2019-05-30 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Two legs: 1 IIFL Securities (ISL) share per 1 share held, and 1 IIFL Wealth (IWML) share per 7 shares held. Listed company (IIFL Finance) retained.; entity=IIFL Securities Limited; IIFL Wealth Management Limited; record_date=2019-05-31; ex_date=2019-05-30 | new_shares, old_shares, effective_date |
 
 ## Open items
 
-- L1-JSWENERGY-2017-06-30: UNCHECKED
-- L1-LAKSHVILAS-2014-07-25: UNCHECKED; missing dividend_share_basis
-- L1-SINTEX-2016-08-08: UNCHECKED; missing dividend_share_basis
-- L1-MOIL-2022-02-17: UNCHECKED
-- L1-VEDL-2022-03-09: UNCHECKED
-- L1-VIPIND-2022-03-08: UNCHECKED
-- L1-GRINFRA-2022-11-17: UNCHECKED
-- L1-NFL-2017-09-19: UNCHECKED
+- L1-JSWENERGY-2017-06-30: DISPUTED
+- L1-LAKSHVILAS-2014-07-25: DISPUTED; missing dividend_share_basis
+- L1-SINTEX-2016-08-08: DISPUTED; missing dividend_share_basis
+- L1-MOIL-2022-02-17: DISPUTED
+- L1-GRINFRA-2022-11-17: DISPUTED
 - L2-KSOILS: UNCHECKED
 - L2-FKONCO: UNCHECKED
 - L2-SHREEASHTA: UNCHECKED
@@ -254,39 +279,42 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - L2-VIJAYABANK: UNCHECKED
 - L2-WABCOINDIA: UNCHECKED
 - L2-WYETH: UNCHECKED; missing shares_available_date
-- Not yet recorded: L3-WIPRO-2013-04-09
-- Not yet recorded: L3-CENTURYPLY-2013-07-18
-- Not yet recorded: L3-MARICO-2013-11-01
-- Not yet recorded: L3-WELCORP-2014-02-18
-- Not yet recorded: L3-BALKRISIND-2015-03-24
-- Not yet recorded: L3-ARVIND-2015-05-28
-- Not yet recorded: L3-ADANIENT-2015-06-03
-- Not yet recorded: L3-MASTEK-2015-06-12
-- Not yet recorded: L3-JSL-2015-11-19
-- Not yet recorded: L3-ABIRLANUVO-2016-01-20
-- Not yet recorded: L3-MFSL-2016-01-27
-- Not yet recorded: L3-CGPOWER-2016-03-15
-- Not yet recorded: L3-STLTECH-2016-06-15
-- Not yet recorded: L3-JINDALSAW-2016-08-25
-- Not yet recorded: L3-SINTEX-2017-05-25
-- Not yet recorded: L3-GRASIM-2017-07-19
-- Not yet recorded: L3-RELCAPITAL-2017-09-05
-- Not yet recorded: L3-IIFL-2017-10-17
-- Not yet recorded: L3-FRETAIL-2017-11-29
-- Not yet recorded: L3-GAYAPROJ-2018-01-30
-- Not yet recorded: L3-SUNDARMFIN-2018-02-01
-- Not yet recorded: L3-ADANIENT-2018-04-05
-- Not yet recorded: L3-STAR-2018-04-06
-- Not yet recorded: L3-VIYASH-2018-04-06
-- Not yet recorded: L3-ADANIENT-2018-09-06
-- Not yet recorded: L3-CESC-2018-10-30
-- Not yet recorded: L3-BSOFT-2019-01-24
-- Not yet recorded: L3-IIFL-2019-05-30
+- L3-WIPRO-2013-04-09: UNCHECKED
+- L3-CENTURYPLY-2013-07-18: UNCHECKED; missing effective_date
+- L3-MARICO-2013-11-01: UNCHECKED; missing effective_date
+- L3-WELCORP-2014-02-18: UNCHECKED
+- L3-BALKRISIND-2015-03-24: UNCHECKED
+- L3-ARVIND-2015-05-28: UNCHECKED; missing effective_date
+- L3-ADANIENT-2015-06-03: UNCHECKED; missing new_shares, old_shares, effective_date
+- L3-MASTEK-2015-06-12: UNCHECKED; missing effective_date
+- L3-JSL-2015-11-19: UNCHECKED; missing effective_date
+- L3-ABIRLANUVO-2016-01-20: UNCHECKED; missing effective_date
+- L3-MFSL-2016-01-27: UNCHECKED; missing new_shares, old_shares
+- L3-CGPOWER-2016-03-15: UNCHECKED; missing effective_date
+- L3-STLTECH-2016-06-15: UNCHECKED
+- L3-JINDALSAW-2016-08-25: UNCHECKED
+- L3-SINTEX-2017-05-25: UNCHECKED; missing effective_date
+- L3-GRASIM-2017-07-19: UNCHECKED; missing effective_date
+- L3-RELCAPITAL-2017-09-05: UNCHECKED; missing effective_date
+- L3-IIFL-2017-10-17: UNCHECKED; missing effective_date
+- L3-FRETAIL-2017-11-29: UNCHECKED
+- L3-GAYAPROJ-2018-01-30: UNCHECKED
+- L3-SUNDARMFIN-2018-02-01: UNCHECKED; missing effective_date
+- L3-ADANIENT-2018-04-05: UNCHECKED; missing effective_date
+- L3-STAR-2018-04-06: UNCHECKED; missing effective_date
+- L3-VIYASH-2018-04-06: UNCHECKED; missing effective_date
+- L3-ADANIENT-2018-09-06: UNCHECKED; missing effective_date
+- L3-CESC-2018-10-30: UNCHECKED; missing new_shares, old_shares, effective_date
+- L3-BSOFT-2019-01-24: UNCHECKED
+- L3-IIFL-2019-05-30: UNCHECKED; missing new_shares, old_shares, effective_date
+- Not yet recorded: L2-JBFIND
 
 ## Facts the rules may not cover
 
 - L1-MOIL-2022-02-17: The 17-Feb-2022 row (record date 19-Feb-2022) carries a record date the company withdrew on 3-Feb-2022 ("inadvertently intimated the 19.02.2022"). NSE also lists a second row, ex 24-Feb-2022 / record 26-Feb-2022, Rs 3, for the same interim dividend. One dividend, two export rows.
+- L1-MOIL-2022-02-17: Listed ex-date 2022-02-17 belongs to a record date (19.02.2022) the company withdrew; a second row dated 2022-02-24 carries the same Rs 3 interim dividend.
 - L1-GRINFRA-2022-11-17: The NSE export has an "Interim Dividend" row (ex 17-Nov-2022, record 18-Nov-2022) but the board deferred the declaration on 10-Nov-2022; no dividend was declared for that record date in the filings searched.
+- L1-GRINFRA-2022-11-17: Exchange action row exists for a dividend the board deferred and did not declare.
 - L2-KSOILS: Delisted 2018-05-22, delisting withdrawn w.e.f. 2025-05-05, then NCLT capital reduction/extinguishment (record date 2025-07-15). Suspended throughout from 2013-06-21.
 - L2-FKONCO: Delisting offer: tendering holders paid before suspension; holders still holding at delisting could tender at the same price for one year (payment date depends on when they tendered).
 - L2-FRETAIL: CIRP during the window, liquidation suspension 2024-08-02 after it.
@@ -314,3 +342,7 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - L2-SINTEX: Suspended, then resumed under a tribunal order, then delisted on 2023-03-10 with share capital to be reduced to zero; the final last trading date before delisting is not stated.
 - L2-VARUNSHIP: Held stock suspended for a demerger from 2015-07-30 with no resumption found; entitlement ratio for the two resulting companies not found.
 - L2-VIDEOIND: Suspended from 2021-06-16; the plan that would have cancelled the shares for no consideration was stayed and then reopened by NCLAT; no delisting, payment or resumption documented by 2023-03-31.
+- L3-WIPRO-2013-04-09: Demerger with a holder option (unlisted share, preference share, or extra shares of the listed company from promoters) and a default that delivers more of the listed company.
+- L3-STLTECH-2016-06-15: Demerger with a holder option between an unlisted equity share and a redeemable preference share with an exit option.
+- L3-SINTEX-2017-05-25: Conflicting official wording: company record-date intimation says 1 for every 2; NSE circular CML35533 says "two equity shares of Sintex Plastics Technology Limited for every two Equity Shares held".
+- L3-GAYAPROJ-2018-01-30: Demerger ratio stated on pre-split Rs.10 shares ("at present" split into Rs.2); per-current-share basis is not restated.

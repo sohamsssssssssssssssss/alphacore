@@ -18,8 +18,14 @@
   "excluded_49": false,
   "ex_date": "2017-06-30",
   "purpose": "Annual General Meeting/ Dividend - Re 0.0 Per Share",
-  "status": "UNCHECKED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "dividend_type",
+    "finder": "UNSTATED",
+    "checker": "FINAL"
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L1-JSWENERGY-2017-06-30",
@@ -85,7 +91,66 @@
    "rules_gap": "",
    "notes": "No record date: book closure 4 to 13 July 2017. NSE row prints Re 0.0; the company filing states Rs 0.50. AGM outcome of 13 July 2017 not separately checked for approval."
   },
-  "checker": null,
+  "checker": {
+   "id": "L1-JSWENERGY-2017-06-30",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 2,
+     "quote": "Recommendation of Dividend for the Financial Year 2016-2017"
+    },
+    "dividend_type": {
+     "value": "final",
+     "src": 1,
+     "page": 2,
+     "quote": "subject to the approval of the Shareholders of the Company at the ensuing Annual General Meeting"
+    },
+    "dividend_per_share": {
+     "value": 0.5,
+     "src": 1,
+     "page": 11,
+     "quote": "recommended dividend of 5% (₹ 0.50 per equity share of ₹ 10 each) for the year 2016-17"
+    },
+    "dividend_percent": {
+     "value": 5,
+     "src": 1,
+     "page": 11,
+     "quote": "recommended dividend of 5% (₹ 0.50 per equity share of ₹ 10 each)"
+    },
+    "face_value": {
+     "value": 10,
+     "src": 1,
+     "page": 11,
+     "quote": "per equity share of ₹ 10 each"
+    },
+    "ex_date": {
+     "value": "2017-06-30",
+     "src": 2,
+     "page": 1,
+     "quote": "\"30-Jun-2017\",\"-\",\"04-Jul-2017\",\"13-Jul-2017\""
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/JSWENERGY_29042017191740.zip",
+     "sha256": "1a5d0fa85fa16b6b7306ce9af9305e2f623d4f11b2df02e2d56d078f597dae62",
+     "retrieved_utc": "2026-12-22T22:25:52Z",
+     "title": "JSWENERGY_29042017191740.zip"
+    },
+    {
+     "n": 2,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true",
+     "sha256": "2ea36c45b8c7240eb4dabee6111db8975fd8f65ec5973a43ecbfea804a886463",
+     "retrieved_utc": "2026-12-23T07:26:57Z",
+     "title": "corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-20"
+    }
+   ],
+   "missing": [],
+   "searched": [],
+   "notes": "Scanned filing, read by OCR. Exchange row shows Re 0.0 and book closure 04-13 Jul 2017, no record date."
+  },
   "resolutions": {}
  },
  {
@@ -105,8 +170,19 @@
   "excluded_49": false,
   "ex_date": "2014-07-25",
   "purpose": "Dividend Re1/- Per Share + Rights Issue 5:6",
-  "status": "UNCHECKED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "dividend_type",
+    "finder": "UNSTATED",
+    "checker": "FINAL"
+   },
+   {
+    "field": "dividend_percent",
+    "finder": 10,
+    "checker": null
+   }
+  ],
   "missing": [
    "dividend_share_basis"
   ],
@@ -217,7 +293,104 @@
    "rules_gap": "",
    "notes": "Basis: no sentence says whether the FY2013-14 Re 1 is paid on rights shares. LOF p170 says only \"shall rank pari passu, in all respects including dividend, with our existing Equity Shares\". Record date for dividend and rights was the same (28-Jul-2014)."
   },
-  "checker": null,
+  "checker": {
+   "id": "L1-LAKSHVILAS-2014-07-25",
+   "fields": {
+    "event_type": {
+     "value": "dividend+rights",
+     "src": 1,
+     "page": 1,
+     "quote": "Dividend Re1/- Per Share + Rights Issue 5:6"
+    },
+    "dividend_type": {
+     "value": "final",
+     "src": 2,
+     "page": 1,
+     "quote": "recommend a dividend of Re.1.00/- per sha"
+    },
+    "dividend_per_share": {
+     "value": 1,
+     "src": 2,
+     "page": 1,
+     "quote": "recommend a dividend of Re.1.00/- per sha"
+    },
+    "ex_date": {
+     "value": "2014-07-25",
+     "src": 1,
+     "page": 1,
+     "quote": "\"25-Jul-2014\",\"28-Jul-2014\""
+    },
+    "record_date": {
+     "value": "2014-07-28",
+     "src": 3,
+     "page": 36,
+     "quote": "Record Date July 28, 2014"
+    },
+    "rights_new": {
+     "value": 5,
+     "src": 3,
+     "page": 36,
+     "quote": "5 Equity Share(s) for every 6 Equity Share(s) held on the Record Date"
+    },
+    "rights_held": {
+     "value": 6,
+     "src": 3,
+     "page": 36,
+     "quote": "5 Equity Share(s) for every 6 Equity Share(s) held on the Record Date"
+    },
+    "rights_issue_price": {
+     "value": 50,
+     "src": 3,
+     "page": 1,
+     "quote": "FOR CASH AT A PRICE OF ` 50 PER EQUITY SHARE"
+    },
+    "rights_premium": {
+     "value": 40,
+     "src": 3,
+     "page": 1,
+     "quote": "INCLUDING A SHARE PREMIUM OF ` 40 PER EQUITY SHARE"
+    },
+    "face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 36,
+     "quote": "Face Value per Equity Share ` 10"
+    },
+    "dividend_share_basis": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2014&to_date=31-12-2014&csv=true",
+     "sha256": "52071cfdcd903491dea76e36d836c6aa571cf11338fcb8799cbf0a3295c79efb",
+     "retrieved_utc": "2026-12-23T07:27:06Z",
+     "title": "corporates-corporateActions?index=equities&from_date=01-01-2014&to_date=31-12-20"
+    },
+    {
+     "n": 2,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=LAKSHVILAS&from_date=01-04-2014&to_date=30-09-2014",
+     "sha256": "d88b3a2a3b37918bc3cefd779c6367c9f6d43de84be435f13d30f47705eb4a7e",
+     "retrieved_utc": "2026-12-22T22:28:21Z",
+     "title": "corporate-announcements?index=equities&symbol=LAKSHVILAS&from_date=01-04-2014&to"
+    },
+    {
+     "n": 3,
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1407492759261.pdf",
+     "sha256": "ffd16c89838aca4517e8c49ba37293a4a058d64cb28426d6f1b5c16ba770bf2c",
+     "retrieved_utc": "2026-12-22T22:29:39Z",
+     "title": "1407492759261.pdf"
+    }
+   ],
+   "missing": [
+    "dividend_share_basis"
+   ],
+   "searched": [
+    "SEBI letter of offer grep: pari passu, entitled to dividend, dividend for FY2014"
+   ],
+   "notes": "LOF p170: rights shares rank pari passu including dividend; no statement on whether the FY2013-14 dividend is per pre-rights share."
+  },
   "resolutions": {}
  },
  {
@@ -235,8 +408,14 @@
   "excluded_49": false,
   "ex_date": "2016-08-08",
   "purpose": "Dividend - Re 0.70/- Per Share/ Right 26:151",
-  "status": "UNCHECKED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "dividend_type",
+    "finder": "UNSTATED",
+    "checker": "FINAL"
+   }
+  ],
   "missing": [
    "dividend_share_basis"
   ],
@@ -348,7 +527,110 @@
    "rules_gap": "",
    "notes": "Basis: record date 9-Aug-2016 served both; rights shares were allotted later (announced 26-Sep-2016). No sentence found saying whether the Rs 0.70 is paid on rights shares."
   },
-  "checker": null,
+  "checker": {
+   "id": "L1-SINTEX-2016-08-08",
+   "fields": {
+    "event_type": {
+     "value": "dividend+rights",
+     "src": 1,
+     "page": 1,
+     "quote": "purposes of the proposed Rights Issue and rights for dividend on equity shares of ₹ 1/- each"
+    },
+    "dividend_type": {
+     "value": "final",
+     "src": 1,
+     "page": 1,
+     "quote": "dividend for the financial year ended on 31st March, 2016 proposed to be declared at the 85th Annual General Meeting"
+    },
+    "dividend_per_share": {
+     "value": 0.7,
+     "src": 2,
+     "page": 1,
+     "quote": "recommended a dividend @ 70% i.e. Rs. 0.70 per equity share of Re. 1/- each"
+    },
+    "dividend_percent": {
+     "value": 70,
+     "src": 2,
+     "page": 1,
+     "quote": "recommended a dividend @ 70%"
+    },
+    "ex_date": {
+     "value": "2016-08-08",
+     "src": 3,
+     "page": 1,
+     "quote": "\"08-Aug-2016\",\"09-Aug-2016\""
+    },
+    "record_date": {
+     "value": "2016-08-09",
+     "src": 1,
+     "page": 1,
+     "quote": "the Company has fixed the record date as below: 9th August, 2016"
+    },
+    "rights_new": {
+     "value": 26,
+     "src": 1,
+     "page": 2,
+     "quote": "26 Rights Equity Shares for every 151 equity shares held"
+    },
+    "rights_held": {
+     "value": 151,
+     "src": 1,
+     "page": 2,
+     "quote": "26 Rights Equity Shares for every 151 equity shares held"
+    },
+    "rights_issue_price": {
+     "value": 65,
+     "src": 1,
+     "page": 2,
+     "quote": "Issue price of ₹ 65 per Rights Equity Share"
+    },
+    "rights_premium": {
+     "value": 64,
+     "src": 1,
+     "page": 2,
+     "quote": "including a premium of ₹ 64 per Rights Equity Share"
+    },
+    "face_value": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "equity shares having face value of ₹1/- each"
+    },
+    "dividend_share_basis": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/SINTEX01_28072016151539_300.zip",
+     "sha256": "a938934ca39218b328cd88a2ef50ed0cdc911dc67ca499ba16e0e25d6827dc61",
+     "retrieved_utc": "2026-12-22T22:28:52Z",
+     "title": "SINTEX01_28072016151539_300.zip"
+    },
+    {
+     "n": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/SINTEX_dividend1_30052016142940.zip",
+     "sha256": "ce034f668451a1d37fe71c84899d84b3d1b8766d6d0deb73dbd3351ea126e1cb",
+     "retrieved_utc": "2026-12-22T22:28:45Z",
+     "title": "SINTEX_dividend1_30052016142940.zip"
+    },
+    {
+     "n": 3,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+     "sha256": "522528a8182cf22a78c6891ac6db10449aa19366b61dbedb3a44dac493890f77",
+     "retrieved_utc": "2026-12-23T07:27:11Z",
+     "title": "corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-20"
+    }
+   ],
+   "missing": [
+    "dividend_share_basis"
+   ],
+   "searched": [
+    "record date intimation, May 2016 results, announcements Jul-Sep 2016: no statement of dividend basis"
+   ],
+   "notes": "Scanned filings. Rights allotment announced 2016-09-26, after the common record date; no document states the basis in words."
+  },
   "resolutions": {}
  },
  {
@@ -370,8 +652,14 @@
   "excluded_49": false,
   "ex_date": "2022-02-17",
   "purpose": "Interim Divdend",
-  "status": "UNCHECKED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "ex_date",
+    "finder": "2022-02-24",
+    "checker": "2022-02-17"
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L1-MOIL-2022-02-17",
@@ -444,7 +732,74 @@
    "rules_gap": "The 17-Feb-2022 row (record date 19-Feb-2022) carries a record date the company withdrew on 3-Feb-2022 (\"inadvertently intimated the 19.02.2022\"). NSE also lists a second row, ex 24-Feb-2022 / record 26-Feb-2022, Rs 3, for the same interim dividend. One dividend, two export rows.",
    "notes": "ex_date given is the row matching the corrected record date, not the 17-Feb row."
   },
-  "checker": null,
+  "checker": {
+   "id": "L1-MOIL-2022-02-17",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 1,
+     "quote": "Declared interim dividend Rs. 3 per equity share"
+    },
+    "dividend_type": {
+     "value": "interim",
+     "src": 1,
+     "page": 1,
+     "quote": "Declared interim dividend"
+    },
+    "dividend_per_share": {
+     "value": 3,
+     "src": 1,
+     "page": 1,
+     "quote": "Declared interim dividend Rs. 3 per equity share"
+    },
+    "face_value": {
+     "value": 10,
+     "src": 1,
+     "page": 1,
+     "quote": "Declared interim dividend Rs. 3 per equity share of face value Rs.10"
+    },
+    "ex_date": {
+     "value": "2022-02-17",
+     "src": 2,
+     "page": 1,
+     "quote": "\"17-Feb-2022\",\"19-Feb-2022\""
+    },
+    "record_date": {
+     "value": "2022-02-26",
+     "src": 3,
+     "page": 1,
+     "quote": "Please note the correct record date is 26.02.2022"
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/MOIL_11022022150819_RESULTS_Q3.pdf",
+     "sha256": "05e588cceacbd508b78b947dd07c909ac490cd70ac84369d6c5df251292b6ac6",
+     "retrieved_utc": "2026-12-22T22:25:59Z",
+     "title": "MOIL_11022022150819_RESULTS_Q3.pdf"
+    },
+    {
+     "n": 2,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true",
+     "sha256": "1822d333f3aba30131d61a7652365208d96242eb4829b52726caa6546bc34a60",
+     "retrieved_utc": "2026-12-23T07:27:16Z",
+     "title": "corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-20"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/corporate/MOIL_03022022224600_Record_date_03022022.pdf",
+     "sha256": "17f8c39cd9de57d0c66e1519b74fb82fa84eb504ed8cfbade7eb2615f549716f",
+     "retrieved_utc": "2026-12-22T22:26:05Z",
+     "title": "MOIL_03022022224600_Record_date_03022022.pdf"
+    }
+   ],
+   "missing": [],
+   "searched": [],
+   "notes": "Exchange has two rows: 17-Feb-2022 (record 19-Feb, no amount) and 24-Feb-2022 (record 26-Feb, Rs 3). The 19.02.2022 record date was corrected by the company to 26.02.2022 on 03.02.2022 as inadvertent, so the 17-Feb row appears to be the superseded one; the dividend is a single payment of Rs 3.",
+   "rules_gap": "Listed ex-date 2022-02-17 belongs to a record date (19.02.2022) the company withdrew; a second row dated 2022-02-24 carries the same Rs 3 interim dividend."
+  },
   "resolutions": {}
  },
  {
@@ -467,7 +822,7 @@
   "excluded_49": false,
   "ex_date": "2022-03-09",
   "purpose": "Interim Dividend",
-  "status": "UNCHECKED",
+  "status": "CONFIRMED",
   "disputes": [],
   "missing": [],
   "finder": {
@@ -540,7 +895,72 @@
    "rules_gap": "",
    "notes": ""
   },
-  "checker": null,
+  "checker": {
+   "id": "L1-VEDL-2022-03-09",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 1,
+     "quote": "Third Interim Dividend of ₹ 13 per equity share"
+    },
+    "dividend_type": {
+     "value": "interim",
+     "src": 1,
+     "page": 1,
+     "quote": "Third Interim Dividend"
+    },
+    "dividend_per_share": {
+     "value": 13,
+     "src": 1,
+     "page": 1,
+     "quote": "Third Interim Dividend of ₹ 13 per equity share"
+    },
+    "ex_date": {
+     "value": "2022-03-09",
+     "src": 2,
+     "page": 1,
+     "quote": "\"09-Mar-2022\""
+    },
+    "record_date": {
+     "value": "2022-03-10",
+     "src": 1,
+     "page": 1,
+     "quote": "The record date for the purpose of payment of dividend is Thursday, March 10, 2022"
+    },
+    "face_value": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "face value of Re. 1/- per share"
+    },
+    "dividend_percent": {
+     "value": 1300,
+     "src": 1,
+     "page": 1,
+     "quote": "1300% on face value of Re. 1/- per share"
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/VEDL_02032022161728_VEDLIntimationOfDeclarationOfDividedn2March2022.pdf",
+     "sha256": "911f4ae5eeef6d87b02f1eb44881fbefe479dcabc39cd6fa04ea47da08bc5c54",
+     "retrieved_utc": "2026-12-22T22:26:12Z",
+     "title": "VEDL_02032022161728_VEDLIntimationOfDeclarationOfDividedn2March2022.pdf"
+    },
+    {
+     "n": 2,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true",
+     "sha256": "1822d333f3aba30131d61a7652365208d96242eb4829b52726caa6546bc34a60",
+     "retrieved_utc": "2026-12-23T07:27:16Z",
+     "title": "corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-20"
+    }
+   ],
+   "missing": [],
+   "searched": [],
+   "notes": ""
+  },
   "resolutions": {}
  },
  {
@@ -562,7 +982,7 @@
   "excluded_49": false,
   "ex_date": "2022-03-08",
   "purpose": "Interim Dividend",
-  "status": "UNCHECKED",
+  "status": "CONFIRMED",
   "disputes": [],
   "missing": [],
   "finder": {
@@ -629,7 +1049,66 @@
    "rules_gap": "",
    "notes": ""
   },
-  "checker": null,
+  "checker": {
+   "id": "L1-VIPIND-2022-03-08",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 1,
+     "quote": "declared an Interim Dividend of Rs. 2.50/-"
+    },
+    "dividend_type": {
+     "value": "interim",
+     "src": 1,
+     "page": 1,
+     "quote": "declared an Interim Dividend"
+    },
+    "dividend_per_share": {
+     "value": 2.5,
+     "src": 1,
+     "page": 1,
+     "quote": "declared an Interim Dividend of Rs. 2.50/-"
+    },
+    "ex_date": {
+     "value": "2022-03-08",
+     "src": 2,
+     "page": 1,
+     "quote": "\"08-Mar-2022\""
+    },
+    "record_date": {
+     "value": "2022-03-09",
+     "src": 1,
+     "page": 1,
+     "quote": "Wednesday, 9th March, 2022 as the \"record date\""
+    },
+    "face_value": {
+     "value": 2,
+     "src": 1,
+     "page": 1,
+     "quote": "per equity share of face value of Rs. 2/- each"
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/VIPIND_01032022173523_Outcome_1.pdf",
+     "sha256": "8c59089baeaa56533c53288e1b6097f511ecfdaaadd62294ee39e76f4d3b958e",
+     "retrieved_utc": "2026-12-22T22:26:23Z",
+     "title": "VIPIND_01032022173523_Outcome_1.pdf"
+    },
+    {
+     "n": 2,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true",
+     "sha256": "1822d333f3aba30131d61a7652365208d96242eb4829b52726caa6546bc34a60",
+     "retrieved_utc": "2026-12-23T07:27:16Z",
+     "title": "corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-20"
+    }
+   ],
+   "missing": [],
+   "searched": [],
+   "notes": ""
+  },
   "resolutions": {}
  },
  {
@@ -646,8 +1125,14 @@
   "excluded_49": false,
   "ex_date": "2022-11-17",
   "purpose": "Interim Dividend",
-  "status": "UNCHECKED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "face_value",
+    "finder": null,
+    "checker": 5
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L1-GRINFRA-2022-11-17",
@@ -703,7 +1188,69 @@
    "rules_gap": "The NSE export has an \"Interim Dividend\" row (ex 17-Nov-2022, record 18-Nov-2022) but the board deferred the declaration on 10-Nov-2022; no dividend was declared for that record date in the filings searched.",
    "notes": "The record date was fixed only \"for the said dividend, if declared\". NSE announcement text of 10 Nov reads \"declared Dividend of Rs. 0 per equity share\"; the attachment says deferred."
   },
-  "checker": null,
+  "checker": {
+   "id": "L1-GRINFRA-2022-11-17",
+   "fields": {
+    "event_type": {
+     "value": "none_declared",
+     "src": 1,
+     "page": 1,
+     "quote": "the Company has deferred the proposal of declaration of Interim dividend"
+    },
+    "ex_date": {
+     "value": "2022-11-17",
+     "src": 2,
+     "page": 1,
+     "quote": "\"17-Nov-2022\",\"18-Nov-2022\""
+    },
+    "record_date": {
+     "value": "2022-11-18",
+     "src": 3,
+     "page": 1,
+     "quote": "being fixed as Friday, 18th November 2022"
+    },
+    "dividend_per_share": {
+     "value": null
+    },
+    "face_value": {
+     "value": 5,
+     "src": 2,
+     "page": 1,
+     "quote": "\"GRINFRA\",\"G R Infraprojects Limited\",\"EQ\",\"Interim Dividend\",\"5\""
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/GRINFRA_10112022181433_Updateondividend.2.pdf",
+     "sha256": "b69168ed11673c184090f90dd373e6c2e329190be40410f78fcb29e4ce68f261",
+     "retrieved_utc": "2026-12-22T22:26:47Z",
+     "title": "GRINFRA_10112022181433_Updateondividend.2.pdf"
+    },
+    {
+     "n": 2,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true",
+     "sha256": "1822d333f3aba30131d61a7652365208d96242eb4829b52726caa6546bc34a60",
+     "retrieved_utc": "2026-12-23T07:27:16Z",
+     "title": "corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-20"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/corporate/GRINFRA_01112022192015_IntimationofBoardMeeting.pdf",
+     "sha256": "37e9fd521cfd0efa3b3f8f6bf9244bc8b5d6ff7fd90fb77314df556dcf2e96b7",
+     "retrieved_utc": "2026-12-22T22:26:54Z",
+     "title": "GRINFRA_01112022192015_IntimationofBoardMeeting.pdf"
+    }
+   ],
+   "missing": [
+    "dividend_per_share"
+   ],
+   "searched": [
+    "NSE announcements GRINFRA 01-11-2022 to 30-09-2023: no later dividend or record date"
+   ],
+   "notes": "Board of 10.11.2022 deferred the interim dividend; the ex-date row relates to a dividend that was never declared on that date.",
+   "rules_gap": "Exchange action row exists for a dividend the board deferred and did not declare."
+  },
   "resolutions": {}
  },
  {
@@ -721,7 +1268,7 @@
   "excluded_49": false,
   "ex_date": "2017-09-19",
   "purpose": "Annual General Meeting- Re 0.85 Per Share (Purpose Revised)",
-  "status": "UNCHECKED",
+  "status": "CONFIRMED",
   "disputes": [],
   "missing": [],
   "finder": {
@@ -795,7 +1342,73 @@
    "rules_gap": "",
    "notes": "No record date: book closure 21 to 27 Sep 2017. The AGM notice was revised on 5 Sep 2017 to add the dividend recommended that day (hence \"Purpose Revised\")."
   },
-  "checker": null,
+  "checker": {
+   "id": "L1-NFL-2017-09-19",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 1,
+     "quote": "recommended a dividend of 8.50% on its paid up equity capital"
+    },
+    "dividend_type": {
+     "value": "final",
+     "src": 2,
+     "page": 1,
+     "quote": "recommended Final Dividend of Rs. 0.85"
+    },
+    "dividend_per_share": {
+     "value": 0.85,
+     "src": 1,
+     "page": 1,
+     "quote": "₹0.85 per equity share of ₹10 each"
+    },
+    "dividend_percent": {
+     "value": 8.5,
+     "src": 1,
+     "page": 1,
+     "quote": "a dividend of 8.50%"
+    },
+    "face_value": {
+     "value": 10,
+     "src": 1,
+     "page": 1,
+     "quote": "per equity share of ₹10 each"
+    },
+    "ex_date": {
+     "value": "2017-09-19",
+     "src": 3,
+     "page": 1,
+     "quote": "\"19-Sep-2017\",\"-\",\"21-Sep-2017\",\"27-Sep-2017\""
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/NSEIntimation_05092017140735_532.zip",
+     "sha256": "5decb992e8e29f28119886a9b90eb1ba0885e188c75004a76ae1ee1e315e5fc9",
+     "retrieved_utc": "2026-12-22T22:27:01Z",
+     "title": "NSEIntimation_05092017140735_532.zip"
+    },
+    {
+     "n": 2,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=NFL&from_date=01-05-2017&to_date=30-09-2017",
+     "sha256": "150ebfad1beee3b833b157e105791c495459ad8ab8ecab50812ec94241d1dad2",
+     "retrieved_utc": "2026-12-22T22:25:40Z",
+     "title": "corporate-announcements?index=equities&symbol=NFL&from_date=01-05-2017&to_date=3"
+    },
+    {
+     "n": 3,
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true",
+     "sha256": "2ea36c45b8c7240eb4dabee6111db8975fd8f65ec5973a43ecbfea804a886463",
+     "retrieved_utc": "2026-12-23T07:26:57Z",
+     "title": "corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-20"
+    }
+   ],
+   "missing": [],
+   "searched": [],
+   "notes": "Scanned filing. Book closure 21-27 Sep 2017; no record date."
+  },
   "resolutions": {}
  },
  {
@@ -12641,6 +13254,2847 @@
     ""
    ],
    "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-WIPRO-2013-04-09",
+  "list": 3,
+  "symbol": "WIPRO",
+  "list_symbols": [
+   "WIPRO"
+  ],
+  "company": "Wipro Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "WIPRO",
+  "ex_date": "2013-04-09",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L3-WIPRO-2013-04-09",
+   "fields": {
+    "scheme_effect": {
+     "value": "other",
+     "src": 1,
+     "page": 1,
+     "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited Equity Share"
+    },
+    "what_holder_got": {
+     "value": "Option per 5 WIPRO shares (Rs.2): 1 unlisted resulting-company share (Rs.10), or (residents) 1 7% redeemable preference share (Rs.50), or exchange into WIPRO shares from promoters at 1 per 1.65 resulting shares; default is the exchange. WIPRO shares retained.",
+     "src": 1,
+     "page": 1,
+     "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited Equity Share"
+    },
+    "entity": {
+     "value": "Azim Premji Custodial Services (to be renamed Wipro Enterprises), unlisted",
+     "src": 1,
+     "page": 1,
+     "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited Equity Share"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited Equity Share"
+    },
+    "old_shares": {
+     "value": 5,
+     "src": 1,
+     "page": 1,
+     "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited Equity Share"
+    },
+    "record_date": {
+     "value": "2013-04-11",
+     "src": 2,
+     "page": 1,
+     "quote": "\"WIPRO\",\"Wipro Limited\",\"EQ\",\"Scheme Of Arrangement\",\"2\",\"09-Apr-2013\",\"11-Apr-2013\""
+    },
+    "effective_date": {
+     "value": "2013-03-31",
+     "src": 1,
+     "page": 1,
+     "quote": "is effective from March 31, 2013."
+    },
+    "ex_date": {
+     "value": "2013-04-09",
+     "src": 2,
+     "page": 1,
+     "quote": "\"WIPRO\",\"Wipro Limited\",\"EQ\",\"Scheme Of Arrangement\",\"2\",\"09-Apr-2013\",\"11-Apr-2013\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
+     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
+     "retrieved_utc": "2026-12-23T07:25:27Z",
+     "title": "Wipro_scheme_01042013.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2013&to_date=31-12-2013&csv=true",
+     "sha256": "75bfbc6324ae88857f1d953a1eab06cb2f6bf1fb63805fbc1d3005fb22929d44",
+     "retrieved_utc": "2026-12-21T17:36:00+00:00",
+     "title": "corporate-actions/nse-2013.csv",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for WIPRO",
+    "NSE corporate-actions export"
+   ],
+   "notes": "new/old is the option (i) equity ratio; default option delivers additional WIPRO shares (1 per 1.65 resulting shares otherwise receivable).",
+   "rules_gap": "Demerger with a holder option (unlisted share, preference share, or extra shares of the listed company from promoters) and a default that delivers more of the listed company."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-CENTURYPLY-2013-07-18",
+  "list": 3,
+  "symbol": "CENTURYPLY",
+  "list_symbols": [
+   "CENTURYPLY"
+  ],
+  "company": "Century Plyboards (India) Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "CENTURYPLY",
+  "ex_date": "2013-07-18",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-CENTURYPLY-2013-07-18",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "1(one) fully paid up equity share of Re. 1 each in Star Ferro and Cement Limited (Resulting Company) will be issued and allotted for every 1(one) existing fully paid up equity share"
+    },
+    "what_holder_got": {
+     "value": "1 Star Ferro and Cement share (Re.1) for every 1 share held",
+     "src": 1,
+     "page": 1,
+     "quote": "1(one) fully paid up equity share of Re. 1 each in Star Ferro and Cement Limited (Resulting Company) will be issued and allotted for every 1(one) existing fully paid up equity share"
+    },
+    "entity": {
+     "value": "Star Ferro and Cement Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "1(one) fully paid up equity share of Re. 1 each in Star Ferro and Cement Limited (Resulting Company) will be issued and allotted for every 1(one) existing fully paid up equity share"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "1(one) fully paid up equity share of Re. 1 each in Star Ferro and Cement Limited (Resulting Company) will be issued and allotted for every 1(one) existing fully paid up equity share"
+    },
+    "old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "1(one) fully paid up equity share of Re. 1 each in Star Ferro and Cement Limited (Resulting Company) will be issued and allotted for every 1(one) existing fully paid up equity share"
+    },
+    "record_date": {
+     "value": "2013-07-19",
+     "src": 2,
+     "page": 1,
+     "quote": "\"CENTURYPLY\",\"Century Plyboards (India) Limited\",\"EQ\",\"Scheme Of Arrangement\",\"1\",\"18-Jul-2013\",\"19-Jul-2013\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2013-07-18",
+     "src": 2,
+     "page": 1,
+     "quote": "\"CENTURYPLY\",\"Century Plyboards (India) Limited\",\"EQ\",\"Scheme Of Arrangement\",\"1\",\"18-Jul-2013\",\"19-Jul-2013\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CENTURYPLY&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "d50dc4ec7a7f0de416c1d56c63ed150120143b03d2a4a7a73eb44487632f245a",
+     "retrieved_utc": "2026-12-23T07:23:41Z",
+     "title": "corporate-announcements?index=equities&symbol=CENTURYPLY&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2013&to_date=31-12-2013&csv=true",
+     "sha256": "75bfbc6324ae88857f1d953a1eab06cb2f6bf1fb63805fbc1d3005fb22929d44",
+     "retrieved_utc": "2026-12-21T17:36:00+00:00",
+     "title": "corporate-actions/nse-2013.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for CENTURYPLY",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-MARICO-2013-11-01",
+  "list": 3,
+  "symbol": "MARICO",
+  "list_symbols": [
+   "MARICO"
+  ],
+  "company": "Marico Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "MARICO",
+  "ex_date": "2013-11-01",
+  "purpose": "Scheme Of Arrangement And First Interim Dividend",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-MARICO-2013-11-01",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "Equity Share of INR 10 (Rupees Ten) each of Marico Kaya shall be issued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each held in Marico"
+    },
+    "what_holder_got": {
+     "value": "1 Marico Kaya Enterprises share (Rs.10) for every 50 Marico shares (Re.1); the row also carries a first interim dividend",
+     "src": 1,
+     "page": 1,
+     "quote": "Equity Share of INR 10 (Rupees Ten) each of Marico Kaya shall be issued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each held in Marico"
+    },
+    "entity": {
+     "value": "Marico Kaya Enterprises Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "Equity Share of INR 10 (Rupees Ten) each of Marico Kaya shall be issued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each held in Marico"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "Equity Share of INR 10 (Rupees Ten) each of Marico Kaya shall be issued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each held in Marico"
+    },
+    "old_shares": {
+     "value": 50,
+     "src": 1,
+     "page": 1,
+     "quote": "Equity Share of INR 10 (Rupees Ten) each of Marico Kaya shall be issued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each held in Marico"
+    },
+    "record_date": {
+     "value": "2013-11-05",
+     "src": 2,
+     "page": 1,
+     "quote": "\"MARICO\",\"Marico Limited\",\"EQ\",\"Scheme Of Arrangement And First Interim Dividend\",\"1\",\"01-Nov-2013\",\"05-Nov-2013\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2013-11-01",
+     "src": 2,
+     "page": 1,
+     "quote": "\"MARICO\",\"Marico Limited\",\"EQ\",\"Scheme Of Arrangement And First Interim Dividend\",\"1\",\"01-Nov-2013\",\"05-Nov-2013\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MARICO&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "5327b147cc512b8d5fd08377905b5ef727d64bde0e17e9d03cc6d4c2847edaaf",
+     "retrieved_utc": "2026-12-23T07:23:46Z",
+     "title": "corporate-announcements?index=equities&symbol=MARICO&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2013&to_date=31-12-2013&csv=true",
+     "sha256": "75bfbc6324ae88857f1d953a1eab06cb2f6bf1fb63805fbc1d3005fb22929d44",
+     "retrieved_utc": "2026-12-21T17:36:00+00:00",
+     "title": "corporate-actions/nse-2013.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for MARICO",
+    "NSE corporate-actions export"
+   ],
+   "notes": "The dividend part of this row was not researched (list-3 covers the scheme)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-WELCORP-2014-02-18",
+  "list": 3,
+  "symbol": "WELCORP",
+  "list_symbols": [
+   "WELCORP"
+  ],
+  "company": "Welspun Corp Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "WELCORP",
+  "ex_date": "2014-02-18",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L3-WELCORP-2014-02-18",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company"
+    },
+    "what_holder_got": {
+     "value": "1 Welspun Enterprises share (Rs.10) for every 20 shares (Rs.5)",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company"
+    },
+    "entity": {
+     "value": "Welspun Enterprises Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company"
+    },
+    "old_shares": {
+     "value": 20,
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company"
+    },
+    "record_date": {
+     "value": "2014-02-20",
+     "src": 2,
+     "page": 1,
+     "quote": "\"WELCORP\",\"Welspun Corp Limited\",\"EQ\",\"Scheme Of Arrangement\",\"5\",\"18-Feb-2014\",\"20-Feb-2014\""
+    },
+    "effective_date": {
+     "value": "2014-01-24",
+     "src": 1,
+     "page": 1,
+     "quote": "The order became effective on January 24, 2014."
+    },
+    "ex_date": {
+     "value": "2014-02-18",
+     "src": 2,
+     "page": 1,
+     "quote": "\"WELCORP\",\"Welspun Corp Limited\",\"EQ\",\"Scheme Of Arrangement\",\"5\",\"18-Feb-2014\",\"20-Feb-2014\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/WELCORP_12022014_12022014103613.zip",
+     "sha256": "f8b4e919ff0146fd54d5ae4f0449f2bef293cd29bd238a9c466413c288b4cb83",
+     "retrieved_utc": "2026-12-23T07:25:32Z",
+     "title": "WELCORP_12022014_12022014103613.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2014&to_date=31-12-2014&csv=true",
+     "sha256": "92e5a24f2f800d312b0bbb212fc10d7b8a8bf58ae45b8e2ade5d0abf7717d413",
+     "retrieved_utc": "2026-12-21T17:36:02+00:00",
+     "title": "corporate-actions/nse-2014.csv",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for WELCORP",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-BALKRISIND-2015-03-24",
+  "list": 3,
+  "symbol": "BALKRISIND",
+  "list_symbols": [
+   "BALKRISIND"
+  ],
+  "company": "Balkrishna Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "BALKRISIND",
+  "ex_date": "2015-03-24",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L3-BALKRISIND-2015-03-24",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "NPML has allotted one fully paid up Equity share of Rs. 10/- each of NPML for every nine fully paid equity shares held in BIL"
+    },
+    "what_holder_got": {
+     "value": "1 Nirvikara Paper Mills share (Rs.10) for every 9 shares held",
+     "src": 1,
+     "page": 1,
+     "quote": "NPML has allotted one fully paid up Equity share of Rs. 10/- each of NPML for every nine fully paid equity shares held in BIL"
+    },
+    "entity": {
+     "value": "Nirvikara Paper Mills Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "NPML has allotted one fully paid up Equity share of Rs. 10/- each of NPML for every nine fully paid equity shares held in BIL"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "NPML has allotted one fully paid up Equity share of Rs. 10/- each of NPML for every nine fully paid equity shares held in BIL"
+    },
+    "old_shares": {
+     "value": 9,
+     "src": 1,
+     "page": 1,
+     "quote": "NPML has allotted one fully paid up Equity share of Rs. 10/- each of NPML for every nine fully paid equity shares held in BIL"
+    },
+    "record_date": {
+     "value": "2015-03-25",
+     "src": 2,
+     "page": 1,
+     "quote": "\"BALKRISIND\",\"Balkrishna Industries Limited\",\"EQ\",\"Scheme Of Arrangement\",\"2\",\"24-Mar-2015\",\"25-Mar-2015\""
+    },
+    "effective_date": {
+     "value": "2015-02-10",
+     "src": 1,
+     "page": 1,
+     "quote": "became effective from February 10, 2015."
+    },
+    "ex_date": {
+     "value": "2015-03-24",
+     "src": 2,
+     "page": 1,
+     "quote": "\"BALKRISIND\",\"Balkrishna Industries Limited\",\"EQ\",\"Scheme Of Arrangement\",\"2\",\"24-Mar-2015\",\"25-Mar-2015\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=BALKRISIND&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "a4d1a0f657a5aee5ab9221460d21f61ca768dac0d0eeec33dd9f741282edb175",
+     "retrieved_utc": "2026-12-23T07:23:55Z",
+     "title": "corporate-announcements?index=equities&symbol=BALKRISIND&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true",
+     "sha256": "a2682d9b639b382bb1c248795cf37dedb360ab1c40b62b315add3d7181e327bf",
+     "retrieved_utc": "2026-12-21T17:36:04+00:00",
+     "title": "corporate-actions/nse-2015.csv",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for BALKRISIND",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-ARVIND-2015-05-28",
+  "list": 3,
+  "symbol": "ARVIND",
+  "list_symbols": [
+   "ARVIND"
+  ],
+  "company": "Arvind Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "ARVIND",
+  "ex_date": "2015-05-28",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-ARVIND-2015-05-28",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) equity share of Rs.10 each credited as fully paid up for every 10 (Ten) equity shares of Rs. 10 each held by the shareholders of Arvind Limited"
+    },
+    "what_holder_got": {
+     "value": "1 Arvind Infrastructure share (Rs.10) for every 10 shares (Rs.10)",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) equity share of Rs.10 each credited as fully paid up for every 10 (Ten) equity shares of Rs. 10 each held by the shareholders of Arvind Limited"
+    },
+    "entity": {
+     "value": "Arvind Infrastructure Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) equity share of Rs.10 each credited as fully paid up for every 10 (Ten) equity shares of Rs. 10 each held by the shareholders of Arvind Limited"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) equity share of Rs.10 each credited as fully paid up for every 10 (Ten) equity shares of Rs. 10 each held by the shareholders of Arvind Limited"
+    },
+    "old_shares": {
+     "value": 10,
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) equity share of Rs.10 each credited as fully paid up for every 10 (Ten) equity shares of Rs. 10 each held by the shareholders of Arvind Limited"
+    },
+    "record_date": {
+     "value": "2015-05-29",
+     "src": 2,
+     "page": 1,
+     "quote": "\"ARVIND\",\"Arvind Limited\",\"EQ\",\"Scheme Of Arrangement\",\"10\",\"28-May-2015\",\"29-May-2015\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2015-05-28",
+     "src": 2,
+     "page": 1,
+     "quote": "\"ARVIND\",\"Arvind Limited\",\"EQ\",\"Scheme Of Arrangement\",\"10\",\"28-May-2015\",\"29-May-2015\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ARVIND&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "039411595af76a86dde6cabc66083bb1be3b6cdc7b75a9741f7ce39c2db9385f",
+     "retrieved_utc": "2026-12-23T07:23:59Z",
+     "title": "corporate-announcements?index=equities&symbol=ARVIND&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true",
+     "sha256": "a2682d9b639b382bb1c248795cf37dedb360ab1c40b62b315add3d7181e327bf",
+     "retrieved_utc": "2026-12-21T17:36:04+00:00",
+     "title": "corporate-actions/nse-2015.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for ARVIND",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-ADANIENT-2015-06-03",
+  "list": 3,
+  "symbol": "ADANIENT",
+  "list_symbols": [
+   "ADANIENT"
+  ],
+  "company": "Adani Enterprises Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "ADANIENT",
+  "ex_date": "2015-06-03",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "new_shares",
+   "old_shares",
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-ADANIENT-2015-06-03",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "14,123 (fourteen thousand one hundred twenty three) equity shares in APSEZ of Rs.2/- each credited as fully paid-up for every 10,000 (ten thousand) equity shares of Re.1/- each"
+    },
+    "what_holder_got": {
+     "value": "Three legs: 14,123 APSEZ shares per 10,000 AEL; 18,596 Adani Power shares per 10,000 AEL; 1 Adani Transmission share per 1 AEL. AEL shares retained.",
+     "src": 1,
+     "page": 1,
+     "quote": "14,123 (fourteen thousand one hundred twenty three) equity shares in APSEZ of Rs.2/- each credited as fully paid-up for every 10,000 (ten thousand) equity shares of Re.1/- each"
+    },
+    "entity": {
+     "value": "Adani Ports and SEZ; Adani Power; Adani Transmission",
+     "src": 1,
+     "page": 1,
+     "quote": "14,123 (fourteen thousand one hundred twenty three) equity shares in APSEZ of Rs.2/- each credited as fully paid-up for every 10,000 (ten thousand) equity shares of Re.1/- each"
+    },
+    "new_shares": {
+     "value": null
+    },
+    "old_shares": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2015-06-04",
+     "src": 2,
+     "page": 1,
+     "quote": "\"ADANIENT\",\"Adani Enterprises Limited\",\"EQ\",\"Scheme Of Arrangement\",\"1\",\"03-Jun-2015\",\"04-Jun-2015\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2015-06-03",
+     "src": 2,
+     "page": 1,
+     "quote": "\"ADANIENT\",\"Adani Enterprises Limited\",\"EQ\",\"Scheme Of Arrangement\",\"1\",\"03-Jun-2015\",\"04-Jun-2015\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-23T07:25:37Z",
+     "title": "AEL_05262015130401_1.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true",
+     "sha256": "a2682d9b639b382bb1c248795cf37dedb360ab1c40b62b315add3d7181e327bf",
+     "retrieved_utc": "2026-12-21T17:36:04+00:00",
+     "title": "corporate-actions/nse-2015.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "new_shares",
+    "old_shares",
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for ADANIENT",
+    "NSE corporate-actions export"
+   ],
+   "notes": "Three ratios do not fit one new/old pair, so new_shares/old_shares are null; all legs are on page 2 of the synopsis: APL \"18,596 ... for every 10,000\"; ATL \"1 (one) equity share in ATL ... for every 1 (one) equity share\" (image transcription)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-MASTEK-2015-06-12",
+  "list": 3,
+  "symbol": "MASTEK",
+  "list_symbols": [
+   "MASTEK"
+  ],
+  "company": "Mastek Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "MASTEK",
+  "ex_date": "2015-06-12",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-MASTEK-2015-06-12",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "to whom shares of the Minefields Computers Limited will be alloted in the ratio 1:1 pursuant to the Scheme of Arrangement."
+    },
+    "what_holder_got": {
+     "value": "Shares of Minefields Computers Limited in ratio 1:1",
+     "src": 1,
+     "page": 1,
+     "quote": "to whom shares of the Minefields Computers Limited will be alloted in the ratio 1:1 pursuant to the Scheme of Arrangement."
+    },
+    "entity": {
+     "value": "Minefields Computers Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "to whom shares of the Minefields Computers Limited will be alloted in the ratio 1:1 pursuant to the Scheme of Arrangement."
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "to whom shares of the Minefields Computers Limited will be alloted in the ratio 1:1 pursuant to the Scheme of Arrangement."
+    },
+    "old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "to whom shares of the Minefields Computers Limited will be alloted in the ratio 1:1 pursuant to the Scheme of Arrangement."
+    },
+    "record_date": {
+     "value": "2015-06-15",
+     "src": 2,
+     "page": 1,
+     "quote": "\"MASTEK\",\"Mastek Limited\",\"EQ\",\"Scheme Of Arrangement\",\"5\",\"12-Jun-2015\",\"15-Jun-2015\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2015-06-12",
+     "src": 2,
+     "page": 1,
+     "quote": "\"MASTEK\",\"Mastek Limited\",\"EQ\",\"Scheme Of Arrangement\",\"5\",\"12-Jun-2015\",\"15-Jun-2015\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MASTEK&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "b65d5647ecfb48c0663fc7e176905cd88e9cffcccce9d3dc549b79a5e208700a",
+     "retrieved_utc": "2026-12-23T07:24:08Z",
+     "title": "corporate-announcements?index=equities&symbol=MASTEK&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true",
+     "sha256": "a2682d9b639b382bb1c248795cf37dedb360ab1c40b62b315add3d7181e327bf",
+     "retrieved_utc": "2026-12-21T17:36:04+00:00",
+     "title": "corporate-actions/nse-2015.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for MASTEK",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-JSL-2015-11-19",
+  "list": 3,
+  "symbol": "JSL",
+  "list_symbols": [
+   "JSL"
+  ],
+  "company": "Jindal Stainless Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "JSL",
+  "ex_date": "2015-11-19",
+  "purpose": "Composite Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-JSL-2015-11-19",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "each of Jindal Stainless (Hisar ) Limited for every one (1) equity share held by them in Jindal Stainless Limited"
+    },
+    "what_holder_got": {
+     "value": "1 Jindal Stainless (Hisar) share (Rs.2) for every 1 share held",
+     "src": 1,
+     "page": 1,
+     "quote": "each of Jindal Stainless (Hisar ) Limited for every one (1) equity share held by them in Jindal Stainless Limited"
+    },
+    "entity": {
+     "value": "Jindal Stainless (Hisar) Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "each of Jindal Stainless (Hisar ) Limited for every one (1) equity share held by them in Jindal Stainless Limited"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "each of Jindal Stainless (Hisar ) Limited for every one (1) equity share held by them in Jindal Stainless Limited"
+    },
+    "old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "each of Jindal Stainless (Hisar ) Limited for every one (1) equity share held by them in Jindal Stainless Limited"
+    },
+    "record_date": {
+     "value": "2015-11-21",
+     "src": 2,
+     "page": 1,
+     "quote": "\"JSL\",\"Jindal Stainless Limited\",\"EQ\",\" Composite Scheme Of Arrangement\",\"2\",\"19-Nov-2015\",\"21-Nov-2015\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2015-11-19",
+     "src": 2,
+     "page": 1,
+     "quote": "\"JSL\",\"Jindal Stainless Limited\",\"EQ\",\" Composite Scheme Of Arrangement\",\"2\",\"19-Nov-2015\",\"21-Nov-2015\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSL&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "6682b4f3aef1764bf7ddab4150777eb6d559886c6cf149aa93e19a17b0964164",
+     "retrieved_utc": "2026-12-22T22:32:09Z",
+     "title": "corporate-announcements?index=equities&symbol=JSL&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true",
+     "sha256": "a2682d9b639b382bb1c248795cf37dedb360ab1c40b62b315add3d7181e327bf",
+     "retrieved_utc": "2026-12-21T17:36:04+00:00",
+     "title": "corporate-actions/nse-2015.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for JSL",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-ABIRLANUVO-2016-01-20",
+  "list": 3,
+  "symbol": "ABIRLANUVO",
+  "list_symbols": [
+   "ABIRLANUVO"
+  ],
+  "company": "Aditya Birla Nuvo Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "ABIRLANUVO",
+  "ex_date": "2016-01-20",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-ABIRLANUVO-2016-01-20",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "26 (twenty six) equity shares of Pantaloons Fashion & Retail Limited of the face value of Rs.10/- each credited as fully paid up for every 5 (five) equity shares"
+    },
+    "what_holder_got": {
+     "value": "26 Pantaloons Fashion & Retail shares (Rs.10) for every 5 shares (Rs.10)",
+     "src": 1,
+     "page": 1,
+     "quote": "26 (twenty six) equity shares of Pantaloons Fashion & Retail Limited of the face value of Rs.10/- each credited as fully paid up for every 5 (five) equity shares"
+    },
+    "entity": {
+     "value": "Pantaloons Fashion & Retail Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "26 (twenty six) equity shares of Pantaloons Fashion & Retail Limited of the face value of Rs.10/- each credited as fully paid up for every 5 (five) equity shares"
+    },
+    "new_shares": {
+     "value": 26,
+     "src": 1,
+     "page": 1,
+     "quote": "26 (twenty six) equity shares of Pantaloons Fashion & Retail Limited of the face value of Rs.10/- each credited as fully paid up for every 5 (five) equity shares"
+    },
+    "old_shares": {
+     "value": 5,
+     "src": 1,
+     "page": 1,
+     "quote": "26 (twenty six) equity shares of Pantaloons Fashion & Retail Limited of the face value of Rs.10/- each credited as fully paid up for every 5 (five) equity shares"
+    },
+    "record_date": {
+     "value": "2016-01-21",
+     "src": 2,
+     "page": 1,
+     "quote": "\"ABIRLANUVO\",\"Aditya Birla Nuvo Limited\",\"EQ\",\" Scheme Of Arrangement\",\"10\",\"20-Jan-2016\",\"21-Jan-2016\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2016-01-20",
+     "src": 2,
+     "page": 1,
+     "quote": "\"ABIRLANUVO\",\"Aditya Birla Nuvo Limited\",\"EQ\",\" Scheme Of Arrangement\",\"10\",\"20-Jan-2016\",\"21-Jan-2016\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ABIRLANUVO&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "8a908f343ff7a62a55287d05b52308a3d1c2d5fb79404eeb5475c40131d6dfa6",
+     "retrieved_utc": "2026-12-23T07:24:13Z",
+     "title": "corporate-announcements?index=equities&symbol=ABIRLANUVO&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+     "sha256": "afa0dda743f2f141722e7d9535cd33bc09f100c57f0307d5e52f1ddd4b58450b",
+     "retrieved_utc": "2026-12-21T17:36:06+00:00",
+     "title": "corporate-actions/nse-2016.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for ABIRLANUVO",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-MFSL-2016-01-27",
+  "list": 3,
+  "symbol": "MFSL",
+  "list_symbols": [
+   "MAX",
+   "MFSL"
+  ],
+  "company": "Max Financial Services Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "MFSL",
+  "ex_date": "2016-01-27",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "new_shares",
+   "old_shares"
+  ],
+  "finder": {
+   "id": "L3-MFSL-2016-01-27",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 1:1 i.e. 1 (one) equity share of Rs. 2 each of Resulting Company 1 to be issued for every 1 (one) equity share of Rs. 2 each of Max India"
+    },
+    "what_holder_got": {
+     "value": "Two legs: 1 new Max India (Resulting Co 1) share (Rs.2) per 1 share held, and 1 Max Ventures and Industries share (Rs.10) per 5 shares (Rs.2). Listed company (later Max Financial Services) retained.",
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 1:1 i.e. 1 (one) equity share of Rs. 2 each of Resulting Company 1 to be issued for every 1 (one) equity share of Rs. 2 each of Max India"
+    },
+    "entity": {
+     "value": "Max India (new, ex-Taurus Ventures); Max Ventures and Industries (ex-Capricorn Ventures)",
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 1:1 i.e. 1 (one) equity share of Rs. 2 each of Resulting Company 1 to be issued for every 1 (one) equity share of Rs. 2 each of Max India"
+    },
+    "new_shares": {
+     "value": null
+    },
+    "old_shares": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2016-01-28",
+     "src": 2,
+     "page": 1,
+     "quote": "\"MFSL\",\"Max Financial Services Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"27-Jan-2016\",\"28-Jan-2016\""
+    },
+    "effective_date": {
+     "value": "2016-01-15",
+     "src": 3,
+     "page": 1,
+     "quote": "achieving the Effective Date January 15, 2016"
+    },
+    "ex_date": {
+     "value": "2016-01-27",
+     "src": 2,
+     "page": 1,
+     "quote": "\"MFSL\",\"Max Financial Services Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"27-Jan-2016\",\"28-Jan-2016\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Max_synopsis_19012016200705.zip",
+     "sha256": "3a1becf52c79980a61f283294de859550304c8ca1f1d64f436f298e3ca1d0da1",
+     "retrieved_utc": "2026-12-23T07:25:41Z",
+     "title": "Max_synopsis_19012016200705.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+     "sha256": "afa0dda743f2f141722e7d9535cd33bc09f100c57f0307d5e52f1ddd4b58450b",
+     "retrieved_utc": "2026-12-21T17:36:06+00:00",
+     "title": "corporate-actions/nse-2016.csv",
+     "n": 2
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MFSL&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "1ecb7f9a2556723f416d5444a7ff7f937a126b07166cfed587e2165d97f11aa1",
+     "retrieved_utc": "2026-12-23T07:24:17Z",
+     "title": "corporate-announcements?index=equities&symbol=MFSL&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "new_shares",
+    "old_shares"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for MFSL",
+    "NSE corporate-actions export"
+   ],
+   "notes": "Second leg, synopsis page 2: \"1 (one) equity share of Rs. 10/- each of Resulting Company 2 to be issued for every 5 (five) equity shares of Rs. 2/- each\". Fractions sold by trustee, cash distributed."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-CGPOWER-2016-03-15",
+  "list": 3,
+  "symbol": "CGPOWER",
+  "list_symbols": [
+   "CGPOWER",
+   "CROMPGREAV"
+  ],
+  "company": "CG Power and Industrial Solutions Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "CGPOWER",
+  "ex_date": "2016-03-15",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-CGPOWER-2016-03-15",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 64,
+     "quote": "share entitlement ratio being 1:1"
+    },
+    "what_holder_got": {
+     "value": "Crompton Greaves Consumer Electricals shares 1:1",
+     "src": 1,
+     "page": 64,
+     "quote": "share entitlement ratio being 1:1"
+    },
+    "entity": {
+     "value": "Crompton Greaves Consumer Electricals Limited",
+     "src": 1,
+     "page": 64,
+     "quote": "share entitlement ratio being 1:1"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 64,
+     "quote": "share entitlement ratio being 1:1"
+    },
+    "old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 64,
+     "quote": "share entitlement ratio being 1:1"
+    },
+    "record_date": {
+     "value": "2016-03-16",
+     "src": 2,
+     "page": 1,
+     "quote": "\"CGPOWER\",\"CG Power and Industrial Solutions Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"15-Mar-2016\",\"16-Mar-2016\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2016-03-15",
+     "src": 2,
+     "page": 1,
+     "quote": "\"CGPOWER\",\"CG Power and Industrial Solutions Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"15-Mar-2016\",\"16-Mar-2016\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/CGCEL_Information_Memorandum.pdf",
+     "sha256": "a4123d0ff34afa1126f1d83f27e959021e550edfd0bb406a7151a15e533033c5",
+     "retrieved_utc": "2026-12-23T07:28:25Z",
+     "title": "CGCEL_Information_Memorandum.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+     "sha256": "afa0dda743f2f141722e7d9535cd33bc09f100c57f0307d5e52f1ddd4b58450b",
+     "retrieved_utc": "2026-12-21T17:36:06+00:00",
+     "title": "corporate-actions/nse-2016.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for CGPOWER",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-STLTECH-2016-06-15",
+  "list": 3,
+  "symbol": "STLTECH",
+  "list_symbols": [
+   "STLTECH",
+   "STRTECH"
+  ],
+  "company": "Sterlite Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "STLTECH",
+  "ex_date": "2016-06-15",
+  "purpose": "Sheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L3-STLTECH-2016-06-15",
+   "fields": {
+    "scheme_effect": {
+     "value": "other",
+     "src": 1,
+     "page": 4,
+     "quote": "receive one equity share in SPTL for every five equity shares, with face value of Rs 2 each in the Company that they hold."
+    },
+    "what_holder_got": {
+     "value": "Per 5 shares (Rs.2): residents choose 1 SPTL equity share or 1 redeemable preference share (Rs.2 at Rs.110.30 premium, with voluntary exit option); non-residents other than FIIs get 1 SPTL equity share. SPTL equity is unlisted. Listed shares retained.",
+     "src": 1,
+     "page": 4,
+     "quote": "receive one equity share in SPTL for every five equity shares, with face value of Rs 2 each in the Company that they hold."
+    },
+    "entity": {
+     "value": "Sterlite Power Transmission Limited",
+     "src": 1,
+     "page": 4,
+     "quote": "receive one equity share in SPTL for every five equity shares, with face value of Rs 2 each in the Company that they hold."
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 4,
+     "quote": "receive one equity share in SPTL for every five equity shares, with face value of Rs 2 each in the Company that they hold."
+    },
+    "old_shares": {
+     "value": 5,
+     "src": 1,
+     "page": 4,
+     "quote": "receive one equity share in SPTL for every five equity shares, with face value of Rs 2 each in the Company that they hold."
+    },
+    "record_date": {
+     "value": "2016-06-16",
+     "src": 2,
+     "page": 1,
+     "quote": "\"STLTECH\",\"Sterlite Technologies Limited\",\"EQ\",\" Sheme Of Arrangement\",\"2\",\"15-Jun-2016\",\"16-Jun-2016\""
+    },
+    "effective_date": {
+     "value": "2016-05-23",
+     "src": 3,
+     "page": 1,
+     "quote": "effective from May 23, 2016."
+    },
+    "ex_date": {
+     "value": "2016-06-15",
+     "src": 2,
+     "page": 1,
+     "quote": "\"STLTECH\",\"Sterlite Technologies Limited\",\"EQ\",\" Sheme Of Arrangement\",\"2\",\"15-Jun-2016\",\"16-Jun-2016\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/NewsreleaseSchemeofArrangements_24052016082817_397.zip",
+     "sha256": "ee0c8588e54ca8016d5290030040dd57e9a8003a1ccfe14986baca7254414777",
+     "retrieved_utc": "2026-12-23T07:28:55Z",
+     "title": "NewsreleaseSchemeofArrangements_24052016082817_397.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+     "sha256": "afa0dda743f2f141722e7d9535cd33bc09f100c57f0307d5e52f1ddd4b58450b",
+     "retrieved_utc": "2026-12-21T17:36:06+00:00",
+     "title": "corporate-actions/nse-2016.csv",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/RD_STRTECH.zip",
+     "sha256": "c5908fc86f835ccbbb99a9c9768ec624f61baa96f68a2157e3eb6929cceae499",
+     "retrieved_utc": "2026-12-23T07:25:46Z",
+     "title": "RD_STRTECH.zip",
+     "n": 3
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for STLTECH",
+    "NSE corporate-actions export"
+   ],
+   "notes": "Terms for FIIs differ (shares purchased by promoters). Default option not read.",
+   "rules_gap": "Demerger with a holder option between an unlisted equity share and a redeemable preference share with an exit option."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-JINDALSAW-2016-08-25",
+  "list": 3,
+  "symbol": "JINDALSAW",
+  "list_symbols": [
+   "JINDALSAW"
+  ],
+  "company": "Jindal Saw Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "JINDALSAW",
+  "ex_date": "2016-08-25",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L3-JINDALSAW-2016-08-25",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 13,
+     "quote": "50 Equity Shares of the face value of Rs.2/- each credited as fully paid up in the Resulting Company 1 for every 622 Equity Shares of the face value of Rs.2/- each held in the Demerged Company 1."
+    },
+    "what_holder_got": {
+     "value": "50 JITF Infralogistics shares (Rs.2) for every 622 shares (Rs.2)",
+     "src": 1,
+     "page": 13,
+     "quote": "50 Equity Shares of the face value of Rs.2/- each credited as fully paid up in the Resulting Company 1 for every 622 Equity Shares of the face value of Rs.2/- each held in the Demerged Company 1."
+    },
+    "entity": {
+     "value": "JITF Infralogistics Limited",
+     "src": 1,
+     "page": 13,
+     "quote": "50 Equity Shares of the face value of Rs.2/- each credited as fully paid up in the Resulting Company 1 for every 622 Equity Shares of the face value of Rs.2/- each held in the Demerged Company 1."
+    },
+    "new_shares": {
+     "value": 50,
+     "src": 1,
+     "page": 13,
+     "quote": "50 Equity Shares of the face value of Rs.2/- each credited as fully paid up in the Resulting Company 1 for every 622 Equity Shares of the face value of Rs.2/- each held in the Demerged Company 1."
+    },
+    "old_shares": {
+     "value": 622,
+     "src": 1,
+     "page": 13,
+     "quote": "50 Equity Shares of the face value of Rs.2/- each credited as fully paid up in the Resulting Company 1 for every 622 Equity Shares of the face value of Rs.2/- each held in the Demerged Company 1."
+    },
+    "record_date": {
+     "value": "2016-08-27",
+     "src": 2,
+     "page": 1,
+     "quote": "\"JINDALSAW\",\"Jindal Saw Limited\",\"EQ\",\" Scheme Of Arrangement\",\"1\",\"25-Aug-2016\",\"27-Aug-2016\""
+    },
+    "effective_date": {
+     "value": "2016-08-05",
+     "src": 3,
+     "page": 1,
+     "quote": "filed Registrar of Companies under section 394(3) of the Companies act, 1956 on 5th August, 2016."
+    },
+    "ex_date": {
+     "value": "2016-08-25",
+     "src": 2,
+     "page": 1,
+     "quote": "\"JINDALSAW\",\"Jindal Saw Limited\",\"EQ\",\" Scheme Of Arrangement\",\"1\",\"25-Aug-2016\",\"27-Aug-2016\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://bseindia.com/xml-data/corpfiling/CorpAttachment/2016/3/CEC78B7B_8809_4E47_A325_5EBAD15BEC5F_105624.pdf",
+     "sha256": "464f76d7df43a2d75b97ca79e2a60c0727d5b793e93ed684f19289c8581896f2",
+     "retrieved_utc": "2026-12-23T07:28:29Z",
+     "title": "CEC78B7B_8809_4E47_A325_5EBAD15BEC5F_105624.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+     "sha256": "afa0dda743f2f141722e7d9535cd33bc09f100c57f0307d5e52f1ddd4b58450b",
+     "retrieved_utc": "2026-12-21T17:36:06+00:00",
+     "title": "corporate-actions/nse-2016.csv",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Synopsis.zip",
+     "sha256": "d76dd605730bc4433ca381ab2a32ecb45465901c88a9daac2c51163bd23fada1",
+     "retrieved_utc": "2026-12-23T07:26:04Z",
+     "title": "Synopsis.zip",
+     "n": 3
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for JINDALSAW",
+    "NSE corporate-actions export"
+   ],
+   "notes": "Ratio from the court-convened meeting notice (pre-sanction); the record-date letter says \"as per the ratio mentioned in the Scheme\". effective_date is the RoC filing date."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-SINTEX-2017-05-25",
+  "list": 3,
+  "symbol": "SINTEX",
+  "list_symbols": [
+   "SINTEX"
+  ],
+  "company": "Sintex Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "SINTEX",
+  "ex_date": "2017-05-25",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-SINTEX-2017-05-25",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) equity share of INR 1/- each credited as fully paid up of Sintex Plastics Technology Ltd, for every 2(Two) equity shares of INR 1/- each"
+    },
+    "what_holder_got": {
+     "value": "1 Sintex Plastics Technology share (Re.1) for every 2 shares (Re.1)",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) equity share of INR 1/- each credited as fully paid up of Sintex Plastics Technology Ltd, for every 2(Two) equity shares of INR 1/- each"
+    },
+    "entity": {
+     "value": "Sintex Plastics Technology Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) equity share of INR 1/- each credited as fully paid up of Sintex Plastics Technology Ltd, for every 2(Two) equity shares of INR 1/- each"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) equity share of INR 1/- each credited as fully paid up of Sintex Plastics Technology Ltd, for every 2(Two) equity shares of INR 1/- each"
+    },
+    "old_shares": {
+     "value": 2,
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) equity share of INR 1/- each credited as fully paid up of Sintex Plastics Technology Ltd, for every 2(Two) equity shares of INR 1/- each"
+    },
+    "record_date": {
+     "value": "2017-05-26",
+     "src": 2,
+     "page": 1,
+     "quote": "\"SINTEX\",\"Sintex Industries Limited\",\"EQ\",\" Scheme Of Arrangement\",\"1\",\"25-May-2017\",\"26-May-2017\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2017-05-25",
+     "src": 2,
+     "page": 1,
+     "quote": "\"SINTEX\",\"Sintex Industries Limited\",\"EQ\",\" Scheme Of Arrangement\",\"1\",\"25-May-2017\",\"26-May-2017\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SINTEX&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "1beea3f753d0172e0f6e12139a205d25ffb39355310bf906116724d2f31b8fd7",
+     "retrieved_utc": "2026-12-22T22:29:52Z",
+     "title": "corporate-announcements?index=equities&symbol=SINTEX&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true",
+     "sha256": "743baa52b4d2d0ac5353e989e3ddbbe4c4cd4dad99b0b4500d540b7cd3af651a",
+     "retrieved_utc": "2026-12-21T17:36:08+00:00",
+     "title": "corporate-actions/nse-2017.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SINTEX",
+    "NSE corporate-actions export"
+   ],
+   "notes": "NSE circular CML35533 words the allotment as \"two ... for every two\" Sintex Plastics shares; the company record-date text says 1 for 2. Checker should compare.",
+   "rules_gap": "Conflicting official wording: company record-date intimation says 1 for every 2; NSE circular CML35533 says \"two equity shares of Sintex Plastics Technology Limited for every two Equity Shares held\"."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-GRASIM-2017-07-19",
+  "list": 3,
+  "symbol": "GRASIM",
+  "list_symbols": [
+   "GRASIM"
+  ],
+  "company": "Grasim Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": true,
+  "export_symbol": "GRASIM",
+  "ex_date": "2017-07-19",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-GRASIM-2017-07-19",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 7 (Seven) fully paid up equity share of Rs. 10/- (Rupees Ten) each of ABCL credited as fully paid up for every 5 (Five) fully paid up equity shares"
+    },
+    "what_holder_got": {
+     "value": "7 Aditya Birla Capital shares (Rs.10) for every 5 shares (Rs.2)",
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 7 (Seven) fully paid up equity share of Rs. 10/- (Rupees Ten) each of ABCL credited as fully paid up for every 5 (Five) fully paid up equity shares"
+    },
+    "entity": {
+     "value": "Aditya Birla Capital Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 7 (Seven) fully paid up equity share of Rs. 10/- (Rupees Ten) each of ABCL credited as fully paid up for every 5 (Five) fully paid up equity shares"
+    },
+    "new_shares": {
+     "value": 7,
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 7 (Seven) fully paid up equity share of Rs. 10/- (Rupees Ten) each of ABCL credited as fully paid up for every 5 (Five) fully paid up equity shares"
+    },
+    "old_shares": {
+     "value": 5,
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 7 (Seven) fully paid up equity share of Rs. 10/- (Rupees Ten) each of ABCL credited as fully paid up for every 5 (Five) fully paid up equity shares"
+    },
+    "record_date": {
+     "value": "2017-07-20",
+     "src": 2,
+     "page": 1,
+     "quote": "\"GRASIM\",\"Grasim Industries Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"19-Jul-2017\",\"20-Jul-2017\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2017-07-19",
+     "src": 2,
+     "page": 1,
+     "quote": "\"GRASIM\",\"Grasim Industries Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"19-Jul-2017\",\"20-Jul-2017\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GRASIM&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "753489753a33b2978afe27f8de7237aab98ad88260d98c58faa4bd778ed94bda",
+     "retrieved_utc": "2026-12-23T07:24:37Z",
+     "title": "corporate-announcements?index=equities&symbol=GRASIM&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true",
+     "sha256": "743baa52b4d2d0ac5353e989e3ddbbe4c4cd4dad99b0b4500d540b7cd3af651a",
+     "retrieved_utc": "2026-12-21T17:36:08+00:00",
+     "title": "corporate-actions/nse-2017.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for GRASIM",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-RELCAPITAL-2017-09-05",
+  "list": 3,
+  "symbol": "RELCAPITAL",
+  "list_symbols": [
+   "RELCAPITAL"
+  ],
+  "company": "Reliance Capital Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "RELCAPITAL",
+  "ex_date": "2017-09-05",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-RELCAPITAL-2017-09-05",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "Equity Shares will be allotted by RHFL in the ratio of 1:1 in terms of the Scheme of Arrangement."
+    },
+    "what_holder_got": {
+     "value": "Reliance Home Finance shares 1:1",
+     "src": 1,
+     "page": 1,
+     "quote": "Equity Shares will be allotted by RHFL in the ratio of 1:1 in terms of the Scheme of Arrangement."
+    },
+    "entity": {
+     "value": "Reliance Home Finance Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "Equity Shares will be allotted by RHFL in the ratio of 1:1 in terms of the Scheme of Arrangement."
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "Equity Shares will be allotted by RHFL in the ratio of 1:1 in terms of the Scheme of Arrangement."
+    },
+    "old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "Equity Shares will be allotted by RHFL in the ratio of 1:1 in terms of the Scheme of Arrangement."
+    },
+    "record_date": {
+     "value": "2017-09-06",
+     "src": 2,
+     "page": 1,
+     "quote": "\"RELCAPITAL\",\"Reliance Capital Limited\",\"EQ\",\" Scheme Of Arrangement\",\"10\",\"05-Sep-2017\",\"06-Sep-2017\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2017-09-05",
+     "src": 2,
+     "page": 1,
+     "quote": "\"RELCAPITAL\",\"Reliance Capital Limited\",\"EQ\",\" Scheme Of Arrangement\",\"10\",\"05-Sep-2017\",\"06-Sep-2017\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Relcap_record_251.zip",
+     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
+     "retrieved_utc": "2026-12-23T07:26:07Z",
+     "title": "Relcap_record_251.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true",
+     "sha256": "743baa52b4d2d0ac5353e989e3ddbbe4c4cd4dad99b0b4500d540b7cd3af651a",
+     "retrieved_utc": "2026-12-21T17:36:08+00:00",
+     "title": "corporate-actions/nse-2017.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for RELCAPITAL",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-IIFL-2017-10-17",
+  "list": 3,
+  "symbol": "IIFL",
+  "list_symbols": [
+   "IIFL",
+   "INDIAINFO"
+  ],
+  "company": "IIFL Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "IIFL",
+  "ex_date": "2017-10-17",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-IIFL-2017-10-17",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "for every 25 (Twenty Five) fully paid up equity shares of Rs. 2 (Rupees Two) each held by them in IIFL Holdings Limited."
+    },
+    "what_holder_got": {
+     "value": "1 5Paisa Capital share (Rs.10) for every 25 shares (Rs.2)",
+     "src": 1,
+     "page": 1,
+     "quote": "for every 25 (Twenty Five) fully paid up equity shares of Rs. 2 (Rupees Two) each held by them in IIFL Holdings Limited."
+    },
+    "entity": {
+     "value": "5Paisa Capital Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "for every 25 (Twenty Five) fully paid up equity shares of Rs. 2 (Rupees Two) each held by them in IIFL Holdings Limited."
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "for every 25 (Twenty Five) fully paid up equity shares of Rs. 2 (Rupees Two) each held by them in IIFL Holdings Limited."
+    },
+    "old_shares": {
+     "value": 25,
+     "src": 1,
+     "page": 1,
+     "quote": "for every 25 (Twenty Five) fully paid up equity shares of Rs. 2 (Rupees Two) each held by them in IIFL Holdings Limited."
+    },
+    "record_date": {
+     "value": "2017-10-18",
+     "src": 2,
+     "page": 1,
+     "quote": "\"IIFL\",\"IIFL Finance Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"17-Oct-2017\",\"18-Oct-2017\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2017-10-17",
+     "src": 2,
+     "page": 1,
+     "quote": "\"IIFL\",\"IIFL Finance Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"17-Oct-2017\",\"18-Oct-2017\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=IIFL&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "4a4e2d0cccf8567930d3723274b4f5ae5b1f6ec594a2d97773a0e501e76f7316",
+     "retrieved_utc": "2026-12-23T07:24:46Z",
+     "title": "corporate-announcements?index=equities&symbol=IIFL&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true",
+     "sha256": "743baa52b4d2d0ac5353e989e3ddbbe4c4cd4dad99b0b4500d540b7cd3af651a",
+     "retrieved_utc": "2026-12-21T17:36:08+00:00",
+     "title": "corporate-actions/nse-2017.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for IIFL",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-FRETAIL-2017-11-29",
+  "list": 3,
+  "symbol": "FRETAIL",
+  "list_symbols": [
+   "FRETAIL"
+  ],
+  "company": "Future Retail Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "FRETAIL",
+  "ex_date": "2017-11-29",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L3-FRETAIL-2017-11-29",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) fully paid up Equity Share of Rs. 5/- (Rupees Five) each for every 20 (Twenty) fully paid Equity Shares of Rs. 2/- (Rupees Two) each held in FRL"
+    },
+    "what_holder_got": {
+     "value": "1 Praxis Home Retail share (Rs.5) for every 20 shares (Rs.2)",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) fully paid up Equity Share of Rs. 5/- (Rupees Five) each for every 20 (Twenty) fully paid Equity Shares of Rs. 2/- (Rupees Two) each held in FRL"
+    },
+    "entity": {
+     "value": "Praxis Home Retail Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) fully paid up Equity Share of Rs. 5/- (Rupees Five) each for every 20 (Twenty) fully paid Equity Shares of Rs. 2/- (Rupees Two) each held in FRL"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) fully paid up Equity Share of Rs. 5/- (Rupees Five) each for every 20 (Twenty) fully paid Equity Shares of Rs. 2/- (Rupees Two) each held in FRL"
+    },
+    "old_shares": {
+     "value": 20,
+     "src": 1,
+     "page": 1,
+     "quote": "1 (One) fully paid up Equity Share of Rs. 5/- (Rupees Five) each for every 20 (Twenty) fully paid Equity Shares of Rs. 2/- (Rupees Two) each held in FRL"
+    },
+    "record_date": {
+     "value": "2017-11-30",
+     "src": 2,
+     "page": 1,
+     "quote": "\"FRETAIL\",\"Future Retail Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"29-Nov-2017\",\"30-Nov-2017\""
+    },
+    "effective_date": {
+     "value": "2017-11-20",
+     "src": 1,
+     "page": 1,
+     "quote": "which has been made effective by filing the certified copy of the Order of the Hon'ble NCLT on 20th November, 2017"
+    },
+    "ex_date": {
+     "value": "2017-11-29",
+     "src": 2,
+     "page": 1,
+     "quote": "\"FRETAIL\",\"Future Retail Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"29-Nov-2017\",\"30-Nov-2017\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Record_Date_Praxis_Demerger_21112017185641_124.zip",
+     "sha256": "bc8a8f21e7991d1b0d460b36af8e5382ff066d8d208eeabfa08887d211f99cd8",
+     "retrieved_utc": "2026-12-23T07:26:09Z",
+     "title": "Record_Date_Praxis_Demerger_21112017185641_124.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true",
+     "sha256": "743baa52b4d2d0ac5353e989e3ddbbe4c4cd4dad99b0b4500d540b7cd3af651a",
+     "retrieved_utc": "2026-12-21T17:36:08+00:00",
+     "title": "corporate-actions/nse-2017.csv",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for FRETAIL",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-GAYAPROJ-2018-01-30",
+  "list": 3,
+  "symbol": "GAYAPROJ",
+  "list_symbols": [
+   "GAYAPROJ"
+  ],
+  "company": "Gayatri Projects Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "GAYAPROJ",
+  "ex_date": "2018-01-30",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L3-GAYAPROJ-2018-01-30",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 1 (One) equity share of 10/- (At present the 10 share split into 5 shares 2 each) each fully paid up held by such member in the demerged company, 1 (One) equity share"
+    },
+    "what_holder_got": {
+     "value": "1 Gayatri Highways share for each share held (ratio stated on Rs.10 basis; shares since split to Rs.2)",
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 1 (One) equity share of 10/- (At present the 10 share split into 5 shares 2 each) each fully paid up held by such member in the demerged company, 1 (One) equity share"
+    },
+    "entity": {
+     "value": "Gayatri Highways Limited (formerly Gayatri Domicile Private Limited)",
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 1 (One) equity share of 10/- (At present the 10 share split into 5 shares 2 each) each fully paid up held by such member in the demerged company, 1 (One) equity share"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 1 (One) equity share of 10/- (At present the 10 share split into 5 shares 2 each) each fully paid up held by such member in the demerged company, 1 (One) equity share"
+    },
+    "old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "in the ratio of 1 (One) equity share of 10/- (At present the 10 share split into 5 shares 2 each) each fully paid up held by such member in the demerged company, 1 (One) equity share"
+    },
+    "record_date": {
+     "value": "2018-01-31",
+     "src": 2,
+     "page": 1,
+     "quote": "\"GAYAPROJ\",\"Gayatri Projects Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"30-Jan-2018\",\"31-Jan-2018\""
+    },
+    "effective_date": {
+     "value": "2017-11-23",
+     "src": 3,
+     "page": 1,
+     "quote": "the scheme has become effective from 23.11.2017."
+    },
+    "ex_date": {
+     "value": "2018-01-30",
+     "src": 2,
+     "page": 1,
+     "quote": "\"GAYAPROJ\",\"Gayatri Projects Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"30-Jan-2018\",\"31-Jan-2018\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Doc_18012018104925.zip",
+     "sha256": "6d903bd0407954020ecaf73e6d129cfa83f8d406ff5ec936c3f1166689ac422e",
+     "retrieved_utc": "2026-12-23T07:26:11Z",
+     "title": "Doc_18012018104925.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true",
+     "sha256": "d1291ea20b41a7a05b427244a8b76c36fb806bc73c5e43bec76c5ce6654f83dc",
+     "retrieved_utc": "2026-12-21T17:36:10+00:00",
+     "title": "corporate-actions/nse-2018.csv",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/SchemeEffectivedate_24112017115706_701.zip",
+     "sha256": "9caee5bc203d83a25e7482f2a8f6fbc0cfaeaece76d41fbe03feb6288811f74c",
+     "retrieved_utc": "2026-12-23T07:28:53Z",
+     "title": "SchemeEffectivedate_24112017115706_701.zip",
+     "n": 3
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for GAYAPROJ",
+    "NSE corporate-actions export"
+   ],
+   "notes": "",
+   "rules_gap": "Demerger ratio stated on pre-split Rs.10 shares (\"at present\" split into Rs.2); per-current-share basis is not restated."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-SUNDARMFIN-2018-02-01",
+  "list": 3,
+  "symbol": "SUNDARMFIN",
+  "list_symbols": [
+   "SUNDARMFIN"
+  ],
+  "company": "Sundaram Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "SUNDARMFIN",
+  "ex_date": "2018-02-01",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-SUNDARMFIN-2018-02-01",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "is 1 (One) equity share of Rs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share"
+    },
+    "what_holder_got": {
+     "value": "1 Sundaram Finance Holdings share (Rs.5) for every 1 share held",
+     "src": 1,
+     "page": 1,
+     "quote": "is 1 (One) equity share of Rs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share"
+    },
+    "entity": {
+     "value": "Sundaram Finance Holdings Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "is 1 (One) equity share of Rs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "is 1 (One) equity share of Rs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share"
+    },
+    "old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "is 1 (One) equity share of Rs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share"
+    },
+    "record_date": {
+     "value": "2018-02-02",
+     "src": 2,
+     "page": 1,
+     "quote": "\"SUNDARMFIN\",\"Sundaram Finance Limited\",\"EQ\",\" Scheme Of Arrangement\",\"10\",\"01-Feb-2018\",\"02-Feb-2018\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2018-02-01",
+     "src": 2,
+     "page": 1,
+     "quote": "\"SUNDARMFIN\",\"Sundaram Finance Limited\",\"EQ\",\" Scheme Of Arrangement\",\"10\",\"01-Feb-2018\",\"02-Feb-2018\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Docs_23012018185827.zip",
+     "sha256": "ee1d123fdffadcb0c27b8b4eb16fde8166e889701bd99b22b0ba08d2d93c9dd9",
+     "retrieved_utc": "2026-12-23T07:27:01Z",
+     "title": "Docs_23012018185827.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true",
+     "sha256": "d1291ea20b41a7a05b427244a8b76c36fb806bc73c5e43bec76c5ce6654f83dc",
+     "retrieved_utc": "2026-12-21T17:36:10+00:00",
+     "title": "corporate-actions/nse-2018.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SUNDARMFIN",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-ADANIENT-2018-04-05",
+  "list": 3,
+  "symbol": "ADANIENT",
+  "list_symbols": [
+   "ADANIENT"
+  ],
+  "company": "Adani Enterprises Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "ADANIENT",
+  "ex_date": "2018-04-05",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-ADANIENT-2018-04-05",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "761 (Seven Hundred & Sixty One) equity shares of Rs. 10/- (Rupees Ten Only) each of AGEL credited as fully paid-up for every 1000 (One Thousand) equity shares"
+    },
+    "what_holder_got": {
+     "value": "761 Adani Green Energy shares (Rs.10) for every 1000 AEL shares (Re.1)",
+     "src": 1,
+     "page": 1,
+     "quote": "761 (Seven Hundred & Sixty One) equity shares of Rs. 10/- (Rupees Ten Only) each of AGEL credited as fully paid-up for every 1000 (One Thousand) equity shares"
+    },
+    "entity": {
+     "value": "Adani Green Energy Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "761 (Seven Hundred & Sixty One) equity shares of Rs. 10/- (Rupees Ten Only) each of AGEL credited as fully paid-up for every 1000 (One Thousand) equity shares"
+    },
+    "new_shares": {
+     "value": 761,
+     "src": 1,
+     "page": 1,
+     "quote": "761 (Seven Hundred & Sixty One) equity shares of Rs. 10/- (Rupees Ten Only) each of AGEL credited as fully paid-up for every 1000 (One Thousand) equity shares"
+    },
+    "old_shares": {
+     "value": 1000,
+     "src": 1,
+     "page": 1,
+     "quote": "761 (Seven Hundred & Sixty One) equity shares of Rs. 10/- (Rupees Ten Only) each of AGEL credited as fully paid-up for every 1000 (One Thousand) equity shares"
+    },
+    "record_date": {
+     "value": "2018-04-06",
+     "src": 2,
+     "page": 1,
+     "quote": "\"ADANIENT\",\"Adani Enterprises Limited\",\"EQ\",\" Scheme Of Arrangement\",\"1\",\"05-Apr-2018\",\"06-Apr-2018\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2018-04-05",
+     "src": 2,
+     "page": 1,
+     "quote": "\"ADANIENT\",\"Adani Enterprises Limited\",\"EQ\",\" Scheme Of Arrangement\",\"1\",\"05-Apr-2018\",\"06-Apr-2018\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Doc_044.zip",
+     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
+     "retrieved_utc": "2026-12-23T07:27:14Z",
+     "title": "Doc_044.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true",
+     "sha256": "d1291ea20b41a7a05b427244a8b76c36fb806bc73c5e43bec76c5ce6654f83dc",
+     "retrieved_utc": "2026-12-21T17:36:10+00:00",
+     "title": "corporate-actions/nse-2018.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for ADANIENT",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-STAR-2018-04-06",
+  "list": 3,
+  "symbol": "STAR",
+  "list_symbols": [
+   "STAR"
+  ],
+  "company": "Strides Pharma Science Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "STAR",
+  "ex_date": "2018-04-06",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-STAR-2018-04-06",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (one) equity share of Rs. 10/- each of Solara for every 6 (six) equity shares of Rs. 10/- held by the shareholder in Strides."
+    },
+    "what_holder_got": {
+     "value": "1 Solara Active Pharma share (Rs.10) for every 6 Strides shares (Rs.10)",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (one) equity share of Rs. 10/- each of Solara for every 6 (six) equity shares of Rs. 10/- held by the shareholder in Strides."
+    },
+    "entity": {
+     "value": "Solara Active Pharma Sciences Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (one) equity share of Rs. 10/- each of Solara for every 6 (six) equity shares of Rs. 10/- held by the shareholder in Strides."
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "1 (one) equity share of Rs. 10/- each of Solara for every 6 (six) equity shares of Rs. 10/- held by the shareholder in Strides."
+    },
+    "old_shares": {
+     "value": 6,
+     "src": 1,
+     "page": 1,
+     "quote": "1 (one) equity share of Rs. 10/- each of Solara for every 6 (six) equity shares of Rs. 10/- held by the shareholder in Strides."
+    },
+    "record_date": {
+     "value": "2018-04-09",
+     "src": 2,
+     "page": 1,
+     "quote": "\"STAR\",\"Strides Pharma Science Limited\",\"EQ\",\" Scheme Of Arrangement\",\"10\",\"06-Apr-2018\",\"09-Apr-2018\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2018-04-06",
+     "src": 2,
+     "page": 1,
+     "quote": "\"STAR\",\"Strides Pharma Science Limited\",\"EQ\",\" Scheme Of Arrangement\",\"10\",\"06-Apr-2018\",\"09-Apr-2018\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/RD_27032018171755.zip",
+     "sha256": "5816e7a37429d72232db897118602e5ec70e97c7b26605dfe6f46f6eaf278a46",
+     "retrieved_utc": "2026-12-23T07:27:03Z",
+     "title": "RD_27032018171755.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true",
+     "sha256": "d1291ea20b41a7a05b427244a8b76c36fb806bc73c5e43bec76c5ce6654f83dc",
+     "retrieved_utc": "2026-12-21T17:36:10+00:00",
+     "title": "corporate-actions/nse-2018.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for STAR",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-VIYASH-2018-04-06",
+  "list": 3,
+  "symbol": "VIYASH",
+  "list_symbols": [
+   "SEQUENT"
+  ],
+  "company": "Viyash Scientific Limited",
+  "on_lists": [
+   "Feb2022",
+   "Mar2022"
+  ],
+  "excluded_49": false,
+  "export_symbol": "VIYASH",
+  "ex_date": "2018-04-06",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-VIYASH-2018-04-06",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "each of Solara shall be issued and allotted for every 25 (twenty-five) fully paid up equity shares of Rs. 2 (Rupees Two only) each held in Sequent"
+    },
+    "what_holder_got": {
+     "value": "1 Solara Active Pharma share (Rs.10) for every 25 SeQuent shares (Rs.2)",
+     "src": 1,
+     "page": 1,
+     "quote": "each of Solara shall be issued and allotted for every 25 (twenty-five) fully paid up equity shares of Rs. 2 (Rupees Two only) each held in Sequent"
+    },
+    "entity": {
+     "value": "Solara Active Pharma Sciences Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "each of Solara shall be issued and allotted for every 25 (twenty-five) fully paid up equity shares of Rs. 2 (Rupees Two only) each held in Sequent"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "each of Solara shall be issued and allotted for every 25 (twenty-five) fully paid up equity shares of Rs. 2 (Rupees Two only) each held in Sequent"
+    },
+    "old_shares": {
+     "value": 25,
+     "src": 1,
+     "page": 1,
+     "quote": "each of Solara shall be issued and allotted for every 25 (twenty-five) fully paid up equity shares of Rs. 2 (Rupees Two only) each held in Sequent"
+    },
+    "record_date": {
+     "value": "2018-04-09",
+     "src": 2,
+     "page": 1,
+     "quote": "\"VIYASH\",\"Viyash Scientific Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"06-Apr-2018\",\"09-Apr-2018\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2018-04-06",
+     "src": 2,
+     "page": 1,
+     "quote": "\"VIYASH\",\"Viyash Scientific Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"06-Apr-2018\",\"09-Apr-2018\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/RD_Seq_27032018172344.zip",
+     "sha256": "dd83454a8b4edcb7819190bb3fe051cc87953d55fbd40ee239bb713b3ff784d7",
+     "retrieved_utc": "2026-12-23T07:27:08Z",
+     "title": "RD_Seq_27032018172344.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true",
+     "sha256": "d1291ea20b41a7a05b427244a8b76c36fb806bc73c5e43bec76c5ce6654f83dc",
+     "retrieved_utc": "2026-12-21T17:36:10+00:00",
+     "title": "corporate-actions/nse-2018.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for VIYASH",
+    "NSE corporate-actions export"
+   ],
+   "notes": "Company was SeQuent Scientific (later Viyash Scientific)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-ADANIENT-2018-09-06",
+  "list": 3,
+  "symbol": "ADANIENT",
+  "list_symbols": [
+   "ADANIENT"
+  ],
+  "company": "Adani Enterprises Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "ADANIENT",
+  "ex_date": "2018-09-06",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-ADANIENT-2018-09-06",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 8,
+     "quote": "1 (One) equity share of Re. 1/- (Rupee One Only) each of AGL credited as fully paid-up for every 1 (One) equity share"
+    },
+    "what_holder_got": {
+     "value": "1 Adani Gas share (Re.1) for every 1 AEL share",
+     "src": 1,
+     "page": 8,
+     "quote": "1 (One) equity share of Re. 1/- (Rupee One Only) each of AGL credited as fully paid-up for every 1 (One) equity share"
+    },
+    "entity": {
+     "value": "Adani Gas Limited",
+     "src": 1,
+     "page": 8,
+     "quote": "1 (One) equity share of Re. 1/- (Rupee One Only) each of AGL credited as fully paid-up for every 1 (One) equity share"
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 8,
+     "quote": "1 (One) equity share of Re. 1/- (Rupee One Only) each of AGL credited as fully paid-up for every 1 (One) equity share"
+    },
+    "old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 8,
+     "quote": "1 (One) equity share of Re. 1/- (Rupee One Only) each of AGL credited as fully paid-up for every 1 (One) equity share"
+    },
+    "record_date": {
+     "value": "2018-09-07",
+     "src": 2,
+     "page": 1,
+     "quote": "\"ADANIENT\",\"Adani Enterprises Limited\",\"EQ\",\" Scheme Of Arrangement\",\"1\",\"06-Sep-2018\",\"07-Sep-2018\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2018-09-06",
+     "src": 2,
+     "page": 1,
+     "quote": "\"ADANIENT\",\"Adani Enterprises Limited\",\"EQ\",\" Scheme Of Arrangement\",\"1\",\"06-Sep-2018\",\"07-Sep-2018\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/cdharod_29082018132836_intimation_107.zip",
+     "sha256": "20bde39e31b20274d980cf10e47608bd7603ebd115a6d3eeed0c299d5e7ba9b9",
+     "retrieved_utc": "2026-12-23T07:27:18Z",
+     "title": "cdharod_29082018132836_intimation_107.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true",
+     "sha256": "d1291ea20b41a7a05b427244a8b76c36fb806bc73c5e43bec76c5ce6654f83dc",
+     "retrieved_utc": "2026-12-21T17:36:10+00:00",
+     "title": "corporate-actions/nse-2018.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for ADANIENT",
+    "NSE corporate-actions export"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-CESC-2018-10-30",
+  "list": 3,
+  "symbol": "CESC",
+  "list_symbols": [
+   "CESC"
+  ],
+  "company": "CESC Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "CESC",
+  "ex_date": "2018-10-30",
+  "purpose": "Composite Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "new_shares",
+   "old_shares",
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-CESC-2018-10-30",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 2,
+     "quote": "allotted 6 (six) fully paid up equity shares of INR 5 each of RP-SG Retail Limited for every 10 equity shares held"
+    },
+    "what_holder_got": {
+     "value": "Two legs per 10 CESC shares: 6 RP-SG Retail shares (Rs.5) and 2 RP-SG Business Process Services shares (Rs.10)",
+     "src": 1,
+     "page": 2,
+     "quote": "allotted 6 (six) fully paid up equity shares of INR 5 each of RP-SG Retail Limited for every 10 equity shares held"
+    },
+    "entity": {
+     "value": "RP-SG Retail Limited; RP-SG Business Process Services Limited",
+     "src": 1,
+     "page": 2,
+     "quote": "allotted 6 (six) fully paid up equity shares of INR 5 each of RP-SG Retail Limited for every 10 equity shares held"
+    },
+    "new_shares": {
+     "value": null
+    },
+    "old_shares": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2018-10-31",
+     "src": 2,
+     "page": 1,
+     "quote": "\"CESC\",\"CESC Limited\",\"EQ\",\" Composite Scheme Of Arrangement\",\"1\",\"30-Oct-2018\",\"31-Oct-2018\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2018-10-30",
+     "src": 2,
+     "page": 1,
+     "quote": "\"CESC\",\"CESC Limited\",\"EQ\",\" Composite Scheme Of Arrangement\",\"1\",\"30-Oct-2018\",\"31-Oct-2018\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+     "retrieved_utc": "2026-12-23T07:27:21Z",
+     "title": "listcontract1_19102018130256_CESC_RD_202.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true",
+     "sha256": "d1291ea20b41a7a05b427244a8b76c36fb806bc73c5e43bec76c5ce6654f83dc",
+     "retrieved_utc": "2026-12-21T17:36:10+00:00",
+     "title": "corporate-actions/nse-2018.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "new_shares",
+    "old_shares",
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for CESC",
+    "NSE corporate-actions export"
+   ],
+   "notes": "Second leg, same letter: \"2 (two) fully paid up equity shares of INR 10 each of RP-SG Business Process Services Limited for every 10 equity shares\". Whether CESC's own share count/face value changed was not read."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-BSOFT-2019-01-24",
+  "list": 3,
+  "symbol": "BSOFT",
+  "list_symbols": [
+   "BSOFT",
+   "KPIT"
+  ],
+  "company": "BIRLASOFT LIMITED",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "BSOFT",
+  "ex_date": "2019-01-24",
+  "purpose": "Composite Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L3-BSOFT-2019-01-24",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "KPIT Engineering Limited shall issue its equity shares to shareholders of KPIT Technologies Limited in the ratio 1:1."
+    },
+    "what_holder_got": {
+     "value": "1 KPIT Engineering share for every 1 share held (ratio 1:1)",
+     "src": 1,
+     "page": 1,
+     "quote": "KPIT Engineering Limited shall issue its equity shares to shareholders of KPIT Technologies Limited in the ratio 1:1."
+    },
+    "entity": {
+     "value": "KPIT Engineering Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "KPIT Engineering Limited shall issue its equity shares to shareholders of KPIT Technologies Limited in the ratio 1:1."
+    },
+    "new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "KPIT Engineering Limited shall issue its equity shares to shareholders of KPIT Technologies Limited in the ratio 1:1."
+    },
+    "old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "KPIT Engineering Limited shall issue its equity shares to shareholders of KPIT Technologies Limited in the ratio 1:1."
+    },
+    "record_date": {
+     "value": "2019-01-25",
+     "src": 2,
+     "page": 1,
+     "quote": "\"BSOFT\",\"BIRLASOFT LIMITED\",\"EQ\",\" Composite Scheme Of Arrangement\",\"2\",\"24-Jan-2019\",\"25-Jan-2019\""
+    },
+    "effective_date": {
+     "value": "2019-01-15",
+     "src": 1,
+     "page": 1,
+     "quote": "The effective date of the Scheme is January 15, 2019."
+    },
+    "ex_date": {
+     "value": "2019-01-24",
+     "src": 2,
+     "page": 1,
+     "quote": "\"BSOFT\",\"BIRLASOFT LIMITED\",\"EQ\",\" Composite Scheme Of Arrangement\",\"2\",\"24-Jan-2019\",\"25-Jan-2019\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_16012019162652_KPIT_RD_170.zip",
+     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
+     "retrieved_utc": "2026-12-23T07:27:23Z",
+     "title": "listcontract1_16012019162652_KPIT_RD_170.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2019&to_date=31-12-2019&csv=true",
+     "sha256": "2b7eb9198bf641c51d639c39cc286a1285c8a6c721d15914ed0948511b4503e9",
+     "retrieved_utc": "2026-12-21T17:36:12+00:00",
+     "title": "corporate-actions/nse-2019.csv",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for BSOFT",
+    "NSE corporate-actions export"
+   ],
+   "notes": "Listed company renamed Birlasoft (BSOFT)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L3-IIFL-2019-05-30",
+  "list": 3,
+  "symbol": "IIFL",
+  "list_symbols": [
+   "IIFL",
+   "INDIAINFO"
+  ],
+  "company": "IIFL Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "IIFL",
+  "ex_date": "2019-05-30",
+  "purpose": "Scheme Of Arrangement",
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "new_shares",
+   "old_shares",
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L3-IIFL-2019-05-30",
+   "fields": {
+    "scheme_effect": {
+     "value": "other_company_shares",
+     "src": 1,
+     "page": 1,
+     "quote": "ISL has allotted 1 (One) fully paid up Equity Share of Rs. 2/- each of ISL for every 1 (one) fully paid up Equity Shares of Rs. 2/- each"
+    },
+    "what_holder_got": {
+     "value": "Two legs: 1 IIFL Securities (ISL) share per 1 share held, and 1 IIFL Wealth (IWML) share per 7 shares held. Listed company (IIFL Finance) retained.",
+     "src": 1,
+     "page": 1,
+     "quote": "ISL has allotted 1 (One) fully paid up Equity Share of Rs. 2/- each of ISL for every 1 (one) fully paid up Equity Shares of Rs. 2/- each"
+    },
+    "entity": {
+     "value": "IIFL Securities Limited; IIFL Wealth Management Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "ISL has allotted 1 (One) fully paid up Equity Share of Rs. 2/- each of ISL for every 1 (one) fully paid up Equity Shares of Rs. 2/- each"
+    },
+    "new_shares": {
+     "value": null
+    },
+    "old_shares": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2019-05-31",
+     "src": 2,
+     "page": 1,
+     "quote": "\"IIFL\",\"IIFL Finance Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"30-May-2019\",\"31-May-2019\""
+    },
+    "effective_date": {
+     "value": null
+    },
+    "ex_date": {
+     "value": "2019-05-30",
+     "src": 2,
+     "page": 1,
+     "quote": "\"IIFL\",\"IIFL Finance Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"30-May-2019\",\"31-May-2019\""
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=IIFL&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "4a4e2d0cccf8567930d3723274b4f5ae5b1f6ec594a2d97773a0e501e76f7316",
+     "retrieved_utc": "2026-12-23T07:24:46Z",
+     "title": "corporate-announcements?index=equities&symbol=IIFL&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2019&to_date=31-12-2019&csv=true",
+     "sha256": "2b7eb9198bf641c51d639c39cc286a1285c8a6c721d15914ed0948511b4503e9",
+     "retrieved_utc": "2026-12-21T17:36:12+00:00",
+     "title": "corporate-actions/nse-2019.csv",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "new_shares",
+    "old_shares",
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for IIFL",
+    "NSE corporate-actions export"
+   ],
+   "notes": "Second leg, same filing: \"IWML has allotted 1(one) fully paid up Equity Shares of Rs. 2/- each of IWML for every 7 (Seven) fully paid up Equity Shares\"."
   },
   "checker": null,
   "resolutions": {}
