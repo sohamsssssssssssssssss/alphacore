@@ -5,7 +5,7 @@ from datetime import date
 
 import pytest
 
-from experiments.pit import loader, simulator
+from experiments.pit import loader, runner, simulator
 from experiments.pit.aborts import PitAbort
 from experiments.pit.bhavcopy import Row
 from experiments.pit.inputs import Cessation, Config, Market
@@ -199,3 +199,25 @@ def test_archive_data_after_a_date_changes_nothing_up_to_it(tmp_path, seed):
     before = steps(plain)
     assert before and all(t[1] != "abort" for t in before) and before[0][3].trades
     assert steps(changed) == before
+
+
+# ---------- 2: an acquirer on neither list is in scope while it values a claim ----------
+
+@pytest.mark.parametrize("effective,share_date,bad,in_scope", [
+    ("2013-06-10", "2013-08-15", date(2013, 6, 17), True),    # before delivery
+    ("2013-06-10", "2014-01-15", date(2013, 6, 17), True),    # never delivered
+    ("2013-09-10", "2014-01-15", date(2013, 9, 16), True),    # claim that only the terminal mark values
+    ("2013-06-10", "2014-01-15", date(2013, 6, 3), False),    # before the effective date: nothing used yet
+], ids=["before delivery", "undelivered", "terminal claim", "control"])
+def test_an_acquirer_is_in_scope_while_it_values_a_claim(tmp_path, effective, share_date, bad, in_scope):
+    series = closes()
+    series["OUT"] = dict(series["N01"])
+    series["N00"] = {d: p for d, p in series["N00"].items() if d < date.fromisoformat(effective)}
+    swap = {"security": "N00", "kind": "swap", "source": "c", "effective": effective, "ratio": 1.0,
+            "acquirer": "OUT", "share_date": share_date}
+    root = write_archive(tmp_path / "a", series=series, terms={"cessations": [swap]},
+                         export_rows=[("OUT", "Something Nobody Can Read", bad)])
+    loaded_ = loader.load(root, universe_file(tmp_path, NAMES), WINDOW)
+    record = runner.build_record(runner.Prepared(loaded_, Config()), Config())
+    listed = [p for p in record["problems" if in_scope else "out_of_scope"] if p["symbol"] == "OUT"]
+    assert [p["reason"] for p in listed] == ["UNREADABLE_PURPOSE"], record["problems"]
