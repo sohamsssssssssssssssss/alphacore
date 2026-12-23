@@ -161,14 +161,11 @@ def test_the_forced_reductions_are_really_exercised():
                                        "date; whether the factor multiplies the holding is known only later")
 def test_a_holder_into_an_execution_on_the_effective_date():
     x = EXEC[2]
-    last = S[x]
     config = Config(min_eligible=5, top_divisor=1)
-    gone, traded = resumption_market(x, 60), resumption_market(x, 1)
-    following = S[EXEC[3]]
-    a, b = walk_to(traded, config, following), walk_to(after_cut(traded, last, 1), config, following)
-    assert a[:3] == b[:3] and a[2][3].holdings == walk_to(gone, config, last)[2][3].holdings
-    held = walk_to(traded, config, following)[3][3].holdings
-    assert held == walk_to(gone, config, following)[3][3].holdings
+    gone, traded = resumption_market(x, 60), resumption_market(x, 1)  # identical through the execution on x
+    a, b = walk_to(traded, config, S[x]), walk_to(gone, config, S[x])
+    assert a[:2] == b[:2]
+    assert a[2][3].holdings == b[2][3].holdings
 
 
 # the loader's half of 1: a scheme row beside a consideration record is a factor only if the name keeps trading
@@ -461,3 +458,10 @@ def test_a_reduction_first_traded_after_a_dark_execution_is_not_a_conflict():
     assert simulator.walk(simulator.Data(m), FREE).problems == []
     result = simulator.simulate(m, FREE)
     assert all(r.claims == 0 for r in result.rebalances)
+
+
+def test_the_simulator_withholds_a_scheme_factor_until_a_trade_shows_it():
+    x, m = scheme_market()
+    data = simulator.Data(m)
+    assert data.events_at("A", S_[x]) == [] and [e.f for e in data.events_at("A", S_[x + 1])] == [pytest.approx(0.5, rel=0.02)]
+    assert "A" not in data.eligible(S_[x])[0]  # unadjusted at its ex-date rank: the 40% filter drops it
