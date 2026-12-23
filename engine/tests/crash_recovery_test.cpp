@@ -898,50 +898,76 @@ void kill_server(const Server& s) {
     ::waitpid(s.pid, nullptr, 0);
 }
 
-void test_gateway() {
-    const std::string path = fresh_dir("gateway") + "/journal";
-    const auto port = static_cast<std::uint16_t>(20000 + ::getpid() % 20000);
-    Server server = start_gateway(path, port);
-    int fd = -1;
-    for (int i = 0; i < 200 && fd < 0; ++i) {
-        fd = ::socket(AF_INET, SOCK_STREAM, 0);
+int connect_to(std::uint16_t port) {
+    for (int i = 0; i < 200; ++i) {
+        const int fd = ::socket(AF_INET, SOCK_STREAM, 0);
         sockaddr_in addr{};
         addr.sin_family = AF_INET;
         addr.sin_port = htons(port);
         ::inet_pton(AF_INET, "127.0.0.1", &addr.sin_addr);
-        if (::connect(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0) {
-            ::close(fd);
-            fd = -1;
-            std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        if (::connect(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) == 0) {
+            const timeval patience{5, 0};
+            ::setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &patience, sizeof(patience));
+            return fd;
         }
+        ::close(fd);
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
     }
+    return -1;
+}
+
+// Sends `msgs`, then reads until `what` has arrived `n` times.
+bool ask(int fd, const std::string& msgs, const std::string& what, int n) {
+    if (::send(fd, msgs.data(), msgs.size(), 0) != static_cast<ssize_t>(msgs.size())) return false;
+    std::string replies;
+    char buf[4096];
+    for (;;) {
+        int seen = 0;
+        for (auto at = replies.find(what); at != std::string::npos; at = replies.find(what, at + 1)) ++seen;
+        if (seen >= n) return true;
+        const ssize_t r = ::recv(fd, buf, sizeof(buf), 0);
+        if (r <= 0) return false;
+        replies.append(buf, static_cast<std::size_t>(r));
+    }
+}
+
+std::string fix(const std::string& type, const std::string& id, const std::string& rest) {
+    return "35=" + type + "\x01" "11=" + id + "\x01" + rest + "54=1\x01" "55=ABC\x01" "10=000\x01";
+}
+
+void test_gateway() {
+    const std::string path = fresh_dir("gateway") + "/journal";
+    const auto port = static_cast<std::uint16_t>(20000 + ::getpid() % 20000);
+    const auto records = [&] { return Sequencer::read_journal(path).commands.size(); };
+    Server server = start_gateway(path, port);
+    const int fd = connect_to(port);
     CHECK(fd >= 0, "cannot connect");
     std::string msgs;
     for (int i = 1; i <= 20; ++i)
-        msgs += "35=D\x01" "11=o" + std::to_string(i) + "\x01" "54=1\x01" "38=5\x01" "44=" + std::to_string(100 + i) +
-                "\x01" "55=ABC\x01" "10=000\x01";
-    CHECK(::send(fd, msgs.data(), msgs.size(), 0) == static_cast<ssize_t>(msgs.size()), "send");
-    std::string replies;
-    const auto count = [&](const std::string& what) {
-        int n = 0;
-        for (auto at = replies.find(what); at != std::string::npos; at = replies.find(what, at + 1)) ++n;
-        return n;
-    };
-    char buf[4096];
-    while (count("39=0\x01") < 20) {
-        const ssize_t n = ::recv(fd, buf, sizeof(buf), 0);
-        if (n <= 0) break;
-        replies.append(buf, static_cast<std::size_t>(n));
-    }
-    CHECK(count("39=0\x01") == 20, "acknowledged " + std::to_string(count("39=0\x01")) + " of 20");
+        msgs += fix("D", "o" + std::to_string(i), "38=5\x01" "44=" + std::to_string(100 + i) + "\x01");
+    CHECK(ask(fd, msgs, "39=0\x01", 20), "20 orders not acknowledged");
+    CHECK(ask(fd, fix("G", "r1", "41=o1\x01" "38=7\x01" "44=99\x01"), "39=5\x01", 1), "replace not answered");
+    CHECK(records() == 21, "replace not journaled");
+    CHECK(ask(fd, fix("F", "c2", "41=o2\x01"), "39=4\x01", 1), "cancel not answered");
+    CHECK(records() == 22, "cancel not journaled");
+
+    // A connection that goes away while the gateway runs: its order is cancelled, through the journal.
+    const int other = connect_to(port);
+    CHECK(ask(other, fix("D", "x", "38=1\x01" "44=50\x01"), "39=0\x01", 1), "second connection");
+    ::close(other);
+    for (int i = 0; i < 300 && records() < 24; ++i) std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    CHECK(records() == 24, "disconnect cancel not journaled: " + std::to_string(records()));
+
+    // Killed the moment the acknowledgement arrives: the order is in the journal.
+    CHECK(ask(fd, fix("D", "last", "38=1\x01" "44=51\x01"), "39=0\x01", 1), "last order");
     kill_server(server);
     ::close(fd);
-    CHECK(Sequencer::read_journal(path).commands.size() == 20, "acknowledged orders not in the journal");
+    CHECK(records() == 25, "acknowledged orders not in the journal: " + std::to_string(records()));
 
     server = start_gateway(path, port);
     CHECK(server.first_line == "R ", "orders of dead connections were not cancelled: " + server.first_line);
     kill_server(server);
-    CHECK(Sequencer::read_journal(path).commands.size() == 40, "the cancels were not journaled");
+    CHECK(records() == 25 + 20, "the cancels of recovered orders were not journaled: " + std::to_string(records()));
 }
 #endif
 
@@ -1021,6 +1047,11 @@ int main(int argc, char** argv) {
     if (::mkdtemp(pattern.data()) == nullptr) return 2;
     g_dir = pattern;
 
+#ifdef __linux__
+    if (mode == "--gateway-only") {
+        test_gateway();
+    } else
+#endif
     if (mode == "--million") {
         million();
     } else {
