@@ -35,6 +35,7 @@ public:
     // Both throw if node_id > 1; the first also if the file cannot be locked and trusted.
     LeaderLease(std::uint32_t node_id, EpochFile file);
     LeaderLease(std::uint32_t node_id, UnsafeForRestarts);
+    ~LeaderLease();  // releases the epoch file's lock
     std::uint64_t save_failures() const;  // epoch saves that failed
 
     std::uint32_t node_id() const;
@@ -45,13 +46,14 @@ public:
     // epoch() if is_current(), else nullopt, read under one lock.
     std::optional<std::uint64_t> current_epoch() const;
 
-    // Returns the new epoch, or 0 (and changes nothing) if it would wrap.
+    // Returns the new epoch, or 0 (and changes nothing) if it would wrap or cannot be saved.
     std::uint64_t promote();
     // Rule (e): a primary steps down on any epoch >= its own from another node.
     bool should_step_down(std::uint64_t other_epoch) const;
     // Rules (a), (d), (e) for a message from the other node: returns false and
     // changes nothing if other_epoch < max_seen; otherwise records it and steps
-    // down if should_step_down(other_epoch).
+    // down if should_step_down(other_epoch). Also returns false, having recorded and
+    // stepped down, if other_epoch cannot be saved.
     bool accept(std::uint64_t other_epoch);
     // accept(), then apply() if it succeeded, with no epoch change in between:
     // promote() and state-changing accept() calls on other threads wait until
@@ -62,6 +64,9 @@ public:
 
 private:
     bool should_step_down_locked(std::uint64_t other_epoch) const;
+    void open_file(bool new_node);       // lock, then load or create; throws
+    bool save(std::uint64_t epoch);      // durable on true; needs gate_, not mu_
+    bool write_file(std::uint64_t epoch);
 
     // Lock order: gate_ then mu_. gate_ is held by anything that changes epoch
     // state and across apply(); reads take only mu_. Recursive so that a call
@@ -72,6 +77,10 @@ private:
     std::uint64_t epoch_;
     std::uint64_t max_seen_;
     bool primary_;
+    std::uint64_t saved_ = 0;  // known durable; below max_seen_ only during or after a failed save
+    std::string path_;         // empty: in memory, unsafe for restarts
+    int lock_fd_ = -1;
+    std::atomic<std::uint64_t> save_failures_{0};
 };
 
 // Heartbeat wire format v1: 16 bytes, big-endian

@@ -1,10 +1,13 @@
 #include "heartbeat.hpp"
 
 #include <arpa/inet.h>
+#include <fcntl.h>
 #include <netinet/in.h>
+#include <sys/file.h>
 #include <sys/socket.h>
 #include <unistd.h>
 
+#include <cerrno>
 #include <chrono>
 #include <cstring>
 #include <stdexcept>
@@ -52,12 +55,149 @@ void set_recv_timeout(int fd, int ms) {
     ::setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
 }
 
+// Epoch file: magic, version, node id, epoch, CRC-32 of the rest; big-endian.
+constexpr std::uint32_t kEpochMagic = 0x41434550;  // "ACEP"
+constexpr std::uint32_t kEpochVersion = 1;
+constexpr std::size_t kEpochBytes = 24;
+
+std::uint32_t crc32(const std::uint8_t* p, std::size_t n) {
+    std::uint32_t c = 0xffffffffu;
+    while (n--) {
+        c ^= *p++;
+        for (int i = 0; i < 8; ++i) c = (c >> 1) ^ (0xedb88320u & (0u - (c & 1u)));
+    }
+    return ~c;
+}
+
+// Test point before each step of a save or load; false means "fail this step".
+bool step([[maybe_unused]] const char* point, [[maybe_unused]] std::uint64_t epoch) {
+#ifdef ALPHACORE_TEST_HOOKS
+    if (epoch_test_hooks::at) {
+        if (const int err = epoch_test_hooks::at(point, epoch)) {
+            errno = err;
+            return false;
+        }
+    }
+#endif
+    return true;
+}
+
+// No fallback: on macOS fsync alone leaves the data in the drive's cache.
+bool full_flush(int fd) {
+#ifdef __APPLE__
+    return ::fcntl(fd, F_FULLFSYNC) == 0;
+#else
+    return ::fsync(fd) == 0;
+#endif
+}
+
+bool flush_path(const std::string& path) {
+    const int fd = ::open(path.c_str(), O_RDONLY | O_CLOEXEC);
+    if (fd < 0) return false;
+    const bool ok = full_flush(fd);
+    return (::close(fd) == 0) && ok;
+}
+
+std::string parent_dir(const std::string& path) {
+    const auto slash = path.rfind('/');
+    if (slash == std::string::npos) return ".";
+    return slash == 0 ? "/" : path.substr(0, slash);
+}
+
+[[noreturn]] void refuse(const std::string& path, const std::string& why) {
+    throw std::runtime_error("epoch file " + path + ": " + why);
+}
+
 }  // namespace
 
-LeaderLease::LeaderLease(std::uint32_t node_id, EpochFile) : LeaderLease(node_id, kUnsafeForRestarts) {}
+LeaderLease::LeaderLease(std::uint32_t node_id, EpochFile file) : LeaderLease(node_id, kUnsafeForRestarts) {
+    // Delegation done, so the destructor releases the lock if this throws.
+    path_ = std::move(file.path);
+    if (path_.empty()) refuse(path_, "no path given");
+    open_file(file.new_node);
+}
+
+LeaderLease::~LeaderLease() {
+    if (lock_fd_ >= 0) ::close(lock_fd_);
+}
 
 std::uint64_t LeaderLease::save_failures() const {
-    return 0;
+    return save_failures_.load();
+}
+
+void LeaderLease::open_file(bool new_node) {
+    // A separate lock file: rename replaces the epoch file's inode.
+    lock_fd_ = ::open((path_ + ".lock").c_str(), O_RDWR | O_CREAT | O_CLOEXEC, 0644);
+    if (lock_fd_ < 0) refuse(path_, std::string("cannot open the lock file: ") + std::strerror(errno));
+    if (::flock(lock_fd_, LOCK_EX | LOCK_NB) != 0) {
+        refuse(path_, std::string("in use by another lease: ") + std::strerror(errno));
+    }
+
+    const int fd = ::open(path_.c_str(), O_RDONLY | O_CLOEXEC);
+    if (fd < 0) {
+        if (errno != ENOENT) refuse(path_, std::string("cannot read: ") + std::strerror(errno));
+        if (!new_node) refuse(path_, "missing; only a new node may start without one (EpochFile::new_node)");
+        if (!save(0)) refuse(path_, std::string("cannot create: ") + std::strerror(errno));
+        return;
+    }
+    std::uint8_t buf[kEpochBytes + 1];  // one spare byte to notice a longer file
+    std::size_t got = 0;
+    ssize_t n = 0;
+    while (got < sizeof(buf) && (n = ::read(fd, buf + got, sizeof(buf) - got)) > 0) {
+        got += static_cast<std::size_t>(n);
+    }
+    ::close(fd);
+    if (n < 0) refuse(path_, "read failed");
+    if (new_node) refuse(path_, "already exists; a new node must not have one, start without new_node");
+    if (got != kEpochBytes) refuse(path_, "wrong size, truncated or corrupt");
+    if (get_be(buf + 20, 4) != crc32(buf, 20)) refuse(path_, "checksum mismatch, corrupt");
+    if (get_be(buf, 4) != kEpochMagic || get_be(buf + 4, 4) != kEpochVersion) {
+        refuse(path_, "not a version 1 epoch file");
+    }
+    if (get_be(buf + 8, 4) != node_id_) refuse(path_, "belongs to the other node");
+    const std::uint64_t epoch = get_be(buf + 12, 8);
+    // A save killed between rename and the directory flush leaves an epoch that is not yet durable.
+    if (!(step("flush_file", epoch) && flush_path(path_) && step("flush_dir", epoch) &&
+          flush_path(parent_dir(path_)))) {
+        refuse(path_, std::string("cannot flush: ") + std::strerror(errno));
+    }
+    max_seen_ = epoch;
+    saved_ = epoch;
+}
+
+bool LeaderLease::write_file(std::uint64_t epoch) {
+    std::uint8_t buf[kEpochBytes];
+    put_be(buf, kEpochMagic, 4);
+    put_be(buf + 4, kEpochVersion, 4);
+    put_be(buf + 8, node_id_, 4);
+    put_be(buf + 12, epoch, 8);
+    put_be(buf + 20, crc32(buf, 20), 4);
+
+    const std::string tmp = path_ + ".tmp";
+    if (!step("write", epoch)) return false;
+    const int fd = ::open(tmp.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+    if (fd < 0) return false;
+    std::size_t off = 0;
+    while (off < sizeof(buf)) {
+        const ssize_t n = ::write(fd, buf + off, sizeof(buf) - off);
+        if (n < 0 && errno == EINTR) continue;
+        if (n <= 0) break;
+        off += static_cast<std::size_t>(n);
+    }
+    bool ok = off == sizeof(buf) && step("flush_file", epoch) && full_flush(fd);
+    ok = (::close(fd) == 0) && ok;
+    return ok && step("rename", epoch) && ::rename(tmp.c_str(), path_.c_str()) == 0 &&
+           step("flush_dir", epoch) && flush_path(parent_dir(path_));
+}
+
+bool LeaderLease::save(std::uint64_t epoch) {
+    if (path_.empty()) return true;
+    if (!write_file(epoch)) {
+        save_failures_.fetch_add(1);
+        return false;
+    }
+    (void)step("saved", epoch);
+    return true;
 }
 
 LeaderLease::LeaderLease(std::uint32_t node_id, UnsafeForRestarts)
@@ -101,16 +241,24 @@ std::optional<std::uint64_t> LeaderLease::current_epoch() const {
 
 std::uint64_t LeaderLease::promote() {
     std::lock_guard<std::recursive_mutex> gate(gate_);
+    std::uint64_t next = 0;
+    {
+        std::lock_guard<std::mutex> lock(mu_);
+        next = max_seen_ + 1;
+        if (next % 2 != node_id_) {
+            ++next;
+        }
+        if (next <= max_seen_) {
+            return 0;  // wrapped: no larger owned epoch exists
+        }
+    }
+    if (!save(next)) {  // gate_ keeps max_seen_ still meanwhile; mu_ is free for readers
+        return 0;
+    }
     std::lock_guard<std::mutex> lock(mu_);
-    std::uint64_t next = max_seen_ + 1;
-    if (next % 2 != node_id_) {
-        ++next;
-    }
-    if (next <= max_seen_) {
-        return 0;  // wrapped: no larger owned epoch exists
-    }
     epoch_ = next;
     max_seen_ = next;
+    saved_ = next;
     primary_ = true;
     return next;
 }
@@ -132,19 +280,30 @@ bool LeaderLease::accept(std::uint64_t other_epoch) {
         if (other_epoch < max_seen_) {
             return false;
         }
-        if (other_epoch == max_seen_ && !should_step_down_locked(other_epoch)) {
+        if (other_epoch == max_seen_ && saved_ == max_seen_ && !should_step_down_locked(other_epoch)) {
             return true;
         }
     }
     std::lock_guard<std::recursive_mutex> gate(gate_);
-    std::lock_guard<std::mutex> lock(mu_);
-    if (other_epoch < max_seen_) {
+    {
+        std::lock_guard<std::mutex> lock(mu_);
+        if (other_epoch < max_seen_) {
+            return false;
+        }
+        // Restrictive effects first: they hold even if the save fails.
+        max_seen_ = other_epoch;
+        if (should_step_down_locked(other_epoch)) {
+            primary_ = false;
+        }
+        if (saved_ == other_epoch) {
+            return true;
+        }
+    }
+    if (!save(other_epoch)) {
         return false;
     }
-    max_seen_ = other_epoch;
-    if (should_step_down_locked(other_epoch)) {
-        primary_ = false;
-    }
+    std::lock_guard<std::mutex> lock(mu_);
+    saved_ = other_epoch;
     return true;
 }
 
@@ -348,7 +507,8 @@ void HeartbeatMonitor::backup_loop() {
                 promoted_.store(false, std::memory_order_release);
                 stepped_down_.store(true, std::memory_order_release);
             }
-            if (fresh) {
+            // A live peer counts even when its epoch could not be saved.
+            if (fresh || other_epoch >= lease_.max_seen()) {
                 misses = 0;
             }
         } else {
