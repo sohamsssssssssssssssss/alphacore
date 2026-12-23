@@ -3418,6 +3418,192 @@
   "resolutions": {}
  },
  {
+  "id": "L2-OPTOCIRCUI",
+  "list": 2,
+  "symbol": "OPTOCIRCUI",
+  "list_symbols": [
+   "OPTOCIRCUI"
+  ],
+  "company": "Opto Circuits (India) Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date",
+   "trading_resumed",
+   "resumed_date"
+  ],
+  "finder": {
+   "id": "L2-OPTOCIRCUI",
+   "fields": {
+    "event_type": {
+     "value": "suspension",
+     "src": 1,
+     "page": 1,
+     "quote": "is already suspended vide NSE Circular No. 1136/2021"
+    },
+    "suspended_date": {
+     "value": "2021-11-12",
+     "src": 2,
+     "page": 1,
+     "quote": "the trading in securities of below named Company shall be suspended w.e.f. November 12, 2021."
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "is already suspended vide NSE Circular No. 1136/2021"
+    },
+    "trading_resumed": {
+     "value": null
+    },
+    "resumed_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML50260.pdf",
+     "sha256": "4c384335c39d4c7a28d0cd96e50fc344c2b546b55bd40a207701975394abfbfc",
+     "retrieved_utc": "2026-12-22T22:43:35Z",
+     "title": "CML50260.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML49887.pdf",
+     "sha256": "635ba53ce65128dac5275e83262ebe876bb360f3d310858350277ccca6817c42",
+     "retrieved_utc": "2026-12-22T22:43:42Z",
+     "title": "CML49887.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "last_trade_date",
+    "trading_resumed",
+    "resumed_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for OPTOCIRCUI",
+    "NSE circulars CML49887, CML50013, CML50260 and grep of cached circulars (no revocation found)"
+   ],
+   "notes": "Suspension for SOP non-compliance, confirmed as in force by CML50260. No revocation found in the cached circulars; trading_resumed left null. resumed_date null."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ORBITCORP",
+  "list": 2,
+  "symbol": "ORBITCORP",
+  "list_symbols": [
+   "ORBITCORP"
+  ],
+  "company": "Orbit Corporation Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-ORBITCORP",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "Companies compulsorily delisted by BSE"
+    },
+    "announced_date": {
+     "value": "2018-05-22",
+     "src": 2,
+     "page": 1,
+     "quote": "on May 22, 2018 has issued public notice in the newspaper for"
+    },
+    "effective_date": {
+     "value": "2018-08-08",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the below companies w.e.f. August 08, 2018"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "The onus of giving exit to the public shareholders and providing information to the stock exchanges for fair valuation is on the promoters"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the below companies w.e.f. August 08, 2018"
+    },
+    "suspended_date": {
+     "value": "2018-02-06",
+     "src": 3,
+     "page": 1,
+     "quote": "will be discontinued w.e.f. February 06, 2018 (i.e. w.e.f. closing hours of trading on February 05, 2018)."
+    },
+    "last_trade_date": {
+     "value": "2018-02-05",
+     "src": 3,
+     "page": 1,
+     "quote": "will be discontinued w.e.f. February 06, 2018 (i.e. w.e.f. closing hours of trading on February 05, 2018)."
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/14th_Final_Public_Notice_27072018_English_26072018183517.zip",
+     "sha256": "33d551ae0051d672538074fa7f76f8b11728b6c72740e3a05229e68e40576447",
+     "retrieved_utc": "2026-12-23T07:21:35Z",
+     "title": "14th_Final_Public_Notice_27072018_English_26072018183517.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ORBITCORP&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "926453bf383588f5d57154ada9b3f958dc03f8804f707a58dd7ba5585ff22703",
+     "retrieved_utc": "2026-12-22T22:28:36Z",
+     "title": "corporate-announcements?index=equities&symbol=ORBITCORP&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML36826.pdf",
+     "sha256": "c2844f6a565374e4c97d54b12e9d45192f287c2e23ca562801b34412218161f6",
+     "retrieved_utc": "2026-12-22T22:41:16Z",
+     "title": "CML36826.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for ORBITCORP",
+    "NSE 14th final public notice 2018-07-27 (scanned)",
+    "grep of cached NSE circulars"
+   ],
+   "notes": "Before 2018-02-06 the share traded only on trade-for-trade basis on the first trading day of each week (non-compliance); the circular discontinued that too. Fair value in the notice not recorded (not a payment)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
   "id": "L2-ORCHIDPHAR",
   "list": 2,
   "symbol": "ORCHIDPHAR",
@@ -3689,6 +3875,199 @@
   "resolutions": {}
  },
  {
+  "id": "L2-POLARIS",
+  "list": 2,
+  "symbol": "POLARIS",
+  "list_symbols": [
+   "POLARIS"
+  ],
+  "company": "POLARIS CONSULTING & SERVICES LIMITED",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "announced_date",
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L2-POLARIS",
+   "fields": {
+    "event_type": {
+     "value": "voluntary_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "on account of voluntary delisting"
+    },
+    "announced_date": {
+     "value": null
+    },
+    "suspended_date": {
+     "value": "2018-07-25",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. July 25, 2018"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "cash",
+     "src": 2,
+     "page": 5,
+     "quote": "will be paid the consideration at the Exit Price of Rs. 480 per Equity Share."
+    },
+    "cash_per_share": {
+     "value": 480,
+     "src": 2,
+     "page": 5,
+     "quote": "The Acquirer has accepted the Discovered Price of Rs. 480 per Equity Share as the final price"
+    },
+    "acquirer": {
+     "value": "Virtusa Consulting Services Private Limited",
+     "src": 2,
+     "page": 1,
+     "quote": "Virtusa Consulting Services Private Limited"
+    },
+    "cash_available_date": {
+     "value": "2018-02-14",
+     "src": 2,
+     "page": 5,
+     "quote": "will be February 14, 2018."
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "shall be suspended w.e.f. July 25, 2018 on account of voluntary delisting"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=POLARIS&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "02c642eea7be9d64c12b60f3f7e4680020eebd41376f2198b8464b81fddf8593",
+     "retrieved_utc": "2026-12-22T22:28:56Z",
+     "title": "corporate-announcements?index=equities&symbol=POLARIS&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/ltrtose8218_08022018193333_100.zip",
+     "sha256": "c758c921527e5fef237757179e7220c409f5bf0c2d0cad4cd9c60d225fc7f2ef",
+     "retrieved_utc": "2026-12-23T07:22:54Z",
+     "title": "ltrtose8218_08022018193333_100.zip",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "announced_date",
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for POLARIS",
+    "post-offer public announcement 2018-02-08; exit offer announcement 2018-07-12 (text layer unreadable)"
+   ],
+   "notes": "cash_available_date is the stated last date for payment for tendered bids. Holders who did not tender had an exit window after delisting (company letter of 2018-07-12); its terms and end date were not read. Delisting effective date not captured."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-PSL",
+  "list": 2,
+  "symbol": "PSL",
+  "list_symbols": [
+   "PSL"
+  ],
+  "company": "PSL Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-PSL",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 1,
+     "quote": "for initiation of Liquidation of PSL Limited."
+    },
+    "suspended_date": {
+     "value": "2020-10-13",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended with effect from October 13, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-10-12",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hour of trading on October 12, 2020"
+    },
+    "effective_date": {
+     "value": "2023-04-21",
+     "src": 2,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the following company w.e.f. April 21, 2023"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 2,
+     "page": 1,
+     "quote": "This company is under liquidation"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 2,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the following company w.e.f. April 21, 2023"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=PSL&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "622cff10d7a743db598ca5c7dd3e4b48f9d9526a924149f019f57abd54b0bb85",
+     "retrieved_utc": "2026-12-22T22:29:01Z",
+     "title": "corporate-announcements?index=equities&symbol=PSL&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/PSL_20042023182600_FPN.pdf",
+     "sha256": "52b562239e1f98c1dfa32f3613d82bda23209a7b859c84d7f38fc1d7dae0b752",
+     "retrieved_utc": "2026-12-23T07:21:48Z",
+     "title": "PSL_20042023182600_FPN.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for PSL",
+    "NSE public notice 2023-04-20 (newspaper page scan)"
+   ],
+   "notes": "Suspended in the window (2020-10-13); delisting 2023-04-21 falls AFTER the window."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
   "id": "L2-RANBAXY",
   "list": 2,
   "symbol": "RANBAXY",
@@ -3818,6 +4197,155 @@
     ""
    ],
    "notes": "Allotment 2015-04-10 (allotment, not listing). Appointed date 2014-04-01 differs from effective date."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-RCOM",
+  "list": 2,
+  "symbol": "RCOM",
+  "list_symbols": [
+   "RCOM"
+  ],
+  "company": "Reliance Communications Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-RCOM",
+   "fields": {
+    "event_type": {
+     "value": "no_cessation",
+     "src": 1,
+     "page": 1,
+     "quote": "RCOM,Reliance Communications Limited,BE"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "RCOM,Reliance Communications Limited,BE"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
+     "retrieved_utc": "2026-12-22T22:47:07Z",
+     "title": "EQUITY_L.csv",
+     "n": 1
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for RCOM (no equity suspension or delisting notice for 2013-04-01 to 2023-03-31)",
+    "NSE EQUITY_L.csv (current list)",
+    "not in NSE delisted-companies file for the window"
+   ],
+   "notes": "no_cessation rests on current NSE listing plus absence of any suspension/delisting notice; no document affirmatively states continuous trading. Month-start gaps were not used as evidence. Under CIRP; series BE (trade-for-trade) in the current list is not a suspension."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-REIAGROLTD",
+  "list": 2,
+  "symbol": "REIAGROLTD",
+  "list_symbols": [
+   "REIAGROLTD"
+  ],
+  "company": "Rei Agro Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-REIAGROLTD",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 1,
+     "quote": "pursuant to appointment of Mr. Anil Goel as the Liquidator for Rei Agro Limited"
+    },
+    "announced_date": {
+     "value": "2017-09-25",
+     "src": 1,
+     "page": 1,
+     "quote": "as the Liquidator for Rei Agro Limited by the order dated August 24, 2017"
+    },
+    "suspended_date": {
+     "value": "2017-10-04",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. October 04, 2017"
+    },
+    "last_trade_date": {
+     "value": "2017-10-03",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on October 03, 2017"
+    },
+    "effective_date": {
+     "value": "2018-09-11",
+     "src": 2,
+     "page": 1,
+     "quote": "the equity shares of the companies w.e.f. September 11, 2018"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 2,
+     "page": 1,
+     "quote": "These companies are under liquidation"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 2,
+     "page": 1,
+     "quote": "the equity shares of the companies w.e.f. September 11, 2018"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=REIAGROLTD&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "daabb319affb93224de998137f660a2d41250e8e5a5321537d8facfc2c32105e",
+     "retrieved_utc": "2026-12-22T22:29:13Z",
+     "title": "corporate-announcements?index=equities&symbol=REIAGROLTD&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/15th_Final_Public_Notice_17082018_English_16082018182757.zip",
+     "sha256": "8a44a9789ef3816d90e59d8aa6302fb9168129466637883cd4878d3cc705a6b8",
+     "retrieved_utc": "2026-12-23T07:21:40Z",
+     "title": "15th_Final_Public_Notice_17082018_English_16082018182757.zip",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for REIAGROLTD",
+    "NSE 15th final public notice 2018-08-17 (scanned)"
+   ],
+   "notes": "Liquidation order dated 2017-08-24."
   },
   "checker": null,
   "resolutions": {}
@@ -4218,6 +4746,92 @@
   "resolutions": {}
  },
  {
+  "id": "L2-SECURKLOUD",
+  "list": 2,
+  "symbol": "SECURKLOUD",
+  "list_symbols": [
+   "8KMILES"
+  ],
+  "company": "SECUREKLOUD TECHNOLOGIES LIMITED",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-SECURKLOUD",
+   "fields": {
+    "event_type": {
+     "value": "suspension",
+     "src": 1,
+     "page": 1,
+     "quote": "the suspension from trading in following security will revoke w.e.f. September 07, 2020."
+    },
+    "suspended_date": {
+     "value": "2019-11-04",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended w.e.f. November 04, 2019"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "the suspension from trading in following security will revoke w.e.f. September 07, 2020."
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 1,
+     "page": 1,
+     "quote": "will revoke w.e.f. September 07, 2020."
+    },
+    "resumed_date": {
+     "value": "2020-09-07",
+     "src": 1,
+     "page": 1,
+     "quote": "will revoke w.e.f. September 07, 2020."
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML45513.pdf",
+     "sha256": "481bf0a046a64c376965cab93141907f1fb914ee30de59452aecf2bad81e0435",
+     "retrieved_utc": "2026-12-22T22:51:16Z",
+     "title": "CML45513.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML42373.pdf",
+     "sha256": "c11ee4af97884bd0a562d5dad96b2b7789fa58eb958ddcc92d5316046b2537b7",
+     "retrieved_utc": "2026-12-22T22:41:43Z",
+     "title": "CML42373.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SECURKLOUD",
+    "NSE circulars CML42373, CML45513"
+   ],
+   "notes": "Symbol 8KMILES then. 2019-11-04 is the date in the advance (conditional) circular; the revocation circular confirms a suspension existed but does not restate its start date."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
   "id": "L2-SHASUNPHAR",
   "list": 2,
   "symbol": "SHASUNPHAR",
@@ -4344,6 +4958,191 @@
     "grep of cached NSE circulars for \"Shasun Pharma\""
    ],
    "notes": "Quotes marked img were transcribed from the scanned letter dated 2015-11-05 inside the zip."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SHILPI",
+  "list": 2,
+  "symbol": "SHILPI",
+  "list_symbols": [
+   "SHILPI"
+  ],
+  "company": "Shilpi Cable Technologies Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-SHILPI",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 1,
+     "quote": "Companies Delisted due to Liquidation"
+    },
+    "announced_date": {
+     "value": "2019-05-02",
+     "src": 2,
+     "page": 1,
+     "quote": "about Liquidation order dated 01.05.2019."
+    },
+    "suspended_date": {
+     "value": "2019-05-16",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended with effect from May 16, 2019"
+    },
+    "last_trade_date": {
+     "value": "2019-05-15",
+     "src": 2,
+     "page": 1,
+     "quote": "closing hour of trading on May 15, 2019"
+    },
+    "effective_date": {
+     "value": "2020-03-02",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the companies w.e.f. March 2, 2020"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "These companies are under liquidation"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the companies w.e.f. March 2, 2020"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/SHILPI_12022020165053_DELISTED.pdf",
+     "sha256": "597025d2c87f344771740a5e7f073debe1c74b3c1534eb36fc8d3543def1b4e4",
+     "retrieved_utc": "2026-12-23T07:21:43Z",
+     "title": "SHILPI_12022020165053_DELISTED.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHILPI&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "5d28cc1acbc84fe5dfda8985dec4148ffe1c4ee95d81e2c6969c338d1150aa62",
+     "retrieved_utc": "2026-12-22T22:29:38Z",
+     "title": "corporate-announcements?index=equities&symbol=SHILPI&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SHILPI",
+    "NSE final public notice 2020-02-07 (scanned)"
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SHRENUJ",
+  "list": 2,
+  "symbol": "SHRENUJ",
+  "list_symbols": [
+   "SHRENUJ"
+  ],
+  "company": "Shrenuj & Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-SHRENUJ",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "Companies compulsorily delisted by BSE"
+    },
+    "announced_date": {
+     "value": "2018-05-22",
+     "src": 2,
+     "page": 1,
+     "quote": "on May 22, 2018 has issued public notice in the newspaper for"
+    },
+    "effective_date": {
+     "value": "2018-08-08",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the below companies w.e.f. August 08, 2018"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "The onus of giving exit to the public shareholders and providing information to the stock exchanges for fair valuation is on the promoters"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the below companies w.e.f. August 08, 2018"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/14th_Final_Public_Notice_27072018_English_26072018183704.zip",
+     "sha256": "cfd7fea078387d1607b3346dc76e27f7564d0430398ee2c79d402c9f4e8bdb59",
+     "retrieved_utc": "2026-12-23T07:21:38Z",
+     "title": "14th_Final_Public_Notice_27072018_English_26072018183704.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHRENUJ&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "8c553ecbdee9d719c27daf2ff843b1f736149f837b13cda882861e487c9054f7",
+     "retrieved_utc": "2026-12-22T22:29:43Z",
+     "title": "corporate-announcements?index=equities&symbol=SHRENUJ&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SHRENUJ",
+    "NSE 14th final public notice 2018-07-27 (scanned)",
+    "grep of cached NSE circulars"
+   ],
+   "notes": "NSE circular CML34317 (2017-03-03) says trading will be suspended w.e.f. 2017-03-27 unless the company complies; no document confirms it took effect, so suspended_date is null. Fair value in the notice not recorded."
   },
   "checker": null,
   "resolutions": {}
@@ -4576,6 +5375,99 @@
    ],
    "notes": "Suspended 2022-03-22, traded again from 2022-12-12, delisted 2023-03-10 (date from NSE delisting message). The circular describes the plan as proposed; the NCLT approval was filed 2023-02. The delisting message did not give a new last trading date. suspended_date/last_trade_date are for the first suspension only.",
    "rules_gap": "Suspended, then resumed under a tribunal order, then delisted on 2023-03-10 with share capital to be reduced to zero; the final last trading date before delisting is not stated."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SKUMARSYNF",
+  "list": 2,
+  "symbol": "SKUMARSYNF",
+  "list_symbols": [
+   "SKUMARSYNF"
+  ],
+  "company": "S. Kumars Nationwide Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-SKUMARSYNF",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 1,
+     "quote": "Companies Suspended Due to Liquidation"
+    },
+    "announced_date": {
+     "value": "2018-02-02",
+     "src": 2,
+     "page": 1,
+     "quote": "on February 02, 2018 has issued public notice in the newspaper for"
+    },
+    "effective_date": {
+     "value": "2021-02-24",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the companies w.e.f February 24, 2021"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "These companies are under liquidation"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "delist (withdraw the admission to dealings in) the equity shares of the companies w.e.f February 24, 2021"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/SKUMARSYNF_03022021210103_delisting_eng.pdf",
+     "sha256": "b19872f85124b688e6f64da81dae0212fb9d09024a9b5f5746146f6022aecd72",
+     "retrieved_utc": "2026-12-23T07:21:45Z",
+     "title": "SKUMARSYNF_03022021210103_delisting_eng.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SKUMARSYNF&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "1b4cc222967b8791fb51927d7b8476e60d152b70662f5af04c9ca6e50bfb02bb",
+     "retrieved_utc": "2026-12-22T22:29:56Z",
+     "title": "corporate-announcements?index=equities&symbol=SKUMARSYNF&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SKUMARSYNF",
+    "NSE final public notice 2021-02-03 (scanned)",
+    "grep of cached NSE circulars (CML43727: conditional suspension from 2020-03-12 for unpaid listing fees)"
+   ],
+   "notes": "CML43727 gives 2020-03-12 as a conditional suspension date; whether trading had already stopped earlier is not established, so suspended_date is null. The notice footnote says these companies were delisted due to liquidation."
   },
   "checker": null,
   "resolutions": {}
@@ -4891,6 +5783,92 @@
     "grep of cached NSE circulars for SUPPETRO"
    ],
    "notes": "Share count unchanged, face value 10 to 4 with Rs.6 returned. Symbol became SPLPETRO. The 2022-04-08 record date is stated in the d letter. acquirer_face_value holds the new face value."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SUPREMEINF",
+  "list": 2,
+  "symbol": "SUPREMEINF",
+  "list_symbols": [
+   "SUPREMEINF"
+  ],
+  "company": "Supreme Infrastructure India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-SUPREMEINF",
+   "fields": {
+    "event_type": {
+     "value": "suspension",
+     "src": 1,
+     "page": 1,
+     "quote": "the Exchange had suspended the trading in equity shares of Supreme Infrastructure India Limited for non- compliance"
+    },
+    "suspended_date": {
+     "value": "2021-01-18",
+     "src": 2,
+     "page": 1,
+     "quote": "suspended w.e.f. January 18, 2021"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "the suspension in trading of equity shares of Supreme Infrastructure India Limited will be revoked w.e.f. November 2, 2021."
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 1,
+     "page": 1,
+     "quote": "will be revoked w.e.f. November 2, 2021."
+    },
+    "resumed_date": {
+     "value": "2021-11-02",
+     "src": 1,
+     "page": 1,
+     "quote": "will be revoked w.e.f. November 2, 2021."
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML50081.pdf",
+     "sha256": "8f361849b0d1d4e0164310524039ad27a30f62edaff6b2ae2cd017f36f4b89dc",
+     "retrieved_utc": "2026-12-22T22:52:10Z",
+     "title": "CML50081.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML46677.pdf",
+     "sha256": "9aef9957a0de447d07996148b5589d796105042753aef1776618dba7e1f793a3",
+     "retrieved_utc": "2026-12-22T22:42:50Z",
+     "title": "CML46677.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for SUPREMEINF",
+    "NSE circulars CML46677, CML50081"
+   ],
+   "notes": "Suspension circular 1164/2020 is the one CML50081 refers to."
   },
   "checker": null,
   "resolutions": {}
@@ -6005,6 +6983,70 @@
     "NSE corporate-announcements API (2012-2024) for VIJAYABANK, BANKBARODA; BSE notice 20190405-46"
    ],
    "notes": "shares_available_date is from the BSE listing notice 20190405-46; no NSE circular located."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-WABCOINDIA",
+  "list": 2,
+  "symbol": "WABCOINDIA",
+  "list_symbols": [
+   "WABCOINDIA"
+  ],
+  "company": null,
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-WABCOINDIA",
+   "fields": {
+    "event_type": {
+     "value": "rename",
+     "src": 1,
+     "page": 1,
+     "quote": "the name of WABCO India Limited shall be changed to ZF Commercial Vehicle Control Systems India Limited and symbol be changed to ZFCVINDIA w.e.f. April 01, 2022."
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "the name of WABCO India Limited shall be changed to ZF Commercial Vehicle Control Systems India Limited and symbol be changed to ZFCVINDIA w.e.f. April 01, 2022."
+    },
+    "effective_date": {
+     "value": "2022-04-01",
+     "src": 1,
+     "page": 1,
+     "quote": "the name of WABCO India Limited shall be changed to ZF Commercial Vehicle Control Systems India Limited and symbol be changed to ZFCVINDIA w.e.f. April 01, 2022."
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ZFCVINDIA&from_date=01-01-2012&to_date=31-12-2024",
+     "sha256": "6726f5d2b04a66ede9aba26f901148f217bf81276db3d8c947c3f30c502271ac",
+     "retrieved_utc": "2026-12-23T07:21:24Z",
+     "title": "corporate-announcements?index=equities&symbol=ZFCVINDIA&from_date=01-01-2012&to_date=31-12-2024",
+     "n": 1
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for WABCOINDIA (empty) and ZFCVINDIA",
+    "grep of cached NSE circulars"
+   ],
+   "notes": "Rename and symbol change only; no equity suspension found."
   },
   "checker": null,
   "resolutions": {}
