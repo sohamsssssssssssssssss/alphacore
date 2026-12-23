@@ -138,7 +138,8 @@ JournalData parse(const std::string& path, const Bytes& file) {
         Bytes start;
         put(start, kJournalMagic, 4);
         put(start, kVersion, 4);
-        if (std::memcmp(file.data(), start.data(), std::min(file.size(), start.size())) != 0) {
+        // std::equal, not memcmp: an empty file has a null data().
+        if (!std::equal(file.begin(), file.begin() + static_cast<long>(std::min(file.size(), start.size())), start.begin())) {
             refuse(path, "not a sequencer journal (an old ReplicationLog journal, or another file)");
         }
         data.torn_bytes = file.size();
@@ -285,7 +286,7 @@ void Sequencer::recover() {
     const bool fresh = file.size() < kHeaderBytes;
     if (fresh) {
         // Killed while the header was being written, or new. Nothing was ever acknowledged from such a file.
-        if (std::memcmp(file.data(), header.data(), file.size()) != 0) refuse(path_, "damaged header");
+        if (!std::equal(file.begin(), file.end(), header.begin())) refuse(path_, "damaged header");
         if (!snapshots.empty()) refuse(path_, "there are snapshots but no journal: records are missing");
     } else if (!(data.config == here)) {
         refuse(path_, "written by an engine of another configuration");

@@ -1249,7 +1249,8 @@ int main(int argc, char** argv) {
         run("random kills", [&] { test_random_kills(seed, scenarios); });
 #ifdef __linux__
         run("gateway", test_gateway);
-        run("gateway rejects", test_gateway_rejects);
+        // 80,000 orders are too slow under a sanitizer, and what is tested is a count: Release only.
+        if (g_stride == 1) run("gateway rejects", test_gateway_rejects);
 #endif
     }
     if (failures == 0) fs::remove_all(g_dir);
