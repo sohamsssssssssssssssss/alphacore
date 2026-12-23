@@ -471,7 +471,8 @@ def _load(root, universe_path, window):
     excluded = idn.excluded_securities(change_points, chains, changes, UNIVERSE_49)
     members = {"point_in_time": {}, "frozen_list": {}}
     listed = {"point_in_time": {}, "frozen_list": {}}
-    not_traded = sorted(s for s in frozen if lookup(s, window.end) is None)
+    # resolved at the list's own date; only window prices are loaded, so the answer is the latest holder's bars
+    not_traded = sorted(s for s in frozen if lookup(s, FROZEN_AS_OF) is None)
     raw = raw_rows(by_day, changes)
     unmatched = {"point_in_time": {}, "frozen_list": {}}
     for ym, rank in rank_dates.items():
@@ -479,7 +480,7 @@ def _load(root, universe_path, window):
                                   ("frozen_list", frozen, FROZEN_AS_OF)):
             found = {}
             for symbol in sorted(names):
-                security = lookup(symbol, min(as_of, window.end) if arm == "frozen_list" else as_of)
+                security = lookup(symbol, as_of)
                 if security is not None:
                     found[lookup.key(symbol, as_of)] = security
                     continue
