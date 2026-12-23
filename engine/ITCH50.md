@@ -155,3 +155,72 @@ Messages". The run appended the two bytes on the pipe: `(gzip -dc $F && printf '
 | crossed, locked | 0, 0 |
 | Python book against C++ | identical, 4,177 order lines |
 | C++ time, peak memory | 6.12 s, 19.8 MB |
+
+## 2026-12-23: check day run (Nasdaq 07302019)
+
+**Deviations.** The `.md5sum` file returns 404, so the file was checked by size (3,662,140,094 bytes, equal to
+the server's `Content-Length`) and gzip CRC; its local md5 is `8744aba2ea125bfdde1a340ee2cea924`. The download
+was stopped once and resumed with `curl -C -`. The file has no zero-length end record: it ends on System Event
+`C`. The unchanged checker stops with "incomplete: no end marker" after the last message, so both books were
+run as for BX, `(gzip -dc $F && printf '\0\0') | ...`. The `end_marker yes` in that output is the appended bytes.
+
+### Results
+
+| Nasdaq 07302019 | |
+|---|---|
+| messages | 282,229,684 |
+| types | A 124,164,371; D 119,999,061; U 21,253,951; E 7,582,422; I 3,723,793; X 2,358,032; P 1,461,010; F 1,296,379; L 210,706; C 135,573; Q 17,700; Y 8,959; H 8,869; R 8,849; S 6; J 2; V 1 |
+| unknown type, wrong length | 0, 0 |
+| integrity violations (all four), time going backwards | 0, 0 |
+| symbols, unbalanced | 8,849, 0 |
+| shares added / executed / cancelled / deleted / replaced / left | 53,402,081,870 / 921,453,624 / 1,131,201,250 / 44,091,980,538 / 7,257,446,458 / 0 |
+| peak live orders | 1,964,977 |
+| E in 09:30-16:00: first at best | 7,496,088 of 7,501,295 (99.93%) |
+| C in 09:30-16:00: first at best | 22,086 of 132,268 (16.70%) |
+| E and C together | 7,518,174 of 7,633,563 (98.49%) |
+| E misses | 5,207, all "best price but not first": unexplained |
+| C misses | 106,666 best price but not first; 3,508 non-printable; 8 before the opening cross |
+| crossed, trading state `T`, after opening cross | 0 episodes, 19 messages |
+| crossed, state not `T` | 4 episodes, 597 messages |
+| locked | 0 after opening cross; 2 episodes, 91 messages in state not `T` |
+| Python book against C++ | identical: 200 books (20 symbols x 10 times), 1,488,727 order lines |
+| C++ time, peak memory | 62.5 s and 64.1 s (two runs), 242 MB; Python 72 s |
+
+The 19 crossed messages with no episode: messages are bucketed by the symbol's state at that message,
+episodes by the state when the episode began, so these belong to episodes that began outside state `T`.
+
+### Predictions
+
+| Quantity | Predicted | Result | |
+|---|---|---|---|
+| Total messages | 260M to 310M | 282.2M | held |
+| Share A / D / U | 40-47% / 38-45% / 5-10% | 43.99% / 42.52% / 7.53% | held |
+| Share E | 1.5-3.5% | 2.69% | held |
+| O and N messages | 0 and 0 | 0 and 0 | held |
+| Unknown types, wrong lengths | 0 | 0 | held |
+| End marker present | yes | no | **failed** |
+| Integrity violations | 0 | 0 | held |
+| Symbols failing conservation | 0 | 0 | held |
+| Crossed episodes, state T after cross | under 100 | 0 | held |
+| Locked episodes, state T after cross | under 1,000 | 0 | held |
+| Priority rate, E | above 99.5% | 99.93% | held |
+| Priority rate, C | below 95% | 16.70% | held |
+| Priority rate, E and C | above 99% | 98.49% | **failed** |
+| Largest miss cause | `C` non-printable | best price not first, `C` (106,666 against 3,508) | **failed** |
+| Independent snapshot mismatches | 0 of 200 | 0 of 200 | held |
+| Runtime | 2 to 8 minutes | about 1 minute | **failed** (faster) |
+| Peak memory | under 600 MB | 242 MB | held |
+| Symbols in directory | 8,000 to 9,500 | 8,849 | held |
+
+### After the fact: the unexplained misses
+
+Not a registered check; it changes no number above. A throwaway copy of the checker with the 1,000-per-cause
+log limit raised gave identical results and snapshots, and in its full log:
+
+- all 5,207 `E` misses executed an order with a **lower** reference number than the order at the head of our
+  queue (327 symbols, 4,094 distinct orders; 1,333 of the misses before 09:31);
+- none of the 106,666 `C` best-price misses did.
+
+So on the `E` misses Nasdaq's choice agrees with reference-number order where that differs from the order of the
+Add messages. Why the two differ is not known. Matching Python snapshots say nothing about this, since both
+books queue by message order. The `C` misses were not investigated.
