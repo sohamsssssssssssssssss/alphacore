@@ -96,7 +96,7 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L2-MONNETISPA | DISPUTED | event_type=capital_reduction (under insolvency resolution); suspended_date=2018-08-29; last_trade_date=2018-08-28; announced_date=2018-07-19; holder_outcome=continues; old_face_value=10; record_date=2018-08-30; trading_resumed=yes | effective_date, resumed_date, swap_new_shares, swap_old_shares, trading_resumed: YES vs None |
 | L2-MONSANTO | NOT FOUND | event_type=merger; suspended_date=2019-09-27; last_trade_date=2019-09-26; announced_date=2018-11-14; effective_date=2019-09-16; holder_outcome=swap; swap_new_shares=2; swap_old_shares=3; acquirer=BAYERCROP; old_face_value=10; acquirer_face_value=10; record_date=2019-09-30; trading_resumed=no | shares_available_date |
 | L2-ONELIFECAP | DISPUTED | event_type=no_cessation; holder_outcome=continues; old_face_value=10 | event_type: NO_CESSATION vs None, holder_outcome: CONTINUES vs None |
-| L2-OPTOCIRCUI | DISPUTED | event_type=suspension; suspended_date=2021-11-12; holder_outcome=continues | effective_date, resumed_date, last_trade_date: None vs 2022-05-23, holder_outcome: CONTINUES vs NONE_DOCUMENTED, trading_resumed: None vs NO |
+| L2-OPTOCIRCUI | DISPUTED | event_type=suspension; suspended_date=2021-11-12; last_trade_date=2022-05-23; holder_outcome=continues | effective_date, resumed_date, holder_outcome: CONTINUES vs NONE_DOCUMENTED, trading_resumed: None vs NO |
 | L2-ORBITCORP | NOT FOUND | event_type=compulsory_delisting; announced_date=2018-05-22; effective_date=2018-08-08; holder_outcome=none_documented; trading_resumed=no; suspended_date=2018-02-06; last_trade_date=2018-02-05 | old_face_value |
 | L2-ORCHIDPHAR | NOT FOUND | event_type=insolvency_resolution; suspended_date=2019-07-25; last_trade_date=2019-07-24; record_date=2019-07-27; holder_outcome=continues; swap_new_shares=408164; swap_old_shares=88964327; old_face_value=10; shares_available_date=2020-11-02; trading_resumed=yes; resumed_date=2020-11-02; announced_date=2019-07-01; acquirer_face_value=10 | effective_date |
 | L2-ORIENTBANK | CONFIRMED | event_type=merger; suspended_date=2020-03-23; last_trade_date=2020-03-20; announced_date=2019-08-30; effective_date=2020-04-01; holder_outcome=swap; swap_new_shares=1150; swap_old_shares=1000; acquirer=PNB; old_face_value=10; acquirer_face_value=2; record_date=2020-03-25; shares_available_date=2020-04-15; trading_resumed=no |  |
@@ -203,6 +203,26 @@ The hunt rules do not define which announcement counts, and the registry #17 cod
 - L2-UNITEDBNK: finder 2019-08-31, checker 2019-08-30
 - L2-VIDEOIND: finder 2021-06-08, checker 2021-06-15
 - L2-VIJAYABANK: finder 2018-09-26, checker 2018-09-17
+
+## Values with no machine-verified quote
+
+A script looked for each quote in its cited document (with OCR for scans). For these fields neither reader's quote matched exactly or nearly; most are spreadsheet rows or OCR noise, but they were not all re-read by hand.
+
+- L2-FRETAIL: suspended_date
+- L2-ESSAROIL: additional_cash_per_share
+- L2-JMTAUTOLTD: suspended_date
+- L2-NITINFIRE: suspended_date, trading_resumed
+- L2-PUNJLLOYD: suspended_date, trading_resumed
+- L2-BRFL: event_type, holder_outcome, last_trade_date, suspended_date, trading_resumed
+- L2-CASTEXTECH: cash_per_share, effective_date
+- L2-CASTROL: effective_date, old_face_value
+- L2-FUTUREVENT: demerger_new_shares, demerger_old_shares, holder_outcome, old_face_value
+- L2-GITANJALI: last_trade_date, suspended_date, trading_resumed
+- L2-HEXAWARE: cash_available_date, cash_per_share, holder_outcome
+- L2-KSK: suspended_date
+- L2-MERCATOR: suspended_date
+- L2-OPTOCIRCUI: last_trade_date, trading_resumed
+- L3-CENTURYPLY-2013-07-18: effective_date
 
 ## Open items
 

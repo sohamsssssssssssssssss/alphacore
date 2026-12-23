@@ -16305,11 +16305,6 @@
   "status": "DISPUTED",
   "disputes": [
    {
-    "field": "last_trade_date",
-    "finder": null,
-    "checker": "2022-05-23"
-   },
-   {
     "field": "holder_outcome",
     "finder": "CONTINUES",
     "checker": "NONE_DOCUMENTED"
@@ -16461,7 +16456,12 @@
    ],
    "notes": "SOP suspension (Reg 31 non-compliance). last_trade_date is the SOP list's 'last day of trading' column (end of weekly trade-for-trade window). Still on suspended list as of 16-Dec-2026."
   },
-  "resolutions": {}
+  "resolutions": {
+   "last_trade_date": {
+    "value": "2022-05-23",
+    "why": "NSE suspension sheet column 'last day of trading' holds 2022-05-23."
+   }
+  }
  },
  {
   "id": "L2-ORBITCORP",
