@@ -187,9 +187,12 @@ def _override(symbol, ex_date, purpose, typed, text):
             "disagrees": text is not None and {ac._terms(x) for x in typed} != {ac._terms(x) for x in text}}
 
 
-def _replaced_by_cessation(rows, sessions, records, ex_date):
-    """A scheme row on a name that does not keep trading is left to its consideration record (A5 §1)."""
-    return not ac.keeps_trading(rows, sessions, ex_date) and any(
+def _beside_consideration(records, ex_date):
+    """
+    Is there a consideration record that governs a scheme row here if the name does not keep trading (A5 §1)?
+    Then the row is left unread, and otherwise its factor waits for the trade that shows the name kept trading.
+    """
+    return any(
         c.kind in simulator.CONSIDERATION and c.effective and abs((c.effective - ex_date).days) <= ac.MOVED_DAYS
         for c in records)
 
@@ -381,8 +384,9 @@ def _load(root, universe_path, window):
         text, payments, unreadable = {}, [], []  # text: distinct non-dividend reading -> its action
         for purpose, r in sorted(purposes.items()):
             readings = reader.read_purpose(purpose)
-            if readings and any(x.scheme for x in readings) and _replaced_by_cessation(
-                    rows.get(security, {}), sessions, cessations.get(security, []), ex_date):
+            beside = bool(readings) and any(x.scheme for x in readings) and _beside_consideration(
+                cessations.get(security, []), ex_date)
+            if beside and not ac.keeps_trading(rows.get(security, {}), sessions, ex_date):
                 to_cessation.append({"symbol": r["symbol"], "ex_date": ex_date.isoformat(), "row": purpose})
                 readings = [x for x in readings if not x.scheme]
                 if not readings:
@@ -400,7 +404,7 @@ def _load(root, universe_path, window):
             mine = []
             for x in readings or ():
                 action, log = ac.text_action(x, r, history, spans)
-                mine.append((x, action))
+                mine.append((x, replace(action, if_trading=True) if beside and x.scheme else action))
                 if log:
                     face_values.append(log)
             mine = ac.linked_reduction(mine)
