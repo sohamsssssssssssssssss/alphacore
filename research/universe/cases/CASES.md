@@ -208,12 +208,8 @@ The hunt rules do not define which announcement counts, and the registry #17 cod
 
 A script looked for each quote in its cited document (with OCR for scans). For these fields neither reader's quote matched exactly or nearly; most are spreadsheet rows or OCR noise, but they were not all re-read by hand.
 
-- L2-ESSAROIL: additional_cash_per_share
 - L2-CASTEXTECH: cash_per_share
-- L2-CASTROL: effective_date, old_face_value
-- L2-FUTUREVENT: demerger_new_shares, demerger_old_shares, holder_outcome, old_face_value
 - L2-HEXAWARE: cash_available_date, cash_per_share, holder_outcome
-- L3-CENTURYPLY-2013-07-18: effective_date
 
 ## Open items
 
