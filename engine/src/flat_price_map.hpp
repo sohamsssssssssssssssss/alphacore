@@ -122,6 +122,7 @@ struct OrderSnapshot {
     std::uint32_t session_id;
     std::uint32_t account_id;
     std::uint32_t filled;
+    std::uint32_t source;  // the owner
 };
 
 // Snapshot of a single price level

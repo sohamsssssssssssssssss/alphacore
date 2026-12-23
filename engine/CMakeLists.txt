@@ -203,3 +203,12 @@ foreach(target itch50_test itch50_fuzz_test itch50_check)
     target_include_directories(${target} PRIVATE src/)
 endforeach()
 target_compile_options(itch50_check PRIVATE -O3)
+
+# Crash recovery (engine/CRASH_RECOVERY.md): journal, snapshots, SIGKILL tests; also run under ASan+UBSan and TSan.
+add_executable(crash_recovery_test tests/crash_recovery_test.cpp src/sequencer.cpp src/engine.cpp src/flat_price_map.cpp src/replication.cpp src/heartbeat.cpp)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_sources(crash_recovery_test PRIVATE src/gateway.cpp)
+endif()
+target_compile_features(crash_recovery_test PRIVATE cxx_std_20)
+target_include_directories(crash_recovery_test PRIVATE src/ tests/)
+target_compile_definitions(crash_recovery_test PRIVATE ALPHACORE_TEST_HOOKS)
