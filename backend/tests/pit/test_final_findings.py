@@ -286,3 +286,28 @@ def test_a_changed_file_that_nothing_parses_stops_both_phases(tmp_path, repo, pa
     got = runner.check(root, universe, record, repo=repo, window=WINDOW)
     assert got["status"] == "fail" and [p["reason"] for p in got["problems"]] == ["CHECKSUM"]
     assert not (tmp_path / "out").exists()
+
+
+# ---------- 7: the phase 1 record binds the Config and the Window ----------
+
+def checked_archive(tmp_path, repo, **kw):
+    root, universe = write_archive(tmp_path / "a", **kw), universe_file(tmp_path, NAMES[:55] + ["NEWCO"])
+    record = tmp_path / "check.json"
+    assert runner.check(root, universe, record, repo=repo, window=WINDOW)["status"] == "pass"
+    return root, universe, record
+
+
+def run_two(repo, tmp_path, root, universe, record, out=None, window=WINDOW, **kw):
+    return runner.run(root, universe, record, out or tmp_path / "out", repo=repo, window=window,
+                      yahoo=yahoo(tmp_path), expected_yahoo_rows=None, **kw)
+
+
+@pytest.mark.parametrize("kw", [
+    dict(config=Config(top_divisor=4)), dict(config=Config(budget=2e7)), dict(config=Config(spread_bps=0)),
+    dict(window=replace(WINDOW, end=date(2014, 1, 31))),  # the same files, so the same input hash
+], ids=["basket", "budget", "spread", "window"])
+def test_phase_two_needs_the_config_and_window_that_were_checked(tmp_path, repo, kw):
+    checked = checked_archive(tmp_path, repo)
+    with pytest.raises(runner.Refused, match="config or window"):
+        run_two(repo, tmp_path, *checked, **kw)
+    assert not (tmp_path / "out").exists()
