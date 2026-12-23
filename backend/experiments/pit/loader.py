@@ -69,6 +69,8 @@ class Archive:
         if self.entries.keys() - on_disk:
             raise _abort(Reason.MISSING_FILE, f"listed files missing: {sorted(self.entries.keys() - on_disk)[:5]}")
         self.hashes = {"MANIFEST.json": hashlib.sha256(manifest).hexdigest()}
+        for path in sorted(self.entries):  # parsed or not, circulars included
+            self.read(path)
 
     def names(self, prefix):
         return sorted(p for p in self.entries if p.startswith(prefix))
