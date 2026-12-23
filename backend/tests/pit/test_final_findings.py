@@ -13,14 +13,18 @@ import pytest
 
 from experiments.pit import loader, report, runner, simulator
 from experiments.pit.aborts import PitAbort, Problem, Reason
+from experiments.pit.actions import Action, Kind
 from experiments.pit.bhavcopy import Row
 from experiments.pit.inputs import Cessation, Config, Market
 from engines.cost_model import CostModel
 
 from . import random_market
 from .archive_helpers import DAYS, FILLER, MONTHS, NAMES, WINDOW, closes, universe_file, write_archive
+from .market_helpers import S as S_, market, month_ends
 from .random_market import EXEC, S
+from .test_amendment_4 import cash_reduction
 from .test_amendment_5 import DAY, DIK, cash_record, loaded
+from .test_holding_rules import E1, E2, FREE, absent, build, note
 from .test_runner import repo, yahoo  # noqa: F401
 
 BASKET = Config(min_eligible=5, top_divisor=3)
@@ -404,3 +408,56 @@ def test_no_result_file_is_ever_overwritten(tmp_path, repo, monkeypatch, name):
     with pytest.raises(FileExistsError):
         run_two(repo, tmp_path, *checked)
     assert (tmp_path / "out" / name).read_text() == "someone else's"
+
+
+# ---------- found by the fresh reviewer ----------
+
+def scheme_market(dark=()):
+    """A is 100 before session X and 50 from it (a scheme row, f = 0.5); X is a rank date."""
+    x = S_.index(month_ends(S_)[13])
+
+    def a(i):
+        return None if i in dark else 100.0 + (i % 2) if i < x else 50.0 + (i % 2) / 2
+
+    return x, market({"A": a, **{n: (lambda i: 100.0 + (i % 2)) for n in "BCDE"}}, [12, 13, 14, 15],
+                     actions={"A": [Action("A", Kind.DEMERGER, S_[x], "row", if_trading=True)]})
+
+
+def test_a_factor_confirmed_after_a_dark_execution_still_multiplies_the_holding():
+    x, _ = scheme_market()
+    result = simulator.simulate(scheme_market(dark=(x + 1,))[1], Config(min_eligible=2, top_divisor=1))
+    before, after = result.rebalances[0], result.rebalances[2]  # held into X; sold at the next open it has
+    assert -after.trades["A"] == pytest.approx(before.holdings["A"] * 2 * 50, rel=0.03)
+
+
+@pytest.mark.parametrize("records", [(), (cash_record("2013-06-05"),)], ids=["no record", "later record"])
+def test_a_later_record_does_not_decide_the_ex_date_factor(tmp_path, records):
+    got = loaded(tmp_path, ["Scheme Of Amalgamation"], cessations=list(records))
+    market_ = Market(got.sessions, got.rows, got.actions, got.members["point_in_time"], got.terminal, got.cessations)
+    security = next(s for s, v in got.actions.items() if v)
+    assert simulator.action_records(market_, DAY).get(security, []) == []
+    assert [a.kind for a in simulator.action_records(market_)[security]] == [DIK]
+
+
+def test_the_close_that_values_an_undelivered_claim_after_the_mark_is_in_scope():
+    x = S_.index(month_ends(S_)[13]) - 3
+
+    def a(i):
+        return 100.0 if i <= x else None if i < 395 else 20.0
+
+    record = Cessation("AAA", "reduction", "order", effective=S_[x], ratio=0.5, cash_per_share=1, cash_date=S_[410],
+                       share_date=S_[410])
+    m = market({"AAA": a, **{n: (lambda i: 100.0) for n in ("BBB", "CCC", "DDD", "EEE")}}, [12, 13, 14, 15],
+               cessations={"AAA": [record]})
+    walk = simulator.walk(simulator.Data(m), Config(min_eligible=4, top_divisor=1))
+    assert not walk.problems and m.terminal < S_[395]
+    assert max(end for name, _, end in walk.claims if name == "AAA") == S_[395]
+
+
+def test_a_reduction_first_traded_after_a_dark_execution_is_not_a_conflict():
+    x = E1 - 1
+    record = replace(cash_reduction(), effective=S_[x], share_date=S_[E2 - 3])
+    m = build(absent(x, E1 + 1), cessations=[note(x), record])
+    assert simulator.walk(simulator.Data(m), FREE).problems == []
+    result = simulator.simulate(m, FREE)
+    assert all(r.claims == 0 for r in result.rebalances)
