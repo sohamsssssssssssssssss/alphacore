@@ -6,7 +6,7 @@ import random
 import subprocess
 import sys
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -23,7 +23,7 @@ from .archive_helpers import DAYS, FILLER, MONTHS, NAMES, WINDOW, closes, univer
 from .market_helpers import S as S_, market, month_ends
 from .random_market import EXEC, S
 from .test_amendment_4 import cash_reduction
-from .test_amendment_5 import DAY, DIK, cash_record, loaded
+from .test_amendment_5 import DAY, DIK, cash_record, loaded, stopping
 from .test_holding_rules import E1, E2, FREE, absent, build, note
 from .test_runner import repo, yahoo  # noqa: F401
 
@@ -130,7 +130,7 @@ def test_data_after_an_execution_changes_nothing_up_to_it(seed):
     rng = random.Random(seed)
     market, tags = random_market.make(seed)
     for name in plain_names(market, tags)[:5]:
-        x = rng.choice(EXEC[1:]) + rng.choice([-6, -3, -2, -1, 1, 2, 3])  # x on an execution: see below
+        x = rng.choice(EXEC[1:]) + rng.choice([-6, -3, -2, -1, 0, 1, 2, 3])
         market = with_cash_reduction(market, name, x, rng.randint(1, 7), rng.uniform(0.7, 0.99))
     config = BASKET if seed % 2 else Config(min_eligible=5, top_divisor=1)
     for k, day in enumerate(EXEC):
@@ -146,7 +146,7 @@ def test_the_forced_reductions_are_really_exercised():
         market, tags = random_market.make(seed)
         forced = []
         for name in plain_names(market, tags)[:5]:
-            x = rng.choice(EXEC[1:]) + rng.choice([-6, -3, -2, -1, 1, 2, 3])
+            x = rng.choice(EXEC[1:]) + rng.choice([-6, -3, -2, -1, 0, 1, 2, 3])
             market = with_cash_reduction(market, name, x, rng.randint(1, 7), rng.uniform(0.7, 0.99))
             forced.append((name, x))
         steps = walk_to(market, Config(min_eligible=5, top_divisor=1), market.sessions[-1])
@@ -157,15 +157,157 @@ def test_the_forced_reductions_are_really_exercised():
     assert held >= 10 and claimed >= 5, (held, claimed)
 
 
-@pytest.mark.xfail(strict=True, reason="OPEN: no registered rule for a holder into an execution on the effective "
-                                       "date; whether the factor multiplies the holding is known only later")
-def test_a_holder_into_an_execution_on_the_effective_date():
+# ---------- Amendment 8: a holder into an execution on an undecided effective date ----------
+
+EOE = "EFFECTIVE_ON_EXECUTION"
+ALL = Config(min_eligible=5, top_divisor=1)
+
+
+def eoe(problems):
+    return sorted((p.symbol, p.on) for p in problems if p.reason.value == EOE)
+
+
+def walked(m, config=ALL):
+    return eoe(simulator.walk(simulator.Data(m), config).problems)
+
+
+def aborted(steps):
+    """(day, [(reason, symbol)]) of walk_to's last step, if it aborted."""
+    return (steps[-1][0], steps[-1][2]) if steps and steps[-1][1] == "abort" else None
+
+
+@pytest.mark.parametrize("config", [BASKET, ALL], ids=["basket", "benchmark"])
+def test_a_holder_into_an_execution_on_the_effective_date_aborts_in_every_future(config):
     x = EXEC[2]
-    config = Config(min_eligible=5, top_divisor=1)
-    gone, traded = resumption_market(x, 60), resumption_market(x, 1)  # identical through the execution on x
-    a, b = walk_to(traded, config, S[x]), walk_to(gone, config, S[x])
-    assert a[:2] == b[:2]
-    assert a[2][3].holdings == b[2][3].holdings
+    traded, gone = resumption_market(x, 1), resumption_market(x, 60)  # identical through the execution on x
+    want = walk_to(traded, config, S[x])
+    assert aborted(want)[0] == S[x] and {r for r, _ in aborted(want)[1]} == {EOE}
+    assert walk_to(gone, config, S[x]) == want == walk_to(after_cut(traded, S[x], 1), config, S[x])
+    listed = walked(traded, config)
+    assert [t for t in listed if t[1] == S[x]] and walked(gone, config) == listed
+
+
+def test_a_scheme_row_aborts_whether_or_not_the_name_trades_that_day():
+    x = EXEC[2]
+    flat = {n: (lambda i: 100.0) for n in "BCDE"}
+    for dark in ((), (x,), (x + 1, x + 2)):
+        m = market({"A": lambda i: None if i in dark else 100.0 if i < x else 50.0, **flat}, [12, 13, 14, 15],
+                   actions={"A": [Action("A", Kind.DEMERGER, S_[x], "row", if_trading=True)]})
+        assert walked(m, Config(min_eligible=4, top_divisor=1)) == [("A", S_[x])], dark
+
+
+def first_execution(m):
+    return simulator.schedule(simulator.Data(m))[0][1]
+
+
+def test_a_name_bought_on_the_date_is_not_held_into_it_and_gets_no_late_factor():
+    flat = {n: (lambda i: 100.0) for n in "BCDE"}
+    probe = market({"A": lambda i: 100.0, **flat}, [12, 13, 14, 15])
+    x = S_.index(first_execution(probe))
+    m = market({"A": lambda i: 100.0 if i < x else 50.0, **flat}, [12, 13, 14, 15],
+               actions={"A": [Action("A", Kind.DEMERGER, S_[x], "row", if_trading=True)]})
+    config = Config(min_eligible=4, top_divisor=1)
+    assert walked(m, config) == []
+    data = simulator.Data(m)
+    book, cm = simulator._Book(data, config.budget), CostModel(brokerage_per_trade=0.0)
+    (rank, day), (_, following) = simulator.schedule(data)[:2]
+    assert day == S_[x]
+    book.advance(day, True)
+    bought = dict(book.trade(rank, day, sorted(data.eligible(rank)[1]), cm, config, False).holdings)
+    assert "A" in bought
+    book.advance(following, True)
+    assert book.holdings == pytest.approx(bought)
+
+
+def test_a_date_that_is_not_a_session_is_the_first_session_after_it():
+    k = next(k for k in range(1, len(EXEC)) if S[EXEC[k]] - S[EXEC[k] - 1] > timedelta(days=1))
+    x = EXEC[k]
+    market_ = resumption_market(x, 1)
+    weekend = {s: [replace(c, effective=S[x] - timedelta(days=1)) if c.effective == S[x] else c for c in v]
+               for s, v in market_.cessations.items()}
+    m = replace(market_, cessations=weekend)
+    assert [t for t in walked(m) if t[1] == S[x]]
+
+
+def test_shares_delivered_at_that_open_are_held_into_it():
+    x = EXEC[2]
+    swap = Cessation("A", "swap", "order", effective=S_[x - 3], ratio=1.0, acquirer="Z", share_date=S_[x])
+    flat = {n: (lambda i: 100.0) for n in "BCDE"}
+    m = market({"A": lambda i: 100.0 if i < x - 3 else None, "Z": lambda i: 100.0 if i < x else 50.0, **flat},
+               [12, 13, 14, 15], cessations={"A": [swap]},
+               actions={"Z": [Action("Z", Kind.DEMERGER, S_[x], "row", if_trading=True)]})
+    m = replace(m, members={d: v - {"Z"} for d, v in m.members.items()})  # held only through the swap
+    config = Config(min_eligible=4, top_divisor=1)
+    assert walked(m, config) == [("Z", S_[x])]
+    assert aborted(walk_to(m, config, S_[x])) == (S_[x], [(EOE, "Z")])
+
+
+def test_no_abort_when_the_name_is_not_held():
+    x = EXEC[2]
+    m = resumption_market(x, 1)
+    forced = {c.security for v in m.cessations.values() for c in v if c.kind == "reduction" and c.cash_per_share
+              and c.effective == S[x]}
+    without = replace(m, members={d: v - forced for d, v in m.members.items()})
+    assert forced and walked(without) == []
+
+
+@pytest.mark.parametrize("kind", ["cash", "cancelled", "swap"])
+def test_a_consideration_record_without_a_scheme_row_is_read_as_before(kind):
+    x = EXEC[2]
+    record = Cessation("A", kind, "order", effective=S_[x], ratio=1.0, cash_per_share=10, cash_date=S_[x + 5],
+                       acquirer="B" if kind == "swap" else None, share_date=S_[x + 5])
+    flat = {n: (lambda i: 100.0) for n in "BCDE"}
+    m = market({"A": lambda i: 100.0 if i < x else None, **flat}, [12, 13, 14, 15], cessations={"A": [record]})
+    assert walked(m, Config(min_eligible=4, top_divisor=1)) == []
+
+
+def test_the_terminal_mark_may_still_read_later_sessions():
+    flat = {n: (lambda i: 100.0) for n in "BCDE"}
+    probe = market({"A": lambda i: 100.0, **flat}, [12, 13, 14, 15])
+    x = S_.index(probe.terminal)
+    m = market({"A": lambda i: 100.0 if i < x else 50.0, **flat}, [12, 13, 14, 15],
+               actions={"A": [Action("A", Kind.DEMERGER, probe.terminal, "row", if_trading=True)]})
+    config = Config(min_eligible=4, top_divisor=1)
+    assert walked(m, config) == []
+    result = simulator.simulate(m, config)
+    assert result.terminal_equity == pytest.approx(result.rebalances[-1].equity, rel=0.01)  # factor applied at the mark
+
+
+def test_the_general_test_really_reaches_the_new_abort():
+    reached = 0
+    for seed in range(60):
+        rng = random.Random(seed)
+        market_, tags = random_market.make(seed)
+        for name in plain_names(market_, tags)[:5]:
+            x = rng.choice(EXEC[1:]) + rng.choice([-6, -3, -2, -1, 0, 1, 2, 3])
+            market_ = with_cash_reduction(market_, name, x, rng.randint(1, 7), rng.uniform(0.7, 0.99))
+        steps = walk_to(market_, BASKET if seed % 2 else ALL, market_.sessions[-1])
+        reached += bool(aborted(steps)) and EOE in {r for r, _ in aborted(steps)[1]}
+    assert reached >= 10, reached
+
+
+# the loader's half: whether the scheme row is dropped or kept as a factor is only known later
+@pytest.mark.parametrize("record", [True, False], ids=["with a consideration record", "without"])
+def test_the_archive_aborts_the_same_whatever_happens_after_the_execution(tmp_path, record):
+    records = [cash_record(DAY.isoformat())] if record else []
+    got = {}
+    for name, series in (("stops", stopping(DAY)), ("trades", None)):
+        loaded_ = loaded(tmp_path / name, ["Scheme Of Amalgamation"], series=series, cessations=records)
+        out = runner.build_record(runner.Prepared(loaded_, Config()), Config())
+        got[name] = [p for p in out["problems"] if p["reason"] == EOE]
+        assert out["status"] == "fail"
+        assert {arm for arm in runner.ARMS if eoe(runner.Prepared(loaded_, Config()).walks[arm].problems)} == set(runner.ARMS)
+    assert [(p["symbol"], p["date"]) for p in got["stops"]] == [("N00", DAY.isoformat())]
+    assert got["stops"] == got["trades"]
+
+
+def test_no_abort_for_a_row_on_a_name_no_list_holds(tmp_path):
+    series = closes()
+    series["OUT"] = dict(series["N01"])
+    root = write_archive(tmp_path / "a", series=series, export_rows=[("OUT", "Scheme Of Amalgamation", DAY)])
+    loaded_ = loader.load(root, universe_file(tmp_path, NAMES), WINDOW)
+    out = runner.build_record(runner.Prepared(loaded_, Config()), Config())
+    assert EOE not in {p["reason"] for p in out["problems"] + out["out_of_scope"]}
 
 
 # the loader's half of 1: a scheme row beside a consideration record is a factor only if the name keeps trading
@@ -492,7 +634,7 @@ def forced_market(seed):
     rng = random.Random(10_000 + seed)
     market, tags = random_market.make(seed)
     for name in plain_names(market, tags)[:8]:
-        x = rng.choice(RANKS[1:]) + rng.choice([-4, -2, -1, 0, 2, 3])
+        x = rng.choice(RANKS[1:]) + rng.choice([-4, -2, -1, 0, 1, 2, 3])
         gap = rng.choice([1, 2, 3, 4, 5, 6, 8, 30])
         if rng.random() < 0.5:
             market = with_cash_reduction(market, name, x, gap, rng.uniform(0.7, 0.99))
