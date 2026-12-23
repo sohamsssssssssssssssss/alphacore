@@ -1,6 +1,6 @@
 // Crash recovery (engine/CRASH_RECOVERY.md): a real process is SIGKILLed at random points and must come back with
 // the same book, every acknowledged command and no trade twice.
-//   crash_recovery_test [--scenarios N] [--seed S]     everything (default 70 scenarios, 500+ kills)
+//   crash_recovery_test [--scenarios N] [--seed S]     everything (default 110 scenarios, 500+ kills)
 //   crash_recovery_test --million                      time and memory to recover 1,000,000 commands
 #include <fcntl.h>
 #include <signal.h>
@@ -59,7 +59,7 @@ std::string g_dir;
 
 constexpr std::uint32_t kSymbols = 4;
 constexpr std::size_t kWorkers = 2;
-constexpr std::size_t kHeaderBytes = 52;
+constexpr std::size_t kHeaderBytes = 56;
 constexpr std::size_t kRecordBytes = 68;
 
 // Command number `seq` of a stream: a pure function, so any process can recompute what was sent.
@@ -153,6 +153,14 @@ std::vector<Order> stream(std::uint64_t seed, std::size_t n) {
     std::vector<Order> out;
     for (std::size_t i = 1; i <= n; ++i) out.push_back(command_at(seed, i));
     return out;
+}
+
+// The book once the workers have caught up with everything applied.
+std::string settled_dump(MatchingEngine& engine) {
+    engine.stop();
+    const std::string book = dump_engine(engine);
+    engine.start();
+    return book;
 }
 
 // ---- the process that gets killed ----------------------------------------------------------------------------
@@ -316,6 +324,7 @@ void scenario(std::uint64_t seed, Totals& totals) {
     const std::vector<Order> sent = stream(seed, total);
     const std::string tag = "seed " + std::to_string(seed);
 
+    bool torn = false;  // the last kill left a record half written
     for (int life = 0; life < 60; ++life) {
         std::string step = "-";
         long nth = 1;
@@ -323,7 +332,9 @@ void scenario(std::uint64_t seed, Totals& totals) {
         const bool last = life >= 9;
         const std::uint64_t kind = rng() % 20;
         if (!last) {
-            if (kind < 2) {
+            if (torn && kind < 12) {
+                step = "recover-truncate";  // the only life that can reach it
+            } else if (kind < 2) {
                 after_us = static_cast<long>(rng() % 150'000);  // an outside kill, anywhere
             } else if (kind < 6 && life > 0) {
                 step = kRecoverySteps[rng() % kRecoverySteps.size()];
@@ -379,6 +390,7 @@ void scenario(std::uint64_t seed, Totals& totals) {
             if (!recovered && life > 0) ++totals.recovery_kills;
         }
         const JournalData journal = Sequencer::read_journal(path);
+        torn = journal.torn_bytes != 0;
         CHECK(journal.commands.size() >= acked, tag + " journal lost an acknowledged command");
         CHECK(journal.commands.size() <= total, tag + " journal too long");
         for (std::size_t i = 0; i < journal.commands.size() && i < total; ++i)
@@ -416,7 +428,7 @@ void test_random_kills(std::uint64_t seed, int scenarios) {
                 t.recovery_kills, t.power_cuts, t.from_snapshot);
     std::printf("acknowledged %ld, trades %ld of which published %ld (the rest lost with the process)\n", t.acked,
                 t.trades_expected, t.trades_published);
-    if (scenarios >= 70 && failures == before) {
+    if (scenarios >= 110 && failures == before) {
         CHECK(kills >= 500, "fewer than 500 kills: " + std::to_string(kills));
         for (const auto* list : {&kRunSteps, &kRecoverySteps})
             for (const auto& step : *list) CHECK(t.kills[step] > 0, "never killed at " + step);
@@ -631,7 +643,7 @@ int disk_full(const std::string& path) {
         if (!ok) {
             if (done != 0 || !seq.failed()) return 3;
             if (seq.append(command_at(3, next)) != 0 || seq.commit() || seq.snapshot()) return 4;
-            say("B " + dump_engine(engine));
+            say("B " + settled_dump(engine));
             return 0;
         }
         Event event;
@@ -658,7 +670,7 @@ void test_disk_full_and_flush_error() {
             Sequencer seq(engine, p);
             for (std::uint64_t i = 1; i <= 5; ++i) seq.append(command_at(3, i));
             CHECK(seq.commit(), "first batch");
-            const std::string before = dump_engine(engine);
+            const std::string before = settled_dump(engine);
             hooks::step = [&](const char* step) { return failing != step; };
             for (std::uint64_t i = 6; i <= 9; ++i) seq.append(command_at(3, i));
             int done = 0;
@@ -666,7 +678,7 @@ void test_disk_full_and_flush_error() {
             CHECK(done == 0, failing + ": acknowledged after an error");
             CHECK(seq.failed() && seq.last_seq() == 5 && seq.append(command_at(3, 10)) == 0, failing + ": not failed");
             hooks::step = nullptr;
-            CHECK(dump_engine(engine) == before, failing + ": applied after an error");
+            CHECK(settled_dump(engine) == before, failing + ": applied after an error");
         }
         CHECK(recovered_book(p) == reference(sent, 5).book, failing + ": after restart");
     }
@@ -795,7 +807,7 @@ void test_counters_and_gateway_orders() {
             CHECK(engine.new_order_id() > id, "an issued id would be issued again");
             CHECK(engine.new_source() > source, "an owner tag would be issued again");
             CHECK(seq.cancel_issued_orders(), "sweep");
-            const std::string book = dump_engine(engine);
+            const std::string book = settled_dump(engine);
             CHECK(book == "S3|7,80,5,0,0;|", "after the sweep: " + book);
             Event event;
             while (engine.pop_event(event)) {
@@ -831,7 +843,7 @@ int gateway_child(const std::string& path, std::uint16_t port) {
     Sequencer seq(engine, path);
     Gateway gateway(engine, port, 1, true, &seq);
     gateway.start();
-    say("R " + dump_engine(engine));
+    say("R " + settled_dump(engine));
     for (;;) ::pause();
 }
 
@@ -977,7 +989,7 @@ int main(int argc, char** argv) {
 #endif
 
     std::uint64_t seed = 1;
-    int scenarios = 70;
+    int scenarios = 110;
     for (int i = 1; i + 1 < argc; i += 2) {
         if (std::string(argv[i]) == "--seed") seed = std::stoull(argv[i + 1]);
         if (std::string(argv[i]) == "--scenarios") scenarios = std::stoi(argv[i + 1]);

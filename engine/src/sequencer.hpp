@@ -85,5 +85,27 @@ private:
     // append() without the reserved-id check, for ids the engine issued.
     std::uint64_t append_issued(const Order& command, RejectReason* why = nullptr);
 
+    std::uint64_t hold(const Order& command, RejectReason* why);
+    void apply(const Order& command, const Idle& idle);
+    void quiesce();  // every applied command has been worked through
+    void discard_events();
+    void recover();
+    SequencerConfig config() const;
+
+    struct Held {
+        Order command;
+        std::vector<std::uint8_t> record;
+    };
+
+    MatchingEngine& engine_;
+    const std::string path_;
+    const Options options_;
+    int fd_{-1};
+    std::vector<Held> held_;
+    std::uint64_t seq_{0};    // of the last committed command
+    std::uint64_t bytes_{0};  // flushed length of the journal
+    std::uint32_t checksum_{0};  // of record seq_
+    std::uint64_t snapshot_seq_{0};
+    bool failed_{false};
     Recovery recovery_;
 };
