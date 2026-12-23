@@ -206,7 +206,7 @@ The hunt rules do not define which announcement counts, and the registry #17 cod
 
 ## Values with no machine-verified quote
 
-A script looked for each quote in its cited document (with OCR for scans). For these fields neither reader's quote matched exactly or nearly; most are spreadsheet rows or OCR noise, but they were not all re-read by hand.
+A script looked for each quote in its cited document (with OCR for scans). For these fields neither reader's quote matched exactly or nearly; on 23 Dec these were CASTEXTECH and HEXAWARE, both OCR noise in scans whose text was read separately.
 
 - L2-CASTEXTECH: cash_per_share
 - L2-HEXAWARE: cash_available_date, cash_per_share, holder_outcome
