@@ -184,6 +184,7 @@ def test_the_full_job_list():
     actions = [j for j in jobs if j.path.startswith("actions/")]
     assert len(actions) == 15 and actions[0].extra == {"from": "2012-01-01", "to": "2012-12-31"}
     assert actions[-1].extra["to"] == "2026-12-23"
+    assert actions[-1].raw is None  # an older saved copy of the running year would not cover up to "to"
     assert "symbolchange.csv" in paths and sum(p.startswith("holidays/") for p in paths) == 3
     assert paths[-1].startswith("bhavcopy/")  # the small sets first: a stop there does not hide them
     sample = next(j for j in jobs if j.path == "bhavcopy/cm01APR2013bhav.csv.zip")
@@ -206,3 +207,14 @@ def test_a_rerun_does_not_count_holidays_weeks_apart_as_in_a_row(tmp_path, serve
     assert run(tmp_path, jobs)[0] == 0 and len(holidays) > 5
     del asked[:]
     assert run(tmp_path, jobs)[0] == 0 and len(asked) == len(holidays)
+
+
+def test_a_day_later_listed_as_a_holiday_leaves_missing_txt(tmp_path, server):
+    base, _, _ = server
+    job = day(base, date(2013, 4, 9))
+    run(tmp_path, [job])
+    assert job.path in (tmp_path / "a" / "MISSING.txt").read_text()
+    (tmp_path / "a" / "terms").mkdir()
+    (tmp_path / "a" / "terms" / "holidays.json").write_text('{"2013-04-09": "circular"}')
+    run(tmp_path, [job])
+    assert (tmp_path / "a" / "MISSING.txt").read_text() == ""

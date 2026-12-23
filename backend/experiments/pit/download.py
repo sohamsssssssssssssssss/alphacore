@@ -55,7 +55,8 @@ def all_jobs(today, circulars=()):
     jobs += [Job(f"holidays/{u.rsplit('/', 1)[1]}", u) for u in dict.fromkeys([*CIRCULARS, *circulars])]
     for y in range(2012, 2027):
         jobs.append(Job(f"actions/nse-{y}.csv", f"{ACTIONS}&from_date=01-01-{y}&to_date=31-12-{y}&csv=true",
-                        f"corporate-actions/nse-{y}.csv",
+                        # the running year is always fetched: a saved copy stops before "to"
+                        f"corporate-actions/nse-{y}.csv" if y < today.year else None,
                         extra={"from": f"{y}-01-01", "to": min(date(y, 12, 31), today).isoformat()}))
     for n in range(108):  # Apr 2013 .. Mar 2022
         y, m = divmod(2013 * 12 + 3 + n, 12)
@@ -187,6 +188,7 @@ def run(dest, jobs, raw=RAW, pause=2.0, out=print):
                 break
             elif status == 404 and job.day and (job.day.weekday() >= 5 or job.day.isoformat() in holidays):
                 not_found[job.path] = {"url": job.url, "retrieved_utc": when}
+                missing.pop(job.path, None)
                 count["no_file_weekend_or_holiday"] += 1
                 failures = 0
             else:
