@@ -117,7 +117,9 @@ A cancel or modify may name any id; the owner tag decides whether it may act.
   still queued is ahead of its cancel on the same worker, so it cannot stay resting; like any resting order it can
   trade until the cancel is applied, and it is not told. Cancels the engine cannot take yet (queue full, engine
   stopped) are kept and retried. `stop()` retries until 2 seconds pass without progress, then gives up on what is
-  left.
+  left: **those orders stay resting and no one can cancel them** (a new gateway has another owner tag); the count
+  is written to stderr. The cancels `stop()` makes are not reported to the still-connected client, and it may not
+  be told of fills that happen while they are applied.
   Orders of other connections are not touched.
 - With it off, orders left resting by a disconnected client **cannot be cancelled by anyone**; they can still trade.
 - Replies a slow client has not read are queued, up to 16 MiB per connection; past that it is disconnected.
@@ -165,7 +167,9 @@ sequencer uses:
   drops the connection at the first one, so it can never apply part of a command stream. A new node accepts 1
   and 2. The epoch rules and the journal's `[length][payload]` layout are unchanged.
 - A command may be journaled and then refused by the engine. Replay on an identically configured engine
-  refuses it the same way. A refusal for `queue full` or `engine stopping` depends on timing: a replayer must
+  refuses it the same way. **One exception:** `replay()` accepts a `New` with an issued id, which `route()`
+  refuses as `reserved order id`. A sequencer that applies with `route()` must not journal a caller's `New` with an
+  id of 2^63 or more, or a backup will hold an order the primary does not. A refusal for `queue full` or `engine stopping` depends on timing: a replayer must
   stop and retry, not skip. The sequencer must likewise retry such a command on the primary until it is
   accepted before appending the next.
 - `replay()` also moves the engine's owner counter past the command's, and for a `New` with an issued id the

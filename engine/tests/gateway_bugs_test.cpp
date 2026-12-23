@@ -777,6 +777,23 @@ bool disconnect_leaves_others(std::uint16_t port) {
 
 using Scenario = bool (*)(MatchingEngine&, Gateway&, std::uint16_t);
 
+// stop() cancels a connected client's orders too, but has no request of the client's to answer.
+bool stop_answers_no_request(MatchingEngine& engine, Gateway& gateway, std::uint16_t port) {
+    Client a(port);
+    a.write(buys(20'000, "A", "50"));  // more than one batch of cancels
+    if (!wait_resting(engine, 20'000)) {
+        return false;
+    }
+    gateway.stop();
+    for (std::string r = a.report(); !r.empty(); r = a.report()) {
+        if (has(r, "11=")) {  // an empty ClOrdID
+            std::cout << "  " << r << "\n";
+            return false;
+        }
+    }
+    return wait_resting(engine, 0);
+}
+
 std::function<void(MatchingEngine&, std::uint16_t)> scenario(Scenario run) {
     return [run](MatchingEngine& engine, std::uint16_t port) {
         const std::uint16_t own = port + 2000;  // so the case's client cannot reach this one
@@ -821,6 +838,8 @@ std::vector<Case> cases() {
          [](MatchingEngine&) { return true; }, 600},
         {"disconnect_leaves_others", disconnect_leaves_others},
         {"missing_fields", missing_fields},
+        {"disconnect_on_stop_reports", [](std::uint16_t) { return true; }, plain_engine,
+         scenario(stop_answers_no_request), [](MatchingEngine&) { return true; }, 600},
         {"replace_limit", replace_limit},
         {"sigpipe", sigpipe, plain_engine, [](MatchingEngine&, std::uint16_t) {},
          [](MatchingEngine&) { return true; }, 600},

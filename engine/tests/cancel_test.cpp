@@ -671,6 +671,30 @@ bool itch_delete_of_a_filled_order_forgets_it() {
     return true;
 }
 
+// The T for a match the engine made itself can arrive after that fill has been collected.
+bool itch_executed_after_its_fill_was_collected() {
+    auto e = engine();
+    const std::string path = "/tmp/alphacore_cancel_itch_late_t_" + std::to_string(::getpid());
+    itch::ItchReplayer replayer(*e);
+    const auto replay = [&](const std::string& bytes) {
+        std::ofstream(path, std::ios::binary | std::ios::trunc) << bytes;
+        replayer.replay_file(path);
+        std::remove(path.c_str());
+    };
+    Itch cross;
+    cross.add(1, 'B', 100, 10).add(2, 'S', 100, 4);
+    replay(cross.bytes);
+    e->stop();
+    replay("");  // collects the sell's close
+    e->start();
+    Itch then;
+    then.trade(1, 2, 4);
+    replay(then.bytes);
+    e->stop();
+    CHECK(book(*e) == "1:6/4@100 ");
+    return true;
+}
+
 // An id closed and then used again is still the replayer's to act on.
 bool itch_reused_id_can_still_be_deleted() {
     auto e = engine();
@@ -768,6 +792,7 @@ const std::vector<Case> kCases = {
     C(itch_ids_of_closed_orders_are_dropped),
     C(itch_reused_id_can_still_be_deleted),
     C(itch_delete_of_a_filled_order_forgets_it),
+    C(itch_executed_after_its_fill_was_collected),
     C(cancel_is_refused_when_the_queue_cannot_clear),
     C(cancel_is_refused_while_the_engine_stops),
 };

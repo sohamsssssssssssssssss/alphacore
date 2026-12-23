@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <string>
 #include <thread>
+#include <cstdio>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -538,8 +539,6 @@ void Gateway::run() {
     // Orders of closed connections still to be cancelled. They wait here while the engine cannot take a
     // command; queueing behind the order's New, on its symbol's worker, means it cannot come to rest afterwards.
     struct Orphan {
-        int fd;
-        std::uint64_t session;
         std::uint64_t oid;
     };
     std::deque<Orphan> orphans;
@@ -550,7 +549,7 @@ void Gateway::run() {
         std::unordered_set<std::uint64_t> seen;  // an order has one name per replace
         for (const auto& [name, oid] : conn.names) {
             if (order_meta.count(oid) != 0 && seen.insert(oid).second) {
-                orphans.push_back({conn.fd, conn.session, oid});
+                orphans.push_back({oid});
             }
         }
     };
@@ -563,7 +562,8 @@ void Gateway::run() {
                 if (!engine_.cancel(next.oid, meta->second.symbol_id, source)) {
                     return false;
                 }
-                requests[next.oid].push_back({next.fd, next.session, "", "", meta->second.side, false});
+                // Session 0 is no connection's: the client asked for nothing, so nothing is answered.
+                requests[next.oid].push_back({-1, 0, "", "", meta->second.side, false});
             }
             orphans.pop_front();
         }
@@ -702,6 +702,11 @@ void Gateway::run() {
         if (!taken) {
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
+    }
+
+    if (!orphans.empty()) {
+        std::fprintf(stderr, "gateway: stopped with %zu orders not cancelled; no one can cancel them now\n",
+                     orphans.size());
     }
 
     for (auto& kv : conns) {
