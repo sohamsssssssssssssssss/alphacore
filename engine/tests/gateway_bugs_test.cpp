@@ -90,7 +90,15 @@ struct Client {
         return frame({"8=FIX.4.4", "35=D", "11=" + id, std::string("54=") + side, "38=" + qty, "44=" + px,
                       "55=TEST", "10=000"});
     }
-    void write(const std::string& m) { (void)::send(fd, m.data(), m.size(), MSG_NOSIGNAL); }
+    void write(const std::string& m) {
+        for (std::size_t off = 0; off < m.size();) {
+            const ssize_t n = ::send(fd, m.data() + off, m.size() - off, MSG_NOSIGNAL);
+            if (n <= 0) {
+                return;
+            }
+            off += static_cast<std::size_t>(n);
+        }
+    }
     void cancel(const std::string& id, const std::string& orig, const char* side = "1",
                 const std::string& symbol = "TEST") {
         write(cancel_msg(id, orig, side, symbol));
@@ -230,11 +238,82 @@ bool reject_price(std::uint16_t port) {
     return expect(c.report(), {"11=BUY", "39=2"}) && expect(c.report(), {"11=SELL", "39=2"});
 }
 
-// The gateway's first order id is 1, which the test server has already put in the book.
-bool reject_duplicate(std::uint16_t port) {
+// The test server has a caller's buy of 1 at 50 under id 1. A gateway order gets an id no caller can hold, so
+// it is not refused as a duplicate, and a fill of the caller's order is not reported to the client as its own.
+bool caller_id_is_not_the_gateways(std::uint16_t port) {
     Client c(port);
-    c.order("DUP", "1", "10");
-    return expect(c.report(), {"11=DUP", "54=1", "58=duplicate order id", "39=8"});
+    c.order("MINE", "1", "10");
+    c.cancel("C", "MINE");
+    if (!expect(c.report(), {"11=C", "41=MINE", "14=0", "39=4"})) {
+        return false;
+    }
+    c.order("TAKE", "2", "1", "50");  // fills the caller's order
+    return expect(c.report(), {"11=TAKE", "31=50", "39=2"}) && c.report(500).empty();
+}
+
+// A D, F or G short of a price, quantity, symbol or usable side is answered, not dropped.
+bool missing_fields(std::uint16_t port) {
+    Client c(port);
+    auto send = [&](std::vector<std::string> fields) {
+        fields.push_back("10=000");
+        c.write(Client::frame(fields));
+        return c.report();
+    };
+    const std::string d = "35=D", side = "54=1", qty = "38=10", px = "44=100", sym = "55=TEST";
+    if (!expect(send({d, "11=A", side, qty, sym}), {"11=A", "54=1", "58=missing price", "39=8"}) ||
+        !expect(send({d, "11=A", side, px, sym}), {"11=A", "58=missing quantity", "39=8"}) ||
+        !expect(send({d, "11=A", side, qty, px}), {"11=A", "58=missing symbol", "39=8"}) ||
+        !expect(send({d, "11=A", side, qty, px, "55="}), {"11=A", "58=missing symbol", "39=8"})) {
+        return false;
+    }
+    for (const std::vector<std::string>& fields : {std::vector<std::string>{d, "11=A", qty, px, sym},
+                                                  std::vector<std::string>{d, "11=A", "54=7", qty, px, sym}}) {
+        const std::string r = send(fields);
+        if (!expect(r, {"11=A", "58=missing or invalid side", "39=8"}) || r.find("\x01" "54=") != std::string::npos) {
+            return false;  // there is no side to echo
+        }
+    }
+    c.order("A", "1", "10");  // none of the rejects took the ClOrdID
+    if (!expect(send({"35=F", "11=C", "41=A", side}), {"35=9", "11=C", "434=1", "58=missing symbol", "39=0"}) ||
+        !expect(send({"35=F", "11=C", "41=A", "54=7", sym}), {"35=9", "58=missing or invalid side", "39=0"}) ||
+        !expect(send({"35=G", "11=C", "41=A", side, qty, sym}), {"35=9", "434=2", "58=missing price", "39=0"})) {
+        return false;
+    }
+    c.cancel("C", "A");
+    return expect(c.report(), {"11=C", "41=A", "39=4"});
+}
+
+// An order takes 1,000 replaces, sent here without waiting for replies, then refuses more. Every ClOrdID it has
+// taken stays in use until it closes, and it can still be cancelled.
+bool replace_limit(std::uint16_t port) {
+    Client c(port);
+    c.order("R0", "1", "10", "50");
+    std::string burst;
+    for (int i = 1; i <= 1001; ++i) {
+        burst += Client::replace_msg("R" + std::to_string(i), "R" + std::to_string(i - 1), "10", i % 2 ? "51" : "50");
+    }
+    c.write(burst);
+    int replaced = 0, refused = 0;
+    for (int i = 1; i <= 1001; ++i) {
+        const std::string r = c.report();
+        replaced += has(r, "39=5");
+        refused += has(r, "35=9") && has(r, "11=R1001") && has(r, "58=too many replaces");
+    }
+    if (replaced != 1000 || refused != 1) {
+        std::cout << "  replaced " << replaced << ", refused " << refused << "\n";
+        return false;
+    }
+    c.order("R0", "1", "1", "40");
+    if (!expect(c.report(), {"11=R0", "58=duplicate ClOrdID", "39=8"})) {
+        return false;
+    }
+    c.cancel("C", "R0");  // an early name still names the order
+    if (!expect(c.report(), {"11=C", "41=R0", "39=4"})) {
+        return false;
+    }
+    c.order("R0", "1", "1", "40");  // closed: its names are free, and the count starts again
+    c.replace("R1", "R0", "1", "41");
+    return expect(c.report(), {"11=R1", "41=R0", "39=5"});
 }
 
 bool reject_book_limit(std::uint16_t port) {
@@ -286,7 +365,7 @@ bool after_restart(std::uint16_t port) {
 }
 
 void restart_same_object(MatchingEngine& engine, std::uint16_t port) {
-    Gateway gateway(engine, port, 1);
+    Gateway gateway(engine, port, 1, false);  // the resting order must outlive its client
     if (!leave_resting_order(gateway, port)) {
         std::exit(1);
     }
@@ -556,6 +635,179 @@ bool gw_slow_reader(std::uint16_t port) {
     return false;
 }
 
+// --- Cancel on disconnect. These drive the engine and the gateway themselves. ---
+
+std::size_t resting(const MatchingEngine& e) {
+    std::size_t n = 0;
+    for (const BookSnapshot& b : e.snapshot_all()) {
+        for (const BookSideSnapshot* side : {&b.bids, &b.asks}) {
+            for (const auto& level : side->levels) {
+                n += level.orders.size();
+            }
+        }
+    }
+    return n;
+}
+
+bool wait_resting(const MatchingEngine& e, std::size_t want) {
+    const auto deadline = Clock::now() + std::chrono::seconds(300);
+    while (resting(e) != want) {
+        if (Clock::now() > deadline) {
+            std::cout << "  " << resting(e) << " orders resting, want " << want << "\n";
+            return false;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));  // a snapshot holds the book lock
+    }
+    return true;
+}
+
+std::string buys(int n, const char* prefix, const char* px) {
+    std::string m;
+    for (int i = 0; i < n; ++i) {
+        m += Client::new_msg(prefix + std::to_string(i), "1", "1", px);
+    }
+    return m;
+}
+
+// Returns once the gateway has read everything sent on c so far: the last message is refused without the engine.
+bool gateway_has_read(Client& c) {
+    c.write(Client::frame({"35=D", "11=PROBE", "10=000"}));
+    const auto start = Clock::now();
+    for (;;) {
+        const std::string r = c.report(300'000);  // tens of thousands of orders can be ahead of it under ASan
+        if (r.empty() || has(r, "11=PROBE")) {
+            std::cout << "  probe waited "
+                      << std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count() << " ms\n";
+        }
+        if (r.empty()) {
+            return false;
+        }
+        if (has(r, "11=PROBE")) {
+            return true;
+        }
+    }
+}
+
+// A worker's whole order pool rests under one client; its disconnect gives every slot back.
+bool frees_slots(MatchingEngine& engine, Gateway&, std::uint16_t port) {
+    Client b(port);
+    {
+        Client a(port);
+        a.write(buys(100'000, "A", "50"));
+        if (!wait_resting(engine, 100'000)) {
+            return false;
+        }
+        b.order("FULL", "1", "1", "40");
+        if (!expect(b.report(), {"11=FULL", "58=order pool full"})) {
+            return false;
+        }
+    }
+    if (!wait_resting(engine, 0)) {
+        return false;
+    }
+    b.write(buys(100'000, "B", "40"));
+    return wait_resting(engine, 100'000) && engine.reject_count(RejectReason::OrderPoolFull) == 1;
+}
+
+// New orders still queued when their client goes, with the queue full, so no cancel fits until the worker runs.
+bool queued_new(MatchingEngine& engine, Gateway&, std::uint16_t port) {
+    engine.stop();  // the queue only fills from here
+    Client b(port);
+    b.order("KEEP", "1", "1", "60");
+    if (!gateway_has_read(b)) {
+        return false;
+    }
+    {
+        Client a(port);
+        a.write(buys(70'000, "A", "50"));  // more than the queue holds
+        if (!gateway_has_read(a) || engine.reject_count(RejectReason::QueueFull) == 0) {
+            std::cout << "  no probe reply, or the queue never filled: " << engine.reject_count(RejectReason::QueueFull)
+                      << " queue-full rejects\n";
+            return false;
+        }
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));  // the gateway sees the close
+    engine.start();
+    std::this_thread::sleep_for(std::chrono::seconds(2));
+    if (!wait_resting(engine, 1)) {
+        return false;
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    const auto books = engine.snapshot_all();
+    const bool only_keep = resting(engine) == 1 && books.size() == 1 && books[0].bids.levels.at(0).price == 60;
+    if (!only_keep) {
+        std::cout << "  " << resting(engine) << " orders resting in " << books.size() << " books\n";
+    }
+    return only_keep;
+}
+
+// stop() closes the connections, so it cancels their orders too.
+bool stop_cancels(MatchingEngine& engine, Gateway& gateway, std::uint16_t port) {
+    Client a(port);
+    a.write(buys(100'000, "A", "50"));
+    if (!wait_resting(engine, 100'000)) {
+        return false;
+    }
+    gateway.stop();
+    return wait_resting(engine, 0);
+}
+
+// Only the client that left loses its orders, the filled part aside, and whoever gets its descriptor hears nothing.
+bool disconnect_leaves_others(std::uint16_t port) {
+    Client b(port);
+    {
+        Client a(port);
+        a.order("A1", "1", "10", "50");
+        a.order("A2", "1", "10", "51");
+        a.order("AS", "2", "1", "51");  // part of A2 trades
+        b.order("B1", "1", "5", "49");
+        if (!expect(a.report(), {"11=A2", "39=1"}) || !expect(a.report(), {"11=AS", "39=2"}) || !gateway_has_read(b)) {
+            return false;
+        }
+        ::shutdown(a.fd, SHUT_WR);
+        if (!a.report().empty()) {  // returns at EOF: the gateway has queued the cancels and closed its side
+            return false;
+        }
+    }
+    Client c(port);
+    c.order("C", "2", "100", "49");
+    return expect(c.report(), {"11=C", "32=5", "39=1"}) && expect(b.report(), {"11=B1", "39=2"}) &&
+           c.report(500).empty();
+}
+
+using Scenario = bool (*)(MatchingEngine&, Gateway&, std::uint16_t);
+
+// stop() cancels a connected client's orders too, but has no request of the client's to answer.
+bool stop_answers_no_request(MatchingEngine& engine, Gateway& gateway, std::uint16_t port) {
+    Client a(port);
+    a.write(buys(20'000, "A", "50"));  // more than one batch of cancels
+    if (!wait_resting(engine, 20'000)) {
+        return false;
+    }
+    gateway.stop();
+    for (std::string r = a.report(); !r.empty(); r = a.report()) {
+        if (has(r, "11=")) {  // an empty ClOrdID
+            std::cout << "  " << r << "\n";
+            return false;
+        }
+    }
+    return wait_resting(engine, 0);
+}
+
+std::function<void(MatchingEngine&, std::uint16_t)> scenario(Scenario run) {
+    return [run](MatchingEngine& engine, std::uint16_t port) {
+        const std::uint16_t own = port + 2000;  // so the case's client cannot reach this one
+        bool ok = false;
+        {
+            Gateway gateway(engine, own, 1);
+            gateway.start();
+            ok = run(engine, gateway, own);
+        }
+        engine.stop();
+        std::exit(ok ? 0 : 1);
+    };
+}
+
 struct Case {
     std::string name;
     std::function<bool(std::uint16_t)> run;
@@ -564,6 +816,7 @@ struct Case {
     std::function<bool(MatchingEngine&)> verify = [](MatchingEngine&) { return true; };  // in the server, at the end
     unsigned timeout_s = 60;
     std::int64_t units = 1;  // Gateway units_per_currency
+    bool cancel_on_disconnect = true;
 };
 
 std::vector<Case> cases() {
@@ -572,14 +825,28 @@ std::vector<Case> cases() {
         {"max_u32_qty", max_u32_qty},
         {"fd_reuse", fd_reuse},
         {"reject_price", reject_price},
-        {"reject_duplicate", reject_duplicate, plain_engine,
-         [](MatchingEngine& e, std::uint16_t) { e.route(Order(1, 50, 1, Side::BID, 999)); }},
+        {"caller_id_is_not_the_gateways", caller_id_is_not_the_gateways, plain_engine,
+         [](MatchingEngine& e, std::uint16_t) {
+             const auto symbol = static_cast<std::uint32_t>(std::hash<std::string>{}("TEST"));
+             e.route(Order(1, 50, 1, Side::BID, symbol));
+         }},
+        {"disconnect_frees_slots", [](std::uint16_t) { return true; }, plain_engine, scenario(frees_slots),
+         [](MatchingEngine&) { return true; }, 600},
+        {"disconnect_with_news_queued", [](std::uint16_t) { return true; }, plain_engine, scenario(queued_new),
+         [](MatchingEngine&) { return true; }, 600},
+        {"disconnect_on_stop", [](std::uint16_t) { return true; }, plain_engine, scenario(stop_cancels),
+         [](MatchingEngine&) { return true; }, 600},
+        {"disconnect_leaves_others", disconnect_leaves_others},
+        {"missing_fields", missing_fields},
+        {"disconnect_on_stop_reports", [](std::uint16_t) { return true; }, plain_engine,
+         scenario(stop_answers_no_request), [](MatchingEngine&) { return true; }, 600},
+        {"replace_limit", replace_limit},
         {"sigpipe", sigpipe, plain_engine, [](MatchingEngine&, std::uint16_t) {},
          [](MatchingEngine&) { return true; }, 600},
         {"restart_new_object", after_restart, plain_engine,
          [](MatchingEngine& e, std::uint16_t port) {
              const std::uint16_t own = port + 1000;  // so the case's client cannot reach this one
-             Gateway first(e, own, 1);
+             Gateway first(e, own, 1, false);
              if (!leave_resting_order(first, own)) {
                  std::exit(1);
              }
@@ -598,6 +865,7 @@ std::vector<Case> cases() {
         {"reject_book_limit", reject_book_limit,
          [] { return std::make_unique<MatchingEngine>(1, 1, 1000, 1, 0, 1); }},
     };
+    all[2].cancel_on_disconnect = false;  // fd_reuse: A's order must still be there for B to fill
     for (const auto& [name, run] : std::vector<std::pair<std::string, bool (*)(std::uint16_t)>>{
              {"cancel", gw_cancel},
              {"cancel_after_partial_fill", gw_cancel_after_partial_fill},
@@ -661,7 +929,7 @@ bool run_case(const Case& test, std::uint16_t port) {
             auto engine = test.make();
             engine->start();
             test.seed(*engine, port);
-            Gateway gateway(*engine, port, test.units);
+            Gateway gateway(*engine, port, test.units, test.cancel_on_disconnect);
             gateway.start();
             char byte;
             (void)!::read(stop_pipe[0], &byte, 1);  // EOF when the parent is done

@@ -18,6 +18,8 @@ namespace {
 
 constexpr std::uint32_t kSymbols = 6;
 constexpr std::size_t kWorkers = 2;  // several books on each worker
+// next_id + this names an order no run adds: a run would need 2^62 commands to reach it.
+constexpr std::uint64_t kNeverSeen = 1ull << 62;
 
 // A seeded command stream. An id is only ever used for one symbol, so reports map back to it.
 std::vector<Order> commands(std::uint64_t seed, std::size_t n) {
@@ -42,7 +44,7 @@ std::vector<Order> commands(std::uint64_t seed, std::size_t n) {
             // Mostly recent orders, so that many requests find one resting.
             const std::size_t back = std::min<std::size_t>(adds[s].size(), pick(0, 9) == 0 ? adds[s].size() : 12);
             const Order& target = adds[s][adds[s].size() - 1 - pick(0, back - 1)];
-            c.order_id = pick(0, 49) == 0 ? next_id + 1000 : target.order_id;  // sometimes never seen
+            c.order_id = pick(0, 49) == 0 ? next_id + kNeverSeen : target.order_id;  // sometimes never seen
             c.source = pick(0, 9) == 0 ? static_cast<std::uint32_t>(pick(0, 2)) : target.source;  // sometimes wrong
             if (kind < 65) {
                 c.command = CommandType::Cancel;

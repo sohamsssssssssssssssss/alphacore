@@ -36,6 +36,7 @@ struct Order {
     std::uint32_t filled{0};  // cumulative fills of a resting order; qty is what is still open
     CommandType command{CommandType::New};
     bool quiet{false};  // no reports for this command (feed replay)
+    bool tracked{false};  // its source is told when it leaves the engine: MatchingEngine::take_closed
 
     Order* prev;
     Order* next;

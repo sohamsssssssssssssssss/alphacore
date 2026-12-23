@@ -397,8 +397,40 @@ bool replayed_journal_gives_the_same_book() {
     }
     CHECK(same(events(*backup), events(*primary)));
     CHECK(!book(*primary).empty() && book(*backup) == book(*primary));
-    CHECK(backup->new_order_id() > 4 && backup->new_source() > 1);  // a promoted backup reissues neither
+    CHECK(backup->new_source() > 1);  // a promoted backup does not reissue an owner tag
     std::remove(path.c_str());
+    return true;
+}
+
+// Ids from new_order_id() are the engine's: a caller cannot put an order under one, so cannot collide with it.
+bool issued_ids_are_refused_from_callers() {
+    auto e = engine();
+    const std::uint64_t id = e->new_order_id();
+    CHECK(id >= MatchingEngine::kIssuedIdBase);
+    for (const std::uint64_t taken : {id, id + 1, MatchingEngine::kIssuedIdBase, ~std::uint64_t{0}}) {
+        RejectReason why{};
+        Order o(taken, 100, 5, Side::BID, 1);
+        CHECK(!e->route(o, &why) && why == RejectReason::ReservedOrderId);
+    }
+    CHECK(add(*e, MatchingEngine::kIssuedIdBase - 1, Side::BID, 100, 5));  // the last id a caller may choose
+    events(*e);                                                          // drains the queue
+    CHECK(book(*e) == std::to_string(MatchingEngine::kIssuedIdBase - 1) + ":5/0@100 ");
+    return true;
+}
+
+// A journaled command may carry an issued id; the backup takes it and does not issue it again.
+bool replay_takes_issued_ids() {
+    auto primary = engine();
+    auto backup = engine();
+    primary->new_order_id();
+    Order o(primary->new_order_id(), 100, 5, Side::BID, 1);
+    CHECK(backup->replay(o));
+    CHECK(backup->new_order_id() > o.order_id);
+    Order far = o;  // only a New moves the counter: a cancel may name anything
+    far.command = CommandType::Cancel;
+    far.order_id = ~std::uint64_t{0} - 1;
+    CHECK(backup->replay(far));
+    CHECK(backup->new_order_id() < far.order_id && backup->new_order_id() >= MatchingEngine::kIssuedIdBase);
     return true;
 }
 
@@ -586,6 +618,95 @@ bool itch_modify_after_an_execution_sets_the_open_quantity() {
     return true;
 }
 
+// Ids of filled and deleted orders are not held for ever; live ones and recent closes are.
+bool itch_ids_of_closed_orders_are_dropped() {
+    auto e = engine();
+    Itch feed;
+    feed.add(1, 'B', 50, 10);  // stays live throughout
+    for (std::uint64_t i = 0; i < 100'000; ++i) {
+        feed.add(10 + 3 * i, 'B', 100, 1).add(11 + 3 * i, 'S', 100, 1);  // both filled
+        feed.add(12 + 3 * i, 'B', 40, 1).del(12 + 3 * i);                // deleted
+    }
+    const std::string path = "/tmp/alphacore_cancel_itch_bound_" + std::to_string(::getpid());
+    std::ofstream(path, std::ios::binary) << feed.bytes;
+    itch::ItchReplayer replayer(*e);
+    CHECK(replayer.replay_file(path));
+    e->stop();
+    std::ofstream(path, std::ios::binary | std::ios::trunc);  // empty: only collects what has closed since
+    replayer.replay_file(path);
+    std::remove(path.c_str());
+    CHECK(replayer.tracked() <= 1 + 65'536);
+    e->start();
+    Itch after;
+    after.del(1);
+    std::ofstream(path, std::ios::binary) << after.bytes;
+    CHECK(replayer.replay_file(path));  // the live order was not forgotten
+    std::remove(path.c_str());
+    e->stop();
+    CHECK(book(*e).empty());
+    return true;
+}
+
+// A deleted id counts as not added, also when its fill had already been collected.
+bool itch_delete_of_a_filled_order_forgets_it() {
+    auto e = engine();
+    const std::string path = "/tmp/alphacore_cancel_itch_filled_del_" + std::to_string(::getpid());
+    itch::ItchReplayer replayer(*e);
+    const auto replay = [&](const std::string& bytes) {
+        std::ofstream(path, std::ios::binary | std::ios::trunc) << bytes;
+        replayer.replay_file(path);
+        std::remove(path.c_str());
+    };
+    Itch cross;
+    cross.add(1, 'B', 100, 10).add(2, 'S', 100, 10);
+    replay(cross.bytes);
+    e->stop();
+    replay("");  // collects the two closes
+    e->start();
+    Itch then;
+    then.del(1).add(3, 'S', 105, 10).trade(1, 3, 4);  // one side is added: 4 of order 3 executed
+    replay(then.bytes);
+    e->stop();
+    CHECK(book(*e) == "3:6/4@105 ");
+    return true;
+}
+
+// The T for a match the engine made itself can arrive after that fill has been collected.
+bool itch_executed_after_its_fill_was_collected() {
+    auto e = engine();
+    const std::string path = "/tmp/alphacore_cancel_itch_late_t_" + std::to_string(::getpid());
+    itch::ItchReplayer replayer(*e);
+    const auto replay = [&](const std::string& bytes) {
+        std::ofstream(path, std::ios::binary | std::ios::trunc) << bytes;
+        replayer.replay_file(path);
+        std::remove(path.c_str());
+    };
+    Itch cross;
+    cross.add(1, 'B', 100, 10).add(2, 'S', 100, 4);
+    replay(cross.bytes);
+    e->stop();
+    replay("");  // collects the sell's close
+    e->start();
+    Itch then;
+    then.trade(1, 2, 4);
+    replay(then.bytes);
+    e->stop();
+    CHECK(book(*e) == "1:6/4@100 ");
+    return true;
+}
+
+// An id closed and then used again is still the replayer's to act on.
+bool itch_reused_id_can_still_be_deleted() {
+    auto e = engine();
+    Itch feed;
+    for (int i = 0; i < 1000; ++i) feed.add(1, 'B', 100, 10).del(1);
+    feed.add(1, 'B', 101, 10).modify(1, 6, 101);
+    CHECK(feed.replay(*e));
+    events(*e);
+    CHECK(book(*e) == "1:6/0@101 ");
+    return true;
+}
+
 std::size_t drain_reports(MatchingEngine& e) {
     std::size_t reports = 0;
     Event event;
@@ -659,6 +780,8 @@ const std::vector<Case> kCases = {
     C(codec_round_trips_and_refuses_junk),
     C(replayed_journal_gives_the_same_book),
     C(command_frames_are_version_2),
+    C(issued_ids_are_refused_from_callers),
+    C(replay_takes_issued_ids),
     C(live_replication_gives_the_same_book),
     C(itch_replace_delete_and_executed_change_the_book),
     C(itch_executed_between_two_added_orders_is_not_applied_twice),
@@ -666,6 +789,10 @@ const std::vector<Case> kCases = {
     C(itch_duplicate_add_does_not_hide_the_first_order),
     C(a_book_emptied_by_cancel_is_reusable),
     C(itch_modify_after_an_execution_sets_the_open_quantity),
+    C(itch_ids_of_closed_orders_are_dropped),
+    C(itch_reused_id_can_still_be_deleted),
+    C(itch_delete_of_a_filled_order_forgets_it),
+    C(itch_executed_after_its_fill_was_collected),
     C(cancel_is_refused_when_the_queue_cannot_clear),
     C(cancel_is_refused_while_the_engine_stops),
 };

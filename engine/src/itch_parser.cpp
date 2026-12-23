@@ -100,12 +100,19 @@ public:
         const Side side = (msg.side == 'S') ? Side::ASK : Side::BID;
         Order order(msg.order_id, msg.price, msg.qty, side, msg.symbol_id);
         order.source = replayer_.source_;
+        order.tracked = true;
         if (send(order)) {
-            const auto [first, last] = replayer_.symbols_.equal_range(msg.order_id);
-            if (std::none_of(first, last, [&](const auto& e) { return e.second == msg.symbol_id; })) {
-                replayer_.symbols_.emplace(msg.order_id, msg.symbol_id);
+            const auto [first, last] = replayer_.live_.equal_range(msg.order_id);
+            const auto it =
+                std::find_if(first, last, [&](const auto& e) { return e.second.symbol_id == msg.symbol_id; });
+            if (it == last) {
+                replayer_.live_.emplace(msg.order_id, Live{msg.symbol_id, 1, false});
+            } else {
+                ++it->second.orders;
+                it->second.deleted = false;
             }
         }
+        replayer_.collect_closed();
         ++count_;
     }
 
@@ -117,16 +124,20 @@ public:
     }
 
     void on_delete(const DeleteMessage& msg) override {
-        if (request(msg.order_id, CommandType::Cancel, 0, 0)) {
-            replayer_.symbols_.erase(msg.order_id);  // kept if the delete was refused, so it can be retried
+        if (request(msg.order_id, CommandType::Cancel, 0, 0)) {  // else kept as it was, to be retried
+            const auto [first, last] = replayer_.live_.equal_range(msg.order_id);
+            for (auto it = first; it != last; ++it) {
+                it->second.deleted = true;
+            }
+            replayer_.recent_.erase(msg.order_id);  // closed before this D was seen
         }
         ++count_;
     }
 
     // With both sides added here the engine has already matched them; only a one-sided execution is news.
     void on_trade(const TradeMessage& msg) override {
-        const bool buy = replayer_.symbols_.count(msg.buy_order_id) != 0;
-        const bool sell = replayer_.symbols_.count(msg.sell_order_id) != 0;
+        const bool buy = added(msg.buy_order_id);
+        const bool sell = added(msg.sell_order_id);
         if (buy != sell) {
             request(buy ? msg.buy_order_id : msg.sell_order_id, CommandType::Execute, 0, msg.qty);
         }
@@ -145,15 +156,22 @@ private:
         return false;
     }
 
+    // Added here, and not deleted since.
+    bool added(std::uint64_t order_id) const {
+        const auto [first, last] = replayer_.live_.equal_range(order_id);
+        return replayer_.recent_.count(order_id) != 0 ||
+               std::any_of(first, last, [](const auto& e) { return !e.second.deleted; });
+    }
+
     // Nothing is sent for an id this replayer did not add. False if the engine refused to queue it.
     bool request(std::uint64_t order_id, CommandType type, std::int64_t price, std::uint32_t qty) {
-        const auto [first, last] = replayer_.symbols_.equal_range(order_id);
+        const auto [first, last] = replayer_.live_.equal_range(order_id);
         bool sent = true;
         for (auto it = first; it != last; ++it) {
             Order order;
             order.command = type;
             order.order_id = order_id;
-            order.symbol_id = it->second;
+            order.symbol_id = it->second.symbol_id;
             order.price = price;
             order.qty = qty;
             order.source = replayer_.source_;
@@ -168,7 +186,35 @@ private:
     std::size_t rejected_{0};
 };
 
-ItchReplayer::ItchReplayer(MatchingEngine& engine) : engine_(engine), source_(engine.new_source()) {}
+ItchReplayer::ItchReplayer(MatchingEngine& engine) : engine_(engine), source_(engine.new_source()) {
+    engine_.track_closes(source_);
+}
+
+ItchReplayer::~ItchReplayer() {
+    engine_.forget_closes(source_);
+}
+
+void ItchReplayer::collect_closed() {
+    for (const auto& [order_id, symbol_id] : engine_.take_closed(source_)) {
+        const auto [first, last] = live_.equal_range(order_id);
+        const auto it =
+            std::find_if(first, last, [&, symbol = symbol_id](const auto& e) { return e.second.symbol_id == symbol; });
+        if (it == last || --it->second.orders > 0) {
+            continue;
+        }
+        if (!it->second.deleted) {
+            recent_.insert(order_id);
+            recent_order_.push_back(order_id);
+            if (recent_order_.size() > kRecentClosed) {
+                if (const auto old = recent_.find(recent_order_.front()); old != recent_.end()) {  // a D drops ids
+                    recent_.erase(old);
+                }
+                recent_order_.pop_front();
+            }
+        }
+        live_.erase(it);
+    }
+}
 
 bool ItchReplayer::replay_file(const std::string& path, std::size_t chunk_size) {
     return replay_file_count(path, chunk_size) > 0;
@@ -214,6 +260,7 @@ std::size_t ItchReplayer::replay_file_count(const std::string& path, std::size_t
         }
     }
 
+    collect_closed();
     if (carry != 0) {
         return 0;
     }

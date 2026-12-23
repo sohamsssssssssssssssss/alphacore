@@ -10,6 +10,7 @@
 #include <thread>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <variant>
 #include <vector>
 
@@ -38,6 +39,7 @@ enum class RejectReason : std::uint8_t {
     EngineStopping,
     UnknownOrder,
     NotOwner,
+    ReservedOrderId,
     Count,
 };
 
@@ -46,7 +48,8 @@ inline const char* to_string(RejectReason reason) {
                                              "duplicate order id", "book limit",     "order pool full",
                                              "safety check",       "queue full",
                                              "engine stopping",    "unknown or closed order",
-                                             "not the owner"};
+                                             "not the owner",
+                                             "reserved order id"};
     return kNames[static_cast<std::size_t>(reason)];
 }
 
@@ -119,6 +122,45 @@ private:
     std::deque<Reject> queued_;
 };
 
+// Tells a source that one of its tracked New orders has left the engine: filled, cancelled or rejected.
+// Every such order is reported exactly once. The mutex is only taken for tracked orders.
+class CloseLog {
+public:
+    using Closed = std::vector<std::pair<std::uint64_t, std::uint32_t>>;  // order id, symbol id
+
+    void open(std::uint32_t source) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        closed_[source];
+    }
+    void forget(std::uint32_t source) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        closed_.erase(source);
+    }
+    void add(const Order& order) {
+        if (!order.tracked) {
+            return;
+        }
+        std::lock_guard<std::mutex> lock(mutex_);
+        const auto it = closed_.find(order.source);
+        if (it != closed_.end()) {
+            it->second.emplace_back(order.order_id, order.symbol_id);
+        }
+    }
+    Closed take(std::uint32_t source) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        Closed out;
+        const auto it = closed_.find(source);
+        if (it != closed_.end()) {
+            out.swap(it->second);
+        }
+        return out;
+    }
+
+private:
+    std::mutex mutex_;
+    std::unordered_map<std::uint32_t, Closed> closed_;
+};
+
 // Events a stopping worker could not fit in the output queue; pop_event() returns them after the queued ones.
 // While any are left after a restart, workers wait instead of queueing newer trades ahead of them.
 struct TradeOverflow {
@@ -154,6 +196,7 @@ public:
                  MpscQueue<Event, (1u << 20)>* out,
                  RejectLog* rejects,
                  TradeOverflow* overflow,
+                 CloseLog* closes,
                  std::int64_t price_band_center = 0,
                  std::int64_t price_band_half_width = 0,
                  std::size_t max_books = 16384);
@@ -225,6 +268,7 @@ private:
     MpscQueue<Event, (1u << 20)>* out_;
     RejectLog* rejects_;
     TradeOverflow* overflow_;
+    CloseLog* closes_;
     bool spilling_{false};  // set while overflowed trades are ahead of this worker's next one
 
 #ifdef ALPHACORE_FAULT_INJECT
@@ -276,9 +320,17 @@ public:
     std::uint64_t rejects_dropped() const { return rejects_.dropped(); }
     // A tag for Order::source, so that a submitter can pick its own rejects out of pop_reject().
     std::uint32_t new_source() { return next_source_.fetch_add(1, std::memory_order_relaxed); }
-    // Unique for this engine's lifetime, so ids survive a gateway restart. Callers who choose their own ids
-    // share the same space and can collide with these; the later order is rejected as a duplicate.
+    // Unique for this engine's lifetime, so ids survive a gateway restart. Issued ids start at kIssuedIdBase,
+    // and route() refuses a New with an id from there up, so a caller's own ids cannot collide with them.
+    // Only the gateway and replay() add orders under issued ids.
+    static constexpr std::uint64_t kIssuedIdBase = 1ull << 63;
     std::uint64_t new_order_id() { return next_order_id_.fetch_add(1, std::memory_order_relaxed); }
+
+    // For a source that must forget closed orders: call track_closes(), set Order::tracked on its New orders,
+    // and take_closed() regularly (the list grows until taken). forget_closes() before the source goes away.
+    void track_closes(std::uint32_t source) { closes_.open(source); }
+    void forget_closes(std::uint32_t source) { closes_.forget(source); }
+    CloseLog::Closed take_closed(std::uint32_t source) { return closes_.take(source); }
 
     // Cancel / modify, on the same worker queue as adds. owner is Order::source of the resting order; see
     // CANCEL_MODIFY_SPEC.md. The answer arrives as a Report. False: refused before queueing.
@@ -297,6 +349,9 @@ public:
     std::vector<BookSnapshot> snapshot_all() const;
 
 private:
+    friend class Gateway;
+    // route() without the reserved-id check.
+    bool admit(const Order& order, RejectReason* why);
     std::size_t route_worker(std::uint32_t symbol_id) const;
 
     std::atomic<bool> started_;
@@ -312,7 +367,8 @@ private:
     const std::int64_t max_price_;
     const std::int64_t tick_size_;
     RejectLog rejects_;
+    CloseLog closes_;  // workers_ point at it
     std::atomic<std::uint64_t> reports_dropped_{0};
     std::atomic<std::uint32_t> next_source_{1};
-    std::atomic<std::uint64_t> next_order_id_{1};
+    std::atomic<std::uint64_t> next_order_id_{kIssuedIdBase};
 };

@@ -87,23 +87,44 @@ applies to whatever rests under the id when it is processed, so a submitter who 
 requests still in flight for the old order. Two resting orders with one id are refused per worker, as before.
 The gateway never reuses ids.
 
+**Issued ids.** `new_order_id()` starts at 2^63 (`kIssuedIdBase`) and never repeats. `route()` (and so the
+Python `submit` and the ITCH replayer) refuses a `New` with an id of 2^63 or more as `reserved order id`, so a
+caller's own ids cannot collide with the gateway's. Only the gateway and `replay()` add orders under issued ids.
+A cancel or modify may name any id; the owner tag decides whether it may act.
+
 ## 9. Gateway (FIX)
 
 - `35=D` new, `35=F` cancel (`41` OrigClOrdID, `11`), `35=G` replace (`41`, `11`, `38` new total quantity,
   `44` new price). `55` (symbol) and `54` (side) are required and must match the order.
 - Replies: `39=4` cancelled, `39=5` replaced (`14` filled, `151` open), and `35=9` cancel reject (`434=1`
   cancel, `434=2` replace, `58` reason). `39=` is always the last field.
+- A D, F or G without a usable `54`, a `55`, or (D and G) a `38` or `44` is refused with `58=missing or invalid
+  side`, `missing symbol`, `missing quantity` or `missing price`: `39=8` for D, `35=9` for F and G. The reject of
+  a D with no usable side carries no `54`. A message with no `11` (or F/G with no `41`) is still ignored: there
+  is nothing to name in a reply.
 - A client can only name its own orders: ClOrdIDs are looked up per connection.
 - A new order, or a new `11` on F/G, must not equal a ClOrdID still in use on that connection
   (`duplicate ClOrdID`).
+- An order takes at most **1,000 replaces**, counting those not yet answered; a refused one does not count.
+  Further ones get `35=9`, `434=2`, `58=too many replaces`; cancel is always allowed. No ClOrdID is ever dropped
+  from a live order, so none can be used again while its order is open: the limit, not forgetting, is what
+  bounds the list. To go on replacing, cancel and send a new order (it gets a new issued id).
 - After a `35=G` is sent, later requests may use either its `11` or an earlier one as `41`; fills carry the
   old ClOrdID until the replace is acknowledged.
-- Orders left resting by a disconnected client **cannot be cancelled by anyone**; they can still trade.
+- **Cancel on disconnect** (constructor argument, on by default). When a connection closes for any reason (end of
+  stream, socket error, slow-client drop, `stop()`), its resting orders are cancelled with ordinary `Cancel`
+  commands, so a sequencer sees nothing different from a client's `35=F`; the gateway journals neither. A `New`
+  still queued is ahead of its cancel on the same worker, so it cannot stay resting; like any resting order it can
+  trade until the cancel is applied, and it is not told. Cancels the engine cannot take yet (queue full, engine
+  stopped) are kept and retried. `stop()` retries until 2 seconds pass without progress, then gives up on what is
+  left: **those orders stay resting and no one can cancel them** (a new gateway has another owner tag); the count
+  is written to stderr. The cancels `stop()` makes are not reported to the still-connected client, and it may not
+  be told of fills that happen while they are applied.
+  Orders of other connections are not touched.
+- With it off, orders left resting by a disconnected client **cannot be cancelled by anyone**; they can still trade.
 - Replies a slow client has not read are queued, up to 16 MiB per connection; past that it is disconnected.
-- Gateway order ids come from the engine's counter. A caller who also submits its own ids in that range can
-  collide with them. On the same worker the later order is rejected as a duplicate, and a cancel already sent
-  behind it in the same write acts on the order holding that id, if that one is unowned. On different workers
-  both are accepted, and the other order's fills are credited to the gateway client's.
+- Gateway order ids come from the engine's counter and are **issued ids** (section 8): no caller's order can
+  sit under one, so a client cannot act on, or be told of fills for, an order it did not send.
 - **Price scale.** `units_per_currency` (a power of ten, 1 to 10^9) says how many engine price units make one
   unit of currency. `start()` throws without it. `44=` is in currency and is converted with integer
   arithmetic; a price that is not a whole number of units, or not on the engine's tick, is rejected. `31=` is
@@ -117,6 +138,13 @@ The gateway never reuses ids.
 | `M` | id, new_qty, new_price | Replace (`new_qty` is read as the new open quantity; the format does not say); 0 cancels |
 | `D` | id | Cancel |
 | `T` | buy id, sell id, qty | Execute on the one side this replayer added. **Ignored when both sides were added**, because the engine has already matched them, and when neither was |
+
+**What is remembered.** Ids of orders still in the engine (at most its resting orders plus those queued), and of
+the last 65,536 that closed without a `D`. The engine tells the replayer when one of its orders leaves
+(`Order::tracked`, `take_closed()`); it collects this after each `A` and at the end of a replay. `M` and `D` for a
+closed id are not sent (so no longer count as `unknown or closed order`). A `T` may follow the fill the engine
+made itself, so a recently closed id still counts as added (until a `D` names it). **Limit:** a `T` naming an id that closed more than
+65,536 closes earlier treats it as not added, and would apply the execution to the other side a second time.
 
 `M`, `D` and `T` carry no symbol, so the replayer remembers id -> symbol for the orders it added. The
 replayer's orders and requests carry its own owner tag, so no one else can cancel them; its requests produce
@@ -139,9 +167,12 @@ sequencer uses:
   drops the connection at the first one, so it can never apply part of a command stream. A new node accepts 1
   and 2. The epoch rules and the journal's `[length][payload]` layout are unchanged.
 - A command may be journaled and then refused by the engine. Replay on an identically configured engine
-  refuses it the same way. A refusal for `queue full` or `engine stopping` depends on timing: a replayer must
+  refuses it the same way. **One exception:** `replay()` accepts a `New` with an issued id, which `route()`
+  refuses as `reserved order id`. A sequencer that applies with `route()` must not journal a caller's `New` with an
+  id of 2^63 or more, or a backup will hold an order the primary does not. A refusal for `queue full` or `engine stopping` depends on timing: a replayer must
   stop and retry, not skip. The sequencer must likewise retry such a command on the primary until it is
   accepted before appending the next.
-- `replay()` also moves the engine's id and owner counters past those in the command, so a promoted backup
-  does not issue them again. Create the replayer, and start the gateway, only after the replay: a tag they took
+- `replay()` also moves the engine's owner counter past the command's, and for a `New` with an issued id the
+  id counter, so a promoted backup does not issue them again. It accepts issued ids, which `route()` refuses, so
+  a journal holding gateway orders must be applied with `replay()`. Create the replayer, and start the gateway, only after the replay: a tag they took
   earlier can equal one in the journal.

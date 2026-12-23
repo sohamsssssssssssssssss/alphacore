@@ -7,7 +7,9 @@
 #include <stdexcept>
 #include <string>
 #include <thread>
+#include <cstdio>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #ifdef __linux__
@@ -20,8 +22,10 @@
 #include <unistd.h>
 #endif
 
-Gateway::Gateway(MatchingEngine& engine, std::uint16_t port, std::int64_t units_per_currency)
-    : engine_(engine), port_(port), units_per_currency_(units_per_currency), running_(false), thread_() {}
+Gateway::Gateway(MatchingEngine& engine, std::uint16_t port, std::int64_t units_per_currency,
+                 bool cancel_on_disconnect)
+    : engine_(engine), port_(port), units_per_currency_(units_per_currency),
+      cancel_on_disconnect_(cancel_on_disconnect), running_(false), thread_() {}
 
 Gateway::~Gateway() {
     stop();
@@ -66,6 +70,10 @@ struct ConnState {
     bool want_write{false};
 };
 
+// Replaces one order takes, accepted and waiting together. Each adds a ClOrdID that is held until the order
+// closes, so this bounds them.
+constexpr std::uint32_t kMaxReplaces = 1000;
+
 struct OrderMeta {
     int fd;
     std::uint64_t session;
@@ -75,6 +83,7 @@ struct OrderMeta {
     std::uint32_t leaves_qty;
     std::uint32_t filled;
     std::vector<std::string> names;  // every ClOrdID that refers to this order
+    std::uint32_t replaces{0};  // accepted or waiting for the engine
 };
 
 // A cancel or replace the engine has not answered yet. It answers each order's requests in turn, and can do
@@ -168,15 +177,15 @@ struct Message {
     std::string cl_ord_id;
     std::string orig_cl_ord_id;
     Side side{Side::BID};
+    bool has_side{false};  // 54 was 1 or 2
     std::uint32_t qty{0};
     std::int64_t price{0};
     std::uint32_t symbol_id{0};
-    const char* error{nullptr};  // a quantity or price that cannot be taken
+    const char* error{nullptr};  // a field that is missing or cannot be taken
 };
 
-// False: not a complete D, F or G, ignore it.
+// False: not a D, F or G, or without the ids a reply would name, ignore it.
 bool parse_message(const std::string& text, std::int64_t units, Message& out) {
-    bool has_side = false;
     std::string symbol, qty, price;
     bool has_qty = false;
     bool has_price = false;
@@ -198,7 +207,7 @@ bool parse_message(const std::string& text, std::int64_t units, Message& out) {
         } else if (tag == "54") {
             if (val == "1" || val == "2") {
                 out.side = val == "1" ? Side::BID : Side::ASK;
-                has_side = true;
+                out.has_side = true;
             }
         } else if (tag == "38") {
             qty = val;
@@ -212,11 +221,18 @@ bool parse_message(const std::string& text, std::int64_t units, Message& out) {
     }
 
     const bool priced = out.type == 'D' || out.type == 'G';
-    if (out.type == 0 || out.cl_ord_id.empty() || !has_side || symbol.empty() ||
-        (priced && !(has_qty && has_price)) || (out.type != 'D' && out.orig_cl_ord_id.empty())) {
+    if (out.type == 0 || out.cl_ord_id.empty() || (out.type != 'D' && out.orig_cl_ord_id.empty())) {
         return false;
     }
-    if (priced) {
+    if (!out.has_side) {
+        out.error = "missing or invalid side";
+    } else if (symbol.empty()) {
+        out.error = "missing symbol";
+    } else if (priced && !has_qty) {
+        out.error = "missing quantity";
+    } else if (priced && !has_price) {
+        out.error = "missing price";
+    } else if (priced) {
         if (!parse_int(qty, out.qty)) {
             out.error = "invalid quantity";
         }
@@ -244,10 +260,12 @@ std::string build_exec_report(const std::string& cl_ord_id, Side side, std::uint
     return fix;
 }
 
-std::string build_reject(const std::string& cl_ord_id, Side side, const char* reason) {
+std::string build_reject(const std::string& cl_ord_id, Side side, const char* reason, bool has_side = true) {
     std::string fix = "35=8\x01";
     fix += "11=" + cl_ord_id + "\x01";
-    fix += side_field(side);
+    if (has_side) {
+        fix += side_field(side);
+    }
     fix += std::string("58=") + reason + "\x01";
     fix += "39=8\x01";
     return fix;
@@ -458,6 +476,9 @@ void Gateway::run() {
             send_to(request.fd, request.session, head + filled + "151=0\x01" "39=4\x01");
             close_order(report.order_id);
         } else {
+            if (request.replace && meta != order_meta.end()) {
+                --meta->second.replaces;
+            }
             refuse(report.order_id, request, to_string(report.reason));
         }
     };
@@ -468,7 +489,7 @@ void Gateway::run() {
             error = "duplicate ClOrdID";
         }
         if (error != nullptr) {
-            send_to(conn.fd, conn.session, build_reject(msg.cl_ord_id, msg.side, error));
+            send_to(conn.fd, conn.session, build_reject(msg.cl_ord_id, msg.side, error, msg.has_side));
             return;
         }
         const std::uint64_t oid = engine_.new_order_id();
@@ -478,7 +499,7 @@ void Gateway::run() {
         Order order(oid, msg.price, msg.qty, msg.side, msg.symbol_id);
         order.source = source;
         RejectReason why{};
-        if (!engine_.route(order, &why)) {
+        if (!engine_.admit(order, &why)) {
             send_reject(oid, why);
         }
     };
@@ -487,15 +508,17 @@ void Gateway::run() {
         const Request request{conn.fd,  conn.session, msg.cl_ord_id, msg.orig_cl_ord_id,
                               msg.side, msg.type == 'G'};
         const auto named = conn.names.find(msg.orig_cl_ord_id);
-        const std::uint64_t oid = named == conn.names.end() ? 0 : named->second;  // ids start at 1
+        const std::uint64_t oid = named == conn.names.end() ? 0 : named->second;  // no order has id 0
         const auto meta = order_meta.find(oid);
         const char* error = msg.error;
         if (conn.names.count(msg.cl_ord_id) != 0) {
             error = "duplicate ClOrdID";
         } else if (meta == order_meta.end()) {
             error = to_string(RejectReason::UnknownOrder);
-        } else if (meta->second.side != msg.side || meta->second.symbol_id != msg.symbol_id) {
+        } else if (error == nullptr && (meta->second.side != msg.side || meta->second.symbol_id != msg.symbol_id)) {
             error = "does not match the order";
+        } else if (error == nullptr && request.replace && meta->second.replaces >= kMaxReplaces) {
+            error = "too many replaces";
         }
         if (error == nullptr) {
             RejectReason why{};
@@ -505,6 +528,7 @@ void Gateway::run() {
             if (queued) {
                 conn.names.emplace(msg.cl_ord_id, oid);
                 requests[oid].push_back(request);
+                meta->second.replaces += request.replace ? 1 : 0;
                 return;
             }
             error = to_string(why);
@@ -512,18 +536,60 @@ void Gateway::run() {
         refuse(oid, request, error);
     };
 
-    while (running_.load(std::memory_order_acquire)) {
+    // Orders of closed connections still to be cancelled. They wait here while the engine cannot take a
+    // command; queueing behind the order's New, on its symbol's worker, means it cannot come to rest afterwards.
+    struct Orphan {
+        std::uint64_t oid;
+    };
+    std::deque<Orphan> orphans;
+    auto orphan = [&](const ConnState& conn) {
+        if (!cancel_on_disconnect_) {
+            return;
+        }
+        std::unordered_set<std::uint64_t> seen;  // an order has one name per replace
+        for (const auto& [name, oid] : conn.names) {
+            if (order_meta.count(oid) != 0 && seen.insert(oid).second) {
+                orphans.push_back({oid});
+            }
+        }
+    };
+    // A batch at a time, so that events are read between batches. The reply is handled like any cancel's.
+    auto cancel_orphans = [&] {
+        for (int i = 0; i < 4096 && !orphans.empty(); ++i) {
+            const Orphan& next = orphans.front();
+            const auto meta = order_meta.find(next.oid);
+            if (meta != order_meta.end()) {  // else it has closed meanwhile
+                if (!engine_.cancel(next.oid, meta->second.symbol_id, source)) {
+                    return false;
+                }
+                // Session 0 is no connection's: the client asked for nothing, so nothing is answered.
+                requests[next.oid].push_back({-1, 0, "", "", meta->second.side, false});
+            }
+            orphans.pop_front();
+        }
+        return true;
+    };
+    // True if there was any event.
+    auto drain_events = [&] {
         drain_rejects();
         Event event;
+        bool any = false;
         while (engine_.pop_event(event)) {
+            any = true;
             if (const Trade* trade = std::get_if<Trade>(&event)) {
                 on_trade(*trade);
             } else {
                 on_report(std::get<Report>(event));
             }
         }
+        return any;
+    };
 
-        const int n = epoll_wait(epoll_fd, events.data(), static_cast<int>(events.size()), 20);
+    while (running_.load(std::memory_order_acquire)) {
+        drain_events();
+        const bool more = cancel_orphans() && !orphans.empty();  // else wait, as after a refusal
+
+        const int n = epoll_wait(epoll_fd, events.data(), static_cast<int>(events.size()), more ? 0 : 20);
         if (n < 0) {
             if (errno == EINTR) {
                 continue;
@@ -612,11 +678,35 @@ void Gateway::run() {
             }
 
             if (close_conn) {
+                orphan(cit->second);
                 epoll_ctl(epoll_fd, EPOLL_CTL_DEL, fd, nullptr);
                 ::close(fd);
                 conns.erase(fd);
             }
         }
+    }
+
+    // Stopping closes every connection too. Give up after a while if the engine is not taking commands.
+    for (const auto& kv : conns) {
+        orphan(kv.second);
+    }
+    constexpr auto kPatience = std::chrono::seconds(2);  // without any progress
+    auto deadline = std::chrono::steady_clock::now() + kPatience;
+    while (!orphans.empty() && std::chrono::steady_clock::now() < deadline) {
+        const std::size_t before = orphans.size();
+        const bool read = drain_events();
+        const bool taken = cancel_orphans();
+        if (read || orphans.size() < before) {
+            deadline = std::chrono::steady_clock::now() + kPatience;
+        }
+        if (!taken) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+    }
+
+    if (!orphans.empty()) {
+        std::fprintf(stderr, "gateway: stopped with %zu orders not cancelled; no one can cancel them now\n",
+                     orphans.size());
     }
 
     for (auto& kv : conns) {
