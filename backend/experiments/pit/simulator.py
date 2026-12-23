@@ -82,7 +82,7 @@ def _keeps(market, security, on, through):
 
 def undecided(market, security):
     """Dates whose factor exists only if the name kept trading, which only later sessions show."""
-    return ([c.effective for c in cash_reductions(market, security)]
+    return ([c.effective for c in cash_reductions(market, security)] + list(market.scheme_dates.get(security, ()))
             + [a.ex_date for a in market.actions.get(security, []) if a.if_trading])
 
 
@@ -150,11 +150,21 @@ class Data:
 
     def holder_asof(self, s, day):
         """
-        The as-of date for adjusting a holding of s at day's open. The terminal mark may read later sessions
-        (A6 answer 1, reading). OPEN: no rule covers a holder into an execution on the effective date; that case
-        still reads later sessions, as before.
+        The as-of date for adjusting a holding of s at day's open. Only the terminal mark reads later sessions
+        (A6 answer 1, reading).
         """
-        return self.m.sessions[-1] if day == self.m.terminal or day in undecided(self.m, s) else day
+        return self.m.sessions[-1] if day == self.m.terminal else day
+
+    def effective_on_execution(self, s, day):
+        """
+        Amendment 8: the Problem if s, held into the execution at `day`, has a factor there that only later
+        trades decide, else None. A date that is not a session takes effect on the first one after it.
+        """
+        i = self.index[day]
+        if not any(bisect_left(self.m.sessions, d) == i for d in undecided(self.m, s)):
+            return None
+        return Problem(Reason.EFFECTIVE_ON_EXECUTION, "held into an execution on the effective date: whether its "
+                       "factor applies is known only from later trades", s, day)
 
     def confirmed_late(self, s, previous, day):
         """
@@ -162,7 +172,7 @@ class Data:
         trade since then confirmed. The name was dark at `previous`, so these shares have not been traded since.
         """
         before, now = self.holder_asof(s, previous), self.holder_asof(s, day)
-        if not any(a.if_trading and a.ex_date <= previous and _keeps(self.m, s, a.ex_date, now)
+        if not any(a.if_trading and a.ex_date < previous and _keeps(self.m, s, a.ex_date, now)  # bought on it: already ex
                    and not _keeps(self.m, s, a.ex_date, before) for a in self.m.actions.get(s, [])):
             return 1.0
         return (holding_after(1.0, self.events_at(s, now), date.min, previous)
@@ -514,8 +524,12 @@ def walk(data, config, sensitivity=False):
                 problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "trades after its consideration took effect",
                                         s, day))
 
+    def on_effective_date(day):  # A8: listed, not raised
+        problems.extend(p for s in sorted(held) if (p := data.effective_on_execution(s, day)))
+
     for k, (rank, day) in enumerate(plan):
         conflicts(day)
+        on_effective_date(day)
         for _ in range(len(data.m.cessations) + 1):  # A2 §1: delivered shares take their own consideration too
             for s in sorted(held):
                 resumed = k and attempt(data.resumed, s, plan[k - 1][1], day)
@@ -552,6 +566,7 @@ def walk(data, config, sensitivity=False):
             shares_due = [(due, acquirer) for due, acquirer in shares_due if due > day]
             if not arrived:
                 break
+        on_effective_date(day)  # shares delivered at this open are held into it too
         eligible = data.eligible(rank)[0]
         for s in sorted(held | eligible):
             if data.tradeable(s, day):
@@ -646,6 +661,8 @@ class _Book:
     def advance(self, day, consider, mark=False):
         """Corporate actions, claims falling due and documented consideration, all before day's open."""
         data, previous = self.data, self.day
+        if not mark:
+            self._abort_on_effective_date(day)
         if previous is not None:
             self.holdings = {s: data.shares_after(s, q, previous, day, data.holder_asof(s, day))
                              * data.confirmed_late(s, previous, day) for s, q in self.holdings.items()}
@@ -685,7 +702,14 @@ class _Book:
                     arrived |= record.share_date <= day
             if not arrived:
                 break
+        if not mark:
+            self._abort_on_effective_date(day)  # shares delivered at this open
         self.day = day
+
+    def _abort_on_effective_date(self, day):
+        problems = [p for s in sorted(self.holdings) if (p := self.data.effective_on_execution(s, day))]
+        if problems:
+            raise PitAbort(problems)
 
     def _claim(self, day, due, value, record, shares):
         claim = {"due": due, "value": value, "record": record, "shares": shares}

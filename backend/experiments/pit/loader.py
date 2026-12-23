@@ -173,6 +173,7 @@ class Loaded:
     ignored_no_amount: list  # A5 §10
     unmatched: dict         # arm -> {rank date: {raw key}}: listed names no security was found for
     dropped_dates: list     # weekdays that are not sessions, with listed-name and close counts
+    scheme_dates: dict      # security -> {ex_date} of its scheme rows, kept or not (A8)
 
     def symbol(self, security, on=None):
         seen = self.symbols.get(security, {})
@@ -380,6 +381,7 @@ def _load(root, universe_path, window):
         if window.start <= r["ex_date"] <= window.end:
             exported.setdefault((r["security"], r["ex_date"]), {}).setdefault(r["purpose"], r)
     overrides, to_cessation, face_values, no_amount = [], [], [], []
+    scheme_dates = {}
     times = ac.occurrences(mapped)
     for (security, ex_date), purposes in sorted(exported.items()):
         symbol = min(r["symbol"] for r in purposes.values())
@@ -389,6 +391,8 @@ def _load(root, universe_path, window):
         for purpose, r in sorted(purposes.items()):
             readings = reader.read_purpose(purpose)
             scheme = bool(readings) and any(x.scheme for x in readings)
+            if scheme:  # recorded before anything later decides what the row becomes (A8)
+                scheme_dates.setdefault(security, set()).add(ex_date)
             trades = scheme and ac.keeps_trading(rows.get(security, {}), sessions, ex_date)
             if scheme and not trades and _beside_consideration(cessations.get(security, []), ex_date):
                 to_cessation.append({"symbol": r["symbol"], "ex_date": ex_date.isoformat(), "row": purpose})
@@ -509,7 +513,8 @@ def _load(root, universe_path, window):
                    for arm, by_rank in listed.items()}
     out = Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
                   raw, listed, symbols, changes, problems, logged, logs, not_traded,
-                  digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount, unmatched, dropped_dates)
+                  digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount, unmatched, dropped_dates,
+                  scheme_dates)
     out.exclusions = sorted(out.symbol(s) for s in excluded if s in rows)
     return out
 

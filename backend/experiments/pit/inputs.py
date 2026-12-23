@@ -52,6 +52,7 @@ class Market:
     weekend: dict = field(default_factory=dict)     # id -> {weekend date: Row}
     reviews: dict = field(default_factory=dict)     # (id, day) -> "no_missing_action" | "action_missing"
     confirmed: dict = field(default_factory=dict)   # id -> {(ex_date, review flag)} (A5 §6)
+    scheme_dates: dict = field(default_factory=dict)  # id -> {ex_date} of its scheme rows, kept or not (A8)
 
 
 @dataclass(frozen=True)

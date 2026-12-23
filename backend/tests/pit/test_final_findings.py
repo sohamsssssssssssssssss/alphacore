@@ -97,16 +97,20 @@ def with_cash_reduction(market, name, x, gap, factor=0.9, ratio=0.8):
                    cessations={**market.cessations, name: [note, record]})
 
 
+# a forced effective date, relative to an execution; 0 is on it (Amendment 8), weighted so that it is often reached
+OFFSETS = [-6, -3, -2, -1, 0, 0, 0, 1, 2, 3]
+
+
 def plain_names(market, tags):
     """Names with no action, record or tagged feature: free to take a forced cash reduction."""
     busy = {s for _, s, _ in tags} | set(market.actions) | set(market.cessations)
     return sorted(s for s in market.rows if s not in busy and not s.startswith("ACQ"))
 
 
-def resumption_market(x, gap, seed=0):
+def resumption_market(x, gap, seed=0, count=6):
     """Six forced cash reductions, so that the basket and the benchmark hold some of them."""
     market, tags = random_market.make(seed)
-    for name in plain_names(market, tags)[:6]:
+    for name in plain_names(market, tags)[:count]:
         market = with_cash_reduction(market, name, x, gap)
     return market
 
@@ -130,7 +134,7 @@ def test_data_after_an_execution_changes_nothing_up_to_it(seed):
     rng = random.Random(seed)
     market, tags = random_market.make(seed)
     for name in plain_names(market, tags)[:5]:
-        x = rng.choice(EXEC[1:]) + rng.choice([-6, -3, -2, -1, 0, 1, 2, 3])
+        x = rng.choice(EXEC[1:]) + rng.choice(OFFSETS)
         market = with_cash_reduction(market, name, x, rng.randint(1, 7), rng.uniform(0.7, 0.99))
     config = BASKET if seed % 2 else Config(min_eligible=5, top_divisor=1)
     for k, day in enumerate(EXEC):
@@ -146,7 +150,7 @@ def test_the_forced_reductions_are_really_exercised():
         market, tags = random_market.make(seed)
         forced = []
         for name in plain_names(market, tags)[:5]:
-            x = rng.choice(EXEC[1:]) + rng.choice([-6, -3, -2, -1, 0, 1, 2, 3])
+            x = rng.choice(EXEC[1:]) + rng.choice(OFFSETS)
             market = with_cash_reduction(market, name, x, rng.randint(1, 7), rng.uniform(0.7, 0.99))
             forced.append((name, x))
         steps = walk_to(market, Config(min_eligible=5, top_divisor=1), market.sessions[-1])
@@ -176,15 +180,32 @@ def aborted(steps):
     return (steps[-1][0], steps[-1][2]) if steps and steps[-1][1] == "abort" else None
 
 
-@pytest.mark.parametrize("config", [BASKET, ALL], ids=["basket", "benchmark"])
-def test_a_holder_into_an_execution_on_the_effective_date_aborts_in_every_future(config):
-    x = EXEC[2]
-    traded, gone = resumption_market(x, 1), resumption_market(x, 60)  # identical through the execution on x
-    want = walk_to(traded, config, S[x])
-    assert aborted(want)[0] == S[x] and {r for r, _ in aborted(want)[1]} == {EOE}
-    assert walk_to(gone, config, S[x]) == want == walk_to(after_cut(traded, S[x], 1), config, S[x])
-    listed = walked(traded, config)
-    assert [t for t in listed if t[1] == S[x]] and walked(gone, config) == listed
+def leader_reduced(back):
+    """A leads the momentum ranking, so both arms of the book hold it; a cash reduction takes effect on an
+    execution day, on which A trades. It is next seen `back` sessions later."""
+    flat = {n: (lambda i: 100.0) for n in "BCDEF"}
+    probe = market({"A": lambda i: 100.0, **flat}, [12, 13, 14, 15])
+    x = S_.index(simulator.schedule(simulator.Data(probe))[1][1])
+
+    def a(i):
+        return 100.0 + i / 10 if i < x else None if x < i < x + back else (100.0 + x / 10) * 0.9
+
+    records = [Cessation("A", "suspension", "circular", effective=S_[x + 1]),
+               Cessation("A", "reduction", "order", effective=S_[x], ratio=0.8, cash_per_share=10,
+                         cash_date=S_[x + 40], share_date=S_[x + 40])]
+    return x, market({"A": a, **flat}, [12, 13, 14, 15], cessations={"A": records})
+
+
+@pytest.mark.parametrize("divisor", [3, 1], ids=["basket", "benchmark"])
+def test_a_holder_into_an_execution_on_the_effective_date_aborts_in_every_future(divisor):
+    config = Config(min_eligible=4, top_divisor=divisor)
+    (x, traded), (_, gone) = leader_reduced(1), leader_reduced(30)  # identical through the execution on x
+    want = walk_to(traded, config, S_[x])
+    assert aborted(want) == (S_[x], [(EOE, "A")])
+    assert walk_to(gone, config, S_[x]) == want == walk_to(after_cut(traded, S_[x], 1), config, S_[x])
+    assert walked(traded, config) == [("A", S_[x])] == walked(gone, config)
+    with pytest.raises(PitAbort, match=EOE):
+        simulator.simulate(traded, config)
 
 
 def test_a_scheme_row_aborts_whether_or_not_the_name_trades_that_day():
@@ -279,7 +300,7 @@ def test_the_general_test_really_reaches_the_new_abort():
         rng = random.Random(seed)
         market_, tags = random_market.make(seed)
         for name in plain_names(market_, tags)[:5]:
-            x = rng.choice(EXEC[1:]) + rng.choice([-6, -3, -2, -1, 0, 1, 2, 3])
+            x = rng.choice(EXEC[1:]) + rng.choice(OFFSETS)
             market_ = with_cash_reduction(market_, name, x, rng.randint(1, 7), rng.uniform(0.7, 0.99))
         steps = walk_to(market_, BASKET if seed % 2 else ALL, market_.sessions[-1])
         reached += bool(aborted(steps)) and EOE in {r for r, _ in aborted(steps)[1]}

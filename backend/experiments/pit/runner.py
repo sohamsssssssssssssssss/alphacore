@@ -60,7 +60,7 @@ class Prepared:
         self.walk_problems = []  # about held names by construction, so never filtered by scope
         self.priors, self.idle, self.bases, self.twice, self.matches = [], [], [], [], []
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
-                      loaded.weekend, loaded.reviews, loaded.confirmed)
+                      loaded.weekend, loaded.reviews, loaded.confirmed, loaded.scheme_dates)
         for security in sorted(loaded.rows):
             got = simulator.security_events(base, security)
             self.events[security] = got.events
@@ -73,7 +73,8 @@ class Prepared:
         held = {}
         for arm in ARMS:
             market = Market(loaded.sessions, loaded.rows, loaded.actions, loaded.members[arm], loaded.terminal,
-                            loaded.cessations, loaded.weekend, loaded.reviews, loaded.confirmed)
+                            loaded.cessations, loaded.weekend, loaded.reviews, loaded.confirmed,
+                            loaded.scheme_dates)
             self.data[arm] = simulator.Data(market, self.events)
             try:
                 self.walks[arm] = simulator.walk(self.data[arm], config)
