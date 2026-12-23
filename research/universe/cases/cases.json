@@ -2178,14 +2178,8 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "old_face_value",
-    "finder": null,
-    "checker": 10
-   }
-  ],
+  "status": "RESOLVED",
+  "disputes": [],
   "missing": [],
   "finder": {
    "id": "L2-LAKSHVILAS",
@@ -2346,7 +2340,12 @@
    "searched": [],
    "notes": "Scheme: on and from the appointed date (27 Nov 2020) paid-up capital written off and listed shares stand delisted. Exchange delisting w.e.f. 2020-12-18 (NSE announcement 16-Dec-2020). announced_date is the RBI draft scheme."
   },
-  "resolutions": {}
+  "resolutions": {
+   "old_face_value": {
+    "value": 10,
+    "why": "Company announcement states 'equity shares of Rs. 10 each' (checker)."
+   }
+  }
  },
  {
   "id": "L2-FRETAIL",

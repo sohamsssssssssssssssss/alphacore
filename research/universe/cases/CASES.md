@@ -26,7 +26,7 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L2-SHREEASHTA | RESOLVED | event_type=compulsory_delisting (company in liquidation); announced_date=2018-02-02; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no; suspended_date=2014-06-20; last_trade_date=2014-06-19 |  |
 | L2-TULIP | NOT FOUND | event_type=compulsory_delisting (company in liquidation); announced_date=2018-02-28; effective_date=2018-05-30; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date |
 | L2-DHFL | UNCHECKED | suspended_date=2021-06-14; event_type=insolvency_resolution; trading_resumed=no; announced_date=2021-06-08; holder_outcome=cancelled; effective_date=2021-09-29 | last_trade_date |
-| L2-LAKSHVILAS | DISPUTED | suspended_date=2020-11-26; last_trade_date=2020-11-25; event_type=merger; trading_resumed=no; holder_outcome=cancelled; effective_date=2020-11-27; acquirer=DBS Bank India Limited; announced_date=2020-11-25 | old_face_value: None vs 10 |
+| L2-LAKSHVILAS | RESOLVED | suspended_date=2020-11-26; last_trade_date=2020-11-25; event_type=merger; trading_resumed=no; holder_outcome=cancelled; effective_date=2020-11-27; acquirer=DBS Bank India Limited; announced_date=2020-11-25; old_face_value=10 |  |
 | L2-FRETAIL | UNCHECKED | event_type=liquidation; suspended_date=2024-08-02; holder_outcome=continues | last_trade_date, trading_resumed |
 | L2-AMTEKAUTO | UNCHECKED | event_type=insolvency_resolution; suspended_date=2021-08-11; announced_date=2018-07-25; effective_date=2021-09-27; trading_resumed=no | holder_outcome, last_trade_date |
 | L2-DRDATSONS | RESOLVED | event_type=compulsory_delisting (company in liquidation); announced_date=2018-02-02; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no; suspended_date=2015-05-22; last_trade_date=2015-05-21 |  |
@@ -188,7 +188,6 @@ The hunt rules do not define which announcement counts, and the registry #17 cod
 - L1-GRINFRA-2022-11-17: NOT FOUND; missing dividend_per_share
 - L2-TULIP: NOT FOUND; missing last_trade_date, suspended_date
 - L2-DHFL: UNCHECKED; missing last_trade_date
-- L2-LAKSHVILAS: DISPUTED
 - L2-FRETAIL: UNCHECKED; missing last_trade_date, trading_resumed
 - L2-AMTEKAUTO: UNCHECKED; missing holder_outcome, last_trade_date
 - L2-INNOIND: NOT FOUND; missing last_trade_date, suspended_date
