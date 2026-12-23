@@ -13259,6 +13259,96 @@
   "resolutions": {}
  },
  {
+  "id": "L2-JBFIND",
+  "list": 2,
+  "symbol": "JBFIND",
+  "list_symbols": [
+   "JBFIND"
+  ],
+  "company": "JBF Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013",
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "NSE SOP suspension workbook (found by finder A)"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-JBFIND",
+   "fields": {
+    "event_type": {
+     "value": "suspension",
+     "src": 1,
+     "page": 1,
+     "quote": "non-compliance with certain regulations of SEBI (Listing Obligations and Disclosure Requirement) Regulations, 2015"
+    },
+    "suspended_date": {
+     "value": "2023-03-13",
+     "src": 1,
+     "page": 1,
+     "quote": "mentioned companies shall be suspended w.e.f. March 13, 2023."
+    },
+    "last_trade_date": {
+     "value": "2023-10-03",
+     "src": 2,
+     "page": 2,
+     "quote": "last day of trading"
+    },
+    "announced_date": {
+     "value": "2023-02-08",
+     "src": 1,
+     "page": 1,
+     "quote": "February 08, 2023"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 1,
+     "page": 1,
+     "quote": "mentioned companies shall be suspended w.e.f. March 13, 2023."
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "mentioned companies shall be suspended w.e.f. March 13, 2023."
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML55555.pdf",
+     "sha256": "72e9645c0c4354446ffba4631fd5657b37cf5a4543229a5828d9a7927656801d",
+     "retrieved_utc": "2026-12-22T22:45:11Z",
+     "title": "CML55555.pdf",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+     "retrieved_utc": "2026-12-22T22:37:57Z",
+     "title": "Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2012-2024) for JBFIND (no suspension, revocation or delisting notice)",
+    "NSE circular CML55555",
+    "NSE SOP suspension workbook 16.12.2026",
+    "grep of cached NSE circulars"
+   ],
+   "notes": "Workbook sheet 2, row Sr. No. 39 (JBFIND, INE187A01017): Date of Suspension cell 44998 = 2023-03-13; \"last day of trading\" cell 45202 = 2023-10-03 (Excel serials converted). The later last-trading date is after the window and after the suspension date: the SOP suspension may allow restricted trade-for-trade sessions first, but that was not verified from a document. CML55555 is conditional on non-compliance by 2023-03-08; the workbook confirms the suspension took effect. No revocation found.",
+   "rules_gap": "Suspended from 2023-03-13 (inside the window), but NSE's workbook gives the last day of trading as 2023-10-03."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
   "id": "L3-WIPRO-2013-04-09",
   "list": 3,
   "symbol": "WIPRO",

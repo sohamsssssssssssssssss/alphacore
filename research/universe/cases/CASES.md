@@ -16,7 +16,7 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L1-GRINFRA-2022-11-17 | DISPUTED | event_type=none_declared; record_date=2022-11-18; ex_date=2022-11-17 | face_value: None vs 5 |
 | L1-NFL-2017-09-19 | CONFIRMED | event_type=dividend; dividend_type=final; dividend_per_share=0.85; dividend_percent=8.5; face_value=10; ex_date=2017-09-19 |  |
 
-## List 2: Stopped trading (109 of 110 recorded)
+## List 2: Stopped trading (110 of 110 recorded)
 
 | Case | Status | Terms (finder's reading) | Missing / disputed |
 |---|---|---|---|
@@ -129,6 +129,7 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L2-VIJAYABANK | UNCHECKED | event_type=merger; suspended_date=2019-03-08; last_trade_date=2019-03-07; announced_date=2018-09-26; effective_date=2019-04-01; holder_outcome=swap; swap_new_shares=402; swap_old_shares=1000; acquirer=BANKBARODA; old_face_value=10; acquirer_face_value=2; record_date=2019-03-11; shares_available_date=2019-04-08; trading_resumed=no |  |
 | L2-WABCOINDIA | UNCHECKED | event_type=rename; holder_outcome=continues; effective_date=2022-04-01 |  |
 | L2-WYETH | UNCHECKED | announced_date=2013-11-25; effective_date=2014-12-01; record_date=2014-12-11; holder_outcome=swap; swap_new_shares=7; swap_old_shares=10; acquirer=PFIZER; old_face_value=10; acquirer_face_value=10; suspended_date=2014-12-10; last_trade_date=2014-12-09; event_type=merger; trading_resumed=no | shares_available_date |
+| L2-JBFIND | UNCHECKED | event_type=suspension; suspended_date=2023-03-13; last_trade_date=2023-10-03; announced_date=2023-02-08; holder_outcome=continues; trading_resumed=no |  |
 
 ## List 3: Schemes (28 of 28 recorded)
 
@@ -279,6 +280,7 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - L2-VIJAYABANK: UNCHECKED
 - L2-WABCOINDIA: UNCHECKED
 - L2-WYETH: UNCHECKED; missing shares_available_date
+- L2-JBFIND: UNCHECKED
 - L3-WIPRO-2013-04-09: UNCHECKED
 - L3-CENTURYPLY-2013-07-18: UNCHECKED; missing effective_date
 - L3-MARICO-2013-11-01: UNCHECKED; missing effective_date
@@ -307,7 +309,6 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - L3-CESC-2018-10-30: UNCHECKED; missing new_shares, old_shares, effective_date
 - L3-BSOFT-2019-01-24: UNCHECKED
 - L3-IIFL-2019-05-30: UNCHECKED; missing new_shares, old_shares, effective_date
-- Not yet recorded: L2-JBFIND
 
 ## Facts the rules may not cover
 
@@ -342,6 +343,7 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - L2-SINTEX: Suspended, then resumed under a tribunal order, then delisted on 2023-03-10 with share capital to be reduced to zero; the final last trading date before delisting is not stated.
 - L2-VARUNSHIP: Held stock suspended for a demerger from 2015-07-30 with no resumption found; entitlement ratio for the two resulting companies not found.
 - L2-VIDEOIND: Suspended from 2021-06-16; the plan that would have cancelled the shares for no consideration was stayed and then reopened by NCLAT; no delisting, payment or resumption documented by 2023-03-31.
+- L2-JBFIND: Suspended from 2023-03-13 (inside the window), but NSE's workbook gives the last day of trading as 2023-10-03.
 - L3-WIPRO-2013-04-09: Demerger with a holder option (unlisted share, preference share, or extra shares of the listed company from promoters) and a default that delivers more of the listed company.
 - L3-STLTECH-2016-06-15: Demerger with a holder option between an unlisted equity share and a redeemable preference share with an exit option.
 - L3-SINTEX-2017-05-25: Conflicting official wording: company record-date intimation says 1 for every 2; NSE circular CML35533 says "two equity shares of Sintex Plastics Technology Limited for every two Equity Shares held".
