@@ -1769,8 +1769,14 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "RESOLVED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "COMPULSORY_DELISTING",
+    "checker": "LIQUIDATION"
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L2-SHREEASHTA",
@@ -1901,12 +1907,7 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {
-   "event_type": {
-    "value": "compulsory_delisting (company in liquidation)",
-    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-TULIP",
@@ -1927,8 +1928,14 @@
    "in NSE delisted file",
    "gap in month-start samples; a case only if NSE shows suspension"
   ],
-  "status": "NOT FOUND",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "COMPULSORY_DELISTING",
+    "checker": "LIQUIDATION"
+   }
+  ],
   "missing": [
    "last_trade_date",
    "suspended_date"
@@ -2056,12 +2063,7 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {
-   "event_type": {
-    "value": "compulsory_delisting (company in liquidation)",
-    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-DHFL",
@@ -2609,7 +2611,8 @@
   "status": "NOT FOUND",
   "disputes": [],
   "missing": [
-   "last_trade_date"
+   "last_trade_date",
+   "suspended_date"
   ],
   "finder": {
    "id": "L2-AMTEKAUTO",
@@ -2774,8 +2777,14 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "RESOLVED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "COMPULSORY_DELISTING",
+    "checker": "LIQUIDATION"
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L2-DRDATSONS",
@@ -2906,12 +2915,7 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {
-   "event_type": {
-    "value": "compulsory_delisting (company in liquidation)",
-    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-ESSAROIL",
@@ -3154,8 +3158,14 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "NOT FOUND",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "COMPULSORY_DELISTING",
+    "checker": "LIQUIDATION"
+   }
+  ],
   "missing": [
    "last_trade_date",
    "suspended_date"
@@ -3283,12 +3293,7 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {
-   "event_type": {
-    "value": "compulsory_delisting (company in liquidation)",
-    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-JMTAUTOLTD",
@@ -4164,8 +4169,14 @@
    "in NSE delisted file",
    "gap in month-start samples; a case only if NSE shows suspension"
   ],
-  "status": "NOT FOUND",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "COMPULSORY_DELISTING",
+    "checker": "LIQUIDATION"
+   }
+  ],
   "missing": [
    "last_trade_date",
    "suspended_date"
@@ -4293,12 +4304,7 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {
-   "event_type": {
-    "value": "compulsory_delisting (company in liquidation)",
-    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-UJJIVAN",
@@ -5486,8 +5492,14 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "CAPITAL_REDUCTION",
+    "checker": "INSOLVENCY_RESOLUTION"
+   }
+  ],
   "missing": [
    "effective_date"
   ],
@@ -5675,10 +5687,6 @@
    "notes": "Same number of shares, face value 10 to 1, no payout. Announcements continue under ALOKINDS from Feb 2020, but no document stating resumption of trading was found."
   },
   "resolutions": {
-   "event_type": {
-    "value": "capital_reduction (under insolvency resolution)",
-    "why": "Both documented."
-   },
    "trading_resumed": {
     "value": "yes",
     "why": "Found by one reader only; its quote states the value."
@@ -7014,6 +7022,7 @@
   "status": "NOT FOUND",
   "disputes": [],
   "missing": [
+   "acquirer_face_value",
    "cash_available_date",
    "shares_available_date"
   ],
@@ -7238,8 +7247,8 @@
   },
   "resolutions": {
    "acquirer_face_value": {
-    "value": 5,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Only source is NSE's current equity list: today's face value."
    }
   }
  },
@@ -7654,8 +7663,14 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "NOT FOUND",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "COMPULSORY_DELISTING",
+    "checker": "LIQUIDATION"
+   }
+  ],
   "missing": [
    "last_trade_date",
    "suspended_date"
@@ -7783,12 +7798,7 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {
-   "event_type": {
-    "value": "compulsory_delisting (company in liquidation)",
-    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-CORPBANK",
@@ -8219,8 +8229,14 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "RESOLVED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "effective_date",
+    "finder": null,
+    "checker": "2018-10-30"
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L2-DALMIABHA",
@@ -8461,12 +8477,7 @@
    ],
    "notes": "Amalgamated company is Odisha Cement Limited, later renamed Dalmia Bharat Limited (DALBHARAT). announced_date not found in NSE announcements."
   },
-  "resolutions": {
-   "effective_date": {
-    "value": "2018-10-30",
-    "why": "Boards approved 30-Oct-2018 as the Implementation Date."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-DENABANK",
@@ -8976,8 +8987,14 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "NOT FOUND",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "COMPULSORY_DELISTING",
+    "checker": "LIQUIDATION"
+   }
+  ],
   "missing": [
    "last_trade_date",
    "suspended_date"
@@ -9105,12 +9122,7 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {
-   "event_type": {
-    "value": "compulsory_delisting (company in liquidation)",
-    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-EQUITAS",
@@ -10168,8 +10180,14 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "RESOLVED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "COMPULSORY_DELISTING",
+    "checker": "LIQUIDATION"
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L2-GEODESIC",
@@ -10300,12 +10318,7 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {
-   "event_type": {
-    "value": "compulsory_delisting (company in liquidation)",
-    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-GEOMETRIC",
@@ -10572,8 +10585,14 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "SUSPENSION",
+    "checker": "LIQUIDATION"
+   }
+  ],
   "missing": [
    "effective_date"
   ],
@@ -10715,12 +10734,7 @@
    ],
    "notes": "SOP suspension 2018-09-10, 'last day of trading' column 2019-04-01. CIRP order 2018-10-08; NCLT liquidation order pronounced 2024-02-07 (announced 13-Feb-2024). Public notice of proposed compulsory delisting 2019-06-18; no final delisting notice found."
   },
-  "resolutions": {
-   "event_type": {
-    "value": "suspension, then liquidation",
-    "why": "Both documented."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-GRUH",
@@ -11231,8 +11245,14 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "RESOLVED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "COMPULSORY_DELISTING",
+    "checker": "LIQUIDATION"
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L2-GTOFFSHORE",
@@ -11363,12 +11383,7 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {
-   "event_type": {
-    "value": "compulsory_delisting (company in liquidation)",
-    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-GUJNRECOKE",
@@ -11816,7 +11831,9 @@
     "checker": null
    }
   ],
-  "missing": [],
+  "missing": [
+   "old_face_value"
+  ],
   "finder": {
    "id": "L2-GVKPIL",
    "fields": {
@@ -11893,8 +11910,8 @@
   },
   "resolutions": {
    "old_face_value": {
-    "value": 1,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Only source is NSE's current equity list: today's face value, not the value at the event."
    }
   }
  },
@@ -11916,9 +11933,11 @@
   "why": [
    "gap in month-start samples; a case only if NSE shows suspension"
   ],
-  "status": "RESOLVED",
+  "status": "NOT FOUND",
   "disputes": [],
-  "missing": [],
+  "missing": [
+   "old_face_value"
+  ],
   "finder": {
    "id": "L2-HDIL",
    "fields": {
@@ -11992,8 +12011,8 @@
   },
   "resolutions": {
    "old_face_value": {
-    "value": 10,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Only source is NSE's current equity list: today's face value, not the value at the event."
    }
   }
  },
@@ -12016,15 +12035,11 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "cash_available_date",
-    "finder": "2020-09-30",
-    "checker": null
-   }
+  "status": "NOT FOUND",
+  "disputes": [],
+  "missing": [
+   "cash_available_date"
   ],
-  "missing": [],
   "finder": {
    "id": "L2-HEXAWARE",
    "fields": {
@@ -12219,6 +12234,10 @@
    "old_face_value": {
     "value": 2,
     "why": "Found by one reader only; its quote states the value."
+   },
+   "cash_available_date": {
+    "value": null,
+    "why": "Document gives the last date by which payment would be made, not the date cash was paid."
    }
   }
  },
@@ -13117,6 +13136,7 @@
   "status": "NOT FOUND",
   "disputes": [],
   "missing": [
+   "acquirer_face_value",
    "shares_available_date"
   ],
   "finder": {
@@ -13374,8 +13394,8 @@
     "why": "Found by one reader only; its quote states the value."
    },
    "acquirer_face_value": {
-    "value": 2,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Only source is NSE's current equity list: today's face value."
    }
   }
  },
@@ -13651,9 +13671,11 @@
   "why": [
    "gap in month-start samples; a case only if NSE shows suspension"
   ],
-  "status": "RESOLVED",
+  "status": "NOT FOUND",
   "disputes": [],
-  "missing": [],
+  "missing": [
+   "old_face_value"
+  ],
   "finder": {
    "id": "L2-JYOTISTRUC",
    "fields": {
@@ -13728,8 +13750,8 @@
   },
   "resolutions": {
    "old_face_value": {
-    "value": 2,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Only source is NSE's current equity list: today's face value, not the value at the event."
    }
   }
  },
@@ -14059,6 +14081,11 @@
   "status": "DISPUTED",
   "disputes": [
    {
+    "field": "event_type",
+    "finder": "INSOLVENCY_RESOLUTION",
+    "checker": "LIQUIDATION"
+   },
+   {
     "field": "trading_resumed",
     "finder": "NO",
     "checker": null
@@ -14224,10 +14251,6 @@
    "rules_gap": "Extinguished shares with a residual liquidation claim of unstated amount."
   },
   "resolutions": {
-   "event_type": {
-    "value": "liquidation (sale as going concern)",
-    "why": "Same order: going-concern sale within liquidation."
-   },
    "suspended_date": {
     "value": "2021-01-18",
     "why": "Found by one reader only; its quote states the value."
@@ -14606,6 +14629,11 @@
   "status": "DISPUTED",
   "disputes": [
    {
+    "field": "event_type",
+    "finder": "CAPITAL_REDUCTION",
+    "checker": "INSOLVENCY_RESOLUTION"
+   },
+   {
     "field": "trading_resumed",
     "finder": "NO",
     "checker": null
@@ -14823,10 +14851,6 @@
    "rules_gap": "Same company survives: capital reduction 1 for 10 with suspension and later rename; also an earlier demerger of a resulting company."
   },
   "resolutions": {
-   "event_type": {
-    "value": "capital_reduction (under insolvency resolution)",
-    "why": "Both documented."
-   },
    "old_face_value": {
     "value": 10,
     "why": "Found by one reader only; its quote states the value."
@@ -14849,8 +14873,14 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "event_type",
+    "finder": "SUSPENSION",
+    "checker": "COMPULSORY_DELISTING"
+   }
+  ],
   "missing": [
    "last_trade_date",
    "old_face_value",
@@ -14978,10 +15008,6 @@
    "notes": "Already suspended (CML61734 Annexure IV, May 2024, and the 2020 show-cause notice), but the suspension start date was not found. Delisted after the window."
   },
   "resolutions": {
-   "event_type": {
-    "value": "suspension, then compulsory_delisting (2025)",
-    "why": "Both documented; delisting is after the window."
-   },
    "effective_date": {
     "value": "2025-08-05",
     "why": "Found by one reader only; its quote states the value."
@@ -15688,6 +15714,11 @@
   "status": "DISPUTED",
   "disputes": [
    {
+    "field": "event_type",
+    "finder": "CAPITAL_REDUCTION",
+    "checker": "INSOLVENCY_RESOLUTION"
+   },
+   {
     "field": "trading_resumed",
     "finder": "YES",
     "checker": null
@@ -15905,12 +15936,7 @@
    "notes": "Non-promoter shares reduced to 33.06% of value then consolidated back to Rs 10 face; no integer share ratio is stated. Retail holders of 3 or fewer shares are not eliminated. Company later AIONJSW / JSWISPL.",
    "rules_gap": "Pro-rata reduction and consolidation stated as a percentage of value, not as a share ratio."
   },
-  "resolutions": {
-   "event_type": {
-    "value": "capital_reduction (under insolvency resolution)",
-    "why": "Both documented."
-   }
-  }
+  "resolutions": {}
  },
  {
   "id": "L2-MONSANTO",
@@ -16203,7 +16229,9 @@
     "checker": null
    }
   ],
-  "missing": [],
+  "missing": [
+   "old_face_value"
+  ],
   "finder": {
    "id": "L2-ONELIFECAP",
    "fields": {
@@ -16280,8 +16308,8 @@
   },
   "resolutions": {
    "old_face_value": {
-    "value": 10,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Only source is NSE's current equity list: today's face value, not the value at the event."
    }
   }
  },
@@ -17186,9 +17214,11 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "RESOLVED",
+  "status": "NOT FOUND",
   "disputes": [],
-  "missing": [],
+  "missing": [
+   "cash_available_date"
+  ],
   "finder": {
    "id": "L2-POLARIS",
    "fields": {
@@ -17378,8 +17408,8 @@
     "why": "Found by one reader only; its quote states the value."
    },
    "cash_available_date": {
-    "value": "2018-02-14",
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Document gives the last date by which payment would be made, not the date cash was paid."
    },
    "old_face_value": {
     "value": 5,
@@ -17826,7 +17856,9 @@
     "checker": null
    }
   ],
-  "missing": [],
+  "missing": [
+   "old_face_value"
+  ],
   "finder": {
    "id": "L2-RCOM",
    "fields": {
@@ -17903,8 +17935,8 @@
   },
   "resolutions": {
    "old_face_value": {
-    "value": 5,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Only source is NSE's current equity list: today's face value, not the value at the event."
    }
   }
  },
@@ -18836,7 +18868,8 @@
   "disputes": [],
   "missing": [
    "effective_date",
-   "last_trade_date"
+   "last_trade_date",
+   "old_face_value"
   ],
   "finder": {
    "id": "L2-SECURKLOUD",
@@ -18992,8 +19025,8 @@
   },
   "resolutions": {
    "old_face_value": {
-    "value": 5,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Only source is NSE's current equity list: today's face value, not the value at the event."
    }
   }
  },
@@ -19858,8 +19891,19 @@
    "in NSE delisted file",
    "gap in month-start samples; a case only if NSE shows suspension"
   ],
-  "status": "NOT FOUND",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "suspended_date",
+    "finder": "2022-03-22",
+    "checker": "2023-02-13"
+   },
+   {
+    "field": "trading_resumed",
+    "finder": "YES",
+    "checker": "NO"
+   }
+  ],
   "missing": [
    "last_trade_date"
   ],
@@ -20039,14 +20083,6 @@
    "notes": "First suspension w.e.f. 22 March 2022, revoked w.e.f. 12 December 2022 (SAT order; see first_suspended_date and first_suspension_revoked_date); suspended again 13 February 2023 (suspended_date, NSE list) and delisted 10 March 2023. trading_resumed refers to the final state. announced_date is the first suspension circular."
   },
   "resolutions": {
-   "suspended_date": {
-    "value": "2022-03-22 (revoked 2022-12-12); again 2023-02-13",
-    "why": "Two separate suspensions."
-   },
-   "trading_resumed": {
-    "value": "yes (2022-12-12), suspended again, delisted 2023-03-10",
-    "why": "Both documented."
-   },
    "resumed_date": {
     "value": "2022-12-12",
     "why": "Found by one reader only; its quote states the value."
@@ -20389,12 +20425,12 @@
   },
   "resolutions": {
    "event_type": {
-    "value": "no_cessation within window; delisted 2023-12-14",
-    "why": "RULES.md: a name that never stopped trading in the window is no_cessation; later events keep true dates."
+    "value": "no_cessation",
+    "why": "Never stopped trading within the window (RULES.md); suspended Aug 2023, delisted 2023-12-14."
    },
    "holder_outcome": {
-    "value": "continues to 2023-03-31; cancelled later",
-    "why": "As above."
+    "value": "continues",
+    "why": "To 31 Mar 2023; shares cancelled after the window under the resolution plan."
    },
    "effective_date": {
     "value": "2023-12-14",
@@ -20666,9 +20702,12 @@
   "status": "NOT FOUND",
   "disputes": [],
   "missing": [
+   "acquirer_face_value",
    "cash_available_date",
    "effective_date",
-   "last_trade_date"
+   "last_trade_date",
+   "swap_new_shares",
+   "swap_old_shares"
   ],
   "finder": {
    "id": "L2-SUPPETRO",
@@ -20889,24 +20928,24 @@
   },
   "resolutions": {
    "holder_outcome": {
-    "value": "continues, with cash refund on capital reduction",
-    "why": "Shares continue at lower face value and Rs 6 per share is refunded."
+    "value": "continues",
+    "why": "Shares continue at Rs 4 face value; Rs 6 per share refunded on the capital reduction."
    },
    "suspended_date": {
     "value": "2022-04-08",
     "why": "Found by one reader only; its quote states the value."
    },
    "swap_new_shares": {
-    "value": 1,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Capital reduction by face value with a cash refund; there is no share exchange."
    },
    "swap_old_shares": {
-    "value": 1,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Capital reduction by face value with a cash refund; there is no share exchange."
    },
    "acquirer_face_value": {
-    "value": 4,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Capital reduction by face value with a cash refund; there is no share exchange."
    }
   }
  },
@@ -20930,7 +20969,8 @@
   "disputes": [],
   "missing": [
    "effective_date",
-   "last_trade_date"
+   "last_trade_date",
+   "old_face_value"
   ],
   "finder": {
    "id": "L2-SUPREMEINF",
@@ -21085,8 +21125,8 @@
   },
   "resolutions": {
    "old_face_value": {
-    "value": 10,
-    "why": "Found by one reader only; its quote states the value."
+    "value": null,
+    "why": "Only source is NSE's current equity list: today's face value, not the value at the event."
    }
   }
  },
@@ -24962,9 +25002,27 @@
   "export_symbol": "ADANIENT",
   "ex_date": "2015-06-03",
   "purpose": "Scheme Of Arrangement",
-  "status": "RESOLVED",
-  "disputes": [],
-  "missing": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "new_shares",
+    "finder": null,
+    "checker": 14123
+   },
+   {
+    "field": "old_shares",
+    "finder": null,
+    "checker": 10000
+   },
+   {
+    "field": "entity",
+    "finder": "ADANI PORTS AND SEZ; ADANI POWER; ADANI TRANSMISSION",
+    "checker": "ADANI PORTS AND SPECIAL ECONOMIC ZONE LIMITED (APSEZ)"
+   }
+  ],
+  "missing": [
+   "effective_date"
+  ],
   "finder": {
    "id": "L3-ADANIENT-2015-06-03",
    "fields": {
@@ -25149,21 +25207,9 @@
    "rules_gap": "Single ex-date demerger into three companies."
   },
   "resolutions": {
-   "new_shares": {
-    "value": "APSEZ 14123, APL 18596, ATL 1",
-    "why": "Three resulting companies."
-   },
-   "old_shares": {
-    "value": "10000, 10000, 1",
-    "why": "Same order as new_shares."
-   },
    "effective_date": {
     "value": null,
     "why": "Document gives the RoC filing date only, not a stated effective date."
-   },
-   "entity": {
-    "value": "Adani Ports and SEZ; Adani Power; Adani Transmission",
-    "why": "Same company named differently."
    }
   }
  },
@@ -25519,7 +25565,7 @@
   "resolutions": {
    "effective_date": {
     "value": "2015-11-01",
-    "why": "Found by one reader only; its quote states the value."
+    "why": "'Effective Date 1': the date the scheme became effective for Jindal Stainless (Hisar); later dates apply to two unlisted companies."
    }
   }
  },
@@ -25724,8 +25770,14 @@
   "export_symbol": "MFSL",
   "ex_date": "2016-01-27",
   "purpose": "Scheme Of Arrangement",
-  "status": "RESOLVED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "entity",
+    "finder": "MAX INDIA (NEW, EX-TAURUS VENTURES); MAX VENTURES AND INDUSTRIES (EX-CAPRICORN VENTURES)",
+    "checker": "TAURUS VENTURES LIMITED (RESULTING COMPANY-1)"
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L3-MFSL-2016-01-27",
@@ -25915,10 +25967,6 @@
    "old_shares": {
     "value": 1,
     "why": "Found by one reader only; its quote states the value."
-   },
-   "entity": {
-    "value": "Max India (new, ex-Taurus Ventures); Max Ventures and Industries (ex-Capricorn Ventures)",
-    "why": "Same company named differently."
    }
   }
  },
@@ -28476,8 +28524,19 @@
   "export_symbol": "CESC",
   "ex_date": "2018-10-30",
   "purpose": "Composite Scheme Of Arrangement",
-  "status": "RESOLVED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "new_shares",
+    "finder": null,
+    "checker": 6
+   },
+   {
+    "field": "old_shares",
+    "finder": null,
+    "checker": 10
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L3-CESC-2018-10-30",
@@ -28625,14 +28684,6 @@
    "rules_gap": "Two resulting companies for one ex-date."
   },
   "resolutions": {
-   "new_shares": {
-    "value": "RP-SG Retail 6; RP-SG Business Process Services 2",
-    "why": "Two resulting companies."
-   },
-   "old_shares": {
-    "value": "10; 10",
-    "why": "Same order."
-   },
    "effective_date": {
     "value": "2018-10-12",
     "why": "Found by one reader only; its quote states the value."
@@ -28834,8 +28885,19 @@
   "export_symbol": "IIFL",
   "ex_date": "2019-05-30",
   "purpose": "Scheme Of Arrangement",
-  "status": "RESOLVED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "new_shares",
+    "finder": null,
+    "checker": 1
+   },
+   {
+    "field": "old_shares",
+    "finder": null,
+    "checker": 1
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L3-IIFL-2019-05-30",
@@ -28991,15 +29053,6 @@
    "notes": "new_shares/old_shares give the first leg, IIFL Securities (1 per 1); second leg is 1 IIFL Wealth per 7.",
    "rules_gap": "Two resulting companies for one ex-date."
   },
-  "resolutions": {
-   "new_shares": {
-    "value": "IIFL Securities 1; IIFL Wealth 1",
-    "why": "Two resulting companies."
-   },
-   "old_shares": {
-    "value": "1; 7",
-    "why": "Same order."
-   }
-  }
+  "resolutions": {}
  }
 ]
