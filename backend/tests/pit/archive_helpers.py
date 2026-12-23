@@ -54,11 +54,12 @@ def monthly_list(day, symbols):
 def export(rows):
     head = ('"SYMBOL","COMPANY NAME","SERIES","PURPOSE","FACE VALUE","EX-DATE","RECORD DATE",'
             '"BOOK CLOSURE START DATE","BOOK CLOSURE END DATE"')
-    return "\n".join([head] + [f'"{s}","{s} Company Ltd.","EQ","{p}","10","{d:%d-%b-%Y}","-","-","-"'
-                               for s, p, d in rows]) + "\n"
+    return "\n".join([head] + [f'"{s}","{(company or [f"{s} Company Ltd."])[0]}","EQ","{p}","10","{d:%d-%b-%Y}","-","-","-"'
+                               for s, p, d, *company in rows]) + "\n"
 
 
-def write_archive(root, series=None, days=DAYS, lists=None, export_rows=(), terms=None, no_open=(), isins=None, changes=""):
+def write_archive(root, series=None, days=DAYS, lists=None, export_rows=(), terms=None, no_open=(), isins=None, changes="",
+                  list_days=None):
     series = series or closes()
     files = {}
     for day in days:
@@ -66,7 +67,8 @@ def write_archive(root, series=None, days=DAYS, lists=None, export_rows=(), term
             bhavcopy(day, series, no_open, isins))
     for y, m in MONTHS:
         last = max(d for d in days if (d.year, d.month) == (y, m))
-        files[f"lists/indices_data{last:%b%Y}.zip"] = monthly_list(last, lists[(y, m)] if lists else NAMES + FILLER)
+        dated = (list_days or {}).get((y, m), last)
+        files[f"lists/indices_data{last:%b%Y}.zip"] = monthly_list(dated, lists[(y, m)] if lists else NAMES + FILLER)
     files["actions/nse.csv"] = export(export_rows).encode()
     files["symbolchange.csv"] = ("NAME,OLD,NEW,DATE\n" + changes).encode()
     for name in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations"):

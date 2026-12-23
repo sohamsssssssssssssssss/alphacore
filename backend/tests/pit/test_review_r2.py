@@ -114,11 +114,17 @@ def test_two_bhavcopy_files_for_one_date_abort(tmp_path, repo):  # noqa: F811
     assert got["status"] == "fail" and {"DUPLICATE_ROW", "SCHEMA"} & {p["reason"] for p in got["problems"]}
 
 
+def test_a_row_under_a_reused_symbol_goes_to_the_holder_with_its_company_name(tmp_path, repo):  # noqa: F811
+    rows = [("N59", "Interim Dividend - Rs 1 Per Share", date(2013, 6, 3))]
+    got = check(tmp_path, repo, series=reused_symbol(), changes=LATER_RENAME, export_rows=rows)
+    assert not {"UNMATCHED_SYMBOL", "UNMATCHED_ACTION_ROW"} & {p["reason"] for p in got["problems"]}
+
+
 def test_an_export_row_whose_symbol_has_had_two_holders_aborts(tmp_path, repo):  # noqa: F811
     """
     A3 §10: an export row that names a listed security and cannot be matched aborts. The export uses later
     symbols for earlier events, so a row under a taken-over symbol may belong to either holder.
     """
-    rows = [("N59", "Interim Dividend - Rs 1 Per Share", date(2013, 6, 3))]
+    rows = [("N59", "Interim Dividend - Rs 1 Per Share", date(2013, 6, 3), "Neither Company Ltd.")]
     got = check(tmp_path, repo, series=reused_symbol(), changes=LATER_RENAME, export_rows=rows)
-    assert "UNMATCHED_ACTION_ROW" in {p["reason"] for p in got["problems"]}
+    assert "UNMATCHED_SYMBOL" in {p["reason"] for p in got["problems"]}

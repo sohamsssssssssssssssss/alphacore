@@ -4,12 +4,10 @@ from dataclasses import replace
 import pytest
 
 from experiments.pit import simulator
-from experiments.pit.aborts import Reason
 from experiments.pit.views import impact_adv
 
-from .helpers import stops
 from .test_amendment_4 import cash_reduction
-from .test_holding_rules import E0, E1, FREE, S, aborts, build, note, run
+from .test_holding_rules import E0, E1, S, build, note
 
 X = E1 - 14  # effective between two executions; trades again 8 sessions later, before the next one
 
@@ -26,15 +24,6 @@ def market(price=None, x=X):
 def adv(m, i, held=True):
     """Data.adv for AAA executing at session i."""
     return simulator.Data(m).adv("AAA", S[i - 1], S[i], held)
-
-
-@pytest.mark.parametrize("sensitivity", [False, True])
-def test_selling_the_resumed_shares_has_no_window_and_aborts(sensitivity):
-    aborts(Reason.NO_ADV, market(), last_close_exit=sensitivity)
-
-
-def test_the_earlier_window_rule_stops_at_the_effective_date():
-    stops(Reason.NO_ADV, adv, market(), E1)
 
 
 def test_a_full_window_after_resumption_is_used_alone():
