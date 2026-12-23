@@ -33,7 +33,7 @@ struct SequencerConfig {
 struct JournalData {
     SequencerConfig config;
     std::vector<Order> commands;          // commands[i] has sequence number i + 1
-    std::vector<std::uint32_t> checksums;  // of each record
+    std::vector<std::uint32_t> checksums;  // checksums[i] covers records 1..i+1, chained
     std::uint64_t whole_bytes{0};         // header and whole records
     std::uint64_t torn_bytes{0};          // to be cut off after them
 };
@@ -65,8 +65,9 @@ public:
     // Holds `command` for the next commit() and returns its sequence number. 0: refused, as route() would
     // (reason in *why), or the sequencer has failed.
     std::uint64_t append(const Order& command, RejectReason* why = nullptr);
-    // Writes, flushes, then applies each held command in order and calls done for it. False: nothing was
-    // applied, and the sequencer has failed for good.
+    // Writes, flushes, then applies each held command in order and calls done for it. False: the sequencer has
+    // failed for good (nothing applied if the write or flush failed; if the engine was stopped under it, the
+    // batch is on disk and recovery applies it). From inside done, commit() and snapshot() return false.
     bool commit(const Done& done = {}, const Idle& idle = {});
     // Cancels every resting order with an issued id (a gateway's), through the journal.
     bool cancel_issued_orders(const Idle& idle = {});
@@ -86,7 +87,7 @@ private:
     std::uint64_t append_issued(const Order& command, RejectReason* why = nullptr);
 
     std::uint64_t hold(const Order& command, RejectReason* why);
-    void apply(const Order& command, const Idle& idle);
+    bool apply(const Order& command, const Idle& idle);  // false: the engine is not running
     void quiesce();  // every applied command has been worked through
     void discard_events();
     void recover();
@@ -104,8 +105,9 @@ private:
     std::vector<Held> held_;
     std::uint64_t seq_{0};    // of the last committed command
     std::uint64_t bytes_{0};  // flushed length of the journal
-    std::uint32_t checksum_{0};  // of record seq_
+    std::uint32_t checksum_{0};  // of records 1..seq_
     std::uint64_t snapshot_seq_{0};
     bool failed_{false};
+    bool committing_{false};
     Recovery recovery_;
 };

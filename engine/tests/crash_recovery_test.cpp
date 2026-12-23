@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "cancel_reference.hpp"
+#include "durable_file.hpp"
 #include "sequencer.hpp"
 
 #ifdef __linux__
@@ -566,8 +567,10 @@ void test_corrupt_journal() {
     CHECK(recovered_book(path).rfind("refused", 0) == 0, "swapped records accepted");
 
     // A tail of zeros is torn; anything else after the last record is not.
-    write_file(path, good + std::string(100, '\0'));
+    write_file(path, good + std::string(kRecordBytes, '\0'));
     CHECK(recovered_book(path) == full, "zero tail");
+    write_file(path, good.substr(0, good.size() - 2 * kRecordBytes) + std::string(2 * kRecordBytes, '\0'));
+    CHECK(recovered_book(path).rfind("refused", 0) == 0, "two zeroed records cut as a torn tail");
     write_file(path, good + std::string(10, '\0') + "x");
     CHECK(recovered_book(path).rfind("refused", 0) == 0, "junk tail accepted");
 }
@@ -786,6 +789,118 @@ void test_order_of_operations() {
     CHECK(recovered_book(path) == reference(stream(1, 20), 20).book, "a command was skipped");
 }
 
+// ---- review findings ----------------------------------------------------------------------------------------
+
+Order ask_at(std::uint64_t id, std::int64_t price, std::uint32_t qty = 1) { return Order(id, price, qty, Side::ASK, 0); }
+
+// --stopped <journal>: commits more than a stopped engine's queue holds.
+int stopped_engine(const std::string& path) {
+    ::alarm(20);  // a hang is the failure
+    const auto owned = std::make_unique<MatchingEngine>(kWorkers);
+    MatchingEngine& engine = *owned;
+    Sequencer seq(engine, path);
+    engine.stop();
+    Order cancel;
+    cancel.command = CommandType::Cancel;
+    cancel.order_id = 1;
+    for (int i = 0; i < 70'000; ++i) seq.append(cancel);
+    return !seq.commit() && seq.failed() ? 0 : 2;
+}
+
+void test_review_findings() {
+    // snapshot() or commit() from inside done would record or apply a state the journal does not have.
+    {
+        const std::string path = fresh_dir("reentry") + "/journal";
+        std::string live;
+        {
+            const auto owned = std::make_unique<MatchingEngine>(kWorkers);
+            MatchingEngine& engine = *owned;
+            Sequencer seq(engine, path);
+            for (std::uint64_t i = 1; i <= 5; ++i) seq.append(ask_at(i, 100 + static_cast<std::int64_t>(i)));
+            CHECK(seq.commit([&](const Order&, std::uint64_t s) {
+                if (s != 1) return;
+                CHECK(!seq.snapshot(), "snapshot inside a commit");
+                seq.append(ask_at(6, 101));
+                CHECK(!seq.commit(), "commit inside a commit");
+            }), "commit");
+            CHECK(seq.commit(), "the command appended from done");
+            live = settled_dump(engine);
+        }
+        CHECK(recovered_book(path) == live, "live and recovered differ after re-entry");
+    }
+    // A throw from done leaves the rest of the batch unapplied: nothing more may run on that book.
+    {
+        const std::string path = fresh_dir("throws") + "/journal";
+        const auto owned = std::make_unique<MatchingEngine>(kWorkers);
+        MatchingEngine& engine = *owned;
+        Sequencer seq(engine, path);
+        for (std::uint64_t i = 1; i <= 3; ++i) seq.append(ask_at(i, 100));
+        try {
+            seq.commit([](const Order&, std::uint64_t) { throw std::logic_error("done"); });
+            CHECK(false, "the exception was swallowed");
+        } catch (const std::logic_error&) {
+        }
+        CHECK(seq.failed() && seq.append(ask_at(4, 100)) == 0 && !seq.snapshot(), "usable after a half-applied batch");
+    }
+    // A stopped engine must not hang the sequencer: the records are durable and recovery applies them.
+    {
+        const std::string path = fresh_dir("stopped") + "/journal";
+        const Run run = run_self({"--stopped", path});
+        CHECK(run.exit_code == 0, "stopped engine: exit " + std::to_string(run.exit_code));
+        CHECK(Sequencer::read_journal(path).commands.size() == 70'000, "stopped engine: records");
+    }
+    // What the codec would not read back must not be written.
+    {
+        const std::string path = fresh_dir("invalid") + "/journal";
+        {
+            const auto owned = std::make_unique<MatchingEngine>(kWorkers);
+            MatchingEngine& engine = *owned;
+            Sequencer seq(engine, path);
+            Order bad = ask_at(1, 100);
+            bad.side = static_cast<Side>(7);
+            CHECK(seq.append(bad) == 0, "an invalid side was accepted");
+            CHECK(seq.commit(), "commit");
+        }
+        CHECK(recovered_book(path).empty(), "journal unreadable after an invalid command: " + recovered_book(path));
+    }
+    // A snapshot belongs to a whole history, not to its last record.
+    {
+        const std::string dir = fresh_dir("history");
+        const auto make = [&](const std::string& path, std::int64_t first_price, bool snap) {
+            const auto owned = std::make_unique<MatchingEngine>(kWorkers);
+            MatchingEngine& engine = *owned;
+            Sequencer seq(engine, path);
+            seq.append(Order(1, first_price, 5, Side::BID, 0));
+            seq.append(Order(2, 90, 1, Side::BID, 0));
+            CHECK(seq.commit(), "commit");
+            if (snap) CHECK(seq.snapshot(), "snapshot");
+        };
+        make(dir + "/a", 100, true);
+        make(dir + "/b", 101, false);
+        fs::copy_file(dir + "/a.snap-2", dir + "/b.snap-2");
+        CHECK(recovered_book(dir + "/b") == "S0|1,101,5,0,0;2,90,1,0,0;|", "another history's snapshot was used");
+    }
+    // A snapshot the engine will not take whole (here: one order twice, checksum good) stops the start.
+    {
+        const std::string path = fresh_dir("twice") + "/journal";
+        {
+            const auto owned = std::make_unique<MatchingEngine>(kWorkers);
+            MatchingEngine& engine = *owned;
+            Sequencer seq(engine, path);
+            seq.append(ask_at(1, 100));
+            CHECK(seq.commit() && seq.snapshot(), "snapshot");
+        }
+        std::string file = read_file(path + ".snap-1");
+        const std::string order = file.substr(84, 54);
+        file = file.substr(0, 84) + order + order;
+        file[83] = 2;  // the count
+        const std::uint32_t crc = durable::crc32(reinterpret_cast<const std::uint8_t*>(file.data()), file.size());
+        for (int shift = 24; shift >= 0; shift -= 8) file += static_cast<char>(crc >> shift);
+        write_file(path + ".snap-1", file);
+        CHECK(recovered_book(path).rfind("refused", 0) == 0, "a refused snapshot order was ignored");
+    }
+}
+
 // ---- 5. counters, ownership, gateway orders ------------------------------------------------------------------
 
 Order issued(std::uint64_t id, std::uint32_t symbol, std::int64_t price, std::uint32_t qty, Side side,
@@ -859,9 +974,9 @@ void test_counters_and_gateway_orders() {
 #ifdef __linux__
 // ---- 6. the gateway (Linux only, like the gateway) -----------------------------------------------------------
 
-// --gateway <journal> <port>: serves until killed.
-int gateway_child(const std::string& path, std::uint16_t port) {
-    const auto owned = std::make_unique<MatchingEngine>(kWorkers);
+// --gateway <journal> <port> <books per worker>: serves until killed.
+int gateway_child(const std::string& path, std::uint16_t port, std::size_t books) {
+    const auto owned = std::make_unique<MatchingEngine>(kWorkers, 1, 100'000'001, 1, 0, books);
     MatchingEngine& engine = *owned;
     Sequencer seq(engine, path);
     Gateway gateway(engine, port, 1, true, &seq);
@@ -875,14 +990,14 @@ struct Server {
     std::string first_line;
 };
 
-Server start_gateway(const std::string& path, std::uint16_t port) {
+Server start_gateway(const std::string& path, std::uint16_t port, std::size_t books = 16384) {
     int fds[2];
     if (::pipe(fds) != 0) std::abort();
-    const std::string p = std::to_string(port);
+    const std::string p = std::to_string(port), b = std::to_string(books);
     const pid_t pid = ::fork();
     if (pid == 0) {
         ::dup2(fds[1], 1);
-        ::execl(g_self.c_str(), g_self.c_str(), "--gateway", path.c_str(), p.c_str(), nullptr);
+        ::execl(g_self.c_str(), g_self.c_str(), "--gateway", path.c_str(), p.c_str(), b.c_str(), nullptr);
         ::_exit(127);
     }
     ::close(fds[1]);
@@ -969,6 +1084,54 @@ void test_gateway() {
     kill_server(server);
     CHECK(records() == 25 + 20, "the cancels of recovered orders were not journaled: " + std::to_string(records()));
 }
+
+// Every order the engine refuses after its acknowledgement is reported, even more than its reject queue holds.
+void test_gateway_rejects() {
+    constexpr int kConnections = 80, kEach = 1000;  // 80,000 orders; the queue holds 65,536
+    const std::string path = fresh_dir("rejects") + "/journal";
+    const auto port = static_cast<std::uint16_t>(20000 + (::getpid() + 1) % 20000);
+    const Server server = start_gateway(path, port, 1);  // one book per worker: two orders can rest
+    std::vector<int> fds;
+    for (int c = 0; c < kConnections; ++c) fds.push_back(connect_to(port));
+    CHECK(ask(fds.back(), fix("D", "warm", "38=1\x01" "44=1\x01"), "39=0\x01", 1), "not serving");
+    ::kill(server.pid, SIGSTOP);  // so that everything is waiting when it polls again
+    for (int c = 0; c < kConnections; ++c) {
+        std::string msgs;
+        for (int i = 0; i < kEach; ++i)
+            msgs += "35=D\x01" "11=" + std::to_string(i) + "\x01" "38=1\x01" "44=5\x01" "54=1\x01" "55=S" +
+                    std::to_string(c * kEach + i) + "\x01" "10=000\x01";
+        CHECK(::send(fds[static_cast<std::size_t>(c)], msgs.data(), msgs.size(), 0) ==
+                  static_cast<ssize_t>(msgs.size()), "send");
+    }
+    ::kill(server.pid, SIGCONT);
+    long accepted = 0, rejected = 0;
+    for (const int fd : fds) {
+        std::string replies;
+        char buf[65536];
+        long acks = 0, rejects = 0;
+        std::size_t seen = 0;
+        // Until all are here (one connection gets one reject fewer), or 5 s of silence.
+        while (acks < kEach || rejects < kEach - 1) {
+            const ssize_t r = ::recv(fd, buf, sizeof(buf), 0);
+            if (r <= 0) break;
+            replies.append(buf, static_cast<std::size_t>(r));
+            for (auto at = replies.find("39=", seen); at != std::string::npos && at + 3 < replies.size();
+                 at = replies.find("39=", at + 1)) {
+                if (replies[at + 3] == '0') ++acks;
+                if (replies[at + 3] == '8') ++rejects;
+                seen = at + 1;
+            }
+        }
+        accepted += acks;
+        rejected += rejects;
+        ::close(fd);
+    }
+    kill_server(server);
+    CHECK(accepted == kConnections * kEach, "accepted " + std::to_string(accepted));
+    // "warm" took one of the two books.
+    CHECK(rejected == kConnections * kEach - 1, "rejected " + std::to_string(rejected) + " of " +
+                                                    std::to_string(kConnections * kEach - 1));
+}
 #endif
 
 // ---- 7. a million commands (information only) ----------------------------------------------------------------
@@ -1032,9 +1195,11 @@ int main(int argc, char** argv) {
     if (mode == "--child") return child(argv + 2);
     if (mode == "--disk-full") return disk_full(argv[2]);
     if (mode == "--open") return open_only(argv[2]);
+    if (mode == "--stopped") return stopped_engine(argv[2]);
     if (mode == "--recover") return recover_timed(argv[2]);
 #ifdef __linux__
-    if (mode == "--gateway") return gateway_child(argv[2], static_cast<std::uint16_t>(std::stoi(argv[3])));
+    if (mode == "--gateway")
+        return gateway_child(argv[2], static_cast<std::uint16_t>(std::stoi(argv[3])), std::stoull(argv[4]));
 #endif
 
     std::uint64_t seed = 1;
@@ -1050,6 +1215,7 @@ int main(int argc, char** argv) {
 #ifdef __linux__
     if (mode == "--gateway-only") {
         test_gateway();
+        test_gateway_rejects();
     } else
 #endif
     if (mode == "--million") {
@@ -1072,10 +1238,12 @@ int main(int argc, char** argv) {
         run("second process and refusals", test_second_process_and_refusals);
         run("corrupt journal", test_corrupt_journal);
         run("corrupt snapshot", test_corrupt_snapshot);
+        run("review findings", test_review_findings);
         run("kill during recovery", test_kill_during_recovery);
         run("random kills", [&] { test_random_kills(seed, scenarios); });
 #ifdef __linux__
         run("gateway", test_gateway);
+        run("gateway rejects", test_gateway_rejects);
 #endif
     }
     if (failures == 0) fs::remove_all(g_dir);

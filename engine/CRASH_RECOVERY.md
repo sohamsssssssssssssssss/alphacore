@@ -17,6 +17,9 @@ One thread owns a `Sequencer`, and every command that changes the engine goes th
 2. `commit()` writes the held records, flushes them (`F_FULLFSYNC` on macOS, `fsync` on Linux, no fallback), then
    applies them in order with `replay()` and reports each one done. Several records share one flush (group commit).
    Nothing is applied or acknowledged before the flush returns.
+   `commit()` and `snapshot()` called from inside a done callback return false. If done throws, or the engine is
+   stopped under a commit that then finds a queue full, the sequencer fails: the batch is on disk and the next
+   start applies it.
 
 `replay()` is the call recovery uses too, so live and recovered application cannot differ. `QueueFull` is retried
 (draining the caller's events meanwhile), never skipped: the record is already in the journal.
@@ -42,7 +45,7 @@ Every record is the same size, which settles torn versus corrupt:
 | At the end of the file | Action |
 |---|---|
 | fewer than 4 bytes, or `length` = 50 and fewer than 68 bytes | torn: cut, flush, report |
-| only zero bytes | torn (size grew, data did not): cut, flush, report |
+| at most 68 bytes, all zero | torn (size grew, data did not): cut, flush, report |
 | anything else: wrong length, checksum, version, sequence number or payload, at any position | refuse to start, naming the offset |
 
 A complete last record with a bad checksum is refused, not cut: cutting it could drop an acknowledged command.
@@ -57,12 +60,12 @@ it has no configuration, sequence numbers or checksums to recover safely from.
 `stop()` (workers drain), `snapshot_all()`, `start()`. Pending events stay queued for the consumer.
 
 ```
-"ACSN" | u32 version=1 | header's configuration | u64 seq | u32 crc of record seq | u64 next order id |
+"ACSN" | u32 version=1 | header's configuration | u64 seq | u32 chained crc of records 1..seq | u64 next order id |
 u32 next source | u64 count | count commands (command_codec + u32 filled) | u32 crc
 ```
 
 Written to `.tmp`, flushed, renamed, directory flushed. The newest two are kept. The journal is never shortened,
-so any snapshot, or none, gives the same book. A snapshot that fails its checksum, configuration or record binding
+so any snapshot, or none, gives the same book. A snapshot that fails its checksum, configuration or history binding
 is skipped for the one before it. A **valid** snapshot newer than the journal's end means acknowledged records are
 missing: refuse to start.
 
@@ -114,6 +117,11 @@ or replies it did not receive. It must assume its orders were cancelled, after p
   loses those notices for good. The book is right; the publication is gone.
 - A journal shortened exactly at a record boundary (by something other than a crash) looks like a shorter journal.
   Only a snapshot that reaches further reveals it. Deleting or restoring old files defeats this.
+- The last record, if wiped to zeros, looks like one that never arrived and is cut.
+- The header binds the engine's arguments, not the build: a binary with another order-pool size or other safety
+  checks can refuse different orders on replay.
+- A flush fails and the process dies before the batch is cut off: a restart reads it from the page cache, and a
+  later power cut can still lose it.
 - A damaged record stops the start until a person decides. There is no repair tool.
 - No compaction: the journal grows about 68 bytes per command for ever.
 - One machine, one disk. No replication, no protection from losing the disk.

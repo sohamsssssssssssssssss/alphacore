@@ -638,6 +638,8 @@ void Gateway::run() {
                             "35=8\x01" "11=" + meta->second.cl_ord_id + "\x01" + side_field(meta->second.side) +
                                 "39=0\x01");
                 }
+                // The engine's reject queue is bounded and drops the oldest: empty it as the batch goes.
+                drain_rejects();
             },
             [&] {
                 if (!drain_events()) {

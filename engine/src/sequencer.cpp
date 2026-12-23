@@ -37,6 +37,12 @@ std::uint64_t take(const std::uint8_t*& at, int bytes) {
     return v;
 }
 void seal(Bytes& out, std::size_t from = 0) { put(out, durable::crc32(out.data() + from, out.size() - from), 4); }
+std::uint32_t chained(std::uint32_t before, const std::uint8_t* record) {
+    Bytes link;
+    put(link, before, 4);
+    link.insert(link.end(), record + kRecordBytes - 4, record + kRecordBytes);
+    return durable::crc32(link.data(), link.size());
+}
 bool sealed(const std::uint8_t* p, std::size_t n) {
     const std::uint8_t* at = p + n - 4;
     return take(at, 4) == durable::crc32(p, n - 4);
@@ -153,8 +159,9 @@ JournalData parse(const std::string& path, const Bytes& file) {
         if (left < 4) break;  // torn
         at = p;
         if (take(at, 4) != kPayloadBytes) {
-            // Zeros to the end: the file grew but the data never arrived.
-            if (std::all_of(p, p + left, [](std::uint8_t b) { return b == 0; })) break;
+            // At most one record of zeros: the file grew but the data never arrived. More could be
+            // acknowledged records wiped, so that is refused.
+            if (left <= kRecordBytes && std::all_of(p, p + left, [](std::uint8_t b) { return b == 0; })) break;
             refuse(path, where + "wrong length");
         }
         if (left < kRecordBytes) break;  // torn
@@ -164,9 +171,8 @@ JournalData parse(const std::string& path, const Bytes& file) {
         if (take(at, 2) != kVersion || !command_codec::decode(at, kPayloadBytes, command)) {
             refuse(path, where + "unknown version or payload");
         }
-        const std::uint8_t* crc = p + kRecordBytes - 4;
+        data.checksums.push_back(chained(data.checksums.empty() ? 0 : data.checksums.back(), p));
         data.commands.push_back(command);
-        data.checksums.push_back(static_cast<std::uint32_t>(take(crc, 4)));
         off += kRecordBytes;
     }
     data.whole_bytes = off;
@@ -316,9 +322,14 @@ void Sequencer::recover() {
     std::size_t n = 0;
     const auto feed = [&](const Order& command, const char* point) {
         (void)step(point);
-        apply(command, drop);
+        if (!apply(command, drop)) refuse(path_, "the engine was stopped during recovery");
         if (++n % 1024 == 0) discard_events();
     };
+    const auto refusals = [&] {
+        return engine_.rejected_orders() - engine_.reject_count(RejectReason::QueueFull) -
+               engine_.reject_count(RejectReason::EngineStopping);
+    };
+    const std::uint64_t before = refusals();
     for (const Order& order : snapshot.orders) {
         Order add = order;
         add.command = CommandType::New;
@@ -332,9 +343,8 @@ void Sequencer::recover() {
         }
     }
     if (snapshot.seq != 0) {
-        const std::uint64_t before = engine_.rejected_orders();
         quiesce();
-        if (engine_.rejected_orders() != before) refuse(path_, "a snapshot order was refused");
+        if (refusals() != before) refuse(path_, "a snapshot order was refused");
         engine_.next_order_id_.store(std::max(engine_.next_order_id_.load(), snapshot.next_order_id));
         engine_.next_source_.store(std::max(engine_.next_source_.load(), snapshot.next_source));
     }
@@ -363,11 +373,12 @@ void Sequencer::quiesce() {
 }
 
 // The record is already in the journal, so a queue that is full for the moment is retried, never skipped.
-void Sequencer::apply(const Order& command, const Idle& idle) {
+bool Sequencer::apply(const Order& command, const Idle& idle) {
     for (;;) {
         RejectReason why = RejectReason::QueueFull;  // what a test that fails this step stands for
-        if (step("apply") && engine_.replay(command, &why)) return;
-        if (why != RejectReason::QueueFull && why != RejectReason::EngineStopping) return;
+        if (step("apply") && engine_.replay(command, &why)) return true;
+        if (why != RejectReason::QueueFull && why != RejectReason::EngineStopping) return true;
+        if (!engine_.started_.load()) return false;  // a stopped engine's queue never empties
         if (idle) idle();
         else std::this_thread::yield();
     }
@@ -406,7 +417,7 @@ std::uint64_t Sequencer::hold(const Order& command, RejectReason* why) {
     const Bytes payload = command_codec::encode(command);
     Held held;
     // Apply what a recovery would read back, not the caller's object.
-    (void)command_codec::decode(payload.data(), payload.size(), held.command);
+    if (!command_codec::decode(payload.data(), payload.size(), held.command)) return reject(RejectReason::SafetyCheck);
     put(held.record, kPayloadBytes, 4);
     put(held.record, seq, 8);
     put(held.record, kVersion, 2);
@@ -417,7 +428,7 @@ std::uint64_t Sequencer::hold(const Order& command, RejectReason* why) {
 }
 
 bool Sequencer::commit(const Done& done, const Idle& idle) {
-    if (failed_) return false;
+    if (failed_ || committing_) return false;
     if (held_.empty()) return true;
     std::vector<Held> batch;
     batch.swap(held_);
@@ -436,21 +447,33 @@ bool Sequencer::commit(const Done& done, const Idle& idle) {
     }
     (void)step("flushed");
     bytes_ += out.size();
-    const std::uint8_t* crc = out.data() + out.size() - 4;
-    checksum_ = static_cast<std::uint32_t>(take(crc, 4));
+    for (std::size_t at = 0; at < out.size(); at += kRecordBytes) checksum_ = chained(checksum_, out.data() + at);
     const std::uint64_t first = seq_ + 1;
     seq_ += batch.size();
 
-    for (std::size_t i = 0; i < batch.size(); ++i) {
-        apply(batch[i].command, idle);
-        (void)step("applied");
-        if (done) done(batch[i].command, first + i);
+    committing_ = true;
+    try {
+        for (std::size_t i = 0; i < batch.size(); ++i) {
+            if (!apply(batch[i].command, idle)) {
+                failed_ = true;
+                break;
+            }
+            (void)step("applied");
+            if (done) done(batch[i].command, first + i);
+        }
+    } catch (...) {
+        failed_ = true;  // the rest of the batch is not applied, so nothing may run on this book
+        committing_ = false;
+        throw;
     }
+    committing_ = false;
+    if (failed_) return false;
     if (options_.snapshot_every != 0 && seq_ - snapshot_seq_ >= options_.snapshot_every) (void)snapshot();
     return true;
 }
 
 bool Sequencer::cancel_issued_orders(const Idle& idle) {
+    if (failed_ || committing_) return false;
     quiesce();
     for (const BookSnapshot& book : engine_.snapshot_all()) {
         for (const auto* side : {&book.bids, &book.asks}) {
@@ -471,7 +494,7 @@ bool Sequencer::cancel_issued_orders(const Idle& idle) {
 }
 
 bool Sequencer::snapshot() {
-    if (failed_ || seq_ == 0) return false;
+    if (failed_ || committing_ || seq_ == 0) return false;
     snapshot_seq_ = seq_;  // also after a failure: the next try is a full interval later
 
     engine_.stop();
