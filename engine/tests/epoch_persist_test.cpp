@@ -312,6 +312,60 @@ bool unreadable_file_refused() {
     return true;
 }
 
+// A relative path would follow chdir() to a different file, lock and all.
+bool relative_path_refused() {
+    TempDir t;
+    CHECK(::chdir(t.dir.c_str()) == 0);
+    CHECK(refuses(0, "epoch", true));
+    return true;
+}
+
+// The first save would rename a regular file over the link and split the node's history in two.
+bool symlinked_file_refused() {
+    TempDir t;
+    create(0, t.file(), 2);
+    CHECK(::symlink(t.file().c_str(), t.file("log").c_str()) == 0);
+    CHECK(refuses(0, t.file("log")));
+    CHECK(refuses(0, t.file("log"), true));
+    CHECK(::symlink("nowhere", t.file("journal").c_str()) == 0);
+    CHECK(refuses(0, t.file("journal"), true));  // dangling: not a missing file
+    return true;
+}
+
+// Only one save may be in progress: a second change waits until the first is saved and acted on.
+bool nothing_overtakes_a_save() {
+    for (const bool promoting : {true, false}) {
+        std::printf("  first save from %s\n", promoting ? "promote()" : "accept()");
+        TempDir t;
+        std::atomic<int> writes{0};
+        std::atomic<bool> release{false};
+        {
+            LeaderLease b(1, EpochFile{t.file(), true});
+            epoch_test_hooks::at = [&](const char* p, std::uint64_t) {
+                if (std::string(p) == "write") ++writes;
+                if (std::string(p) == "flush_file") wait_for([&] { return release.load(); });
+                return 0;
+            };
+            std::thread first([&] { promoting ? (void)b.promote() : (void)b.accept(4); });
+            const bool started = wait_for([&] { return writes.load() == 1; });
+            std::thread second([&] { b.accept(8); });
+            std::thread third([&] { (void)b.promote(); });
+            std::this_thread::sleep_for(std::chrono::milliseconds(200));
+            const int during = writes.load();
+            release = true;
+            first.join();
+            second.join();
+            third.join();
+            epoch_test_hooks::at = nullptr;
+            CHECK(started);
+            CHECK(during == 1);
+        }
+        LeaderLease again(1, EpochFile{t.file()});
+        CHECK(again.max_seen() >= 8);
+    }
+    return true;
+}
+
 // ── write failures ───────────────────────────────────────────────────
 
 bool failed_save_at_every_step() {
@@ -574,10 +628,13 @@ bool no_deadlock_with_heartbeat_thread() {
     std::atomic<bool> stop{false};
     std::vector<std::thread> threads;
     threads.emplace_back([&] {
-        while (!stop) b.accept_and_apply(b.max_seen(), [&] {
-            (void)b.is_current();
-            std::this_thread::sleep_for(std::chrono::milliseconds(1));
-        });
+        while (!stop) {
+            b.accept_and_apply(b.max_seen(), [&] {
+                (void)b.is_current();
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            });
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));  // glibc mutexes are not fair
+        }
     });
     threads.emplace_back([&] {
         while (!stop) {
@@ -645,7 +702,9 @@ int main(int argc, char** argv) {
         T(unreadable_file_refused),       T(failed_save_at_every_step),
         T(failed_new_node_refused),       T(disk_full),
         T(read_only_folder),              T(failing_disk_does_not_promote_over_live_primary),
-        T(second_user_refused),           T(killed_at_random_points),
+        T(second_user_refused),           T(relative_path_refused),
+        T(symlinked_file_refused),        T(nothing_overtakes_a_save),
+                  T(killed_at_random_points),
         T(no_deadlock_with_heartbeat_thread),
     };
 #undef T
