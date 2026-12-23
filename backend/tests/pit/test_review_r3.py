@@ -227,9 +227,9 @@ def test_statistics_match_an_independent_bootstrap():
     assert report.verdict({"ci_lower": 1e-12})[0].startswith("Candidate")
 
 
-# ---------- behaviour recorded for a rule question (passes; see findings) ----------
+# ---------- Amendment 6, answer 8 ----------
 
-def test_recorded_new_shares_of_a_cash_reduction_that_never_trade_depend_on_the_delivery_date():
+def test_new_shares_of_a_cash_reduction_that_never_trade_are_worth_nothing_whenever_delivered():
     got = {}
     for label, delivery in (("before_mark", E1 - 2), ("after_mark", MARK + 30)):
         m = build({"AAA": E1 - 5}, {"AAA": [Cessation("AAA", "reduction", "src", effective=S[E1 - 5], ratio=0.5,
@@ -238,7 +238,7 @@ def test_recorded_new_shares_of_a_cash_reduction_that_never_trade_depend_on_the_
                                             Cessation("AAA", "suspension", "src", effective=S[E1 - 4])]})
         run = simulator.simulate(m, CFG)
         got[label] = run.terminal_equity
-    assert got["after_mark"] > got["before_mark"] * 1.05
+    assert got["after_mark"] == pytest.approx(got["before_mark"])
 
 
 # ---------- terminal rules, sensitivity, claims, ADV fallback, same-day factors: by hand ----------

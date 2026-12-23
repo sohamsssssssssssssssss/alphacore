@@ -276,7 +276,7 @@ def test_a_booked_claim_not_delivered_by_the_mark_follows_the_same_rule(back, sh
 
 LEDGER = {"security": "N59", "kind": "reduction", "source": "s", "effective": "2013-06-14", "ratio": 0.8,
           "cash_per_share": 10, "cash_date": "2013-06-24", "share_date": "2013-06-20"}
-TYPED = {"symbol": "N59", "kind": "reduction", "ex_date": "2013-06-14", "source": "s", "old_shares": 10,
+TYPED = {"symbol": "N59", "kind": "capital_reduction", "ex_date": "2013-06-14", "source": "s", "old_shares": 10,
          "new_shares": 8, "with_cash": True}
 ROW = [("N59", "Capital Reduction", date(2013, 6, 14))]
 

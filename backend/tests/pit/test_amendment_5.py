@@ -157,12 +157,12 @@ def test_a_covered_distribution_keeps_its_documented_share_basis():
     assert ac.combine(group, 100, 60) == (pytest.approx(0.6), 0.5)
 
 
-def test_a_trading_cash_reduction_is_never_also_booked_as_new_shares():
+def test_a_claim_is_booked_at_an_execution_before_the_name_trades_again():  # Amendment 6, answer 1
     # ex-date the session before an execution, then dark at that execution and back two sessions later
     record = replace(cash_reduction(), effective=S[E1 - 1])
     result = run(build(absent(E1, E1 + 2), cessations=[note(E1), record]))
-    assert [r.claims for r in result.rebalances] == [0, 0, 0]
-    flat_equity(result)
+    first, second, _ = result.rebalances
+    assert second.claims == pytest.approx(first.holdings["AAA"] * (0.5 * 100 + 10)) and "AAA" not in second.holdings
 
 
 def test_a_deferred_swap_stays_held_through_the_execution_that_cannot_value_it():

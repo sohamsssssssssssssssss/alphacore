@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from bisect import bisect_left, bisect_right
 from collections import Counter
 from dataclasses import asdict, dataclass, fields, replace
@@ -103,12 +104,13 @@ class SymbolIndex:
     """identity.security_for over indexed observations: (symbol, date) -> security or None."""
 
     def __init__(self, observations, chains, changes):
-        self.changes, self.by_key = changes, {}
+        self.changes, self.by_key, self.by_symbol = changes, {}, {}
         # in date order; keyed by the name each observation leads to, keeping only the days the answer changes
         for day, group in groupby(observations, key=itemgetter(0)):
             today = {}
             for _, symbol, isin in group:
                 today.setdefault(idn.canonical(symbol, day, changes), set()).add(chains.security_of[isin])
+                self.by_symbol.setdefault(symbol, set()).add(chains.security_of[isin])
             for key, found in today.items():
                 days, answers = self.by_key.setdefault(key, ([], []))
                 if not answers or answers[-1] != found:
@@ -119,6 +121,10 @@ class SymbolIndex:
         """The key of the bars of whoever `symbol` means on `on`."""
         return idn.resolve_key(symbol, on, self.changes,
                                lambda k: bisect_right(self.by_key.get(k, ((), ()))[0], on) > 0)
+
+    def holders(self, symbol):
+        """Every security that ever traded as `symbol`."""
+        return self.by_symbol.get(symbol, set())
 
     def displaced(self, symbol, on):
         """Did `symbol` have a holder of its own on `on` that another security has replaced since?"""
@@ -195,11 +201,20 @@ def _stops_after_ex_date(rows, sessions, ex_date):
     return day in rows and valid_observation(rows[day]) and not ac.keeps_trading(rows, sessions, ex_date)
 
 
-def _resumed_reduction(rows, sessions, records, ex_date):
-    """A cash reduction of the ledger, on this date, on a name that does not keep trading (A5 §1)."""
+def _sourced_review(raw):
+    """The official files checked for the date, and what they showed (Amendment 6, answer 5)."""
+    files = raw.get("files")
+    return bool(raw.get("finding") == "no action found" and isinstance(files, list) and files and all(
+        isinstance(f, dict) and f.get("name") and re.fullmatch("[0-9a-f]{64}", str(f.get("sha256"))) for f in files))
+
+
+def _ledger_reduction(records, ex_date):
+    """A cash reduction of the ledger on this date: it replaces the row's reading (Amendment 6, answer 9)."""
     # the same date only: a reduction is never matched by closeness (A3 §11)
-    return any(c.kind == "reduction" and c.cash_per_share and c.effective == ex_date
-               and not ac.keeps_trading(rows, sessions, c.effective) for c in records)
+    return any(c.kind == "reduction" and c.cash_per_share and c.effective == ex_date for c in records)
+
+
+APRIL_2013_LIST = date(2013, 4, 18)  # accepted by protocol §2
 
 
 def _read_universe(data):
@@ -376,10 +391,10 @@ def _load(root, universe_path, window):
                     rows.get(security, {}), sessions, ex_date):  # A5 §1: the ex-date open may not price it
                 problems.append(Problem(Reason.NO_OPEN_WITHIN_5, "scheme row on a name that does not keep trading "
                                         "and has no consideration record", symbol, ex_date))
-            if readings and _resumed_reduction(rows.get(security, {}), sessions, cessations.get(security, []), ex_date):
+            if readings and _ledger_reduction(cessations.get(security, []), ex_date):
                 to_cessation += [{"symbol": r["symbol"], "ex_date": ex_date.isoformat(), "row": purpose}
                                  for x in readings if x.kind is ac.Kind.REDUCTION]
-                readings = [x for x in readings if x.kind is not ac.Kind.REDUCTION]  # booked under A4 §9
+                readings = [x for x in readings if x.kind is not ac.Kind.REDUCTION]  # booked from the ledger
                 if not readings:
                     continue
             mine = []
@@ -433,9 +448,14 @@ def _load(root, universe_path, window):
     for raw in archive.records("terms/reviews.jsonl"):
         day = date.fromisoformat(raw["date"])
         security = resolve(raw["symbol"], day, "review")
-        reviews[(security, day)] = raw["result"]
+        if raw["result"] != "no_missing_action" or _sourced_review(raw):
+            reviews[(security, day)] = raw["result"]
 
     rank_dates = {ym: max(d for d in sessions if (d.year, d.month) == ym) for ym in window.months()}
+    for ym, rank in rank_dates.items():
+        # read_zip holds the month, so a date after the rank date has no session in between
+        if (rank - lists[ym].as_of).days > 5 and lists[ym].as_of != APRIL_2013_LIST:
+            raise _abort(Reason.LIST_SCHEMA, f"list dated {lists[ym].as_of}, more than 5 days before {rank}")
     after = [d for d in sessions if d > rank_dates[window.last_rank]]
     later_month = [d for d in after if (d.year, d.month) != (after[0].year, after[0].month)] if after else []
     if not later_month:

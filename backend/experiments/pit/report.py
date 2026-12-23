@@ -61,6 +61,8 @@ def _side(data, result):
             "carried_prices": carried,
             "adv_fallbacks": [{"date": r.day.isoformat(), "security": s, "window_end": e.isoformat()}
                               for r in rebalances for s, e in r.adv_fallbacks],
+            "adv_short": [{"date": r.day.isoformat(), "security": s, "sessions": n}
+                          for r in rebalances for s, n in r.adv_short],
             "dropped_targets": [{"date": r.day.isoformat(), "security": s} for r in rebalances for s in r.dropped],
             "rebalances": [{"rank_date": r.rank_date.isoformat(), "execution": r.day.isoformat(),
                             "positions": len(r.holdings), "costs": r.costs, "claims": r.claims, "cash": r.cash,
@@ -118,7 +120,7 @@ def assemble(arms, aborted, sensitivity, yahoo, record, prepared):
     d = prepared.loaded
     for arm in arms.values():  # security ids -> the symbol on that date
         for side in ("basket", "benchmark"):
-            for key in ("carried_prices", "adv_fallbacks", "dropped_targets"):
+            for key in ("carried_prices", "adv_fallbacks", "adv_short", "dropped_targets"):
                 for x in arm[side][key]:
                     x["security"] = d.symbol(x["security"], date.fromisoformat(x["date"]))
     shown = {(x["symbol"], x["ex_date"]): x for x in record["demergers"]}
@@ -163,6 +165,7 @@ def render(result):
 
     lines = ["# Registry #17: 12-1 momentum on point-in-time Nifty 500 membership", "",
              f"**{result['outcome']}.** " + " ".join(result["wording"]), "",
+             "Point-in-time membership here is a retrospective reconstruction of effective membership.", "",
              "## Monthly active IR", "", "| Run | Months | IR | 95% lower | 95% upper |", "|---|---|---|---|---|"]
     for arm, got in result["arms"].items():
         lines.append(stats_row(arm, got["statistics"]))
@@ -212,8 +215,10 @@ def render(result):
                      f"{len(months)} periods; skipped at the start: "
                      + (", ".join(f"{x['rank_date']} ({x['eligible']} eligible)" for x in got["start_skips"]) or "none"))
     lines += ["", "## Inputs used by exception", "",
-              "| Arm | Side | Carried prices | Earlier ADV window | Unheld target dropped |", "|---|---|---|---|---|"]
+              "| Arm | Side | Carried prices | Earlier ADV window | Short ADV window | Unheld target dropped |",
+              "|---|---|---|---|---|---|"]
     lines += [f"| {arm} | {side} | {len(got[side]['carried_prices'])} | {len(got[side]['adv_fallbacks'])} | "
+              f"{len(got[side]['adv_short'])} | "
               f"{len(got[side]['dropped_targets'])} |"
               for arm, got in result["arms"].items() for side in ("basket", "benchmark")]
     lines += ["", "Each use, with source date and age, is listed in result.json.", "",

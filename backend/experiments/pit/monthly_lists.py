@@ -50,12 +50,12 @@ def split_names(rests):
     return frozenset(names), frozenset(unsplit)
 
 
-def _build(as_of, symbols, names=frozenset(), unsplit=frozenset()):
+def _build(as_of, symbols, names=frozenset(), unsplit=frozenset(), named=frozenset()):
     if len(symbols) != len(set(symbols)):
         raise _stop(Reason.LIST_SCHEMA, f"list {as_of}: repeated symbol")
     if not ROWS[0] <= len(symbols) <= ROWS[1]:
         raise _stop(Reason.LIST_ROW_COUNT, f"list {as_of}: {len(symbols)} rows")
-    return MonthlyList(as_of, frozenset(symbols), names, unsplit)
+    return MonthlyList(as_of, frozenset(symbols), names, unsplit, named)
 
 
 @dataclass(frozen=True)
@@ -64,6 +64,7 @@ class MonthlyList:
     symbols: frozenset
     names: frozenset = frozenset()
     unsplit_names: frozenset = frozenset()  # PDF "name industry" text that could not be split
+    named: frozenset = frozenset()          # (symbol, company name), where the name could be read
 
 
 @dataclass(frozen=True)
@@ -86,7 +87,8 @@ def parse_csv(text):
         as_of = datetime.strptime(dates.pop(), "%d-%m-%Y").date()
     except ValueError as exc:
         raise _stop(Reason.LIST_SCHEMA, f"CSV date: {exc}") from exc
-    return _build(as_of, [r[2].strip() for r in table[1:]], frozenset(r[3].strip() for r in table[1:]))
+    return _build(as_of, [r[2].strip() for r in table[1:]], frozenset(r[3].strip() for r in table[1:]),
+                  named=frozenset((r[2].strip(), r[3].strip()) for r in table[1:]))
 
 
 def parse_pdf_lines(lines):
@@ -111,7 +113,10 @@ def parse_pdf_lines(lines):
             raise _stop(Reason.LIST_SCHEMA, f"unrecognised line: {line}")
     if not titled or len(dates) != 1:
         raise _stop(Reason.LIST_SCHEMA, f"title found: {titled}; date lines: {sorted(dates)}")
-    return _build(datetime.strptime(dates.pop(), "%B %d, %Y").date(), symbols, *split_names(rests))
+    names, unsplit = split_names(rests)
+    named = frozenset((s, n) for s, rest in zip(symbols, rests) for n in names
+                      if rest == n or rest.startswith(n + " "))
+    return _build(datetime.strptime(dates.pop(), "%B %d, %Y").date(), symbols, names, unsplit, named)
 
 
 def read_zip(path, year, month, data=None):
