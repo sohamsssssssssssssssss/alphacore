@@ -465,3 +465,61 @@ def test_the_simulator_withholds_a_scheme_factor_until_a_trade_shows_it():
     data = simulator.Data(m)
     assert data.events_at("A", S_[x]) == [] and [e.f for e in data.events_at("A", S_[x + 1])] == [pytest.approx(0.5, rel=0.02)]
     assert "A" not in data.eligible(S_[x])[0]  # unadjusted at its ex-date rank: the 40% filter drops it
+
+
+# ---------- 1: the same invariance with factors around rank dates, of both kinds ----------
+
+RANKS = [S.index(d) for d in month_ends(S) if S.index(d) >= 260 and S.index(d) < len(S) - 15]
+
+
+def with_scheme_row(market, name, x, gap, f):
+    """A scheme row on session x: the price falls by f there; `name` is dark after x until x + gap."""
+    rows, price = {}, None
+    for i, day in enumerate(S):
+        row = market.rows[name].get(day)
+        if row is None or x < i < x + gap:
+            continue
+        if i >= x:
+            row = replace(row, open=round(row.open * f, 2), close=round(row.close * f, 2))
+        rows[day] = replace(row, prevclose=price or row.prevclose)
+        price = row.close
+    action = Action(name, Kind.DEMERGER, S[x], "row", if_trading=True)
+    return replace(market, rows={**market.rows, name: rows}, actions={**market.actions, name: [action]})
+
+
+def forced_market(seed):
+    """Random market with factors known only by trading, on either side of rank and execution dates."""
+    rng = random.Random(10_000 + seed)
+    market, tags = random_market.make(seed)
+    for name in plain_names(market, tags)[:8]:
+        x = rng.choice(RANKS[1:]) + rng.choice([-4, -2, -1, 0, 2, 3])
+        gap = rng.choice([1, 2, 3, 4, 5, 6, 8, 30])
+        if rng.random() < 0.5:
+            market = with_cash_reduction(market, name, x, gap, rng.uniform(0.7, 0.99))
+        else:
+            market = with_scheme_row(market, name, x, gap, rng.uniform(0.65, 0.95))
+    return market
+
+
+@pytest.mark.parametrize("seed", range(80))
+def test_factors_around_rank_dates_are_read_only_as_known(seed):
+    market = forced_market(seed)
+    config = BASKET if seed % 2 else Config(min_eligible=5, top_divisor=1)
+    full = walk_to(market, config, market.sessions[-1])
+    for k, day in enumerate(EXEC):
+        if day >= len(S):
+            continue
+        last = S[day]
+        want = [t for t in full if t[0] <= last]
+        got = walk_to(after_cut(market, last, seed * 100 + k), config, last)
+        assert got == want, last
+
+
+@pytest.mark.parametrize("seed", range(80))
+def test_eligibility_at_a_rank_date_reads_nothing_after_it(seed):
+    market = forced_market(seed)
+    full = simulator.Data(market)
+    for rank, _ in simulator.schedule(full):
+        cut = simulator.Data(after_cut(market, rank, seed))
+        assert cut.eligible(rank) == full.eligible(rank), rank
+        assert cut.failed_rules(rank) == full.failed_rules(rank), rank
