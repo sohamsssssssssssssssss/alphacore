@@ -1,4 +1,6 @@
 """The nine findings of the final review at 69d08ee. Synthetic data only."""
+import hashlib
+import json
 import random
 from dataclasses import replace
 from datetime import date
@@ -15,6 +17,7 @@ from . import random_market
 from .archive_helpers import DAYS, FILLER, MONTHS, NAMES, WINDOW, closes, universe_file, write_archive
 from .random_market import EXEC, S
 from .test_amendment_5 import DAY, DIK, cash_record, loaded
+from .test_runner import repo, yahoo  # noqa: F401
 
 BASKET = Config(min_eligible=5, top_divisor=3)
 
@@ -258,3 +261,28 @@ def test_a_ticker_reused_after_the_window_means_its_holder_at_the_list_date(tmp_
     for members in got.members["frozen_list"].values():
         assert "INEBOLD" in members and not {"INEN00", "INEN02"} & members
     assert got.frozen_not_traded == ["N02"]
+
+
+# ---------- 6: every file in the manifest is verified, in both phases ----------
+
+def listed_file(root, path, data):
+    (root / path).parent.mkdir(exist_ok=True)
+    (root / path).write_bytes(data)
+    manifest = json.loads((root / "MANIFEST.json").read_text())
+    manifest["files"].append({"path": path, "sha256": hashlib.sha256(data).hexdigest()})
+    (root / "MANIFEST.json").write_text(json.dumps(manifest))
+
+
+@pytest.mark.parametrize("path", ["circulars/CMTR1.pdf", "bhavcopy/cm01JAN2024bhav.csv.zip"],
+                         ids=["circular", "bhavcopy outside the window"])
+def test_a_changed_file_that_nothing_parses_stops_both_phases(tmp_path, repo, path):
+    root = write_archive(tmp_path / "a")
+    listed_file(root, path, b"as downloaded")
+    universe, record = universe_file(tmp_path, NAMES), tmp_path / "check.json"
+    assert runner.check(root, universe, record, repo=repo, window=WINDOW)["status"] == "pass"
+    (root / path).write_bytes(b"changed since")
+    with pytest.raises(runner.Refused, match="checksum"):
+        runner.run(root, universe, record, tmp_path / "out", repo=repo, window=WINDOW)
+    got = runner.check(root, universe, record, repo=repo, window=WINDOW)
+    assert got["status"] == "fail" and [p["reason"] for p in got["problems"]] == ["CHECKSUM"]
+    assert not (tmp_path / "out").exists()
