@@ -39,6 +39,9 @@ or another, throws.
 
 ## Start
 
+The path must be absolute, and the file itself must not be a symlink: either would let one node's history split in
+two.
+
 | State | Without "new node" | With "new node" |
 |---|---|---|
 | No file | refuse | write epoch 0 durably, then run |

@@ -115,7 +115,8 @@ std::string parent_dir(const std::string& path) {
 LeaderLease::LeaderLease(std::uint32_t node_id, EpochFile file) : LeaderLease(node_id, kUnsafeForRestarts) {
     // Delegation done, so the destructor releases the lock if this throws.
     path_ = std::move(file.path);
-    if (path_.empty()) refuse(path_, "no path given");
+    // A relative path would follow chdir() away from the file that was locked.
+    if (path_.empty() || path_.front() != '/') refuse(path_, "the path must be absolute");
     open_file(file.new_node);
 }
 
@@ -135,7 +136,8 @@ void LeaderLease::open_file(bool new_node) {
         refuse(path_, std::string("in use by another lease: ") + std::strerror(errno));
     }
 
-    const int fd = ::open(path_.c_str(), O_RDONLY | O_CLOEXEC);
+    // O_NOFOLLOW: a save would rename over a symlink and leave its target behind.
+    const int fd = ::open(path_.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
     if (fd < 0) {
         if (errno != ENOENT) refuse(path_, std::string("cannot read: ") + std::strerror(errno));
         if (!new_node) refuse(path_, "missing; only a new node may start without one (EpochFile::new_node)");
