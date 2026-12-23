@@ -216,8 +216,8 @@ jobs:
             cmake --build $dir -j$(nproc) --target crash_recovery_test
           done
           ./build/crash_recovery_test
-          ./build_asan/crash_recovery_test --scenarios 8
-          ./build_tsan/crash_recovery_test --scenarios 4
+          ./build_asan/crash_recovery_test --scenarios 8 --stride 7
+          ./build_tsan/crash_recovery_test --scenarios 4 --stride 7
 
       - name: Run deterministic replay test
         run: |

@@ -1,6 +1,7 @@
 // Crash recovery (engine/CRASH_RECOVERY.md): a real process is SIGKILLed at random points and must come back with
 // the same book, every acknowledged command and no trade twice.
 //   crash_recovery_test [--scenarios N] [--seed S]     everything (default 110 scenarios, 500+ kills)
+//                       [--stride K]                  whole recoveries of damaged files at every K-th byte only
 //   crash_recovery_test --million                      time and memory to recover 1,000,000 commands
 #include <fcntl.h>
 #include <signal.h>
@@ -49,6 +50,7 @@ namespace {
 int failures = 0;
 std::string g_self;
 std::string g_dir;
+std::size_t g_stride = 1;  // for the slow sanitizer builds in CI
 
 #define CHECK(cond, what)                                                                    \
     do {                                                                                     \
@@ -390,6 +392,10 @@ void scenario(std::uint64_t seed, Totals& totals) {
             else ++totals.kills[step];
             if (!recovered && life > 0) ++totals.recovery_kills;
         }
+        if (!fs::exists(path)) {  // killed before it created one
+            CHECK(acked == 0, tag + " journal gone");
+            continue;
+        }
         const JournalData journal = Sequencer::read_journal(path);
         torn = journal.torn_bytes != 0;
         CHECK(journal.commands.size() >= acked, tag + " journal lost an acknowledged command");
@@ -526,8 +532,7 @@ void test_corrupt_journal() {
             std::string bad = good;
             bad[at] = static_cast<char>(bad[at] ^ delta);
             write_file(path, bad);
-            const bool through = delta == 0x01 || delta == 0x80 || delta == 0xff ||
-                                 (bad[at] == 0 && delta != 0);
+            const bool through = at % g_stride == 0 && (delta == 0x01 || delta == 0x80 || delta == 0xff || bad[at] == 0);
             try {
                 const JournalData data = Sequencer::read_journal(path);
                 CHECK(false, "parser accepted byte " + std::to_string(at) + " xor " + std::to_string(delta) + ", " +
@@ -547,14 +552,14 @@ void test_corrupt_journal() {
                 "recoveries refused\n", static_cast<int>(good.size()), refused, cases);
     CHECK(refused == cases, "not every corruption refused");
 
-    for (std::size_t len = 0; len <= good.size(); ++len) {
+    for (std::size_t len = 0; len <= good.size(); len += g_stride) {
         write_file(path, good.substr(0, len));
         const std::size_t whole = len < kHeaderBytes ? 0 : (len - kHeaderBytes) / kRecordBytes;
         const std::string got = recovered_book(path);
         CHECK(got == reference(sent, whole).book, "truncation to " + std::to_string(len) + ": " + got);
         CHECK(fs::file_size(path) == kHeaderBytes + whole * kRecordBytes, "tail not cut at " + std::to_string(len));
     }
-    std::printf("journal truncation: %d lengths, each recovered the whole records\n", static_cast<int>(good.size()) + 1);
+    std::printf("journal truncation: %zu lengths, each recovered the whole records\n", good.size() / g_stride + 1);
 
     // Whole records with good checksums in the wrong places.
     const std::string header = good.substr(0, kHeaderBytes);
@@ -610,14 +615,14 @@ void test_corrupt_snapshot() {
         CHECK(got == full, what + ": " + got);
         CHECK(info.snapshot_seq > 0 && info.snapshot_seq < newest_seq, what + ": did not fall back to the older one");
     };
-    for (std::size_t at = 0; at < newer.size(); ++at) {
+    for (std::size_t at = 0; at < newer.size(); at += g_stride) {
         for (int delta : {0x01, 0x80, 0xff}) {
             std::string bad = newer;
             bad[at] = static_cast<char>(bad[at] ^ delta);
             damaged(bad, "snapshot byte " + std::to_string(at));
         }
     }
-    for (std::size_t len = 0; len < newer.size(); ++len) damaged(newer.substr(0, len), "snapshot length " + std::to_string(len));
+    for (std::size_t len = 0; len < newer.size(); len += g_stride) damaged(newer.substr(0, len), "snapshot length " + std::to_string(len));
     std::printf("snapshot damage: %d bytes, 3 values and every length, always the older one\n",
                 static_cast<int>(newer.size()));
 
@@ -1207,6 +1212,7 @@ int main(int argc, char** argv) {
     for (int i = 1; i + 1 < argc; i += 2) {
         if (std::string(argv[i]) == "--seed") seed = std::stoull(argv[i + 1]);
         if (std::string(argv[i]) == "--scenarios") scenarios = std::stoi(argv[i + 1]);
+        if (std::string(argv[i]) == "--stride") g_stride = std::stoul(argv[i + 1]);
     }
     std::string pattern = (fs::temp_directory_path() / "crash_recovery.XXXXXX").string();
     if (::mkdtemp(pattern.data()) == nullptr) return 2;
