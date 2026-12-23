@@ -54,7 +54,13 @@ void set_recv_timeout(int fd, int ms) {
 
 }  // namespace
 
-LeaderLease::LeaderLease(std::uint32_t node_id)
+LeaderLease::LeaderLease(std::uint32_t node_id, EpochFile) : LeaderLease(node_id, kUnsafeForRestarts) {}
+
+std::uint64_t LeaderLease::save_failures() const {
+    return 0;
+}
+
+LeaderLease::LeaderLease(std::uint32_t node_id, UnsafeForRestarts)
     : node_id_(node_id), epoch_(0), max_seen_(0), primary_(false) {
     if (node_id > 1) {
         throw std::invalid_argument("LeaderLease supports two nodes: node_id must be 0 or 1");

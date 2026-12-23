@@ -119,6 +119,12 @@ target_compile_features(replication_bugs_test PRIVATE cxx_std_20)
 target_include_directories(replication_bugs_test PRIVATE src/)
 target_compile_definitions(replication_bugs_test PRIVATE ALPHACORE_TEST_HOOKS)
 
+# Persisted epoch (engine/EPOCH_PERSISTENCE.md); also run under ASan+UBSan and TSan in CI.
+add_executable(epoch_persist_test tests/epoch_persist_test.cpp src/replication.cpp src/heartbeat.cpp)
+target_compile_features(epoch_persist_test PRIVATE cxx_std_20)
+target_include_directories(epoch_persist_test PRIVATE src/)
+target_compile_definitions(epoch_persist_test PRIVATE ALPHACORE_TEST_HOOKS)
+
 # Former split-brain counterexample; must pass since epoch fencing (specs/REPLICATION_FINDING.md).
 add_executable(split_brain_counterexample tests/split_brain_counterexample.cpp src/heartbeat.cpp)
 target_compile_features(split_brain_counterexample PRIVATE cxx_std_20)

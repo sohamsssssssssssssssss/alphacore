@@ -110,7 +110,7 @@ bool append_n(ReplicationLog& log, int n) {
 // 1. After the backup promotes, entries from the old primary's epoch are rejected.
 bool stale_entry_rejected_after_promotion() {
     std::puts("Test 1: stale entry rejected after promotion");
-    LeaderLease a(0), b(1);
+    LeaderLease a(0, kUnsafeForRestarts), b(1, kUnsafeForRestarts);
     a.promote();
     std::atomic<int> applied{0};
     BackupReceiver rx(b);
@@ -147,7 +147,7 @@ bool stale_entry_rejected_after_promotion() {
 //    old primary steps itself down and its appends are refused.
 bool old_primary_steps_down_on_heal() {
     std::puts("Test 2: old primary steps down on heal");
-    LeaderLease a(0), b(1);
+    LeaderLease a(0, kUnsafeForRestarts), b(1, kUnsafeForRestarts);
     a.promote();
     UdpRelay relay(19822);
     HeartbeatMonitor hb_a(a), hb_b(b);
@@ -179,7 +179,7 @@ bool equal_epoch_tie() {
     bool ok = true;
     bool disjoint = true;
     for (std::uint64_t m = 0; m < 64; ++m) {
-        LeaderLease x(0), y(1);
+        LeaderLease x(0, kUnsafeForRestarts), y(1, kUnsafeForRestarts);
         x.accept(m);
         y.accept(m);
         const std::uint64_t ex = x.promote(), ey = y.promote();
@@ -187,12 +187,12 @@ bool equal_epoch_tie() {
                    ex <= m + 2 && ey <= m + 2;
     }
     ok &= check("promotions from the same max_seen never collide (m = 0..63)", disjoint);
-    LeaderLease p(0);
+    LeaderLease p(0, kUnsafeForRestarts);
     p.promote();  // epoch 2
     ok &= check("should_step_down(equal epoch) is true", p.should_step_down(2));
     ok &= check("should_step_down(older epoch) is false", !p.should_step_down(1));
     ok &= check("accepting an equal epoch fences the primary", p.accept(2) && !p.is_primary());
-    LeaderLease q(1);
+    LeaderLease q(1, kUnsafeForRestarts);
     q.accept(4);
     ok &= check("stale epoch rejected and does not lower max_seen", !q.accept(3) && q.max_seen() == 4);
     return ok;
@@ -203,10 +203,10 @@ bool equal_epoch_tie() {
 //    collide, its writes are rejected, and it steps down on heal.
 bool restart_with_stale_epoch() {
     std::puts("Test 4: restart with stale epoch");
-    LeaderLease b(1);
+    LeaderLease b(1, kUnsafeForRestarts);
     b.accept(2);
     b.promote();  // peer is primary at epoch 3
-    LeaderLease a(0);  // restarted node: epoch 0, max_seen 0 (state lost)
+    LeaderLease a(0, kUnsafeForRestarts);  // restarted node: epoch 0, max_seen 0 (state lost)
     std::atomic<int> applied{0};
     BackupReceiver rx(b);
     rx.set_apply_handler([&](const std::vector<std::uint8_t>&) { applied.fetch_add(1); });

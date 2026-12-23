@@ -8,13 +8,34 @@
 #include <string>
 #include <thread>
 
+#ifdef ALPHACORE_TEST_HOOKS
+// Called at each step of a save: "write", "flush_file", "rename", "flush_dir", then "saved"
+// before the epoch is acted on. A non-zero return makes that step fail with that errno.
+namespace epoch_test_hooks {
+inline std::function<int(const char* point, std::uint64_t epoch)> at;
+}
+#endif
+
+// Where a node keeps its highest epoch (engine/EPOCH_PERSISTENCE.md).
+struct EpochFile {
+    std::string path;
+    bool new_node = false;  // required to create a missing file, refused if one exists
+};
+
+// Selects the in-memory lease, which forgets every epoch on restart. Tests only.
+struct UnsafeForRestarts {};
+inline constexpr UnsafeForRestarts kUnsafeForRestarts{};
+
 // Epoch fencing per specs/tla_engine_models/PrimaryBackup.tla (2 nodes, ids 0 and 1).
 // Epoch e is owned by node e % 2, so two distinct nodes can never hold the same
-// epoch. promote() takes the smallest owned epoch > max_seen. State is in memory
-// only: restart safety is not covered (see specs/REPLICATION_FINDING.md).
+// epoch. promote() takes the smallest owned epoch > max_seen. With an EpochFile,
+// max_seen is saved before the node acts on it (engine/EPOCH_PERSISTENCE.md).
 class LeaderLease {
 public:
-    explicit LeaderLease(std::uint32_t node_id = 0);  // throws if node_id > 1
+    // Both throw if node_id > 1; the first also if the file cannot be locked and trusted.
+    LeaderLease(std::uint32_t node_id, EpochFile file);
+    LeaderLease(std::uint32_t node_id, UnsafeForRestarts);
+    std::uint64_t save_failures() const;  // epoch saves that failed
 
     std::uint32_t node_id() const;
     std::uint64_t epoch() const;

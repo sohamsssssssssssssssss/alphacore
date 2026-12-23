@@ -89,8 +89,8 @@ int main() {
         std::vector<std::uint64_t> received_seqs;
         std::mutex recv_mutex;
 
-        LeaderLease primary_lease(0);
-        LeaderLease backup_lease(1);
+        LeaderLease primary_lease(0, kUnsafeForRestarts);
+        LeaderLease backup_lease(1, kUnsafeForRestarts);
         primary_lease.promote();  // bootstrap primary
 
         // Start backup receiver
@@ -217,8 +217,8 @@ int main() {
         std::atomic<std::size_t> backup_received{0};
         std::atomic<bool> promoted{false};
 
-        LeaderLease primary_lease(0);
-        LeaderLease backup_lease(1);
+        LeaderLease primary_lease(0, kUnsafeForRestarts);
+        LeaderLease backup_lease(1, kUnsafeForRestarts);
         primary_lease.promote();  // bootstrap primary
 
         // Backup receiver
@@ -320,8 +320,8 @@ int main() {
 
         std::atomic<bool> promoted{false};
 
-        LeaderLease primary_lease(0);
-        LeaderLease backup_lease(1);
+        LeaderLease primary_lease(0, kUnsafeForRestarts);
+        LeaderLease backup_lease(1, kUnsafeForRestarts);
         primary_lease.promote();  // bootstrap primary
 
         BackupReceiver backup(backup_lease);
@@ -432,8 +432,8 @@ int main() {
         std::atomic<std::size_t> received{0};
         std::vector<std::uint8_t> captured_entry;
 
-        LeaderLease primary_lease(0);
-        LeaderLease backup_lease(1);
+        LeaderLease primary_lease(0, kUnsafeForRestarts);
+        LeaderLease backup_lease(1, kUnsafeForRestarts);
         primary_lease.promote();  // bootstrap primary
 
         BackupReceiver backup(backup_lease);
@@ -491,7 +491,7 @@ int main() {
         received.store(0, std::memory_order_release);
 
         // Phase 2: Start new backup instance and reconnect
-        LeaderLease backup2_lease(1);  // restarted backup: fresh in-memory lease
+        LeaderLease backup2_lease(1, kUnsafeForRestarts);  // restarted backup: fresh in-memory lease
         BackupReceiver backup2(backup2_lease);
         std::atomic<std::size_t> received2{0};
         backup2.set_apply_handler([&](const std::vector<std::uint8_t>&) {
