@@ -28,6 +28,7 @@ UNIVERSE = REPO / "data_snapshots" / "nse500-2026-11" / "universe.txt"
 OUT = REPO / "research" / "momentum" / "pit"
 ARMS = ("point_in_time", "frozen_list")
 ARM_GATES = (Reason.TOO_FEW_ELIGIBLE, Reason.NEVER_STARTS, Reason.INVESTED_GATE)
+RESERVATION = "RESERVED"  # written before any performance is computed, and never removed by the code
 PRICE_DETAIL = (Reason.PREVCLOSE_MISMATCH, Reason.UNMATCHED_FACTOR, Reason.DIRECTION, Reason.DIVIDEND_GE_PRICE)
 
 
@@ -37,6 +38,16 @@ class Refused(RuntimeError):
 
 def _git(repo, *args):
     return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def _create(path, text):
+    with path.open("x") as f:  # exclusive: an existing file is never overwritten
+        f.write(text)
+
+
+def _reserved(out):
+    return Refused(f"{out / RESERVATION} exists: a phase 2 run was started here. If it left no result it may have "
+                   "crashed after computing performance; do not remove the file without the owner's decision")
 
 
 class Prepared:
@@ -231,6 +242,8 @@ def check(archive, universe, record_path, repo=REPO, window=Window(), config=Con
 def _preconditions(record_path, out, repo):
     if (out / "result.json").exists() or (out / "ABORT.md").exists():
         raise Refused(f"{out} already has a result or an abort; a further step needs a new amendment")
+    if (out / RESERVATION).exists():  # before the git checks: inside the repository it also dirties the tree
+        raise _reserved(out)
     try:
         record = json.loads(record_path.read_text())
     except (OSError, ValueError):
@@ -268,9 +281,13 @@ def run(archive, universe, record_path, out=OUT, repo=REPO, window=Window(), con
     if differs:
         raise Refused(f"the rebuilt record differs from the supplied one, in: {', '.join(differs)}")
     out.mkdir(parents=True, exist_ok=True)
+    try:
+        _create(out / RESERVATION, f"phase 2 started at commit {head}\n")
+    except FileExistsError:
+        raise _reserved(out) from None
 
     def abort(problems):
-        (out / "ABORT.md").write_text(render_abort_md(problems, listed))
+        _create(out / "ABORT.md", render_abort_md(problems, listed))
         return {"status": "abort"}
 
     try:
@@ -293,8 +310,8 @@ def run(archive, universe, record_path, out=OUT, repo=REPO, window=Window(), con
                                  {**record, "code_commit": head}, prepared)
     except PitAbort as exc:
         return abort(exc.problems)
-    (out / "result.json").write_text(json.dumps(result, indent=2, default=str) + "\n")
-    (out / "RESULT.md").write_text(report.render(result))
+    _create(out / "result.json", json.dumps(result, indent=2, default=str) + "\n")
+    _create(out / "RESULT.md", report.render(result))
     return result
 
 
