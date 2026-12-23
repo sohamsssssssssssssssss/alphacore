@@ -42,6 +42,7 @@ pybind11_add_module(alphacore_cpp
     src/engine.cpp
     src/flat_price_map.cpp
     src/gateway.cpp
+    src/sequencer.cpp
     src/itch_parser.cpp
     src/replication.cpp
     src/heartbeat.cpp
@@ -130,12 +131,12 @@ add_executable(split_brain_counterexample tests/split_brain_counterexample.cpp s
 target_compile_features(split_brain_counterexample PRIVATE cxx_std_20)
 target_include_directories(split_brain_counterexample PRIVATE src/)
 
-add_executable(gateway_test tests/gateway_test.cpp src/engine.cpp src/flat_price_map.cpp src/gateway.cpp src/replication.cpp src/heartbeat.cpp)
+add_executable(gateway_test tests/gateway_test.cpp src/engine.cpp src/flat_price_map.cpp src/gateway.cpp src/sequencer.cpp src/replication.cpp src/heartbeat.cpp)
 target_compile_options(gateway_test PRIVATE -O3 -march=native)
 target_compile_features(gateway_test PRIVATE cxx_std_20)
 target_include_directories(gateway_test PRIVATE src/)
 
-add_executable(gateway_bugs_test tests/gateway_bugs_test.cpp src/engine.cpp src/flat_price_map.cpp src/gateway.cpp)
+add_executable(gateway_bugs_test tests/gateway_bugs_test.cpp src/engine.cpp src/flat_price_map.cpp src/gateway.cpp src/sequencer.cpp src/replication.cpp src/heartbeat.cpp)
 target_compile_features(gateway_bugs_test PRIVATE cxx_std_20)
 target_include_directories(gateway_bugs_test PRIVATE src/)
 
@@ -203,3 +204,12 @@ foreach(target itch50_test itch50_fuzz_test itch50_check)
     target_include_directories(${target} PRIVATE src/)
 endforeach()
 target_compile_options(itch50_check PRIVATE -O3)
+
+# Crash recovery (engine/CRASH_RECOVERY.md): journal, snapshots, SIGKILL tests; also run under ASan+UBSan and TSan.
+add_executable(crash_recovery_test tests/crash_recovery_test.cpp src/sequencer.cpp src/engine.cpp src/flat_price_map.cpp src/replication.cpp src/heartbeat.cpp)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_sources(crash_recovery_test PRIVATE src/gateway.cpp)
+endif()
+target_compile_features(crash_recovery_test PRIVATE cxx_std_20)
+target_include_directories(crash_recovery_test PRIVATE src/ tests/)
+target_compile_definitions(crash_recovery_test PRIVATE ALPHACORE_TEST_HOOKS)
