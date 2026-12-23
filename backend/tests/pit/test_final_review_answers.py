@@ -4,7 +4,10 @@ from datetime import date
 
 import pytest
 
+from experiments.pit import actions as ac
+from experiments.pit import identity as idn
 from experiments.pit import loader, report, simulator
+from experiments.pit import monthly_lists as ml
 from experiments.pit.aborts import Reason
 from experiments.pit.actions import Action, Kind
 from experiments.pit.bhavcopy import Row
@@ -16,7 +19,8 @@ from .helpers import stops
 from .market_helpers import S, bars, month_ends
 from .test_holding_rules import COSTLY, E0, E1, E2, ENDS, FREE, T, absent, build, flat, flat_equity, note, run
 from .test_review_r1 import finished, phase_one, reasons  # noqa: F401
-from .test_runner import archive, checked, repo  # noqa: F401
+from .test_runner import archive, checked, repo, yahoo  # noqa: F401
+from .test_runner import run as run_phase_two
 
 
 def reduction(at, ratio=0.8, cash=10, cash_at=None, share_at=None):
@@ -78,6 +82,7 @@ def flagged(m):
 @pytest.mark.parametrize("record", [CASH, CANCELLED, NOTHING], ids=["cash", "cancelled", "reduction_to_nothing"])
 def test_consideration_on_a_name_that_keeps_trading_is_a_problem(record):
     assert flagged(build(cessations=[record])) == [Reason.CONFLICTING_EVIDENCE]
+    assert simulator.security_events(build(cessations=[record]), "AAA").problems[0].on is None  # in scope if ever
     assert flagged(build(absent(X + 1, X + 20), cessations=[record])) == [Reason.CONFLICTING_EVIDENCE]
 
 
@@ -141,7 +146,7 @@ def gap_reasons(tmp_path, review):
 
 @pytest.mark.parametrize("broken", [{}, {"files": []}, {"finding": "no action found"}, {"files": SOURCE["files"]},
                                     {**SOURCE, "files": [{"name": "x"}]}, {**SOURCE, "files": [{"sha256": "a" * 64}]},
-                                    {**SOURCE, "files": [{"name": "x", "sha256": "a"}]},
+                                    {**SOURCE, "files": [{"name": "x", "sha256": "a"}]}, {**SOURCE, "files": []},
                                     {**SOURCE, "finding": "looked"}])
 def test_a_review_without_its_source_does_not_clear_the_gap(tmp_path, broken):
     assert any(r.startswith("MISSING_ACTION") for r in gap_reasons(tmp_path, {**REVIEW, **broken}))
@@ -195,6 +200,34 @@ def test_no_session_since_the_effective_date_aborts():
     for d in S[R:E1]:
         m.rows["AAA"].pop(d, None)
     stops(Reason.NO_ADV, adv, m)
+
+
+def test_one_session_since_the_effective_date_is_enough():
+    m = resumed_market()
+    for d in S[R + 1:E1]:
+        m.rows["AAA"].pop(d, None)
+    assert adv(m) == pytest.approx(1_000_000)
+
+
+def test_63_sessions_without_a_complete_window_abort():
+    m = resumed_market()
+    del m.rows["AAA"][S[R + 40]]
+    for d in S[R + 1:R + 8]:
+        m.rows["AAA"].pop(d, None)
+    rank = R + 8 + 62  # the sessions from R + 8 less one, plus the effective date itself: 62 + 1
+    m.members[S[rank]] = m.members[ENDS[13]]
+    stops(Reason.NO_ADV, simulator.Data(m).adv, "AAA", S[rank], S[rank + 1], True)
+
+
+def test_the_short_window_is_in_execution_day_share_units():
+    m = resumed_market()
+    split = Action("AAA", Kind.SPLIT, S[R + 11], "c", old_shares=1, new_shares=5)
+    for d in S[R + 11:len(m.sessions)]:
+        m.rows["AAA"][d] = replace(m.rows["AAA"][d], open=22.5, close=22.5, prevclose=22.5)
+    m.rows["AAA"][S[R + 11]] = replace(m.rows["AAA"][S[R + 11]], prevclose=112.5)
+    m = replace(m, actions={"AAA": [split]})
+    # R, then R+8..R+10 before the split (x5), then R+11..R+13 after it
+    assert adv(m) == pytest.approx((5 * (1_000_000 + 3 * 500_000) + 3 * 500_000) / 7)
 
 
 # ---------- 7: a negative target budget, and no trade step raises equity ----------
@@ -272,6 +305,13 @@ def test_a_booked_claim_not_delivered_by_the_mark_follows_the_same_rule(back, sh
     assert change == pytest.approx(held * (share_value - 50))
 
 
+def test_a_claim_keeps_its_value_if_the_name_traded_again_before_the_mark():
+    at = E2 - 10
+    price = lambda i: 100 if i <= at else 60 if i == E2 + 3 else None
+    change, _ = marked(price, reduction(at, 0.5, cash_at=at + 2, share_at=T + 5), at)
+    assert change == pytest.approx(0, abs=1e-6)
+
+
 # ---------- 9: the ledger record is enough for a cash reduction ----------
 
 LEDGER = {"security": "N59", "kind": "reduction", "source": "s", "effective": "2013-06-14", "ratio": 0.8,
@@ -293,10 +333,73 @@ def test_a_typed_record_that_disagrees_with_the_ledger_aborts(tmp_path, wrong):
     assert ("CONFLICTING_EVIDENCE", "N59") in reasons(got)
 
 
+def test_an_agreeing_typed_record_changes_nothing():
+    typed = Action("AAA", Kind.REDUCTION, S[X], "c", old_shares=10, new_shares=8, with_cash=True)
+    ledger = cash_cut(E1 + 12)
+    both = replace(ledger, actions={"AAA": [typed]})
+    assert simulator.action_records(both)["AAA"] == []
+    assert run(both, COSTLY) == run(ledger, COSTLY)
+
+
 # ---------- 10: the wording of RESULT.md ----------
 
 def test_result_md_calls_membership_a_retrospective_reconstruction(finished):  # noqa: F811
     assert "a retrospective reconstruction of effective membership" in finished[1]
+
+
+# ---------- 11: two holders of one symbol ----------
+
+class TwoHolders:
+    """AAA was company "old" and is company "new"; the date resolves it to "new"."""
+
+    def __call__(self, symbol, on):
+        return "new"
+
+    def displaced(self, symbol, on):
+        return True
+
+    def holders(self, symbol):
+        return {"old", "new"}
+
+
+def mapped(company, names):
+    listed = [ml.MonthlyList(date(2013, 4, 30), frozenset({"AAA"}), named=frozenset({(holder, name)}))
+              for holder, name in names.items()]
+
+    class Lookup(TwoHolders):
+        def __call__(self, symbol, on):
+            return symbol if symbol in names else "new"
+
+    row = {"symbol": "AAA", "company": company, "purpose": "p", "ex_date": date(2013, 6, 3)}
+    rows, problems, _ = ac.map_action_rows([row], Lookup(), listed, idn.SymbolChanges([]))
+    return [r["security"] for r in rows], [(p.reason, p.symbol) for p in problems]
+
+
+def test_the_company_name_picks_the_other_holder():
+    assert mapped("Old Co Limited", {"old": "Old Co Ltd.", "new": "New Co Ltd."}) == (["old"], [])
+
+
+def test_a_company_name_two_holders_share_is_no_match():
+    assert mapped("Co Ltd.", {"old": "Co Ltd.", "new": "Co Ltd."}) == ([], [(Reason.UNMATCHED_SYMBOL, "AAA")])
+
+
+def test_a_pdf_list_names_a_holder_whose_row_ends_in_an_industry():
+    lines = ["Constituents of CNX 500", "April 18, 2013"]
+    lines += [f"S{i:03d} Company {i} Ltd. CEMENT 1.00 0.20" for i in range(500)]
+    assert ("S007", "Company 7 Ltd.") in ml.parse_pdf_lines(lines).named
+
+
+def test_an_adv_short_entry_is_reported_under_its_symbol(checked, tmp_path, monkeypatch):  # noqa: F811
+    side = report._side
+
+    def with_entry(data, result):
+        out = side(data, result)
+        out["adv_short"] = [{"date": "2013-06-03", "security": "INEN59", "sessions": 7}]
+        return out
+
+    monkeypatch.setattr(report, "_side", with_entry)
+    result = run_phase_two(checked, tmp_path / "out", yahoo=yahoo(tmp_path), expected_yahoo_rows=None)
+    assert result["arms"]["point_in_time"]["basket"]["adv_short"][0]["security"] == "N59"
 
 
 # ---------- the four rules that had no test ----------

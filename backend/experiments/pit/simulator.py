@@ -325,8 +325,6 @@ class Data:
         """Has s a valid observation after the close that values its own capital reduction, up to `day`?"""
         if not self.closed_from(s, record.effective):
             return False
-        if record.effective <= self.m.terminal:  # a resumption after the mark does not undo it (answer 8)
-            day = min(day, self.m.terminal)
         valued = self.acquirer_close(record, s)[0]
         return any(self.observed(s, d)
                    for d in self.m.sessions[bisect_right(self.m.sessions, valued):bisect_right(self.m.sessions, day)])
@@ -344,37 +342,25 @@ class Data:
         day, close = self.acquirer_close(record, s)
         return record.ratio * self.share_basis(record.acquirer, record.effective, day) * close
 
-    def _after_mark(self, record, s):
-        """
-        For new shares of s's own reduction at the mark (answer 8): None if the booked value stands, else the
-        first session after the mark that has a close, or False if there is none.
-        """
-        valued, mark = self.acquirer_close(record, s)[0], self.m.terminal
-        later = [d for d in self.m.sessions if d > valued and self.observed(s, d)]
-        if valued >= mark or any(d <= mark for d in later):
-            return None
-        return later[0] if later else False
-
     def new_shares_at_mark(self, record, s):
-        """Value per old share."""
-        if not self.closed_from(s, record.effective):
-            return 0.0
-        later = self._after_mark(record, s)
-        if later is None:
-            return self.swap_value(record, s)
-        return later and record.ratio * self.share_basis(s, record.effective, later) * self.m.rows[s][later].close
+        """Value per old share of a claim not booked by the mark: effective after it, or with no close at all."""
+        return self.swap_value(record, s) if self.closed_from(s, record.effective) else 0.0
 
     def undelivered_at_mark(self, claim):
+        """
+        New shares of s's own reduction not delivered by the mark (answer 8): the booked value stands if s has a
+        close after the valuing one by the mark, else they are worth its first close after the mark, or nothing.
+        """
         record = claim["record"]
-        s = record.acquirer
-        later = self._after_mark(record, s)
-        if later is None:
+        s, mark = record.acquirer, self.m.terminal
+        valued = self.acquirer_close(record, s)[0]
+        later = [d for d in self.m.sessions if d > valued and self.observed(s, d)]
+        if valued >= mark or any(d <= mark for d in later):
             return claim["value"]
         if not later:
             return 0.0
-        shares = self.shares_after(s, claim["shares"], record.share_date, later)
-        return shares / self.share_basis(s, later, record.share_date) * self.m.rows[s][later].close
-
+        shares = self.shares_after(s, claim["shares"], record.share_date, later[0])
+        return shares / self.share_basis(s, later[0], record.share_date) * self.m.rows[s][later[0]].close
 
 def _factors(events, day):
     out = 1.0
