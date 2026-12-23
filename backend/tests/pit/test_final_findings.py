@@ -221,3 +221,40 @@ def test_an_acquirer_is_in_scope_while_it_values_a_claim(tmp_path, effective, sh
     record = runner.build_record(runner.Prepared(loaded_, Config()), Config())
     listed = [p for p in record["problems" if in_scope else "out_of_scope"] if p["symbol"] == "OUT"]
     assert [p["reason"] for p in listed] == ["UNREADABLE_PURPOSE"], record["problems"]
+
+
+# ---------- 3: symbol links are followed until nothing new is found ----------
+
+def renamed(series, chain, isin, dates):
+    """Split one history among the symbols of `chain`, changing on `dates`; returns the change-list rows."""
+    whole = series.pop(chain[0])
+    bounds = [DAYS[0], *dates, date.max]
+    for name, first, end in zip(chain, bounds, bounds[1:]):
+        series[name] = {d: p for d, p in whole.items() if first <= d < end}
+    return "".join(f"X,{a},{b},{d:%d-%b-%Y}\n" for a, b, d in zip(chain, chain[1:], dates)), {n: isin for n in chain}
+
+
+def test_a_long_chain_of_symbol_changes_is_followed_both_ways(tmp_path):
+    series = closes()
+    dates = [DAYS[i] for i in (280, 300, 320, 340, 360, 380)]
+    forward, isins = renamed(series, ["N00", "F1", "F2", "F3", "F4", "F5", "F6"], "INEN00", dates)
+    series["B0"] = series.pop("N01")
+    backward, more = renamed(series, ["B0", "B1", "B2", "B3", "B4", "B5", "N01"], "INEN01", dates)
+    got = loader.load(write_archive(tmp_path / "a", series=series, changes=forward + backward, isins={**isins, **more}),
+                      universe_file(tmp_path, NAMES), WINDOW)
+    assert sorted(got.rows["INEN00"]) == DAYS
+    assert sorted(got.rows["INEN01"]) == DAYS
+
+
+# ---------- 4: the frozen list is resolved at its own date ----------
+
+def test_a_ticker_reused_after_the_window_means_its_holder_at_the_list_date(tmp_path):
+    series = closes()
+    series["BOLD"] = dict(series["N01"])
+    changes = ("X,N00,ANEW,01-Jan-2024\nX,BOLD,N00,01-Jan-2025\n"       # N00 is now what traded as BOLD
+               "X,N02,CNEW,01-Jan-2024\nX,UNSEEN,N02,01-Jan-2025\n")    # N02 is now a company with no price here
+    got = loader.load(write_archive(tmp_path / "a", series=series, changes=changes),
+                      universe_file(tmp_path, NAMES[:55]), WINDOW)
+    for members in got.members["frozen_list"].values():
+        assert "INEBOLD" in members and not {"INEN00", "INEN02"} & members
+    assert got.frozen_not_traded == ["N02"]
