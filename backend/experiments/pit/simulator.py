@@ -99,10 +99,10 @@ def security_events(market, security, held=lambda day: False):
 
 
 def _record_conflicts(market, security):
-    """Amendment 6, answers 2 and 9."""
+    """Amendment 6, answers 2 and 9; Amendment 7 (swaps)."""
     out, rows = [], market.rows[security]
     for c in market.cessations.get(security, []):
-        ends = c.kind in ("cash", "cancelled") or (c.kind == "reduction" and not c.ratio and not c.cash_per_share)
+        ends = c.kind in ("cash", "cancelled", "swap") or (c.kind == "reduction" and not c.ratio and not c.cash_per_share)
         if ends and c.effective and any(c.effective < d <= market.terminal and valid_observation(r)
                                         for d, r in rows.items()):
             # undated: a held name's later darkness would consult the record, whenever it was bought
