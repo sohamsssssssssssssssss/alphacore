@@ -217,6 +217,22 @@ def test_a_scheme_row_aborts_whether_or_not_the_name_trades_that_day():
         assert walked(m, Config(min_eligible=4, top_divisor=1)) == [("A", S_[x])], dark
 
 
+def test_the_book_aborts_even_if_a_record_takes_the_name_out_at_that_open():
+    x = EXEC[2]
+    gone = Cessation("A", "cancelled", "order", effective=S_[x])
+    flat = {n: (lambda i: 100.0) for n in "BCDE"}
+    m = market({"A": lambda i: 100.0 if i < x else None, **flat}, [12, 13, 14, 15], cessations={"A": [gone]},
+               actions={"A": [Action("A", Kind.DEMERGER, S_[x], "row", if_trading=True)]})
+    config = Config(min_eligible=4, top_divisor=1)
+    assert aborted(walk_to(m, config, S_[x])) == (S_[x], [(EOE, "A")])
+    assert walked(m, config) == [("A", S_[x])]
+
+
+def test_a_holding_is_not_adjusted_from_later_sessions_on_the_effective_date():
+    x, m = leader_reduced(1)
+    assert simulator.Data(m).holder_asof("A", S_[x]) == S_[x]
+
+
 def first_execution(m):
     return simulator.schedule(simulator.Data(m))[0][1]
 

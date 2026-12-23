@@ -60,7 +60,7 @@ class Prepared:
         self.walk_problems = []  # about held names by construction, so never filtered by scope
         self.priors, self.idle, self.bases, self.twice, self.matches = [], [], [], [], []
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
-                      loaded.weekend, loaded.reviews, loaded.confirmed, loaded.scheme_dates)
+                      loaded.weekend, loaded.reviews, loaded.confirmed)
         for security in sorted(loaded.rows):
             got = simulator.security_events(base, security)
             self.events[security] = got.events
