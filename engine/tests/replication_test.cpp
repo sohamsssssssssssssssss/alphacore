@@ -15,8 +15,8 @@ int main() {
     constexpr std::uint16_t kReplPort = 19101;
     constexpr std::uint16_t kHbPort = 19201;
 
-    LeaderLease primary_lease(0);
-    LeaderLease backup_lease(1);
+    LeaderLease primary_lease(0, kUnsafeForRestarts);
+    LeaderLease backup_lease(1, kUnsafeForRestarts);
     primary_lease.promote();  // bootstrap primary
 
     std::atomic<int> received{0};

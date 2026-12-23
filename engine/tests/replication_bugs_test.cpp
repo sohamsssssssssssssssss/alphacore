@@ -96,7 +96,7 @@ bool sigpipe_control() {
 bool sigpipe_append() {
     default_sigpipe();
     RawServer srv;
-    LeaderLease lease(0);
+    LeaderLease lease(0, kUnsafeForRestarts);
     lease.promote();
     const std::string path = journal("sigpipe");
     bool ok;
@@ -118,7 +118,7 @@ bool sigpipe_append() {
 // ── Bug 2: append must take epoch and currentness in one step ────────
 
 bool append_promoted_mid_read() {
-    LeaderLease a(0), b(1);
+    LeaderLease a(0, kUnsafeForRestarts), b(1, kUnsafeForRestarts);
     a.promote();   // epoch 2
     a.accept(3);   // fenced: peer owns epoch 3
     b.accept(3);
@@ -186,7 +186,7 @@ private:
 };
 
 bool apply_vs_advance(std::uint16_t port, const std::function<void(LeaderLease&)>& advance) {
-    LeaderLease a(0), b(1);
+    LeaderLease a(0, kUnsafeForRestarts), b(1, kUnsafeForRestarts);
     a.promote();  // epoch 2
     AdvanceDuringApply rx(b, [&] { advance(b); });
     rx.listen(port);
@@ -221,7 +221,7 @@ bool apply_vs_promote() {
 // Deadlock guard: a real heartbeat thread promotes while entries stream in and
 // both the apply handler and the promote callback take one user mutex.
 bool apply_vs_heartbeat_promotion() {
-    LeaderLease a(0), b(1);
+    LeaderLease a(0, kUnsafeForRestarts), b(1, kUnsafeForRestarts);
     a.promote();
     std::mutex app_mu;
     std::atomic<int> applied{0};
@@ -266,7 +266,7 @@ bool apply_vs_heartbeat_promotion() {
 // Appends once; the append must fail and nothing may reach the backup.
 bool append_with_bad_journal(std::uint16_t port, const std::string& path, std::size_t len,
                              bool forbid_writes) {
-    LeaderLease a(0), b(1);
+    LeaderLease a(0, kUnsafeForRestarts), b(1, kUnsafeForRestarts);
     a.promote();
     std::atomic<int> applied{0};
     BackupReceiver rx(b);
@@ -324,7 +324,7 @@ bool journal_write_fails() {
 
 // promote() returns 0 when no larger owned epoch exists, and changes nothing.
 bool refused_at(std::uint32_t node, std::uint64_t max_seen) {
-    LeaderLease l(node);
+    LeaderLease l(node, kUnsafeForRestarts);
     l.accept(max_seen);
     const std::uint64_t got = l.promote();
     std::printf("  node %u, max_seen MAX-%llu: promote() = %llu, max_seen after = %llu\n", node,
@@ -337,7 +337,7 @@ bool promote_at_max_epoch() {
     bool ok = check("node 0 refuses at MAX", refused_at(0, UINT64_MAX));
     ok &= check("node 1 refuses at MAX", refused_at(1, UINT64_MAX));
     ok &= check("node 0 refuses at MAX-1 (parity bump would wrap)", refused_at(0, UINT64_MAX - 1));
-    LeaderLease last(1);
+    LeaderLease last(1, kUnsafeForRestarts);
     last.accept(UINT64_MAX - 1);
     ok &= check("node 1 may still take MAX from MAX-1",
                 last.promote() == UINT64_MAX && last.is_current());
@@ -345,7 +345,7 @@ bool promote_at_max_epoch() {
 }
 
 bool monitor_at_max_epoch() {
-    LeaderLease b(1);
+    LeaderLease b(1, kUnsafeForRestarts);
     b.accept(UINT64_MAX);
     std::atomic<bool> called{false};
     HeartbeatMonitor hb(b);

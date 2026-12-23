@@ -125,7 +125,7 @@ void limit_file_size(rlim_t bytes) {
 bool journal_failed_write_leaves_no_partial_record() {
     std::signal(SIGXFSZ, SIG_IGN);
     const std::string path = temp_journal("torn");
-    LeaderLease lease(0);
+    LeaderLease lease(0, kUnsafeForRestarts);
     lease.promote();
     ReplicationLog log(path, lease);
     CHECK(append(log, 16, 'a'));
@@ -146,7 +146,7 @@ bool journal_torn_tail_is_trimmed_before_appending() {
     std::ofstream(path, std::ios::binary) << std::string("\0\0\0\2ok\0\0\0\x20half", 14);
     CHECK(!ReplicationLog::read_journal(path).complete);
     CHECK(ReplicationLog::read_journal(path).records.size() == 1);
-    LeaderLease lease(0);
+    LeaderLease lease(0, kUnsafeForRestarts);
     lease.promote();
     ReplicationLog log(path, lease);
     CHECK(append(log, 3, 'n'));
@@ -163,7 +163,7 @@ bool journal_corrupt_file_is_refused_untouched() {
     const std::string path = temp_journal("corrupt");
     const std::string bytes("\xff\xff\xff\xffjunk", 8);
     std::ofstream(path, std::ios::binary) << bytes;
-    LeaderLease lease(0);
+    LeaderLease lease(0, kUnsafeForRestarts);
     lease.promote();
     ReplicationLog log(path, lease);
     CHECK(!append(log, 3, 'n'));
@@ -176,7 +176,7 @@ bool journal_corrupt_file_is_refused_untouched() {
 bool journal_concurrent_appends_stay_whole() {
     constexpr int kThreads = 8, kEach = 100;
     const std::string path = temp_journal("concurrent");
-    LeaderLease lease(0);
+    LeaderLease lease(0, kUnsafeForRestarts);
     lease.promote();
     {
         ReplicationLog log(path, lease);
@@ -275,7 +275,7 @@ bool journal_trim_keeps_the_cut_bytes() {
     std::ofstream(path, std::ios::binary) << good + cut;
     const std::string aside = path + ".tail-" + std::to_string(good.size());
     std::remove(aside.c_str());
-    LeaderLease lease(0);
+    LeaderLease lease(0, kUnsafeForRestarts);
     lease.promote();
     ReplicationLog log(path, lease);
     CHECK(append(log, 3, 'n'));
@@ -296,7 +296,7 @@ bool journal_nothing_after_the_lease_lapses() {
     CHECK(::bind(server, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) == 0 && ::listen(server, 1) == 0);
     CHECK(::getsockname(server, reinterpret_cast<sockaddr*>(&addr), &len) == 0);
     const std::string path = temp_journal("lapse");
-    LeaderLease lease(0);
+    LeaderLease lease(0, kUnsafeForRestarts);
     lease.promote();
     ReplicationLog log(path, lease);
     CHECK(log.connect_to_backup("127.0.0.1", ntohs(addr.sin_port)));

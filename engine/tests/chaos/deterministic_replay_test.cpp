@@ -150,7 +150,7 @@ bool run_replay_test(const std::string& test_name, std::size_t num_orders, std::
     auto primary = std::make_unique<MatchingEngine>(4, 1, 1000, 1, 500);
     primary->start();
 
-    LeaderLease lease(0);
+    LeaderLease lease(0, kUnsafeForRestarts);
     lease.promote();
     ReplicationLog replog(journal_path, lease);
 

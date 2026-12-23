@@ -377,7 +377,7 @@ std::vector<Order> a_session() {
 bool replayed_journal_gives_the_same_book() {
     const std::string path = "/tmp/alphacore_cancel_" + std::to_string(::getpid());
     std::remove(path.c_str());
-    LeaderLease lease(0);
+    LeaderLease lease(0, kUnsafeForRestarts);
     lease.promote();
     auto primary = engine();
     {
@@ -453,7 +453,7 @@ bool command_frames_are_version_2() {
     const int server = listen_on_any_port(port);
     const std::string path = "/tmp/alphacore_cancel_v2_" + std::to_string(::getpid());
     std::remove(path.c_str());
-    LeaderLease lease(0);
+    LeaderLease lease(0, kUnsafeForRestarts);
     lease.promote();
     ReplicationLog log(path, lease);
     CHECK(log.connect_to_backup("127.0.0.1", port));
@@ -469,7 +469,7 @@ bool command_frames_are_version_2() {
 bool live_replication_gives_the_same_book() {
     const std::string path = "/tmp/alphacore_cancel_live_" + std::to_string(::getpid());
     std::remove(path.c_str());
-    LeaderLease primary_lease(0), backup_lease(1);
+    LeaderLease primary_lease(0, kUnsafeForRestarts), backup_lease(1, kUnsafeForRestarts);
     primary_lease.promote();
     auto primary = engine();
     auto backup = engine();

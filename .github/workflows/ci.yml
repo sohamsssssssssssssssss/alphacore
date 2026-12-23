@@ -195,6 +195,17 @@ jobs:
           cmake --build build_tsan -j$(nproc) --target replication_bugs_test
           ./build_tsan/replication_bugs_test
 
+      - name: Run persisted epoch tests (Release, ASan + UBSan, TSan)
+        env:
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+          TSAN_OPTIONS: halt_on_error=1
+        run: |
+          cd engine
+          for dir in build build_asan build_tsan; do
+            cmake --build $dir -j$(nproc) --target epoch_persist_test
+            ./$dir/epoch_persist_test
+          done
+
       - name: Run deterministic replay test
         run: |
           cd engine/build

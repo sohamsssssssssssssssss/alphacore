@@ -327,3 +327,26 @@ One further run (`volatile_kept` P3 L) was stopped by hand to change the model a
 | baseline_recvpos-P3-S | 16 | 9 | 4 | 0.7 | TLC error, exit 75 |
 | all_lost-P1-S-parity | 35 | 25 | 4 | 0.6 | TLC error, exit 75 |
 | all_lost-P5-S-fencing | 26 | 19 | 4 | 0.7 | TLC error, exit 75 |
+
+## 2026-12-23: the fix, and how the code maps to the model
+
+Every higher epoch is now saved before it is acted on ([engine/EPOCH_PERSISTENCE.md](../engine/EPOCH_PERSISTENCE.md)). This is the model's `Persist = "all"`, which was **model-checked within bounds** to L (6 epochs, 3 appends, 2 restarts, 3 frames, 2 heartbeats) with no violation of P1, P3, P5 or P6. The model was not changed or rerun by hand for this section; CI still runs it at M. The model checks the design, not the C++. The rows below were matched by reading. Sections above describe the code before this change.
+
+| Model step | Code (`engine/src`) |
+|---|---|
+| `Promote`: pick `NextOwned`, write `disk` | `heartbeat.cpp:250-256`, `save(next)` at `:258` |
+| `ActOnPersisted`: role, epoch, maxSeen | `heartbeat.cpp:262-265` |
+| `Learn`: maxSeen, step down, `disk` (one step) | `heartbeat.cpp:297-300` (memory), `save` `:305`, `saved_` `:309`, then `apply()` `:318` |
+| `RuleD` | `heartbeat.cpp:283-284`, `:293-294`; reached from `replication.cpp:474` |
+| `ReceiveHeartbeat` | `heartbeat.cpp:461` (primary), `:508` (backup) |
+| `Replicate` requires `epoch = maxSeen` | `replication.cpp:304` |
+| `Restart`: `maxSeen = disk`, backup, epoch 0 | `heartbeat.cpp:167-168`; constructor defaults for the rest |
+
+**In the model, not in the code.** `ActOnPersisted` has an "overtaken" branch, where a higher epoch arrives between the write and the act. `gate_` is held across both, so the code cannot take it. `pos` and `id` are model-only, as before.
+
+**In the code, not in the model.**
+- `Learn` is atomic in the model. In the code, `max_seen_` rises and the primary steps down before the save. A crash in between has applied nothing, which reads as a lost message.
+- Failed, short or torn writes, `saved_`, the retry, the checksum, the lock file, the "new node" option and the flush on load. These have C++ tests only.
+- The model lets only a backup promote; `promote()` still has no such guard. The runs with re-promotion found no violation under `all`.
+
+Tests: `engine/tests/epoch_persist_test.cpp`, including 360 SIGKILLs at random steps. P2 is unchanged.
