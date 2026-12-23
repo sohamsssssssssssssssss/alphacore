@@ -190,10 +190,7 @@ def _override(symbol, ex_date, purpose, typed, text):
 
 
 def _beside_consideration(records, ex_date):
-    """
-    Is there a consideration record that governs a scheme row here if the name does not keep trading (A5 §1)?
-    Then the row is left unread, and otherwise its factor waits for the trade that shows the name kept trading.
-    """
+    """Is there a consideration record that governs a scheme row here if the name does not keep trading (A5 §1)?"""
     return any(
         c.kind in simulator.CONSIDERATION and c.effective and abs((c.effective - ex_date).days) <= ac.MOVED_DAYS
         for c in records)
@@ -388,14 +385,14 @@ def _load(root, universe_path, window):
         text, payments, unreadable = {}, [], []  # text: distinct non-dividend reading -> its action
         for purpose, r in sorted(purposes.items()):
             readings = reader.read_purpose(purpose)
-            beside = bool(readings) and any(x.scheme for x in readings) and _beside_consideration(
-                cessations.get(security, []), ex_date)
-            if beside and not ac.keeps_trading(rows.get(security, {}), sessions, ex_date):
+            scheme = bool(readings) and any(x.scheme for x in readings)
+            trades = scheme and ac.keeps_trading(rows.get(security, {}), sessions, ex_date)
+            if scheme and not trades and _beside_consideration(cessations.get(security, []), ex_date):
                 to_cessation.append({"symbol": r["symbol"], "ex_date": ex_date.isoformat(), "row": purpose})
                 readings = [x for x in readings if not x.scheme]
                 if not readings:
                     continue
-            elif readings and any(x.scheme for x in readings) and _stops_after_ex_date(
+            elif scheme and _stops_after_ex_date(
                     rows.get(security, {}), sessions, ex_date):  # A5 §1: the ex-date open may not price it
                 problems.append(Problem(Reason.NO_OPEN_WITHIN_5, "scheme row on a name that does not keep trading "
                                         "and has no consideration record", symbol, ex_date))
@@ -408,7 +405,9 @@ def _load(root, universe_path, window):
             mine = []
             for x in readings or ():
                 action, log = ac.text_action(x, r, history, spans)
-                mine.append((x, replace(action, if_trading=True) if beside and x.scheme else action))
+                # on a name that keeps trading, the factor waits for the trade that shows it; a later record
+                # must not decide which earlier dates see it
+                mine.append((x, replace(action, if_trading=True) if trades and x.scheme else action))
                 if log:
                     face_values.append(log)
             mine = ac.linked_reduction(mine)

@@ -72,7 +72,7 @@ class Action:
     with_cash: bool = False            # a capital reduction with cash on a name that keeps trading
     parts: tuple = ()                  # the payments a summed dividend holds, for A3 §11
     listed_twice: tuple = ()           # amounts two rows list and that count once (A5 §19)
-    if_trading: bool = False           # a scheme row a consideration record governs unless the name keeps trading
+    if_trading: bool = False           # a scheme row on a name that keeps trading: known only once it has
 
 
 def _validate(x):

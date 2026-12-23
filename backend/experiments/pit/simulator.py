@@ -156,6 +156,18 @@ class Data:
         """
         return self.m.sessions[-1] if day == self.m.terminal or day in undecided(self.m, s) else day
 
+    def confirmed_late(self, s, previous, day):
+        """
+        The holding multiplier of a scheme factor dated on or before the execution at `previous` that only a
+        trade since then confirmed. The name was dark at `previous`, so these shares have not been traded since.
+        """
+        before, now = self.holder_asof(s, previous), self.holder_asof(s, day)
+        if not any(a.if_trading and a.ex_date <= previous and _keeps(self.m, s, a.ex_date, now)
+                   and not _keeps(self.m, s, a.ex_date, before) for a in self.m.actions.get(s, [])):
+            return 1.0
+        return (holding_after(1.0, self.events_at(s, now), date.min, previous)
+                / holding_after(1.0, self.events_at(s, before), date.min, previous))
+
     def observed(self, s, day):
         row = self.m.rows[s].get(day)
         return bool(row) and valid_observation(row)
@@ -474,11 +486,16 @@ def walk(data, config, sensitivity=False):
             return False
 
     def claimed(record):  # in scope from the effective date to delivery or the mark, the valuing close included
-        end = min(record.share_date or data.m.terminal, data.m.terminal)
-        valued = next((d for d in sessions[bisect_left(sessions, record.effective):
-                                           bisect_right(sessions, record.effective) + 5]
-                       if data.observed(record.acquirer, d)), record.effective) if record.acquirer in data.m.rows else end
-        claims.append((record.acquirer, record.effective, max(end, valued)))
+        mark, acquirer = data.m.terminal, record.acquirer
+        end = min(record.share_date or mark, mark)
+        if acquirer in data.m.rows:
+            window = sessions[bisect_left(sessions, record.effective):bisect_right(sessions, record.effective) + 5]
+            valued = next((d for d in window if data.observed(acquirer, d)), record.effective)
+            end = max(end, valued)
+            if record.share_date and record.share_date > mark:  # undelivered: a later close may value it (A6, 8)
+                later = sessions[bisect_right(sessions, valued):]
+                end = max(end, next((d for d in later if data.observed(acquirer, d)), end))
+        claims.append((record.acquirer, record.effective, end))
 
     def not_credited(s, record):  # A4 §8c: acquirer events between the effective date and delivery
         uncredited.extend(
@@ -491,8 +508,9 @@ def walk(data, config, sensitivity=False):
             if data.observed(s, day):
                 problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "trades after its consideration took effect",
                                         s, day))
-        for s in sorted(pending & held):
-            if data.observed(s, day):
+        for s in sorted(pending & held):  # a reduction still pending at a dark execution has since kept trading
+            if data.observed(s, day) and not any(trading_cash_reduction(data.m, s, c, day)
+                                                 for c in cash_reductions(data.m, s)):
                 problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "trades after its consideration took effect",
                                         s, day))
 
@@ -630,7 +648,7 @@ class _Book:
         data, previous = self.data, self.day
         if previous is not None:
             self.holdings = {s: data.shares_after(s, q, previous, day, data.holder_asof(s, day))
-                             for s, q in self.holdings.items()}
+                             * data.confirmed_late(s, previous, day) for s, q in self.holdings.items()}
         for claim in [c for c in self.claims if c["due"] <= day]:
             self._settle(claim, day)
         for _ in range(len(data.m.cessations) + 1):  # as in walk; the bound ends a circular swap
