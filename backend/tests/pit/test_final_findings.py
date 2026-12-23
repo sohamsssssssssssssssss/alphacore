@@ -116,7 +116,9 @@ def test_a_later_resumption_changes_no_earlier_holding(gap, before):
     never = resumption_market(x, 60)
     resumed = resumption_market(x, max(gap, before + 1))  # identical through the execution
     for config in (BASKET, Config(min_eligible=5, top_divisor=1)):
-        assert walk_to(resumed, config, last) == walk_to(never, config, last)
+        want = walk_to(never, config, last)
+        assert len(want) == k + 1 and all(t[1] != "abort" for t in want)
+        assert walk_to(resumed, config, last) == want
 
 
 @pytest.mark.parametrize("seed", range(60))

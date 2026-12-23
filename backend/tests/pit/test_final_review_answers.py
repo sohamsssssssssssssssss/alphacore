@@ -162,7 +162,8 @@ def test_a_review_without_its_source_does_not_clear_the_gap(tmp_path, broken):
 
 
 def test_a_sourced_review_clears_the_gap(tmp_path):
-    assert not any(r.startswith("MISSING_ACTION") for r in gap_reasons(tmp_path, {**REVIEW, **SOURCE}))
+    got = phase_one(tmp_path, series=gapped(), terms={"reviews": [{**REVIEW, **SOURCE}]})
+    assert got["status"] == "pass", got["problems"]
 
 
 # ---------- 6: selling resumed shares before 63 sessions exist ----------

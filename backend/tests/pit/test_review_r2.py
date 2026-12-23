@@ -111,13 +111,13 @@ def test_two_bhavcopy_files_for_one_date_abort(tmp_path, repo):  # noqa: F811
     manifest["files"].append({"path": path, "sha256": hashlib.sha256((root / path).read_bytes()).hexdigest()})
     (root / "MANIFEST.json").write_text(json.dumps(manifest))
     got = runner.check(root, universe_file(tmp_path, NAMES[:55]), tmp_path / "c.json", repo=repo, window=WINDOW)
-    assert got["status"] == "fail" and {"DUPLICATE_ROW", "SCHEMA"} & {p["reason"] for p in got["problems"]}
+    assert got["status"] == "fail" and [p["reason"] for p in got["problems"]] == ["DUPLICATE_ROW"]
 
 
 def test_a_row_under_a_reused_symbol_goes_to_the_holder_with_its_company_name(tmp_path, repo):  # noqa: F811
     rows = [("N59", "Interim Dividend - Rs 1 Per Share", date(2013, 6, 3))]
     got = check(tmp_path, repo, series=reused_symbol(), changes=LATER_RENAME, export_rows=rows)
-    assert not {"UNMATCHED_SYMBOL", "UNMATCHED_ACTION_ROW"} & {p["reason"] for p in got["problems"]}
+    assert got["status"] == "pass", got["problems"]
 
 
 def test_an_export_row_whose_symbol_has_had_two_holders_aborts(tmp_path, repo):  # noqa: F811

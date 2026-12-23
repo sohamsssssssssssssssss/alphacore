@@ -46,7 +46,7 @@ def test_an_unknown_cessation_kind_in_the_ledger_file_fails_phase_one(tmp_path):
 
 
 def test_a_malformed_symbol_change_row_is_rejected():
-    with pytest.raises(Exception):
+    with pytest.raises(ValueError, match="short symbol change row"):
         read_symbol_changes("NAME,OLD,NEW,DATE\nAcme,OLDSYM,NEWSYM 01-JAN-2015\n")
 
 
@@ -105,7 +105,7 @@ def test_a_resumed_cash_reduction_is_not_also_read_as_a_price_action(tmp_path):
     record = cash_reduction_case(tmp_path, trading=False)
     # A5: "A capital reduction with cash on a name that does not keep trading stays under A4 §9."
     bad = {"UNCLEAR_SHARE_COUNT", "CONFLICTING_EVIDENCE"}
-    assert not bad & {p["reason"] for p in record["problems"]}, record["problems"][:5]
+    assert record["status"] == "pass" and not bad & {p["reason"] for p in record["problems"]}, record["problems"][:5]
 
 
 def cash_reduction_case(tmp_path, trading):

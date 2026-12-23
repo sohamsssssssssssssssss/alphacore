@@ -78,8 +78,10 @@ def test_run_writes_result_for_both_arms(checked, tmp_path):
     assert result["arms"]["frozen_list"]["statistics"]["n"] == 5
     assert result["ir_difference_frozen_minus_point_in_time"] is not None
     assert result["sensitivity"]["label"] == "hindsight-dependent"
-    assert result["membership_overlap"][0] == {"rank_date": "2013-04-30", "point_in_time": 500,
-                                               "frozen_list": 55, "both": 55} or result["membership_overlap"]
+    # by hand: 60 of the 500 listed symbols ever trade; the frozen file has 55 of them plus NEWCO, which never does
+    assert result["membership_overlap"] == [
+        {"rank_date": d, "point_in_time": 60, "frozen_list": 55, "both": 55}
+        for d in ("2013-04-30", "2013-05-31", "2013-06-28", "2013-07-31", "2013-08-30")]
     assert len(result["arms"]["point_in_time"]["statistics"]["autocorrelation"]) == 12
     primary = result["arms"]["point_in_time"]
     assert primary["start_skips"] == [] and primary["basket"]["adv_fallbacks"] == []
