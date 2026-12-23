@@ -507,7 +507,7 @@ void Gateway::run() {
         const Request request{conn.fd,  conn.session, msg.cl_ord_id, msg.orig_cl_ord_id,
                               msg.side, msg.type == 'G'};
         const auto named = conn.names.find(msg.orig_cl_ord_id);
-        const std::uint64_t oid = named == conn.names.end() ? 0 : named->second;  // ids start at 1
+        const std::uint64_t oid = named == conn.names.end() ? 0 : named->second;  // no order has id 0
         const auto meta = order_meta.find(oid);
         const char* error = msg.error;
         if (conn.names.count(msg.cl_ord_id) != 0) {

@@ -672,8 +672,13 @@ std::string buys(int n, const char* prefix, const char* px) {
 // Returns once the gateway has read everything sent on c so far: the last message is refused without the engine.
 bool gateway_has_read(Client& c) {
     c.write(Client::frame({"35=D", "11=PROBE", "10=000"}));
+    const auto start = Clock::now();
     for (;;) {
         const std::string r = c.report(300'000);  // tens of thousands of orders can be ahead of it under ASan
+        if (r.empty() || has(r, "11=PROBE")) {
+            std::cout << "  probe waited "
+                      << std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count() << " ms\n";
+        }
         if (r.empty()) {
             return false;
         }
