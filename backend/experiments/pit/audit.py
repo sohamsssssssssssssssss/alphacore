@@ -68,7 +68,7 @@ def audit(exports, lists, chain=(), manifest=None, symbolchange=None, excluded=(
     history = ac.RowHistory(every, changes)
 
     def key(symbol, on):
-        return idn.canonical(symbol, on, changes)
+        return idn.untagged(idn.canonical(symbol, on, changes))
 
     wanted = {key(s, ac.COVERAGE[0]) for s in symbols}
     left_out = {key(s, ac.COVERAGE[0]) for s in excluded}

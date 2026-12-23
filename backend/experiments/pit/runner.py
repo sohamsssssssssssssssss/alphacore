@@ -17,6 +17,7 @@ from pathlib import Path
 from . import actions as ac
 from . import loader, reader, report, simulator
 from .aborts import PitAbort, Problem, Reason, Scope, render_abort_md
+from .identity import untagged
 from .inputs import Config, Market
 from .loader import Window
 from .views import passes_raw_checks
@@ -45,7 +46,7 @@ class Prepared:
         self.problems = list(loaded.problems)
         self.demergers, self.events, self.data, self.walks, self.arm_aborts, self.flagged = [], {}, {}, {}, {}, []
         self.walk_problems = []  # about held names by construction, so never filtered by scope
-        self.priors, self.idle, self.bases, self.twice = [], [], [], []
+        self.priors, self.idle, self.bases, self.twice, self.matches = [], [], [], [], []
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
                       loaded.weekend, loaded.reviews, loaded.confirmed)
         for security in sorted(loaded.rows):
@@ -56,6 +57,7 @@ class Prepared:
             self.idle += got.idle
             self.bases += got.bases
             self.twice += got.twice
+            self.matches += got.prevclose_matches
         held = {}
         for arm in ARMS:
             market = Market(loaded.sessions, loaded.rows, loaded.actions, loaded.members[arm], loaded.terminal,
@@ -99,6 +101,14 @@ class Prepared:
                     if rows and passes_raw_checks(rows, d.sessions, rank):
                         scope.add({key, d.symbol(security, rank)}, d.sessions[max(0, i - 252)],
                                   d.sessions[min(i + 1, len(d.sessions) - 1)])
+        for arm in ARMS:  # a listed name nothing was matched to is in scope on the raw checks alone
+            for rank, keys in d.unmatched[arm].items():
+                i = index[rank]
+                for key in keys:
+                    rows = d.raw.get(key)
+                    if rows and passes_raw_checks(rows, d.sessions, rank):
+                        scope.add({untagged(key)}, d.sessions[max(0, i - 252)],
+                                  d.sessions[min(i + 1, len(d.sessions) - 1)])
         for security, spans in held.items():
             for start, end in spans:
                 last = end if end != d.terminal else d.sessions[-1]
@@ -131,6 +141,7 @@ def build_record(prepared, config):
         counts = {rank.isoformat(): len(data.eligible(rank)[0]) for rank, _ in simulator.schedule(data)}
         walk = prepared.walks.get(arm)
         arms[arm] = {"eligible_counts": counts,
+                     "failed_rules": {r.isoformat(): data.failed_rules(r) for r, _ in simulator.schedule(data)},
                      "abort": [_row(p) for p in prepared.arm_aborts.get(arm, [])],
                      "cases": [{**c, "symbol": d.symbol(c["security"])} for c in walk.cases] if walk else []}
     overlap = []
@@ -169,11 +180,17 @@ def build_record(prepared, config):
         "arms": arms,
         "membership_overlap": overlap,
         "demergers": demergers,
+        "sessions": len(d.sessions),
+        "dropped_dates": d.dropped_dates,
+        "prevclose_matches": [{**x, "symbol": d.symbol(x["symbol"], x["day"]), "day": x["day"].isoformat()}
+                              for x in prepared.matches],
         "flagged_gaps": prepared.flagged,
         "unmatched_action_rows": {"count": len(d.logged_rows),
                                   "rows": [{**r, "ex_date": r["ex_date"].isoformat()} for r in d.logged_rows]},
         "list_changes": [{"month": log["month"], "unexplained_count": log["unexplained_count"],
-                          "unexplained": log["unexplained"], "disagreements": log["disagreements"]}
+                          "unexplained": log["unexplained"], "disagreements": log["disagreements"],
+                          "notices": [{"source": s, "notice_date": n.isoformat(), "effective": e.isoformat()}
+                                      for s, n, e in log["notices"]]}
                          for log in d.change_logs],
         "frozen_list_not_traded": d.frozen_not_traded,
         "exclusions": d.exclusions,

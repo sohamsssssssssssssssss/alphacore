@@ -48,13 +48,12 @@ def _side(data, result):
     invested = [(r.equity - r.cash) / r.equity for r in rebalances]
     turnover = [sum(abs(v) for v in r.trades.values()) / (r.equity + r.costs) for r in rebalances[1:]]
     carried = []
-    for r in [*rebalances, None]:
-        day = r.day if r else data.m.terminal
-        for security in (r.holdings if r else rebalances[-1].holdings):
-            if not data.tradeable(security, day):
-                price_day = data.carry(security, day)[1]
-                carried.append({"date": day.isoformat(), "security": security, "source_date": price_day.isoformat(),
-                                "age_sessions": data.index[day] - data.index[price_day]})
+    used = [(r.day, security, data.carry(security, r.day)[1])
+            for r in rebalances for security in r.holdings if not data.tradeable(security, r.day)]
+    used += [(data.m.terminal, security, source) for security, source in result.carried_at_mark]
+    for day, security, price_day in used:
+        carried.append({"date": day.isoformat(), "security": security, "source_date": price_day.isoformat(),
+                        "age_sessions": data.index[day] - data.index[price_day]})
     return {"standalone_ir": _ir(np.asarray(result.returns)),
             "total_costs": sum(r.costs for r in rebalances),
             "turnover_after_entry": float(np.mean(turnover)) if turnover else 0.0,
@@ -62,6 +61,8 @@ def _side(data, result):
             "carried_prices": carried,
             "adv_fallbacks": [{"date": r.day.isoformat(), "security": s, "window_end": e.isoformat()}
                               for r in rebalances for s, e in r.adv_fallbacks],
+            "adv_short": [{"date": r.day.isoformat(), "security": s, "sessions": n}
+                          for r in rebalances for s, n in r.adv_short],
             "dropped_targets": [{"date": r.day.isoformat(), "security": s} for r in rebalances for s in r.dropped],
             "rebalances": [{"rank_date": r.rank_date.isoformat(), "execution": r.day.isoformat(),
                             "positions": len(r.holdings), "costs": r.costs, "claims": r.claims, "cash": r.cash,
@@ -70,8 +71,14 @@ def _side(data, result):
 
 def run_arm(data, config, last_close_exit=False):
     """Basket and benchmark; nothing is computed from returns until both have passed every gate."""
-    basket = simulator.simulate(data.m, config, last_close_exit, data=data)
-    benchmark = simulator.simulate(data.m, replace(config, top_divisor=1), last_close_exit, data=data)
+    def portfolio(name, c):
+        try:
+            return simulator.simulate(data.m, c, last_close_exit, data=data)
+        except PitAbort as exc:  # protocol §6: the abort names the portfolio
+            raise PitAbort([replace(p, detail=f"{name}: {p.detail}") for p in exc.problems], exc.listed) from exc
+
+    basket = portfolio("basket", config)
+    benchmark = portfolio("benchmark", replace(config, top_divisor=1))
     dates = [r.rank_date for r in basket.rebalances]
     periods = [d.isoformat() for d in [*[r.day for r in basket.rebalances][1:], data.m.terminal]]
     stats = statistics(basket.returns, benchmark.returns)
@@ -113,7 +120,7 @@ def assemble(arms, aborted, sensitivity, yahoo, record, prepared):
     d = prepared.loaded
     for arm in arms.values():  # security ids -> the symbol on that date
         for side in ("basket", "benchmark"):
-            for key in ("carried_prices", "adv_fallbacks", "dropped_targets"):
+            for key in ("carried_prices", "adv_fallbacks", "adv_short", "dropped_targets"):
                 for x in arm[side][key]:
                     x["security"] = d.symbol(x["security"], date.fromisoformat(x["date"]))
     shown = {(x["symbol"], x["ex_date"]): x for x in record["demergers"]}
@@ -158,16 +165,21 @@ def render(result):
 
     lines = ["# Registry #17: 12-1 momentum on point-in-time Nifty 500 membership", "",
              f"**{result['outcome']}.** " + " ".join(result["wording"]), "",
+             "Point-in-time membership here is a retrospective reconstruction of effective membership.", "",
              "## Monthly active IR", "", "| Run | Months | IR | 95% lower | 95% upper |", "|---|---|---|---|---|"]
     for arm, got in result["arms"].items():
         lines.append(stats_row(arm, got["statistics"]))
     if "statistics" in result["sensitivity"]:
         lines.append(stats_row("sensitivity (hindsight-dependent)", result["sensitivity"]["statistics"]))
+    if "abort" in result["sensitivity"]:
+        lines.append("| sensitivity (hindsight-dependent): aborted | | | | |")
     lines.append(stats_row(f"Yahoo ({result['yahoo']['label']})", result["yahoo"]["statistics"]))
     lines += ["", f"IR difference, frozen list minus point in time: {result['ir_difference_frozen_minus_point_in_time']!r}",
               f"Comparison: {result['comparison_estimand']}.", ""]
     for arm, problems in result["aborted_arms"].items():
         lines += [f"Arm {arm} aborted: " + "; ".join(p["reason"] for p in problems), ""]
+    for p in result["sensitivity"].get("abort", []):
+        lines += [f"Sensitivity run aborted: {p['reason']} {p['symbol'] or ''} {p['date'] or ''} {p['detail']}", ""]
     primary = result["arms"]["point_in_time"]
     lines += ["## Autocorrelation of monthly active returns, lags 1-12", "",
               ", ".join(repr(v) for v in primary["statistics"]["autocorrelation"]), ""]
@@ -186,6 +198,11 @@ def render(result):
         for m in got["monthly"]:
             lines.append(f"| {m['rank_date']} | {got['eligible_counts'][m['rank_date']]} | {m['period_end']} | "
                          f"{m['basket_net']:.6f} | {m['benchmark_net']:.6f} | {m['active']:.6f} |")
+        lines += ["", "| Side | Rank date | Execution | Positions | Costs | Claims | Cash | Equity |",
+                  "|---|---|---|---|---|---|---|---|"]
+        lines += [f"| {side} | {r['rank_date']} | {r['execution']} | {r['positions']} | {r['costs']:.2f} | "
+                  f"{r['claims']:.2f} | {r['cash']:.2f} | {r['equity']:.2f} |"
+                  for side in ("basket", "benchmark") for r in got[side]["rebalances"]]
         lines.append("")
     lines += ["## Demergers", "", "| Security | Ex-date | P | Open | f | Delay | SPOS circular |",
               "|---|---|---|---|---|---|---|"]
@@ -198,8 +215,10 @@ def render(result):
                      f"{len(months)} periods; skipped at the start: "
                      + (", ".join(f"{x['rank_date']} ({x['eligible']} eligible)" for x in got["start_skips"]) or "none"))
     lines += ["", "## Inputs used by exception", "",
-              "| Arm | Side | Carried prices | Earlier ADV window | Unheld target dropped |", "|---|---|---|---|---|"]
+              "| Arm | Side | Carried prices | Earlier ADV window | Short ADV window | Unheld target dropped |",
+              "|---|---|---|---|---|---|"]
     lines += [f"| {arm} | {side} | {len(got[side]['carried_prices'])} | {len(got[side]['adv_fallbacks'])} | "
+              f"{len(got[side]['adv_short'])} | "
               f"{len(got[side]['dropped_targets'])} |"
               for arm, got in result["arms"].items() for side in ("basket", "benchmark")]
     lines += ["", "Each use, with source date and age, is listed in result.json.", "",

@@ -11,10 +11,11 @@ from __future__ import annotations
 
 import hashlib
 import json
-from bisect import bisect_right
+import re
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from dataclasses import asdict, dataclass, fields, replace
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from itertools import combinations, groupby
 from operator import itemgetter
 
@@ -29,6 +30,7 @@ from .aborts import PitAbort, PitError, Problem, Reason
 from .bhavcopy import SERIES, parse_bhavcopy, select_rows, valid_observation
 from .inputs import Cessation
 from .sessions import build_sessions, check_coverage
+from .views import passes_raw_checks
 
 FROZEN_AS_OF = date(2026, 11, 14)
 
@@ -102,20 +104,35 @@ class SymbolIndex:
     """identity.security_for over indexed observations: (symbol, date) -> security or None."""
 
     def __init__(self, observations, chains, changes):
-        self.changes, self.by_key = changes, {}
+        self.changes, self.by_key, self.by_symbol = changes, {}, {}
         # in date order; keyed by the name each observation leads to, keeping only the days the answer changes
         for day, group in groupby(observations, key=itemgetter(0)):
             today = {}
             for _, symbol, isin in group:
                 today.setdefault(idn.canonical(symbol, day, changes), set()).add(chains.security_of[isin])
+                self.by_symbol.setdefault(symbol, set()).add(chains.security_of[isin])
             for key, found in today.items():
                 days, answers = self.by_key.setdefault(key, ([], []))
                 if not answers or answers[-1] != found:
                     days.append(day)
                     answers.append(found)
 
+    def key(self, symbol, on):
+        """The key of the bars of whoever `symbol` means on `on`."""
+        return idn.resolve_key(symbol, on, self.changes,
+                               lambda k: bisect_right(self.by_key.get(k, ((), ()))[0], on) > 0)
+
+    def holders(self, symbol):
+        """Every security that ever traded as `symbol`."""
+        return self.by_symbol.get(symbol, set())
+
+    def displaced(self, symbol, on):
+        """Did `symbol` have a holder of its own on `on` that another security has replaced since?"""
+        return "~" in self.key(symbol, on)
+
     def __call__(self, symbol, on):
-        days, answers = self.by_key.get(idn.canonical(symbol, on, self.changes), ((), ()))
+        key = self.key(symbol, on)
+        days, answers = self.by_key.get(key, ((), ()))
         i = bisect_right(days, on)
         if not i:
             return None
@@ -149,6 +166,8 @@ class Loaded:
     scheme_rows_to_cessation: list
     face_values: list       # A5 §9: each derived face value, or why there is none
     ignored_no_amount: list  # A5 §10
+    unmatched: dict         # arm -> {rank date: {raw key}}: listed names no security was found for
+    dropped_dates: list     # weekdays that are not sessions, with listed-name and close counts
 
     def symbol(self, security, on=None):
         seen = self.symbols.get(security, {})
@@ -173,6 +192,29 @@ def _replaced_by_cessation(rows, sessions, records, ex_date):
     return not ac.keeps_trading(rows, sessions, ex_date) and any(
         c.kind in simulator.CONSIDERATION and c.effective and abs((c.effective - ex_date).days) <= ac.MOVED_DAYS
         for c in records)
+
+
+def _stops_after_ex_date(rows, sessions, ex_date):
+    """Traded on the ex-date session but not after: without a trade that day the delayed-open rule aborts itself."""
+    i = bisect_left(sessions, ex_date)
+    day = sessions[i] if i < len(sessions) else None
+    return day in rows and valid_observation(rows[day]) and not ac.keeps_trading(rows, sessions, ex_date)
+
+
+def _sourced_review(raw):
+    """The official files checked for the date, and what they showed (Amendment 6, answer 5)."""
+    files = raw.get("files")
+    return bool(raw.get("finding") == "no action found" and isinstance(files, list) and files and all(
+        isinstance(f, dict) and f.get("name") and re.fullmatch("[0-9a-f]{64}", str(f.get("sha256"))) for f in files))
+
+
+def _ledger_reduction(records, ex_date):
+    """A cash reduction of the ledger on this date: it replaces the row's reading (Amendment 6, answer 9)."""
+    # the same date only: a reduction is never matched by closeness (A3 §11)
+    return any(c.kind == "reduction" and c.cash_per_share and c.effective == ex_date for c in records)
+
+
+APRIL_2013_LIST = date(2013, 4, 18)  # accepted by protocol §2
 
 
 def _read_universe(data):
@@ -232,6 +274,8 @@ def _load(root, universe_path, window):
             raise _abort(Reason.SCHEMA, f"bhavcopy file name {path}") from exc
         if not window.start <= day <= window.end:
             continue
+        if day in by_day or day in weekend_rows:  # A2 §2: a second file is a second row for every name
+            raise _abort(Reason.DUPLICATE_ROW, f"two bhavcopy files for {day}: {path}")
         parsed = parse_bhavcopy(archive.read(path), day)
         kept = [r for r in parsed if r.symbol in wanted or r.isin in linked]
         (weekend_rows if day.weekday() >= 5 else by_day)[day] = kept
@@ -242,6 +286,11 @@ def _load(root, universe_path, window):
 
     sessions = build_sessions(by_day.keys(), holidays, window.start, window.end)
     check_coverage(closes, sessions, holidays.keys())
+    spans = [(min(d), max(d)) for d in closes.values()]
+    dropped_dates = [{"date": day.isoformat(), "listed": sum(a <= day <= b for a, b in spans),
+                      "closes": sum(day in d for d in closes.values())}
+                     for day in (window.start + timedelta(n) for n in range((window.end - window.start).days + 1))
+                     if day.weekday() < 5 and day not in by_day]
     del closes
 
     def observations():
@@ -273,7 +322,7 @@ def _load(root, universe_path, window):
         export += [{**r, "source": f"{path} sha256 {archive.hashes[path]} row {r['row']}",
                     "retrieved": retrieved and date.fromisoformat(retrieved), "file": path}
                    for r in ac.read_action_export(data.decode("utf-8-sig"))]
-    history = ac.RowHistory(export, changes)  # every row, including those after the price window
+    history = ac.RowHistory(export, changes, lookup.key)  # every row, including those after the price window
     spans = [(date.fromisoformat(archive.entries[p]["from"]), date.fromisoformat(archive.entries[p]["to"]))
              for p in archive.names("actions/")]
     ac.check_action_coverage(spans)
@@ -290,11 +339,16 @@ def _load(root, universe_path, window):
         security = resolve(record.symbol, record.ex_date or window.start, "typed action")
         if security is not None:
             actions.setdefault(security, []).append(record)
-            for d in {record.ex_date, record.revises} - {None}:
+            # an unevidenced revision must not remove the old record unseen (A3 §11)
+            evidenced = record.revises and ac._dated(record) and record.announced < record.revises
+            for d in {record.ex_date, record.revises if evidenced else None} - {None}:
                 typed.setdefault((security, d), []).append(record)
 
     cessations = {}
     for raw in cessation_records:
+        if raw.get("kind") not in (*simulator.CONSIDERATION, "suspension"):
+            problems.append(Problem(Reason.SCHEMA, f"unknown cessation kind: {raw}"))
+            continue
         if raw.get("kind") == "reduction" and "ratio" not in raw:  # an absent ratio must not read as zero
             problems.append(Problem(Reason.MISSING_TERMS, "capital reduction without new shares per old share",
                                     raw.get("security")))
@@ -331,6 +385,16 @@ def _load(root, universe_path, window):
                     rows.get(security, {}), sessions, cessations.get(security, []), ex_date):
                 to_cessation.append({"symbol": r["symbol"], "ex_date": ex_date.isoformat(), "row": purpose})
                 readings = [x for x in readings if not x.scheme]
+                if not readings:
+                    continue
+            elif readings and any(x.scheme for x in readings) and _stops_after_ex_date(
+                    rows.get(security, {}), sessions, ex_date):  # A5 §1: the ex-date open may not price it
+                problems.append(Problem(Reason.NO_OPEN_WITHIN_5, "scheme row on a name that does not keep trading "
+                                        "and has no consideration record", symbol, ex_date))
+            if readings and _ledger_reduction(cessations.get(security, []), ex_date):
+                to_cessation += [{"symbol": r["symbol"], "ex_date": ex_date.isoformat(), "row": purpose}
+                                 for x in readings if x.kind is ac.Kind.REDUCTION]
+                readings = [x for x in readings if x.kind is not ac.Kind.REDUCTION]  # booked from the ledger
                 if not readings:
                     continue
             mine = []
@@ -384,9 +448,14 @@ def _load(root, universe_path, window):
     for raw in archive.records("terms/reviews.jsonl"):
         day = date.fromisoformat(raw["date"])
         security = resolve(raw["symbol"], day, "review")
-        reviews[(security, day)] = raw["result"]
+        if raw["result"] != "no_missing_action" or _sourced_review(raw):
+            reviews[(security, day)] = raw["result"]
 
     rank_dates = {ym: max(d for d in sessions if (d.year, d.month) == ym) for ym in window.months()}
+    for ym, rank in rank_dates.items():
+        # read_zip holds the month, so a date after the rank date has no session in between
+        if (rank - lists[ym].as_of).days > 5 and lists[ym].as_of != APRIL_2013_LIST:
+            raise _abort(Reason.LIST_SCHEMA, f"list dated {lists[ym].as_of}, more than 5 days before {rank}")
     after = [d for d in sessions if d > rank_dates[window.last_rank]]
     later_month = [d for d in after if (d.year, d.month) != (after[0].year, after[0].month)] if after else []
     if not later_month:
@@ -397,6 +466,8 @@ def _load(root, universe_path, window):
     members = {"point_in_time": {}, "frozen_list": {}}
     listed = {"point_in_time": {}, "frozen_list": {}}
     not_traded = sorted(s for s in frozen if lookup(s, window.end) is None)
+    raw = raw_rows(by_day, changes)
+    unmatched = {"point_in_time": {}, "frozen_list": {}}
     for ym, rank in rank_dates.items():
         for arm, names, as_of in (("point_in_time", lists[ym].symbols, lists[ym].as_of),
                                   ("frozen_list", frozen, FROZEN_AS_OF)):
@@ -404,10 +475,14 @@ def _load(root, universe_path, window):
             for symbol in sorted(names):
                 security = lookup(symbol, min(as_of, window.end) if arm == "frozen_list" else as_of)
                 if security is not None:
-                    found[idn.canonical(symbol, as_of, changes)] = security
-                elif arm == "point_in_time":
+                    found[lookup.key(symbol, as_of)] = security
+                    continue
+                key = lookup.key(symbol, as_of)
+                unmatched[arm].setdefault(rank, set()).add(key)
+                # a frozen name that never traded is normal; one passing the raw checks is not (A2 scope)
+                if arm == "point_in_time" or (key in raw and passes_raw_checks(raw[key], sessions, rank)):
                     problems.append(Problem(Reason.UNMATCHED_SYMBOL, "unmatched or ambiguous at list date",
-                                            symbol, as_of))
+                                            symbol, as_of if arm == "point_in_time" else rank))
             keep = idn.arm_securities(found.values(), excluded, change_points, chains)
             members[arm][rank] = frozenset(keep)
             listed[arm][rank] = {k: s for k, s in found.items() if s in keep}
@@ -422,8 +497,8 @@ def _load(root, universe_path, window):
     differences = {arm: idn.frozen_differences(frozen_now, set().union(*by_rank.values()))
                    for arm, by_rank in listed.items()}
     out = Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
-                  raw_rows(by_day, changes), listed, symbols, changes, problems, logged, logs, not_traded,
-                  digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount)
+                  raw, listed, symbols, changes, problems, logged, logs, not_traded,
+                  digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount, unmatched, dropped_dates)
     out.exclusions = sorted(out.symbol(s) for s in excluded if s in rows)
     return out
 
@@ -437,7 +512,8 @@ def raw_rows(by_day, changes):
             if valid_observation(row):
                 if row.symbol not in key:
                     key[row.symbol] = (idn.canonical(row.symbol, day, changes)
-                                       if row.symbol in changes.by_old else row.symbol)
+                                       if row.symbol in changes.by_old or row.symbol in changes.by_new
+                                       else row.symbol)
                 out.setdefault(key[row.symbol], {}).setdefault(day, row)
     return out
 

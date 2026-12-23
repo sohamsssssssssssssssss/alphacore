@@ -13,7 +13,7 @@ from math import prod
 
 from .aborts import PitAbort, PitError, Problem, Reason
 from .bhavcopy import SERIES, valid_execution, valid_observation
-from .identity import canonical
+from .identity import canonical, untagged
 from .monthly_lists import name_key
 from .reader import Kind, read_purpose
 from .views import Event
@@ -117,15 +117,17 @@ def covers(spans, first, last):
 class RowHistory:
     """Every export row of a security, matched through symbol changes or by the exact company name (A5 §9)."""
 
-    def __init__(self, rows, symbol_changes):
-        self.changes, self.by_symbol, self.by_name = symbol_changes, {}, {}
+    def __init__(self, rows, symbol_changes, key=None):
+        # without bars to tell holders apart, every holder of a symbol shares one history
+        self.key = key or (lambda symbol, on: untagged(canonical(symbol, on, symbol_changes)))
+        self.by_symbol, self.by_name = {}, {}
         for r in rows:
             entry = (r["ex_date"], r["purpose"])
-            self.by_symbol.setdefault(canonical(r["symbol"], r["ex_date"], symbol_changes), set()).add(entry)
+            self.by_symbol.setdefault(self.key(r["symbol"], r["ex_date"]), set()).add(entry)
             self.by_name.setdefault(name_key(r["company"]), set()).add(entry)
 
     def of(self, row):
-        symbol = canonical(row["symbol"], row["ex_date"], self.changes)
+        symbol = self.key(row["symbol"], row["ex_date"])
         return sorted(self.by_symbol.get(symbol, set()) | self.by_name.get(name_key(row["company"]), set()))
 
 
@@ -616,10 +618,25 @@ def map_action_rows(rows, security_of, lists, symbol_changes):
     names = {name_key(n) for m in lists for n in m.names}
     unsplit = [name_key(n) for m in lists for n in m.unsplit_names]
     mapped, problems, logged = [], [], []
+    displaced = getattr(security_of, "displaced", lambda symbol, on: False)
+    holders = getattr(security_of, "holders", lambda symbol: set())
+    company = {}  # security -> the names the monthly lists give it
+    for m in lists:
+        for symbol, name in m.named:
+            company.setdefault(security_of(symbol, m.as_of), set()).add(name_key(name))
     for r in rows:
         security = security_of(r["symbol"], r["ex_date"])
         key = name_key(r["company"])
-        if security is not None:
+        # the export uses later symbols for earlier events: under a taken-over symbol either holder may be meant
+        two = security is not None and displaced(r["symbol"], r["ex_date"])
+        if two and COVERAGE[0] <= r["ex_date"] <= COVERAGE[1] and r["symbol"] in symbols:
+            found = [s for s in holders(r["symbol"]) | {security} if key in company.get(s, ())]
+            if len(found) == 1:
+                mapped.append({**r, "security": found[0]})
+            else:  # scoped, unlike an unmatched row (Amendment 6, answer 11)
+                problems.append(Problem(Reason.UNMATCHED_SYMBOL, "symbol has had two holders and the company name "
+                                        f"matches no single one: {r['purpose']}", r["symbol"], r["ex_date"]))
+        elif security is not None:
             mapped.append({**r, "security": security})
         elif not COVERAGE[0] <= r["ex_date"] <= COVERAGE[1]:
             logged.append(r)  # no price in the window can take its factor

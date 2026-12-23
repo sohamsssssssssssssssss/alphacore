@@ -568,6 +568,18 @@ class Portfolio:
             return replace(record, kind="swap", acquirer=name)
         return record
 
+    def closes_from(self, name, day):
+        return any(d >= day and observed(r) for d, r in self.run.security(name).rows.items())
+
+    def only_after_mark(self, name, effective):
+        """A6 answer 8: None if the booked value stands, else (day, close) after the mark, or (None, 0)."""
+        mark, sec = self.run.market.terminal, self.run.security(name)
+        valued = self.valuation_close(name, effective)[0]
+        later = sorted(d for d, r in sec.rows.items() if d > valued and observed(r))
+        if valued >= mark or any(d <= mark for d in later):
+            return None
+        return (later[0], sec.rows[later[0]].close) if later else (None, 0.0)
+
     def replaced(self, name, day):
         try:
             record = self.consideration(name, self.positions[name], day)
@@ -607,6 +619,8 @@ class Portfolio:
             sec = self.run.security(name)
             own = record.kind == "reduction" and record.cash_per_share and record.ratio
             record = self.as_swap(name, record)
+            if own and mark and not self.closes_from(name, record.effective):
+                continue                                    # A6 answer 8: frozen_terminal counts the cash
             after = self.valuation_close(name, record.effective)[0] if own else None
             if any((after < d if own else record.effective <= d) and d <= day and observed(sec.rows.get(d))
                    for d in sec.sessions):
@@ -624,7 +638,7 @@ class Portfolio:
                 basis = self.run.security(record.acquirer).g_between(record.effective, record.share_date)
                 self.claims.append({"usable": record.share_date, "value": value, "acquirer": record.acquirer,
                                     "shares": new_shares / basis, "effective": record.effective,
-                                    "delivered": record.share_date})
+                                    "delivered": record.share_date, "own": bool(own)})
 
     def release_claims(self, day):
         waiting = []
@@ -732,7 +746,14 @@ class Portfolio:
         for name in self.positions:
             self.advance(name, day)
         self.release_claims(day)
-        total = self.cash + sum(c["value"] for c in self.claims)
+        total = self.cash
+        for claim in self.claims:
+            late = self.only_after_mark(claim["acquirer"], claim["effective"]) if claim.get("own") else None
+            if late is None:
+                total += claim["value"]
+            elif late[0] is not None:
+                sec = self.run.security(claim["acquirer"])
+                total += claim["shares"] / sec.f_between(claim["delivered"], late[0]) * late[1]
         for name in sorted(self.positions):
             position = self.positions[name]
             row = run.security(name).rows.get(day)
@@ -752,9 +773,16 @@ class Portfolio:
         sec = self.run.security(name)
         record = self.consideration(name, position, CASE_CUTOFF)
         if record is not None:
+            own = record.kind == "reduction" and record.cash_per_share and record.ratio
             record = self.as_swap(name, record)
             self.advance(name, record.effective)
-            cash, _, value = self.terms_of(name, record, position.shares)
+            if own and not self.closes_from(name, record.effective):
+                return position.shares * record.cash_per_share
+            cash, new_shares, value = self.terms_of(name, record, position.shares)
+            late = self.only_after_mark(name, record.effective) if own else None
+            if late is not None:
+                basis = sec.g_between(record.effective, late[0]) if late[0] else 1.0
+                value = new_shares / basis * late[1]
             return cash + value
         for d in sec.sessions:
             if day < d <= CASE_CUTOFF and observed(sec.rows.get(d)):

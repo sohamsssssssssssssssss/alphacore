@@ -89,9 +89,10 @@ class Scope:
         self.changes, self.intervals = list(symbol_changes), {}
 
     def _key(self, symbol, on):
-        from .identity import FORMATION_START, canonical  # identity imports this module
+        from .identity import FORMATION_START, canonical, untagged  # identity imports this module
 
-        return canonical(symbol, on or FORMATION_START, self.changes)
+        # every holder of a symbol counts: a filter that can only widen never drops a held name's problem
+        return untagged(canonical(symbol, on or FORMATION_START, self.changes))
 
     def add(self, symbols, start, end):
         for symbol in symbols:

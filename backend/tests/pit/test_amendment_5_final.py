@@ -12,7 +12,7 @@ from experiments.pit.actions import Kind
 from .archive_helpers import closes, export, write_archive
 from .test_amendment_4 import cash_reduction
 from .test_amendment_5 import loaded, of, problems
-from .test_holding_rules import E1, FREE, S, T, aborts, act, build, flat_equity, note, run, step
+from .test_holding_rules import E0, E1, FREE, S, T, aborts, act, build, flat_equity, note, run, step
 from .test_runner import phase_one, repo  # noqa: F401  (fixture)
 
 DAY = date(2013, 6, 3)
@@ -205,22 +205,25 @@ def reduced(price=resumes, actions=(), **kw):
     return build(price, actions, cessations=[note(X + 1), replace(cash_reduction(), **terms)])
 
 
+def booked(m, sensitivity=False):
+    """One share held into the reduction, booked at the next execution. The sale there aborts (A6)."""
+    data = simulator.Data(m)
+    book = simulator._Book(data, 0.0)
+    book.holdings, book.day = {"AAA": 1.0}, S[E0]
+    book.advance(S[E1], consider=not sensitivity)
+    value = book.cash + book.holdings["AAA"] * data.open("AAA", S[E1])
+    return book.holdings["AAA"], book.cash, value, book.claims
+
+
 @pytest.mark.parametrize("sensitivity", [False, True])
 def test_a_resumed_reduction_is_booked_from_its_effective_date(sensitivity):
-    result = run(reduced(), last_close_exit=sensitivity)
-    flat_equity(result)
-    assert all(r.claims == 0 for r in result.rebalances)
-
-
-def test_the_holding_is_the_new_shares_and_the_cash():
-    before, after = run(reduced(), config=replace(FREE, top_divisor=1)).rebalances[:2]
-    assert after.equity == pytest.approx(before.equity)
+    assert booked(reduced(), sensitivity) == (pytest.approx(0.8), pytest.approx(10), pytest.approx(100), [])
 
 
 def test_a_split_after_resumption_applies_once():
     split = act(Kind.SPLIT, X + 10, old_shares=1, new_shares=2)
     price = lambda i: resumes(i) if i < X + 10 else 56.25  # noqa: E731
-    flat_equity(run(reduced(price, [split])))
+    assert booked(reduced(price, [split]))[:3] == (pytest.approx(1.6), pytest.approx(10), pytest.approx(100))
 
 
 def test_a_claim_delivered_after_the_execution_is_refused():
@@ -290,7 +293,7 @@ def test_no_effect_rows_are_not_listed_as_repeats():
 
 
 def test_a_share_date_on_the_first_resumed_day_is_booked():
-    flat_equity(run(reduced(share_date=S[X + 8])))
+    assert booked(reduced(share_date=S[X + 8]))[2] == pytest.approx(100)
 
 
 @pytest.mark.parametrize("sensitivity", [False, True])

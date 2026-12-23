@@ -40,6 +40,8 @@ class IsinLink:
 def read_symbol_changes(text):
     out = []
     for cells in list(csv.reader(io.StringIO(text.lstrip("\ufeff"))))[1:]:
+        if len(cells) < 4 and any(c.strip() for c in cells):
+            raise ValueError(f"short symbol change row: {cells}")
         if len(cells) >= 4:
             out.append(SymbolChange(cells[1].strip(), cells[2].strip(),
                                     datetime.strptime(cells[3].strip(), "%d-%b-%Y").date()))
@@ -51,20 +53,45 @@ class SymbolChanges(list):
 
     def __init__(self, changes=()):
         super().__init__(changes)
-        self.by_old = {}
+        self.by_old, self.by_new = {}, {}
         for c in self:
             self.by_old.setdefault(c.old, []).append(c)
+            self.by_new.setdefault(c.new, []).append(c)
 
 
 def canonical(symbol, on, changes):
-    """Latest symbol of the security that traded as `symbol` on `on`."""
+    """
+    Latest symbol of the security that traded as `symbol` on `on`; `SYMBOL~date` if another security takes
+    that symbol over on that later date, so a later change never merges two holders (protocol §2).
+    """
     while True:
-        pool = changes.by_old.get(symbol, ()) if isinstance(changes, SymbolChanges) else changes
-        later = [c for c in pool if c.old == symbol and c.effective > on]
-        if not later:
+        out = changes.by_old.get(symbol, ()) if isinstance(changes, SymbolChanges) else changes
+        into = changes.by_new.get(symbol, ()) if isinstance(changes, SymbolChanges) else changes
+        later = [c for c in out if c.old == symbol and c.effective > on]
+        taken = [c.effective for c in into if c.new == symbol and c.effective > on]
+        first = min(later, key=lambda c: c.effective) if later else None
+        if taken and (first is None or min(taken) < first.effective):  # someone else has the name before it moves
+            return f"{symbol}~{min(taken)}"
+        if first is None:
             return symbol
-        first = min(later, key=lambda c: c.effective)
         symbol, on = first.new, first.effective
+
+
+def resolve_key(symbol, on, changes, has_holder):
+    """
+    The key to look `symbol` up under on `on`. has_holder(key): did anyone trade under it by then? If not,
+    `symbol` is a later name of the security, so look past the takeover that gave it the name.
+    """
+    key = canonical(symbol, on, changes)
+    while "~" in key and not has_holder(key):
+        name, takeover = key.split("~")
+        key = canonical(name, date.fromisoformat(takeover), changes)
+    return key
+
+
+def untagged(key):
+    """The symbol of a canonical key, whichever holder of it was meant."""
+    return key.split("~")[0]
 
 
 def build_chains(observations, changes, links):
@@ -99,9 +126,10 @@ def build_chains(observations, changes, links):
         successors.setdefault(k.old, set()).add(k.new)
     for isin, others in successors.items():
         if len(others) > 1:
-            symbol, day = name_of.get(isin, (isin, None))
+            symbol = name_of.get(isin, (isin, None))[0]
+            # undated: the chain shapes every date of this security's history
             problems.append(Problem(Reason.MULTIPLE_SUCCESSORS, f"{isin} has two successors: {sorted(others)}",
-                                    symbol, day))
+                                    symbol))
     for k in sorted(continuing, key=lambda k: k.effective):
         if (k.old, k.new) not in merged:
             parent[find(k.new)] = find(k.old)
@@ -118,7 +146,8 @@ def build_chains(observations, changes, links):
 
 
 def excluded_securities(observations, chains, changes, names):
-    targets = {canonical(n, FORMATION_START, changes) for n in names}
+    # the names are today's symbols: they mean the latest holder
+    targets = {untagged(canonical(n, FORMATION_START, changes)) for n in names}
     return {chains.security_of[isin] for day, symbol, isin in observations
             if canonical(symbol, day, changes) in targets}
 
@@ -133,9 +162,9 @@ def security_for(symbol, on, observations, chains, changes):
     The security trading as `symbol` (dated, or a later name of it) at the latest observation on or
     before `on`. None if unmatched or if two securities qualify.
     """
-    key = canonical(symbol, on, changes)
-    hits = [(day, chains.security_of[isin]) for day, s, isin in observations
-            if day <= on and canonical(s, day, changes) == key]
+    seen = [(day, canonical(s, day, changes), isin) for day, s, isin in observations if day <= on]
+    key = resolve_key(symbol, on, changes, {k for _, k, _ in seen}.__contains__)
+    hits = [(day, chains.security_of[isin]) for day, k, isin in seen if k == key]
     if not hits:
         return None
     latest = max(day for day, _ in hits)

@@ -65,7 +65,8 @@ class Rebalance:
     costs: float
     equity: float
     dropped: tuple = ()        # unheld targets with no execution open, removed before sizing
-    adv_fallbacks: tuple = ()  # (held name, end of the earlier ADV window used)                   # cash + holdings at that open + claims
+    adv_fallbacks: tuple = ()  # (held name, end of the earlier ADV window used)
+    adv_short: tuple = ()      # (held name, sessions) of each ADV over fewer than 63 sessions since a reduction
 
 
 @dataclass(frozen=True)
@@ -73,3 +74,4 @@ class Result:
     rebalances: list                # [Rebalance], from the first month-end that meets the start gate
     terminal_equity: float
     returns: list                   # one per rebalance: next equity / this equity - 1; the last uses terminal
+    carried_at_mark: tuple | list = ()  # (security, source day) of each carried price the terminal mark used

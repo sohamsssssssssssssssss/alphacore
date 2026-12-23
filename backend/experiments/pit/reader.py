@@ -72,7 +72,7 @@ _N = r"\d+(?:\.\d+)?"
 _CUR = r"(?:rs|re)(?![a-z])\.?:?"
 _UNIT = r"(?: ?per\b)?(?: ?(?:(?:equity|ordinary|eq) )?(?:share|sh)\b)?"
 _QUALIFIER = (r"(?:(?:first|second|third|fourth|1st|2nd|3rd|4th|ii|iii|iv|final|interim|int|special|spl|one[ -]?time|"
-              r"anniversary celebration|anniversary|silver jubilee|diamond jubilee|interest) )")
+              r"anniversary celebration|anniversary|[a-z]+ jubilee|interest) )")
 _DIVIDEND = re.compile(
     rf"(?P<q>{_QUALIFIER}*)(?:dividend|div)\b(?: of\b)?"
     rf"(?:[ \-:@�]*(?P<q2>(?:final|interim|special)\b))?"
@@ -202,7 +202,8 @@ def _segment(text, at, per_share, after_dividend):
 def read_purpose(purpose, table=TABLE):
     """The events a PURPOSE names, with the terms it states, or None if any part of it cannot be read."""
     text = normalise(purpose, table)
-    per_share = bool(re.search(r"per (?:(?:equity|ordinary|eq) )?sh", text))
+    # "per share" in a rights clause says nothing about the dividend's number (A5 §4)
+    per_share = bool(re.search(r"per (?:(?:equity|ordinary|eq) )?sh", _RIGHTS.sub(" ", _PART_PAID.sub(" ", text))))
     out, at, previous, marked, meeting = [], 0, "start", True, False
     while at < len(text):
         found = _segment(text, at, per_share, previous == "dividend")
