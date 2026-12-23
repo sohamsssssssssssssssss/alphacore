@@ -373,12 +373,15 @@ def test_the_reservation_exists_before_performance_and_a_second_run_is_refused(t
 def test_a_crash_leaves_the_reservation_and_the_next_run_says_so(tmp_path, repo, monkeypatch):
     checked = checked_archive(tmp_path, repo)
 
+    class Crash(BaseException):  # like a kill: no handler of ours may catch it
+        pass
+
     def crash(*args, **kw):
-        raise KeyboardInterrupt
+        raise Crash
 
     monkeypatch.setattr(report, "run_arm", crash)
     out = repo / "out"  # inside the repository, as the real one is: not reported as "tree is not clean"
-    with pytest.raises(KeyboardInterrupt):
+    with pytest.raises(Crash):
         run_two(repo, tmp_path, *checked, out=out)
     with pytest.raises(runner.Refused, match="RESERVED exists.*crash"):
         run_two(repo, tmp_path, *checked, out=out)
