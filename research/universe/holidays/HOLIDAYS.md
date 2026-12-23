@@ -5,7 +5,7 @@ Quotes are the PDF's extracted text with runs of whitespace collapsed. `holidays
 
 ## Trading day with no file
 
-- 2020-06-02 (Tuesday): no capital-market circular closes it. Not in `holidays.json`. The manifest does not record why the download failed (404 or a transient error).
+- 2020-06-02 (Tuesday): no capital-market circular closes it. Not in `holidays.json`. The manifest does not record why the download failed. One HEAD request on 2026-12-23 15:20 UTC answered HTTP 503, which does not show whether the file exists.
 
 ## Reverse check: circular holiday, but a bhavcopy file exists
 
@@ -260,3 +260,7 @@ Holidays outside the window (Jan to Mar 2012, Apr 2023 on) cannot be reverse-che
 | MSD42319 | <https://nsearchives.nseindia.com/content/circulars/MSD42319.pdf> | 2026-12-23T15:15:55Z | `bc49d7698fefa2b9ed3a5fbb2477dd74e5ed04dc69cec3ff5e9aca074fcc1b8a` |
 
 Amendments were found by searching the subjects in NSE's circular listing API (`www.nseindia.com/api/circulars`, department CMTR, 2011 to 2023) and checked against the gaps between the annual lists and the bhavcopy file names.
+
+### Change circular outside the window
+
+CMTR57285 (page 1 of `CMTR57285.pdf` inside the zip), <https://nsearchives.nseindia.com/content/circulars/CMTR57285.zip>, SHA-256 of the zip `3fb71dc522449ca306e0e947f56cfba9e41016a54042689659bc85d35f38615d`: moves Bakri Id. Quote: Current Trading Holiday Revised Trading Holiday June 28, 2023 June 29, 2023. It changes nothing in `holidays.json`, so `place.py` does not copy it.
