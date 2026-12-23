@@ -1110,8 +1110,8 @@ void test_gateway_rejects() {
         char buf[65536];
         long acks = 0, rejects = 0;
         std::size_t seen = 0;
-        // Until all are here (one connection gets one reject fewer), or 5 s of silence.
-        while (acks < kEach || rejects < kEach - 1) {
+        // Until all are here, or 5 s of silence (the one connection whose order took the last book).
+        while (acks < kEach || rejects < kEach) {
             const ssize_t r = ::recv(fd, buf, sizeof(buf), 0);
             if (r <= 0) break;
             replies.append(buf, static_cast<std::size_t>(r));
