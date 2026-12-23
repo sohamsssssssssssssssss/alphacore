@@ -71,7 +71,7 @@ public:
     bool commit(const Done& done = {}, const Idle& idle = {});
     // Cancels every resting order with an issued id (a gateway's), through the journal.
     bool cancel_issued_orders(const Idle& idle = {});
-    // False: none taken (failed, or a write error, or an order too large to restore).
+    // False: none taken (failed, engine stopped, a write error, or an order too large to restore).
     bool snapshot();
 
     bool failed() const;

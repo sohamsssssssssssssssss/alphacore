@@ -474,7 +474,8 @@ bool Sequencer::commit(const Done& done, const Idle& idle) {
 }
 
 bool Sequencer::cancel_issued_orders(const Idle& idle) {
-    if (failed_ || committing_) return false;
+    // A stopped engine still queues, and stop() does not drain it: its book may be behind the journal.
+    if (failed_ || committing_ || !engine_.started_.load()) return false;
     quiesce();
     for (const BookSnapshot& book : engine_.snapshot_all()) {
         for (const auto* side : {&book.bids, &book.asks}) {
@@ -495,7 +496,8 @@ bool Sequencer::cancel_issued_orders(const Idle& idle) {
 }
 
 bool Sequencer::snapshot() {
-    if (failed_ || committing_ || seq_ == 0) return false;
+    // Stopped by someone else: commands may be queued that the books do not show yet.
+    if (failed_ || committing_ || seq_ == 0 || !engine_.started_.load()) return false;
     snapshot_seq_ = seq_;  // also after a failure: the next try is a full interval later
 
     engine_.stop();

@@ -833,6 +833,25 @@ void test_review_findings() {
         }
         CHECK(recovered_book(path) == live, "live and recovered differ after re-entry");
     }
+    // A stopped engine still queues commands, so its book is behind the journal: no snapshot of it.
+    for (const std::uint64_t every : {std::uint64_t{0}, std::uint64_t{1}}) {
+        const std::string path = fresh_dir("unstarted") + "/journal";
+        {
+            const auto owned = std::make_unique<MatchingEngine>(kWorkers);
+            MatchingEngine& engine = *owned;
+            Sequencer seq(engine, path, {every});
+            seq.append(ask_at(1, 101));
+            CHECK(seq.commit(), "commit");
+            engine.stop();
+            int done = 0;
+            for (std::uint64_t i = 2; i <= 5; ++i) seq.append(ask_at(i, 100 + static_cast<std::int64_t>(i)));
+            CHECK(seq.commit([&](const Order&, std::uint64_t) { ++done; }) && done == 4, "acknowledged");
+            if (every == 0) CHECK(!seq.snapshot(), "snapshot of a stopped engine");
+            CHECK(!seq.cancel_issued_orders(), "sweep of a stopped engine");
+        }
+        CHECK(recovered_book(path) == "S0||1,101,1,0,0;2,102,1,0,0;3,103,1,0,0;4,104,1,0,0;5,105,1,0,0;",
+              "acknowledged commands lost, snapshot every " + std::to_string(every) + ": " + recovered_book(path));
+    }
     // A throw from done leaves the rest of the batch unapplied: nothing more may run on that book.
     {
         const std::string path = fresh_dir("throws") + "/journal";

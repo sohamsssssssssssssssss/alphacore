@@ -117,6 +117,9 @@ or replies it did not receive. It must assume its orders were cancelled, after p
   loses those notices for good. The book is right; the publication is gone.
 - A journal shortened exactly at a record boundary (by something other than a crash) looks like a shorter journal.
   Only a snapshot that reaches further reveals it. Deleting or restoring old files defeats this.
+- A power cut during a flush of several records can leave more than 68 zero bytes, or a bad record with later data
+  after it. The start is then refused until a person acts, though nothing acknowledged was damaged.
+- With the engine stopped under a sequencer no snapshot is taken (the journal still has everything).
 - The last record, if wiped to zeros, looks like one that never arrived and is cut.
 - The header binds the engine's arguments, not the build: a binary with another order-pool size or other safety
   checks can refuse different orders on replay.
@@ -134,13 +137,13 @@ or replies it did not receive. It must assume its orders were cancelled, after p
 
 | # | Test | Prediction | Result |
 |---|---|---|---|
-| P1 | 500+ SIGKILLs at named and random points | every one recovers; acknowledged commands all present; book equals reference; no trade pair seen twice; some trade notices missing (at most once) | held: 572 kills on macOS, none failed; 11,353 of 12,350 trades published, the rest lost with the process |
+| P1 | 500+ SIGKILLs at named and random points | every one recovers; acknowledged commands all present; book equals reference; no trade pair seen twice; some trade notices missing (at most once) | held: final code 500+ kills on macOS and in CI, no recovery failed (first run: 572 kills, 11,353 of 12,350 trades published, the rest lost with the process) |
 | P2 | kill during recovery, 5 in a row | same book as an uninterrupted recovery | held |
 | P3 | every byte of a journal corrupted 4 ways | every case refused, none wrong | held: 736 bytes x 255 values refused by the parser, 2,347 of 2,347 full recoveries refused |
 | P4 | every truncation length of the journal | the whole records present are recovered; never refused, never wrong | held: 737 lengths |
 | P5 | every byte / length of a snapshot | that snapshot skipped, full book from the older one plus journal; never refused | held: 520 bytes, 3 values and every length |
 | P6 | disk full (`RLIMIT_FSIZE`), injected flush error | nothing from the batch acknowledged; sequencer stays failed; restart gives the earlier commands | held |
 | P7 | second sequencer, another process | refused | held |
-| P8 | acknowledged commands vs flushed size | cutting the file to the last flushed size after a kill never loses an acknowledged command | held: 47 kills followed by cutting the unflushed bytes |
+| P8 | acknowledged commands vs flushed size | cutting the file to the last flushed size after a kill never loses an acknowledged command | held: every full run includes dozens of kills followed by cutting the unflushed bytes (47 in the first) |
 | P9 | 1,000,000 commands (information) | full replay 1 to 5 s, under 500 MiB peak; from a snapshot near the end under 1 s | **wrong, faster**: 512 ms and 329 MiB full replay; 447 ms with a snapshot 100,000 commands from the end |
 | P10 | existing tests, Release, ASan+UBSan, TSan | unchanged, all pass | held (TSan: the epoch, book-bug and cancel tests locally; the rest in CI) |
