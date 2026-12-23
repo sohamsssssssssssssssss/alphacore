@@ -433,6 +433,7 @@ class Walk:
     cases: list      # case ledger: every held name that was ever without an observation at an execution
     problems: list
     uncredited: list = field(default_factory=list)  # acquirer events between a swap and delivery (A4 §8c)
+    claims: list = field(default_factory=list)  # (acquirer, from, to) its price or share factor values a claim
 
 
 def walk(data, config, sensitivity=False):
@@ -445,7 +446,7 @@ def walk(data, config, sensitivity=False):
     days = [day for _, day in plan] + [data.m.terminal]
     sessions, index = data.m.sessions, data.index
     held, shares_due, carried, gone, spent, pending = set(), [], {}, set(), set(), set()
-    intervals, cases, problems, uncredited = {}, {}, [], []
+    intervals, cases, problems, uncredited, claims = {}, {}, [], [], []
 
     def attempt(fn, *args):
         try:
@@ -471,6 +472,13 @@ def walk(data, config, sensitivity=False):
             return record is not None and (record.kind != "swap" or data.acquirer_close(record, s)[0] < day)
         except PitAbort:
             return False
+
+    def claimed(record):  # in scope from the effective date to delivery or the mark, the valuing close included
+        end = min(record.share_date or data.m.terminal, data.m.terminal)
+        valued = next((d for d in sessions[bisect_left(sessions, record.effective):
+                                           bisect_right(sessions, record.effective) + 5]
+                       if data.observed(record.acquirer, d)), record.effective) if record.acquirer in data.m.rows else end
+        claims.append((record.acquirer, record.effective, max(end, valued)))
 
     def not_credited(s, record):  # A4 §8c: acquirer events between the effective date and delivery
         uncredited.extend(
@@ -504,6 +512,7 @@ def walk(data, config, sensitivity=False):
                 if record is None:
                     continue
                 if record.kind == "swap":
+                    claimed(record)
                     got = attempt(data.acquirer_close, record, s)
                     if got and got[0] >= day:  # not known at this open: still carried (A4 §8a, A5 §3)
                         pending.add(s)
@@ -575,11 +584,12 @@ def walk(data, config, sensitivity=False):
         record = attempt(data.consideration, s, end, spent, bool(resumed))
         if record is not None and record.kind == "swap" and (record.acquirer != s
                                                              or data.closed_from(s, record.effective)):
+            claimed(record)
             attempt(data.acquirer_close, record, s)
             not_credited(s, record)
             if record.acquirer != s:
                 shares_due.append((record.share_date, record.acquirer))
-    return Walk(intervals, list(cases.values()), list(dict.fromkeys(problems)), uncredited)
+    return Walk(intervals, list(cases.values()), list(dict.fromkeys(problems)), uncredited, claims)
 
 
 def _case(data, s, day):

@@ -113,6 +113,9 @@ class Prepared:
             for start, end in spans:
                 last = end if end != d.terminal else d.sessions[-1]
                 scope.add({d.symbol(security, start)}, d.sessions[max(0, index[start] - 252)], last)
+        for walk in self.walks.values():  # an acquirer may be on no list and not yet, or never, held
+            for security, start, end in walk.claims:
+                scope.add({d.symbol(security, start)}, start, end)
         return scope
 
     def gate(self):
