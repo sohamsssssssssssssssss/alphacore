@@ -1,0 +1,2736 @@
+[
+ {
+  "id": "L1-JSWENERGY-2017-06-30",
+  "list": 1,
+  "symbol": "JSWENERGY",
+  "list_symbols": [
+   "JSWENERGY"
+  ],
+  "company": "JSW Energy Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2017-06-30",
+  "purpose": "Annual General Meeting/ Dividend - Re 0.0 Per Share"
+ },
+ {
+  "id": "L1-LAKSHVILAS-2014-07-25",
+  "list": 1,
+  "symbol": "LAKSHVILAS",
+  "list_symbols": [
+   "LAKSHVILAS"
+  ],
+  "company": "Lakshmi Vilas Bank Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2014-07-25",
+  "purpose": "Dividend Re1/- Per Share + Rights Issue 5:6"
+ },
+ {
+  "id": "L1-SINTEX-2016-08-08",
+  "list": 1,
+  "symbol": "SINTEX",
+  "list_symbols": [
+   "SINTEX"
+  ],
+  "company": "Sintex Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "ex_date": "2016-08-08",
+  "purpose": "Dividend - Re 0.70/- Per Share/ Right 26:151"
+ },
+ {
+  "id": "L1-MOIL-2022-02-17",
+  "list": 1,
+  "symbol": "MOIL",
+  "list_symbols": [
+   "MOIL"
+  ],
+  "company": "MOIL Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-02-17",
+  "purpose": "Interim Divdend"
+ },
+ {
+  "id": "L1-VEDL-2022-03-09",
+  "list": 1,
+  "symbol": "VEDL",
+  "list_symbols": [
+   "SESAGOA",
+   "VEDL"
+  ],
+  "company": "Vedanta Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-03-09",
+  "purpose": "Interim Dividend"
+ },
+ {
+  "id": "L1-VIPIND-2022-03-08",
+  "list": 1,
+  "symbol": "VIPIND",
+  "list_symbols": [
+   "VIPIND"
+  ],
+  "company": "VIP Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-03-08",
+  "purpose": "Interim Dividend"
+ },
+ {
+  "id": "L1-GRINFRA-2022-11-17",
+  "list": 1,
+  "symbol": "GRINFRA",
+  "list_symbols": [
+   "GRINFRA"
+  ],
+  "company": "G R Infraprojects Limited",
+  "on_lists": [
+   "Mar2022"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-11-17",
+  "purpose": "Interim Dividend"
+ },
+ {
+  "id": "L1-NFL-2017-09-19",
+  "list": 1,
+  "symbol": "NFL",
+  "list_symbols": [
+   "NFL"
+  ],
+  "company": "National Fertilizers Limited",
+  "on_lists": [
+   "Feb2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2017-09-19",
+  "purpose": "Annual General Meeting- Re 0.85 Per Share (Purpose Revised)"
+ },
+ {
+  "id": "L1-BEL-2019-03-19",
+  "list": 1,
+  "symbol": "BEL",
+  "list_symbols": [
+   "BEL"
+  ],
+  "company": "Bharat Electronics Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2019-03-19",
+  "purpose": "Interim Dividend - Re 0.70 Per Share (rows ex 19-Mar-2019 and 27-Mar-2019)"
+ },
+ {
+  "id": "L2-KSOILS",
+  "list": 2,
+  "symbol": "KSOILS",
+  "list_symbols": [
+   "KSOILS"
+  ],
+  "company": "K S Oils Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-FKONCO",
+  "list": 2,
+  "symbol": "FKONCO",
+  "list_symbols": [
+   "FKONCO"
+  ],
+  "company": "Fresenius Kabi Oncology Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-SHREEASHTA",
+  "list": 2,
+  "symbol": "SHREEASHTA",
+  "list_symbols": [
+   "SHREEASHTA"
+  ],
+  "company": "Shree Ashtavinayak Cine Vision Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-TULIP",
+  "list": 2,
+  "symbol": "TULIP",
+  "list_symbols": [
+   "TULIP"
+  ],
+  "company": "Tulip Telecom Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-DHFL",
+  "list": 2,
+  "symbol": "DHFL",
+  "list_symbols": [
+   "DHFL"
+  ],
+  "company": "Dewan Housing Finance Corporation Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-LAKSHVILAS",
+  "list": 2,
+  "symbol": "LAKSHVILAS",
+  "list_symbols": [
+   "LAKSHVILAS"
+  ],
+  "company": "Lakshmi Vilas Bank Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-FRETAIL",
+  "list": 2,
+  "symbol": "FRETAIL",
+  "list_symbols": [
+   "FRETAIL"
+  ],
+  "company": "Future Retail Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-AMTEKAUTO",
+  "list": 2,
+  "symbol": "AMTEKAUTO",
+  "list_symbols": [
+   "AMTEKAUTO"
+  ],
+  "company": "Amtek Auto Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-DRDATSONS",
+  "list": 2,
+  "symbol": "DRDATSONS",
+  "list_symbols": [
+   "AANJANEYA"
+  ],
+  "company": "Dr. Datson's Labs Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-ESSAROIL",
+  "list": 2,
+  "symbol": "ESSAROIL",
+  "list_symbols": [
+   "ESSAROIL"
+  ],
+  "company": "Essar Oil Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-INNOIND",
+  "list": 2,
+  "symbol": "INNOIND",
+  "list_symbols": [
+   "INNOIND"
+  ],
+  "company": "Innoventive Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-JMTAUTOLTD",
+  "list": 2,
+  "symbol": "JMTAUTOLTD",
+  "list_symbols": [
+   "JMTAUTOLTD"
+  ],
+  "company": "JMT Auto Limited",
+  "on_lists": [
+   "Aug2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-NITINFIRE",
+  "list": 2,
+  "symbol": "NITINFIRE",
+  "list_symbols": [
+   "NITINFIRE"
+  ],
+  "company": "Nitin Fire Protection Industries Limited",
+  "on_lists": [
+   "Aug2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-PUNJLLOYD",
+  "list": 2,
+  "symbol": "PUNJLLOYD",
+  "list_symbols": [
+   "PUNJLLOYD"
+  ],
+  "company": "Punj Lloyd Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-RELCAPITAL",
+  "list": 2,
+  "symbol": "RELCAPITAL",
+  "list_symbols": [
+   "RELCAPITAL"
+  ],
+  "company": "Reliance Capital Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-ROLTA",
+  "list": 2,
+  "symbol": "ROLTA",
+  "list_symbols": [
+   "ROLTA"
+  ],
+  "company": "Rolta India Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task"
+  ]
+ },
+ {
+  "id": "L2-UBHOLDINGS",
+  "list": 2,
+  "symbol": "UBHOLDINGS",
+  "list_symbols": [
+   "UBHOLDINGS"
+  ],
+  "company": "United Breweries (Holdings) Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-UJJIVAN",
+  "list": 2,
+  "symbol": "UJJIVAN",
+  "list_symbols": [
+   "UJJIVAN"
+  ],
+  "company": "Ujjivan Financial Services Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task"
+  ]
+ },
+ {
+  "id": "L2-ABGSHIP",
+  "list": 2,
+  "symbol": "ABGSHIP",
+  "list_symbols": [
+   "ABGSHIP"
+  ],
+  "company": "ABG Shipyard Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-ABIRLANUVO",
+  "list": 2,
+  "symbol": "ABIRLANUVO",
+  "list_symbols": [
+   "ABIRLANUVO"
+  ],
+  "company": "Aditya Birla Nuvo Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-ADVANTA",
+  "list": 2,
+  "symbol": "ADVANTA",
+  "list_symbols": [
+   "ADVANTA"
+  ],
+  "company": "Advanta Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-ALBK",
+  "list": 2,
+  "symbol": "ALBK",
+  "list_symbols": [
+   "ALBK"
+  ],
+  "company": "Allahabad Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-ALOKTEXT",
+  "list": 2,
+  "symbol": "ALOKTEXT",
+  "list_symbols": [
+   "ALOKTEXT"
+  ],
+  "company": "Alok Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-ANDHRABANK",
+  "list": 2,
+  "symbol": "ANDHRABANK",
+  "list_symbols": [
+   "ANDHRABANK"
+  ],
+  "company": "Andhra Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-BHARATFIN",
+  "list": 2,
+  "symbol": "BHARATFIN",
+  "list_symbols": [
+   "BHARATFIN",
+   "SKSMICRO"
+  ],
+  "company": "Bharat Financial Inclusion Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-BRFL",
+  "list": 2,
+  "symbol": "BRFL",
+  "list_symbols": [
+   "BRFL"
+  ],
+  "company": "Bombay Rayon Fashions Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-CAIRN",
+  "list": 2,
+  "symbol": "CAIRN",
+  "list_symbols": [
+   "CAIRN"
+  ],
+  "company": "Cairn India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-CAPF",
+  "list": 2,
+  "symbol": "CAPF",
+  "list_symbols": [
+   "CAPF"
+  ],
+  "company": "Capital First Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-CASTEXTECH",
+  "list": 2,
+  "symbol": "CASTEXTECH",
+  "list_symbols": [
+   "AMTEKINDIA"
+  ],
+  "company": "Castex Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-CASTROL",
+  "list": 2,
+  "symbol": "CASTROL",
+  "list_symbols": [
+   "CASTROL"
+  ],
+  "company": "Castrol India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-CMC",
+  "list": 2,
+  "symbol": "CMC",
+  "list_symbols": [
+   "CMC"
+  ],
+  "company": "CMC Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-COFFEEDAY",
+  "list": 2,
+  "symbol": "COFFEEDAY",
+  "list_symbols": [
+   "COFFEEDAY"
+  ],
+  "company": "Coffee Day Enterprises Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-COREEDUTEC",
+  "list": 2,
+  "symbol": "COREEDUTEC",
+  "list_symbols": [
+   "COREEDUTEC"
+  ],
+  "company": "CORE Education & Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-CORPBANK",
+  "list": 2,
+  "symbol": "CORPBANK",
+  "list_symbols": [
+   "CORPBANK"
+  ],
+  "company": "Corporation Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-COX&KINGS",
+  "list": 2,
+  "symbol": "COX&KINGS",
+  "list_symbols": [
+   "COX&KINGS"
+  ],
+  "company": "Cox & Kings Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-DALMIABHA",
+  "list": 2,
+  "symbol": "DALMIABHA",
+  "list_symbols": [
+   "DALMIABHA"
+  ],
+  "company": "Dalmia Bharat Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-DENABANK",
+  "list": 2,
+  "symbol": "DENABANK",
+  "list_symbols": [
+   "DENABANK"
+  ],
+  "company": "Dena Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-DISHMAN",
+  "list": 2,
+  "symbol": "DISHMAN",
+  "list_symbols": [
+   "DISHMAN"
+  ],
+  "company": "Dishman Pharmaceuticals and Chemicals Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-ELDERPHARM",
+  "list": 2,
+  "symbol": "ELDERPHARM",
+  "list_symbols": [
+   "ELDERPHARM"
+  ],
+  "company": "Elder Pharmaceuticals Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-EQUITAS",
+  "list": 2,
+  "symbol": "EQUITAS",
+  "list_symbols": [
+   "EQUITAS"
+  ],
+  "company": "Equitas Holdings Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-ERAINFRA",
+  "list": 2,
+  "symbol": "ERAINFRA",
+  "list_symbols": [
+   "ERAINFRA"
+  ],
+  "company": "Era Infra Engineering Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-FUTUREVENT",
+  "list": 2,
+  "symbol": "FUTUREVENT",
+  "list_symbols": [
+   "FUTUREVENT"
+  ],
+  "company": null,
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-GAMMONIND",
+  "list": 2,
+  "symbol": "GAMMONIND",
+  "list_symbols": [
+   "GAMMONIND"
+  ],
+  "company": "Gammon India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-GDL",
+  "list": 2,
+  "symbol": "GDL",
+  "list_symbols": [
+   "GDL"
+  ],
+  "company": "Gateway Distriparks Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-GEODESIC",
+  "list": 2,
+  "symbol": "GEODESIC",
+  "list_symbols": [
+   "GEODESIC"
+  ],
+  "company": "Geodesic Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-GEOMETRIC",
+  "list": 2,
+  "symbol": "GEOMETRIC",
+  "list_symbols": [
+   "GEOMETRIC"
+  ],
+  "company": "Geometric Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-GITANJALI",
+  "list": 2,
+  "symbol": "GITANJALI",
+  "list_symbols": [
+   "GITANJALI"
+  ],
+  "company": "Gitanjali Gems Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-GRUH",
+  "list": 2,
+  "symbol": "GRUH",
+  "list_symbols": [
+   "GRUH"
+  ],
+  "company": "Gruh Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-GSKCONS",
+  "list": 2,
+  "symbol": "GSKCONS",
+  "list_symbols": [
+   "GSKCONS"
+  ],
+  "company": "GlaxoSmithKline Consumer Healthcare Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-GTOFFSHORE",
+  "list": 2,
+  "symbol": "GTOFFSHORE",
+  "list_symbols": [
+   "GTOFFSHORE"
+  ],
+  "company": "GOL Offshore Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-GUJNRECOKE",
+  "list": 2,
+  "symbol": "GUJNRECOKE",
+  "list_symbols": [
+   "GUJNRECOKE"
+  ],
+  "company": "Gujarat NRE Coke Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-GUJRATGAS",
+  "list": 2,
+  "symbol": "GUJRATGAS",
+  "list_symbols": [
+   "GUJRATGAS"
+  ],
+  "company": "Gujarat Gas Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-GVKPIL",
+  "list": 2,
+  "symbol": "GVKPIL",
+  "list_symbols": [
+   "GVKPIL"
+  ],
+  "company": "GVK Power & Infrastructure Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-HDIL",
+  "list": 2,
+  "symbol": "HDIL",
+  "list_symbols": [
+   "HDIL"
+  ],
+  "company": "Housing Development and Infrastructure Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-HEXAWARE",
+  "list": 2,
+  "symbol": "HEXAWARE",
+  "list_symbols": [
+   "HEXAWARE"
+  ],
+  "company": "Hexaware Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-INGVYSYABK",
+  "list": 2,
+  "symbol": "INGVYSYABK",
+  "list_symbols": [
+   "INGVYSYABK"
+  ],
+  "company": "ING Vysya Bank Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-INOXLEISUR",
+  "list": 2,
+  "symbol": "INOXLEISUR",
+  "list_symbols": [
+   "INOXLEISUR"
+  ],
+  "company": "INOX Leisure Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-IVRCLINFRA",
+  "list": 2,
+  "symbol": "IVRCLINFRA",
+  "list_symbols": [
+   "IVRCLINFRA"
+  ],
+  "company": "IVRCL Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-JPINFRATEC",
+  "list": 2,
+  "symbol": "JPINFRATEC",
+  "list_symbols": [
+   "JPINFRATEC"
+  ],
+  "company": "Jaypee Infratech Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-JSLHISAR",
+  "list": 2,
+  "symbol": "JSLHISAR",
+  "list_symbols": [
+   "JSLHISAR"
+  ],
+  "company": "Jindal Stainless (Hisar) Limited",
+  "on_lists": [
+   "Feb2022",
+   "Mar2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-JSWISPAT",
+  "list": 2,
+  "symbol": "JSWISPAT",
+  "list_symbols": [
+   "JSWISPAT"
+  ],
+  "company": null,
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-JYOTISTRUC",
+  "list": 2,
+  "symbol": "JYOTISTRUC",
+  "list_symbols": [
+   "JYOTISTRUC"
+  ],
+  "company": "Jyoti Structures Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-KEMROCK",
+  "list": 2,
+  "symbol": "KEMROCK",
+  "list_symbols": [
+   "KEMROCK"
+  ],
+  "company": "Kemrock Industries and Exports Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-KGL",
+  "list": 2,
+  "symbol": "KGL",
+  "list_symbols": [
+   "KGL"
+  ],
+  "company": "Karuturi Global Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-KSK",
+  "list": 2,
+  "symbol": "KSK",
+  "list_symbols": [
+   "KSK"
+  ],
+  "company": "KSK Energy Ventures Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-KWALITY",
+  "list": 2,
+  "symbol": "KWALITY",
+  "list_symbols": [
+   "KWALITY"
+  ],
+  "company": "kwality limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-LITL",
+  "list": 2,
+  "symbol": "LITL",
+  "list_symbols": [
+   "LITL"
+  ],
+  "company": "Lanco Infratech Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-MANDHANA",
+  "list": 2,
+  "symbol": "MANDHANA",
+  "list_symbols": [
+   "MANDHANA"
+  ],
+  "company": "Mandhana Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-MANPASAND",
+  "list": 2,
+  "symbol": "MANPASAND",
+  "list_symbols": [
+   "MANPASAND"
+  ],
+  "company": "Manpasand Beverages Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-MAXINDIA",
+  "list": 2,
+  "symbol": "MAXINDIA",
+  "list_symbols": [
+   "MAXINDIA"
+  ],
+  "company": "Max India Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-MERCATOR",
+  "list": 2,
+  "symbol": "MERCATOR",
+  "list_symbols": [
+   "MERCATOR"
+  ],
+  "company": "Mercator Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-MINDTREE",
+  "list": 2,
+  "symbol": "MINDTREE",
+  "list_symbols": [
+   "MINDTREE"
+  ],
+  "company": "MindTree Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-MONNETISPA",
+  "list": 2,
+  "symbol": "MONNETISPA",
+  "list_symbols": [
+   "MONNETISPA"
+  ],
+  "company": "Monnet Ispat and Energy Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-MONSANTO",
+  "list": 2,
+  "symbol": "MONSANTO",
+  "list_symbols": [
+   "MONSANTO"
+  ],
+  "company": "Monsanto India Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-ONELIFECAP",
+  "list": 2,
+  "symbol": "ONELIFECAP",
+  "list_symbols": [
+   "ONELIFECAP"
+  ],
+  "company": "Onelife Capital Advisors Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-OPTOCIRCUI",
+  "list": 2,
+  "symbol": "OPTOCIRCUI",
+  "list_symbols": [
+   "OPTOCIRCUI"
+  ],
+  "company": "Opto Circuits (India) Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-ORBITCORP",
+  "list": 2,
+  "symbol": "ORBITCORP",
+  "list_symbols": [
+   "ORBITCORP"
+  ],
+  "company": "Orbit Corporation Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-ORCHIDPHAR",
+  "list": 2,
+  "symbol": "ORCHIDPHAR",
+  "list_symbols": [
+   "ORCHIDCHEM"
+  ],
+  "company": "Orchid Pharma Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-ORIENTBANK",
+  "list": 2,
+  "symbol": "ORIENTBANK",
+  "list_symbols": [
+   "ORIENTBANK"
+  ],
+  "company": "Oriental Bank of Commerce",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-POLARIS",
+  "list": 2,
+  "symbol": "POLARIS",
+  "list_symbols": [
+   "POLARIS"
+  ],
+  "company": "POLARIS CONSULTING & SERVICES LIMITED",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-PSL",
+  "list": 2,
+  "symbol": "PSL",
+  "list_symbols": [
+   "PSL"
+  ],
+  "company": "PSL Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-RANBAXY",
+  "list": 2,
+  "symbol": "RANBAXY",
+  "list_symbols": [
+   "RANBAXY"
+  ],
+  "company": "Ranbaxy Laboratories Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-RCOM",
+  "list": 2,
+  "symbol": "RCOM",
+  "list_symbols": [
+   "RCOM"
+  ],
+  "company": "Reliance Communications Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-REIAGROLTD",
+  "list": 2,
+  "symbol": "REIAGROLTD",
+  "list_symbols": [
+   "REIAGROLTD"
+  ],
+  "company": "Rei Agro Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-RUCHISOYA",
+  "list": 2,
+  "symbol": "RUCHISOYA",
+  "list_symbols": [
+   "RUCHISOYA"
+  ],
+  "company": "Ruchi Soya Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-SBBJ",
+  "list": 2,
+  "symbol": "SBBJ",
+  "list_symbols": [
+   "SBBJ"
+  ],
+  "company": "State Bank of Bikaner and Jaipur",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-SBT",
+  "list": 2,
+  "symbol": "SBT",
+  "list_symbols": [
+   "SBT"
+  ],
+  "company": "State Bank of Travancore",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-SECURKLOUD",
+  "list": 2,
+  "symbol": "SECURKLOUD",
+  "list_symbols": [
+   "8KMILES"
+  ],
+  "company": "SECUREKLOUD TECHNOLOGIES LIMITED",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-SHASUNPHAR",
+  "list": 2,
+  "symbol": "SHASUNPHAR",
+  "list_symbols": [
+   "SHASUNPHAR"
+  ],
+  "company": "Shasun Pharmaceuticals Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-SHILPI",
+  "list": 2,
+  "symbol": "SHILPI",
+  "list_symbols": [
+   "SHILPI"
+  ],
+  "company": "Shilpi Cable Technologies Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-SHRENUJ",
+  "list": 2,
+  "symbol": "SHRENUJ",
+  "list_symbols": [
+   "SHRENUJ"
+  ],
+  "company": "Shrenuj & Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-SHRIRAMCIT",
+  "list": 2,
+  "symbol": "SHRIRAMCIT",
+  "list_symbols": [
+   "SHRIRAMCIT"
+  ],
+  "company": "Shriram City Union Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-SINTEX",
+  "list": 2,
+  "symbol": "SINTEX",
+  "list_symbols": [
+   "SINTEX"
+  ],
+  "company": "Sintex Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-SKUMARSYNF",
+  "list": 2,
+  "symbol": "SKUMARSYNF",
+  "list_symbols": [
+   "SKUMARSYNF"
+  ],
+  "company": "S. Kumars Nationwide Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-SREINFRA",
+  "list": 2,
+  "symbol": "SREINFRA",
+  "list_symbols": [
+   "SREINFRA"
+  ],
+  "company": "SREI Infrastructure Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-SUJANATOW",
+  "list": 2,
+  "symbol": "SUJANATOW",
+  "list_symbols": [
+   "SUJANATOW"
+  ],
+  "company": null,
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-SUPPETRO",
+  "list": 2,
+  "symbol": "SUPPETRO",
+  "list_symbols": [
+   "SUPPETRO"
+  ],
+  "company": "Supreme Petrochem Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-SUPREMEINF",
+  "list": 2,
+  "symbol": "SUPREMEINF",
+  "list_symbols": [
+   "SUPREMEINF"
+  ],
+  "company": "Supreme Infrastructure India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ]
+ },
+ {
+  "id": "L2-SYNDIBANK",
+  "list": 2,
+  "symbol": "SYNDIBANK",
+  "list_symbols": [
+   "SYNDIBANK"
+  ],
+  "company": "Syndicate Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-TATASTLBSL",
+  "list": 2,
+  "symbol": "TATASTLBSL",
+  "list_symbols": [
+   "BHUSANSTL"
+  ],
+  "company": "Tata Steel Bsl Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-TECHNO",
+  "list": 2,
+  "symbol": "TECHNO",
+  "list_symbols": [
+   "TECHNO"
+  ],
+  "company": "Techno Electric & Engineering Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-TUBEINVEST",
+  "list": 2,
+  "symbol": "TUBEINVEST",
+  "list_symbols": [
+   "TUBEINVEST"
+  ],
+  "company": "Tube Investments of India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-UNITEDBNK",
+  "list": 2,
+  "symbol": "UNITEDBNK",
+  "list_symbols": [
+   "UNITEDBNK"
+  ],
+  "company": "United Bank of India",
+  "on_lists": [
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-UTTAMSTL",
+  "list": 2,
+  "symbol": "UTTAMSTL",
+  "list_symbols": [
+   "UTTAMSTL"
+  ],
+  "company": "Uttam Galva Steels Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ]
+ },
+ {
+  "id": "L2-VARUNSHIP",
+  "list": 2,
+  "symbol": "VARUNSHIP",
+  "list_symbols": [
+   "VARUNSHIP"
+  ],
+  "company": "Varun Shipping Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-VIDEOIND",
+  "list": 2,
+  "symbol": "VIDEOIND",
+  "list_symbols": [
+   "VIDEOIND"
+  ],
+  "company": "Videocon Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-VIJAYABANK",
+  "list": 2,
+  "symbol": "VIJAYABANK",
+  "list_symbols": [
+   "VIJAYABANK"
+  ],
+  "company": "Vijaya Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-WABCOINDIA",
+  "list": 2,
+  "symbol": "WABCOINDIA",
+  "list_symbols": [
+   "WABCOINDIA"
+  ],
+  "company": null,
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-WYETH",
+  "list": 2,
+  "symbol": "WYETH",
+  "list_symbols": [
+   "WYETH"
+  ],
+  "company": "Wyeth Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-JBFIND",
+  "list": 2,
+  "symbol": "JBFIND",
+  "list_symbols": [
+   "JBFIND"
+  ],
+  "company": "JBF Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013",
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "NSE SOP suspension workbook (found by finder A)"
+  ]
+ },
+ {
+  "id": "L3-WIPRO-2013-04-09",
+  "list": 3,
+  "symbol": "WIPRO",
+  "list_symbols": [
+   "WIPRO"
+  ],
+  "company": "Wipro Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "WIPRO",
+  "ex_date": "2013-04-09",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-CENTURYPLY-2013-07-18",
+  "list": 3,
+  "symbol": "CENTURYPLY",
+  "list_symbols": [
+   "CENTURYPLY"
+  ],
+  "company": "Century Plyboards (India) Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "CENTURYPLY",
+  "ex_date": "2013-07-18",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-MARICO-2013-11-01",
+  "list": 3,
+  "symbol": "MARICO",
+  "list_symbols": [
+   "MARICO"
+  ],
+  "company": "Marico Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "MARICO",
+  "ex_date": "2013-11-01",
+  "purpose": "Scheme Of Arrangement And First Interim Dividend"
+ },
+ {
+  "id": "L3-WELCORP-2014-02-18",
+  "list": 3,
+  "symbol": "WELCORP",
+  "list_symbols": [
+   "WELCORP"
+  ],
+  "company": "Welspun Corp Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "WELCORP",
+  "ex_date": "2014-02-18",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-BALKRISIND-2015-03-24",
+  "list": 3,
+  "symbol": "BALKRISIND",
+  "list_symbols": [
+   "BALKRISIND"
+  ],
+  "company": "Balkrishna Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "BALKRISIND",
+  "ex_date": "2015-03-24",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-ARVIND-2015-05-28",
+  "list": 3,
+  "symbol": "ARVIND",
+  "list_symbols": [
+   "ARVIND"
+  ],
+  "company": "Arvind Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "ARVIND",
+  "ex_date": "2015-05-28",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-ADANIENT-2015-06-03",
+  "list": 3,
+  "symbol": "ADANIENT",
+  "list_symbols": [
+   "ADANIENT"
+  ],
+  "company": "Adani Enterprises Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "ADANIENT",
+  "ex_date": "2015-06-03",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-MASTEK-2015-06-12",
+  "list": 3,
+  "symbol": "MASTEK",
+  "list_symbols": [
+   "MASTEK"
+  ],
+  "company": "Mastek Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "MASTEK",
+  "ex_date": "2015-06-12",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-JSL-2015-11-19",
+  "list": 3,
+  "symbol": "JSL",
+  "list_symbols": [
+   "JSL"
+  ],
+  "company": "Jindal Stainless Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "JSL",
+  "ex_date": "2015-11-19",
+  "purpose": "Composite Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-ABIRLANUVO-2016-01-20",
+  "list": 3,
+  "symbol": "ABIRLANUVO",
+  "list_symbols": [
+   "ABIRLANUVO"
+  ],
+  "company": "Aditya Birla Nuvo Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "ABIRLANUVO",
+  "ex_date": "2016-01-20",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-MFSL-2016-01-27",
+  "list": 3,
+  "symbol": "MFSL",
+  "list_symbols": [
+   "MAX",
+   "MFSL"
+  ],
+  "company": "Max Financial Services Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "MFSL",
+  "ex_date": "2016-01-27",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-CGPOWER-2016-03-15",
+  "list": 3,
+  "symbol": "CGPOWER",
+  "list_symbols": [
+   "CGPOWER",
+   "CROMPGREAV"
+  ],
+  "company": "CG Power and Industrial Solutions Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "CGPOWER",
+  "ex_date": "2016-03-15",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-STLTECH-2016-06-15",
+  "list": 3,
+  "symbol": "STLTECH",
+  "list_symbols": [
+   "STLTECH",
+   "STRTECH"
+  ],
+  "company": "Sterlite Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "STLTECH",
+  "ex_date": "2016-06-15",
+  "purpose": "Sheme Of Arrangement"
+ },
+ {
+  "id": "L3-JINDALSAW-2016-08-25",
+  "list": 3,
+  "symbol": "JINDALSAW",
+  "list_symbols": [
+   "JINDALSAW"
+  ],
+  "company": "Jindal Saw Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "JINDALSAW",
+  "ex_date": "2016-08-25",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-SINTEX-2017-05-25",
+  "list": 3,
+  "symbol": "SINTEX",
+  "list_symbols": [
+   "SINTEX"
+  ],
+  "company": "Sintex Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "SINTEX",
+  "ex_date": "2017-05-25",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-GRASIM-2017-07-19",
+  "list": 3,
+  "symbol": "GRASIM",
+  "list_symbols": [
+   "GRASIM"
+  ],
+  "company": "Grasim Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": true,
+  "export_symbol": "GRASIM",
+  "ex_date": "2017-07-19",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-RELCAPITAL-2017-09-05",
+  "list": 3,
+  "symbol": "RELCAPITAL",
+  "list_symbols": [
+   "RELCAPITAL"
+  ],
+  "company": "Reliance Capital Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "RELCAPITAL",
+  "ex_date": "2017-09-05",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-IIFL-2017-10-17",
+  "list": 3,
+  "symbol": "IIFL",
+  "list_symbols": [
+   "IIFL",
+   "INDIAINFO"
+  ],
+  "company": "IIFL Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "IIFL",
+  "ex_date": "2017-10-17",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-FRETAIL-2017-11-29",
+  "list": 3,
+  "symbol": "FRETAIL",
+  "list_symbols": [
+   "FRETAIL"
+  ],
+  "company": "Future Retail Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "FRETAIL",
+  "ex_date": "2017-11-29",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-GAYAPROJ-2018-01-30",
+  "list": 3,
+  "symbol": "GAYAPROJ",
+  "list_symbols": [
+   "GAYAPROJ"
+  ],
+  "company": "Gayatri Projects Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "GAYAPROJ",
+  "ex_date": "2018-01-30",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-SUNDARMFIN-2018-02-01",
+  "list": 3,
+  "symbol": "SUNDARMFIN",
+  "list_symbols": [
+   "SUNDARMFIN"
+  ],
+  "company": "Sundaram Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "SUNDARMFIN",
+  "ex_date": "2018-02-01",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-ADANIENT-2018-04-05",
+  "list": 3,
+  "symbol": "ADANIENT",
+  "list_symbols": [
+   "ADANIENT"
+  ],
+  "company": "Adani Enterprises Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "ADANIENT",
+  "ex_date": "2018-04-05",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-STAR-2018-04-06",
+  "list": 3,
+  "symbol": "STAR",
+  "list_symbols": [
+   "STAR"
+  ],
+  "company": "Strides Pharma Science Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "STAR",
+  "ex_date": "2018-04-06",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-VIYASH-2018-04-06",
+  "list": 3,
+  "symbol": "VIYASH",
+  "list_symbols": [
+   "SEQUENT"
+  ],
+  "company": "Viyash Scientific Limited",
+  "on_lists": [
+   "Feb2022",
+   "Mar2022"
+  ],
+  "excluded_49": false,
+  "export_symbol": "VIYASH",
+  "ex_date": "2018-04-06",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-ADANIENT-2018-09-06",
+  "list": 3,
+  "symbol": "ADANIENT",
+  "list_symbols": [
+   "ADANIENT"
+  ],
+  "company": "Adani Enterprises Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "ADANIENT",
+  "ex_date": "2018-09-06",
+  "purpose": "Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-CESC-2018-10-30",
+  "list": 3,
+  "symbol": "CESC",
+  "list_symbols": [
+   "CESC"
+  ],
+  "company": "CESC Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "CESC",
+  "ex_date": "2018-10-30",
+  "purpose": "Composite Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-BSOFT-2019-01-24",
+  "list": 3,
+  "symbol": "BSOFT",
+  "list_symbols": [
+   "BSOFT",
+   "KPIT"
+  ],
+  "company": "BIRLASOFT LIMITED",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "BSOFT",
+  "ex_date": "2019-01-24",
+  "purpose": "Composite Scheme Of Arrangement"
+ },
+ {
+  "id": "L3-IIFL-2019-05-30",
+  "list": 3,
+  "symbol": "IIFL",
+  "list_symbols": [
+   "IIFL",
+   "INDIAINFO"
+  ],
+  "company": "IIFL Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "IIFL",
+  "ex_date": "2019-05-30",
+  "purpose": "Scheme Of Arrangement"
+ }
+]
