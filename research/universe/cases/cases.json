@@ -1408,6 +1408,219 @@
   "resolutions": {}
  },
  {
+  "id": "L1-BEL-2019-03-19",
+  "list": 1,
+  "symbol": "BEL",
+  "list_symbols": [
+   "BEL"
+  ],
+  "company": "Bharat Electronics Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2019-03-19",
+  "purpose": "Interim Dividend - Re 0.70 Per Share (rows ex 19-Mar-2019 and 27-Mar-2019)",
+  "status": "CONFIRMED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L1-BEL-2019-03-19",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 1,
+     "quote": "declared second Interim Dividend of Re 0.70 per equity share of Re 1/- each fully paid-up (70%) for the financial year 2018-2019."
+    },
+    "dividend_type": {
+     "value": "interim",
+     "src": 1,
+     "page": 1,
+     "quote": "declared second Interim Dividend of Re 0.70 per equity share of Re 1/- each fully paid-up (70%) for the financial year 2018-2019."
+    },
+    "dividend_per_share": {
+     "value": 0.7,
+     "src": 1,
+     "page": 1,
+     "quote": "declared second Interim Dividend of Re 0.70 per equity share of Re 1/- each fully paid-up (70%) for the financial year 2018-2019."
+    },
+    "dividend_percent": {
+     "value": 70,
+     "src": 1,
+     "page": 1,
+     "quote": "declared second Interim Dividend of Re 0.70 per equity share of Re 1/- each fully paid-up (70%) for the financial year 2018-2019."
+    },
+    "face_value": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "declared second Interim Dividend of Re 0.70 per equity share of Re 1/- each fully paid-up (70%) for the financial year 2018-2019."
+    },
+    "record_date": {
+     "value": "2019-03-20",
+     "src": 2,
+     "page": 1,
+     "quote": "the Board of Directors has fixed Wednesday, the 20th March, 2019 as Record Date for the purpose of payment of 2"
+    },
+    "ex_date": {
+     "value": "2019-03-19",
+     "src": 4,
+     "page": 1,
+     "quote": "\"exDate\":\"19-Mar-2019\""
+    },
+    "same_dividend": {
+     "value": "no",
+     "src": 3,
+     "page": 1,
+     "quote": "the Board of Directors of the Company has declared Third Interim Dividend of"
+    },
+    "other_ex_date": {
+     "value": "2019-03-27",
+     "src": 4,
+     "page": 1,
+     "quote": "\"exDate\":\"27-Mar-2019\""
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/BEL_09032019161924_NSE_052.pdf",
+     "sha256": "4be2b30c5cd287862822479f277e26b9a018244d876818728ff93f1d6bca003f",
+     "retrieved_utc": "2026-12-23T15:05:03Z",
+     "title": "BEL outcome of board meeting, second interim dividend, 9 Mar 2019"
+    },
+    {
+     "n": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_11032019090716_BEL_029.pdf",
+     "sha256": "f199b871cba30f7f2beda02a207da36383c98b1d4ff22b7b8dc52ecf8a5b4777",
+     "retrieved_utc": "2026-12-23T15:05:11Z",
+     "title": "BEL notice of record date, second interim dividend"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_26032019171342_BEL_Rd_217.pdf",
+     "sha256": "21d95cab569e55d6265e2843eb981004155101ac05ac8b48909213c6e6ccdde1",
+     "retrieved_utc": "2026-12-23T15:05:26Z",
+     "title": "BEL third interim dividend and record date, 26 Mar 2019"
+    },
+    {
+     "n": 4,
+     "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&symbol=BEL&from_date=01-03-2019&to_date=30-04-2019",
+     "sha256": "87fff9f74cb510508380d8d455dfafed942c9f4c0057404b86f369a9199f1c13",
+     "retrieved_utc": "2026-12-23T15:05:57Z",
+     "title": "NSE corporate actions API, BEL, 1 Mar to 30 Apr 2019"
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE announcements BEL 2019-02-01 to 2019-04-30",
+    "NSE corporate actions BEL Mar-Apr 2019"
+   ],
+   "notes": "Two separate declarations: second interim (board meeting 9 Mar 2019, record 20 Mar) and third interim (circular resolution 26 Mar 2019, record 28 Mar), each Re 0.70. The 26 Mar letter says BEL asked SEBI for exemption from Regulations 29 and 42. Annual report not checked."
+  },
+  "checker": {
+   "id": "L1-BEL-2019-03-19",
+   "fields": {
+    "event_type": {
+     "value": "dividend",
+     "src": 1,
+     "page": 1,
+     "quote": "has declared second Interim Dividend of Re 0.70 per equity share of Re 1/- each fully paid-up (70%) for the financial year 2018-2019"
+    },
+    "dividend_type": {
+     "value": "interim",
+     "src": 1,
+     "page": 1,
+     "quote": "has declared second Interim Dividend of Re 0.70 per equity share of Re 1/- each fully paid-up (70%) for the financial year 2018-2019"
+    },
+    "dividend_per_share": {
+     "value": 0.7,
+     "src": 1,
+     "page": 1,
+     "quote": "has declared second Interim Dividend of Re 0.70 per equity share of Re 1/- each fully paid-up (70%) for the financial year 2018-2019"
+    },
+    "dividend_percent": {
+     "value": 70,
+     "src": 1,
+     "page": 1,
+     "quote": "has declared second Interim Dividend of Re 0.70 per equity share of Re 1/- each fully paid-up (70%) for the financial year 2018-2019"
+    },
+    "face_value": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "has declared second Interim Dividend of Re 0.70 per equity share of Re 1/- each fully paid-up (70%) for the financial year 2018-2019"
+    },
+    "ex_date": {
+     "value": "2019-03-19",
+     "src": 4,
+     "page": 1,
+     "quote": "\"exDate\":\"19-Mar-2019\",\"faceVal\":\"1\",\"ind\":\"-\",\"isin\":\"INE263A01016\",\"ndEndDate\":\"-\",\"ndStartDate\":\"-\",\"recDate\":\"20-Mar-2019\""
+    },
+    "record_date": {
+     "value": "2019-03-20",
+     "src": 2,
+     "page": 1,
+     "quote": "the Board of Directors has fixed Wednesday, the 20th March, 2019 as Record Date for the purpose of payment of 2nd Interim Dividend"
+    },
+    "same_dividend": {
+     "value": "no",
+     "src": 3,
+     "page": 1,
+     "quote": "has declared Third Interim Dividend of ₹ 0.70 per equity share of ₹ 1/- each fully paid-up (70%)"
+    },
+    "other_ex_date": {
+     "value": "2019-03-27",
+     "src": 4,
+     "page": 1,
+     "quote": "\"exDate\":\"27-Mar-2019\""
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/BEL_09032019161924_NSE_052.pdf",
+     "sha256": "4be2b30c5cd287862822479f277e26b9a018244d876818728ff93f1d6bca003f",
+     "retrieved_utc": "2026-12-23T15:05:03Z",
+     "title": "BEL outcome of board meeting 09-Mar-2019 (second interim dividend)"
+    },
+    {
+     "n": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_11032019090716_BEL_029.pdf",
+     "sha256": "f199b871cba30f7f2beda02a207da36383c98b1d4ff22b7b8dc52ecf8a5b4777",
+     "retrieved_utc": "2026-12-23T15:05:11Z",
+     "title": "BEL notice of record date 09-Mar-2019"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_26032019171342_BEL_Rd_217.pdf",
+     "sha256": "21d95cab569e55d6265e2843eb981004155101ac05ac8b48909213c6e6ccdde1",
+     "retrieved_utc": "2026-12-23T15:05:26Z",
+     "title": "BEL 26-Mar-2019: third interim dividend and record date"
+    },
+    {
+     "n": 4,
+     "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&symbol=BEL&from_date=01-03-2019&to_date=30-04-2019",
+     "sha256": "87fff9f74cb510508380d8d455dfafed942c9f4c0057404b86f369a9199f1c13",
+     "retrieved_utc": "2026-12-23T15:05:57Z",
+     "title": "NSE corporate actions, BEL, Mar-Apr 2019"
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "URLs in chk_B/todo.json"
+   ],
+   "notes": "Two separate dividends, not a moved date: the second interim (board meeting 09-Mar, record 20-Mar, ex 19-Mar) and the third interim (circular resolution 26-Mar, record 28-Mar, ex 27-Mar), each Re 0.70. The scanned letters were read as page images."
+  },
+  "resolutions": {}
+ },
+ {
   "id": "L2-KSOILS",
   "list": 2,
   "symbol": "KSOILS",
@@ -4323,11 +4536,9 @@
   "why": [
    "named in task"
   ],
-  "status": "NOT FOUND",
+  "status": "RESOLVED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-UJJIVAN",
    "fields": {
@@ -4398,7 +4609,10 @@
      "quote": "Board Approval - Intimation of Scheme of Amalgamation"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2024-05-29",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from May 29, 2024"
     },
     "acquirer_face_value": {
      "value": 10,
@@ -4428,16 +4642,37 @@
      "retrieved_utc": "2026-12-23T07:25:24Z",
      "title": "UJJIVAN_30042024014035_10_UFSL_INC_28_Intimation_30042024.pdf",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML62219.pdf",
+     "sha256": "cc420bd2dcef531fb64ed59209ca71ceb8d1bcbc10b35e431b51034d6f1ef3c0",
+     "retrieved_utc": "2026-12-23T14:55:38Z",
+     "title": "NSE CML62219, Listing of further issues, 28 May 2024"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/UJJIVANSFB_06052024135940_13_Intimation_Allotment_Shares_Reverse_Merger_06052024.pdf",
+     "sha256": "8907ba9cb7bc619ca840d39bbd1a1ba222300e506697a6d8ea9e0b4b1555df0f",
+     "retrieved_utc": "2026-12-23T15:10:50Z",
+     "title": "Ujjivan SFB allotment intimation, 6 May 2024"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. UJJIVAN. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. UJJIVAN. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE corporate announcements UJJIVANSFB after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
    "notes": "All cessation events after 2023-03-31.",
-   "rules_gap": "Merger suspension and swap after the valuation window."
+   "rules_gap": "Merger suspension and swap after the valuation window.",
+   "allotment_evidence": {
+    "value": 1412702033,
+    "src": 5,
+    "page": 1,
+    "quote": "approved the allotment of 1,41,27,02,033 fully paid equity shares of Rs.10/- each of Bank to the eligible shareholders of the erstwhile UFSL"
+   },
+   "round2_notes": "Circular annexure: Scheme of Amalgamation shares, allotted 06-May-2024, 1412702033 securities; matches filing."
   },
   "checker": {
    "id": "L2-UJJIVAN",
@@ -4521,7 +4756,10 @@
      "quote": "the Record date i.e., May 03, 2024"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2024-05-29",
+     "src": 5,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from May 29, 2024"
     }
    },
    "sources": [
@@ -4552,15 +4790,35 @@
      "sha256": "8907ba9cb7bc619ca840d39bbd1a1ba222300e506697a6d8ea9e0b4b1555df0f",
      "retrieved_utc": "2026-12-22T23:00:22Z",
      "title": "UJJIVANSFB_06052024135940_13_Intimation_Allotment_Shares_Reverse_Merger_06052024"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML62219.pdf",
+     "sha256": "cc420bd2dcef531fb64ed59209ca71ceb8d1bcbc10b35e431b51034d6f1ef3c0",
+     "retrieved_utc": "2026-12-23T14:55:38Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 6,
+     "url": "https://nsearchives.nseindia.in/corporate/UJJIVANSFB_06052024135940_13_Intimation_Allotment_Shares_Reverse_Merger_06052024.pdf",
+     "sha256": "8907ba9cb7bc619ca840d39bbd1a1ba222300e506697a6d8ea9e0b4b1555df0f",
+     "retrieved_utc": "2026-12-23T15:10:50Z",
+     "title": "Company allotment / approval filing"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "URLs in chk_B/todo.json"
    ],
-   "notes": "All events are after 31 March 2023; UJJIVAN traded throughout the window. Allotment announced 2024-05-06; listing date not found."
+   "notes": "All events are after 31 March 2023; UJJIVAN traded throughout the window. Allotment announced 2024-05-06; listing date not found.",
+   "allotment_evidence": {
+    "value": 1412702033,
+    "src": 6,
+    "page": 1,
+    "quote": "approved the allotment of 1,41,27,02,033 fully paid equity shares of Rs.10/- each of Bank to the eligible shareholders of the erstwhile UFSL"
+   },
+   "round2_notes": "Count matches circular annexure (UJJIVANSFB, allotted 06-May-2024). The date is after 31 March 2023: not resolved within the window."
   },
   "resolutions": {
    "old_face_value": {
@@ -4736,11 +4994,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-ABIRLANUVO",
    "fields": {
@@ -4811,7 +5067,10 @@
      "quote": "approved a Composite Scheme of Arrangement"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2017-07-13",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from July 13, 2017"
     },
     "acquirer_face_value": {
      "value": 2,
@@ -4840,16 +5099,37 @@
      "retrieved_utc": "2026-12-23T07:18:32Z",
      "title": "ABIRLANUVO_record_20062017195925.zip",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML35351.pdf",
+     "sha256": "3fd57e7c33420d555042a53ce7be3c18bb1ce1a427aed0a246efde2c7ec98716",
+     "retrieved_utc": "2026-12-22T22:52:04Z",
+     "title": "NSE circular NSE/CML/35351 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/BSENSEAllotment_11072017150242_645.zip",
+     "sha256": "f6f92b96189e45cddcab7680a28ccd681a1ac55ca5054f74d4b7bbc9767db1bf",
+     "retrieved_utc": "2026-12-23T07:30:00Z",
+     "title": "Company allotment / trading approval filing BSENSEAllotment_11072017150242_645.zip"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ABIRLANUVO. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ABIRLANUVO. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
    "notes": "Scheme also demerged Grasim financial services into Aditya Birla Capital (ABFSL) with a later Record Date 2, affecting Grasim holders including former ABNL holders; that entitlement is not quantified here.",
-   "rules_gap": "Composite scheme: after the swap into Grasim a second step (demerger to Aditya Birla Capital) applies to the new Grasim shares."
+   "rules_gap": "Composite scheme: after the swap into Grasim a second step (demerger to Aditya Birla Capital) applies to the new Grasim shares.",
+   "allotment_evidence": {
+    "value": 190462665,
+    "src": 4,
+    "page": 1,
+    "quote": "allotted 19,04,62,665 fully paid up equity shares of ₹ 2/- each of the Company bearing Distinctive Nos. 466867966 to 657330630 to the shareholders of erstwhile ABNL"
+   },
+   "round2_notes": "Circular annexure: GRASIM shares under Scheme of Arrangement, 190462665, distinctive 466867966-657330630; count and numbers match the allotment letter. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-ABIRLANUVO",
@@ -4933,7 +5213,10 @@
      "quote": "in the ratio of 15 (fifteen) equity shares of Grasim of the face value of Rs.2 each"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2017-07-13",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from July 13, 2017"
     }
    },
    "sources": [
@@ -4950,15 +5233,35 @@
      "sha256": "2d8e5975a79bb23bac356001bd3482431304c1cffc10daecb6727a9057f4c695",
      "retrieved_utc": "2026-12-22T22:32:47Z",
      "title": "corporate-announcements?index=equities&symbol=ABIRLANUVO&from_date=01-01-2013&to"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML35351.pdf",
+     "sha256": "3fd57e7c33420d555042a53ce7be3c18bb1ce1a427aed0a246efde2c7ec98716",
+     "retrieved_utc": "2026-12-22T22:52:04Z",
+     "title": "NSE CML35351, listing of further issues, 12 Jul 2017"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/BSENSEAllotment_11072017150242_645.zip",
+     "sha256": "f6f92b96189e45cddcab7680a28ccd681a1ac55ca5054f74d4b7bbc9767db1bf",
+     "retrieved_utc": "2026-12-23T07:30:00Z",
+     "title": "Grasim allotment to ABNL shareholders, 11 Jul 2017 (zip; scanned)"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": "Allotment announced 2017-07-11. Aditya Birla Capital demerger entitlement is a later event for Grasim holders (ABCAPITAL). Listing date of new Grasim shares not found."
+   "notes": "Allotment announced 2017-07-11. Aditya Birla Capital demerger entitlement is a later event for Grasim holders (ABCAPITAL). Listing date of new Grasim shares not found.",
+   "allotment_evidence": {
+    "value": 190462665,
+    "src": 4,
+    "page": 1,
+    "quote": "allotted 19,04,62,665 fully paid up equity shares"
+   },
+   "round2_notes": "Circular count matches."
   },
   "resolutions": {}
  },
@@ -4982,7 +5285,6 @@
   "disputes": [],
   "missing": [
    "last_trade_date",
-   "shares_available_date",
    "suspended_date",
    "trading_resumed"
   ],
@@ -5059,7 +5361,10 @@
      "quote": "approved inter alia the proposal for the amalgamation"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2016-09-02",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from September 02, 2016"
     }
    },
    "sources": [
@@ -5076,19 +5381,41 @@
      "retrieved_utc": "2026-12-22T22:32:54Z",
      "title": "corporate-announcements?index=equities&symbol=ADVANTA&from_date=01-01-2013&to_date=20-12-2026",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML33129.pdf",
+     "sha256": "068a8fdea5346570aeb524297662b58883a974094fefa419af68182a034c0f5b",
+     "retrieved_utc": "2026-12-22T22:52:15Z",
+     "title": "NSE CML33129, Listing of further issues, 1 Sep 2016"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/Outcome-of-Committee-Meeting-for-allotment-of-shares_08082016174849_829.zip",
+     "sha256": "1f958d7666ab8a3928a244dfab9763c3e2d928a04ade83d6eaa9b3ae226785e1",
+     "retrieved_utc": "2026-12-23T15:11:24Z",
+     "title": "UPL Outcome of Committee Meeting (allotment), 8 Aug 2016 (zip; scanned pdf inside)"
     }
    ],
    "missing": [
     "suspended_date",
     "last_trade_date",
-    "trading_resumed",
-    "shares_available_date"
+    "trading_resumed"
    ],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ADVANTA. NSE suspension message for ADVANTA not in feed or workbooks."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ADVANTA. NSE suspension message for ADVANTA not in feed or workbooks.",
+    "NSE corporate announcements UPL after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
    "notes": "Each share also receives 3 preference shares of UPL of Rs 10 each (compulsorily convertible for non-residents, optionally convertible for residents).",
-   "rules_gap": "Consideration includes preference shares besides UPL equity."
+   "rules_gap": "Consideration includes preference shares besides UPL equity.",
+   "allotment_evidence": {
+    "value": 78313422,
+    "src": 4,
+    "page": 1,
+    "quote": "7,83,13,422 equity shares of Rs.2/- each (including 42,103,942 equity shares representing 21,051,971 GDRs)"
+   },
+   "round2_notes": "Equity shares only. The same scheme also issued preference shares; their listing is not what is recorded here. Circular annexure: 78313422 securities, Scheme of Amalgamation, allotted 08-AUG-2016."
   },
   "checker": {
    "id": "L2-ADVANTA",
@@ -5163,7 +5490,10 @@
      "value": null
     },
     "shares_available_date": {
-     "value": null
+     "value": "2016-09-02",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from September 02, 2016"
     }
    },
    "sources": [
@@ -5180,20 +5510,41 @@
      "sha256": "0e414db2b2653e1f915bfa6b2eabf7211d1036d218dc5d696ba6d0fc47993880",
      "retrieved_utc": "2026-12-22T22:32:54Z",
      "title": "corporate-announcements?index=equities&symbol=ADVANTA&from_date=01-01-2013&to_date=20-12-2026"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML33129.pdf",
+     "sha256": "068a8fdea5346570aeb524297662b58883a974094fefa419af68182a034c0f5b",
+     "retrieved_utc": "2026-12-22T22:52:15Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/Outcome-of-Committee-Meeting-for-allotment-of-shares_08082016174849_829.zip",
+     "sha256": "1f958d7666ab8a3928a244dfab9763c3e2d928a04ade83d6eaa9b3ae226785e1",
+     "retrieved_utc": "2026-12-23T15:11:24Z",
+     "title": "Company allotment / approval filing"
     }
    ],
    "missing": [
     "last_trade_date",
-    "shares_available_date",
     "suspended_date",
     "trading_resumed"
    ],
    "searched": [
     "NSE announcements ADVANTA and UPL 2013-2026 (suspension, allotment, listing)",
-    "UPL allotment 2016-08-08 found; listing/trading approval date not found"
+    "UPL allotment 2016-08-08 found; listing/trading approval date not found",
+    "URLs in chk_B/todo.json"
    ],
    "notes": "Also 3 preference shares of UPL (Rs 10) per Advanta share (CCPS for non-residents, OCPS for residents).",
-   "rules_gap": "Consideration includes 3 UPL preference shares per old share besides 1 equity share."
+   "rules_gap": "Consideration includes 3 UPL preference shares per old share besides 1 equity share.",
+   "allotment_evidence": {
+    "value": 78313422,
+    "src": 4,
+    "page": 1,
+    "quote": "7,83,13,422 equity shares of Rs.2/- each (including 42,103,942 equity shares representing 21,051,971 GDRs)"
+   },
+   "round2_notes": "Circular CML33129 annexure: UPL 78313422 equity shares under scheme of amalgamation, allotted 08-Aug-2016; count matches. Preference shares also issued are separate instruments."
   },
   "resolutions": {}
  },
@@ -5215,11 +5566,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "RESOLVED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-ALBK",
    "fields": {
@@ -5287,7 +5636,10 @@
      "quote": "Approval of Fair Equity Share Exchange Ratio"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2020-04-16",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 16, 2020"
     },
     "old_face_value": {
      "value": 10,
@@ -5317,16 +5669,38 @@
      "retrieved_utc": "2026-12-23T07:15:40Z",
      "title": "ALBK_06032020161106_ALBK.pdf",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML44133.pdf",
+     "sha256": "422256063d7d99cbf8fd75a1d59dede75df9e01bf31c55e4106b1b9b17ab22aa",
+     "retrieved_utc": "2026-12-22T22:54:15Z",
+     "title": "NSE circular NSE/CML/44133 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.com/corporate/INDIANB_01042020163337_AllotmentofSec01042020SE.pdf",
+     "sha256": "e1d58e848974d6ea4937db4ac578b8fda13943012dcea0d4f89d7eeebc5e57df",
+     "retrieved_utc": "2026-12-22T23:00:29Z",
+     "title": "Company allotment / trading approval filing INDIANB_01042020163337_AllotmentofSec01042020SE.pdf"
     }
    ],
    "missing": [
-    "effective_date",
-    "shares_available_date"
+    "effective_date"
    ],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ALBK. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ALBK. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": "Scheme commencement date (gazette) not found in the documents fetched for Indian Bank/Allahabad Bank; only the 2020-04-01 allotment meeting of Indian Bank."
+   "notes": "Scheme commencement date (gazette) not found in the documents fetched for Indian Bank/Allahabad Bank; only the 2020-04-01 allotment meeting of Indian Bank.",
+   "allotment_evidence": {
+    "value": 520565990,
+    "src": 5,
+    "page": 1,
+    "quote": "issued and allotted 52,05,65,990 (Fifty two crore five lakhs sixty five thousand nine hundred and ninety only) equity shares"
+   },
+   "round2_notes": "Circular annexure: INDIANB 520565990 shares under Scheme of Arrangement, allotted 01-Apr-2020. Part is under lock-in (Annexure A). NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-ALBK",
@@ -5410,7 +5784,10 @@
      "quote": "It shall come into force on the 1st day of April, 2020"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2020-04-16",
+     "src": 7,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 16, 2020"
     }
    },
    "sources": [
@@ -5455,15 +5832,35 @@
      "sha256": "2d6e08f35d3595280e17c1acc9bcd5ca69b1b54063ff65a3ecef040c75f645c2",
      "retrieved_utc": "2026-12-23T07:33:37Z",
      "title": "INDIANB_05032020185759_IBABSCHEMETOSE05032020.pdf"
+    },
+    {
+     "n": 7,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML44133.pdf",
+     "sha256": "422256063d7d99cbf8fd75a1d59dede75df9e01bf31c55e4106b1b9b17ab22aa",
+     "retrieved_utc": "2026-12-22T22:54:15Z",
+     "title": "NSE CML44133, listing of further issues, 15 Apr 2020"
+    },
+    {
+     "n": 8,
+     "url": "https://nsearchives.nseindia.com/corporate/INDIANB_01042020163337_AllotmentofSec01042020SE.pdf",
+     "sha256": "e1d58e848974d6ea4937db4ac578b8fda13943012dcea0d4f89d7eeebc5e57df",
+     "retrieved_utc": "2026-12-22T23:00:29Z",
+     "title": "Indian Bank allotment, 1 Apr 2020"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 520565990,
+    "src": 8,
+    "page": 1,
+    "quote": "issued and allotted 52,05,65,990 (Fifty two crore five lakhs sixty five thousand nine hundred and ninety only) equity shares"
+   },
+   "round2_notes": "Circular count matches."
   },
   "resolutions": {
    "effective_date": {
@@ -5715,11 +6112,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-ANDHRABANK",
    "fields": {
@@ -5790,7 +6185,10 @@
      "quote": "Andhra Bank has informed the Exchange about Amalgamation/Mer"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2020-04-16",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 16, 2020"
     },
     "acquirer_face_value": {
      "value": 10,
@@ -5826,15 +6224,36 @@
      "retrieved_utc": "2026-12-23T07:15:52Z",
      "title": "CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML44134.pdf",
+     "sha256": "51e30801ff4d640da645212cf6787188b9da9ce5712857e173c84e783637224e",
+     "retrieved_utc": "2026-12-22T22:54:24Z",
+     "title": "NSE CML44134, Listing of further issue of Union Bank of India, 15 Apr 2020"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/UNIONBANK_01042020231513_20200401_Allotment_of_Equity_Shares.pdf",
+     "sha256": "f9bb6ab2a17e90567b988edc2dae5def3de557c55bb66ab09d254311b53c9861",
+     "retrieved_utc": "2026-12-23T15:11:01Z",
+     "title": "Union Bank of India allotment intimation, 1 Apr 2020"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ANDHRABANK. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ANDHRABANK. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE corporate announcements UNIONBANK after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 1005965452,
+    "src": 5,
+    "page": 1,
+    "quote": "Andhra Bank 1,00,59,65,452"
+   },
+   "round2_notes": "One circular covers the scheme shares of both transferor banks. It lists 2978835104 securities (allotted 01-Apr-2020). The filing's total for both banks is 2984025503; the other 5190399 are in NSE CML44830 (downloads 3db6e3fa418ed535.pdf), 'allotted pursuant to the Scheme of Arrangement which was kept under abeyance', with effect from July 01, 2020. That later abeyance tranche is not the one for ordinary holders. Allotment evidence value is the Andhra Bank portion."
   },
   "checker": {
    "id": "L2-ANDHRABANK",
@@ -5918,7 +6337,10 @@
      "quote": "every 1,000 equity shares of the face value of"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2020-04-16",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 16, 2020"
     }
    },
    "sources": [
@@ -5942,15 +6364,35 @@
      "sha256": "4c93ae762a70eaf26b0ba8e2b2861c64cb767625c9ba5cdeb36ca455aa5000ce",
      "retrieved_utc": "2026-12-23T07:31:20Z",
      "title": "corporate-announcements?index=equities&symbol=ANDHRABANK&from_date=30-08-2019&to"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML44134.pdf",
+     "sha256": "51e30801ff4d640da645212cf6787188b9da9ce5712857e173c84e783637224e",
+     "retrieved_utc": "2026-12-22T22:54:24Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/UNIONBANK_01042020231513_20200401_Allotment_of_Equity_Shares.pdf",
+     "sha256": "f9bb6ab2a17e90567b988edc2dae5def3de557c55bb66ab09d254311b53c9861",
+     "retrieved_utc": "2026-12-23T15:11:01Z",
+     "title": "Company allotment / approval filing"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "URLs in chk_B/todo.json"
    ],
-   "notes": "announced_date is the first exchange filing (31-08-2019) after the government merger announcement. Allotment 2020-04-01; listing date of new shares not found."
+   "notes": "announced_date is the first exchange filing (31-08-2019) after the government merger announcement. Allotment 2020-04-01; listing date of new shares not found.",
+   "allotment_evidence": {
+    "value": 1005965452,
+    "src": 5,
+    "page": 1,
+    "quote": "Andhra Bank 1,00,59,65,452 Corporation Bank 1,97,80,60,051 Total 2,98,40,25,503"
+   },
+   "round2_notes": "Circular lists 2978835104 UNIONBANK shares allotted 01-Apr-2020 under the Scheme; 2984025503 were allotted to both transferor banks (difference 5190399 not traced)."
   },
   "resolutions": {}
  },
@@ -5973,11 +6415,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-BHARATFIN",
    "fields": {
@@ -6048,7 +6488,10 @@
      "quote": "IndusInd Bank-Bharat Financial deal likely to be a share swap"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2019-07-12",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from July 12, 2019"
     },
     "old_face_value": {
      "value": 10,
@@ -6071,15 +6514,36 @@
      "retrieved_utc": "2026-12-23T07:16:05Z",
      "title": "listcontract3_20062019132505_Bharat_RD_126.pdf",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41580.pdf",
+     "sha256": "5ec398818f4696d7b5df007eb5e477e18da27b2402c809a026f7d7c59bdcc5a0",
+     "retrieved_utc": "2026-12-22T22:53:09Z",
+     "title": "NSE circular NSE/CML/41580 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/INDUSINDBK1_06072019150122_OutcomeFC_041.pdf",
+     "sha256": "c665685fba57729454527c7c19e90331fba11c75af63e7008a7ec560c80ce25e",
+     "retrieved_utc": "2026-12-23T14:53:24Z",
+     "title": "Company allotment / trading approval filing INDUSINDBK1_06072019150122_OutcomeFC_041.pdf"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. BHARATFIN. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. BHARATFIN. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": "announced_date is the first exchange clarification on news; formal board approval date not separately located. Scheme also offered share warrants of IndusInd to promoters only."
+   "notes": "announced_date is the first exchange clarification on news; formal board approval date not separately located. Scheme also offered share warrants of IndusInd to promoters only.",
+   "allotment_evidence": {
+    "value": 89617781,
+    "src": 4,
+    "page": 1,
+    "quote": "8,96,17,781 Equity Shares of Face value of Rs.10 each, fully paid up, to the eligible equity shareholders of BFIL"
+   },
+   "round2_notes": "Circular annexure: INDUSINDBK 89617781 shares under Scheme of Arrangement, allotted 06-Jul-2019. Allotment PDF text layer is garbled OCR; quote read from the page image. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-BHARATFIN",
@@ -6157,7 +6621,10 @@
      "quote": "face value of INR 10/-"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2019-07-12",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from July 12, 2019"
     }
    },
    "sources": [
@@ -6174,15 +6641,35 @@
      "sha256": "a8b1fc847a3f7949089b7fc15b37b97c644cd87a1496ec090e15669c3b256da7",
      "retrieved_utc": "2026-12-22T22:33:23Z",
      "title": "corporate-announcements?index=equities&symbol=BHARATFIN&from_date=01-01-2013&to_"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41580.pdf",
+     "sha256": "5ec398818f4696d7b5df007eb5e477e18da27b2402c809a026f7d7c59bdcc5a0",
+     "retrieved_utc": "2026-12-22T22:53:09Z",
+     "title": "NSE CML41580, listing of further issues, 11 Jul 2019"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/INDUSINDBK1_06072019150122_OutcomeFC_041.pdf",
+     "sha256": "c665685fba57729454527c7c19e90331fba11c75af63e7008a7ec560c80ce25e",
+     "retrieved_utc": "2026-12-23T14:53:24Z",
+     "title": "IndusInd Bank allotment, 6 Jul 2019"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 89617781,
+    "src": 4,
+    "page": 1,
+    "quote": "8,96,17,781 Equity Shares of Face value of Rs.10 each, fully paid up, to the eligible equity shareholders of BFIL"
+   },
+   "round2_notes": "Circular count matches. Quote read from page image; the PDF text layer is garbled OCR."
   },
   "resolutions": {}
  },
@@ -6340,11 +6827,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-CAIRN",
    "fields": {
@@ -6415,7 +6900,10 @@
      "quote": "potential merger of Vedanta Limited and the Company"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2017-05-16",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from May 16, 2017"
     },
     "acquirer_face_value": {
      "value": 1,
@@ -6438,16 +6926,37 @@
      "retrieved_utc": "2026-12-23T07:16:56Z",
      "title": "PressRelease_11042017191316_728.zip",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML34872.pdf",
+     "sha256": "d36c1476215c06048763125a67de8c3739db958e3fe00aa7be352f3db0aba8e8",
+     "retrieved_utc": "2026-12-22T22:52:22Z",
+     "title": "NSE CML34872, Listing of further issues, 15 May 2017"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/VEDLOutcomeOfAllotmentCommitteeMeeting28April2017_28042017140052_171.zip",
+     "sha256": "7e2b134b19657e6f3853a6708f02a8600be69e7a0c44865deab09c75b37a67a3",
+     "retrieved_utc": "2026-12-23T15:11:12Z",
+     "title": "Vedanta allotment to Cairn shareholders, 28 Apr 2017 (zip; scanned pdf inside)"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CAIRN. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CAIRN. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE corporate announcements VEDL after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
    "notes": "Each share also receives 4 7.5% Redeemable Preference Shares of Vedanta, face value INR 10, tenure 18 months; Vedanta allotment committee approved allotment 2017-04-28. Revised from 1 preference share (2015).",
-   "rules_gap": "Consideration includes 4 redeemable preference shares per share besides 1 Vedanta equity share."
+   "rules_gap": "Consideration includes 4 redeemable preference shares per share besides 1 Vedanta equity share.",
+   "allotment_evidence": {
+    "value": 752500000,
+    "src": 4,
+    "page": 1,
+    "quote": "752,500,000 Equity Shares of Re. 1/- each to the equity shareholders of Cairn"
+   },
+   "round2_notes": "Equity shares. Scheme also issued preference shares; not covered here. Circular annexure: 752500000 securities allotted 28-Apr-2017."
   },
   "checker": {
    "id": "L2-CAIRN",
@@ -6525,7 +7034,10 @@
      "quote": "for each equity share held:  1 (One) equity share in Vedanta of face value INR 1 each"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2017-05-16",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from May 16, 2017"
     }
    },
    "sources": [
@@ -6542,16 +7054,36 @@
      "sha256": "15c564d32944c9755b83afe54da3cb427a01f2b13728f22defb751298c554482",
      "retrieved_utc": "2026-12-22T22:33:32Z",
      "title": "corporate-announcements?index=equities&symbol=CAIRN&from_date=01-01-2013&to_date"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML34872.pdf",
+     "sha256": "d36c1476215c06048763125a67de8c3739db958e3fe00aa7be352f3db0aba8e8",
+     "retrieved_utc": "2026-12-22T22:52:22Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/VEDLOutcomeOfAllotmentCommitteeMeeting28April2017_28042017140052_171.zip",
+     "sha256": "7e2b134b19657e6f3853a6708f02a8600be69e7a0c44865deab09c75b37a67a3",
+     "retrieved_utc": "2026-12-23T15:11:12Z",
+     "title": "Company allotment / approval filing"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "URLs in chk_B/todo.json"
    ],
    "notes": "Also 4 7.5% redeemable preference shares of Vedanta (face value INR 10) per Cairn share (press release p3). Allotment approved 2017-04-28; listing date not found.",
-   "rules_gap": "Consideration includes preference shares (4 per old share) besides equity; company says it will arrange a cash exit at par for them."
+   "rules_gap": "Consideration includes preference shares (4 per old share) besides equity; company says it will arrange a cash exit at par for them.",
+   "allotment_evidence": {
+    "value": 752500000,
+    "src": 4,
+    "page": 1,
+    "quote": "752,500,000 Equity Shares of Re. 1/- each to the equity shareholders of Cairn"
+   },
+   "round2_notes": "Equity shares of Vedanta. Holders also received 3010000000 redeemable preference shares; their listing is a separate instrument and not dated here."
   },
   "resolutions": {}
  },
@@ -6573,11 +7105,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-CAPF",
    "fields": {
@@ -6648,7 +7178,10 @@
      "quote": "IDFC Bank, Capital First explore merger"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2019-01-16",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from January 16 , 2019"
     },
     "acquirer_face_value": {
      "value": 10,
@@ -6677,15 +7210,36 @@
      "retrieved_utc": "2026-12-23T07:16:07Z",
      "title": "listcontract4_1912201882539_CFL_Intimation_of_Record_Date_Equity_008.pdf",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML39943.pdf",
+     "sha256": "915c1fbd9b33b71ea8ab6e47bfa044027013b4e1ead7f87356f597e00f9bcc02",
+     "retrieved_utc": "2026-12-22T22:52:58Z",
+     "title": "NSE circular NSE/CML/39943 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/listcontract1_07012019081026_IDFCBANK_010.pdf",
+     "sha256": "d967617cd91106abdaa19a5f394c9acaf57fe6dd5dd35ed0ea1c5d3f74c6d57a",
+     "retrieved_utc": "2026-12-23T15:42:52Z",
+     "title": "Company allotment / trading approval filing listcontract1_07012019081026_IDFCBANK_010.pdf"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CAPF. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CAPF. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": "IDFC Bank later renamed IDFC First Bank. announced_date is the first exchange clarification on news."
+   "notes": "IDFC Bank later renamed IDFC First Bank. announced_date is the first exchange clarification on news.",
+   "allotment_evidence": {
+    "value": 1377109057,
+    "src": 4,
+    "page": 1,
+    "quote": "allotment of 137,71,09,057 equity shares of face value of Rs.10 each, fully paid-up, to the eligible equity shareholders of Capital First"
+   },
+   "round2_notes": "Circular names IDFCBANK (renamed IDFCFIRSTB same day): 1377109057 shares under the Scheme of Amalgamation, allotted 05-Jan-2019; count matches the allotment letter. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-CAPF",
@@ -6769,7 +7323,10 @@
      "quote": "139 Equity Shares of Rs. 10 each of IDFC Bank, fully paid-up, for every 10 Equity Shares of Rs. 10 each"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2019-01-16",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from January 16, 2019"
     }
    },
    "sources": [
@@ -6793,15 +7350,35 @@
      "sha256": "37a3de1f3b946baf6be9bb3c507b3a442c5a7f618211b27cdcef22ae31a3a119",
      "retrieved_utc": "2026-12-23T07:31:53Z",
      "title": "corporate-announcements?index=equities&symbol=IDFCFIRSTB&from_date=12-01-2018&to"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML39943.pdf",
+     "sha256": "915c1fbd9b33b71ea8ab6e47bfa044027013b4e1ead7f87356f597e00f9bcc02",
+     "retrieved_utc": "2026-12-22T22:52:58Z",
+     "title": "NSE CML39943, listing of further issues, 15 Jan 2019"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.com/corporate/listcontract1_07012019081026_IDFCBANK_010.pdf",
+     "sha256": "d967617cd91106abdaa19a5f394c9acaf57fe6dd5dd35ed0ea1c5d3f74c6d57a",
+     "retrieved_utc": "2026-12-23T15:42:52Z",
+     "title": "IDFC Bank allotment to Capital First shareholders, 5 Jan 2019"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 1377109057,
+    "src": 5,
+    "page": 1,
+    "quote": "approved the allotment of 137,71,09,057 equity shares of face value of Rs.10 each"
+   },
+   "round2_notes": "Circular count matches."
   },
   "resolutions": {}
  },
@@ -7023,8 +7600,7 @@
   "disputes": [],
   "missing": [
    "acquirer_face_value",
-   "cash_available_date",
-   "shares_available_date"
+   "cash_available_date"
   ],
   "finder": {
    "id": "L2-CASTROL",
@@ -7097,6 +7673,12 @@
     },
     "cash_available_date": {
      "value": null
+    },
+    "shares_available_date": {
+     "value": "2014-03-14",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from March 14, 2014"
     }
    },
    "sources": [
@@ -7120,15 +7702,24 @@
      "retrieved_utc": "2026-12-23T07:16:23Z",
      "title": "CASTROl_24012014_24012014095346.zip",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML26149.pdf",
+     "sha256": "9833093c9d632ab4713947ffef37685d505cff48b304b97523d27df2ce673216",
+     "retrieved_utc": "2026-12-22T22:49:13Z",
+     "title": "NSE CML26149, Recommencement of trading in Castrol India, 12 Mar 2014"
     }
    ],
    "missing": [
     "cash_available_date"
    ],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CASTROL. CASTROLIND announcements."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CASTROL. CASTROLIND announcements.",
+    "NSE CML circulars 2014-01-20 to 2014-04-30 naming Castrol"
    ],
-   "notes": "Face value reduced Rs 10 to Rs 5 with Rs 5 paid per share; share count unchanged. Resumed under new symbol CASTROLIND (EQUITY_L listing date 2014-03-14). Shareholders keep the shares."
+   "notes": "Face value reduced Rs 10 to Rs 5 with Rs 5 paid per share; share count unchanged. Resumed under new symbol CASTROLIND (EQUITY_L listing date 2014-03-14). Shareholders keep the shares.",
+   "round2_notes": "No other acquirer: the holder keeps Castrol India shares. These are the Rs.5 face value shares 'issued pursuant to Scheme of Arrangement involving reduction of share capital', new ISIN INE172A01027, 494561192 securities (circular page 2); series BE at start."
   },
   "checker": {
    "id": "L2-CASTROL",
@@ -7209,7 +7800,10 @@
      "value": null
     },
     "shares_available_date": {
-     "value": null
+     "value": "2014-03-14",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from March 14, 2014"
     }
    },
    "sources": [
@@ -7233,17 +7827,25 @@
      "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
      "retrieved_utc": "2026-12-22T22:47:07Z",
      "title": "EQUITY_L.csv"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML26149.pdf",
+     "sha256": "9833093c9d632ab4713947ffef37685d505cff48b304b97523d27df2ce673216",
+     "retrieved_utc": "2026-12-22T22:49:13Z",
+     "title": "NSE listing circular"
     }
    ],
    "missing": [
-    "cash_available_date",
-    "shares_available_date"
+    "cash_available_date"
    ],
    "searched": [
     "NSE announcements CASTROL and CASTROLIND",
-    "EQUITY_L.csv"
+    "EQUITY_L.csv",
+    "URLs in chk_B/todo.json"
    ],
-   "notes": "Shares continue 1 for 1 with face value reduced from Rs 10 to Rs 5 and Rs 5 cash per share; symbol is now CASTROLIND. Effective date = ROC registration of the court order on 20 Jan 2014 (scanned newspaper notice). resumed_date is the NSE listing date of the current ISIN INE172A01027 in EQUITY_L.csv, not a separate resumption notice. announced_date is the earliest announcement in the queried window that states the reduction."
+   "notes": "Shares continue 1 for 1 with face value reduced from Rs 10 to Rs 5 and Rs 5 cash per share; symbol is now CASTROLIND. Effective date = ROC registration of the court order on 20 Jan 2014 (scanned newspaper notice). resumed_date is the NSE listing date of the current ISIN INE172A01027 in EQUITY_L.csv, not a separate resumption notice. announced_date is the earliest announcement in the queried window that states the reduction.",
+   "round2_notes": "No acquirer. Capital reduction of Castrol itself: replacement shares in the same company, not acquirer shares. CML26149 admits a fresh block numbered 1 to 494561192 with Security Description \"Equity shares of Rs. 5/- each issued pursuant to Scheme of Arrangement involving reduction of share capital\", series BE."
   },
   "resolutions": {
    "acquirer_face_value": {
@@ -7271,8 +7873,7 @@
   "status": "NOT FOUND",
   "disputes": [],
   "missing": [
-   "effective_date",
-   "shares_available_date"
+   "effective_date"
   ],
   "finder": {
    "id": "L2-CMC",
@@ -7341,7 +7942,10 @@
      "quote": "approved the Scheme of Amalgamation of the Company with Tata Consultancy"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2015-10-09",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from October 9, 2015"
     },
     "acquirer_face_value": {
      "value": 1,
@@ -7370,16 +7974,38 @@
      "retrieved_utc": "2026-12-23T07:15:31Z",
      "title": "TCS_CMC_RD_22092015101811.zip",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML30918.pdf",
+     "sha256": "e306486ad25a7cff29565b90d75a9ba7dcc4a750a801cc97e51c9362bead71e6",
+     "retrieved_utc": "2026-12-22T22:52:28Z",
+     "title": "NSE circular NSE/CML/30918 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_8912_TCS_2015_2016_11072016143835.zip",
+     "sha256": "a5d6a5bd9287c18d2a61ab5d1a5fb2d33af46fa745aa1f00a0f2e0becf6895b9",
+     "retrieved_utc": "2026-12-23T15:43:09Z",
+     "title": "Company allotment / trading approval filing AR_8912_TCS_2015_2016_11072016143835.zip"
     }
    ],
    "missing": [
-    "effective_date",
-    "shares_available_date"
+    "effective_date"
    ],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CMC. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CMC. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": "Legal effective date not stated in the documents read (TCS record-date letter gives the High Court sanction only)."
+   "notes": "Legal effective date not stated in the documents read (TCS record-date letter gives the High Court sanction only).",
+   "allotment_evidence": {
+    "value": 11699962,
+    "src": 4,
+    "page": 43,
+    "quote": "11,699,962 equity shares of the Company were issued to the shareholders (other than the Company) of the erstwhile CMC Limited"
+   },
+   "round2_notes": "Circular annexure: TCS 11,699,962 shares under scheme of amalgamation, allotted 05-Oct-2015; count matches the TCS annual report 2015-16 (PDF page 43), which dates the issue 5-Oct-2015. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-CMC",
@@ -7460,7 +8086,10 @@
      "value": null
     },
     "shares_available_date": {
-     "value": null
+     "value": "2015-10-09",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from October 9, 2015"
     }
    },
    "sources": [
@@ -7477,16 +8106,37 @@
      "sha256": "4d98cbc6298b97f250c6d10950d699b77a99801f069ce615dc890813abee87b5",
      "retrieved_utc": "2026-12-22T22:34:00Z",
      "title": "corporate-announcements?index=equities&symbol=CMC&from_date=01-01-2013&to_date=2"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML30918.pdf",
+     "sha256": "e306486ad25a7cff29565b90d75a9ba7dcc4a750a801cc97e51c9362bead71e6",
+     "retrieved_utc": "2026-12-22T22:52:28Z",
+     "title": "NSE CML30918, listing of further issues, 8 Oct 2015"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_8912_TCS_2015_2016_11072016143835.zip",
+     "sha256": "a5d6a5bd9287c18d2a61ab5d1a5fb2d33af46fa745aa1f00a0f2e0becf6895b9",
+     "retrieved_utc": "2026-12-23T15:43:09Z",
+     "title": "TCS annual report 2015-16 (zip: AR_2015_2016.pdf)"
     }
    ],
    "missing": [
-    "effective_date",
-    "shares_available_date"
+    "effective_date"
    ],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 11699962,
+    "src": 4,
+    "page": 43,
+    "quote": "1,16,99,962 equity shares of the Company were issued to the shareholders (other than the Company) of the erstwhile CMC Limited"
+   },
+   "round2_notes": "Circular: 11,699,962 securities pursuant to amalgamation, allotted 05-Oct-2015; matches. Page is the PDF page."
   },
   "resolutions": {}
  },
@@ -7818,11 +8468,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-CORPBANK",
    "fields": {
@@ -7893,7 +8541,10 @@
      "quote": "In-principle approval of Alternative Mechanism"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2020-04-16",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 16, 2020"
     },
     "acquirer_face_value": {
      "value": 10,
@@ -7922,15 +8573,36 @@
      "retrieved_utc": "2026-12-23T07:15:52Z",
      "title": "CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML44134.pdf",
+     "sha256": "51e30801ff4d640da645212cf6787188b9da9ce5712857e173c84e783637224e",
+     "retrieved_utc": "2026-12-22T22:54:24Z",
+     "title": "NSE CML44134, Listing of further issue of Union Bank of India, 15 Apr 2020"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/UNIONBANK_01042020231513_20200401_Allotment_of_Equity_Shares.pdf",
+     "sha256": "f9bb6ab2a17e90567b988edc2dae5def3de557c55bb66ab09d254311b53c9861",
+     "retrieved_utc": "2026-12-23T15:11:01Z",
+     "title": "Union Bank of India allotment intimation, 1 Apr 2020"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CORPBANK. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CORPBANK. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE corporate announcements UNIONBANK after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 1978060051,
+    "src": 4,
+    "page": 1,
+    "quote": "Corporation Bank 1,97,80,60,051"
+   },
+   "round2_notes": "One circular covers the scheme shares of both transferor banks. It lists 2978835104 securities (allotted 01-Apr-2020). The filing's total for both banks is 2984025503; the other 5190399 are in NSE CML44830 (downloads 3db6e3fa418ed535.pdf), 'allotted pursuant to the Scheme of Arrangement which was kept under abeyance', with effect from July 01, 2020. That later abeyance tranche is not the one for ordinary holders. Allotment evidence value is the Corporation Bank portion."
   },
   "checker": {
    "id": "L2-CORPBANK",
@@ -8014,7 +8686,10 @@
      "quote": "face value of Rs.2 each fully paid up held in the Corporation Bank"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2020-04-16",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 16, 2020"
     }
    },
    "sources": [
@@ -8038,15 +8713,35 @@
      "sha256": "4fcef3681762aa953d9d0e411e24b99a2e394970db96763b5d625f1fc510d1cb",
      "retrieved_utc": "2026-12-23T07:31:22Z",
      "title": "corporate-announcements?index=equities&symbol=CORPBANK&from_date=30-08-2019&to_d"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML44134.pdf",
+     "sha256": "51e30801ff4d640da645212cf6787188b9da9ce5712857e173c84e783637224e",
+     "retrieved_utc": "2026-12-22T22:54:24Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/UNIONBANK_01042020231513_20200401_Allotment_of_Equity_Shares.pdf",
+     "sha256": "f9bb6ab2a17e90567b988edc2dae5def3de557c55bb66ab09d254311b53c9861",
+     "retrieved_utc": "2026-12-23T15:11:01Z",
+     "title": "Company allotment / approval filing"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "URLs in chk_B/todo.json"
    ],
-   "notes": "announced_date is the first exchange filing (31-08-2019) after the government merger announcement. Allotment 2020-04-01; listing date of new shares not found."
+   "notes": "announced_date is the first exchange filing (31-08-2019) after the government merger announcement. Allotment 2020-04-01; listing date of new shares not found.",
+   "allotment_evidence": {
+    "value": 1978060051,
+    "src": 5,
+    "page": 1,
+    "quote": "Andhra Bank 1,00,59,65,452 Corporation Bank 1,97,80,60,051 Total 2,98,40,25,503"
+   },
+   "round2_notes": "Circular lists 2978835104 UNIONBANK shares allotted 01-Apr-2020 under the Scheme; 2984025503 were allotted to both transferor banks (difference 5190399 not traced)."
   },
   "resolutions": {}
  },
@@ -8497,11 +9192,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-DENABANK",
    "fields": {
@@ -8572,7 +9265,10 @@
      "quote": "In-principle approval of Alternative Mechanism"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2019-04-08",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 08, 2019"
     },
     "acquirer_face_value": {
      "value": 2,
@@ -8608,15 +9304,36 @@
      "retrieved_utc": "2026-12-23T07:16:00Z",
      "title": "listcontract1_21022019134708_BANKOFBARODA_02_085.zip",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML40685.pdf",
+     "sha256": "4c02841d79d22e8db21420c5d33f8ae04ce84aa9c16ec520a9ae57fd44bac9d4",
+     "retrieved_utc": "2026-12-22T22:53:02Z",
+     "title": "NSE circular NSE/CML/40685 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.com/corporate/BANKBARODA_01042019095708_Allotment_036.pdf",
+     "sha256": "1382909eed138610096374f5c84b1daaba7a5fbf3162ab5eba5297acc1be0c4a",
+     "retrieved_utc": "2026-12-23T14:53:32Z",
+     "title": "Company allotment / trading approval filing BANKBARODA_01042019095708_Allotment_036.pdf"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. DENABANK. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. DENABANK. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 772651938,
+    "src": 5,
+    "page": 1,
+    "quote": "Vijaya Bank 52,42,00,772 Dena Bank 24,84,51,166 Total 77,26,51,938"
+   },
+   "round2_notes": "Circular lists 772651938 BoB shares under the Scheme of Amalgamation = Vijaya + Dena; Dena holders portion 248451166. Some distinctive ranges carry lock-in. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-DENABANK",
@@ -8700,7 +9417,10 @@
      "quote": "110 equity shares of Rs. 2/- each of Bank of Baroda for every 1000 equity shares of Rs.10/- each of Dena Bank"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2019-04-08",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 08, 2019"
     }
    },
    "sources": [
@@ -8724,15 +9444,35 @@
      "sha256": "26b5c45303d1a4200ea3244a37cada8a355f0ce22388ecff061d46b9a1796712",
      "retrieved_utc": "2026-12-22T22:44:54Z",
      "title": "listcontract1_21022019134708_BANKOFBARODA_02_085.zip"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML40685.pdf",
+     "sha256": "4c02841d79d22e8db21420c5d33f8ae04ce84aa9c16ec520a9ae57fd44bac9d4",
+     "retrieved_utc": "2026-12-22T22:53:02Z",
+     "title": "NSE CML40685, listing of further issues, 5 Apr 2019"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.com/corporate/BANKBARODA_01042019095708_Allotment_036.pdf",
+     "sha256": "1382909eed138610096374f5c84b1daaba7a5fbf3162ab5eba5297acc1be0c4a",
+     "retrieved_utc": "2026-12-23T14:53:32Z",
+     "title": "Bank of Baroda allotment, 1 Apr 2019"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": "Announced date is the exchange-ratio announcement; government Alternative Mechanism approval was notified earlier (2018). Suspension precedes the effective date. Allotment announced 2019-04-01; listing date not found."
+   "notes": "Announced date is the exchange-ratio announcement; government Alternative Mechanism approval was notified earlier (2018). Suspension precedes the effective date. Allotment announced 2019-04-01; listing date not found.",
+   "allotment_evidence": {
+    "value": 248451166,
+    "src": 5,
+    "page": 1,
+    "quote": "Dena Bank 24,84,51,166"
+   },
+   "round2_notes": "Circular 772651938 covers Vijaya and Dena and matches the filing total."
   },
   "resolutions": {}
  },
@@ -9142,11 +9882,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-EQUITAS",
    "fields": {
@@ -9217,7 +9955,10 @@
      "quote": "Scheme of Amalgamation between Equitas Holdings Limited"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2023-03-10",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from March 10, 2023"
     },
     "acquirer_face_value": {
      "value": 10,
@@ -9247,15 +9988,36 @@
      "retrieved_utc": "2026-12-23T07:19:42Z",
      "title": "EQUITASBNK_02022023120638_ESFBLEffectivedateintimation.pdf",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML55921.pdf",
+     "sha256": "3213d1c124460a74a6ae983c8718b7283e0a46408d2e64e9c21484d1b883c130",
+     "retrieved_utc": "2026-12-22T23:03:55Z",
+     "title": "NSE CML55921, Listing of further issues, 9 Mar 2023"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/EQUITASBNK_08022023203031_StockExchangeAllotmentLetter.pdf",
+     "sha256": "90b2b8bfd1fdcaa7df2b090e4f777517fb5cf1e43d5908f9eb19079fd4cc96b7",
+     "retrieved_utc": "2026-12-23T07:18:47Z",
+     "title": "Equitas SFB allotment intimation, 8 Feb 2023"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. EQUITAS. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. EQUITAS. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE corporate announcements EQUITASBNK after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
-   "notes": "Allotment approved 2023-02-08. Credit/listing date of the new shares not located; may fall after 2023-02-02 suspension."
+   "notes": "Allotment approved 2023-02-08. Credit/listing date of the new shares not located; may fall after 2023-02-02 suspension.",
+   "allotment_evidence": {
+    "value": 789535166,
+    "src": 5,
+    "page": 1,
+    "quote": "Approved the allotment of 78,95,35,166 (Seventy eight crores ninety five lakhs thirty five thousand one hundred and sixty six) fully paid equity shares"
+   },
+   "round2_notes": "Corroborated by the Bank's 10 Mar 2023 filing (downloads d0b0837ef45387d7.pdf): 'the trading of the aforementioned shares would be effective from March 10,2023'."
   },
   "checker": {
    "id": "L2-EQUITAS",
@@ -9330,7 +10092,10 @@
      "value": null
     },
     "shares_available_date": {
-     "value": null
+     "value": "2023-03-10",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from March 10, 2023"
     }
    },
    "sources": [
@@ -9354,16 +10119,37 @@
      "sha256": "8d73a0a0a0d4985207739ac26e7742c7dc4f4a29806d5a269a0584eff9dae3a8",
      "retrieved_utc": "2026-12-22T23:00:07Z",
      "title": "EQUITASBNK_02022023120638_ESFBLEffectivedateintimation.pdf"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML55921.pdf",
+     "sha256": "3213d1c124460a74a6ae983c8718b7283e0a46408d2e64e9c21484d1b883c130",
+     "retrieved_utc": "2026-12-22T23:03:55Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/EQUITASBNK_08022023203031_StockExchangeAllotmentLetter.pdf",
+     "sha256": "90b2b8bfd1fdcaa7df2b090e4f777517fb5cf1e43d5908f9eb19079fd4cc96b7",
+     "retrieved_utc": "2026-12-23T07:18:47Z",
+     "title": "Company allotment / approval filing"
     }
    ],
    "missing": [
-    "announced_date",
-    "shares_available_date"
+    "announced_date"
    ],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "URLs in chk_B/todo.json"
    ],
-   "notes": "Allotment 2023-02-08; extinguishment and allotment intimation 2023-03-10. Listing/credit date not found. announced_date of the first board approval not found."
+   "notes": "Allotment 2023-02-08; extinguishment and allotment intimation 2023-03-10. Listing/credit date not found. announced_date of the first board approval not found.",
+   "allotment_evidence": {
+    "value": 789535166,
+    "src": 5,
+    "page": 1,
+    "quote": "allotment of 78,95,35,166 (Seventy eight crores ninety five lakhs thirty five thousand one hundred and sixty six) fully paid equity shares"
+   },
+   "round2_notes": "Count matches circular annexure (EQUITASBNK, allotted 08-Feb-2023)."
   },
   "resolutions": {}
  },
@@ -10336,11 +11122,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-GEOMETRIC",
    "fields": {
@@ -10411,7 +11195,10 @@
      "quote": "Outcome of Board Meeting of the Company held on April 01, 2016"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2017-04-12",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 12, 2017"
     },
     "acquirer_face_value": {
      "value": 2,
@@ -10447,16 +11234,37 @@
      "retrieved_utc": "2026-12-23T07:19:16Z",
      "title": "UpdateSchemeOfArrangement_02032017170826_719.zip",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML34614.pdf",
+     "sha256": "8cb39455816d77b8136b463c07a77cd847470409bb482a2f8d342852139c9c40",
+     "retrieved_utc": "2026-12-22T22:52:40Z",
+     "title": "NSE circular NSE/CML/34614 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/AllotmentofShares_20032017190321_270.zip",
+     "sha256": "02626c6c1c3bd527bf849488fa58d2600771963c89b9b6a5353805cc961ea1f9",
+     "retrieved_utc": "2026-12-23T07:19:18Z",
+     "title": "Company allotment / trading approval filing AllotmentofShares_20032017190321_270.zip"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GEOMETRIC. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GEOMETRIC. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
    "notes": "Composite scheme: demerger of the business into HCL plus amalgamation; public holders also get 1 redeemable preference share of Rs 68 in 3DPLM (unlisted) per share (RBI approval) or else 24 unlisted 3DPLM equity per 1,793 shares. Allotted per HCL 2017-03-20.",
-   "rules_gap": "Consideration includes an unlisted 3DPLM instrument compulsorily purchased by Dassault besides HCL shares."
+   "rules_gap": "Consideration includes an unlisted 3DPLM instrument compulsorily purchased by Dassault besides HCL shares.",
+   "allotment_evidence": {
+    "value": 15563430,
+    "src": 5,
+    "page": 1,
+    "quote": "allotted 1,55,63,430 equity shares of face value Rs.2/ - each, fully paid-up to the equity shareholders of the Geometric"
+   },
+   "round2_notes": "Circular annexure: HCLTECH 15563430 shares under Scheme of Arrangement, allotted 20-Mar-2017. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-GEOMETRIC",
@@ -10540,7 +11348,10 @@
      "quote": "in the ratio of 10 (ten) equity shares of the Company of Rs. 2 (Rupees Two only) each, fully paid up for every 43 (forty-three) Equity share"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2017-04-12",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 12, 2017"
     }
    },
    "sources": [
@@ -10557,15 +11368,35 @@
      "sha256": "bae033e21fab7166c484b3cde4358201031279adf09cd422fd2f6022c53c00ea",
      "retrieved_utc": "2026-12-22T22:35:18Z",
      "title": "corporate-announcements?index=equities&symbol=GEOMETRIC&from_date=01-01-2013&to_"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML34614.pdf",
+     "sha256": "8cb39455816d77b8136b463c07a77cd847470409bb482a2f8d342852139c9c40",
+     "retrieved_utc": "2026-12-22T22:52:40Z",
+     "title": "NSE CML34614, listing of further issues, 11 Apr 2017"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/AllotmentofShares_20032017190321_270.zip",
+     "sha256": "02626c6c1c3bd527bf849488fa58d2600771963c89b9b6a5353805cc961ea1f9",
+     "retrieved_utc": "2026-12-23T07:19:18Z",
+     "title": "HCL Technologies allotment, 20 Mar 2017 (zip)"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": "Composite scheme: business demerged to HCLTECH and the rest amalgamated; consideration is HCLTECH shares. Allotment 2017-03-20; listing date of new shares not found."
+   "notes": "Composite scheme: business demerged to HCLTECH and the rest amalgamated; consideration is HCLTECH shares. Allotment 2017-03-20; listing date of new shares not found.",
+   "allotment_evidence": {
+    "value": 15563430,
+    "src": 4,
+    "page": 1,
+    "quote": "allotted 1,55,63,430 equity shares of face value Rs.2/ - each, fully paid-up to the equity shareholders of the Geometric"
+   },
+   "round2_notes": "Circular count matches."
   },
   "resolutions": {}
  },
@@ -10754,11 +11585,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "RESOLVED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-GRUH",
    "fields": {
@@ -10829,7 +11658,10 @@
      "quote": "Bandhan bank in talks with HDFC for control of Gruh Finance"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2019-10-30",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from October 30, 2019"
     },
     "old_face_value": {
      "value": 2,
@@ -10852,15 +11684,36 @@
      "retrieved_utc": "2026-12-23T07:16:09Z",
      "title": "listcontract3_04102019132710_Gruh_RD_052.pdf",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML42525.pdf",
+     "sha256": "c26af30d14a0bef3b2773a439f1a84c0a67d8f323eaa004c5b9b5508729fcd59",
+     "retrieved_utc": "2026-12-22T22:53:45Z",
+     "title": "NSE CML42525, Listing of further issues, 29 Oct 2019"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/BANDHANBNK_21102019203802_Allotmentofshares_21102019_163.pdf",
+     "sha256": "fd4d65ee1b34989082cdfb370173149b9e7a85e1bcad58d1cb0b84beaa062630",
+     "retrieved_utc": "2026-12-23T15:11:49Z",
+     "title": "Bandhan Bank allotment to GRUH shareholders, 21 Oct 2019"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GRUH. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GRUH. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE corporate announcements BANDHANBNK after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
-   "notes": "announced_date is the first exchange clarification on news."
+   "notes": "announced_date is the first exchange clarification on news.",
+   "allotment_evidence": {
+    "value": 416948659,
+    "src": 4,
+    "page": 1,
+    "quote": "approved the allotment of 41,69,48,659 equity shares of Rs.10 each of the Bank"
+   },
+   "round2_notes": "Circular annexure: 416948659 securities, Scheme of Arrangement, allotted 21-Oct-2019."
   },
   "checker": {
    "id": "L2-GRUH",
@@ -10938,7 +11791,10 @@
      "quote": "568 (five hundred and sixty eight) equity shares of Rs . 1 O each of Bandhan , credited as fully paid-up, for every 1,000 (one thousand) equity"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2019-10-30",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from October 30, 2019"
     }
    },
    "sources": [
@@ -10955,15 +11811,35 @@
      "sha256": "3377665b35536b5366b0ca3e6863cf7a469563fc603ef18f646f3353d99ad395",
      "retrieved_utc": "2026-12-22T22:35:26Z",
      "title": "corporate-announcements?index=equities&symbol=GRUH&from_date=01-01-2013&to_date="
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML42525.pdf",
+     "sha256": "c26af30d14a0bef3b2773a439f1a84c0a67d8f323eaa004c5b9b5508729fcd59",
+     "retrieved_utc": "2026-12-22T22:53:45Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/BANDHANBNK_21102019203802_Allotmentofshares_21102019_163.pdf",
+     "sha256": "fd4d65ee1b34989082cdfb370173149b9e7a85e1bcad58d1cb0b84beaa062630",
+     "retrieved_utc": "2026-12-23T15:11:49Z",
+     "title": "Company allotment / approval filing"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "URLs in chk_B/todo.json"
    ],
-   "notes": "Allotment announced 2019-10-21; listing date of new shares not found."
+   "notes": "Allotment announced 2019-10-21; listing date of new shares not found.",
+   "allotment_evidence": {
+    "value": 416948659,
+    "src": 4,
+    "page": 1,
+    "quote": "approved the allotment of41,69,48,659 equity shares ofRs.10each of the Bank"
+   },
+   "round2_notes": "Count matches circular annexure (BANDHANBNK, allotted 21-Oct-2019)."
   },
   "resolutions": {
    "old_face_value": {
@@ -10994,11 +11870,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "RESOLVED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-GSKCONS",
    "fields": {
@@ -11069,7 +11943,10 @@
      "quote": "GlaxoSmithKline Consumer Healthcare Limi"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2020-04-29",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 29, 2020"
     },
     "acquirer_face_value": {
      "value": 1,
@@ -11098,15 +11975,36 @@
      "retrieved_utc": "2026-12-23T07:18:37Z",
      "title": "GSKCONS_01042020122800_GSKRECORDDATE.pdf",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML44248.pdf",
+     "sha256": "c411dfac7608ea8ab85efad76bd0502b0c95cf8e4c0c911bbe0cd7079696a419",
+     "retrieved_utc": "2026-12-22T22:54:33Z",
+     "title": "NSE circular NSE/CML/44248 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/HINDUNILVR_21042020175547_IntimationofAllotmentofSharespursuanttoSchemeofAmalgamation.pdf",
+     "sha256": "d59f26dcbb5b14e67847acad6cfedbd851388301c1528faa31421881f3236a2f",
+     "retrieved_utc": "2026-12-23T14:53:48Z",
+     "title": "Company allotment / trading approval filing HINDUNILVR_21042020175547_IntimationofAllotmentofSharespursuanttoSchemeofAmalgamation.pdf"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GSKCONS. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GSKCONS. Merger record-date and allotment announcements. No listing/credit date for the new shares found.",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 184623812,
+    "src": 4,
+    "page": 1,
+    "quote": "has allotted 18,46,23,812 Equity Shares of Re. 1/ - each to the shareholders who were holding shares of the GlaxoSmithKline Cons umer HealthCare Limited"
+   },
+   "round2_notes": "Circular lists 182892326 of the 184623812 allotted (main tranche, allotted 21-Apr-2020). The remaining 1731486 were not found in a listing circular among those searched. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-GSKCONS",
@@ -11190,7 +12088,10 @@
      "quote": "approved and fixed the Record Date as April 17, 2020"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2020-04-29",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 29, 2020"
     }
    },
    "sources": [
@@ -11207,15 +12108,35 @@
      "sha256": "4a2631f814353eb2b002f178ed26269368407a68946fdf2054f4c09ad77226af",
      "retrieved_utc": "2026-12-22T22:35:31Z",
      "title": "corporate-announcements?index=equities&symbol=GSKCONS&from_date=01-01-2013&to_da"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML44248.pdf",
+     "sha256": "c411dfac7608ea8ab85efad76bd0502b0c95cf8e4c0c911bbe0cd7079696a419",
+     "retrieved_utc": "2026-12-22T22:54:33Z",
+     "title": "NSE CML44248, listing of further issues, 28 Apr 2020"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/HINDUNILVR_21042020175547_IntimationofAllotmentofSharespursuanttoSchemeofAmalgamation.pdf",
+     "sha256": "d59f26dcbb5b14e67847acad6cfedbd851388301c1528faa31421881f3236a2f",
+     "retrieved_utc": "2026-12-23T14:53:48Z",
+     "title": "Hindustan Unilever allotment, 21 Apr 2020"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates"
+    "NSE announcements of the company and of the acquirer for effective, record, allotment and listing dates",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": "Ratio 4.39 per 1, recorded as 439 per 100. Allotment announced 2020-04-21; listing date not found."
+   "notes": "Ratio 4.39 per 1, recorded as 439 per 100. Allotment announced 2020-04-21; listing date not found.",
+   "allotment_evidence": {
+    "value": 184623812,
+    "src": 4,
+    "page": 1,
+    "quote": "has allotted 18,46,23,812 Equity Shares of Re. 1/ - each to the shareholders"
+   },
+   "round2_notes": "Circular lists 182892326. Its distinctive ranges span 2217963164 to 2402586975 = 184623812 numbers, so the 1731486 difference is the gaps inside the span."
   },
   "resolutions": {
    "swap_new_shares": {
@@ -12257,11 +13178,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "RESOLVED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-INGVYSYABK",
    "fields": {
@@ -12344,7 +13263,10 @@
      "quote": "suspended w.e.f. April 16, 2015"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2015-04-27",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 27, 2015"
     }
    },
    "sources": [
@@ -12361,15 +13283,36 @@
      "retrieved_utc": "2026-12-22T22:31:53Z",
      "title": "corporate-announcements?index=equities&symbol=KOTAKBANK&from_date=01-01-2012&to_date=31-12-2024",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML29527.pdf",
+     "sha256": "e6300cfa202ed57ce2dccb1d7751dd7677b089c20399759de8fb0b1766ea1dfc",
+     "retrieved_utc": "2026-12-23T14:59:24Z",
+     "title": "NSE CML29527, Listing of further issue of Kotak Mahindra Bank, 24 Apr 2015"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/KOTAK_04212015125501_1.zip",
+     "sha256": "42033e233b75a3d5978bf402cfa6250d07e2a57c9c30690ec6e3ce5e2ede55dd",
+     "retrieved_utc": "2026-12-23T15:12:00Z",
+     "title": "Kotak allotment to ING Vysya shareholders, 21 Apr 2015 (zip; scanned pdf inside)"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2012-2024) for INGVYSYABK, KOTAKBANK (allotment on 2015-04-21 found; no trading-approval announcement)"
+    "NSE corporate-announcements API (2012-2024) for INGVYSYABK, KOTAKBANK (allotment on 2015-04-21 found; no trading-approval announcement)",
+    "NSE corporate announcements KOTAKBANK after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
-   "notes": "Kotak allotted the shares on 2015-04-21 (allotment, not credit/listing)."
+   "notes": "Kotak allotted the shares on 2015-04-21 (allotment, not credit/listing).",
+   "allotment_evidence": {
+    "value": 139205159,
+    "src": 4,
+    "page": 1,
+    "quote": "allotted, pursuant to the scheme of amalgamation, 139,205,159 equity shares of Rs. 5 each of KMBL to the shareholders of ING Vysya Bank Limited"
+   },
+   "round2_notes": "Circular annexure: 139,205,159 securities, Scheme of Amalgamation, allotted 21-Apr-2015; part under lock-in."
   },
   "checker": {
    "id": "L2-INGVYSYABK",
@@ -12453,7 +13396,10 @@
      "quote": "shall be suspended w.e.f. April 16, 2015 (i.e. closing hours of trading on April 15, 2015)"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2015-04-27",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 27, 2015"
     }
    },
    "sources": [
@@ -12470,15 +13416,35 @@
      "sha256": "ec220ee2664bbcf4aef359f52fb2d97cbb4094a8a5bb4487d136261026d19be8",
      "retrieved_utc": "2026-12-22T22:32:43Z",
      "title": "ing_amal_11202014175501_1.zip"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML29527.pdf",
+     "sha256": "e6300cfa202ed57ce2dccb1d7751dd7677b089c20399759de8fb0b1766ea1dfc",
+     "retrieved_utc": "2026-12-23T14:59:24Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/KOTAK_04212015125501_1.zip",
+     "sha256": "42033e233b75a3d5978bf402cfa6250d07e2a57c9c30690ec6e3ce5e2ede55dd",
+     "retrieved_utc": "2026-12-23T15:12:00Z",
+     "title": "Company allotment / approval filing"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements INGVYSYABK and KOTAKBANK 2012-2026: no allotment/listing date of the new Kotak shares"
+    "NSE announcements INGVYSYABK and KOTAKBANK 2012-2026: no allotment/listing date of the new Kotak shares",
+    "URLs in chk_B/todo.json"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 139205159,
+    "src": 4,
+    "page": 1,
+    "quote": "allotted, pursuant to the scheme of amalgamation, 139,205,159 equity shares of Rs. 5 each of KMBL to the shareholders of ING Vysya Bank Limited"
+   },
+   "round2_notes": "Count matches circular annexure (KOTAKBANK, allotted 21-Apr-2015); some shares under lock-in."
   },
   "resolutions": {
    "acquirer": {
@@ -12505,11 +13471,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-INOXLEISUR",
    "fields": {
@@ -12592,7 +13556,10 @@
      "quote": "suspended w.e.f. February 17, 2023"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2023-03-13",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from March 13, 2023"
     }
    },
    "sources": [
@@ -12616,15 +13583,36 @@
      "retrieved_utc": "2026-12-22T22:33:37Z",
      "title": "INOXLEISUR_27032022150059_Regn_30_ILL_27032022.pdf",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML55933.pdf",
+     "sha256": "3dec1a167ac566fbbba7c8b0c828d5f1dc6e20e2c2ab772971f31e9767fdd39e",
+     "retrieved_utc": "2026-12-23T15:05:08Z",
+     "title": "NSE circular NSE/CML/55933 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.com/corporate/PVR_23022023152037_PVRReg30IntimationletterShareallotment.pdf",
+     "sha256": "67690294c203d57ad62da93f2903f81075b8ad21142d8471401b45266d462e5c",
+     "retrieved_utc": "2026-12-23T14:53:55Z",
+     "title": "Company allotment / trading approval filing PVR_23022023152037_PVRReg30IntimationletterShareallotment.pdf"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2012-2024) for INOXLEISUR and PVRINOX (PVR allotment intimation 2023-02-23; no trading-approval announcement)"
+    "NSE corporate-announcements API (2012-2024) for INOXLEISUR and PVRINOX (PVR allotment intimation 2023-02-23; no trading-approval announcement)",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": "Acquirer PVR Limited was renamed PVR INOX Limited (announcement 2023-04-20); NSE symbol at the time PVR, now PVRINOX."
+   "notes": "Acquirer PVR Limited was renamed PVR INOX Limited (announcement 2023-04-20); NSE symbol at the time PVR, now PVRINOX.",
+   "allotment_evidence": {
+    "value": 36701729,
+    "src": 5,
+    "page": 1,
+    "quote": "approved the allotment of 3,67,01,729 equity shares of the face value of Rs. 10/- each (fully paid-up) of the Company"
+   },
+   "round2_notes": "Circular annexure: PVR 36701729 shares under Scheme of Arrangement, allotted 22-Feb-2023. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-INOXLEISUR",
@@ -12708,7 +13696,10 @@
      "quote": "earlier communications dated 27th March, 2022"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2023-03-13",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from March 13, 2023"
     }
    },
    "sources": [
@@ -12732,16 +13723,36 @@
      "sha256": "a0f7d0ae4aa5300f7298b4bfed469f8beb867484bfc64fe8c0a4d14891a1f50f",
      "retrieved_utc": "2026-12-22T22:32:49Z",
      "title": "INOXLEISUR_07022023131742_Intimation_se.pdf"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML55933.pdf",
+     "sha256": "3dec1a167ac566fbbba7c8b0c828d5f1dc6e20e2c2ab772971f31e9767fdd39e",
+     "retrieved_utc": "2026-12-23T15:05:08Z",
+     "title": "NSE CML55933, listing of further issues, 10 Mar 2023"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.com/corporate/PVR_23022023152037_PVRReg30IntimationletterShareallotment.pdf",
+     "sha256": "67690294c203d57ad62da93f2903f81075b8ad21142d8471401b45266d462e5c",
+     "retrieved_utc": "2026-12-23T14:53:55Z",
+     "title": "PVR allotment, 23 Feb 2023"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE announcements INOXLEISUR",
-    "PVR/PVRINOX announcements for listing date of new shares"
+    "PVR/PVRINOX announcements for listing date of new shares",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 36701729,
+    "src": 5,
+    "page": 1,
+    "quote": "approved the allotment of 3,67,01,729 equity shares of the face value of Rs. 10/- each"
+   },
+   "round2_notes": "Circular count matches."
   },
   "resolutions": {}
  },
@@ -13136,8 +14147,7 @@
   "status": "NOT FOUND",
   "disputes": [],
   "missing": [
-   "acquirer_face_value",
-   "shares_available_date"
+   "acquirer_face_value"
   ],
   "finder": {
    "id": "L2-JSLHISAR",
@@ -13209,7 +14219,10 @@
      "quote": "suspended w.e.f. March 09, 2023"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2023-04-11",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 11, 2023"
     },
     "old_face_value": {
      "value": null
@@ -13239,17 +14252,39 @@
      "retrieved_utc": "2026-12-22T22:33:06Z",
      "title": "JSLHISAR_23022023191319_JSHLoutcome.pdf",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML56316.pdf",
+     "sha256": "79e476003033d4a0a24af0e203472af9e0402c25d8edf6f5872cbb5ca68444da",
+     "retrieved_utc": "2026-12-23T15:19:48Z",
+     "title": "NSE CML56316, Listing of further issues, 10 Apr 2023"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/JSL_16032023192233_JSLINT.pdf",
+     "sha256": "2769da7a16b390b0a37fa9842bfcd11a064f1c1b78f322fe3d556ab413990500",
+     "retrieved_utc": "2026-12-22T22:33:19Z",
+     "title": "Jindal Stainless allotment intimation, 16 Mar 2023"
     }
    ],
    "missing": [
-    "shares_available_date",
     "old_face_value",
     "acquirer_face_value"
    ],
    "searched": [
-    "NSE corporate-announcements API (2012-2024) for JSLHISAR and JSL (no trading-approval/listing announcement for the new JSL shares)"
+    "NSE corporate-announcements API (2012-2024) for JSLHISAR and JSL (no trading-approval/listing announcement for the new JSL shares)",
+    "NSE corporate announcements JSL after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
-   "notes": "JSL allotted the merger shares on 2023-03-16 (allotment, not credit/listing)."
+   "notes": "JSL allotted the merger shares on 2023-03-16 (allotment, not credit/listing).",
+   "allotment_evidence": {
+    "value": 466223429,
+    "src": 5,
+    "page": 1,
+    "quote": "allotted 46,62,23,429 equity shares of INR 2/- each fully paid-up in accordance with Clause 15 and 34 of the Scheme"
+   },
+   "round2_notes": "Date is after 31 March 2023. Allotment covers JSHL and JSLLL shareholders together; one circular."
   },
   "checker": {
    "id": "L2-JSLHISAR",
@@ -13333,7 +14368,10 @@
      "quote": "shall be suspended w.e.f. March 09, 2023 (i.e., closing hours of trading on March 08, 2023)"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2023-04-11",
+     "src": 7,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 11, 2023"
     }
    },
    "sources": [
@@ -13378,15 +14416,35 @@
      "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
      "retrieved_utc": "2026-12-22T22:47:07Z",
      "title": "EQUITY_L.csv"
+    },
+    {
+     "n": 7,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML56316.pdf",
+     "sha256": "79e476003033d4a0a24af0e203472af9e0402c25d8edf6f5872cbb5ca68444da",
+     "retrieved_utc": "2026-12-23T15:19:48Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 8,
+     "url": "https://nsearchives.nseindia.in/corporate/JSL_16032023192233_JSLINT.pdf",
+     "sha256": "2769da7a16b390b0a37fa9842bfcd11a064f1c1b78f322fe3d556ab413990500",
+     "retrieved_utc": "2026-12-22T22:33:19Z",
+     "title": "Company allotment / approval filing"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements JSLHISAR and JSL: allotment 16-Mar-2023 found, listing/trading date of the new shares not found"
+    "NSE announcements JSLHISAR and JSL: allotment 16-Mar-2023 found, listing/trading date of the new shares not found",
+    "URLs in chk_B/todo.json"
    ],
-   "notes": "Allotment (16-Mar-2023) is not the trading date. acquirer_face_value is JSL's face value in current EQUITY_L.csv."
+   "notes": "Allotment (16-Mar-2023) is not the trading date. acquirer_face_value is JSL's face value in current EQUITY_L.csv.",
+   "allotment_evidence": {
+    "value": 466223429,
+    "src": 8,
+    "page": 1,
+    "quote": "allotted 46,62,23,429 equity shares of INR 2/-each fully paid-up"
+   },
+   "round2_notes": "Count matches circular annexure (JSL). The tranche covers holders of both JSHL and JSL Lifestyle. The date is after 31 March 2023: not resolved within the window."
   },
   "resolutions": {
    "old_face_value": {
@@ -13415,11 +14473,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-JSWISPAT",
    "fields": {
@@ -13496,7 +14552,10 @@
      "quote": "fixed June 12, 2013 as the record date"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2013-07-02",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from July 2, 2013"
     },
     "trading_resumed": {
      "value": "no",
@@ -13526,15 +14585,36 @@
      "retrieved_utc": "2026-12-22T22:51:41Z",
      "title": "corporate-announcements?index=equities&symbol=JSWSTEEL&from_date=01-01-2012&to_date=31-12-2024",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML23790.pdf",
+     "sha256": "14ffd22085155d02b3ff8bdb86780177406a01fce7538129ab1e568689008c0d",
+     "retrieved_utc": "2026-12-23T14:52:34Z",
+     "title": "NSE circular NSE/CML/23790 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/JSWSteel_allot_18062013_06182013133201_1.zip",
+     "sha256": "2ab8498a4c8c23e7ea0784462134b9230c26fcd466c727e8c62b3d5659e99d98",
+     "retrieved_utc": "2026-12-22T22:52:20Z",
+     "title": "Company allotment / trading approval filing JSWSteel_allot_18062013_06182013133201_1.zip"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2012-2024) for JSWISPAT, JSWSTEEL (allotment 2013-06-18; no listing/trading-approval announcement)"
+    "NSE corporate-announcements API (2012-2024) for JSWISPAT, JSWSTEEL (allotment 2013-06-18; no listing/trading-approval announcement)",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": "Scanned company letter; quotes transcribed. The scheme also moved the Kalmeshwar undertaking to a JSW Steel subsidiary without consideration to holders. JSW ISPAT 0.01% preference shares swapped 1:1 (separate instrument). JSW Steel face value is pre-2017 split (record date for split 2017-01-05)."
+   "notes": "Scanned company letter; quotes transcribed. The scheme also moved the Kalmeshwar undertaking to a JSW Steel subsidiary without consideration to holders. JSW ISPAT 0.01% preference shares swapped 1:1 (separate instrument). JSW Steel face value is pre-2017 split (record date for split 2017-01-05).",
+   "allotment_evidence": {
+    "value": 18604844,
+    "src": 5,
+    "page": 1,
+    "quote": "a) 1,86,04,844 (One crore eighty six lacs four thousand eight hundred forty four) Equity Shares of Rs. 10/- each fully paid up"
+   },
+   "round2_notes": "Equity shares only. Circular annexure: JSWSTEEL 18,604,844 shares under Scheme of Amalgamation and Arrangement, allotted 18-Jun-2013. Preference shares are a separate instrument. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-JSWISPAT",
@@ -13618,7 +14698,10 @@
      "quote": "held on September 01 2012, the Board has considered and unanimously approved a 'Composite Scheme of Arrangement"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2013-07-02",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from July 2, 2013"
     }
    },
    "sources": [
@@ -13642,16 +14725,36 @@
      "sha256": "2f838ed1918a898e878606d334420b123d1a253b9a7f63d98724628d85b3c14a",
      "retrieved_utc": "2026-12-22T22:51:08Z",
      "title": "JSWISPAT_update_03062013_06032013114402_2.zip"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML23790.pdf",
+     "sha256": "14ffd22085155d02b3ff8bdb86780177406a01fce7538129ab1e568689008c0d",
+     "retrieved_utc": "2026-12-23T14:52:34Z",
+     "title": "NSE CML23790, listing of further issues, 1 Jul 2013"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/JSWSteel_allot_18062013_06182013133201_1.zip",
+     "sha256": "2ab8498a4c8c23e7ea0784462134b9230c26fcd466c727e8c62b3d5659e99d98",
+     "retrieved_utc": "2026-12-22T22:52:20Z",
+     "title": "JSW Steel allotment to JSW Ispat shareholders, 18 Jun 2013 (zip; scanned)"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE announcements JSWISPAT",
-    "JSW Steel announcements for listing date of new shares (only allotment, 18 June 2013)"
+    "JSW Steel announcements for listing date of new shares (only allotment, 18 June 2013)",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": "0.01% preference shares are exchanged separately 1:1; not equity."
+   "notes": "0.01% preference shares are exchanged separately 1:1; not equity.",
+   "allotment_evidence": {
+    "value": 18604844,
+    "src": 5,
+    "page": 1,
+    "quote": "1,86,04,844 (One crore eighty six lacs four thousand eight hundred forty four) Equity Shares of Rs. 10/- each"
+   },
+   "round2_notes": "Equity shares; preference shares also allotted and not covered here. Circular count matches."
   },
   "resolutions": {}
  },
@@ -14634,6 +15737,11 @@
     "checker": "INSOLVENCY_RESOLUTION"
    },
    {
+    "field": "shares_available_date",
+    "finder": null,
+    "checker": "2019-06-04"
+   },
+   {
     "field": "trading_resumed",
     "finder": "NO",
     "checker": null
@@ -14641,8 +15749,7 @@
   ],
   "missing": [
    "effective_date",
-   "resumed_date",
-   "shares_available_date"
+   "resumed_date"
   ],
   "finder": {
    "id": "L2-MANDHANA",
@@ -14703,6 +15810,9 @@
      "src": 3,
      "page": 1,
      "quote": "shall continue to remain suspended w.e.f. June 03, 2021"
+    },
+    "shares_available_date": {
+     "value": null
     }
    },
    "sources": [
@@ -14726,16 +15836,27 @@
      "retrieved_utc": "2026-12-22T22:53:56Z",
      "title": "corporate-announcements?index=equities&symbol=GBGLOBAL&from_date=01-01-2012&to_date=31-12-2024",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+     "sha256": "0fa8ff719cba7a4a2a6635f05e8181ddc873006fe74093f3c10359b8c3a0cde8",
+     "retrieved_utc": "2026-12-22T22:50:55Z",
+     "title": "NSE CML41178 (zip), Recommencement of trading in Mandhana post capital reduction, 31 May 2019"
     }
    ],
    "missing": [
-    "effective_date"
+    "effective_date",
+    "shares_available_date"
    ],
    "searched": [
-    "NSE corporate-announcements API (2012-2024) for MANDHANA and GBGLOBAL (successor symbol; no relisting notice before 2023-03-31)"
+    "NSE corporate-announcements API (2012-2024) for MANDHANA and GBGLOBAL (successor symbol; no relisting notice before 2023-03-31)",
+    "NSE announcements MANDHANA 2019",
+    "NSE CML circulars 2019-02-01 to 2019-12-31 naming Mandhana"
    ],
    "notes": "Company renamed GB Global Limited. Still suspended in June 2021 (a second reduction under a 2021 plan, record date 2021-06-05); NSE in-principle listing approval for 33,143 reduced shares dated 2022-12-21, so no resumption date found in window.",
-   "rules_gap": "Capital reduction 10:1 with trading suspended from 2019-02-14 and no resumption found by 2023-03-31; a second reduction followed (record date 2021-06-05)."
+   "rules_gap": "Capital reduction 10:1 with trading suspended from 2019-02-14 and no resumption found by 2023-03-31; a second reduction followed (record date 2021-06-05).",
+   "round2_notes": "No acquirer and no document saying new shares were issued to holders: the resolution plan says existing shares are 'deemed to have been reduced to 1/10'. CML41178 admits the 'Equity shares of Rs. 10/- each post capital reduction' (ISIN INE087J01028) with effect from June 04, 2019. If those count as the new shares, that is the date."
   },
   "checker": {
    "id": "L2-MANDHANA",
@@ -14804,7 +15925,10 @@
      "value": null
     },
     "shares_available_date": {
-     "value": null
+     "value": "2019-06-04",
+     "src": 5,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from June 04, 2019"
     }
    },
    "sources": [
@@ -14835,20 +15959,28 @@
      "sha256": "f520750fb776c03eecb656f74c5c9ad285fd8f06aa0c4c571c02b734b3a652c7",
      "retrieved_utc": "2026-12-23T12:24:37Z",
      "title": "corporate-announcements?index=equities&symbol=GBGLOBAL&from_date=01-01-2013&to_date=20-12-2026"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+     "sha256": "0fa8ff719cba7a4a2a6635f05e8181ddc873006fe74093f3c10359b8c3a0cde8",
+     "retrieved_utc": "2026-12-22T22:50:55Z",
+     "title": "NSE listing circular"
     }
    ],
    "missing": [
     "effective_date",
     "resumed_date",
-    "shares_available_date",
     "trading_resumed"
    ],
    "searched": [
     "NSE announcements MANDHANA and GBGLOBAL 2013-2026",
-    "EQUITY_L.csv: GBGLOBAL not listed there"
+    "EQUITY_L.csv: GBGLOBAL not listed there",
+    "URLs in chk_B/todo.json"
    ],
    "notes": "Capital reduction to 1/10 under the resolution plan (approved 30-Nov-2018). Name changed to GB Global Limited (symbol GBGLOBAL w.e.f. 2019-09-09). NSE 02-Jun-2021: GBGLOBAL 'shall continue to remain suspended w.e.f. June 03, 2021 on account of Reduction of Share Capital'; listing approval for post-reduction shares sought/in principle Dec 2022; no resumption notice found. 2016 demerger of Mandhana Retail Ventures (record date 2016-09-23) is a separate, earlier event.",
-   "rules_gap": "Same company survives: capital reduction 1 for 10 with suspension and later rename; also an earlier demerger of a resulting company."
+   "rules_gap": "Same company survives: capital reduction 1 for 10 with suspension and later rename; also an earlier demerger of a resulting company.",
+   "round2_notes": "No acquirer. Replacement shares in the same company (not acquirer shares): the resolution plan reduced each holding to 1/10. CML41178 (inside the zip) admits 3314295 shares numbered from 1 with Security Description \"Equity shares of Rs. 10/- each post capital reduction pursuant to Resolution Plan approved by NCLT\", series BE."
   },
   "resolutions": {
    "old_face_value": {
@@ -15464,11 +16596,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "RESOLVED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-MINDTREE",
    "fields": {
@@ -15545,7 +16675,10 @@
      "quote": "fixed Thursday, November 24, 2022 as the"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2022-12-05",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 05, 2022"
     },
     "trading_resumed": {
      "value": "no",
@@ -15568,15 +16701,36 @@
      "retrieved_utc": "2026-12-22T22:28:10Z",
      "title": "corporate-announcements?index=equities&symbol=MINDTREE&from_date=01-01-2012&to_date=31-12-2024",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML54688.pdf",
+     "sha256": "b088e97e0e1aa2aab37b4a703fcfb9a87b4e1181f2670bb06198df487ebe7991",
+     "retrieved_utc": "2026-12-23T15:34:39Z",
+     "title": "NSE circular NSE/CML/54688 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/LTI_25112022173148_Intimationofallotmentofshares.pdf",
+     "sha256": "75c2694f34bc2ebcefe0b79adce7147326a7087b9bfd3171f2320560f81e822a",
+     "retrieved_utc": "2026-12-23T14:54:02Z",
+     "title": "Company allotment / trading approval filing LTI_25112022173148_Intimationofallotmentofshares.pdf"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2012-2024) for MINDTREE, LTI, LTIM (LTI/LTIM queries returned no records, so allotment/listing of new shares not checked there)"
+    "NSE corporate-announcements API (2012-2024) for MINDTREE, LTI, LTIM (LTI/LTIM queries returned no records, so allotment/listing of new shares not checked there)",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": "Acquirer symbol at the time LTI (Larsen & Toubro Infotech), later LTIMindtree (LTIM)."
+   "notes": "Acquirer symbol at the time LTI (Larsen & Toubro Infotech), later LTIMindtree (LTIM).",
+   "allotment_evidence": {
+    "value": 120417607,
+    "src": 4,
+    "page": 1,
+    "quote": "approved allotment of 12,04,17,607 equity shares of Re.1/-each (fully paid-up) of the Company, to the equity shareholders of erstwhile Mindtree Limited"
+   },
+   "round2_notes": "Circular names the Mindtree scheme; count matches. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-MINDTREE",
@@ -15660,7 +16814,10 @@
      "quote": "shall be suspended w.e.f. November 23, 2022 (i.e., closing hours of trading on November 22, 2022)"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2022-12-05",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 05, 2022"
     }
    },
    "sources": [
@@ -15677,16 +16834,36 @@
      "sha256": "3eaae19109c32dd259b5067d7198212b5e0d7104d9815fffa0790232c3067004",
      "retrieved_utc": "2026-12-22T22:51:19Z",
      "title": "MINDTREE_14112022163157_StockExchangeIntimationNovember142022.pdf"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML54688.pdf",
+     "sha256": "b088e97e0e1aa2aab37b4a703fcfb9a87b4e1181f2670bb06198df487ebe7991",
+     "retrieved_utc": "2026-12-23T15:34:39Z",
+     "title": "NSE CML54688, listing of further issues, 1 Dec 2022"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/LTI_25112022173148_Intimationofallotmentofshares.pdf",
+     "sha256": "75c2694f34bc2ebcefe0b79adce7147326a7087b9bfd3171f2320560f81e822a",
+     "retrieved_utc": "2026-12-23T14:54:02Z",
+     "title": "LTIMindtree allotment, 25 Nov 2022"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE announcements MINDTREE 2012-2026",
-    "NSE announcements LTIM and LTI returned 0 items, so listing date of the new shares not found"
+    "NSE announcements LTIM and LTI returned 0 items, so listing date of the new shares not found",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 120417607,
+    "src": 4,
+    "page": 1,
+    "quote": "approved allotment of 12,04,17,607 equity shares of Re.1/-each (fully paid-up) of the Company, to the equity shareholders of erstwhile Mindtree Limited"
+   },
+   "round2_notes": "Circular count matches."
   },
   "resolutions": {
    "acquirer": {
@@ -16067,15 +17244,37 @@
      "retrieved_utc": "2026-12-22T22:53:13Z",
      "title": "listcontract3_24092019192406_Monsanto_RD_276.pdf",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://www.bseindia.com/bseplus/AnnualReport/506285/5062850320.pdf",
+     "sha256": "339dc4c3a6761104d91f45456f2c9ff73b6693aa4fde74db19151b481b17db1d",
+     "retrieved_utc": "2026-12-23T15:44:33Z",
+     "title": "Bayer CropScience annual report 2019-20 (BSE)"
     }
    ],
    "missing": [
     "shares_available_date"
    ],
    "searched": [
-    "NSE corporate-announcements API (2012-2024) for MONSANTO, BAYERCROP (only 2 records returned for BAYERCROP; no allotment/listing announcement)"
+    "NSE corporate-announcements API (2012-2024) for MONSANTO, BAYERCROP (only 2 records returned for BAYERCROP; no allotment/listing announcement)",
+    "NSE CML listing circulars 2019-09-20 to 2020-03-31, text matched 'Bayer CropScience': none",
+    "NSE announcements BAYERCROP (2019-09-01 to 2020-12-31) and MONSANTO: no allotment or listing filing",
+    "BSE announcements API for 506285: HTTP 403",
+    "bayer.in MIL-BCSL investor page: HTTP 403",
+    "BSE annual report 2019-20",
+    "WebSearch for BSE trading notice: not found",
+    "BSE notice pages 1-44 for each of 14, 15, 18, 19 Nov 2019: no Bayer CropScience mention",
+    "NSE CML circular subjects 14 Nov-31 Dec 2019: nothing about permitted or additional securities for Bayer"
    ],
-   "notes": "Record date was revised from 2019-09-26 to 2019-09-30 on 2019-09-24, but the exchange suspension notice of 2019-09-25 stands at suspended w.e.f. 2019-09-27. Appointed date 2019-04-01 (not the effective date)."
+   "notes": "Record date was revised from 2019-09-26 to 2019-09-30 on 2019-09-24, but the exchange suspension notice of 2019-09-25 stands at suspended w.e.f. 2019-09-27. Appointed date 2019-04-01 (not the effective date).",
+   "allotment_evidence": {
+    "value": 10608499,
+    "src": 4,
+    "page": 131,
+    "quote": "Add: Shares issued pursuant to amalgamation [Refer Note (c) below and Note 43] 10,608,499"
+   },
+   "round2_notes": "Annual report page 160 says shares go to holders on record 30 Sep 2019 'on receipt of listing approval from BSE on November 14, 2019'. That is an approval date, not a trading-start date, so value is null. No NSE listing circular found."
   },
   "checker": {
    "id": "L2-MONSANTO",
@@ -16183,15 +17382,25 @@
      "sha256": "56c9c6cd0f7d7e0f3a7ade0ab4583b1811e7e996c2ea7ec614d8989e551d6eca",
      "retrieved_utc": "2026-12-22T22:53:13Z",
      "title": "listcontract3_24092019192406_Monsanto_RD_276.pdf"
+    },
+    {
+     "n": 4,
+     "url": "https://www.bseindia.com/bseplus/AnnualReport/506285/5062850320.pdf",
+     "sha256": "339dc4c3a6761104d91f45456f2c9ff73b6693aa4fde74db19151b481b17db1d",
+     "retrieved_utc": "2026-12-23T15:44:33Z",
+     "title": "Bayer CropScience annual report 2019-20 (BSE)"
     }
    ],
    "missing": [
     "shares_available_date"
    ],
    "searched": [
-    "NSE announcements MONSANTO and BAYERCROP 2012-2026: no allotment/listing date of the new BCSL shares"
+    "NSE announcements MONSANTO and BAYERCROP 2012-2026: no allotment/listing date of the new BCSL shares",
+    "URLs in chk_B/todo.json",
+    "Bayer CropScience allotted 2 shares for 3 (annual report 2019-20). No admission date found: the BSE filings opened (16-Sep-2019 outcome of board meeting e5409afc, revised record date c9b82194, 53b7750c application, f9b7dac2 IEPF notice) give no date from which the new shares trade; the bayer.in scheme-outcome PDF returned 403. Checked: NSE BAYERCROP announcements 15-Sep-2019 to 31-Jan-2020, NSE listing circulars 01-Oct to 15-Dec-2019 (no BAYERCROP), two web searches. BSE announcement API returned 403, so BSE notices are unchecked."
    ],
-   "notes": ""
+   "notes": "",
+   "round2_notes": "Bayer CropScience allotted 2 shares for 3 (annual report 2019-20). No admission date found: the BSE filings opened (16-Sep-2019 outcome of board meeting e5409afc, revised record date c9b82194, 53b7750c application, f9b7dac2 IEPF notice) give no date from which the new shares trade; the bayer.in scheme-outcome PDF returned 403. Checked: NSE BAYERCROP announcements 15-Sep-2019 to 31-Jan-2020, NSE listing circulars 01-Oct to 15-Dec-2019 (no BAYERCROP), two web searches. BSE announcement API returned 403, so BSE notices are unchecked."
   },
   "resolutions": {
    "acquirer": {
@@ -17594,11 +18803,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "RESOLVED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-RANBAXY",
    "fields": {
@@ -17657,7 +18864,10 @@
      "quote": "8 ( eight) equity shares of Re.1 each of the Company for every 10 (ten) equity shares of Rs.5 each of erstwhile Ranbaxy"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2015-04-17",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 17, 2015"
     },
     "suspended_date": {
      "value": "2015-04-06",
@@ -17698,16 +18908,37 @@
      "retrieved_utc": "2026-12-22T23:02:21Z",
      "title": "corporate-announcements?index=equities&symbol=SUNPHARMA&from_date=01-01-2012&to_date=31-12-2024",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML29464.pdf",
+     "sha256": "8214131aea1d6d51cdf10ecdaeb5d2d4352f91022cc4bfac077cd0dcec528ce5",
+     "retrieved_utc": "2026-12-23T14:58:40Z",
+     "title": "NSE circular NSE/CML/29464 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/sunpharma_04102015175001_1.zip",
+     "sha256": "42a843aede257cafe3424f6db88c13894efe4b941caab238448c8a2ed328b132",
+     "retrieved_utc": "2026-12-23T12:30:07Z",
+     "title": "Company allotment / trading approval filing sunpharma_04102015175001_1.zip"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for RANBAXY and the acquirer (no listing/trading-approval notice found for the new shares)",
-    ""
+    "",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": "Allotment 2015-04-10 (allotment, not listing). Appointed date 2014-04-01 differs from effective date."
+   "notes": "Allotment 2015-04-10 (allotment, not listing). Appointed date 2014-04-01 differs from effective date.",
+   "allotment_evidence": {
+    "value": 334956764,
+    "src": 4,
+    "page": 1,
+    "quote": "Allotment of 334,956,764 (Thirty Three Crore Forty Nine Lakh Fifty Six Thousand Seven Hundred and Sixty Four) equity shares of Re.1 each to the shareholders of erstwhile Ranbaxy"
+   },
+   "round2_notes": "Circular annexure: SUNPHARMA 334,956,764 shares under Scheme of Arrangement, allotted 10-Apr-2015; count matches the Sun allotment letter of the same day. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-RANBAXY",
@@ -17791,7 +19022,10 @@
      "quote": "shall be suspended w.e.f. April 06, 2015 (i.e. closing hours of trading on April 1, 2015)"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2015-04-17",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 17, 2015"
     }
    },
    "sources": [
@@ -17808,15 +19042,35 @@
      "sha256": "73524abd03227ef16b89e113f777c6aed2b5b3e20118b6664a61ad441bce7fe6",
      "retrieved_utc": "2026-12-23T12:30:05Z",
      "title": "SUNPHARMA_update00000_03242015170402_1.zip"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML29464.pdf",
+     "sha256": "8214131aea1d6d51cdf10ecdaeb5d2d4352f91022cc4bfac077cd0dcec528ce5",
+     "retrieved_utc": "2026-12-23T14:58:40Z",
+     "title": "NSE CML29464, listing of further issues, 16 Apr 2015"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/sunpharma_04102015175001_1.zip",
+     "sha256": "42a843aede257cafe3424f6db88c13894efe4b941caab238448c8a2ed328b132",
+     "retrieved_utc": "2026-12-23T12:30:07Z",
+     "title": "Sun Pharma allotment, 10 Apr 2015 (zip)"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements RANBAXY and SUNPHARMA 2012-2026: allotment 10-Apr-2015 found, listing date not found"
+    "NSE announcements RANBAXY and SUNPHARMA 2012-2026: allotment 10-Apr-2015 found, listing date not found",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": "Allotted 10-Apr-2015. Appointed date 1-Apr-2014 is not the effective date."
+   "notes": "Allotted 10-Apr-2015. Appointed date 1-Apr-2014 is not the effective date.",
+   "allotment_evidence": {
+    "value": 334956764,
+    "src": 4,
+    "page": 1,
+    "quote": "Allotment of 334,956,764 (Thirty Three Crore Forty Nine Lakh Fifty Six Thousand Seven Hundred and Sixty Four) equity shares"
+   },
+   "round2_notes": "Circular count matches."
   },
   "resolutions": {
    "acquirer": {
@@ -18367,11 +19621,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-SBBJ",
    "fields": {
@@ -18448,7 +19700,10 @@
      "quote": "has today fixed 17th March, 2017 as the Record Date"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2017-04-06",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 06, 2017"
     },
     "trading_resumed": {
      "value": "no",
@@ -18471,15 +19726,36 @@
      "retrieved_utc": "2026-12-22T22:59:30Z",
      "title": "SBIN_03032017193305.zip",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML34562.pdf",
+     "sha256": "f4b3b3cbbf1f6346ac3975967d7b0d19492192c729ea79ab68d218dffa05c264",
+     "retrieved_utc": "2026-12-23T15:06:03Z",
+     "title": "NSE CML34562, Listing of further issues, 5 Apr 2017"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/24032017_24032017194410_004.zip",
+     "sha256": "19d6b5ebc697b925cfdfc56f9a7d22974ec9c5545a9a38feb46b4b5762a0eb51",
+     "retrieved_utc": "2026-12-23T15:22:15Z",
+     "title": "SBI ECCB outcome, 24 Mar 2017 (zip; scanned pdf inside)"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2012-2024) for SBBJ, SBIN; web search for the SBI listing notice"
+    "NSE corporate-announcements API (2012-2024) for SBBJ, SBIN; web search for the SBI listing notice",
+    "NSE corporate announcements SBIN after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
-   "notes": "SBI letter dated 2017-03-03 is a scanned image; quotes transcribed."
+   "notes": "SBI letter dated 2017-03-03 is a scanned image; quotes transcribed.",
+   "allotment_evidence": {
+    "value": 136352740,
+    "src": 4,
+    "page": 1,
+    "quote": "Issue and allot, on 1st April, 2017 (the Effective Date), 13,63,52,740 (Thirteen crore sixty three lac fifty two thousand seven hundred forty) equity shares"
+   },
+   "round2_notes": "Same ECCB filing names the recipients as eligible shareholders of SBBJ, SBM and SBT, and GoI for BMBL. Circular annexure: 136352740 securities, Scheme of Arrangement, allotted 01-Apr-2017. No post-allotment filing found; the 24 Mar filing is the approval to allot."
   },
   "checker": {
    "id": "L2-SBBJ",
@@ -18563,7 +19839,10 @@
      "quote": "shall be suspended w.e.f. March 16, 2017 (i.e. closing hours of trading on March 15, 2017)"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2017-04-06",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 06, 2017"
     }
    },
    "sources": [
@@ -18587,15 +19866,35 @@
      "sha256": "d5b40117a752216f0d433fd9a087ef0b47e156d13f464650bec10b3004459eea",
      "retrieved_utc": "2026-12-23T12:33:02Z",
      "title": "23022017_23022017173343_294.zip"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML34562.pdf",
+     "sha256": "f4b3b3cbbf1f6346ac3975967d7b0d19492192c729ea79ab68d218dffa05c264",
+     "retrieved_utc": "2026-12-23T15:06:03Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/24032017_24032017194410_004.zip",
+     "sha256": "19d6b5ebc697b925cfdfc56f9a7d22974ec9c5545a9a38feb46b4b5762a0eb51",
+     "retrieved_utc": "2026-12-23T15:22:15Z",
+     "title": "Company allotment / approval filing"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements SBBJ 2012-2024 and SBIN: no allotment/listing date of new SBI shares"
+    "NSE announcements SBBJ 2012-2024 and SBIN: no allotment/listing date of new SBI shares",
+    "URLs in chk_B/todo.json"
    ],
-   "notes": "Acquisition of SBBJ by SBI under Government order. Record date precedes effective date."
+   "notes": "Acquisition of SBBJ by SBI under Government order. Record date precedes effective date.",
+   "allotment_evidence": {
+    "value": 136352740,
+    "src": 5,
+    "page": 1,
+    "quote": "13,63,52,740 (Thirteen crore sixty three lac fifty two thousand seven hundred forty) equity shares of the Bank"
+   },
+   "round2_notes": "SBI letter of 24-Mar-2017 approves this number for holders of SBBJ, SBM, SBT and GoI (BMBL), record date 17-Mar-2017; circular annexure lists 136352740 SBIN shares allotted 01-Apr-2017."
   },
   "resolutions": {}
  },
@@ -18615,11 +19914,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-SBT",
    "fields": {
@@ -18696,7 +19993,10 @@
      "quote": "has today fixed 17th March, 2017 as the Record Date"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2017-04-06",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 06, 2017"
     },
     "trading_resumed": {
      "value": "no",
@@ -18719,15 +20019,23 @@
      "retrieved_utc": "2026-12-22T22:59:30Z",
      "title": "SBIN_03032017193305.zip",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML34562.pdf",
+     "sha256": "f4b3b3cbbf1f6346ac3975967d7b0d19492192c729ea79ab68d218dffa05c264",
+     "retrieved_utc": "2026-12-23T15:06:03Z",
+     "title": "NSE circular NSE/CML/34562 (listing of further issues / equity shares)"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE corporate-announcements API (2012-2024) for SBT, SBIN; web search for the SBI listing notice"
+    "NSE corporate-announcements API (2012-2024) for SBT, SBIN; web search for the SBI listing notice",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": "SBI letter dated 2017-03-03 is a scanned image; quotes transcribed."
+   "notes": "SBI letter dated 2017-03-03 is a scanned image; quotes transcribed.",
+   "round2_notes": "Circular annexure: SBIN 136352740 shares \"issued pursuant to Scheme of Arrangement\", allotted 01-Apr-2017. The circular does not name State Bank of Travancore or say which holders received the shares. No separate count match: no SBI allotment letter seen on NSE announcements, the 3-Apr-2017 disclosure checked is a bond issue, and a text search of the SBI annual report 2016-17 found no match. Treat the link to SBT holders as date/scheme fit only. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-SBT",
@@ -18811,7 +20119,10 @@
      "quote": "in-principle approval of the Board of Directors of the Bank accorded to enter into negotiation with State Bank of India"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2017-04-06",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from April 06, 2017"
     }
    },
    "sources": [
@@ -18835,16 +20146,36 @@
      "sha256": "dfb85a2dd2878c40e2e57c1efff27cdeb78f9ab4fed2a7e78536025ec70788d1",
      "retrieved_utc": "2026-12-23T12:26:53Z",
      "title": "NSEBSESBIMerger17052016_17052016174222_706.zip"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML34562.pdf",
+     "sha256": "f4b3b3cbbf1f6346ac3975967d7b0d19492192c729ea79ab68d218dffa05c264",
+     "retrieved_utc": "2026-12-23T15:06:03Z",
+     "title": "NSE CML34562, listing of further issues, 5 Apr 2017"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/24032017_24032017194410_004.zip",
+     "sha256": "19d6b5ebc697b925cfdfc56f9a7d22974ec9c5545a9a38feb46b4b5762a0eb51",
+     "retrieved_utc": "2026-12-23T15:22:15Z",
+     "title": "SBI ECCB outcome, 24 Mar 2017 (zip; scanned)"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE announcements SBT",
-    "SBIN announcements and web search for new-share listing date"
+    "SBIN announcements and web search for new-share listing date",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 136352740,
+    "src": 5,
+    "page": 1,
+    "quote": "Issue and allot, on 1st April, 2017 (the Effective Date), 13,63,52,740"
+   },
+   "round2_notes": "Circular count matches. The filing names SBT shareholders among recipients. It is an approval to allot; found by my own search."
   },
   "resolutions": {}
  },
@@ -19050,7 +20381,6 @@
   "disputes": [],
   "missing": [
    "last_trade_date",
-   "shares_available_date",
    "suspended_date",
    "trading_resumed"
   ],
@@ -19127,7 +20457,10 @@
      "value": null
     },
     "shares_available_date": {
-     "value": null
+     "value": "2015-12-16",
+     "src": 3,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 16, 2015"
     }
    },
    "sources": [
@@ -19144,19 +20477,41 @@
      "retrieved_utc": "2026-12-22T22:29:34Z",
      "title": "corporate-announcements?index=equities&symbol=SHASUNPHAR&from_date=01-01-2012&to_date=31-12-2024",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML31366.pdf",
+     "sha256": "54d6a1da2ec99e6ad227b8dd2fcfe98c44fe63aeb12ddbadb67d3a0c39a4bac0",
+     "retrieved_utc": "2026-12-23T15:25:44Z",
+     "title": "NSE CML31366, Listing of further issues, 15 Dec 2015"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/Strides_Shasun_-_Allotment_20112015164423.zip",
+     "sha256": "33a8aac6f10534afdba1bc17a4a48966b95d1c46c6df58e873994b4a8ab67da8",
+     "retrieved_utc": "2026-12-23T15:12:16Z",
+     "title": "Strides allotment to Shasun shareholders, 20 Nov 2015 (zip; scanned pdf inside)"
     }
    ],
    "missing": [
     "suspended_date",
     "last_trade_date",
-    "trading_resumed",
-    "shares_available_date"
+    "trading_resumed"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for SHASUNPHAR and STAR (no suspension or listing notice)",
-    "grep of cached NSE circulars for \"Shasun Pharma\""
+    "grep of cached NSE circulars for \"Shasun Pharma\"",
+    "NSE corporate announcements STAR after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
-   "notes": "Quotes marked img were transcribed from the scanned letter dated 2015-11-05 inside the zip."
+   "notes": "Quotes marked img were transcribed from the scanned letter dated 2015-11-05 inside the zip.",
+   "allotment_evidence": {
+    "value": 21017329,
+    "src": 4,
+    "page": 1,
+    "quote": "allotted 21,017,329 equity shares of Rs. 10/- each to the Shareholders of erstwhile Shasun Pharmaceuticals Limited"
+   },
+   "round2_notes": "Circular still names Strides Arcolab Limited. Annexure: 21,017,329 securities, Scheme of Amalgamation, allotted 20-Nov-2015; part under lock-in."
   },
   "checker": {
    "id": "L2-SHASUNPHAR",
@@ -19231,7 +20586,10 @@
      "value": null
     },
     "shares_available_date": {
-     "value": null
+     "value": "2015-12-16",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 16, 2015"
     }
    },
    "sources": [
@@ -19248,19 +20606,40 @@
      "sha256": "631772843f3de6890a51a2511068525d58ab4f584b69fd728226f867f2637bd4",
      "retrieved_utc": "2026-12-22T22:29:34Z",
      "title": "corporate-announcements?index=equities&symbol=SHASUNPHAR&from_date=01-01-2012&to_date=31-12-2024"
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML31366.pdf",
+     "sha256": "54d6a1da2ec99e6ad227b8dd2fcfe98c44fe63aeb12ddbadb67d3a0c39a4bac0",
+     "retrieved_utc": "2026-12-23T15:25:44Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/Strides_Shasun_-_Allotment_20112015164423.zip",
+     "sha256": "33a8aac6f10534afdba1bc17a4a48966b95d1c46c6df58e873994b4a8ab67da8",
+     "retrieved_utc": "2026-12-23T15:12:16Z",
+     "title": "Company allotment / approval filing"
     }
    ],
    "missing": [
     "last_trade_date",
-    "shares_available_date",
     "suspended_date",
     "trading_resumed"
    ],
    "searched": [
     "NSE announcements SHASUNPHAR and STAR",
-    "web search for NSE/BSE suspension circular November 2015"
+    "web search for NSE/BSE suspension circular November 2015",
+    "URLs in chk_B/todo.json"
    ],
-   "notes": "Acquirer source announcement names Strides Arcolab (NSE symbol STAR)."
+   "notes": "Acquirer source announcement names Strides Arcolab (NSE symbol STAR).",
+   "allotment_evidence": {
+    "value": 21017329,
+    "src": 4,
+    "page": 1,
+    "quote": "allotted 21,017,329 equity shares of Rs. 10/- each to the Shareholders of erstwhile Shasun Pharmaceuticals Limited"
+   },
+   "round2_notes": "Count matches circular annexure (Strides Arcolab, symbol STAR, allotted 20-Nov-2015); some shares under lock-in."
   },
   "resolutions": {}
  },
@@ -19625,9 +21004,7 @@
     "checker": "2022-11-19"
    }
   ],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-SHRIRAMCIT",
    "fields": {
@@ -19683,7 +21060,10 @@
      "quote": "for every 100 equity shares of Rs.10/ - each fully paid up of SCUF, 155 equity shares of Rs.10/ - each fully paid up of the Company"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2022-12-29",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 29, 2022"
     },
     "suspended_date": {
      "value": "2022-11-29",
@@ -19731,17 +21111,39 @@
      "retrieved_utc": "2026-12-23T07:18:30Z",
      "title": "SRTRANSFIN_12122022193215_OutcomeofBMNSEBSE.pdf",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML55035.pdf",
+     "sha256": "8508e669277926e764e50b19c98ab3ef0acac3103033726920d07df6ad1bc27d",
+     "retrieved_utc": "2026-12-23T15:39:12Z",
+     "title": "NSE circular NSE/CML/55035 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_12122022193215_OutcomeofBMNSEBSE.pdf",
+     "sha256": "2666c8dfb0d648c22e1653840c6505d46b36c8fa5a65ee5c27d7266867c62854",
+     "retrieved_utc": "2026-12-23T07:18:30Z",
+     "title": "Company allotment / trading approval filing SRTRANSFIN_12122022193215_OutcomeofBMNSEBSE.pdf"
     }
    ],
    "missing": [
-    "effective_date",
-    "shares_available_date"
+    "effective_date"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for SHRIRAMCIT and the acquirer (no listing/trading-approval notice found for the new shares)",
-    ""
+    "",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": "Acquirer was Shriram Transport Finance (SRTRANSFIN, renamed Shriram Finance). Company letter of 2022-11-19 says Form INC-28 for the SCUF amalgamation has been filed but states no filing date, so effective_date is null. Shares allotted 2022-12-12 (allotment, not listing)."
+   "notes": "Acquirer was Shriram Transport Finance (SRTRANSFIN, renamed Shriram Finance). Company letter of 2022-11-19 says Form INC-28 for the SCUF amalgamation has been filed but states no filing date, so effective_date is null. Shares allotted 2022-12-12 (allotment, not listing).",
+   "allotment_evidence": {
+    "value": 174344710,
+    "src": 5,
+    "page": 1,
+    "quote": "TOTAL 17,43,44,710"
+   },
+   "round2_notes": "Circular annexure: SHRIRAMFIN 174344710 shares under Scheme of Arrangement, allotted 12-Dec-2022. Of these 69231596 went to SCUF public holders and 105113114 to SCL holders (allotment letter page 1). Lock-in applies to part. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-SHRIRAMCIT",
@@ -19825,7 +21227,10 @@
      "quote": "shall be suspended w.e.f. November 29, 2022 (i.e., closing hours of trading on November 28, 2022)"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2022-12-29",
+     "src": 5,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 29, 2022"
     }
    },
    "sources": [
@@ -19856,15 +21261,35 @@
      "sha256": "82bdf4861668afcf44d7a5c53aaa1767fa66dd6f8de521d036a34b8b65dcfbf2",
      "retrieved_utc": "2026-12-23T07:17:59Z",
      "title": "SRTRANSFIN_16112022172154_NSEBSEDisclosureunderReg30BoardMeeting16112022.pdf"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML55035.pdf",
+     "sha256": "8508e669277926e764e50b19c98ab3ef0acac3103033726920d07df6ad1bc27d",
+     "retrieved_utc": "2026-12-23T15:39:12Z",
+     "title": "NSE CML55035, listing of further issues, 28 Dec 2022"
+    },
+    {
+     "n": 6,
+     "url": "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_12122022193215_OutcomeofBMNSEBSE.pdf",
+     "sha256": "2666c8dfb0d648c22e1653840c6505d46b36c8fa5a65ee5c27d7266867c62854",
+     "retrieved_utc": "2026-12-23T07:18:30Z",
+     "title": "Shriram Finance allotment intimation, 12 Dec 2022"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements SHRIRAMCIT and SHRIRAMFIN: allotment 12-Dec-2022 found, listing/trading date of the new shares not found"
+    "NSE announcements SHRIRAMCIT and SHRIRAMFIN: allotment 12-Dec-2022 found, listing/trading date of the new shares not found",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": "effective_date is the date SCUF filed Form INC-28 (NCLT order) with the ROC; no separate 'effective date' announcement for the SCUF leg was found. Allotment 12-Dec-2022."
+   "notes": "effective_date is the date SCUF filed Form INC-28 (NCLT order) with the ROC; no separate 'effective date' announcement for the SCUF leg was found. Allotment 12-Dec-2022.",
+   "allotment_evidence": {
+    "value": 69231596,
+    "src": 6,
+    "page": 1,
+    "quote": "SCUF 4,46,65,546 (excluding the 2,23,71,594 Equity Shares held by SCL in SCUF)"
+   },
+   "round2_notes": "Value is the SCUF holders' portion (6,92,31,596, same table). Total 17,43,44,710 includes SCL holders and matches the circular's 174344710."
   },
   "resolutions": {
    "acquirer": {
@@ -21417,11 +22842,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "RESOLVED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-TATASTLBSL",
    "fields": {
@@ -21477,7 +22900,10 @@
      "quote": "1 (one) fully paid-up equity share of ₹10/- (Rupees Ten) each of Tata Steel Limited, for every 15 (fifteen) equity shares"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2021-12-01",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 01, 2021"
     },
     "suspended_date": {
      "value": "2021-11-15",
@@ -21525,17 +22951,39 @@
      "retrieved_utc": "2026-12-22T22:30:22Z",
      "title": "corporate-announcements?index=equities&symbol=TATASTLBSL&from_date=01-01-2012&to_date=31-12-2024",
      "n": 3
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML50465.pdf",
+     "sha256": "fcff05e848df4b68476cdeb833b4ff142a45eea0a94b0936c37c639882b18e7e",
+     "retrieved_utc": "2026-12-23T15:28:01Z",
+     "title": "NSE CML50465, Listing of further issues, 30 Nov 2021"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/TATASTEEL_23112021111052_NSEBSE.pdf",
+     "sha256": "04088b477acc93b7cc83b937fa1a1b88820a392f312608ac7aaf5092d8edce6a",
+     "retrieved_utc": "2026-12-23T15:12:28Z",
+     "title": "Tata Steel allotment to Tata Steel BSL shareholders, 23 Nov 2021"
     }
    ],
    "missing": [
-    "announced_date",
-    "shares_available_date"
+    "announced_date"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for TATASTLBSL and the acquirer (no listing/trading-approval notice found for the new shares)",
-    ""
+    "",
+    "NSE corporate announcements TATASTEEL after record date (allotment filing)",
+    "NSE CML listing circulars after allotment date, text matched on acquirer name"
    ],
-   "notes": "Formerly BHUSANSTL (renamed 2018)."
+   "notes": "Formerly BHUSANSTL (renamed 2018).",
+   "allotment_evidence": {
+    "value": 18223805,
+    "src": 5,
+    "page": 1,
+    "quote": "approved allotment of 1,82,23,805 fully paid-up equity shares of Tata Steel Limited"
+   },
+   "round2_notes": "Circular annexure (pages 8-9): 17408521 securities 'to be allotted pursuant to the Scheme of Arrangement', allotted 23-Nov-2021. Filing says 18223805. The annexure distinctive numbers run 1204516516 to 1222740320, a span of exactly 18223805; the two gaps inside it total 815284, which is the difference. Later CML50782 and CML50815 Tata Steel items are rights/partly-paid conversions, not this scheme."
   },
   "checker": {
    "id": "L2-TATASTLBSL",
@@ -21619,7 +23067,10 @@
      "quote": "shall be suspended w.e.f. November 15, 2021 (i.e., closing hours of trading on November 12, 2021)"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2021-12-01",
+     "src": 4,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 01, 2021"
     }
    },
    "sources": [
@@ -21643,15 +23094,35 @@
      "sha256": "8d0d77d91ac12e48384ea011f8541d92895b8b6c156942b7fb81d9d865efd3f7",
      "retrieved_utc": "2026-12-22T23:01:29Z",
      "title": "TATASTLBSL_11112021225813_TSBSL_Reg30_Scheme_of_Amalgamation11112021.pdf"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML50465.pdf",
+     "sha256": "fcff05e848df4b68476cdeb833b4ff142a45eea0a94b0936c37c639882b18e7e",
+     "retrieved_utc": "2026-12-23T15:28:01Z",
+     "title": "NSE listing circular"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/TATASTEEL_23112021111052_NSEBSE.pdf",
+     "sha256": "04088b477acc93b7cc83b937fa1a1b88820a392f312608ac7aaf5092d8edce6a",
+     "retrieved_utc": "2026-12-23T15:12:28Z",
+     "title": "Company allotment / approval filing"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
-    "NSE announcements TATASTLBSL, TATASTEEL (allotment 23-Nov-2021 found, no listing/trading date), BHUSANSTL (0 items)"
+    "NSE announcements TATASTLBSL, TATASTEEL (allotment 23-Nov-2021 found, no listing/trading date), BHUSANSTL (0 items)",
+    "URLs in chk_B/todo.json"
    ],
-   "notes": "Formerly Bhushan Steel Limited (BHUSANSTL), renamed Tata Steel BSL (Scheme describes it so). Tata Steel reported allotment on 23-Nov-2021; allotment is not the trading date."
+   "notes": "Formerly Bhushan Steel Limited (BHUSANSTL), renamed Tata Steel BSL (Scheme describes it so). Tata Steel reported allotment on 23-Nov-2021; allotment is not the trading date.",
+   "allotment_evidence": {
+    "value": 18223805,
+    "src": 5,
+    "page": 1,
+    "quote": "approved allotment of 1,82,23,805 fully paid-up equity shares of Tata Steel Limited"
+   },
+   "round2_notes": "Circular lists 17408521 TATASTEEL shares (allotted 23-Nov-2021), including the range of 163847 shares equal to the fractional trust. The gaps between its distinctive-number ranges add up to 815284, exactly the rest of the 18223805 allotted; those are not admitted by this circular."
   },
   "resolutions": {
    "acquirer": {
@@ -21686,9 +23157,7 @@
     "checker": null
    }
   ],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-TECHNO",
    "fields": {
@@ -21747,7 +23216,10 @@
      "quote": "1 equity share of Rs. 2/- each fully paid up for every 1 equity share of Rs. 2/- each fully paid up held in the Company"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2018-12-04",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 04, 2018"
     },
     "suspended_date": {
      "value": "2018-08-08",
@@ -21788,16 +23260,24 @@
      "retrieved_utc": "2026-12-22T23:01:40Z",
      "title": "StockExchangeUpdate30072018_30072018163408_006.zip",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML39548.zip",
+     "sha256": "4c87dd10edbad9a8bd12774fe76a8f62ddb0f7b80e35a7fb288bc0867838925a",
+     "retrieved_utc": "2026-12-23T15:31:15Z",
+     "title": "NSE circular NSE/CML/39548 (listing of further issues / equity shares)"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for TECHNO and the acquirer (no listing/trading-approval notice found for the new shares)",
-    ""
+    "",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": "Acquirer is the subsidiary Simran Wind Project Limited, later renamed Techno Electric & Engineering Company Limited (TECHNOE; NSE listing 2018-12-04 per EQUITY_L.csv, not recorded as shares_available_date without a notice). Company letter calls the scheme effective from appointed date 2017-04-01; effective_date here is the INC-28 filing date."
+   "notes": "Acquirer is the subsidiary Simran Wind Project Limited, later renamed Techno Electric & Engineering Company Limited (TECHNOE; NSE listing 2018-12-04 per EQUITY_L.csv, not recorded as shares_available_date without a notice). Company letter calls the scheme effective from appointed date 2017-04-01; effective_date here is the INC-28 filing date.",
+   "round2_notes": "Listing circular names the scheme: Techno Electric (transferor, per CML39548.pdf inside the zip, page 1 onward) into Simran Wind Project, renamed Techno Electric & Engineering; 1 new share for 1; 11,26,82,400 shares allotted 10-Aug-2018, symbol TECHNOE, series BE. So the holder did receive new shares. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-TECHNO",
@@ -21878,7 +23358,10 @@
      "quote": "Intimation of Scheme of Amalgamation pursuant to Regulation 30"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2018-12-04",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 04, 2018"
     }
    },
    "sources": [
@@ -21902,17 +23385,25 @@
      "sha256": "0a01defc4224747e7e5377661291f3efcfae5e04d29b16d9961a9123e26d9e89",
      "retrieved_utc": "2026-12-22T23:01:40Z",
      "title": "StockExchangeUpdate30072018_30072018163408_006.zip"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML39548.zip",
+     "sha256": "4c87dd10edbad9a8bd12774fe76a8f62ddb0f7b80e35a7fb288bc0867838925a",
+     "retrieved_utc": "2026-12-23T15:31:15Z",
+     "title": "NSE CML39548 (zip), Listing of Techno Electric pursuant to Scheme, 30 Nov 2018"
     }
    ],
    "missing": [
-    "shares_available_date",
     "effective_date"
    ],
    "searched": [
     "NSE announcements TECHNO",
-    "TECHNOE announcements (start Dec 2018) for listing date"
+    "TECHNOE announcements (start Dec 2018) for listing date",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": "Transferee took the name Techno Electric & Engineering Company Limited and symbol TECHNOE (announcements under TECHNOE); name change not quoted. effective_date is the INC-28 filing date; scheme is effective from appointed date 1 April 2017. The RoC (INC-28) filing was made on 24 July 2018; the filing says the scheme is effective from the appointed date 1 April 2017. No single legal effective date is stated."
+   "notes": "Transferee took the name Techno Electric & Engineering Company Limited and symbol TECHNOE (announcements under TECHNOE); name change not quoted. effective_date is the INC-28 filing date; scheme is effective from appointed date 1 April 2017. The RoC (INC-28) filing was made on 24 July 2018; the filing says the scheme is effective from the appointed date 1 April 2017. No single legal effective date is stated.",
+   "round2_notes": "Circular: old Techno Electric amalgamated into Simran Wind Project Limited, renamed Techno Electric; 1 new share for 1 old (page 3). 112682400 securities."
   },
   "resolutions": {
    "old_face_value": {
@@ -22764,23 +24255,35 @@
      "retrieved_utc": "2026-12-22T22:30:43Z",
      "title": "corporate-announcements?index=equities&symbol=VARUNSHIP&from_date=01-01-2012&to_date=31-12-2024",
      "n": 1
+    },
+    {
+     "n": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/Varun_RD.zip",
+     "sha256": "ef9c1903bb765cbb823e59991a9d9f5bcf091b1c91406808e43a1aa4fedcee5e",
+     "retrieved_utc": "2026-12-23T07:20:14Z",
+     "title": "Varun Shipping record-date intimation and scheme note (zip: Varunshipping_RD.pdf, VARUNSHIPING_Scheme.pdf)"
     }
    ],
    "missing": [
     "swap_new_shares",
     "swap_old_shares",
     "trading_resumed",
-    "shares_available_date",
-    "effective_date"
+    "effective_date",
+    "shares_available_date"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for VARUNSHIP",
     "NSE circulars CML28763 (conditional non-compliance suspension from 2015-02-25)",
     "Varun_RD.zip (scheme profile and scanned record-date letter; neither states the entitlement ratio)",
-    "no recommencement circular or later announcement found"
+    "no recommencement circular or later announcement found",
+    "NSE announcements VARUNSHIP 2015-07-01 to 2016-06-30: record date and suspension only",
+    "NSE CML circular subjects 2013-2026: no listing of Varun Resources or Varun Global",
+    "WebSearch: no BSE/NSE listing notice found",
+    "Circular body-text search for Varun Resources/Global was not run"
    ],
    "notes": "Demerger. Suspended from 2015-07-30; no resumption found. holder_outcome continues refers to the legal share position (entitled to demerged-company shares), not to trading.",
-   "rules_gap": "Held stock suspended for a demerger from 2015-07-30 with no resumption found; entitlement ratio for the two resulting companies not found."
+   "rules_gap": "Held stock suspended for a demerger from 2015-07-30 with no resumption found; entitlement ratio for the two resulting companies not found.",
+   "round2_notes": "Holders were to get equity shares of Varun Global Limited (1 per 1 held) and Varun Resources Limited (1 per 4 held) (scheme note page 3; record date 31 Jul 2015). The record-date letter says both would separately seek listing, subject to a SEBI exemption. No document found showing either listed or admitted to trading."
   },
   "checker": {
    "id": "L2-VARUNSHIP",
@@ -22900,6 +24403,13 @@
      "sha256": "b83f200f44271b9a28b9421b249c838cd74ec1a16495104021ee1747064d90d3",
      "retrieved_utc": "2026-12-23T12:36:44Z",
      "title": "corporate-announcements?index=equities&symbol=VARUNSHIP&from_date=01-01-2012&to_date=20-12-2026"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/Varun_RD.zip",
+     "sha256": "ef9c1903bb765cbb823e59991a9d9f5bcf091b1c91406808e43a1aa4fedcee5e",
+     "retrieved_utc": "2026-12-23T07:20:14Z",
+     "title": "Varun Shipping record date filing (zip)"
     }
    ],
    "missing": [
@@ -22909,10 +24419,13 @@
    ],
    "searched": [
     "NSE announcements",
-    "NSE suspension and delisted-company lists"
+    "NSE suspension and delisted-company lists",
+    "URLs in chk_B/todo.json",
+    "Record-date filing says holders get shares of Varun Global (1:1) and Varun Resources and that both \"will be listed\" on BSE and NSE. The filing contradicts itself on the Varun Resources ratio (its wording reads 1 for 4, its share count 600031092 is 4 x 150007773), so no ratio is stated here. No circular admitting either was found (NSE CML circular subjects 2014-2020; one web search). Whether they were ever listed is not established."
    ],
    "notes": "The record-date filing's table prints the VRL ratio as '1 against 4', which contradicts its own share totals (60,00,31,092 = 4 x 15,00,07,773); the scheme notice (4 VRL for 1 VSCL) is used. Each VSCL share also got 1 VGL share (demerger_* fields). Effective date: the filing cites High Court orders of April 2015, not a single effective date.",
-   "rules_gap": "Demerger share plus amalgamation swap on the same holding; resulting shares' listing not found."
+   "rules_gap": "Demerger share plus amalgamation swap on the same holding; resulting shares' listing not found.",
+   "round2_notes": "Record-date filing says holders get shares of Varun Global (1:1) and Varun Resources and that both \"will be listed\" on BSE and NSE. The filing contradicts itself on the Varun Resources ratio (its wording reads 1 for 4, its share count 600031092 is 4 x 150007773), so no ratio is stated here. No circular admitting either was found (NSE CML circular subjects 2014-2020; one web search). Whether they were ever listed is not established."
   },
   "resolutions": {}
  },
@@ -23475,11 +24988,9 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "NOT FOUND",
+  "status": "CONFIRMED",
   "disputes": [],
-  "missing": [
-   "shares_available_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L2-WYETH",
    "fields": {
@@ -23538,7 +25049,10 @@
      "quote": "7 (seven) equity shares of Rs. 10 (Rupees Ten only) each fully paid up of the Company, will be issued for every 10 (ten) equity shares of Rs.10"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2015-01-12",
+     "src": 3,
+     "page": 1,
+     "quote": "list of securities further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from January 12, 2015"
     },
     "suspended_date": {
      "value": "2014-12-10",
@@ -23579,16 +25093,37 @@
      "retrieved_utc": "2026-12-22T23:02:49Z",
      "title": "corporate-announcements?index=equities&symbol=PFIZER&from_date=01-01-2012&to_date=31-12-2024",
      "n": 2
+    },
+    {
+     "n": 3,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML28602.pdf",
+     "sha256": "60fc87109e0941f438469ac5566ba3d72f95e96ff8cac5806c4d305425ae2fca",
+     "retrieved_utc": "2026-12-23T14:56:52Z",
+     "title": "NSE circular NSE/CML/28602 (listing of further issues / equity shares)"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/pfizer_01132015082102_1.zip",
+     "sha256": "38c78cc34c6afcf4393b4d4b2fa308ecd05693a01f596a105395e2921cc6711b",
+     "retrieved_utc": "2026-12-22T23:03:59Z",
+     "title": "Company allotment / trading approval filing pfizer_01132015082102_1.zip"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for WYETH and the acquirer (no listing/trading-approval notice found for the new shares)",
-    ""
+    "",
+    "NSE CML listing circulars (cached full-year circular lists) for the window after record/allotment date",
+    "NSE corporate announcements of the acquirer, from about the record date to 100 days after (symbol variants where renamed)"
    ],
-   "notes": ""
+   "notes": "",
+   "allotment_evidence": {
+    "value": 15906292,
+    "src": 4,
+    "page": 1,
+    "quote": "for trading of the additional 1,59,06,292 shares of the Company allotted to the shareholders of erstwhile Wyeth Limited pursuant to the Scheme."
+   },
+   "round2_notes": "Circular annexure: PFIZER 15,906,292 shares under Scheme of Amalgamation. Company announcement agrees on the date. BSE approval also 9-Jan-2015 per the same letter. NSE only; BSE notice not sought."
   },
   "checker": {
    "id": "L2-WYETH",
@@ -23672,7 +25207,10 @@
      "quote": "at its meeting held on November 23, 2013 considered and approved the Scheme of Amalgamation of Wyeth Ltd"
     },
     "shares_available_date": {
-     "value": null
+     "value": "2015-01-12",
+     "src": 4,
+     "page": 1,
+     "quote": "further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from January 12, 2015"
     }
    },
    "sources": [
@@ -23696,16 +25234,36 @@
      "sha256": "dcddef4267d6c15708562ac07c79d460e13c891061c4a8aa8652ced3ba08b787",
      "retrieved_utc": "2026-12-22T23:02:01Z",
      "title": "Wyeth-SE_12012014182901_1.zip"
+    },
+    {
+     "n": 4,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML28602.pdf",
+     "sha256": "60fc87109e0941f438469ac5566ba3d72f95e96ff8cac5806c4d305425ae2fca",
+     "retrieved_utc": "2026-12-23T14:56:52Z",
+     "title": "NSE CML28602, listing of further issues, 9 Jan 2015"
+    },
+    {
+     "n": 5,
+     "url": "https://nsearchives.nseindia.in/corporate/pfizer_01132015082102_1.zip",
+     "sha256": "38c78cc34c6afcf4393b4d4b2fa308ecd05693a01f596a105395e2921cc6711b",
+     "retrieved_utc": "2026-12-22T23:03:59Z",
+     "title": "Pfizer announcement of trading approval, 12 Jan 2015 (zip)"
     }
    ],
-   "missing": [
-    "shares_available_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE announcements WYETH",
-    "PFIZER announcements for listing date of new shares"
+    "PFIZER announcements for listing date of new shares",
+    "listed URLs read; scheme entry and share count matched between circular and allotment document"
    ],
-   "notes": "announced_date is the exchange announcement date (25 Nov) of the 23 Nov 2013 board approval."
+   "notes": "announced_date is the exchange announcement date (25 Nov) of the 23 Nov 2013 board approval.",
+   "allotment_evidence": {
+    "value": 15906292,
+    "src": 5,
+    "page": 2,
+    "quote": "additional 1,59,06,292 equity shares of Rs. 10/- each allotted to the shareholders of erstwhile Wyeth Limited pursuant to the Scheme"
+   },
+   "round2_notes": "Circular count matches."
   },
   "resolutions": {}
  },

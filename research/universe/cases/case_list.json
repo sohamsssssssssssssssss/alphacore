@@ -146,6 +146,26 @@
   "purpose": "Annual General Meeting- Re 0.85 Per Share (Purpose Revised)"
  },
  {
+  "id": "L1-BEL-2019-03-19",
+  "list": 1,
+  "symbol": "BEL",
+  "list_symbols": [
+   "BEL"
+  ],
+  "company": "Bharat Electronics Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2019-03-19",
+  "purpose": "Interim Dividend - Re 0.70 Per Share (rows ex 19-Mar-2019 and 27-Mar-2019)"
+ },
+ {
   "id": "L2-KSOILS",
   "list": 2,
   "symbol": "KSOILS",
@@ -2136,6 +2156,25 @@
   "excluded_49": false,
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
+  ]
+ },
+ {
+  "id": "L2-JBFIND",
+  "list": 2,
+  "symbol": "JBFIND",
+  "list_symbols": [
+   "JBFIND"
+  ],
+  "company": "JBF Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013",
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "NSE SOP suspension workbook (found by finder A)"
   ]
  },
  {
