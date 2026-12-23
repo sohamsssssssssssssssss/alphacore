@@ -1,0 +1,48 @@
+baseline-P1-S	P1	5216	1476	15	0.7	no violation, finished
+baseline-P2-S	P2	86	54	5	0.6	violated, trace of 4 states
+baseline-P3-S	P3	5216	1476	15	0.7	no violation, finished
+baseline-P5-S	P5	5216	1476	15	0.7	no violation, finished
+baseline-P6-S	P6	5216	1476	15	0.7	no violation, finished
+volatile_kept-P1-S	P1	56	44	4	0.6	violated, trace of 3 states
+volatile_kept-P2-S	P2	149	97	5	0.7	violated, trace of 4 states
+volatile_kept-P3-S	P3	95052	26494	20	1.0	no violation, finished
+volatile_kept-P5-S	P5	350	203	6	0.6	violated, trace of 5 states
+volatile_kept-P6-S	P6	1885	841	7	0.7	violated, trace of 7 states
+volatile_lost-P1-S	P1	49	41	4	0.6	violated, trace of 3 states
+volatile_lost-P2-S	P2	141	100	5	0.6	violated, trace of 4 states
+volatile_lost-P3-S	P3	528	305	6	0.7	violated, trace of 6 states
+volatile_lost-P5-S	P5	549	301	7	0.7	violated, trace of 5 states
+volatile_lost-P6-S	P6	1689	808	7	0.7	violated, trace of 7 states
+own_lost-P1-S	P1	51331	13209	19	0.9	no violation, finished
+own_lost-P2-S	P2	361	217	6	0.7	violated, trace of 5 states
+own_lost-P3-S	P3	51331	13209	19	0.8	no violation, finished
+own_lost-P5-S	P5	51331	13209	19	0.8	no violation, finished
+own_lost-P6-S	P6	51331	13209	19	0.8	no violation, finished
+all_lost-P1-S	P1	46582	11886	19	0.8	no violation, finished
+all_lost-P2-S	P2	421	227	6	0.6	violated, trace of 5 states
+all_lost-P3-S	P3	46582	11886	19	0.9	no violation, finished
+all_lost-P5-S	P5	46582	11886	19	0.9	no violation, finished
+all_lost-P6-S	P6	46582	11886	19	0.9	no violation, finished
+baseline-P4-S	P4	388	175	7	0.7	violated, trace of 6 states
+baseline_recvpos-P3-S	P3	184	100	6	0.7	violated, trace of 5 states
+all_lost-P1-S-parity	P1	896	430	7	0.7	violated, trace of 5 states
+all_lost-P5-S-fencing	P5	657	326	7	0.7	violated, trace of 5 states
+baseline-P1-M	P1	126518	23102	18	1.0	no violation, finished
+baseline-P3-M	P3	126518	23102	18	1.0	no violation, finished
+baseline-P5-M	P5	126518	23102	18	1.1	no violation, finished
+baseline-P6-M	P6	126518	23102	18	1.0	no violation, finished
+volatile_kept-P3-M	P3	30566	10897	10	0.8	violated, trace of 10 states
+own_lost-P1-M	P1	1029037	179129	22	2.4	no violation, finished
+own_lost-P3-M	P3	1029037	179129	22	2.1	no violation, finished
+own_lost-P5-M	P5	1029037	179129	22	2.1	no violation, finished
+own_lost-P6-M	P6	1029037	179129	22	2.2	no violation, finished
+all_lost-P1-M	P1	946148	163464	22	2.0	no violation, finished
+all_lost-P3-M	P3	946148	163464	22	2.0	no violation, finished
+all_lost-P5-M	P5	946148	163464	22	2.1	no violation, finished
+all_lost-P6-M	P6	946148	163464	22	2.1	no violation, finished
+own_lost-P5-L	P5	19699	7496	9	0.8	violated, trace of 9 states
+own_lost-P6-L	P6	17453	6661	9	0.8	violated, trace of 9 states
+volatile_kept-P3-L	P3	58800	20541	10	1.0	violated, trace of 10 states
+baseline-P1P3P5P6-L	P1,P3,P5,P6	830909	145662	24	2.0	no violation, finished
+all_lost-P1P3P5P6-L	P1,P3,P5,P6	42300714	6691350	31	51.9	no violation, finished
+own_lost-P1P3-L	P1,P3	48441755	7724940	31	58.2	no violation, finished

@@ -252,6 +252,14 @@ jobs:
           cd specs/tla_engine_models
           timeout 2400 java -Xmx10g -cp /tmp/tla2tools.jar tlc2.TLC PrimaryBackup.tla -config ModelPrimaryBackup.cfg -deadlock -workers auto
 
+      # specs/EPOCH_REUSE_FINDING.md: persisted epochs must pass, in-memory epochs must still be violated (TLC exit 12).
+      - name: Run epoch reuse models
+        shell: bash
+        run: |
+          cd specs/tla_engine_models
+          ./run_epoch_reuse.py /tmp/tla2tools.jar all_lost P1,P3,P5,P6 M --minutes 5
+          rc=0; ./run_epoch_reuse.py /tmp/tla2tools.jar volatile_lost P3 S --minutes 5 || rc=$?; test "$rc" = 12
+
   report-assets:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,40 @@
+SPECIFICATION Spec
+CONSTANTS
+  MaxEpoch = 8
+  MaxEntries = 4
+  MaxRestarts = 3
+  MaxFrames = 3
+  MaxHbs = 2
+  Persist = "all"
+  KeepJournal = FALSE
+  PosMode = "sender"
+INVARIANT P1_OneOwner
+INVARIANT P3_Agreement
+INVARIANT P5_NoStaleApply
+INVARIANT P6_NoDeposedPrimary
+
+----
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 83 and seed -5344457013842765788 with 4 workers on 10 cores with 7282MB heap and 64MB offheap memory [pid: 94984] (Mac OS X 27.2.1 aarch64, Homebrew 25.0.2 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/epoch-reuse-jkp_ceko/PrimaryBackupEpochReuse.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/Naturals.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/Sequences.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module PrimaryBackupEpochReuse
+Starting... (2026-12-23 03:36:28)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 03:36:29.
+Progress(14) at 2026-12-23 03:36:32: 2,048,149 states generated (2,048,149 s/min), 615,143 distinct states found (615,143 ds/min), 338,646 states left on queue.
+Progress(19) at 2026-12-23 03:37:32: 54,425,929 states generated (52,377,780 s/min), 13,331,825 distinct states found (12,716,682 ds/min), 6,147,803 states left on queue.
+Progress(20) at 2026-12-23 03:38:32: 106,552,595 states generated (52,126,666 s/min), 24,923,440 distinct states found (11,591,615 ds/min), 10,754,498 states left on queue.
+Progress(20) at 2026-12-23 03:39:32: 161,573,360 states generated (55,020,765 s/min), 36,928,827 distinct states found (12,005,387 ds/min), 15,346,096 states left on queue.
+Progress(21) at 2026-12-23 03:40:32: 216,172,586 states generated (54,599,226 s/min), 48,126,192 distinct states found (11,197,365 ds/min), 19,359,904 states left on queue.
+Progress(21) at 2026-12-23 03:41:32: 269,545,983 states generated (53,373,397 s/min), 59,444,687 distinct states found (11,318,495 ds/min), 23,251,085 states left on queue.
+Progress(22) at 2026-12-23 03:42:32: 321,716,601 states generated (52,170,618 s/min), 69,811,497 distinct states found (10,366,810 ds/min), 26,599,233 states left on queue.
+Progress(22) at 2026-12-23 03:43:32: 373,037,700 states generated (51,321,099 s/min), 80,280,499 distinct states found (10,469,002 ds/min), 30,343,054 states left on queue.
+Progress(22) at 2026-12-23 03:44:32: 414,835,442 states generated (41,797,742 s/min), 88,798,705 distinct states found (8,518,206 ds/min), 32,867,949 states left on queue.
+Progress(22) at 2026-12-23 03:45:32: 450,201,475 states generated (35,366,033 s/min), 95,772,551 distinct states found (6,973,846 ds/min), 35,068,245 states left on queue.
+Progress(23) at 2026-12-23 03:46:32: 491,763,916 states generated (41,562,441 s/min), 103,688,749 distinct states found (7,916,198 ds/min), 37,549,958 states left on queue.

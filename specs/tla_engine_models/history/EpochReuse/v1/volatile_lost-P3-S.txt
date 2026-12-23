@@ -1,0 +1,144 @@
+SPECIFICATION Spec
+CONSTANTS
+  MaxEpoch = 4
+  MaxEntries = 2
+  MaxRestarts = 1
+  MaxFrames = 2
+  MaxHbs = 1
+  Persist = "none"
+  KeepJournal = FALSE
+  PosMode = "sender"
+INVARIANT P3_Agreement
+
+----
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 94 and seed -6144880013939041185 with 4 workers on 10 cores with 7282MB heap and 64MB offheap memory [pid: 66286] (Mac OS X 27.2.1 aarch64, Homebrew 25.0.2 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/epoch-reuse-0pdypk2g/PrimaryBackupEpochReuse.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/Naturals.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/Sequences.tla
+Parsing file /private/var/folders/_5/9qtxt5tn1hv56fhw2nh8skth0000gn/T/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module PrimaryBackupEpochReuse
+Starting... (2026-12-23 02:57:07)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 02:57:07.
+Error: Invariant P3_Agreement is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ pending = (0 :> 0 @@ 1 :> 0)
+/\ restarts = 0
+/\ epoch = (0 :> 2 @@ 1 :> 0)
+/\ staleApplied = FALSE
+/\ journal = (0 :> {} @@ 1 :> {})
+/\ frames = (0 :> <<>> @@ 1 :> <<>>)
+/\ used = {2}
+/\ role = (0 :> "primary" @@ 1 :> "backup")
+/\ appends = 0
+/\ reused = FALSE
+/\ highSeen = (0 :> 2 @@ 1 :> 0)
+/\ hbs = {}
+/\ hold = (0 :> {} @@ 1 :> {})
+/\ disk = (0 :> 0 @@ 1 :> 0)
+/\ maxSeen = (0 :> 2 @@ 1 :> 0)
+/\ acked = {}
+
+State 2: <Replicate line 96, col 5 to line 107, col 43 of module PrimaryBackupEpochReuse>
+/\ pending = (0 :> 0 @@ 1 :> 0)
+/\ restarts = 0
+/\ epoch = (0 :> 2 @@ 1 :> 0)
+/\ staleApplied = FALSE
+/\ journal = (0 :> {[epoch |-> 2, id |-> 1, pos |-> 0]} @@ 1 :> {})
+/\ frames = (0 :> <<[epoch |-> 2, id |-> 1, pos |-> 0]>> @@ 1 :> <<>>)
+/\ used = {2}
+/\ role = (0 :> "primary" @@ 1 :> "backup")
+/\ appends = 1
+/\ reused = FALSE
+/\ highSeen = (0 :> 2 @@ 1 :> 0)
+/\ hbs = {}
+/\ hold = (0 :> {[epoch |-> 2, id |-> 1, pos |-> 0]} @@ 1 :> {})
+/\ disk = (0 :> 0 @@ 1 :> 0)
+/\ maxSeen = (0 :> 2 @@ 1 :> 0)
+/\ acked = {[epoch |-> 2, id |-> 1, pos |-> 0]}
+
+State 3: <Restart line 162, col 5 to line 170, col 92 of module PrimaryBackupEpochReuse>
+/\ pending = (0 :> 0 @@ 1 :> 0)
+/\ restarts = 1
+/\ epoch = (0 :> 0 @@ 1 :> 0)
+/\ staleApplied = FALSE
+/\ journal = (0 :> {} @@ 1 :> {})
+/\ frames = (0 :> <<[epoch |-> 2, id |-> 1, pos |-> 0]>> @@ 1 :> <<>>)
+/\ used = {2}
+/\ role = (0 :> "backup" @@ 1 :> "backup")
+/\ appends = 1
+/\ reused = FALSE
+/\ highSeen = (0 :> 2 @@ 1 :> 0)
+/\ hbs = {}
+/\ hold = (0 :> {} @@ 1 :> {})
+/\ disk = (0 :> 0 @@ 1 :> 0)
+/\ maxSeen = (0 :> 0 @@ 1 :> 0)
+/\ acked = {[epoch |-> 2, id |-> 1, pos |-> 0]}
+
+State 4: <Promote line 73, col 5 to line 84, col 87 of module PrimaryBackupEpochReuse>
+/\ pending = (0 :> 0 @@ 1 :> 0)
+/\ restarts = 1
+/\ epoch = (0 :> 2 @@ 1 :> 0)
+/\ staleApplied = FALSE
+/\ journal = (0 :> {} @@ 1 :> {})
+/\ frames = (0 :> <<[epoch |-> 2, id |-> 1, pos |-> 0]>> @@ 1 :> <<>>)
+/\ used = {2}
+/\ role = (0 :> "primary" @@ 1 :> "backup")
+/\ appends = 1
+/\ reused = TRUE
+/\ highSeen = (0 :> 2 @@ 1 :> 0)
+/\ hbs = {}
+/\ hold = (0 :> {} @@ 1 :> {})
+/\ disk = (0 :> 0 @@ 1 :> 0)
+/\ maxSeen = (0 :> 2 @@ 1 :> 0)
+/\ acked = {[epoch |-> 2, id |-> 1, pos |-> 0]}
+
+State 5: <Replicate line 96, col 5 to line 107, col 43 of module PrimaryBackupEpochReuse>
+/\ pending = (0 :> 0 @@ 1 :> 0)
+/\ restarts = 1
+/\ epoch = (0 :> 2 @@ 1 :> 0)
+/\ staleApplied = FALSE
+/\ journal = (0 :> {[epoch |-> 2, id |-> 2, pos |-> 0]} @@ 1 :> {})
+/\ frames = ( 0 :>
+      << [epoch |-> 2, id |-> 1, pos |-> 0],
+         [epoch |-> 2, id |-> 2, pos |-> 0] >> @@
+  1 :> <<>> )
+/\ used = {2}
+/\ role = (0 :> "primary" @@ 1 :> "backup")
+/\ appends = 2
+/\ reused = TRUE
+/\ highSeen = (0 :> 2 @@ 1 :> 0)
+/\ hbs = {}
+/\ hold = (0 :> {[epoch |-> 2, id |-> 2, pos |-> 0]} @@ 1 :> {})
+/\ disk = (0 :> 0 @@ 1 :> 0)
+/\ maxSeen = (0 :> 2 @@ 1 :> 0)
+/\ acked = {[epoch |-> 2, id |-> 1, pos |-> 0], [epoch |-> 2, id |-> 2, pos |-> 0]}
+
+State 6: <ReceiveFrame line 120, col 5 to line 131, col 89 of module PrimaryBackupEpochReuse>
+/\ pending = (0 :> 0 @@ 1 :> 0)
+/\ restarts = 1
+/\ epoch = (0 :> 2 @@ 1 :> 0)
+/\ staleApplied = FALSE
+/\ journal = (0 :> {[epoch |-> 2, id |-> 2, pos |-> 0]} @@ 1 :> {})
+/\ frames = (0 :> <<[epoch |-> 2, id |-> 2, pos |-> 0]>> @@ 1 :> <<>>)
+/\ used = {2}
+/\ role = (0 :> "primary" @@ 1 :> "backup")
+/\ appends = 2
+/\ reused = TRUE
+/\ highSeen = (0 :> 2 @@ 1 :> 2)
+/\ hbs = {}
+/\ hold = ( 0 :> {[epoch |-> 2, id |-> 2, pos |-> 0]} @@
+  1 :> {[epoch |-> 2, id |-> 1, pos |-> 0]} )
+/\ disk = (0 :> 0 @@ 1 :> 0)
+/\ maxSeen = (0 :> 2 @@ 1 :> 2)
+/\ acked = {[epoch |-> 2, id |-> 1, pos |-> 0], [epoch |-> 2, id |-> 2, pos |-> 0]}
+
+517 states generated, 288 distinct states found, 184 states left on queue.
+The depth of the complete state graph search is 6.
+The average outdegree of the complete state graph is 3 (minimum is 0, the maximum 7 and the 95th percentile is 5).
+Finished in 00s at (2026-12-23 02:57:07)
