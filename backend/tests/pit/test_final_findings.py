@@ -1,16 +1,18 @@
 """The nine findings of the final review at 69d08ee. Synthetic data only."""
 import random
 from dataclasses import replace
+from datetime import date
 
 import pytest
 
-from experiments.pit import simulator
+from experiments.pit import loader, simulator
 from experiments.pit.aborts import PitAbort
 from experiments.pit.bhavcopy import Row
 from experiments.pit.inputs import Cessation, Config, Market
 from engines.cost_model import CostModel
 
 from . import random_market
+from .archive_helpers import DAYS, FILLER, MONTHS, NAMES, WINDOW, closes, universe_file, write_archive
 from .random_market import EXEC, S
 from .test_amendment_5 import DAY, DIK, cash_record, loaded
 
@@ -168,3 +170,32 @@ def test_a_scheme_row_factor_waits_for_the_trade_that_decides_it(tmp_path):
 
     assert kinds(DAY) == []  # it traded on the ex-date; nothing after is known yet
     assert kinds(got.sessions[got.sessions.index(DAY) + 1]) == [DIK] == kinds(None)
+
+
+# the same at loader level, where symbol changes and lists are inputs too
+@pytest.mark.parametrize("seed", range(4))
+def test_archive_data_after_a_date_changes_nothing_up_to_it(tmp_path, seed):
+    rng = random.Random(seed)
+    last = rng.choice([d for d in DAYS if date(2013, 5, 15) <= d <= date(2013, 8, 1)])
+    renamed = next(d for d in DAYS if d > last)
+    old, new = rng.sample(NAMES, 2)
+    series = closes()
+    for name in NAMES:
+        series[name] = {d: p if d <= last else round(rng.uniform(5, 900), 2) for d, p in series[name].items()}
+    series["LATER"] = {d: series[old].pop(d) for d in [d for d in series[old] if d >= renamed]}
+    lists = {m: NAMES + FILLER if date(*m, 28) <= last else rng.sample(NAMES, 40) + FILLER + [f"Q{i:02d}" for i in range(20)]
+             for m in MONTHS}
+    changed = loader.load(write_archive(tmp_path / "b", series=series, lists=lists,
+                                        changes=f"X,{old},LATER,{renamed:%d-%b-%Y}\n",
+                                        export_rows=[(new, "Bonus 1:1", renamed)]),
+                          universe_file(tmp_path, NAMES), WINDOW)
+    plain = loader.load(write_archive(tmp_path / "a"), universe_file(tmp_path, NAMES), WINDOW)
+
+    def steps(got):
+        market = Market(got.sessions, got.rows, got.actions, got.members["point_in_time"], got.terminal,
+                        got.cessations)
+        return walk_to(market, BASKET, last)
+
+    before = steps(plain)
+    assert before and all(t[1] != "abort" for t in before) and before[0][3].trades
+    assert steps(changed) == before
