@@ -799,6 +799,5466 @@
   "resolutions": {}
  },
  {
+  "id": "L2-KSOILS",
+  "list": 2,
+  "symbol": "KSOILS",
+  "list_symbols": [
+   "KSOILS"
+  ],
+  "company": "K S Oils Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-KSOILS",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "public notice in the newspaper for compulsory delisting of equity shares of the company"
+    },
+    "announced_date": {
+     "value": "2016-12-07",
+     "src": 1,
+     "page": 1,
+     "quote": "public notice in the newspaper for compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2018-05-22",
+     "src": 2,
+     "page": 1,
+     "quote": "KSOILS | INE727D01022 | K S Oil Limited  | Main Board | 2018-05-22"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "public notice in the newspaper for compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "public notice in the newspaper for compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": "2013-06-21",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. June 21, 2013"
+    },
+    "last_trade_date": {
+     "value": "2013-06-20",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on June 20, 2013"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KSOILS&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "d23c35c191082aa15eed52feb1304b7d958ad803db7fb48901efb04ea4b5f776",
+     "retrieved_utc": "2026-12-22T22:30:51Z",
+     "title": "corporate-announcements?index=equities&symbol=KSOILS&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. KSOILS. Compulsory-delisting public notices."
+   ],
+   "notes": "Notice kind: NSE compulsory delisting. No payment by the company or promoter to remaining holders is documented (the exchange fair value is not a payment and was not recorded). After the window: NSE withdrew the delisting w.e.f. 2025-05-05 (NCLT order) and shares were reduced/extinguished with record date 2025-07-15.",
+   "rules_gap": "Delisted 2018-05-22, delisting withdrawn w.e.f. 2025-05-05, then NCLT capital reduction/extinguishment (record date 2025-07-15). Suspended throughout from 2013-06-21."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-FKONCO",
+  "list": 2,
+  "symbol": "FKONCO",
+  "list_symbols": [
+   "FKONCO"
+  ],
+  "company": "Fresenius Kabi Oncology Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-FKONCO",
+   "fields": {
+    "suspended_date": {
+     "value": "2014-01-03",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. January 03, 2014"
+    },
+    "last_trade_date": {
+     "value": "2014-01-02",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on January 02, 2014"
+    },
+    "event_type": {
+     "value": "voluntary_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. January 03, 2014"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. January 03, 2014"
+    },
+    "cash_per_share": {
+     "value": 135,
+     "src": 2,
+     "page": 1,
+     "quote": "Exit Price of Rs. 135 (Rupees One Hundred Thirty Five) per Share"
+    },
+    "holder_outcome": {
+     "value": "cash",
+     "src": 2,
+     "page": 1,
+     "quote": "Exit Price of Rs. 135 (Rupees One Hundred Thirty Five) per Share"
+    },
+    "cash_available_date": {
+     "value": "2013-11-07",
+     "src": 2,
+     "page": 1,
+     "quote": "The last date for dispatch of consideration to all Public Shareholders whose Bids have been accepted will be November 7, 2013"
+    },
+    "announced_date": {
+     "value": "2013-04-17",
+     "src": 1,
+     "page": 1,
+     "quote": "intention to make a voluntary delisting offer"
+    },
+    "effective_date": {
+     "value": "2014-01-10",
+     "src": 3,
+     "page": 1,
+     "quote": "FKONCO | INE575G01010 | Fresenius Kabi Oncology Limited | Main Board | 2014-01-10"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=FKONCO&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "b34ffb3f1719f098c88bc6843a2f144cca8215d992de29e0c572d17421244954",
+     "retrieved_utc": "2026-12-22T22:31:00Z",
+     "title": "corporate-announcements?index=equities&symbol=FKONCO&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/freseniusFKO_31102013_10312013125201_1.zip",
+     "sha256": "5881502eac6b40337833204eeae9940d55d91329be32bf0bf5426e19e36e2309",
+     "retrieved_utc": "2026-12-23T07:22:04Z",
+     "title": "freseniusFKO_31102013_10312013125201_1.zip",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 3
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. FKONCO. Delisting offer documents."
+   ],
+   "notes": "cash_available_date is the last payment date for delisting-offer (tendered) holders.",
+   "rules_gap": "Delisting offer: tendering holders paid before suspension; holders still holding at delisting could tender at the same price for one year (payment date depends on when they tendered)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-SHREEASHTA",
+  "list": 2,
+  "symbol": "SHREEASHTA",
+  "list_symbols": [
+   "SHREEASHTA"
+  ],
+  "company": "Shree Ashtavinayak Cine Vision Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-SHREEASHTA",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "announced_date": {
+     "value": "2018-02-02",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2018-07-02",
+     "src": 2,
+     "page": 1,
+     "quote": "SHREEASHTA | INE538H01024 | Shree Ashtavinayak Cine Vision Limited | Main Board | 2018-07-02"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": "2014-06-20",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. June 20, 2014"
+    },
+    "last_trade_date": {
+     "value": "2014-06-19",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on June 19, 2014"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHREEASHTA&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "dc2eddab26f27e92ebe7f4b289c290e4655081fb1249c8e672072aa6e18cfd35",
+     "retrieved_utc": "2026-12-22T22:31:06Z",
+     "title": "corporate-announcements?index=equities&symbol=SHREEASHTA&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. SHREEASHTA. Compulsory-delisting public notices."
+   ],
+   "notes": "Notice kind: NSE compulsory delisting. No payment by the company or promoter to remaining holders is documented (the exchange fair value is not a payment and was not recorded). Suspended because the Official Liquidator was attached (Bombay HC)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-TULIP",
+  "list": 2,
+  "symbol": "TULIP",
+  "list_symbols": [
+   "TULIP"
+  ],
+  "company": "Tulip Telecom Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-TULIP",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "announced_date": {
+     "value": "2018-02-28",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2018-05-30",
+     "src": 2,
+     "page": 1,
+     "quote": "TULIP | INE122H01027 | Tulip Telecom Limited | Main Board | 2018-05-30"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TULIP&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "4bfcc5b5a01e224460b75a9187e683d53b94ec01f7bc1110cf5f78afa1cf1c6a",
+     "retrieved_utc": "2026-12-22T22:31:14Z",
+     "title": "corporate-announcements?index=equities&symbol=TULIP&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. TULIP. Compulsory-delisting public notices."
+   ],
+   "notes": "Notice kind: NSE compulsory delisting. No payment by the company or promoter to remaining holders is documented (the exchange fair value is not a payment and was not recorded). Suspension date not found: the saved NSE press release only lists Tulip among companies suspended or withdrawn in the year to 2015-06-30."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-DHFL",
+  "list": 2,
+  "symbol": "DHFL",
+  "list_symbols": [
+   "DHFL"
+  ],
+  "company": "Dewan Housing Finance Corporation Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-DHFL",
+   "fields": {
+    "suspended_date": {
+     "value": "2021-06-14",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f June 14, 2021"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f June 14, 2021"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f June 14, 2021"
+    },
+    "announced_date": {
+     "value": "2021-06-08",
+     "src": 1,
+     "page": 1,
+     "quote": "Approval of the resolution plan by the Adjudicating Authority (National Company Law Tribunal, Mumbai)"
+    },
+    "holder_outcome": {
+     "value": "cancelled",
+     "src": 2,
+     "page": 6,
+     "quote": "the Resolut ion Plan proposes to extinguish all the equity shares"
+    },
+    "effective_date": {
+     "value": "2021-09-29",
+     "src": 1,
+     "page": 1,
+     "quote": "of Dewan Housing Finance Corporation Limited is withdrawn (delisted)"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DHFL&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "5ec10e669d07e4284135f246dcace98c19019188f84b1e1102c24c45fe009c80",
+     "retrieved_utc": "2026-12-22T22:31:19Z",
+     "title": "corporate-announcements?index=equities&symbol=DHFL&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/DHFL_14062021223517_1964_Intimation_Disclosure_of_Resolution_Plan_dt_14062021.pdf",
+     "sha256": "b9b1490018196b8e9e140ad9ade84d371a0107b67409cfa9c86a1d3b4960437a",
+     "retrieved_utc": "2026-12-23T07:20:56Z",
+     "title": "DHFL_14062021223517_1964_Intimation_Disclosure_of_Resolution_Plan_dt_14062021.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. DHFL. Plan disclosure of 2021-06-14."
+   ],
+   "notes": "No value attributable to equity. effective_date is the delisting date (date of the NSE announcement, 2021-09-29, matching the delisted file)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-LAKSHVILAS",
+  "list": 2,
+  "symbol": "LAKSHVILAS",
+  "list_symbols": [
+   "LAKSHVILAS"
+  ],
+  "company": "Lakshmi Vilas Bank Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-LAKSHVILAS",
+   "fields": {
+    "suspended_date": {
+     "value": "2020-11-26",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. November 26, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-11-25",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on November 25, 2020"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. November 26, 2020"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. November 26, 2020"
+    },
+    "holder_outcome": {
+     "value": "cancelled",
+     "src": 2,
+     "page": 13,
+     "quote": "the entire amount of the paid -up share capital and reserves and surplus"
+    },
+    "effective_date": {
+     "value": "2020-11-27",
+     "src": 2,
+     "page": 10,
+     "quote": "It shall come into force on the 27th day of November, 2020"
+    },
+    "acquirer": {
+     "value": "DBS Bank India Limited",
+     "src": 2,
+     "page": 10,
+     "quote": "It shall come into force on the 27th day of November, 2020"
+    },
+    "announced_date": {
+     "value": "2020-11-25",
+     "src": 1,
+     "page": 1,
+     "quote": "Amalgamation with DBS Bank India Limited) Scheme, 2020"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=LAKSHVILAS&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "dcb2c3515a172185fd3b42b75235113df01d8a6698a4a06f7bd95af9a3268d29",
+     "retrieved_utc": "2026-12-22T22:31:23Z",
+     "title": "corporate-announcements?index=equities&symbol=LAKSHVILAS&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/LAKSHVILAS_25112020170320_LettertoSE25112020.pdf",
+     "sha256": "61dba05c28067709bfaab38a21fb88f512ba94bdfb26c27f5db29988028c0cbd",
+     "retrieved_utc": "2026-12-23T07:22:43Z",
+     "title": "LAKSHVILAS_25112020170320_LettertoSE25112020.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. LAKSHVILAS. Gazette scheme filed by the bank."
+   ],
+   "notes": "Paid-up capital written off; shares delisted w.e.f. 2020-12-18 without further action. No shares of DBS to holders."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-FRETAIL",
+  "list": 2,
+  "symbol": "FRETAIL",
+  "list_symbols": [
+   "FRETAIL"
+  ],
+  "company": "Future Retail Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date",
+   "trading_resumed"
+  ],
+  "finder": {
+   "id": "L2-FRETAIL",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 3,
+     "quote": "20 | FRETAIL | Future Retail Limited | INE752P01024 | 2024-08-02"
+    },
+    "suspended_date": {
+     "value": "2024-08-02",
+     "src": 1,
+     "page": 3,
+     "quote": "20 | FRETAIL | Future Retail Limited | INE752P01024 | 2024-08-02"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 2,
+     "page": 1,
+     "quote": "the last date for submission of resolution plans for FRL was 20 February 2023"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+     "retrieved_utc": "2026-12-22T22:37:57Z",
+     "title": "Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/corporate/FRETAIL_28022023143528_update.pdf",
+     "sha256": "6f8d110e0a51101c9d4d246aa911ea2591bb17959d5598e06e4a9df7910a6e78",
+     "retrieved_utc": "2026-12-21T17:36:30+00:00",
+     "title": "FRETAIL_28022023143528_update.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "last_trade_date",
+    "trading_resumed"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. FRETAIL. "
+   ],
+   "notes": "Within the window (to 2023-03-31) the company was in CIRP and no suspension or delisting is documented; holder_outcome \"continues\" refers to the window only. Liquidation suspension 2024-08-02 is after the window.",
+   "rules_gap": "CIRP during the window, liquidation suspension 2024-08-02 after it."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-AMTEKAUTO",
+  "list": 2,
+  "symbol": "AMTEKAUTO",
+  "list_symbols": [
+   "AMTEKAUTO"
+  ],
+  "company": "Amtek Auto Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date",
+   "holder_outcome"
+  ],
+  "finder": {
+   "id": "L2-AMTEKAUTO",
+   "fields": {
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 1,
+     "quote": "delisted) w.e.f. September 27, 2021 pursuant to Resolution plan"
+    },
+    "suspended_date": {
+     "value": "2021-08-11",
+     "src": 1,
+     "page": 1,
+     "quote": "will continue to remain suspended w.e.f August 11, 2021"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "announced_date": {
+     "value": "2018-07-25",
+     "src": 1,
+     "page": 1,
+     "quote": "approve the resolution plan submitted by Liberty House Group"
+    },
+    "effective_date": {
+     "value": "2021-09-27",
+     "src": 1,
+     "page": 1,
+     "quote": "withdrawn (delisted) w.e.f. September 27, 2021"
+    },
+    "holder_outcome": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "withdrawn (delisted) w.e.f. September 27, 2021"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=AMTEKAUTO&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "63dac1d2453adb25801eb006ddd6dc62cb4ac10494c4b81214fcc23f5aff3f22",
+     "retrieved_utc": "2026-12-22T22:31:32Z",
+     "title": "corporate-announcements?index=equities&symbol=AMTEKAUTO&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    }
+   ],
+   "missing": [
+    "last_trade_date",
+    "holder_outcome"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. AMTEKAUTO. Delisting circular NSE/CML/49655 and post-delisting notice, 2018 and 2020 plan intimations: no statement of what old equity receives (2020 order intimation is a poor scan)."
+   ],
+   "notes": "Plan approved by NCLT 2018 (Liberty) and again 2020-07-09 (later applicant). \"remain suspended\" implies an earlier suspension whose date was not found. NSE labels it Voluntary Delisting.",
+   "rules_gap": "Insolvency delisting with no located statement of consideration for old equity."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-DRDATSONS",
+  "list": 2,
+  "symbol": "DRDATSONS",
+  "list_symbols": [
+   "AANJANEYA"
+  ],
+  "company": "Dr. Datson's Labs Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-DRDATSONS",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "announced_date": {
+     "value": "2018-02-02",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2018-07-02",
+     "src": 2,
+     "page": 1,
+     "quote": "DRDATSONS | INE928K01013 | Dr. Datson's Labs Limited | Main Board | 2018-07-02"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": "2015-05-22",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. May 22, 2015"
+    },
+    "last_trade_date": {
+     "value": "2015-05-21",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on May 21, 2015"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DRDATSONS&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "167250282cf009febfa775e56625dffc6ca4dba69f25adfb1b7c5901f241b924",
+     "retrieved_utc": "2026-12-22T22:31:36Z",
+     "title": "corporate-announcements?index=equities&symbol=DRDATSONS&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. DRDATSONS. Compulsory-delisting public notices."
+   ],
+   "notes": "Notice kind: NSE compulsory delisting. No payment by the company or promoter to remaining holders is documented (the exchange fair value is not a payment and was not recorded). Suspended on appointment of Official Liquidator. Formerly AANJANEYA."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ESSAROIL",
+  "list": 2,
+  "symbol": "ESSAROIL",
+  "list_symbols": [
+   "ESSAROIL"
+  ],
+  "company": "Essar Oil Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-ESSAROIL",
+   "fields": {
+    "suspended_date": {
+     "value": "2016-02-10",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 10, 2016"
+    },
+    "last_trade_date": {
+     "value": "2016-02-09",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on February 09, 2016"
+    },
+    "event_type": {
+     "value": "voluntary_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 10, 2016"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 10, 2016"
+    },
+    "cash_per_share": {
+     "value": 262.8,
+     "src": 2,
+     "page": 2,
+     "quote": "the Discovered Price of Rs. 262.80/- (Rupees Two Hundred Sixty Two and Eighty paisa only) per Equity Share"
+    },
+    "holder_outcome": {
+     "value": "cash",
+     "src": 2,
+     "page": 2,
+     "quote": "the Discovered Price of Rs. 262.80/- (Rupees Two Hundred Sixty Two and Eighty paisa only) per Equity Share"
+    },
+    "cash_available_date": {
+     "value": "2016-01-05",
+     "src": 2,
+     "page": 2,
+     "quote": "the last date for payment of consideration to all such Public Shareholders of the Company is January 05, 2016"
+    },
+    "announced_date": {
+     "value": "2014-06-23",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed voluntary delisting of the equity shares"
+    },
+    "effective_date": {
+     "value": "2016-02-17",
+     "src": 3,
+     "page": 1,
+     "quote": "ESSAROIL | INE011A01019 | Essar Oil Limited | Main Board | 2016-02-17"
+    },
+    "additional_cash_per_share": {
+     "value": 75.48,
+     "src": 4,
+     "page": 1,
+     "quote": "higher than the Exit Price of INR 262.80 per Equity Share by INR 75.48 per Equity Share"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ESSAROIL&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "5c3e090c0834dc45947c25eac075b95e6ad01d715d421aa05a7307aa5ad6a54e",
+     "retrieved_utc": "2026-12-22T22:31:40Z",
+     "title": "corporate-announcements?index=equities&symbol=ESSAROIL&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Intimation_-_Publication_of_post_offer_PA_30122015163842.zip",
+     "sha256": "0687703029f8c389e592f86f6832f462ca8d5c4788956f3dc925e4d070a3d5c8",
+     "retrieved_utc": "2026-12-23T07:21:57Z",
+     "title": "Intimation_-_Publication_of_post_offer_PA_30122015163842.zip",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 3
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/bs_ad_11102017194353.zip",
+     "sha256": "1b3088c93d39a1e9a037b7492bab917c6f1ea486938d54a41ec04ce101f08951",
+     "retrieved_utc": "2026-12-23T07:22:08Z",
+     "title": "bs_ad_11102017194353.zip",
+     "n": 4
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ESSAROIL. Delisting offer documents."
+   ],
+   "notes": "cash_available_date is the last payment date for delisting-offer (tendered) holders. Additional differential consideration of INR 75.48 per share was announced 2017-08-28 (bs_ad_11102017 notice, payable within two months to tendering and exit-offer holders); see source notes.",
+   "rules_gap": "Delisting offer: tendering holders paid before suspension; holders still holding at delisting could tender at the same price for one year (payment date depends on when they tendered). Plus a later differential payment of 75.48 per share (2017) to those who had tendered."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-INNOIND",
+  "list": 2,
+  "symbol": "INNOIND",
+  "list_symbols": [
+   "INNOIND"
+  ],
+  "company": "Innoventive Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-INNOIND",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "announced_date": {
+     "value": "2018-02-28",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2018-07-02",
+     "src": 2,
+     "page": 1,
+     "quote": "INNOIND | INE549I01011 | Innoventive Industries Limited | Main Board | 2018-07-02"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INNOIND&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "22895855782cbc4fa6089120c8e85fe50f7d036a008bb449192434a61f0ad42e",
+     "retrieved_utc": "2026-12-22T22:31:44Z",
+     "title": "corporate-announcements?index=equities&symbol=INNOIND&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. INNOIND. Compulsory-delisting public notices."
+   ],
+   "notes": "Notice kind: NSE compulsory delisting. No payment by the company or promoter to remaining holders is documented (the exchange fair value is not a payment and was not recorded). Company was in liquidation (NCLT order dated 2017-12-08) before the delisting. Suspension date not found."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-JMTAUTOLTD",
+  "list": 2,
+  "symbol": "JMTAUTOLTD",
+  "list_symbols": [
+   "JMTAUTOLTD"
+  ],
+  "company": "JMT Auto Limited",
+  "on_lists": [
+   "Aug2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-JMTAUTOLTD",
+   "fields": {
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 1,
+     "quote": "pursuant to the Resolution Plan approved by"
+    },
+    "suspended_date": {
+     "value": "2023-08-22",
+     "src": 2,
+     "page": 1,
+     "quote": "INE988E01036 | JMTAUTOLTD | JMT Auto Limited | 2023-08-22"
+    },
+    "effective_date": {
+     "value": "2023-12-18",
+     "src": 1,
+     "page": 1,
+     "quote": "delisting of equity shares of JMT Auto Limited w.e.f. December 18, 2023"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "w.e.f. December 18, 2023"
+    },
+    "holder_outcome": {
+     "value": "cancelled",
+     "src": 3,
+     "page": 1,
+     "quote": "no exit or consideration is to be paid to the existing security holders of JMT"
+    },
+    "announced_date": {
+     "value": "2023-08-22",
+     "src": 3,
+     "page": 1,
+     "quote": "all the shares of the existing securityholders of JMT will stand cancelled"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JMTAUTOLTD&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "f5e67dca12c8be0929a08a13ff0a89f6b13816bab97416fc26f06ba7e75269c5",
+     "retrieved_utc": "2026-12-22T22:31:49Z",
+     "title": "corporate-announcements?index=equities&symbol=JMTAUTOLTD&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_List__20261211122353.xlsx",
+     "sha256": "31b1941152b3f5fe81f118a13ee48dfdff6699b38d556c422a6bd83cfa45a044",
+     "retrieved_utc": "2026-12-22T22:38:00Z",
+     "title": "Suspension_List__20261211122353.xlsx",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/JMTAUTOLTD_22082023140859_Delisting_Disclosure_JMT_AUTO_LTD.pdf",
+     "sha256": "b9b1edbe5441ac037f9659955b9dacfe6e831369a2fdcdf94766e75520073066",
+     "retrieved_utc": "2026-12-23T07:20:39Z",
+     "title": "JMTAUTOLTD_22082023140859_Delisting_Disclosure_JMT_AUTO_LTD.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. JMTAUTOLTD. "
+   ],
+   "notes": "All events after 2023-03-31.",
+   "rules_gap": "Cancellation after the valuation window."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-NITINFIRE",
+  "list": 2,
+  "symbol": "NITINFIRE",
+  "list_symbols": [
+   "NITINFIRE"
+  ],
+  "company": "Nitin Fire Protection Industries Limited",
+  "on_lists": [
+   "Aug2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-NITINFIRE",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 3,
+     "quote": "8 | NITINFIRE | Nitin Fire Protection Industries Limited | INE489H01020 | 2022-02-11"
+    },
+    "suspended_date": {
+     "value": "2022-02-11",
+     "src": 1,
+     "page": 3,
+     "quote": "8 | NITINFIRE | Nitin Fire Protection Industries Limited | INE489H01020 | 2022-02-11"
+    },
+    "announced_date": {
+     "value": "2022-02-09",
+     "src": 2,
+     "page": 1,
+     "quote": "order of Liquidation passed by the Mumbai Bench of the National Company Law Tribunal (NCLT)on January 18, 2022"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 2,
+     "page": 1,
+     "quote": "order of Liquidation passed by the Mumbai Bench of the National Company Law Tribunal (NCLT)on January 18, 2022"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 3,
+     "quote": "8 | NITINFIRE | Nitin Fire Protection Industries Limited | INE489H01020 | 2022-02-11"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+     "retrieved_utc": "2026-12-22T22:37:57Z",
+     "title": "Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=NITINFIRE&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "7244a5a4ac481ee77838666eef5693cc2ca0b4ab630a65579d4397bc31900e7d",
+     "retrieved_utc": "2026-12-22T22:31:58Z",
+     "title": "corporate-announcements?index=equities&symbol=NITINFIRE&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. NITINFIRE. NSE circular announcing the suspension: not in the announcements feed."
+   ],
+   "notes": "Liquidation as a going concern. No payment or cancellation of the old equity documented. Not in delisted file."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-PUNJLLOYD",
+  "list": 2,
+  "symbol": "PUNJLLOYD",
+  "list_symbols": [
+   "PUNJLLOYD"
+  ],
+  "company": "Punj Lloyd Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-PUNJLLOYD",
+   "fields": {
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 3,
+     "quote": "9 | PUNJLLOYD | Punj Lloyd Limited | INE701B01021 | 2022-10-07"
+    },
+    "suspended_date": {
+     "value": "2022-10-07",
+     "src": 1,
+     "page": 3,
+     "quote": "9 | PUNJLLOYD | Punj Lloyd Limited | INE701B01021 | 2022-10-07"
+    },
+    "announced_date": {
+     "value": "2022-05-31",
+     "src": 2,
+     "page": 1,
+     "quote": "ordering Liquidation of the Corporate Debtor"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 2,
+     "page": 1,
+     "quote": "ordering Liquidation of the Corporate Debtor"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 3,
+     "quote": "9 | PUNJLLOYD | Punj Lloyd Limited | INE701B01021 | 2022-10-07"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+     "retrieved_utc": "2026-12-22T22:37:57Z",
+     "title": "Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=PUNJLLOYD&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "3e5c4374e95cc3a302d7149afdf131b04f3efc767ad71ac60e687b909473faf5",
+     "retrieved_utc": "2026-12-22T22:32:05Z",
+     "title": "corporate-announcements?index=equities&symbol=PUNJLLOYD&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. PUNJLLOYD. NSE circular announcing the suspension: not in the announcements feed."
+   ],
+   "notes": "Liquidation as a going concern. No payment or cancellation of the old equity documented. Not in delisted file."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-RELCAPITAL",
+  "list": 2,
+  "symbol": "RELCAPITAL",
+  "list_symbols": [
+   "RELCAPITAL"
+  ],
+  "company": "Reliance Capital Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-RELCAPITAL",
+   "fields": {
+    "suspended_date": {
+     "value": "2024-03-01",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 01, 2024"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 01, 2024"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 01, 2024"
+    },
+    "holder_outcome": {
+     "value": "cancelled",
+     "src": 1,
+     "page": 1,
+     "quote": "the entire existing share capital of Company shall be cancelled and extinguished for NIL consideration"
+    },
+    "effective_date": {
+     "value": "2025-02-13",
+     "src": 1,
+     "page": 1,
+     "quote": "w.e.f. February 13, 2025, pursuant to the Resolution Plan"
+    },
+    "announced_date": {
+     "value": "2024-02-29",
+     "src": 1,
+     "page": 1,
+     "quote": "pursuant to approval of the resolution plan by the Hon ble NCLT Mumbai Bench"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RELCAPITAL&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "68dd2c6f0172a58558b6820585369556a7ced2ef62731c8cdc9bb4b8817fba18",
+     "retrieved_utc": "2026-12-22T22:32:14Z",
+     "title": "corporate-announcements?index=equities&symbol=RELCAPITAL&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. RELCAPITAL. "
+   ],
+   "notes": "All events after 2023-03-31; the stock traded through the window.",
+   "rules_gap": "Cancellation for NIL announced and effective after the valuation window (2024-2025)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ROLTA",
+  "list": 2,
+  "symbol": "ROLTA",
+  "list_symbols": [
+   "ROLTA"
+  ],
+  "company": "Rolta India Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-ROLTA",
+   "fields": {
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 1,
+     "quote": "approved Resolution Plan pursuant to NCLT Order"
+    },
+    "suspended_date": {
+     "value": "2025-12-17",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. December 17, 2025"
+    },
+    "effective_date": {
+     "value": "2026-01-19",
+     "src": 1,
+     "page": 1,
+     "quote": "w.e.f. January 19, 2026, pursuant to Resolution plan"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "w.e.f. January 19, 2026"
+    },
+    "announced_date": {
+     "value": "2025-12-31",
+     "src": 2,
+     "page": 1,
+     "quote": "delisting of the existing equity shares of the Company"
+    },
+    "holder_outcome": {
+     "value": "cancelled",
+     "src": 2,
+     "page": 1,
+     "quote": "and the subsequent extinguishment of such equity shares"
+    },
+    "record_date": {
+     "value": "2026-01-17",
+     "src": 1,
+     "page": 1,
+     "quote": "fixed as Saturday, January 17, 2026"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ROLTA&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "9316a89cef3a183b868600e582c7fd70959f6fe92984057df868e9787c36651f",
+     "retrieved_utc": "2026-12-22T22:32:21Z",
+     "title": "corporate-announcements?index=equities&symbol=ROLTA&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/ROLTA_31122025190947_RoltaRecordDateDisclosure.pdf",
+     "sha256": "b1ae7bb577e508d504e58324dafed75eaede5e7e28c9775c02f0aa363cee481d",
+     "retrieved_utc": "2026-12-23T07:20:46Z",
+     "title": "ROLTA_31122025190947_RoltaRecordDateDisclosure.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ROLTA. "
+   ],
+   "notes": "All after the window. The record-date letter states extinguishment; no consideration amount stated in it.",
+   "rules_gap": "Extinguishment after the valuation window (2026)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-UBHOLDINGS",
+  "list": 2,
+  "symbol": "UBHOLDINGS",
+  "list_symbols": [
+   "UBHOLDINGS"
+  ],
+  "company": "United Breweries (Holdings) Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-UBHOLDINGS",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "announced_date": {
+     "value": "2018-05-22",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2018-09-11",
+     "src": 2,
+     "page": 1,
+     "quote": "UBHOLDINGS | INE696A01025 | United Breweries (Holdings) Limited | Main Board | 2018-09-11"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=UBHOLDINGS&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "27a0a554135bfae99d0413b701770a0c7f852b2ace5f7a76354a0133170d6443",
+     "retrieved_utc": "2026-12-22T22:32:25Z",
+     "title": "corporate-announcements?index=equities&symbol=UBHOLDINGS&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. UBHOLDINGS. Compulsory-delisting public notices."
+   ],
+   "notes": "Notice kind: NSE compulsory delisting. No payment by the company or promoter to remaining holders is documented (the exchange fair value is not a payment and was not recorded). Karnataka HC winding-up order (company intimation 2017-05-15). Suspension date not found."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-UJJIVAN",
+  "list": 2,
+  "symbol": "UJJIVAN",
+  "list_symbols": [
+   "UJJIVAN"
+  ],
+  "company": "Ujjivan Financial Services Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-UJJIVAN",
+   "fields": {
+    "suspended_date": {
+     "value": "2024-05-03",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. May 03, 2024"
+    },
+    "last_trade_date": {
+     "value": "2024-05-02",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on May 02, 2024"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. May 03, 2024"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. May 03, 2024"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 13,
+     "quote": "equity s hares of Ujjivan Small Finance Bank Ltd of Rs.10/ - each fully paid up for every 10 equity shares held in Ujjivan Financial Services Ltd"
+    },
+    "swap_new_shares": {
+     "value": 116,
+     "src": 2,
+     "page": 13,
+     "quote": "equity s hares of Ujjivan Small Finance Bank Ltd of Rs.10/ - each fully paid up for every 10 equity shares held in Ujjivan Financial Services Ltd"
+    },
+    "swap_old_shares": {
+     "value": 10,
+     "src": 2,
+     "page": 13,
+     "quote": "equity s hares of Ujjivan Small Finance Bank Ltd of Rs.10/ - each fully paid up for every 10 equity shares held in Ujjivan Financial Services Ltd"
+    },
+    "acquirer": {
+     "value": "UJJIVANSFB",
+     "src": 2,
+     "page": 13,
+     "quote": "equity s hares of Ujjivan Small Finance Bank Ltd of Rs.10/ - each fully paid up for every 10 equity shares held in Ujjivan Financial Services Ltd"
+    },
+    "effective_date": {
+     "value": "2024-04-30",
+     "src": 3,
+     "page": 1,
+     "quote": "the ‘Effective Date’ of the Scheme is April 30, 2024"
+    },
+    "record_date": {
+     "value": "2024-05-03",
+     "src": 1,
+     "page": 1,
+     "quote": "Record date for the purpose of Merger/HiveOff  is 03-May-2024"
+    },
+    "announced_date": {
+     "value": "2022-10-14",
+     "src": 1,
+     "page": 1,
+     "quote": "Board Approval - Intimation of Scheme of Amalgamation"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 13,
+     "quote": "equity s hares of Ujjivan Small Finance Bank Ltd of Rs.10/ - each fully paid up for every 10 equity shares held in Ujjivan Financial Services Ltd"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=UJJIVAN&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "4a1536779650f43b834e3005de3d4df47ea5198f081816d6a1c75a0bc94fca51",
+     "retrieved_utc": "2026-12-22T22:32:33Z",
+     "title": "corporate-announcements?index=equities&symbol=UJJIVAN&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/UJJIVAN_19042024181253_07_Intimation_NCLT_Sanction_Reverse_Merger.pdf",
+     "sha256": "ffffd2bd0bcf50a3f75332500ef54ff1037bd26bddac1fb81a84fd509a00e188",
+     "retrieved_utc": "2026-12-23T07:22:24Z",
+     "title": "UJJIVAN_19042024181253_07_Intimation_NCLT_Sanction_Reverse_Merger.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/UJJIVAN_30042024014035_10_UFSL_INC_28_Intimation_30042024.pdf",
+     "sha256": "6496f0442e28e2e2a94f4451352bace59a24a1aca3905ebf6bb0796905941583",
+     "retrieved_utc": "2026-12-23T07:25:24Z",
+     "title": "UJJIVAN_30042024014035_10_UFSL_INC_28_Intimation_30042024.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. UJJIVAN. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "All cessation events after 2023-03-31.",
+   "rules_gap": "Merger suspension and swap after the valuation window."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ABGSHIP",
+  "list": 2,
+  "symbol": "ABGSHIP",
+  "list_symbols": [
+   "ABGSHIP"
+  ],
+  "company": "ABG Shipyard Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-ABGSHIP",
+   "fields": {
+    "suspended_date": {
+     "value": "2019-05-16",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended with effect from May 16, 2019"
+    },
+    "last_trade_date": {
+     "value": "2019-05-15",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hour of trading on May 15, 2019"
+    },
+    "event_type": {
+     "value": "liquidation",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended with effect from May 16, 2019"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended with effect from May 16, 2019"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "appointment of official Liquidator and commencement of liquidation"
+    },
+    "effective_date": {
+     "value": "2020-03-02",
+     "src": 2,
+     "page": 1,
+     "quote": "ABGSHIP | INE067H01016 | ABG Shipyard Limited | Main Board | 2020-03-02"
+    },
+    "announced_date": {
+     "value": "2019-04-30",
+     "src": 1,
+     "page": 1,
+     "quote": "Initiation of Liquidation of ABG Shipyard Limited"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ABGSHIP&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "cfd80722dc1c9fd77effd7fe3de3b0deff6514f90658bc61534932c130f8cbc4",
+     "retrieved_utc": "2026-12-22T22:32:40Z",
+     "title": "corporate-announcements?index=equities&symbol=ABGSHIP&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ABGSHIP. "
+   ],
+   "notes": "Liquidation, then compulsory delisting. No payment to holders documented."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ABIRLANUVO",
+  "list": 2,
+  "symbol": "ABIRLANUVO",
+  "list_symbols": [
+   "ABIRLANUVO"
+  ],
+  "company": "Aditya Birla Nuvo Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-ABIRLANUVO",
+   "fields": {
+    "suspended_date": {
+     "value": "2017-07-05",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. July 05, 2017"
+    },
+    "last_trade_date": {
+     "value": "2017-07-04",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on July 04, 2017"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. July 05, 2017"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. July 05, 2017"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 2,
+     "quote": "15 (fifteen) equity shares of Grasim of the face value of Rs.2 each (Rupees Two each) credited as fully paid up for every 10 (ten) equity shares of Rs.10 each"
+    },
+    "swap_new_shares": {
+     "value": 15,
+     "src": 2,
+     "page": 2,
+     "quote": "15 (fifteen) equity shares of Grasim of the face value of Rs.2 each (Rupees Two each) credited as fully paid up for every 10 (ten) equity shares of Rs.10 each"
+    },
+    "swap_old_shares": {
+     "value": 10,
+     "src": 2,
+     "page": 2,
+     "quote": "15 (fifteen) equity shares of Grasim of the face value of Rs.2 each (Rupees Two each) credited as fully paid up for every 10 (ten) equity shares of Rs.10 each"
+    },
+    "acquirer": {
+     "value": "GRASIM",
+     "src": 2,
+     "page": 2,
+     "quote": "15 (fifteen) equity shares of Grasim of the face value of Rs.2 each (Rupees Two each) credited as fully paid up for every 10 (ten) equity shares of Rs.10 each"
+    },
+    "effective_date": {
+     "value": "2017-07-01",
+     "src": 2,
+     "page": 1,
+     "quote": "declared the Effective Date 1 of the Scheme to be as Saturday, the 1st day of July, 2017"
+    },
+    "record_date": {
+     "value": "2017-07-06",
+     "src": 2,
+     "page": 2,
+     "quote": "fixed Thursday, the 6th July, 2017, as the Record Date 1"
+    },
+    "announced_date": {
+     "value": "2015-05-04",
+     "src": 1,
+     "page": 1,
+     "quote": "approved a Composite Scheme of Arrangement"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 2,
+     "quote": "15 (fifteen) equity shares of Grasim of the face value of Rs.2 each"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 2,
+     "quote": "for every 10 (ten) equity shares of Rs.10 each (Rupees Ten each) fully paid up held by the equity shareholders in the Company"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ABIRLANUVO&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "2d8e5975a79bb23bac356001bd3482431304c1cffc10daecb6727a9057f4c695",
+     "retrieved_utc": "2026-12-22T22:32:47Z",
+     "title": "corporate-announcements?index=equities&symbol=ABIRLANUVO&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/ABIRLANUVO_record_20062017195925.zip",
+     "sha256": "f951f13b834953d7b1cdc98a30c66e290a1a47008a27f6eca5e431268b9a59bf",
+     "retrieved_utc": "2026-12-23T07:18:32Z",
+     "title": "ABIRLANUVO_record_20062017195925.zip",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ABIRLANUVO. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "Scheme also demerged Grasim financial services into Aditya Birla Capital (ABFSL) with a later Record Date 2, affecting Grasim holders including former ABNL holders; that entitlement is not quantified here.",
+   "rules_gap": "Composite scheme: after the swap into Grasim a second step (demerger to Aditya Birla Capital) applies to the new Grasim shares."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ADVANTA",
+  "list": 2,
+  "symbol": "ADVANTA",
+  "list_symbols": [
+   "ADVANTA"
+  ],
+  "company": "Advanta Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date",
+   "trading_resumed",
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-ADVANTA",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "sanctioned the Scheme of amalgamation of Advanta Limited"
+    },
+    "trading_resumed": {
+     "value": null
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 1,
+     "page": 1,
+     "quote": "For every one equity share of the Transferor Company of the face value of Rs. 2/- (Rupees Two) each"
+    },
+    "swap_new_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "For every one equity share of the Transferor Company of the face value of Rs. 2/- (Rupees Two) each"
+    },
+    "swap_old_shares": {
+     "value": 1,
+     "src": 1,
+     "page": 1,
+     "quote": "For every one equity share of the Transferor Company of the face value of Rs. 2/- (Rupees Two) each"
+    },
+    "acquirer": {
+     "value": "UPL",
+     "src": 1,
+     "page": 1,
+     "quote": "1 (one) equity share of the Transferee Company of Rs. 2/- (Rupees Two) each fully paid up"
+    },
+    "acquirer_face_value": {
+     "value": 2,
+     "src": 1,
+     "page": 1,
+     "quote": "1 (one) equity share of the Transferee Company of Rs. 2/- (Rupees Two) each fully paid up"
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 1,
+     "page": 1,
+     "quote": "face value of Rs. 2/- (Rupees Two) each fully paid up held"
+    },
+    "effective_date": {
+     "value": "2016-07-20",
+     "src": 1,
+     "page": 1,
+     "quote": "The Scheme has become effective on 20 July 2016"
+    },
+    "record_date": {
+     "value": "2016-08-02",
+     "src": 1,
+     "page": 1,
+     "quote": "2nd August, 2016 has been fixed as the Record date"
+    },
+    "announced_date": {
+     "value": "2015-11-23",
+     "src": 2,
+     "page": 1,
+     "quote": "approved inter alia the proposal for the amalgamation"
+    },
+    "shares_available_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Advanta.zip",
+     "sha256": "3d0263a121b0a27098936406365d78ee371686d2918f29c5f22fd5a2a60385ae",
+     "retrieved_utc": "2026-12-23T07:16:18Z",
+     "title": "Advanta.zip",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ADVANTA&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "0e414db2b2653e1f915bfa6b2eabf7211d1036d218dc5d696ba6d0fc47993880",
+     "retrieved_utc": "2026-12-22T22:32:54Z",
+     "title": "corporate-announcements?index=equities&symbol=ADVANTA&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date",
+    "trading_resumed",
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ADVANTA. NSE suspension message for ADVANTA not in feed or workbooks."
+   ],
+   "notes": "Each share also receives 3 preference shares of UPL of Rs 10 each (compulsorily convertible for non-residents, optionally convertible for residents).",
+   "rules_gap": "Consideration includes preference shares besides UPL equity."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ALBK",
+  "list": 2,
+  "symbol": "ALBK",
+  "list_symbols": [
+   "ALBK"
+  ],
+  "company": "Allahabad Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date",
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-ALBK",
+   "fields": {
+    "suspended_date": {
+     "value": "2020-03-20",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 20, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-03-19",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 19, 2020"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 20, 2020"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 20, 2020"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "equity shares of t l0.00 each of Indian Bank (Transferee Bank) for every 1000 (One thousand) equity shares"
+    },
+    "swap_new_shares": {
+     "value": 115,
+     "src": 2,
+     "page": 1,
+     "quote": "equity shares of t l0.00 each of Indian Bank (Transferee Bank) for every 1000 (One thousand) equity shares"
+    },
+    "swap_old_shares": {
+     "value": 1000,
+     "src": 2,
+     "page": 1,
+     "quote": "equity shares of t l0.00 each of Indian Bank (Transferee Bank) for every 1000 (One thousand) equity shares"
+    },
+    "acquirer": {
+     "value": "INDIANB",
+     "src": 2,
+     "page": 1,
+     "quote": "equity shares of t l0.00 each of Indian Bank (Transferee Bank) for every 1000 (One thousand) equity shares"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2020-03-23",
+     "src": 3,
+     "page": 1,
+     "quote": "23rd March 2020 has been fixed as Record Date"
+    },
+    "announced_date": {
+     "value": "2020-03-05",
+     "src": 1,
+     "page": 1,
+     "quote": "Approval of Fair Equity Share Exchange Ratio"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "every 1000 (One thousand) equity shares of t l0.00 each of Allahabad Bank"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ALBK&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "ffd694bf74d827be6a3b6e5fbee435bdade0075bb31c60b01eb5bb3d1756ae3c",
+     "retrieved_utc": "2026-12-22T22:33:00Z",
+     "title": "corporate-announcements?index=equities&symbol=ALBK&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/ALBK_05032020215752_Approval_Share_Exchange_Ratio.pdf",
+     "sha256": "d40e306beb38a5c4d7610d98abfb7923fbe5fe8f8f3411db8f0f54e3a123a065",
+     "retrieved_utc": "2026-12-23T07:15:42Z",
+     "title": "ALBK_05032020215752_Approval_Share_Exchange_Ratio.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/ALBK_06032020161106_ALBK.pdf",
+     "sha256": "87fa7908bc7cea57935208e251791104924cdfba0e2368b2a5c0c3ba4a783038",
+     "retrieved_utc": "2026-12-23T07:15:40Z",
+     "title": "ALBK_06032020161106_ALBK.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "effective_date",
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ALBK. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "Scheme commencement date (gazette) not found in the documents fetched for Indian Bank/Allahabad Bank; only the 2020-04-01 allotment meeting of Indian Bank."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ALOKTEXT",
+  "list": 2,
+  "symbol": "ALOKTEXT",
+  "list_symbols": [
+   "ALOKTEXT"
+  ],
+  "company": "Alok Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-ALOKTEXT",
+   "fields": {
+    "suspended_date": {
+     "value": "2020-01-31",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. January 31, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-01-30",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on January 30, 2020"
+    },
+    "event_type": {
+     "value": "capital_reduction",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. January 31, 2020"
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 2,
+     "page": 1,
+     "quote": "ALOKINDS,Alok Industries Limited,EQ,19-FEB-2020"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 3,
+     "page": 1,
+     "quote": "Reduction in the face value of the Subscribed, Issued and Paid-up Equity Share Capital of the Company from Rs. 10/- to Re. 1/- per share"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 1,
+     "quote": "Reduction in the face value of the Subscribed, Issued and Paid-up Equity Share Capital of the Company from Rs. 10/- to Re. 1/- per share"
+    },
+    "record_date": {
+     "value": "2020-02-03",
+     "src": 1,
+     "page": 1,
+     "quote": "fixed Record Date as February 3, 2020"
+    },
+    "announced_date": {
+     "value": "2020-01-23",
+     "src": 3,
+     "page": 1,
+     "quote": "for the purpose of effecting the reduction of face value of each existing equity share"
+    },
+    "resumed_date": {
+     "value": "2020-02-19",
+     "src": 2,
+     "page": 1,
+     "quote": "ALOKINDS,Alok Industries Limited,EQ,19-FEB-2020"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ALOKTEXT&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "cb39802c00398b312331f5d1a38f14504e5ca0bb25c3ef33195a411cfa1ee884",
+     "retrieved_utc": "2026-12-22T22:33:10Z",
+     "title": "corporate-announcements?index=equities&symbol=ALOKTEXT&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
+     "retrieved_utc": "2026-12-22T22:47:07Z",
+     "title": "EQUITY_L.csv",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_23012020080627_ALOKTEXT_006.pdf",
+     "sha256": "1a8aab1ab9046d1f3a16c0fd6909e883b984513b05579a2c251d14d1e9b0e036",
+     "retrieved_utc": "2026-12-23T07:16:25Z",
+     "title": "listcontract1_23012020080627_ALOKTEXT_006.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ALOKTEXT. ALOKINDS announcements."
+   ],
+   "notes": "Resolution-plan capital reduction: face value Rs 10 to Re 1, share count unchanged, no payment. Resumed as ALOKINDS. Resumption date is the EQUITY_L listing date."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ANDHRABANK",
+  "list": 2,
+  "symbol": "ANDHRABANK",
+  "list_symbols": [
+   "ANDHRABANK"
+  ],
+  "company": "Andhra Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-ANDHRABANK",
+   "fields": {
+    "suspended_date": {
+     "value": "2020-03-20",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 20, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-03-19",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 19, 2020"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 20, 2020"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 20, 2020"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 2,
+     "quote": "325 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India fol- every 1,000 equity shares"
+    },
+    "swap_new_shares": {
+     "value": 325,
+     "src": 2,
+     "page": 2,
+     "quote": "325 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India fol- every 1,000 equity shares"
+    },
+    "swap_old_shares": {
+     "value": 1000,
+     "src": 2,
+     "page": 2,
+     "quote": "325 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India fol- every 1,000 equity shares"
+    },
+    "acquirer": {
+     "value": "UNIONBANK",
+     "src": 2,
+     "page": 2,
+     "quote": "325 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India fol- every 1,000 equity shares"
+    },
+    "effective_date": {
+     "value": "2020-04-01",
+     "src": 3,
+     "page": 1,
+     "quote": "It shall come into force on April 1, 2020"
+    },
+    "record_date": {
+     "value": "2020-03-23",
+     "src": 1,
+     "page": 1,
+     "quote": "fixed Record Date as March 23, 2020"
+    },
+    "announced_date": {
+     "value": "2019-08-31",
+     "src": 1,
+     "page": 1,
+     "quote": "Andhra Bank has informed the Exchange about Amalgamation/Mer"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 2,
+     "quote": "325 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 2,
+     "quote": "every 1,000 equity shares of the face value of Rs,10 each"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ANDHRABANK&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "a90c8b7f98c019348c7ef2ebd8a9801467ab98be57283c176dc223bcf7534ee6",
+     "retrieved_utc": "2026-12-22T22:33:17Z",
+     "title": "corporate-announcements?index=equities&symbol=ANDHRABANK&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/ANDHRABANK_05032020174220_shareexchangeratioandscheme.pdf",
+     "sha256": "9db3309e2d031f798da725476a8ee0279bf757be729c0810626cfaef1ccef465",
+     "retrieved_utc": "2026-12-23T07:15:45Z",
+     "title": "ANDHRABANK_05032020174220_shareexchangeratioandscheme.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
+     "sha256": "089655824e29f7ce3cbbf245e318713d83d71b306844bae88f4936e15e180e0e",
+     "retrieved_utc": "2026-12-23T07:15:52Z",
+     "title": "CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ANDHRABANK. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-BHARATFIN",
+  "list": 2,
+  "symbol": "BHARATFIN",
+  "list_symbols": [
+   "BHARATFIN",
+   "SKSMICRO"
+  ],
+  "company": "Bharat Financial Inclusion Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-BHARATFIN",
+   "fields": {
+    "suspended_date": {
+     "value": "2019-07-03",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. July 03, 2019"
+    },
+    "last_trade_date": {
+     "value": "2019-07-02",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on July 02, 2019"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. July 03, 2019"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. July 03, 2019"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "639 (six hundred and thirty nine) equity shares of the Bank, credited as fully paid-up, for every 1,000"
+    },
+    "swap_new_shares": {
+     "value": 639,
+     "src": 2,
+     "page": 1,
+     "quote": "639 (six hundred and thirty nine) equity shares of the Bank, credited as fully paid-up, for every 1,000"
+    },
+    "swap_old_shares": {
+     "value": 1000,
+     "src": 2,
+     "page": 1,
+     "quote": "639 (six hundred and thirty nine) equity shares of the Bank, credited as fully paid-up, for every 1,000"
+    },
+    "acquirer": {
+     "value": "INDUSINDBK",
+     "src": 2,
+     "page": 1,
+     "quote": "639 (six hundred and thirty nine) equity shares of the Bank, credited as fully paid-up, for every 1,000"
+    },
+    "effective_date": {
+     "value": "2019-07-04",
+     "src": 2,
+     "page": 1,
+     "quote": "fixed Thursday, July 4, 20 I 9 as the Effective Date"
+    },
+    "record_date": {
+     "value": "2019-07-04",
+     "src": 2,
+     "page": 1,
+     "quote": "also fixed Thursday, July 4, 2019 as the Record Date"
+    },
+    "announced_date": {
+     "value": "2017-02-02",
+     "src": 1,
+     "page": 1,
+     "quote": "IndusInd Bank-Bharat Financial deal likely to be a share swap"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "equity shares of the face value of INR 10/-(Rupees ten) each"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=BHARATFIN&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "a8b1fc847a3f7949089b7fc15b37b97c644cd87a1496ec090e15669c3b256da7",
+     "retrieved_utc": "2026-12-22T22:33:23Z",
+     "title": "corporate-announcements?index=equities&symbol=BHARATFIN&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_20062019132505_Bharat_RD_126.pdf",
+     "sha256": "2d4615510b35f02d6b067015eb513d2e4f44681723674bffa5f10a5e61f5eadf",
+     "retrieved_utc": "2026-12-23T07:16:05Z",
+     "title": "listcontract3_20062019132505_Bharat_RD_126.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. BHARATFIN. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "announced_date is the first exchange clarification on news; formal board approval date not separately located. Scheme also offered share warrants of IndusInd to promoters only."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-BRFL",
+  "list": 2,
+  "symbol": "BRFL",
+  "list_symbols": [
+   "BRFL"
+  ],
+  "company": "Bombay Rayon Fashions Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "holder_outcome",
+   "trading_resumed"
+  ],
+  "finder": {
+   "id": "L2-BRFL",
+   "fields": {
+    "event_type": {
+     "value": "suspension",
+     "src": 1,
+     "page": 2,
+     "quote": "36 | BRFL | Bombay Rayon Fashions Limited | INE589G01011 | 2022-05-23 | 2022-12-12"
+    },
+    "suspended_date": {
+     "value": "2022-05-23",
+     "src": 1,
+     "page": 2,
+     "quote": "36 | BRFL | Bombay Rayon Fashions Limited | INE589G01011 | 2022-05-23 | 2022-12-12"
+    },
+    "last_trade_date": {
+     "value": "2022-12-12",
+     "src": 1,
+     "page": 2,
+     "quote": "36 | BRFL | Bombay Rayon Fashions Limited | INE589G01011 | 2022-05-23 | 2022-12-12"
+    },
+    "holder_outcome": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+     "retrieved_utc": "2026-12-22T22:37:57Z",
+     "title": "Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "n": 1
+    }
+   ],
+   "missing": [
+    "holder_outcome",
+    "trading_resumed"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. BRFL. Announcements after 2022-05 for revocation: none found."
+   ],
+   "notes": "SOP suspension. CIRP admitted by order dated 2022-06-07. BRFL still appears in later announcements to 2026.",
+   "rules_gap": "SOP suspension: suspended 2022-05-23, last day of trading 2022-12-12 (inside the holding valuation window); no delisting, no payment."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-CAIRN",
+  "list": 2,
+  "symbol": "CAIRN",
+  "list_symbols": [
+   "CAIRN"
+  ],
+  "company": "Cairn India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-CAIRN",
+   "fields": {
+    "suspended_date": {
+     "value": "2017-04-26",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. April 26, 2017"
+    },
+    "last_trade_date": {
+     "value": "2017-04-25",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on April 25, 2017"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. April 26, 2017"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. April 26, 2017"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 3,
+     "quote": "1 (One) equity share in Vedanta of face value INR 1 each"
+    },
+    "swap_new_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 3,
+     "quote": "1 (One) equity share in Vedanta of face value INR 1 each"
+    },
+    "swap_old_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 3,
+     "quote": "1 (One) equity share in Vedanta of face value INR 1 each"
+    },
+    "acquirer": {
+     "value": "VEDL",
+     "src": 2,
+     "page": 3,
+     "quote": "1 (One) equity share in Vedanta of face value INR 1 each"
+    },
+    "effective_date": {
+     "value": "2017-04-11",
+     "src": 2,
+     "page": 1,
+     "quote": "effective as on Tuesday, April 11, 2017"
+    },
+    "record_date": {
+     "value": "2017-04-27",
+     "src": 2,
+     "page": 3,
+     "quote": "Thursday 27 April, 2017 has been fixed as the Record date"
+    },
+    "announced_date": {
+     "value": "2015-06-09",
+     "src": 1,
+     "page": 1,
+     "quote": "potential merger of Vedanta Limited and the Company"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": 1,
+     "src": 2,
+     "page": 3,
+     "quote": "1 (One) equity share in Vedanta of face value INR 1 each"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CAIRN&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "15c564d32944c9755b83afe54da3cb427a01f2b13728f22defb751298c554482",
+     "retrieved_utc": "2026-12-22T22:33:32Z",
+     "title": "corporate-announcements?index=equities&symbol=CAIRN&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/PressRelease_11042017191316_728.zip",
+     "sha256": "4d30674fa8caa3abc943844b81cffa5ff1703750ad81ac030b2bc1111c094634",
+     "retrieved_utc": "2026-12-23T07:16:56Z",
+     "title": "PressRelease_11042017191316_728.zip",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CAIRN. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "Each share also receives 4 7.5% Redeemable Preference Shares of Vedanta, face value INR 10, tenure 18 months; Vedanta allotment committee approved allotment 2017-04-28. Revised from 1 preference share (2015).",
+   "rules_gap": "Consideration includes 4 redeemable preference shares per share besides 1 Vedanta equity share."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-CAPF",
+  "list": 2,
+  "symbol": "CAPF",
+  "list_symbols": [
+   "CAPF"
+  ],
+  "company": "Capital First Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-CAPF",
+   "fields": {
+    "suspended_date": {
+     "value": "2018-12-28",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. December 28, 2018"
+    },
+    "last_trade_date": {
+     "value": "2018-12-27",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on December 27, 2018"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. December 28, 2018"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. December 28, 2018"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 2,
+     "quote": "139 Equity Shares of Rs. 10 each of IDFC Bank, fully paid-up, for every 10 Equity Shares of Rs. 10 each"
+    },
+    "swap_new_shares": {
+     "value": 139,
+     "src": 2,
+     "page": 2,
+     "quote": "139 Equity Shares of Rs. 10 each of IDFC Bank, fully paid-up, for every 10 Equity Shares of Rs. 10 each"
+    },
+    "swap_old_shares": {
+     "value": 10,
+     "src": 2,
+     "page": 2,
+     "quote": "139 Equity Shares of Rs. 10 each of IDFC Bank, fully paid-up, for every 10 Equity Shares of Rs. 10 each"
+    },
+    "acquirer": {
+     "value": "IDFCFIRSTB",
+     "src": 2,
+     "page": 2,
+     "quote": "139 Equity Shares of Rs. 10 each of IDFC Bank, fully paid-up, for every 10 Equity Shares of Rs. 10 each"
+    },
+    "effective_date": {
+     "value": "2018-12-18",
+     "src": 2,
+     "page": 1,
+     "quote": "the Scheme becoming effective from December 18, 2018"
+    },
+    "record_date": {
+     "value": "2018-12-31",
+     "src": 2,
+     "page": 1,
+     "quote": "approved and fixed, Monday, December 31, 2018 as the"
+    },
+    "announced_date": {
+     "value": "2018-01-11",
+     "src": 1,
+     "page": 1,
+     "quote": "IDFC Bank, Capital First explore merger"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 2,
+     "quote": "139 Equity Shares of Rs. 10 each of IDFC Bank, fully paid-up, for every 10 Equity Shares of Rs. 10 each"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 2,
+     "quote": "139 Equity Shares of Rs. 10 each of IDFC Bank, fully paid-up, for every 10 Equity Shares of Rs. 10 each"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CAPF&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "9e5413fb501f819b121e3ff86bd0c646a4205621fcb2f09a601c1acc871e3ea5",
+     "retrieved_utc": "2026-12-22T22:33:41Z",
+     "title": "corporate-announcements?index=equities&symbol=CAPF&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract4_1912201882539_CFL_Intimation_of_Record_Date_Equity_008.pdf",
+     "sha256": "29ea03003f9c5af3ad016752fc80e75ef21ed5bd3cac8b209aa9894557bbec62",
+     "retrieved_utc": "2026-12-23T07:16:07Z",
+     "title": "listcontract4_1912201882539_CFL_Intimation_of_Record_Date_Equity_008.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CAPF. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "IDFC Bank later renamed IDFC First Bank. announced_date is the first exchange clarification on news."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-CASTEXTECH",
+  "list": 2,
+  "symbol": "CASTEXTECH",
+  "list_symbols": [
+   "AMTEKINDIA"
+  ],
+  "company": "Castex Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-CASTEXTECH",
+   "fields": {
+    "suspended_date": {
+     "value": "2021-12-07",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f December 07, 2021"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "event_type": {
+     "value": "insolvency_resolution",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f December 07, 2021"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f December 07, 2021"
+    },
+    "effective_date": {
+     "value": "2021-12-07",
+     "src": 2,
+     "page": 1,
+     "quote": "CASTEXTECH | INE068D01021 | Castex Technologies Limited | Main Board | 2021-12-07"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "approved Resolution Plan provides for delisting without any exit price to the existing equity sharehol"
+    },
+    "announced_date": {
+     "value": "2020-03-17",
+     "src": 1,
+     "page": 1,
+     "quote": "Approval of Resolution Plan"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CASTEXTECH&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "22babfaddac0c396bf5b8bd3236eeab2edb7d5cfccbe2cc6e3bb9bb1385d77af",
+     "retrieved_utc": "2026-12-22T22:33:49Z",
+     "title": "corporate-announcements?index=equities&symbol=CASTEXTECH&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CASTEXTECH (ex AMTEKINDIA). "
+   ],
+   "notes": "Delisting without any exit price; no explicit cancellation quoted. A second NSE message gives closing hours 2021-12-06 for the delisting, after the July suspension, so not used as last trade date."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-CASTROL",
+  "list": 2,
+  "symbol": "CASTROL",
+  "list_symbols": [
+   "CASTROL"
+  ],
+  "company": "Castrol India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "cash_available_date"
+  ],
+  "finder": {
+   "id": "L2-CASTROL",
+   "fields": {
+    "suspended_date": {
+     "value": "2014-02-28",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 28, 2014"
+    },
+    "last_trade_date": {
+     "value": "2014-02-26",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on February 26, 2014"
+    },
+    "event_type": {
+     "value": "capital_reduction",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 28, 2014"
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 2,
+     "page": 1,
+     "quote": "CASTROLIND,Castrol India Limited,EQ,14-MAR-2014"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 2,
+     "quote": "equity shares of Rs. 10/- (Rupees Ten) each, fully paid up, to"
+    },
+    "cash_per_share": {
+     "value": 5,
+     "src": 1,
+     "page": 1,
+     "quote": "payment of Rs 5/- per Equity Share as per the scheme of Capital Reduction"
+    },
+    "record_date": {
+     "value": "2014-03-03",
+     "src": 1,
+     "page": 1,
+     "quote": "Record Date as March 03, 2014"
+    },
+    "holder_outcome": {
+     "value": "shares_and_cash",
+     "src": 1,
+     "page": 1,
+     "quote": "payment of Rs 5/- per Equity Share as per the scheme of Capital Reduction"
+    },
+    "announced_date": {
+     "value": "2014-01-24",
+     "src": 1,
+     "page": 1,
+     "quote": "confirming reduction of Capital on January 20, 2014"
+    },
+    "effective_date": {
+     "value": "2014-01-20",
+     "src": 3,
+     "page": 2,
+     "quote": "registered by the Registrar of Companies on the 20th Day of January 2014"
+    },
+    "resumed_date": {
+     "value": "2014-03-14",
+     "src": 2,
+     "page": 1,
+     "quote": "CASTROLIND,Castrol India Limited,EQ,14-MAR-2014"
+    },
+    "cash_available_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CASTROL&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "99641abe0289b5c4804a8054b41e60b5127a51a511c1ccf6435ce74615579d1e",
+     "retrieved_utc": "2026-12-22T22:33:55Z",
+     "title": "corporate-announcements?index=equities&symbol=CASTROL&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
+     "retrieved_utc": "2026-12-22T22:47:07Z",
+     "title": "EQUITY_L.csv",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/CASTROl_24012014_24012014095346.zip",
+     "sha256": "9800e384edda92bc9150fd357c2a40d8dda893d9900d50021c33b249462525da",
+     "retrieved_utc": "2026-12-23T07:16:23Z",
+     "title": "CASTROl_24012014_24012014095346.zip",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "cash_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CASTROL. CASTROLIND announcements."
+   ],
+   "notes": "Face value reduced Rs 10 to Rs 5 with Rs 5 paid per share; share count unchanged. Resumed under new symbol CASTROLIND (EQUITY_L listing date 2014-03-14). Shareholders keep the shares."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-CMC",
+  "list": 2,
+  "symbol": "CMC",
+  "list_symbols": [
+   "CMC"
+  ],
+  "company": "CMC Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date",
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-CMC",
+   "fields": {
+    "suspended_date": {
+     "value": "2015-09-30",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. September 30, 2015"
+    },
+    "last_trade_date": {
+     "value": "2015-09-29",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on September 29, 2015"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. September 30, 2015"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. September 30, 2015"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 2,
+     "quote": "shall issue and allot 79 equity shares of Re.1 each fully paid up in its capital in respect of every 100 equity shares of Rs.10 each"
+    },
+    "swap_new_shares": {
+     "value": 79,
+     "src": 2,
+     "page": 2,
+     "quote": "shall issue and allot 79 equity shares of Re.1 each fully paid up in its capital in respect of every 100 equity shares of Rs.10 each"
+    },
+    "swap_old_shares": {
+     "value": 100,
+     "src": 2,
+     "page": 2,
+     "quote": "shall issue and allot 79 equity shares of Re.1 each fully paid up in its capital in respect of every 100 equity shares of Rs.10 each"
+    },
+    "acquirer": {
+     "value": "TCS",
+     "src": 2,
+     "page": 2,
+     "quote": "shall issue and allot 79 equity shares of Re.1 each fully paid up in its capital in respect of every 100 equity shares of Rs.10 each"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2015-10-01",
+     "src": 1,
+     "page": 1,
+     "quote": "TCS has fixed October 01, 2015 as the Record Date"
+    },
+    "announced_date": {
+     "value": "2014-10-16",
+     "src": 1,
+     "page": 1,
+     "quote": "approved the Scheme of Amalgamation of the Company with Tata Consultancy"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": 1,
+     "src": 2,
+     "page": 2,
+     "quote": "shall issue and allot 79 equity shares of Re.1 each fully paid up in its capital in respect of every 100 equity shares of Rs.10 each"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 2,
+     "quote": "shall issue and allot 79 equity shares of Re.1 each fully paid up in its capital in respect of every 100 equity shares of Rs.10 each"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CMC&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "4d98cbc6298b97f250c6d10950d699b77a99801f069ce615dc890813abee87b5",
+     "retrieved_utc": "2026-12-22T22:34:00Z",
+     "title": "corporate-announcements?index=equities&symbol=CMC&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/TCS_CMC_RD_22092015101811.zip",
+     "sha256": "190763c2d6833c79f8437483cc91790c727cf7e4d2c65af4d88dfc4d61151ba1",
+     "retrieved_utc": "2026-12-23T07:15:31Z",
+     "title": "TCS_CMC_RD_22092015101811.zip",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "effective_date",
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CMC. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "Legal effective date not stated in the documents read (TCS record-date letter gives the High Court sanction only)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-COFFEEDAY",
+  "list": 2,
+  "symbol": "COFFEEDAY",
+  "list_symbols": [
+   "COFFEEDAY"
+  ],
+  "company": "Coffee Day Enterprises Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-COFFEEDAY",
+   "fields": {
+    "suspended_date": {
+     "value": "2020-02-03",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended with effect from February 03, 2020"
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "event_type": {
+     "value": "suspension",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended with effect from February 03, 2020"
+    },
+    "trading_resumed": {
+     "value": "yes",
+     "src": 2,
+     "page": 1,
+     "quote": "The Trading in the securities of the company will be resumed from 26th April 2021"
+    },
+    "resumed_date": {
+     "value": "2021-04-26",
+     "src": 2,
+     "page": 1,
+     "quote": "The Trading in the securities of the company will be resumed from 26th April 2021"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 2,
+     "page": 1,
+     "quote": "The Trading in the securities of the company will be resumed from 26th April 2021"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=COFFEEDAY&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "fb6069621c1fdeae522f10d06006abae62abc9c0084b6e943565df9c6a4608e9",
+     "retrieved_utc": "2026-12-22T22:34:04Z",
+     "title": "corporate-announcements?index=equities&symbol=COFFEEDAY&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/COFFEEDAY_17042021132304_RevocationDisclosure.pdf",
+     "sha256": "c19aad998bfa91f930951ce166fdfb4969afe4161955a4bf34baf4941ebe2276",
+     "retrieved_utc": "2026-12-23T07:20:31Z",
+     "title": "COFFEEDAY_17042021132304_RevocationDisclosure.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. COFFEEDAY. "
+   ],
+   "notes": "Suspended for LODR non-compliance, later revoked. A proposed compulsory delisting notice (2020-11-11) did not proceed."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-COREEDUTEC",
+  "list": 2,
+  "symbol": "COREEDUTEC",
+  "list_symbols": [
+   "COREEDUTEC"
+  ],
+  "company": "CORE Education & Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-COREEDUTEC",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "announced_date": {
+     "value": "2018-02-28",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2018-07-02",
+     "src": 2,
+     "page": 1,
+     "quote": "COREEDUTEC | INE247G01024 | Core Education & Technologies Limited | Main Board | 2018-07-02"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=COREEDUTEC&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "ddeb80708aa23161bac799e1c87f581133b6e09fb5e6b9804fc61e8e896bc748",
+     "retrieved_utc": "2026-12-22T22:34:08Z",
+     "title": "corporate-announcements?index=equities&symbol=COREEDUTEC&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. COREEDUTEC. Compulsory-delisting public notices."
+   ],
+   "notes": "Notice kind: NSE compulsory delisting. No payment by the company or promoter to remaining holders is documented (the exchange fair value is not a payment and was not recorded). Suspension date not found."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-CORPBANK",
+  "list": 2,
+  "symbol": "CORPBANK",
+  "list_symbols": [
+   "CORPBANK"
+  ],
+  "company": "Corporation Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-CORPBANK",
+   "fields": {
+    "suspended_date": {
+     "value": "2020-03-20",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 20, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-03-19",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 19, 2020"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 20, 2020"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 20, 2020"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 2,
+     "quote": "330 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India for every 1,000 equity shares"
+    },
+    "swap_new_shares": {
+     "value": 330,
+     "src": 2,
+     "page": 2,
+     "quote": "330 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India for every 1,000 equity shares"
+    },
+    "swap_old_shares": {
+     "value": 1000,
+     "src": 2,
+     "page": 2,
+     "quote": "330 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India for every 1,000 equity shares"
+    },
+    "acquirer": {
+     "value": "UNIONBANK",
+     "src": 2,
+     "page": 2,
+     "quote": "330 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India for every 1,000 equity shares"
+    },
+    "effective_date": {
+     "value": "2020-04-01",
+     "src": 2,
+     "page": 1,
+     "quote": "It shall come into force on April 1, 2020"
+    },
+    "record_date": {
+     "value": "2020-03-23",
+     "src": 1,
+     "page": 1,
+     "quote": "fixed Record Date as March 23, 2020"
+    },
+    "announced_date": {
+     "value": "2019-11-23",
+     "src": 1,
+     "page": 1,
+     "quote": "In-principle approval of Alternative Mechanism"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 2,
+     "quote": "330 equity shares of the face value of Rs.10 each"
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 2,
+     "quote": "for every 1,000 equity shares of the face value of Rs.2 each fully paid up held in the Corporation Bank"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CORPBANK&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "1893baaf1450641067b7e459de7ed9b6498c959798c1baecde9955032b298cc8",
+     "retrieved_utc": "2026-12-22T22:34:13Z",
+     "title": "corporate-announcements?index=equities&symbol=CORPBANK&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
+     "sha256": "089655824e29f7ce3cbbf245e318713d83d71b306844bae88f4936e15e180e0e",
+     "retrieved_utc": "2026-12-23T07:15:52Z",
+     "title": "CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. CORPBANK. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-COX&KINGS",
+  "list": 2,
+  "symbol": "COX&KINGS",
+  "list_symbols": [
+   "COX&KINGS"
+  ],
+  "company": "Cox & Kings Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-COX&KINGS",
+   "fields": {
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "decided to delist (withdraw the admission to dealings in) the equity shares of the following company w.e.f. February 23, 2023"
+    },
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "in terms of Regulation 32 (5) (a) of Securities and Exchange Board of India (Delisting of Equity Shares) Regulations, 2021"
+    },
+    "effective_date": {
+     "value": "2023-02-23",
+     "src": 1,
+     "page": 1,
+     "quote": "w.e.f. February 23, 2023"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "w.e.f. February 23, 2023"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "announced_date": {
+     "value": "2023-02-22",
+     "src": 1,
+     "page": 1,
+     "quote": "w.e.f. February 23, 2023"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/COX&KINGS_22022023163647_Delist.pdf",
+     "sha256": "d398fe88a4af634515e6f37bbf4e8bad41ca23df8fdcbd7a629f43034be7c3f6",
+     "retrieved_utc": "2026-12-23T07:20:50Z",
+     "title": "COX&KINGS_22022023163647_Delist.pdf",
+     "n": 1
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. COX&KINGS. Suspension circular not in feed or workbooks."
+   ],
+   "notes": "announced_date is the date of the NSE announcement carrying the notice.",
+   "rules_gap": "Delisted 2023-02-23 inside the valuation window with no located suspension date or payment."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-DALMIABHA",
+  "list": 2,
+  "symbol": "DALMIABHA",
+  "list_symbols": [
+   "DALMIABHA"
+  ],
+  "company": "Dalmia Bharat Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L2-DALMIABHA",
+   "fields": {
+    "suspended_date": {
+     "value": "2018-11-29",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. November 29, 2018"
+    },
+    "last_trade_date": {
+     "value": "2018-11-28",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on November 28, 2018"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. November 29, 2018"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. November 29, 2018"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 6,
+     "quote": "shall re ceive 2 (Two) equity shares of the Company of face value of Rs. 2/"
+    },
+    "swap_new_shares": {
+     "value": 2,
+     "src": 2,
+     "page": 6,
+     "quote": "shall re ceive 2 (Two) equity shares of the Company of face value of Rs. 2/"
+    },
+    "swap_old_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 6,
+     "quote": "shall re ceive 2 (Two) equity shares of the Company of face value of Rs. 2/"
+    },
+    "acquirer": {
+     "value": "DALBHARAT",
+     "src": 2,
+     "page": 6,
+     "quote": "shall re ceive 2 (Two) equity shares of the Company of face value of Rs. 2/"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2018-11-30",
+     "src": 1,
+     "page": 1,
+     "quote": "fixed Record Date as November 30, 2018"
+    },
+    "announced_date": {
+     "value": "2018-01-29",
+     "src": 1,
+     "page": 1,
+     "quote": "NCLT convened shareholders�� meeting(s) of Dalmia Bharat Limited (DBL) and OCL India Limited (OCL) respectively were conducted on January 24, 2018"
+    },
+    "shares_available_date": {
+     "value": "2019-01-22",
+     "src": 3,
+     "page": 1,
+     "quote": "DALBHARAT,Dalmia Bharat Limited,EQ,22-JAN-2019"
+    },
+    "acquirer_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 6,
+     "quote": "shall re ceive 2 (Two) equity shares of the Company of face value of Rs. 2/"
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 6,
+     "quote": "for 1 (One) equity share of face value of Rs. 2/"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DALMIABHA&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "bf1f71d3f2844bbe1cca8bffb6cff02834c5f8449330c745b1d0cf6d5e7738ef",
+     "retrieved_utc": "2026-12-22T22:34:24Z",
+     "title": "corporate-announcements?index=equities&symbol=DALMIABHA&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Mchheda_20112018193459_StockExchangerecorddateintimation_336.zip",
+     "sha256": "201d08f30e674452b4a6435688857d2a845c4d8a66d2e43c137d88cce1b3d5b8",
+     "retrieved_utc": "2026-12-23T07:18:50Z",
+     "title": "Mchheda_20112018193459_StockExchangerecorddateintimation_336.zip",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
+     "retrieved_utc": "2026-12-22T22:47:07Z",
+     "title": "EQUITY_L.csv",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. DALMIABHA. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "Acquirer is Odisha Cement Limited, renamed Dalmia Bharat Limited (new ISIN, symbol DALBHARAT). shares_available_date is the DALBHARAT listing date in NSE EQUITY_L. Effective date of the scheme not stated in documents read."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-DENABANK",
+  "list": 2,
+  "symbol": "DENABANK",
+  "list_symbols": [
+   "DENABANK"
+  ],
+  "company": "Dena Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-DENABANK",
+   "fields": {
+    "suspended_date": {
+     "value": "2019-03-08",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 08, 2019"
+    },
+    "last_trade_date": {
+     "value": "2019-03-07",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 07, 2019"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 08, 2019"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 08, 2019"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "110 equity shares of Rs. 2/- each of Bank of Baroda for every 1000 equity shares of Rs.10/- each of Dena Bank"
+    },
+    "swap_new_shares": {
+     "value": 110,
+     "src": 2,
+     "page": 1,
+     "quote": "110 equity shares of Rs. 2/- each of Bank of Baroda for every 1000 equity shares of Rs.10/- each of Dena Bank"
+    },
+    "swap_old_shares": {
+     "value": 1000,
+     "src": 2,
+     "page": 1,
+     "quote": "110 equity shares of Rs. 2/- each of Bank of Baroda for every 1000 equity shares of Rs.10/- each of Dena Bank"
+    },
+    "acquirer": {
+     "value": "BANKBARODA",
+     "src": 2,
+     "page": 1,
+     "quote": "110 equity shares of Rs. 2/- each of Bank of Baroda for every 1000 equity shares of Rs.10/- each of Dena Bank"
+    },
+    "effective_date": {
+     "value": "2019-04-01",
+     "src": 3,
+     "page": 9,
+     "quote": "It shall come into force on the 1st day of April, 2019"
+    },
+    "record_date": {
+     "value": "2019-03-11",
+     "src": 1,
+     "page": 1,
+     "quote": "fixed Record Date as March 11, 2019"
+    },
+    "announced_date": {
+     "value": "2018-12-21",
+     "src": 1,
+     "page": 1,
+     "quote": "In-principle approval of Alternative Mechanism"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 1,
+     "quote": "110 equity shares of Rs. 2/- each of Bank of Baroda for every 1000 equity shares of Rs.10/- each of Dena Bank"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "110 equity shares of Rs. 2/- each of Bank of Baroda for every 1000 equity shares of Rs.10/- each of Dena Bank"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DENABANK&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "23dc35ccae22ec9a83b8011d2e98423b34a135fd4b903bfb45c25b689b9d9e7d",
+     "retrieved_utc": "2026-12-22T22:34:31Z",
+     "title": "corporate-announcements?index=equities&symbol=DENABANK&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_212019155631_NSEBSE02012019_110.pdf",
+     "sha256": "7a05ea85e91291624c3b7d3279112491b8002a1ab00eecf9dc75e1b2a3995f5d",
+     "retrieved_utc": "2026-12-23T07:15:58Z",
+     "title": "listcontract1_212019155631_NSEBSE02012019_110.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_21022019134708_BANKOFBARODA_02_085.zip",
+     "sha256": "26b5c45303d1a4200ea3244a37cada8a355f0ce22388ecff061d46b9a1796712",
+     "retrieved_utc": "2026-12-23T07:16:00Z",
+     "title": "listcontract1_21022019134708_BANKOFBARODA_02_085.zip",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. DENABANK. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-DISHMAN",
+  "list": 2,
+  "symbol": "DISHMAN",
+  "list_symbols": [
+   "DISHMAN"
+  ],
+  "company": "Dishman Pharmaceuticals and Chemicals Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L2-DISHMAN",
+   "fields": {
+    "suspended_date": {
+     "value": "2017-05-30",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. May 30, 2017"
+    },
+    "last_trade_date": {
+     "value": "2017-05-29",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on May 29, 2017"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. May 30, 2017"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. May 30, 2017"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "in the ratio of 1:1"
+    },
+    "swap_new_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 1,
+     "quote": "in the ratio of 1:1"
+    },
+    "swap_old_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 1,
+     "quote": "in the ratio of 1:1"
+    },
+    "acquirer": {
+     "value": "DCAL",
+     "src": 2,
+     "page": 1,
+     "quote": "in the ratio of 1:1"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2017-05-31",
+     "src": 2,
+     "page": 1,
+     "quote": "fixed 31tt May, 2017 as the Record Date"
+    },
+    "announced_date": {
+     "value": "2016-07-12",
+     "src": 1,
+     "page": 1,
+     "quote": "Notice Of Court Convened Meeting"
+    },
+    "shares_available_date": {
+     "value": "2017-09-21",
+     "src": 3,
+     "page": 1,
+     "quote": "DCAL,Dishman Carbogen Amcis Limited,EQ,21-SEP-2017"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DISHMAN&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "07ecf3f93487a96a0660ae793f62f9d0a40d132ecf1d4cea872b71056e4129f5",
+     "retrieved_utc": "2026-12-22T22:34:38Z",
+     "title": "corporate-announcements?index=equities&symbol=DISHMAN&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/dishman_19052017171956.zip",
+     "sha256": "9914b14ec97edbc0813786f65d8acf31757515e36a5824aa1e1f4535b2f26b95",
+     "retrieved_utc": "2026-12-23T07:16:16Z",
+     "title": "dishman_19052017171956.zip",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
+     "retrieved_utc": "2026-12-22T22:47:07Z",
+     "title": "EQUITY_L.csv",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. DISHMAN. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "Acquirer Carbogen Amcis (India) renamed Dishman Carbogen Amcis. shares_available_date is its listing date in NSE EQUITY_L. Effective date not located."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ELDERPHARM",
+  "list": 2,
+  "symbol": "ELDERPHARM",
+  "list_symbols": [
+   "ELDERPHARM"
+  ],
+  "company": "Elder Pharmaceuticals Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-ELDERPHARM",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "announced_date": {
+     "value": "2018-02-28",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2018-05-30",
+     "src": 2,
+     "page": 1,
+     "quote": "ELDERPHARM | INE975A01015 | Elder Pharmaceuticals Limited | Main Board | 2018-05-30"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ELDERPHARM&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "d11860f95b1a6846620872dcb1392da122efeb4f8fe3eccc1db4850e6a478b15",
+     "retrieved_utc": "2026-12-22T22:34:42Z",
+     "title": "corporate-announcements?index=equities&symbol=ELDERPHARM&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ELDERPHARM. Compulsory-delisting public notices."
+   ],
+   "notes": "Notice kind: NSE compulsory delisting. No payment by the company or promoter to remaining holders is documented (the exchange fair value is not a payment and was not recorded). Suspension date not found."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-EQUITAS",
+  "list": 2,
+  "symbol": "EQUITAS",
+  "list_symbols": [
+   "EQUITAS"
+  ],
+  "company": "Equitas Holdings Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-EQUITAS",
+   "fields": {
+    "suspended_date": {
+     "value": "2023-02-03",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 03, 2023"
+    },
+    "last_trade_date": {
+     "value": "2023-02-02",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on February 02, 2023"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 03, 2023"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. February 03, 2023"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 2,
+     "quote": "231 Equity shares of ESFBL for every 100 Equity shares held in EHL"
+    },
+    "swap_new_shares": {
+     "value": 231,
+     "src": 2,
+     "page": 2,
+     "quote": "231 Equity shares of ESFBL for every 100 Equity shares held in EHL"
+    },
+    "swap_old_shares": {
+     "value": 100,
+     "src": 2,
+     "page": 2,
+     "quote": "231 Equity shares of ESFBL for every 100 Equity shares held in EHL"
+    },
+    "acquirer": {
+     "value": "EQUITASBNK",
+     "src": 2,
+     "page": 2,
+     "quote": "231 Equity shares of ESFBL for every 100 Equity shares held in EHL"
+    },
+    "effective_date": {
+     "value": "2023-02-02",
+     "src": 3,
+     "page": 1,
+     "quote": "the Scheme has become effective from Thursday, February 02, 2023"
+    },
+    "record_date": {
+     "value": "2023-02-03",
+     "src": 1,
+     "page": 1,
+     "quote": "Amalgamation  is 03-Feb-2023"
+    },
+    "announced_date": {
+     "value": "2022-03-21",
+     "src": 1,
+     "page": 1,
+     "quote": "Scheme of Amalgamation between Equitas Holdings Limited"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "fully paid equity shares of Rs.10/- each of ESFBL"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=EQUITAS&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "d4d2e3e3588db6336b2617ccf9a45da0e7f17e480687f830c127a5d4d1dacdb7",
+     "retrieved_utc": "2026-12-22T22:34:46Z",
+     "title": "corporate-announcements?index=equities&symbol=EQUITAS&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/EQUITASBNK_08022023203031_StockExchangeAllotmentLetter.pdf",
+     "sha256": "90b2b8bfd1fdcaa7df2b090e4f777517fb5cf1e43d5908f9eb19079fd4cc96b7",
+     "retrieved_utc": "2026-12-23T07:18:47Z",
+     "title": "EQUITASBNK_08022023203031_StockExchangeAllotmentLetter.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/EQUITASBNK_02022023120638_ESFBLEffectivedateintimation.pdf",
+     "sha256": "8d73a0a0a0d4985207739ac26e7742c7dc4f4a29806d5a269a0584eff9dae3a8",
+     "retrieved_utc": "2026-12-23T07:19:42Z",
+     "title": "EQUITASBNK_02022023120638_ESFBLEffectivedateintimation.pdf",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. EQUITAS. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "Allotment approved 2023-02-08. Credit/listing date of the new shares not located; may fall after 2023-02-02 suspension."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-ERAINFRA",
+  "list": 2,
+  "symbol": "ERAINFRA",
+  "list_symbols": [
+   "ERAINFRA"
+  ],
+  "company": "Era Infra Engineering Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "finder": {
+   "id": "L2-ERAINFRA",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "announced_date": {
+     "value": "2018-02-28",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2018-08-08",
+     "src": 2,
+     "page": 1,
+     "quote": "ERAINFRA | INE039E01020 | Era Infra Engineering Limited | Main Board | 2018-08-08"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ERAINFRA&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "df94873c06c890ed229a9588d239c6da20998d0629dd7f937b609095fabcdc52",
+     "retrieved_utc": "2026-12-22T22:34:50Z",
+     "title": "corporate-announcements?index=equities&symbol=ERAINFRA&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. ERAINFRA. Compulsory-delisting public notices."
+   ],
+   "notes": "Notice kind: NSE compulsory delisting. No payment by the company or promoter to remaining holders is documented (the exchange fair value is not a payment and was not recorded). After the window: delisting withdrawn w.e.f. 2025-12-04, status Suspended. Suspension date before delisting not found.",
+   "rules_gap": "Delisted 2018-08-08; delisting withdrawn w.e.f. 2025-12-04 and status changed to suspended."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-FUTUREVENT",
+  "list": 2,
+  "symbol": "FUTUREVENT",
+  "list_symbols": [
+   "FUTUREVENT"
+  ],
+  "company": null,
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "resumed_date",
+   "trading_resumed",
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L2-FUTUREVENT",
+   "fields": {
+    "suspended_date": {
+     "value": "2013-06-21",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. June 21, 2013"
+    },
+    "last_trade_date": {
+     "value": "2013-06-20",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on June 20, 2013"
+    },
+    "event_type": {
+     "value": "capital_reduction",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. June 21, 2013"
+    },
+    "trading_resumed": {
+     "value": null
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "Reduction in share capital of FVIL by reducing face value of shares from Rs. 10 each to Rs. 6 each"
+    },
+    "holder_outcome": {
+     "value": "continues",
+     "src": 2,
+     "page": 1,
+     "quote": "Reduction in share capital of FVIL by reducing face value of shares from Rs. 10 each to Rs. 6 each"
+    },
+    "record_date": {
+     "value": "2013-06-24",
+     "src": 1,
+     "page": 1,
+     "quote": "fixed Record Date as June 24, 2013"
+    },
+    "announced_date": {
+     "value": "2013-05-15",
+     "src": 1,
+     "page": 1,
+     "quote": "by separate order(s) passed on May 10, 2013, sanctioned"
+    },
+    "resumed_date": {
+     "value": null
+    },
+    "effective_date": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=FUTUREVENT&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "e8704ee9cc952d0a6749579a4840a2f670b1a3439401c73825ec8c1e12684663",
+     "retrieved_utc": "2026-12-22T22:34:56Z",
+     "title": "corporate-announcements?index=equities&symbol=FUTUREVENT&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/FVIL_06052013193202_1.zip",
+     "sha256": "094c991b403ae73d239a398d6362a13056275db73bda302a049561b59d3ea079",
+     "retrieved_utc": "2026-12-23T07:16:13Z",
+     "title": "FVIL_06052013193202_1.zip",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "resumed_date",
+    "trading_resumed",
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. FUTUREVENT (Future Ventures India, later FCEL, FCONSUMER). FCONSUMER announcements (symbol FVIL changed to FCEL w.e.f. 2013-10-17); no resumption notice."
+   ],
+   "notes": "Holders also get 1 FLFL equity share (Rs 2) per 31 FVIL shares (demerger).",
+   "rules_gap": "Capital reduction combined with a demerger (1 FLFL per 31 shares); resumption date not located."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-GAMMONIND",
+  "list": 2,
+  "symbol": "GAMMONIND",
+  "list_symbols": [
+   "GAMMONIND"
+  ],
+  "company": "Gammon India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "suspended_date",
+   "last_trade_date",
+   "trading_resumed"
+  ],
+  "finder": {
+   "id": "L2-GAMMONIND",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "delisting of equity shares of Gammon India Limited w.e.f. May 10, 2024"
+    },
+    "announced_date": {
+     "value": "2018-11-01",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2024-05-10",
+     "src": 2,
+     "page": 1,
+     "quote": "GAMMONIND | INE259B01020 | Gammon India Limited | Main Board | 2024-05-10"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": null
+    },
+    "last_trade_date": {
+     "value": null
+    },
+    "trading_resumed": {
+     "value": null
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GAMMONIND&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "58b6c3c7081ea0ff010b766eafd0d4e5114b4e047398b6b0f3df79df0782f17d",
+     "retrieved_utc": "2026-12-22T22:35:01Z",
+     "title": "corporate-announcements?index=equities&symbol=GAMMONIND&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "suspended_date",
+    "last_trade_date",
+    "trading_resumed"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GAMMONIND. "
+   ],
+   "notes": "No suspension inside the window located. Delisted 2024-05-10, restored as Suspended w.e.f. 2026-02-25 (SAT order 2026-02-19).",
+   "rules_gap": "Delisting after the window, later withdrawn by SAT order."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-GDL",
+  "list": 2,
+  "symbol": "GDL",
+  "list_symbols": [
+   "GDL"
+  ],
+  "company": "Gateway Distriparks Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "effective_date"
+  ],
+  "finder": {
+   "id": "L2-GDL",
+   "fields": {
+    "suspended_date": {
+     "value": "2022-01-05",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. January 05, 2022"
+    },
+    "last_trade_date": {
+     "value": "2022-01-04",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on January 04, 2022"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. January 05, 2022"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. January 05, 2022"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 28,
+     "quote": "shall be entitled to receive 4 fully paid up equity share(s) of the Transferee Company 2 of Rs. 10 each"
+    },
+    "swap_new_shares": {
+     "value": 4,
+     "src": 2,
+     "page": 28,
+     "quote": "shall be entitled to receive 4 fully paid up equity share(s) of the Transferee Company 2 of Rs. 10 each"
+    },
+    "swap_old_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 28,
+     "quote": "shall be entitled to receive 4 fully paid up equity share(s) of the Transferee Company 2 of Rs. 10 each"
+    },
+    "acquirer": {
+     "value": "GATEWAY",
+     "src": 2,
+     "page": 28,
+     "quote": "shall be entitled to receive 4 fully paid up equity share(s) of the Transferee Company 2 of Rs. 10 each"
+    },
+    "effective_date": {
+     "value": null
+    },
+    "record_date": {
+     "value": "2022-01-06",
+     "src": 3,
+     "page": 1,
+     "quote": "fixed Thursday, 6 January 2022 as the Record Date"
+    },
+    "announced_date": {
+     "value": "2020-09-28",
+     "src": 1,
+     "page": 1,
+     "quote": "s informed the Exchange about Amalgamation/Merger"
+    },
+    "shares_available_date": {
+     "value": "2022-03-22",
+     "src": 4,
+     "page": 1,
+     "quote": "GATEWAY,Gateway Distriparks Limited,EQ,22-MAR-2022"
+    },
+    "acquirer_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 28,
+     "quote": "shall be entitled to receive 4 fully paid up equity share(s) of the Transferee Company 2 of Rs. 10 each"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 28,
+     "quote": "for 1 fully paid equity share(s) of Rs. 10 each held by such shareholder in Transferor Company 2 as on the Record Date"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GDL&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "44c5969f6052c31a430622aba1f7fe60be0539c81cb5071a9c3bfd0d91fb78a0",
+     "retrieved_utc": "2026-12-22T22:35:05Z",
+     "title": "corporate-announcements?index=equities&symbol=GDL&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/GDL_25082021115243_GDLCCMNOTICE.pdf",
+     "sha256": "b88f9671481d2f2953bb02e0cffbec49e82d768bdd0d7851687b1827bb5ef7ab",
+     "retrieved_utc": "2026-12-23T07:19:10Z",
+     "title": "GDL_25082021115243_GDLCCMNOTICE.pdf",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/GDL_27122021181402_GDLOUTCOME_MERGERRECDT.pdf",
+     "sha256": "429c21f0e3e0576ab4c5eb654bf79ad2f47702d238ae371b1b452ffa795deccc",
+     "retrieved_utc": "2026-12-23T07:16:21Z",
+     "title": "GDL_27122021181402_GDLOUTCOME_MERGERRECDT.pdf",
+     "n": 3
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "39b6febb20587d94c7a525dee2f42274908fc71144ab75832de1842a09cdc5f3",
+     "retrieved_utc": "2026-12-22T22:47:07Z",
+     "title": "EQUITY_L.csv",
+     "n": 4
+    }
+   ],
+   "missing": [
+    "effective_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GDL. Gateway announcements Dec 2021-Jan 2022 for the INC-28 filing date."
+   ],
+   "notes": "Acquirer Gateway Rail Freight Limited, renamed Gateway Distriparks (symbol GATEWAY). Effective date is the INC-28 filing date, which was not found. shares_available_date is GATEWAY listing date in NSE EQUITY_L."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-GEODESIC",
+  "list": 2,
+  "symbol": "GEODESIC",
+  "list_symbols": [
+   "GEODESIC"
+  ],
+  "company": "Geodesic Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-GEODESIC",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "announced_date": {
+     "value": "2018-02-02",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2018-09-11",
+     "src": 2,
+     "page": 1,
+     "quote": "GEODESIC | INE371D01029 | Geodesic Limited | Main Board | 2018-09-11"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": "2013-12-10",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. December 10, 2013"
+    },
+    "last_trade_date": {
+     "value": "2013-12-09",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on December 09, 2013"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GEODESIC&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "1223c24ea1494cb2c50248d8fe73aa3b35e6537bf4b93a052a94a288e1005c6d",
+     "retrieved_utc": "2026-12-22T22:35:12Z",
+     "title": "corporate-announcements?index=equities&symbol=GEODESIC&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GEODESIC. Compulsory-delisting public notices."
+   ],
+   "notes": "Notice kind: NSE compulsory delisting. No payment by the company or promoter to remaining holders is documented (the exchange fair value is not a payment and was not recorded). "
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-GEOMETRIC",
+  "list": 2,
+  "symbol": "GEOMETRIC",
+  "list_symbols": [
+   "GEOMETRIC"
+  ],
+  "company": "Geometric Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-GEOMETRIC",
+   "fields": {
+    "suspended_date": {
+     "value": "2017-03-14",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 14, 2017"
+    },
+    "last_trade_date": {
+     "value": "2017-03-10",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on March 10, 2017"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 14, 2017"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. March 14, 2017"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "10 equity shares of face value of Rs. 2/ - of the Company for every 43 equity shares"
+    },
+    "swap_new_shares": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "10 equity shares of face value of Rs. 2/ - of the Company for every 43 equity shares"
+    },
+    "swap_old_shares": {
+     "value": 43,
+     "src": 2,
+     "page": 1,
+     "quote": "10 equity shares of face value of Rs. 2/ - of the Company for every 43 equity shares"
+    },
+    "acquirer": {
+     "value": "HCLTECH",
+     "src": 2,
+     "page": 1,
+     "quote": "10 equity shares of face value of Rs. 2/ - of the Company for every 43 equity shares"
+    },
+    "effective_date": {
+     "value": "2017-03-02",
+     "src": 3,
+     "page": 1,
+     "quote": "the Scheme has come into effect from March 2, 2017"
+    },
+    "record_date": {
+     "value": "2017-03-15",
+     "src": 2,
+     "page": 1,
+     "quote": "Record date of March 15, 2017"
+    },
+    "announced_date": {
+     "value": "2016-04-04",
+     "src": 1,
+     "page": 1,
+     "quote": "Outcome of Board Meeting of the Company held on April 01, 2016"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 1,
+     "quote": "10 equity shares of face value of Rs. 2/ - of the Company for every 43 equity shares"
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 1,
+     "quote": "10 equity shares of face value of Rs. 2/ - of the Company for every 43 equity shares"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GEOMETRIC&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "bae033e21fab7166c484b3cde4358201031279adf09cd422fd2f6022c53c00ea",
+     "retrieved_utc": "2026-12-22T22:35:18Z",
+     "title": "corporate-announcements?index=equities&symbol=GEOMETRIC&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/AllotmentofShares_20032017190321_270.zip",
+     "sha256": "02626c6c1c3bd527bf849488fa58d2600771963c89b9b6a5353805cc961ea1f9",
+     "retrieved_utc": "2026-12-23T07:19:18Z",
+     "title": "AllotmentofShares_20032017190321_270.zip",
+     "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/UpdateSchemeOfArrangement_02032017170826_719.zip",
+     "sha256": "e66fb1dffe6ab00d78da2f21c070d0c48082f56d46b56494f23a14fca3cc4f36",
+     "retrieved_utc": "2026-12-23T07:19:16Z",
+     "title": "UpdateSchemeOfArrangement_02032017170826_719.zip",
+     "n": 3
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GEOMETRIC. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "Composite scheme: demerger of the business into HCL plus amalgamation; public holders also get 1 redeemable preference share of Rs 68 in 3DPLM (unlisted) per share (RBI approval) or else 24 unlisted 3DPLM equity per 1,793 shares. Allotted per HCL 2017-03-20.",
+   "rules_gap": "Consideration includes an unlisted 3DPLM instrument compulsorily purchased by Dassault besides HCL shares."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-GITANJALI",
+  "list": 2,
+  "symbol": "GITANJALI",
+  "list_symbols": [
+   "GITANJALI"
+  ],
+  "company": "Gitanjali Gems Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-GITANJALI",
+   "fields": {
+    "event_type": {
+     "value": "suspension",
+     "src": 1,
+     "page": 2,
+     "quote": "7 | GITANJALI | Gitanjali Gems Limited | INE346H01014 | 2018-09-10 | 2019-04-01"
+    },
+    "suspended_date": {
+     "value": "2018-09-10",
+     "src": 1,
+     "page": 2,
+     "quote": "7 | GITANJALI | Gitanjali Gems Limited | INE346H01014 | 2018-09-10 | 2019-04-01"
+    },
+    "last_trade_date": {
+     "value": "2019-04-01",
+     "src": 1,
+     "page": 2,
+     "quote": "7 | GITANJALI | Gitanjali Gems Limited | INE346H01014 | 2018-09-10 | 2019-04-01"
+    },
+    "announced_date": {
+     "value": "2019-06-18",
+     "src": 2,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 2,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 2,
+     "quote": "7 | GITANJALI | Gitanjali Gems Limited | INE346H01014 | 2018-09-10 | 2019-04-01"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+     "retrieved_utc": "2026-12-22T22:37:57Z",
+     "title": "Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "n": 1
+    },
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GITANJALI&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "c96d4312042b5537fc4018a86e099c0e5b329d013c08a176fac75aac027fe6c5",
+     "retrieved_utc": "2026-12-22T22:35:22Z",
+     "title": "corporate-announcements?index=equities&symbol=GITANJALI&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GITANJALI. "
+   ],
+   "notes": "SOP suspension; the workbook header for 2019-04-01 is \"last day of trading\". Proposed compulsory delisting notice 2019-06; liquidation suspension 2024-02-29. Not in delisted file.",
+   "rules_gap": "SOP suspension: suspended 2018-09-10 but the NSE workbook gives last day of trading 2019-04-01 (restricted trading after suspension)."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-GRUH",
+  "list": 2,
+  "symbol": "GRUH",
+  "list_symbols": [
+   "GRUH"
+  ],
+  "company": "Gruh Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-GRUH",
+   "fields": {
+    "suspended_date": {
+     "value": "2019-10-16",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. October 16, 2019"
+    },
+    "last_trade_date": {
+     "value": "2019-10-15",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on October 15, 2019"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. October 16, 2019"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. October 16, 2019"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 2,
+     "quote": "568 (five hundred and sixty eight) equity shares of Rs . 1 O each of Bandhan"
+    },
+    "swap_new_shares": {
+     "value": 568,
+     "src": 2,
+     "page": 2,
+     "quote": "568 (five hundred and sixty eight) equity shares of Rs . 1 O each of Bandhan"
+    },
+    "swap_old_shares": {
+     "value": 1000,
+     "src": 2,
+     "page": 2,
+     "quote": "568 (five hundred and sixty eight) equity shares of Rs . 1 O each of Bandhan"
+    },
+    "acquirer": {
+     "value": "BANDHANBNK",
+     "src": 2,
+     "page": 2,
+     "quote": "568 (five hundred and sixty eight) equity shares of Rs . 1 O each of Bandhan"
+    },
+    "effective_date": {
+     "value": "2019-10-17",
+     "src": 2,
+     "page": 1,
+     "quote": "The 'Effective Date' of the Scheme has been fixed as October 17, 2019"
+    },
+    "record_date": {
+     "value": "2019-10-17",
+     "src": 2,
+     "page": 1,
+     "quote": "October 17, 2019 has been fixed as the Record Date"
+    },
+    "announced_date": {
+     "value": "2018-12-21",
+     "src": 1,
+     "page": 1,
+     "quote": "Bandhan bank in talks with HDFC for control of Gruh Finance"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "old_face_value": {
+     "value": 2,
+     "src": 2,
+     "page": 2,
+     "quote": "equity shares of the face value of Rs. 2/-(Rupees two) each"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GRUH&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "3377665b35536b5366b0ca3e6863cf7a469563fc603ef18f646f3353d99ad395",
+     "retrieved_utc": "2026-12-22T22:35:26Z",
+     "title": "corporate-announcements?index=equities&symbol=GRUH&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_04102019132710_Gruh_RD_052.pdf",
+     "sha256": "e9fd1c67580d79e877a2f274d90c2124841bbdbb484a33c3d8096a5141b64131",
+     "retrieved_utc": "2026-12-23T07:16:09Z",
+     "title": "listcontract3_04102019132710_Gruh_RD_052.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GRUH. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": "announced_date is the first exchange clarification on news."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-GSKCONS",
+  "list": 2,
+  "symbol": "GSKCONS",
+  "list_symbols": [
+   "GSKCONS"
+  ],
+  "company": "GlaxoSmithKline Consumer Healthcare Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [
+   "shares_available_date"
+  ],
+  "finder": {
+   "id": "L2-GSKCONS",
+   "fields": {
+    "suspended_date": {
+     "value": "2020-04-16",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. April 16, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-04-15",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on April 15, 2020"
+    },
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. April 16, 2020"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. April 16, 2020"
+    },
+    "holder_outcome": {
+     "value": "swap",
+     "src": 2,
+     "page": 1,
+     "quote": "4.39 (four decimal three nine) equity shares of the Transferee Company having a face value INR 1"
+    },
+    "swap_new_shares": {
+     "value": 4.39,
+     "src": 2,
+     "page": 1,
+     "quote": "4.39 (four decimal three nine) equity shares of the Transferee Company having a face value INR 1"
+    },
+    "swap_old_shares": {
+     "value": 1,
+     "src": 2,
+     "page": 1,
+     "quote": "4.39 (four decimal three nine) equity shares of the Transferee Company having a face value INR 1"
+    },
+    "acquirer": {
+     "value": "HINDUNILVR",
+     "src": 2,
+     "page": 1,
+     "quote": "4.39 (four decimal three nine) equity shares of the Transferee Company having a face value INR 1"
+    },
+    "effective_date": {
+     "value": "2020-04-01",
+     "src": 2,
+     "page": 1,
+     "quote": "April 1, 2020 , has been fixed as the Effective Date of the Scheme"
+    },
+    "record_date": {
+     "value": "2020-04-17",
+     "src": 2,
+     "page": 1,
+     "quote": "approved and fixed the Record Date as April 17, 2020"
+    },
+    "announced_date": {
+     "value": "2018-12-03",
+     "src": 1,
+     "page": 1,
+     "quote": "GlaxoSmithKline Consumer Healthcare Limi"
+    },
+    "shares_available_date": {
+     "value": null
+    },
+    "acquirer_face_value": {
+     "value": 1,
+     "src": 2,
+     "page": 1,
+     "quote": "4.39 (four decimal three nine) equity shares of the Transferee Company having a face value INR 1"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 2,
+     "page": 1,
+     "quote": "having a face value INR 10 (Indian Rupees Ten ) each"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GSKCONS&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "4a2631f814353eb2b002f178ed26269368407a68946fdf2054f4c09ad77226af",
+     "retrieved_utc": "2026-12-22T22:35:31Z",
+     "title": "corporate-announcements?index=equities&symbol=GSKCONS&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/GSKCONS_01042020122800_GSKRECORDDATE.pdf",
+     "sha256": "d50f668807250d26175f989068d89784ec083255eef4712984a5c90c3ccb53e9",
+     "retrieved_utc": "2026-12-23T07:18:37Z",
+     "title": "GSKCONS_01042020122800_GSKRECORDDATE.pdf",
+     "n": 2
+    }
+   ],
+   "missing": [
+    "shares_available_date"
+   ],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GSKCONS. Merger record-date and allotment announcements. No listing/credit date for the new shares found."
+   ],
+   "notes": ""
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
+  "id": "L2-GTOFFSHORE",
+  "list": 2,
+  "symbol": "GTOFFSHORE",
+  "list_symbols": [
+   "GTOFFSHORE"
+  ],
+  "company": "GOL Offshore Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "status": "UNCHECKED",
+  "disputes": [],
+  "missing": [],
+  "finder": {
+   "id": "L2-GTOFFSHORE",
+   "fields": {
+    "event_type": {
+     "value": "compulsory_delisting",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "announced_date": {
+     "value": "2018-02-02",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "effective_date": {
+     "value": "2018-07-02",
+     "src": 2,
+     "page": 1,
+     "quote": "GTOFFSHORE | INE892H01017 | GOL Offshore Limited | Main Board | 2018-07-02"
+    },
+    "holder_outcome": {
+     "value": "none_documented",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 1,
+     "page": 1,
+     "quote": "proposed compulsory delisting of equity shares of the company"
+    },
+    "suspended_date": {
+     "value": "2017-07-19",
+     "src": 1,
+     "page": 1,
+     "quote": "suspended w.e.f. July 19, 2017"
+    },
+    "last_trade_date": {
+     "value": "2017-07-18",
+     "src": 1,
+     "page": 1,
+     "quote": "closing hours of trading on July 18, 2017"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GTOFFSHORE&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "68d1a956f7283e7d21ed355204053af627384688867ebf46924e6e94b64946f0",
+     "retrieved_utc": "2026-12-22T22:35:35Z",
+     "title": "corporate-announcements?index=equities&symbol=GTOFFSHORE&from_date=01-01-2013&to_date=20-12-2026",
+     "n": 1
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+     "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+     "retrieved_utc": "2026-12-21T17:29:13+00:00",
+     "title": "delisted-companies.xlsx",
+     "n": 2
+    }
+   ],
+   "missing": [],
+   "searched": [
+    "NSE corporate-announcements API (2013-2026); NSE suspension workbooks; NSE delisted-companies file. GTOFFSHORE. Compulsory-delisting public notices."
+   ],
+   "notes": "Notice kind: NSE compulsory delisting. No payment by the company or promoter to remaining holders is documented (the exchange fair value is not a payment and was not recorded). Suspended on Official Liquidator order."
+  },
+  "checker": null,
+  "resolutions": {}
+ },
+ {
   "id": "L2-GUJNRECOKE",
   "list": 2,
   "symbol": "GUJNRECOKE",
