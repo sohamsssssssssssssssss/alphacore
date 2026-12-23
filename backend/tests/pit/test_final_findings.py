@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from experiments.pit import loader, runner, simulator
-from experiments.pit.aborts import PitAbort
+from experiments.pit import loader, report, runner, simulator
+from experiments.pit.aborts import PitAbort, Problem, Reason
 from experiments.pit.bhavcopy import Row
 from experiments.pit.inputs import Cessation, Config, Market
 from engines.cost_model import CostModel
@@ -350,3 +350,52 @@ def test_the_record_does_not_depend_on_the_hash_seed(tmp_path):
                               capture_output=True, text=True, env={**os.environ, "PYTHONHASHSEED": str(seed)}).stdout
                for seed in (0, 1, 2, 3)}
     assert len(records) == 1 and len(next(iter(records))) > 10_000
+
+
+# ---------- 5: one reservation, taken before any performance, and never overwritten results ----------
+
+def test_the_reservation_exists_before_performance_and_a_second_run_is_refused(tmp_path, repo, monkeypatch):
+    checked = checked_archive(tmp_path, repo)
+    real, seen = report.run_arm, []
+
+    def run_arm(*args, **kw):
+        if not seen:
+            seen.append((tmp_path / "out" / "RESERVED").exists())
+            with pytest.raises(runner.Refused, match="RESERVED"):  # a second run, started meanwhile
+                run_two(repo, tmp_path, *checked)
+        return real(*args, **kw)
+
+    monkeypatch.setattr(report, "run_arm", run_arm)
+    run_two(repo, tmp_path, *checked)
+    assert seen == [True]
+
+
+def test_a_crash_leaves_the_reservation_and_the_next_run_says_so(tmp_path, repo, monkeypatch):
+    checked = checked_archive(tmp_path, repo)
+
+    def crash(*args, **kw):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(report, "run_arm", crash)
+    out = repo / "out"  # inside the repository, as the real one is: not reported as "tree is not clean"
+    with pytest.raises(KeyboardInterrupt):
+        run_two(repo, tmp_path, *checked, out=out)
+    with pytest.raises(runner.Refused, match="RESERVED exists.*crash"):
+        run_two(repo, tmp_path, *checked, out=out)
+
+
+@pytest.mark.parametrize("name", ["result.json", "RESULT.md", "ABORT.md"])
+def test_no_result_file_is_ever_overwritten(tmp_path, repo, monkeypatch, name):
+    checked = checked_archive(tmp_path, repo)
+    real = report.run_arm
+
+    def run_arm(*args, **kw):
+        (tmp_path / "out" / name).write_text("someone else's")
+        if name == "ABORT.md":
+            raise PitAbort([Problem(Reason.SCHEMA, "forced")])
+        return real(*args, **kw)
+
+    monkeypatch.setattr(report, "run_arm", run_arm)
+    with pytest.raises(FileExistsError):
+        run_two(repo, tmp_path, *checked)
+    assert (tmp_path / "out" / name).read_text() == "someone else's"
