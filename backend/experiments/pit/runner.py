@@ -262,6 +262,11 @@ def run(archive, universe, record_path, out=OUT, repo=REPO, window=Window(), con
     stop, listed = prepared.gate()
     if stop:
         raise Refused("phase 1 does not pass on these inputs")
+    rebuilt = _json({**build_record(prepared, config), **_bound(config, window), "code_commit": head})
+    text = lambda r, k: json.dumps(r.get(k), sort_keys=True)  # text, so that NaN equals NaN
+    differs = sorted(k for k in {*rebuilt, *record} if text(rebuilt, k) != text(record, k))
+    if differs:
+        raise Refused(f"the rebuilt record differs from the supplied one, in: {', '.join(differs)}")
     out.mkdir(parents=True, exist_ok=True)
 
     def abort(problems):
