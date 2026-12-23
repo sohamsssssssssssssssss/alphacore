@@ -18,14 +18,8 @@
   "excluded_49": false,
   "ex_date": "2017-06-30",
   "purpose": "Annual General Meeting/ Dividend - Re 0.0 Per Share",
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "dividend_type",
-    "finder": "UNSTATED",
-    "checker": "FINAL"
-   }
-  ],
+  "status": "RESOLVED",
+  "disputes": [],
   "missing": [],
   "finder": {
    "id": "L1-JSWENERGY-2017-06-30",
@@ -151,7 +145,12 @@
    "searched": [],
    "notes": "Scanned filing, read by OCR. Exchange row shows Re 0.0 and book closure 04-13 Jul 2017, no record date."
   },
-  "resolutions": {}
+  "resolutions": {
+   "dividend_type": {
+    "value": "unstated",
+    "why": "AGM-recommended dividend; the word 'final' was the checker's inference, not quoted from the document."
+   }
+  }
  },
  {
   "id": "L1-LAKSHVILAS-2014-07-25",
@@ -170,19 +169,8 @@
   "excluded_49": false,
   "ex_date": "2014-07-25",
   "purpose": "Dividend Re1/- Per Share + Rights Issue 5:6",
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "dividend_type",
-    "finder": "UNSTATED",
-    "checker": "FINAL"
-   },
-   {
-    "field": "dividend_percent",
-    "finder": 10,
-    "checker": null
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "dividend_share_basis"
   ],
@@ -391,7 +379,16 @@
    ],
    "notes": "LOF p170: rights shares rank pari passu including dividend; no statement on whether the FY2013-14 dividend is per pre-rights share."
   },
-  "resolutions": {}
+  "resolutions": {
+   "dividend_type": {
+    "value": "unstated",
+    "why": "AGM-recommended dividend; the word 'final' was the checker's inference, not quoted from the document."
+   },
+   "dividend_percent": {
+    "value": 10,
+    "why": "Document states 'dividend @ 10%' (checker left it empty)."
+   }
+  }
  },
  {
   "id": "L1-SINTEX-2016-08-08",
@@ -408,14 +405,8 @@
   "excluded_49": false,
   "ex_date": "2016-08-08",
   "purpose": "Dividend - Re 0.70/- Per Share/ Right 26:151",
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "dividend_type",
-    "finder": "UNSTATED",
-    "checker": "FINAL"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "dividend_share_basis"
   ],
@@ -631,7 +622,12 @@
    ],
    "notes": "Scanned filings. Rights allotment announced 2016-09-26, after the common record date; no document states the basis in words."
   },
-  "resolutions": {}
+  "resolutions": {
+   "dividend_type": {
+    "value": "unstated",
+    "why": "AGM-recommended dividend; the word 'final' was the checker's inference, not quoted from the document."
+   }
+  }
  },
  {
   "id": "L1-MOIL-2022-02-17",
@@ -652,14 +648,8 @@
   "excluded_49": false,
   "ex_date": "2022-02-17",
   "purpose": "Interim Divdend",
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "ex_date",
-    "finder": "2022-02-24",
-    "checker": "2022-02-17"
-   }
-  ],
+  "status": "RESOLVED",
+  "disputes": [],
   "missing": [],
   "finder": {
    "id": "L1-MOIL-2022-02-17",
@@ -800,7 +790,12 @@
    "notes": "Exchange has two rows: 17-Feb-2022 (record 19-Feb, no amount) and 24-Feb-2022 (record 26-Feb, Rs 3). The 19.02.2022 record date was corrected by the company to 26.02.2022 on 03.02.2022 as inadvertent, so the 17-Feb row appears to be the superseded one; the dividend is a single payment of Rs 3.",
    "rules_gap": "Listed ex-date 2022-02-17 belongs to a record date (19.02.2022) the company withdrew; a second row dated 2022-02-24 carries the same Rs 3 interim dividend."
   },
-  "resolutions": {}
+  "resolutions": {
+   "ex_date": {
+    "value": "2022-02-24",
+    "why": "Case row is ex 17-Feb (record 19-Feb). Company corrected the record date to 26-Feb; NSE has a second row ex 24-Feb for the same Rs 3 dividend. The 17-Feb row is superseded: count the dividend once."
+   }
+  }
  },
  {
   "id": "L1-VEDL-2022-03-09",
@@ -1125,14 +1120,8 @@
   "excluded_49": false,
   "ex_date": "2022-11-17",
   "purpose": "Interim Dividend",
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "face_value",
-    "finder": null,
-    "checker": 5
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "dividend_per_share"
   ],
@@ -1253,7 +1242,12 @@
    "notes": "Board of 10.11.2022 deferred the interim dividend; the ex-date row relates to a dividend that was never declared on that date.",
    "rules_gap": "Exchange action row exists for a dividend the board deferred and did not declare."
   },
-  "resolutions": {}
+  "resolutions": {
+   "face_value": {
+    "value": 5,
+    "why": "NSE export row states face value 5."
+   }
+  }
  },
  {
   "id": "L1-NFL-2017-09-19",
@@ -1775,14 +1769,8 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "event_type",
-    "finder": "COMPULSORY_DELISTING",
-    "checker": "LIQUIDATION"
-   }
-  ],
+  "status": "RESOLVED",
+  "disputes": [],
   "missing": [],
   "finder": {
    "id": "L2-SHREEASHTA",
@@ -1913,7 +1901,12 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {}
+  "resolutions": {
+   "event_type": {
+    "value": "compulsory_delisting (company in liquidation)",
+    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
+   }
+  }
  },
  {
   "id": "L2-TULIP",
@@ -1934,14 +1927,8 @@
    "in NSE delisted file",
    "gap in month-start samples; a case only if NSE shows suspension"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "event_type",
-    "finder": "COMPULSORY_DELISTING",
-    "checker": "LIQUIDATION"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "last_trade_date",
    "suspended_date"
@@ -2069,7 +2056,12 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {}
+  "resolutions": {
+   "event_type": {
+    "value": "compulsory_delisting (company in liquidation)",
+    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
+   }
+  }
  },
  {
   "id": "L2-DHFL",
@@ -2186,8 +2178,14 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "UNCHECKED",
-  "disputes": [],
+  "status": "DISPUTED",
+  "disputes": [
+   {
+    "field": "old_face_value",
+    "finder": null,
+    "checker": 10
+   }
+  ],
   "missing": [],
   "finder": {
    "id": "L2-LAKSHVILAS",
@@ -2263,7 +2261,91 @@
    ],
    "notes": "Paid-up capital written off; shares delisted w.e.f. 2020-12-18 without further action. No shares of DBS to holders."
   },
-  "checker": null,
+  "checker": {
+   "id": "L2-LAKSHVILAS",
+   "fields": {
+    "event_type": {
+     "value": "merger",
+     "src": 1,
+     "page": 1,
+     "quote": "Lakshmi Vilas Bank Limited (Amalgamation with DBS Bank India Limited) Scheme, 2020"
+    },
+    "holder_outcome": {
+     "value": "cancelled",
+     "src": 1,
+     "page": 13,
+     "quote": "the entire amount of the paid-up share capital and reserves and surplus, including the balances in the shares or securities premium account of the transferor bank, shall stand written off."
+    },
+    "announced_date": {
+     "value": "2020-11-17",
+     "src": 2,
+     "page": 8,
+     "quote": "The Reserve Bank of India has today placed in public domain a draft scheme of amalgamation of The Lakshmi Vilas Bank Ltd."
+    },
+    "suspended_date": {
+     "value": "2020-11-26",
+     "src": 3,
+     "page": 1,
+     "quote": "trading in Equity Shares of Lakshmi Vilas Bank Limited shall be suspended w.e.f. November 26, 2020"
+    },
+    "last_trade_date": {
+     "value": "2020-11-25",
+     "src": 3,
+     "page": 1,
+     "quote": "suspended w.e.f. November 26, 2020 (i.e. closing hours of trading on November 25, 2020)"
+    },
+    "effective_date": {
+     "value": "2020-11-27",
+     "src": 1,
+     "page": 1,
+     "quote": "The appointed date under the said scheme is 27th November 2020."
+    },
+    "acquirer": {
+     "value": "DBS Bank India Limited",
+     "src": 1,
+     "page": 1,
+     "quote": "Amalgamation with DBS Bank India Limited"
+    },
+    "old_face_value": {
+     "value": 10,
+     "src": 3,
+     "page": 1,
+     "quote": "equity shares of Rs. 10 each"
+    },
+    "trading_resumed": {
+     "value": "no",
+     "src": 3,
+     "page": 1,
+     "quote": "trading in the equity shares of Lakshmi Vilas Bank Limited shall be withdrawn (delisted) w.e.f. December 18, 2020"
+    }
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/LAKSHVILAS_25112020170320_LettertoSE25112020.pdf",
+     "sha256": "61dba05c28067709bfaab38a21fb88f512ba94bdfb26c27f5db29988028c0cbd",
+     "retrieved_utc": "2026-12-23T07:22:43Z",
+     "title": "LAKSHVILAS_25112020170320_LettertoSE25112020.pdf"
+    },
+    {
+     "n": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/LAKSHVILAS_17112020193112_LettertoSE17112020.pdf",
+     "sha256": "ef1c99ff2a0ff1766b86b00d5b06209db7ca2855bc8849b93e0ea8f4a44a4b8e",
+     "retrieved_utc": "2026-12-23T12:19:01Z",
+     "title": "LAKSHVILAS_17112020193112_LettertoSE17112020.pdf"
+    },
+    {
+     "n": 3,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=LAKSHVILAS&from_date=01-01-2013&to_date=20-12-2026",
+     "sha256": "dcb2c3515a172185fd3b42b75235113df01d8a6698a4a06f7bd95af9a3268d29",
+     "retrieved_utc": "2026-12-22T22:31:23Z",
+     "title": "corporate-announcements?index=equities&symbol=LAKSHVILAS&from_date=01-01-2013&to_date=20-12-2026"
+    }
+   ],
+   "missing": [],
+   "searched": [],
+   "notes": "Scheme: on and from the appointed date (27 Nov 2020) paid-up capital written off and listed shares stand delisted. Exchange delisting w.e.f. 2020-12-18 (NSE announcement 16-Dec-2020). announced_date is the RBI draft scheme."
+  },
   "resolutions": {}
  },
  {
@@ -2452,14 +2534,8 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "event_type",
-    "finder": "COMPULSORY_DELISTING",
-    "checker": "LIQUIDATION"
-   }
-  ],
+  "status": "RESOLVED",
+  "disputes": [],
   "missing": [],
   "finder": {
    "id": "L2-DRDATSONS",
@@ -2590,7 +2666,12 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {}
+  "resolutions": {
+   "event_type": {
+    "value": "compulsory_delisting (company in liquidation)",
+    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
+   }
+  }
  },
  {
   "id": "L2-ESSAROIL",
@@ -2610,14 +2691,8 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "old_face_value",
-    "finder": null,
-    "checker": 10
-   }
-  ],
+  "status": "RESOLVED",
+  "disputes": [],
   "missing": [],
   "finder": {
    "id": "L2-ESSAROIL",
@@ -2814,7 +2889,12 @@
    "notes": "Residual holders could tender at 262.80 for one year from 2016-02-17. In 2017 a differential of INR 75.48 per share (public notice, newspaper image bs_ad, total 338.28) was payable only to holders who had tendered in the delisting or exit offer, within two months of the notice.",
    "rules_gap": "A further INR 75.48 per tendered share was paid about 20 months after delisting under a SEBI order."
   },
-  "resolutions": {}
+  "resolutions": {
+   "old_face_value": {
+    "value": 10,
+    "why": "Stated in the cited document (checker)."
+   }
+  }
  },
  {
   "id": "L2-INNOIND",
@@ -2834,14 +2914,8 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "event_type",
-    "finder": "COMPULSORY_DELISTING",
-    "checker": "LIQUIDATION"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "last_trade_date",
    "suspended_date"
@@ -2969,7 +3043,12 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {}
+  "resolutions": {
+   "event_type": {
+    "value": "compulsory_delisting (company in liquidation)",
+    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
+   }
+  }
  },
  {
   "id": "L2-JMTAUTOLTD",
@@ -3449,14 +3528,8 @@
    "in NSE delisted file",
    "gap in month-start samples; a case only if NSE shows suspension"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "event_type",
-    "finder": "COMPULSORY_DELISTING",
-    "checker": "LIQUIDATION"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "last_trade_date",
    "suspended_date"
@@ -3584,7 +3657,12 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {}
+  "resolutions": {
+   "event_type": {
+    "value": "compulsory_delisting (company in liquidation)",
+    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
+   }
+  }
  },
  {
   "id": "L2-UJJIVAN",
@@ -3603,14 +3681,8 @@
   "why": [
    "named in task"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "old_face_value",
-    "finder": null,
-    "checker": 10
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -3848,7 +3920,12 @@
    ],
    "notes": "All events are after 31 March 2023; UJJIVAN traded throughout the window. Allotment announced 2024-05-06; listing date not found."
   },
-  "resolutions": {}
+  "resolutions": {
+   "old_face_value": {
+    "value": 10,
+    "why": "Exchange ratio clause states Rs.10 for Ujjivan Financial Services shares too."
+   }
+  }
  },
  {
   "id": "L2-ABGSHIP",
@@ -3867,14 +3944,8 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "announced_date",
-    "finder": "2019-04-30",
-    "checker": "2019-12-02"
-   }
-  ],
+  "status": "CONFIRMED",
+  "disputes": [],
   "missing": [],
   "finder": {
    "id": "L2-ABGSHIP",
@@ -4023,14 +4094,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "announced_date",
-    "finder": "2015-05-04",
-    "checker": "2016-08-11"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -4404,24 +4469,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "effective_date",
-    "finder": null,
-    "checker": "2020-04-01"
-   },
-   {
-    "field": "announced_date",
-    "finder": "2020-03-05",
-    "checker": "2019-08-31"
-   },
-   {
-    "field": "acquirer_face_value",
-    "finder": null,
-    "checker": 10
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -4670,7 +4719,16 @@
    ],
    "notes": ""
   },
-  "resolutions": {}
+  "resolutions": {
+   "effective_date": {
+    "value": "2020-04-01",
+    "why": "Gazette scheme clause 1(2): comes into force 1 April 2020."
+   },
+   "acquirer_face_value": {
+    "value": 10,
+    "why": "Share exchange ratio document (checker)."
+   }
+  }
  },
  {
   "id": "L2-ALOKTEXT",
@@ -5057,14 +5115,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "announced_date",
-    "finder": "2017-02-02",
-    "checker": "2017-10-14"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -5366,14 +5418,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "announced_date",
-    "finder": "2015-06-09",
-    "checker": "2015-06-15"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -5605,14 +5651,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "announced_date",
-    "finder": "2018-01-11",
-    "checker": "2018-01-13"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -6404,14 +6444,8 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "event_type",
-    "finder": "COMPULSORY_DELISTING",
-    "checker": "LIQUIDATION"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "last_trade_date",
    "suspended_date"
@@ -6539,7 +6573,12 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {}
+  "resolutions": {
+   "event_type": {
+    "value": "compulsory_delisting (company in liquidation)",
+    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
+   }
+  }
  },
  {
   "id": "L2-CORPBANK",
@@ -6559,14 +6598,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "announced_date",
-    "finder": "2019-11-23",
-    "checker": "2019-08-31"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -6900,19 +6933,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "effective_date",
-    "finder": null,
-    "checker": "2018-10-30"
-   },
-   {
-    "field": "announced_date",
-    "finder": "2018-01-29",
-    "checker": null
-   }
-  ],
+  "status": "RESOLVED",
+  "disputes": [],
   "missing": [],
   "finder": {
    "id": "L2-DALMIABHA",
@@ -7153,7 +7175,12 @@
    ],
    "notes": "Amalgamated company is Odisha Cement Limited, later renamed Dalmia Bharat Limited (DALBHARAT). announced_date not found in NSE announcements."
   },
-  "resolutions": {}
+  "resolutions": {
+   "effective_date": {
+    "value": "2018-10-30",
+    "why": "Boards approved 30-Oct-2018 as the Implementation Date."
+   }
+  }
  },
  {
   "id": "L2-DENABANK",
@@ -7173,14 +7200,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "announced_date",
-    "finder": "2018-12-21",
-    "checker": "2019-01-02"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -7434,19 +7455,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "effective_date",
-    "finder": null,
-    "checker": "2017-03-17"
-   },
-   {
-    "field": "announced_date",
-    "finder": "2016-07-12",
-    "checker": null
-   }
-  ],
+  "status": "RESOLVED",
+  "disputes": [],
   "missing": [],
   "finder": {
    "id": "L2-DISHMAN",
@@ -7656,7 +7666,12 @@
    ],
    "notes": ""
   },
-  "resolutions": {}
+  "resolutions": {
+   "effective_date": {
+    "value": "2017-03-17",
+    "why": "Filing with RoC on 17-Mar-2017, called the Effective Date."
+   }
+  }
  },
  {
   "id": "L2-ELDERPHARM",
@@ -7675,14 +7690,8 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "event_type",
-    "finder": "COMPULSORY_DELISTING",
-    "checker": "LIQUIDATION"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "last_trade_date",
    "suspended_date"
@@ -7810,7 +7819,12 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {}
+  "resolutions": {
+   "event_type": {
+    "value": "compulsory_delisting (company in liquidation)",
+    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
+   }
+  }
  },
  {
   "id": "L2-EQUITAS",
@@ -7830,14 +7844,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "announced_date",
-    "finder": "2022-03-21",
-    "checker": null
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -8760,14 +8768,8 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "event_type",
-    "finder": "COMPULSORY_DELISTING",
-    "checker": "LIQUIDATION"
-   }
-  ],
+  "status": "RESOLVED",
+  "disputes": [],
   "missing": [],
   "finder": {
    "id": "L2-GEODESIC",
@@ -8898,7 +8900,12 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {}
+  "resolutions": {
+   "event_type": {
+    "value": "compulsory_delisting (company in liquidation)",
+    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
+   }
+  }
  },
  {
   "id": "L2-GEOMETRIC",
@@ -8916,14 +8923,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "announced_date",
-    "finder": "2016-04-04",
-    "checker": "2016-04-01"
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -9258,24 +9259,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "announced_date",
-    "finder": "2018-12-21",
-    "checker": "2019-01-07"
-   },
-   {
-    "field": "old_face_value",
-    "finder": 2,
-    "checker": null
-   },
-   {
-    "field": "acquirer_face_value",
-    "finder": null,
-    "checker": 10
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -9485,7 +9470,16 @@
    ],
    "notes": "Allotment announced 2019-10-21; listing date of new shares not found."
   },
-  "resolutions": {}
+  "resolutions": {
+   "old_face_value": {
+    "value": 2,
+    "why": "Cited document states Rs.2 (finder)."
+   },
+   "acquirer_face_value": {
+    "value": 10,
+    "why": "Cited document states Rs.10 for Bandhan shares (checker)."
+   }
+  }
  },
  {
   "id": "L2-GSKCONS",
@@ -9505,19 +9499,8 @@
   "why": [
    "symbol absent from 3 Apr 2023 bhavcopy"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "swap_new_shares",
-    "finder": 4.39,
-    "checker": 439
-   },
-   {
-    "field": "swap_old_shares",
-    "finder": 1,
-    "checker": 100
-   }
-  ],
+  "status": "NOT FOUND",
+  "disputes": [],
   "missing": [
    "shares_available_date"
   ],
@@ -9739,7 +9722,16 @@
    ],
    "notes": "Ratio 4.39 per 1, recorded as 439 per 100. Allotment announced 2020-04-21; listing date not found."
   },
-  "resolutions": {}
+  "resolutions": {
+   "swap_new_shares": {
+    "value": 4.39,
+    "why": "Same ratio: 4.39 for 1 equals 439 for 100."
+   },
+   "swap_old_shares": {
+    "value": 1,
+    "why": "Same ratio: 4.39 for 1 equals 439 for 100."
+   }
+  }
  },
  {
   "id": "L2-GTOFFSHORE",
@@ -9758,14 +9750,8 @@
    "symbol absent from 3 Apr 2023 bhavcopy",
    "in NSE delisted file"
   ],
-  "status": "DISPUTED",
-  "disputes": [
-   {
-    "field": "event_type",
-    "finder": "COMPULSORY_DELISTING",
-    "checker": "LIQUIDATION"
-   }
-  ],
+  "status": "RESOLVED",
+  "disputes": [],
   "missing": [],
   "finder": {
    "id": "L2-GTOFFSHORE",
@@ -9896,7 +9882,12 @@
    ],
    "notes": "Exchange labels the delisting \"Delisting - Liquidation\" in the delisted list; no payment to equity holders found in any document. announced_date = newspaper public notice of proposed compulsory delisting."
   },
-  "resolutions": {}
+  "resolutions": {
+   "event_type": {
+    "value": "compulsory_delisting (company in liquidation)",
+    "why": "Both readings are documented: liquidation-related suspension and a later compulsory delisting."
+   }
+  }
  },
  {
   "id": "L2-GUJNRECOKE",

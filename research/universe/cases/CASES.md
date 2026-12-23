@@ -8,13 +8,13 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 
 | Case | Status | Terms (finder's reading, adjudications applied) | Missing / disputed |
 |---|---|---|---|
-| L1-JSWENERGY-2017-06-30 | DISPUTED | event_type=dividend; dividend_type=unstated; dividend_per_share=0.5; dividend_percent=5; face_value=10; ex_date=2017-06-30 | dividend_type: UNSTATED vs FINAL |
-| L1-LAKSHVILAS-2014-07-25 | DISPUTED | event_type=dividend+rights; dividend_type=unstated; dividend_per_share=1; dividend_percent=10; rights_new=5; rights_held=6; rights_issue_price=50; rights_premium=40; face_value=10; record_date=2014-07-28; ex_date=2014-07-25 | dividend_share_basis, dividend_type: UNSTATED vs FINAL, dividend_percent: 10 vs None |
-| L1-SINTEX-2016-08-08 | DISPUTED | event_type=dividend+rights; dividend_type=unstated; dividend_per_share=0.7; dividend_percent=70; face_value=1; rights_new=26; rights_held=151; rights_issue_price=65; rights_premium=64; record_date=2016-08-09; ex_date=2016-08-08 | dividend_share_basis, dividend_type: UNSTATED vs FINAL |
-| L1-MOIL-2022-02-17 | DISPUTED | event_type=dividend; dividend_type=interim; dividend_per_share=3; face_value=10; record_date=2022-02-26; ex_date=2022-02-24 | ex_date: 2022-02-24 vs 2022-02-17 |
+| L1-JSWENERGY-2017-06-30 | RESOLVED | event_type=dividend; dividend_type=unstated; dividend_per_share=0.5; dividend_percent=5; face_value=10; ex_date=2017-06-30 |  |
+| L1-LAKSHVILAS-2014-07-25 | NOT FOUND | event_type=dividend+rights; dividend_type=unstated; dividend_per_share=1; dividend_percent=10; rights_new=5; rights_held=6; rights_issue_price=50; rights_premium=40; face_value=10; record_date=2014-07-28; ex_date=2014-07-25 | dividend_share_basis |
+| L1-SINTEX-2016-08-08 | NOT FOUND | event_type=dividend+rights; dividend_type=unstated; dividend_per_share=0.7; dividend_percent=70; face_value=1; rights_new=26; rights_held=151; rights_issue_price=65; rights_premium=64; record_date=2016-08-09; ex_date=2016-08-08 | dividend_share_basis |
+| L1-MOIL-2022-02-17 | RESOLVED | event_type=dividend; dividend_type=interim; dividend_per_share=3; face_value=10; record_date=2022-02-26; ex_date=2022-02-24 |  |
 | L1-VEDL-2022-03-09 | CONFIRMED | event_type=dividend; dividend_type=interim; dividend_per_share=13; dividend_percent=1300; face_value=1; record_date=2022-03-10; ex_date=2022-03-09 |  |
 | L1-VIPIND-2022-03-08 | CONFIRMED | event_type=dividend; dividend_type=interim; dividend_per_share=2.5; face_value=2; record_date=2022-03-09; ex_date=2022-03-08 |  |
-| L1-GRINFRA-2022-11-17 | DISPUTED | event_type=none_declared; record_date=2022-11-18; ex_date=2022-11-17 | dividend_per_share, face_value: None vs 5 |
+| L1-GRINFRA-2022-11-17 | NOT FOUND | event_type=none_declared; record_date=2022-11-18; ex_date=2022-11-17; face_value=5 | dividend_per_share |
 | L1-NFL-2017-09-19 | CONFIRMED | event_type=dividend; dividend_type=final; dividend_per_share=0.85; dividend_percent=8.5; face_value=10; ex_date=2017-09-19 |  |
 
 ## List 2: Stopped trading (110 of 110 recorded)
@@ -23,54 +23,54 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 |---|---|---|---|
 | L2-KSOILS | CONFIRMED | event_type=compulsory_delisting; announced_date=2016-12-07; effective_date=2018-05-22; holder_outcome=none_documented; trading_resumed=no; suspended_date=2013-06-21; last_trade_date=2013-06-20 |  |
 | L2-FKONCO | CONFIRMED | suspended_date=2014-01-03; last_trade_date=2014-01-02; event_type=voluntary_delisting; trading_resumed=no; cash_per_share=135; holder_outcome=cash; cash_available_date=2013-11-07; announced_date=2013-04-17; effective_date=2014-01-10 |  |
-| L2-SHREEASHTA | DISPUTED | event_type=compulsory_delisting; announced_date=2018-02-02; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no; suspended_date=2014-06-20; last_trade_date=2014-06-19 | event_type: COMPULSORY_DELISTING vs LIQUIDATION |
-| L2-TULIP | DISPUTED | event_type=compulsory_delisting; announced_date=2018-02-28; effective_date=2018-05-30; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date, event_type: COMPULSORY_DELISTING vs LIQUIDATION |
+| L2-SHREEASHTA | RESOLVED | event_type=compulsory_delisting (company in liquidation); announced_date=2018-02-02; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no; suspended_date=2014-06-20; last_trade_date=2014-06-19 |  |
+| L2-TULIP | NOT FOUND | event_type=compulsory_delisting (company in liquidation); announced_date=2018-02-28; effective_date=2018-05-30; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date |
 | L2-DHFL | UNCHECKED | suspended_date=2021-06-14; event_type=insolvency_resolution; trading_resumed=no; announced_date=2021-06-08; holder_outcome=cancelled; effective_date=2021-09-29 | last_trade_date |
-| L2-LAKSHVILAS | UNCHECKED | suspended_date=2020-11-26; last_trade_date=2020-11-25; event_type=merger; trading_resumed=no; holder_outcome=cancelled; effective_date=2020-11-27; acquirer=DBS Bank India Limited; announced_date=2020-11-25 |  |
+| L2-LAKSHVILAS | DISPUTED | suspended_date=2020-11-26; last_trade_date=2020-11-25; event_type=merger; trading_resumed=no; holder_outcome=cancelled; effective_date=2020-11-27; acquirer=DBS Bank India Limited; announced_date=2020-11-25 | old_face_value: None vs 10 |
 | L2-FRETAIL | UNCHECKED | event_type=liquidation; suspended_date=2024-08-02; holder_outcome=continues | last_trade_date, trading_resumed |
 | L2-AMTEKAUTO | UNCHECKED | event_type=insolvency_resolution; suspended_date=2021-08-11; announced_date=2018-07-25; effective_date=2021-09-27; trading_resumed=no | holder_outcome, last_trade_date |
-| L2-DRDATSONS | DISPUTED | event_type=compulsory_delisting; announced_date=2018-02-02; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no; suspended_date=2015-05-22; last_trade_date=2015-05-21 | event_type: COMPULSORY_DELISTING vs LIQUIDATION |
-| L2-ESSAROIL | DISPUTED | suspended_date=2016-02-10; last_trade_date=2016-02-09; event_type=voluntary_delisting; trading_resumed=no; cash_per_share=262.8; holder_outcome=cash; cash_available_date=2016-01-05; announced_date=2014-06-23; effective_date=2016-02-17; additional_cash_per_share=75.48 | old_face_value: None vs 10 |
-| L2-INNOIND | DISPUTED | event_type=compulsory_delisting; announced_date=2018-02-28; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date, event_type: COMPULSORY_DELISTING vs LIQUIDATION |
+| L2-DRDATSONS | RESOLVED | event_type=compulsory_delisting (company in liquidation); announced_date=2018-02-02; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no; suspended_date=2015-05-22; last_trade_date=2015-05-21 |  |
+| L2-ESSAROIL | RESOLVED | suspended_date=2016-02-10; last_trade_date=2016-02-09; event_type=voluntary_delisting; trading_resumed=no; cash_per_share=262.8; holder_outcome=cash; cash_available_date=2016-01-05; announced_date=2014-06-23; effective_date=2016-02-17; additional_cash_per_share=75.48; old_face_value=10 |  |
+| L2-INNOIND | NOT FOUND | event_type=compulsory_delisting (company in liquidation); announced_date=2018-02-28; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date |
 | L2-JMTAUTOLTD | UNCHECKED | event_type=insolvency_resolution; suspended_date=2023-08-22; effective_date=2023-12-18; trading_resumed=no; holder_outcome=cancelled; announced_date=2023-08-22 | last_trade_date |
 | L2-NITINFIRE | UNCHECKED | event_type=liquidation; suspended_date=2022-02-11; announced_date=2022-02-09; holder_outcome=none_documented; trading_resumed=no | last_trade_date |
 | L2-PUNJLLOYD | UNCHECKED | event_type=liquidation; suspended_date=2022-10-07; announced_date=2022-05-31; holder_outcome=none_documented; trading_resumed=no | last_trade_date |
 | L2-RELCAPITAL | UNCHECKED | suspended_date=2024-03-01; event_type=insolvency_resolution; trading_resumed=no; holder_outcome=cancelled; effective_date=2025-02-13; announced_date=2024-02-29 | last_trade_date |
 | L2-ROLTA | UNCHECKED | event_type=insolvency_resolution; suspended_date=2025-12-17; effective_date=2026-01-19; trading_resumed=no; announced_date=2025-12-31; holder_outcome=cancelled; record_date=2026-01-17 | last_trade_date |
-| L2-UBHOLDINGS | DISPUTED | event_type=compulsory_delisting; announced_date=2018-05-22; effective_date=2018-09-11; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date, event_type: COMPULSORY_DELISTING vs LIQUIDATION |
-| L2-UJJIVAN | DISPUTED | suspended_date=2024-05-03; last_trade_date=2024-05-02; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=116; swap_old_shares=10; acquirer=UJJIVANSFB; effective_date=2024-04-30; record_date=2024-05-03; announced_date=2022-10-14; acquirer_face_value=10 | shares_available_date, old_face_value: None vs 10 |
-| L2-ABGSHIP | DISPUTED | suspended_date=2019-05-16; last_trade_date=2019-05-15; event_type=liquidation; trading_resumed=no; holder_outcome=none_documented; effective_date=2020-03-02; announced_date=2019-04-30 | announced_date: 2019-04-30 vs 2019-12-02 |
-| L2-ABIRLANUVO | DISPUTED | suspended_date=2017-07-05; last_trade_date=2017-07-04; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=15; swap_old_shares=10; acquirer=GRASIM; effective_date=2017-07-01; record_date=2017-07-06; announced_date=2015-05-04; acquirer_face_value=2; old_face_value=10 | shares_available_date, announced_date: 2015-05-04 vs 2016-08-11 |
+| L2-UBHOLDINGS | NOT FOUND | event_type=compulsory_delisting (company in liquidation); announced_date=2018-05-22; effective_date=2018-09-11; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date |
+| L2-UJJIVAN | NOT FOUND | suspended_date=2024-05-03; last_trade_date=2024-05-02; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=116; swap_old_shares=10; acquirer=UJJIVANSFB; effective_date=2024-04-30; record_date=2024-05-03; announced_date=2022-10-14; acquirer_face_value=10; old_face_value=10 | shares_available_date |
+| L2-ABGSHIP | CONFIRMED | suspended_date=2019-05-16; last_trade_date=2019-05-15; event_type=liquidation; trading_resumed=no; holder_outcome=none_documented; effective_date=2020-03-02; announced_date=2019-04-30 |  |
+| L2-ABIRLANUVO | NOT FOUND | suspended_date=2017-07-05; last_trade_date=2017-07-04; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=15; swap_old_shares=10; acquirer=GRASIM; effective_date=2017-07-01; record_date=2017-07-06; announced_date=2015-05-04; acquirer_face_value=2; old_face_value=10 | shares_available_date |
 | L2-ADVANTA | UNCHECKED | event_type=merger; holder_outcome=swap; swap_new_shares=1; swap_old_shares=1; acquirer=UPL; acquirer_face_value=2; old_face_value=2; effective_date=2016-07-20; record_date=2016-08-02; announced_date=2015-11-23 | last_trade_date, shares_available_date, suspended_date, trading_resumed |
-| L2-ALBK | DISPUTED | suspended_date=2020-03-20; last_trade_date=2020-03-19; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=115; swap_old_shares=1000; acquirer=INDIANB; record_date=2020-03-23; announced_date=2020-03-05; old_face_value=10 | shares_available_date, effective_date: None vs 2020-04-01, announced_date: 2020-03-05 vs 2019-08-31, acquirer_face_value: None vs 10 |
+| L2-ALBK | NOT FOUND | suspended_date=2020-03-20; last_trade_date=2020-03-19; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=115; swap_old_shares=1000; acquirer=INDIANB; effective_date=2020-04-01; record_date=2020-03-23; announced_date=2020-03-05; old_face_value=10; acquirer_face_value=10 | shares_available_date |
 | L2-ALOKTEXT | UNCHECKED | suspended_date=2020-01-31; last_trade_date=2020-01-30; event_type=capital_reduction; trading_resumed=yes; holder_outcome=continues; old_face_value=10; record_date=2020-02-03; announced_date=2020-01-23; resumed_date=2020-02-19 |  |
 | L2-ANDHRABANK | NOT FOUND | suspended_date=2020-03-20; last_trade_date=2020-03-19; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=325; swap_old_shares=1000; acquirer=UNIONBANK; effective_date=2020-04-01; record_date=2020-03-23; announced_date=2019-08-31; acquirer_face_value=10; old_face_value=10 | shares_available_date |
-| L2-BHARATFIN | DISPUTED | suspended_date=2019-07-03; last_trade_date=2019-07-02; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=639; swap_old_shares=1000; acquirer=INDUSINDBK; effective_date=2019-07-04; record_date=2019-07-04; announced_date=2017-02-02; old_face_value=10 | shares_available_date, announced_date: 2017-02-02 vs 2017-10-14 |
+| L2-BHARATFIN | NOT FOUND | suspended_date=2019-07-03; last_trade_date=2019-07-02; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=639; swap_old_shares=1000; acquirer=INDUSINDBK; effective_date=2019-07-04; record_date=2019-07-04; announced_date=2017-02-02; old_face_value=10 | shares_available_date |
 | L2-BRFL | UNCHECKED | event_type=suspension; suspended_date=2022-05-23; last_trade_date=2022-12-12 | holder_outcome, trading_resumed |
-| L2-CAIRN | DISPUTED | suspended_date=2017-04-26; last_trade_date=2017-04-25; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=1; swap_old_shares=1; acquirer=VEDL; effective_date=2017-04-11; record_date=2017-04-27; announced_date=2015-06-09; acquirer_face_value=1 | shares_available_date, announced_date: 2015-06-09 vs 2015-06-15 |
-| L2-CAPF | DISPUTED | suspended_date=2018-12-28; last_trade_date=2018-12-27; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=139; swap_old_shares=10; acquirer=IDFCFIRSTB; effective_date=2018-12-18; record_date=2018-12-31; announced_date=2018-01-11; acquirer_face_value=10; old_face_value=10 | shares_available_date, announced_date: 2018-01-11 vs 2018-01-13 |
+| L2-CAIRN | NOT FOUND | suspended_date=2017-04-26; last_trade_date=2017-04-25; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=1; swap_old_shares=1; acquirer=VEDL; effective_date=2017-04-11; record_date=2017-04-27; announced_date=2015-06-09; acquirer_face_value=1 | shares_available_date |
+| L2-CAPF | NOT FOUND | suspended_date=2018-12-28; last_trade_date=2018-12-27; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=139; swap_old_shares=10; acquirer=IDFCFIRSTB; effective_date=2018-12-18; record_date=2018-12-31; announced_date=2018-01-11; acquirer_face_value=10; old_face_value=10 | shares_available_date |
 | L2-CASTEXTECH | UNCHECKED | suspended_date=2021-12-07; event_type=insolvency_resolution; trading_resumed=no; effective_date=2021-12-07; holder_outcome=none_documented; announced_date=2020-03-17 | last_trade_date |
 | L2-CASTROL | UNCHECKED | suspended_date=2014-02-28; last_trade_date=2014-02-26; event_type=capital_reduction; trading_resumed=yes; old_face_value=10; cash_per_share=5; record_date=2014-03-03; holder_outcome=shares_and_cash; announced_date=2014-01-24; effective_date=2014-01-20; resumed_date=2014-03-14 | cash_available_date |
 | L2-CMC | NOT FOUND | suspended_date=2015-09-30; last_trade_date=2015-09-29; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=79; swap_old_shares=100; acquirer=TCS; record_date=2015-10-01; announced_date=2014-10-16; acquirer_face_value=1; old_face_value=10 | effective_date, shares_available_date |
 | L2-COFFEEDAY | UNCHECKED | suspended_date=2020-02-03; event_type=suspension; trading_resumed=yes; resumed_date=2021-04-26; holder_outcome=continues | last_trade_date |
-| L2-COREEDUTEC | DISPUTED | event_type=compulsory_delisting; announced_date=2018-02-28; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date, event_type: COMPULSORY_DELISTING vs LIQUIDATION |
-| L2-CORPBANK | DISPUTED | suspended_date=2020-03-20; last_trade_date=2020-03-19; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=330; swap_old_shares=1000; acquirer=UNIONBANK; effective_date=2020-04-01; record_date=2020-03-23; announced_date=2019-11-23; acquirer_face_value=10; old_face_value=2 | shares_available_date, announced_date: 2019-11-23 vs 2019-08-31 |
+| L2-COREEDUTEC | NOT FOUND | event_type=compulsory_delisting (company in liquidation); announced_date=2018-02-28; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date |
+| L2-CORPBANK | NOT FOUND | suspended_date=2020-03-20; last_trade_date=2020-03-19; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=330; swap_old_shares=1000; acquirer=UNIONBANK; effective_date=2020-04-01; record_date=2020-03-23; announced_date=2019-11-23; acquirer_face_value=10; old_face_value=2 | shares_available_date |
 | L2-COX&KINGS | UNCHECKED | holder_outcome=none_documented; event_type=compulsory_delisting; effective_date=2023-02-23; trading_resumed=no; announced_date=2023-02-22 | last_trade_date, suspended_date |
-| L2-DALMIABHA | DISPUTED | suspended_date=2018-11-29; last_trade_date=2018-11-28; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=2; swap_old_shares=1; acquirer=DALBHARAT; record_date=2018-11-30; announced_date=2018-01-29; shares_available_date=2019-01-22; acquirer_face_value=2; old_face_value=2 | effective_date: None vs 2018-10-30, announced_date: 2018-01-29 vs None |
-| L2-DENABANK | DISPUTED | suspended_date=2019-03-08; last_trade_date=2019-03-07; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=110; swap_old_shares=1000; acquirer=BANKBARODA; effective_date=2019-04-01; record_date=2019-03-11; announced_date=2018-12-21; acquirer_face_value=2; old_face_value=10 | shares_available_date, announced_date: 2018-12-21 vs 2019-01-02 |
-| L2-DISHMAN | DISPUTED | suspended_date=2017-05-30; last_trade_date=2017-05-29; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=1; swap_old_shares=1; acquirer=DCAL; record_date=2017-05-31; announced_date=2016-07-12; shares_available_date=2017-09-21 | effective_date: None vs 2017-03-17, announced_date: 2016-07-12 vs None |
-| L2-ELDERPHARM | DISPUTED | event_type=compulsory_delisting; announced_date=2018-02-28; effective_date=2018-05-30; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date, event_type: COMPULSORY_DELISTING vs LIQUIDATION |
-| L2-EQUITAS | DISPUTED | suspended_date=2023-02-03; last_trade_date=2023-02-02; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=231; swap_old_shares=100; acquirer=EQUITASBNK; effective_date=2023-02-02; record_date=2023-02-03; announced_date=2022-03-21; acquirer_face_value=10 | shares_available_date, announced_date: 2022-03-21 vs None |
+| L2-DALMIABHA | RESOLVED | suspended_date=2018-11-29; last_trade_date=2018-11-28; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=2; swap_old_shares=1; acquirer=DALBHARAT; effective_date=2018-10-30; record_date=2018-11-30; announced_date=2018-01-29; shares_available_date=2019-01-22; acquirer_face_value=2; old_face_value=2 |  |
+| L2-DENABANK | NOT FOUND | suspended_date=2019-03-08; last_trade_date=2019-03-07; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=110; swap_old_shares=1000; acquirer=BANKBARODA; effective_date=2019-04-01; record_date=2019-03-11; announced_date=2018-12-21; acquirer_face_value=2; old_face_value=10 | shares_available_date |
+| L2-DISHMAN | RESOLVED | suspended_date=2017-05-30; last_trade_date=2017-05-29; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=1; swap_old_shares=1; acquirer=DCAL; effective_date=2017-03-17; record_date=2017-05-31; announced_date=2016-07-12; shares_available_date=2017-09-21 |  |
+| L2-ELDERPHARM | NOT FOUND | event_type=compulsory_delisting (company in liquidation); announced_date=2018-02-28; effective_date=2018-05-30; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date |
+| L2-EQUITAS | NOT FOUND | suspended_date=2023-02-03; last_trade_date=2023-02-02; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=231; swap_old_shares=100; acquirer=EQUITASBNK; effective_date=2023-02-02; record_date=2023-02-03; announced_date=2022-03-21; acquirer_face_value=10 | shares_available_date |
 | L2-ERAINFRA | NOT FOUND | event_type=compulsory_delisting; announced_date=2018-02-28; effective_date=2018-08-08; holder_outcome=none_documented; trading_resumed=no | last_trade_date, suspended_date |
 | L2-FUTUREVENT | UNCHECKED | suspended_date=2013-06-21; last_trade_date=2013-06-20; event_type=capital_reduction; old_face_value=10; holder_outcome=continues; record_date=2013-06-24; announced_date=2013-05-15 | effective_date, resumed_date, trading_resumed |
 | L2-GAMMONIND | DISPUTED | event_type=compulsory_delisting; announced_date=2018-11-01; effective_date=2024-05-10; holder_outcome=none_documented | last_trade_date, suspended_date, trading_resumed: None vs NO |
 | L2-GDL | NOT FOUND | suspended_date=2022-01-05; last_trade_date=2022-01-04; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=4; swap_old_shares=1; acquirer=GATEWAY; record_date=2022-01-06; announced_date=2020-09-28; shares_available_date=2022-03-22; acquirer_face_value=10; old_face_value=10 | effective_date |
-| L2-GEODESIC | DISPUTED | event_type=compulsory_delisting; announced_date=2018-02-02; effective_date=2018-09-11; holder_outcome=none_documented; trading_resumed=no; suspended_date=2013-12-10; last_trade_date=2013-12-09 | event_type: COMPULSORY_DELISTING vs LIQUIDATION |
-| L2-GEOMETRIC | DISPUTED | suspended_date=2017-03-14; last_trade_date=2017-03-10; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=10; swap_old_shares=43; acquirer=HCLTECH; effective_date=2017-03-02; record_date=2017-03-15; announced_date=2016-04-04; acquirer_face_value=2; old_face_value=2 | shares_available_date, announced_date: 2016-04-04 vs 2016-04-01 |
+| L2-GEODESIC | RESOLVED | event_type=compulsory_delisting (company in liquidation); announced_date=2018-02-02; effective_date=2018-09-11; holder_outcome=none_documented; trading_resumed=no; suspended_date=2013-12-10; last_trade_date=2013-12-09 |  |
+| L2-GEOMETRIC | NOT FOUND | suspended_date=2017-03-14; last_trade_date=2017-03-10; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=10; swap_old_shares=43; acquirer=HCLTECH; effective_date=2017-03-02; record_date=2017-03-15; announced_date=2016-04-04; acquirer_face_value=2; old_face_value=2 | shares_available_date |
 | L2-GITANJALI | UNCHECKED | event_type=suspension; suspended_date=2018-09-10; last_trade_date=2019-04-01; announced_date=2019-06-18; holder_outcome=none_documented; trading_resumed=no |  |
-| L2-GRUH | DISPUTED | suspended_date=2019-10-16; last_trade_date=2019-10-15; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=568; swap_old_shares=1000; acquirer=BANDHANBNK; effective_date=2019-10-17; record_date=2019-10-17; announced_date=2018-12-21; old_face_value=2 | shares_available_date, announced_date: 2018-12-21 vs 2019-01-07, old_face_value: 2 vs None, acquirer_face_value: None vs 10 |
-| L2-GSKCONS | DISPUTED | suspended_date=2020-04-16; last_trade_date=2020-04-15; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=4.39; swap_old_shares=1; acquirer=HINDUNILVR; effective_date=2020-04-01; record_date=2020-04-17; announced_date=2018-12-03; acquirer_face_value=1; old_face_value=10 | shares_available_date, swap_new_shares: 4.39 vs 439, swap_old_shares: 1 vs 100 |
-| L2-GTOFFSHORE | DISPUTED | event_type=compulsory_delisting; announced_date=2018-02-02; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no; suspended_date=2017-07-19; last_trade_date=2017-07-18 | event_type: COMPULSORY_DELISTING vs LIQUIDATION |
+| L2-GRUH | NOT FOUND | suspended_date=2019-10-16; last_trade_date=2019-10-15; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=568; swap_old_shares=1000; acquirer=BANDHANBNK; effective_date=2019-10-17; record_date=2019-10-17; announced_date=2018-12-21; old_face_value=2; acquirer_face_value=10 | shares_available_date |
+| L2-GSKCONS | NOT FOUND | suspended_date=2020-04-16; last_trade_date=2020-04-15; event_type=merger; trading_resumed=no; holder_outcome=swap; swap_new_shares=4.39; swap_old_shares=1; acquirer=HINDUNILVR; effective_date=2020-04-01; record_date=2020-04-17; announced_date=2018-12-03; acquirer_face_value=1; old_face_value=10 | shares_available_date |
+| L2-GTOFFSHORE | RESOLVED | event_type=compulsory_delisting (company in liquidation); announced_date=2018-02-02; effective_date=2018-07-02; holder_outcome=none_documented; trading_resumed=no; suspended_date=2017-07-19; last_trade_date=2017-07-18 |  |
 | L2-GUJNRECOKE | UNCHECKED | event_type=liquidation; announced_date=2018-11-01; suspended_date=2018-02-12; effective_date=2021-09-24; holder_outcome=none_documented; trading_resumed=no | last_trade_date |
 | L2-GUJRATGAS | UNCHECKED | event_type=merger; suspended_date=2015-05-27; last_trade_date=2015-05-26; announced_date=2014-02-24; effective_date=2015-05-14; holder_outcome=swap; swap_new_shares=1; swap_old_shares=1; acquirer=GUJGASLTD; old_face_value=2; acquirer_face_value=10; record_date=2015-05-28; shares_available_date=2015-09-15; trading_resumed=no |  |
 | L2-GVKPIL | UNCHECKED | event_type=no_cessation; holder_outcome=continues |  |
@@ -165,61 +165,67 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L3-BSOFT-2019-01-24 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 KPIT Engineering share for every 1 share held (ratio 1:1); entity=KPIT Engineering Limited; new_shares=1; old_shares=1; record_date=2019-01-25; effective_date=2019-01-15; ex_date=2019-01-24 |  |
 | L3-IIFL-2019-05-30 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Two legs: 1 IIFL Securities (ISL) share per 1 share held, and 1 IIFL Wealth (IWML) share per 7 shares held. Listed company (IIFL Finance) retained.; entity=IIFL Securities Limited; IIFL Wealth Management Limited; record_date=2019-05-31; effective_date=2019-05-13; ex_date=2019-05-30 | new_shares, old_shares |
 
+## announced_date readings that differ (not reconciled)
+
+The hunt rules do not define which announcement counts, and the registry #17 code does not read this field. The table shows the finder's date.
+
+- L2-LAKSHVILAS: finder 2020-11-25, checker 2020-11-17
+- L2-ABGSHIP: finder 2019-04-30, checker 2019-12-02
+- L2-ABIRLANUVO: finder 2015-05-04, checker 2016-08-11
+- L2-ALBK: finder 2020-03-05, checker 2019-08-31
+- L2-BHARATFIN: finder 2017-02-02, checker 2017-10-14
+- L2-CAIRN: finder 2015-06-09, checker 2015-06-15
+- L2-CAPF: finder 2018-01-11, checker 2018-01-13
+- L2-CORPBANK: finder 2019-11-23, checker 2019-08-31
+- L2-DENABANK: finder 2018-12-21, checker 2019-01-02
+- L2-GEOMETRIC: finder 2016-04-04, checker 2016-04-01
+- L2-GRUH: finder 2018-12-21, checker 2019-01-07
+
 ## Open items
 
-- L1-JSWENERGY-2017-06-30: DISPUTED
-- L1-LAKSHVILAS-2014-07-25: DISPUTED; missing dividend_share_basis
-- L1-SINTEX-2016-08-08: DISPUTED; missing dividend_share_basis
-- L1-MOIL-2022-02-17: DISPUTED
-- L1-GRINFRA-2022-11-17: DISPUTED; missing dividend_per_share
-- L2-SHREEASHTA: DISPUTED
-- L2-TULIP: DISPUTED; missing last_trade_date, suspended_date
+- L1-LAKSHVILAS-2014-07-25: NOT FOUND; missing dividend_share_basis
+- L1-SINTEX-2016-08-08: NOT FOUND; missing dividend_share_basis
+- L1-GRINFRA-2022-11-17: NOT FOUND; missing dividend_per_share
+- L2-TULIP: NOT FOUND; missing last_trade_date, suspended_date
 - L2-DHFL: UNCHECKED; missing last_trade_date
-- L2-LAKSHVILAS: UNCHECKED
+- L2-LAKSHVILAS: DISPUTED
 - L2-FRETAIL: UNCHECKED; missing last_trade_date, trading_resumed
 - L2-AMTEKAUTO: UNCHECKED; missing holder_outcome, last_trade_date
-- L2-DRDATSONS: DISPUTED
-- L2-ESSAROIL: DISPUTED
-- L2-INNOIND: DISPUTED; missing last_trade_date, suspended_date
+- L2-INNOIND: NOT FOUND; missing last_trade_date, suspended_date
 - L2-JMTAUTOLTD: UNCHECKED; missing last_trade_date
 - L2-NITINFIRE: UNCHECKED; missing last_trade_date
 - L2-PUNJLLOYD: UNCHECKED; missing last_trade_date
 - L2-RELCAPITAL: UNCHECKED; missing last_trade_date
 - L2-ROLTA: UNCHECKED; missing last_trade_date
-- L2-UBHOLDINGS: DISPUTED; missing last_trade_date, suspended_date
-- L2-UJJIVAN: DISPUTED; missing shares_available_date
-- L2-ABGSHIP: DISPUTED
-- L2-ABIRLANUVO: DISPUTED; missing shares_available_date
+- L2-UBHOLDINGS: NOT FOUND; missing last_trade_date, suspended_date
+- L2-UJJIVAN: NOT FOUND; missing shares_available_date
+- L2-ABIRLANUVO: NOT FOUND; missing shares_available_date
 - L2-ADVANTA: UNCHECKED; missing last_trade_date, shares_available_date, suspended_date, trading_resumed
-- L2-ALBK: DISPUTED; missing shares_available_date
+- L2-ALBK: NOT FOUND; missing shares_available_date
 - L2-ALOKTEXT: UNCHECKED
 - L2-ANDHRABANK: NOT FOUND; missing shares_available_date
-- L2-BHARATFIN: DISPUTED; missing shares_available_date
+- L2-BHARATFIN: NOT FOUND; missing shares_available_date
 - L2-BRFL: UNCHECKED; missing holder_outcome, trading_resumed
-- L2-CAIRN: DISPUTED; missing shares_available_date
-- L2-CAPF: DISPUTED; missing shares_available_date
+- L2-CAIRN: NOT FOUND; missing shares_available_date
+- L2-CAPF: NOT FOUND; missing shares_available_date
 - L2-CASTEXTECH: UNCHECKED; missing last_trade_date
 - L2-CASTROL: UNCHECKED; missing cash_available_date
 - L2-CMC: NOT FOUND; missing effective_date, shares_available_date
 - L2-COFFEEDAY: UNCHECKED; missing last_trade_date
-- L2-COREEDUTEC: DISPUTED; missing last_trade_date, suspended_date
-- L2-CORPBANK: DISPUTED; missing shares_available_date
+- L2-COREEDUTEC: NOT FOUND; missing last_trade_date, suspended_date
+- L2-CORPBANK: NOT FOUND; missing shares_available_date
 - L2-COX&KINGS: UNCHECKED; missing last_trade_date, suspended_date
-- L2-DALMIABHA: DISPUTED
-- L2-DENABANK: DISPUTED; missing shares_available_date
-- L2-DISHMAN: DISPUTED
-- L2-ELDERPHARM: DISPUTED; missing last_trade_date, suspended_date
-- L2-EQUITAS: DISPUTED; missing shares_available_date
+- L2-DENABANK: NOT FOUND; missing shares_available_date
+- L2-ELDERPHARM: NOT FOUND; missing last_trade_date, suspended_date
+- L2-EQUITAS: NOT FOUND; missing shares_available_date
 - L2-ERAINFRA: NOT FOUND; missing last_trade_date, suspended_date
 - L2-FUTUREVENT: UNCHECKED; missing effective_date, resumed_date, trading_resumed
 - L2-GAMMONIND: DISPUTED; missing last_trade_date, suspended_date
 - L2-GDL: NOT FOUND; missing effective_date
-- L2-GEODESIC: DISPUTED
-- L2-GEOMETRIC: DISPUTED; missing shares_available_date
+- L2-GEOMETRIC: NOT FOUND; missing shares_available_date
 - L2-GITANJALI: UNCHECKED
-- L2-GRUH: DISPUTED; missing shares_available_date
-- L2-GSKCONS: DISPUTED; missing shares_available_date
-- L2-GTOFFSHORE: DISPUTED
+- L2-GRUH: NOT FOUND; missing shares_available_date
+- L2-GSKCONS: NOT FOUND; missing shares_available_date
 - L2-GUJNRECOKE: UNCHECKED; missing last_trade_date
 - L2-GUJRATGAS: UNCHECKED
 - L2-GVKPIL: UNCHECKED
