@@ -1,0 +1,156 @@
+"""The nine findings of the final review at 69d08ee. Synthetic data only."""
+import random
+from dataclasses import replace
+
+import pytest
+
+from experiments.pit import simulator
+from experiments.pit.aborts import PitAbort
+from experiments.pit.bhavcopy import Row
+from experiments.pit.inputs import Cessation, Config
+from experiments.pit.loader import Window  # noqa: F401
+from engines.cost_model import CostModel
+
+from . import random_market
+from .random_market import EXEC, S
+
+BASKET = Config(min_eligible=5, top_divisor=3)
+
+
+# ---------- 1: nothing later than a decision date may change it ----------
+
+def walk_to(market, config, last):
+    """[(day, eligible, order, Rebalance)] up to `last`, stepping the book as simulate does, without the
+    whole-window walk, so data missing after `last` cannot stop it."""
+    data = simulator.Data(market)
+    cm = CostModel(k_impact=config.k_impact, brokerage_per_trade=0.0, stt_rate=config.stt_rate)
+    book, out = simulator._Book(data, config.budget), []
+    for rank, day in simulator.schedule(data):
+        if day > last:
+            break
+        try:
+            eligible, order = data.eligible(rank)
+            if len(eligible) < config.min_eligible:
+                continue
+            book.advance(day, consider=True)
+            basket = sorted(order[:len(order) // config.top_divisor])
+            out.append((day, eligible, order, book.trade(rank, day, basket, cm, config, False)))
+        except PitAbort as exc:
+            out.append((day, "abort", sorted((p.reason.value, p.symbol) for p in exc.problems)))
+            break
+    return out
+
+
+def known(record, last):
+    """Was this ledger record known by `last`? (effective, announced or suspended by then)"""
+    return any(d and d <= last for d in (record.effective, record.announced, record.suspended))
+
+
+def after_cut(market, last, seed):
+    """The same market with every input dated after `last` removed or replaced by random ones."""
+    rng = random.Random(seed)
+    rows = {}
+    for s, by_day in market.rows.items():
+        kept = {d: r for d, r in by_day.items() if d <= last}
+        for d in market.sessions:
+            if d > last and rng.random() < 0.6:
+                p = round(rng.uniform(5, 900), 2)
+                kept[d] = Row(s, "EQ", p, p, p, rng.choice([1_000, 900_000]), f"ISIN-{s}")
+        rows[s] = kept
+    actions = {s: [a for a in v if a.ex_date <= last] for s, v in market.actions.items()}
+    cessations = {s: [c for c in v if known(c, last)] for s, v in market.cessations.items()}
+    reviews = {k: v for k, v in market.reviews.items() if k[1] <= last}
+    names = sorted(market.rows)
+    members = {r: m if r <= last else frozenset(rng.sample(names, len(names) // 2))
+               for r, m in market.members.items()}
+    return replace(market, rows=rows, actions=actions, cessations=cessations, reviews=reviews, members=members)
+
+
+def with_cash_reduction(market, name, x, gap, factor=0.9, ratio=0.8):
+    """`name` trades on session x (the effective date, ex price), then is dark until x + gap."""
+    rows, price = {}, None
+    for i, day in enumerate(S):
+        row = market.rows[name].get(day)
+        if row is None or x < i < x + gap:
+            continue
+        if i >= x:
+            row = replace(row, open=round(row.open * factor, 2), close=round(row.close * factor, 2))
+        rows[day] = replace(row, prevclose=price or row.prevclose)
+        price = row.close
+    record = Cessation(name, "reduction", "order", effective=S[x], ratio=ratio, cash_per_share=10,
+                       cash_date=S[x + gap], share_date=S[x + gap])
+    note = Cessation(name, "suspension", "circular", effective=S[x + 1])
+    return replace(market, rows={**market.rows, name: rows},
+                   cessations={**market.cessations, name: [note, record]})
+
+
+def plain_names(market, tags):
+    """Names with no action, record or tagged feature: free to take a forced cash reduction."""
+    busy = {s for _, s, _ in tags} | set(market.actions) | set(market.cessations)
+    return sorted(s for s in market.rows if s not in busy and not s.startswith("ACQ"))
+
+
+def resumption_market(x, gap, seed=0):
+    """Six forced cash reductions, so that the basket and the benchmark hold some of them."""
+    market, tags = random_market.make(seed)
+    for name in plain_names(market, tags)[:6]:
+        market = with_cash_reduction(market, name, x, gap)
+    return market
+
+
+@pytest.mark.parametrize("gap", [2, 6])
+@pytest.mark.parametrize("before", [1, 2], ids=["effective on the rank date", "effective before the rank date"])
+def test_a_later_resumption_changes_no_earlier_holding(gap, before):
+    k = 2
+    x = EXEC[k] - before  # x trades; the execution finds the name dark
+    last = S[EXEC[k]]
+    never = resumption_market(x, 60)
+    resumed = resumption_market(x, max(gap, before + 1))  # identical through the execution
+    for config in (BASKET, Config(min_eligible=5, top_divisor=1)):
+        assert walk_to(resumed, config, last) == walk_to(never, config, last)
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_data_after_an_execution_changes_nothing_up_to_it(seed):
+    rng = random.Random(seed)
+    market, tags = random_market.make(seed)
+    for name in plain_names(market, tags)[:5]:
+        x = rng.choice(EXEC[1:]) + rng.choice([-6, -3, -2, -1, 1, 2, 3])  # x on an execution: see below
+        market = with_cash_reduction(market, name, x, rng.randint(1, 7), rng.uniform(0.7, 0.99))
+    config = BASKET if seed % 2 else Config(min_eligible=5, top_divisor=1)
+    for k, day in enumerate(EXEC):
+        last = S[day]
+        assert walk_to(after_cut(market, last, seed * 100 + k), config, last) == walk_to(market, config, last), last
+
+
+def test_the_forced_reductions_are_really_exercised():
+    """The invariance test is worth nothing if no forced name is held or resumed."""
+    held = claimed = 0
+    for seed in range(20):
+        rng = random.Random(seed)
+        market, tags = random_market.make(seed)
+        forced = []
+        for name in plain_names(market, tags)[:5]:
+            x = rng.choice(EXEC[1:]) + rng.choice([-6, -3, -2, -1, 1, 2, 3])
+            market = with_cash_reduction(market, name, x, rng.randint(1, 7), rng.uniform(0.7, 0.99))
+            forced.append((name, x))
+        steps = walk_to(market, Config(min_eligible=5, top_divisor=1), market.sessions[-1])
+        for name, x in forced:
+            before = [t for t in steps if t[1] != "abort" and t[0] < S[x]]
+            held += bool(before and name in before[-1][3].holdings)
+            claimed += any(t[1] != "abort" and t[0] > S[x] and t[3].claims for t in steps)
+    assert held >= 10 and claimed >= 5, (held, claimed)
+
+
+@pytest.mark.xfail(strict=True, reason="OPEN: no registered rule for a holder into an execution on the effective "
+                                       "date; whether the factor multiplies the holding is known only later")
+def test_a_holder_into_an_execution_on_the_effective_date():
+    x = EXEC[2]
+    last = S[x]
+    config = Config(min_eligible=5, top_divisor=1)
+    gone, traded = resumption_market(x, 60), resumption_market(x, 1)
+    following = S[EXEC[3]]
+    a, b = walk_to(traded, config, following), walk_to(after_cut(traded, last, 1), config, following)
+    assert a[:3] == b[:3] and a[2][3].holdings == walk_to(gone, config, last)[2][3].holdings
+    held = walk_to(traded, config, following)[3][3].holdings
+    assert held == walk_to(gone, config, following)[3][3].holdings
