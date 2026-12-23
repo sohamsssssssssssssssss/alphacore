@@ -70,7 +70,7 @@ class Archive:
             raise _abort(Reason.MISSING_FILE, f"listed files missing: {sorted(self.entries.keys() - on_disk)[:5]}")
         self.hashes = {"MANIFEST.json": hashlib.sha256(manifest).hexdigest()}
         for path in sorted(self.entries):  # parsed or not, circulars included
-            self.read(path)
+            self._verified(path)
 
     def names(self, prefix):
         return sorted(p for p in self.entries if p.startswith(prefix))
@@ -78,6 +78,9 @@ class Archive:
     def read(self, path):
         if path not in self.entries:
             raise _abort(Reason.MISSING_FILE, f"{path} is not in the manifest")
+        return self._verified(path)
+
+    def _verified(self, path):
         data = (self.root / path).read_bytes()
         digest = hashlib.sha256(data).hexdigest()
         if digest != self.entries[path]["sha256"]:
