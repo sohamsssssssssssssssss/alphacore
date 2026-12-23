@@ -1,9 +1,13 @@
 """The nine findings of the final review at 69d08ee. Synthetic data only."""
 import hashlib
 import json
+import os
 import random
+import subprocess
+import sys
 from dataclasses import replace
 from datetime import date
+from pathlib import Path
 
 import pytest
 
@@ -311,3 +315,38 @@ def test_phase_two_needs_the_config_and_window_that_were_checked(tmp_path, repo,
     with pytest.raises(runner.Refused, match="config or window"):
         run_two(repo, tmp_path, *checked, **kw)
     assert not (tmp_path / "out").exists()
+
+
+# ---------- 8: phase 2 rebuilds the phase 1 record and requires it to be the same ----------
+
+@pytest.mark.parametrize("key,value", [("problems", [{"reason": "SCHEMA"}]), ("out_of_scope", []),
+                                       ("membership_overlap", []), ("sessions", 1), ("extra", True)])
+def test_phase_two_refuses_a_record_it_cannot_rebuild(tmp_path, repo, key, value):
+    root, universe, record = checked_archive(tmp_path, repo)
+    record.write_text(json.dumps({**json.loads(record.read_text()), key: value}))
+    with pytest.raises(runner.Refused, match=f"rebuilt record differs.*{key}"):
+        run_two(repo, tmp_path, root, universe, record)
+    assert not (tmp_path / "out").exists()
+
+
+def test_the_record_does_not_depend_on_the_hash_seed(tmp_path):
+    """Phase 2 is another process: any set order that leaked into the record would refuse the real run."""
+    series = closes()
+    series["N00"] = {d: p for d, p in series["N00"].items() if d < date(2013, 9, 16)}
+    lists = {m: NAMES + FILLER[m[1]:] + [f"Q{i}" for i in range(m[1])] for m in MONTHS}
+    root = write_archive(tmp_path / "a", series=series, lists=lists,
+                         export_rows=[("N01", "Bonus 1:1", DAY), ("N02", "Unreadable", DAY), ("GONE", "Bonus 1:1", DAY)],
+                         terms={"cessations": [{"security": "N00", "kind": "suspension", "source": "c",
+                                                "suspended": "2013-09-16"}]})
+    universe = universe_file(tmp_path, NAMES[:55] + ["NEWCO", "OTHERCO", "THIRDCO"])
+    script = ("import json, sys; from pathlib import Path\n"
+              "from experiments.pit import loader, runner\n"
+              "from experiments.pit.inputs import Config\n"
+              "from tests.pit.archive_helpers import WINDOW\n"
+              "got = loader.load(Path(sys.argv[1]), Path(sys.argv[2]), WINDOW)\n"
+              "print(json.dumps(runner.build_record(runner.Prepared(got, Config()), Config()), default=str))")
+    backend = Path(__file__).resolve().parents[2]
+    records = {subprocess.run([sys.executable, "-c", script, str(root), str(universe)], cwd=backend, check=True,
+                              capture_output=True, text=True, env={**os.environ, "PYTHONHASHSEED": str(seed)}).stdout
+               for seed in (0, 1, 2, 3)}
+    assert len(records) == 1 and len(next(iter(records))) > 10_000
