@@ -555,6 +555,16 @@ void test_corrupt_journal() {
     }
     std::printf("journal truncation: %d lengths, each recovered the whole records\n", static_cast<int>(good.size()) + 1);
 
+    // Whole records with good checksums in the wrong places.
+    const std::string header = good.substr(0, kHeaderBytes);
+    const auto record = [&](std::size_t i) { return good.substr(kHeaderBytes + i * kRecordBytes, kRecordBytes); };
+    write_file(path, header + record(0) + record(2) + record(3));
+    CHECK(recovered_book(path).rfind("refused", 0) == 0, "a missing record accepted");
+    write_file(path, good + record(kCount - 1));
+    CHECK(recovered_book(path).rfind("refused", 0) == 0, "a repeated record accepted");
+    write_file(path, header + record(1) + record(0));
+    CHECK(recovered_book(path).rfind("refused", 0) == 0, "swapped records accepted");
+
     // A tail of zeros is torn; anything else after the last record is not.
     write_file(path, good + std::string(100, '\0'));
     CHECK(recovered_book(path) == full, "zero tail");
@@ -802,8 +812,15 @@ void test_counters_and_gateway_orders() {
             const std::uint64_t third = engine.new_order_id();
             SequencerTestAccess::append_issued(seq, issued(third, 2, 90, 10, Side::BID, source));
             seq.append(Order(7, 80, 5, Side::BID, 3));  // a caller's own order, not a gateway's
+            // The highest id and owner belong to closed orders, so no resting order carries them.
+            const std::uint32_t later = engine.new_source();
+            const std::uint64_t bid = engine.new_order_id(), ask = engine.new_order_id();
+            SequencerTestAccess::append_issued(seq, issued(bid, 1, 100, 1, Side::BID, later));
+            SequencerTestAccess::append_issued(seq, issued(ask, 1, 100, 1, Side::ASK, later));
+            source = later;
             CHECK(seq.commit(), "commit");
-            id = third;
+            id = ask;
+            CHECK(third < ask, "ids");
             if (with_snapshot) CHECK(seq.snapshot(), "snapshot");
         }
         {

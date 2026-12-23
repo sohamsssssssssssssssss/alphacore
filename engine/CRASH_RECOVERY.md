@@ -93,6 +93,9 @@ It only writes to cut a torn tail, so being killed during recovery and starting 
   are cancelled, through the journal, before any client is accepted: their connections died with the process. With
   it off they stay, and no connection can cancel them, as after a disconnect today.
 
+A gateway with a sequencer must be the only user of that sequencer and engine. `start()` throws if the cancels of
+recovered orders cannot be journaled.
+
 **After a restart a client sees** a dropped connection and a new, empty session: no ClOrdIDs, no replay of fills
 or replies it did not receive. It must assume its orders were cancelled, after possibly trading.
 
@@ -121,15 +124,15 @@ or replies it did not receive. It must assume its orders were cancelled, after p
 
 ## Predictions (written before any test was run)
 
-| # | Test | Prediction |
-|---|---|---|
-| P1 | 500+ SIGKILLs at named and random points | every one recovers; acknowledged commands all present; book equals reference; no trade pair seen twice; some trade notices missing (at most once) |
-| P2 | kill during recovery, 5 in a row | same book as an uninterrupted recovery |
-| P3 | every byte of a journal corrupted 4 ways | every case refused, none wrong |
-| P4 | every truncation length of the journal | the whole records present are recovered; never refused, never wrong |
-| P5 | every byte / length of a snapshot | that snapshot skipped, full book from the older one plus journal; never refused |
-| P6 | disk full (`RLIMIT_FSIZE`), injected flush error | nothing from the batch acknowledged; sequencer stays failed; restart gives the earlier commands |
-| P7 | second sequencer, another process | refused |
-| P8 | acknowledged commands vs flushed size | cutting the file to the last flushed size after a kill never loses an acknowledged command |
-| P9 | 1,000,000 commands (information) | full replay 1 to 5 s, under 500 MiB peak; from a snapshot near the end under 1 s |
-| P10 | existing tests, Release, ASan+UBSan, TSan | unchanged, all pass |
+| # | Test | Prediction | Result |
+|---|---|---|---|
+| P1 | 500+ SIGKILLs at named and random points | every one recovers; acknowledged commands all present; book equals reference; no trade pair seen twice; some trade notices missing (at most once) | held: 572 kills on macOS, none failed; 11,353 of 12,350 trades published, the rest lost with the process |
+| P2 | kill during recovery, 5 in a row | same book as an uninterrupted recovery | held |
+| P3 | every byte of a journal corrupted 4 ways | every case refused, none wrong | held: 736 bytes x 255 values refused by the parser, 2,347 of 2,347 full recoveries refused |
+| P4 | every truncation length of the journal | the whole records present are recovered; never refused, never wrong | held: 737 lengths |
+| P5 | every byte / length of a snapshot | that snapshot skipped, full book from the older one plus journal; never refused | held: 520 bytes, 3 values and every length |
+| P6 | disk full (`RLIMIT_FSIZE`), injected flush error | nothing from the batch acknowledged; sequencer stays failed; restart gives the earlier commands | held |
+| P7 | second sequencer, another process | refused | held |
+| P8 | acknowledged commands vs flushed size | cutting the file to the last flushed size after a kill never loses an acknowledged command | held: 47 kills followed by cutting the unflushed bytes |
+| P9 | 1,000,000 commands (information) | full replay 1 to 5 s, under 500 MiB peak; from a snapshot near the end under 1 s | **wrong, faster**: 512 ms and 329 MiB full replay; 447 ms with a snapshot 100,000 commands from the end |
+| P10 | existing tests, Release, ASan+UBSan, TSan | unchanged, all pass | held (TSan: the epoch, book-bug and cancel tests locally; the rest in CI) |

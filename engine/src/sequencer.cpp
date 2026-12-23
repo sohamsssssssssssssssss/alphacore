@@ -364,8 +364,9 @@ void Sequencer::quiesce() {
 
 // The record is already in the journal, so a queue that is full for the moment is retried, never skipped.
 void Sequencer::apply(const Order& command, const Idle& idle) {
-    RejectReason why{};
-    while (!engine_.replay(command, &why)) {
+    for (;;) {
+        RejectReason why = RejectReason::QueueFull;  // what a test that fails this step stands for
+        if (step("apply") && engine_.replay(command, &why)) return;
         if (why != RejectReason::QueueFull && why != RejectReason::EngineStopping) return;
         if (idle) idle();
         else std::this_thread::yield();
@@ -441,9 +442,6 @@ bool Sequencer::commit(const Done& done, const Idle& idle) {
     seq_ += batch.size();
 
     for (std::size_t i = 0; i < batch.size(); ++i) {
-        while (!step("apply")) {  // a test standing in for a full queue
-            if (idle) idle();
-        }
         apply(batch[i].command, idle);
         (void)step("applied");
         if (done) done(batch[i].command, first + i);
