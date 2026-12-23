@@ -226,6 +226,24 @@ jobs:
           ./build/itch_corpus_test
           ./build_asan/itch_corpus_test
 
+      - name: Run ITCH 5.0 tests (Release and ASan + UBSan; hand-made messages only)
+        env:
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: |
+          cd engine
+          for dir in build build_asan; do
+            cmake --build $dir -j$(nproc) --target itch50_test itch50_fuzz_test itch50_check
+            ./$dir/itch50_test
+          done
+          ./build/itch50_fuzz_test 20000
+          ./build_asan/itch50_fuzz_test 2000  # 20,000 takes six minutes under ASan
+          # Independent Python book against the C++ one on a made-up day.
+          python3 tests/itch50_synthetic.py 1 100000 > syn.bin
+          ./build/itch50_check syn_cpp.txt syn.log < syn.bin
+          python3 -I tests/itch50_independent.py syn_py.txt < syn.bin
+          test -s syn_cpp.txt
+          cmp syn_cpp.txt syn_py.txt
+
       - name: Build C++ bridge and run its smoke test
         run: |
           cmake --build engine/build -j$(nproc) --target alphacore_cpp
