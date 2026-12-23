@@ -73,13 +73,15 @@ def test_another_action_on_the_effective_date_of_a_booked_claim_aborts():
 CASH = Cessation("AAA", "cash", "c", effective=S[X], cash_per_share=100, cash_date=S[X + 5])
 CANCELLED = Cessation("AAA", "cancelled", "c", effective=S[X])
 NOTHING = Cessation("AAA", "reduction", "c", effective=S[X])
+SWAP = Cessation("AAA", "swap", "c", effective=S[X], ratio=1.0, acquirer="BBB", share_date=S[X + 5])
 
 
 def flagged(m):
     return [p.reason for p in simulator.security_events(m, "AAA").problems]
 
 
-@pytest.mark.parametrize("record", [CASH, CANCELLED, NOTHING], ids=["cash", "cancelled", "reduction_to_nothing"])
+@pytest.mark.parametrize("record", [CASH, CANCELLED, NOTHING, SWAP],
+                         ids=["cash", "cancelled", "reduction_to_nothing", "swap"])
 def test_consideration_on_a_name_that_keeps_trading_is_a_problem(record):
     assert flagged(build(cessations=[record])) == [Reason.CONFLICTING_EVIDENCE]
     assert simulator.security_events(build(cessations=[record]), "AAA").problems[0].on is None  # in scope if ever
@@ -89,10 +91,17 @@ def test_consideration_on_a_name_that_keeps_trading_is_a_problem(record):
 @pytest.mark.parametrize("price", [absent(X + 1), absent(X + 1, T + 3)], ids=["never_again", "only_after_the_mark"])
 def test_consideration_on_a_name_that_stops_is_not(price):
     assert flagged(build(price, cessations=[CASH])) == []
+    assert flagged(build(price, cessations=[SWAP])) == []
 
 
 def test_phase_one_aborts_on_it_when_the_name_is_in_scope(tmp_path):
     record = {"security": "N59", "kind": "cancelled", "source": "s", "effective": "2013-06-14"}
+    assert ("CONFLICTING_EVIDENCE", "N59") in reasons(phase_one(tmp_path, terms={"cessations": [record]}))
+
+
+def test_phase_one_aborts_on_a_swap_record_on_a_trading_name_in_scope(tmp_path):
+    record = {"security": "N59", "kind": "swap", "source": "s", "effective": "2013-06-14", "ratio": 1,
+              "acquirer": "N58", "share_date": "2013-07-01"}
     assert ("CONFLICTING_EVIDENCE", "N59") in reasons(phase_one(tmp_path, terms={"cessations": [record]}))
 
 
