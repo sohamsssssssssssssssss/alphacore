@@ -83,7 +83,9 @@ bool step([[maybe_unused]] const char* point, [[maybe_unused]] std::uint64_t epo
 }
 
 // No fallback: on macOS fsync alone leaves the data in the drive's cache.
-bool full_flush(int fd) {
+// The test point sits inside, so a call removed by mistake is missed by the tests.
+bool full_flush(int fd, const char* point, std::uint64_t epoch) {
+    if (!step(point, epoch)) return false;
 #ifdef __APPLE__
     return ::fcntl(fd, F_FULLFSYNC) == 0;
 #else
@@ -91,10 +93,10 @@ bool full_flush(int fd) {
 #endif
 }
 
-bool flush_path(const std::string& path) {
+bool flush_path(const std::string& path, const char* point, std::uint64_t epoch) {
     const int fd = ::open(path.c_str(), O_RDONLY | O_CLOEXEC);
     if (fd < 0) return false;
-    const bool ok = full_flush(fd);
+    const bool ok = full_flush(fd, point, epoch);
     return (::close(fd) == 0) && ok;
 }
 
@@ -157,8 +159,7 @@ void LeaderLease::open_file(bool new_node) {
     if (get_be(buf + 8, 4) != node_id_) refuse(path_, "belongs to the other node");
     const std::uint64_t epoch = get_be(buf + 12, 8);
     // A save killed between rename and the directory flush leaves an epoch that is not yet durable.
-    if (!(step("flush_file", epoch) && flush_path(path_) && step("flush_dir", epoch) &&
-          flush_path(parent_dir(path_)))) {
+    if (!(flush_path(path_, "flush_file", epoch) && flush_path(parent_dir(path_), "flush_dir", epoch))) {
         refuse(path_, std::string("cannot flush: ") + std::strerror(errno));
     }
     max_seen_ = epoch;
@@ -184,10 +185,10 @@ bool LeaderLease::write_file(std::uint64_t epoch) {
         if (n <= 0) break;
         off += static_cast<std::size_t>(n);
     }
-    bool ok = off == sizeof(buf) && step("flush_file", epoch) && full_flush(fd);
+    bool ok = off == sizeof(buf) && full_flush(fd, "flush_file", epoch);
     ok = (::close(fd) == 0) && ok;
     return ok && step("rename", epoch) && ::rename(tmp.c_str(), path_.c_str()) == 0 &&
-           step("flush_dir", epoch) && flush_path(parent_dir(path_));
+           flush_path(parent_dir(path_), "flush_dir", epoch);
 }
 
 bool LeaderLease::save(std::uint64_t epoch) {
