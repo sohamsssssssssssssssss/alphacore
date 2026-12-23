@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
@@ -208,12 +209,21 @@ def build_record(prepared, config):
     }
 
 
+def _json(value):
+    """The value as a record file holds it, so that a record read back compares equal to a new one."""
+    return json.loads(json.dumps(value, default=str))
+
+
+def _bound(config, window):
+    return _json({"config": asdict(config), "window": asdict(window)})
+
+
 def check(archive, universe, record_path, repo=REPO, window=Window(), config=Config()):
     try:
         record = build_record(Prepared(loader.load(archive, universe, window), config), config)
     except PitAbort as exc:
         record = {"status": "fail", "input_hash": None, "problems": [_row(p) for p in exc.problems]}
-    record["code_commit"] = _git(repo, "rev-parse", "HEAD")
+    record.update(_bound(config, window), code_commit=_git(repo, "rev-parse", "HEAD"))
     record_path.write_text(json.dumps(record, indent=2, default=str) + "\n")
     return json.loads(record_path.read_text())
 
@@ -241,6 +251,8 @@ def _preconditions(record_path, out, repo):
 def run(archive, universe, record_path, out=OUT, repo=REPO, window=Window(), config=Config(),
         yahoo=report.YAHOO, expected_yahoo_rows=107):
     record, head = _preconditions(record_path, out, repo)
+    if any(record.get(k) != v for k, v in _bound(config, window).items()):
+        raise Refused("config or window differs from the one that was checked")
     try:
         prepared = Prepared(loader.load(archive, universe, window), config)
     except PitAbort as exc:
