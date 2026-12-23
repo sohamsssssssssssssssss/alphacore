@@ -95,41 +95,41 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L2-MONNETISPA | UNCHECKED | event_type=capital_reduction; suspended_date=2018-08-29; last_trade_date=2018-08-28; announced_date=2018-07-19; holder_outcome=continues; old_face_value=10; record_date=2018-08-30; trading_resumed=yes | effective_date, swap_new_shares, swap_old_shares, resumed_date |
 | L2-MONSANTO | UNCHECKED | event_type=merger; suspended_date=2019-09-27; last_trade_date=2019-09-26; announced_date=2018-11-14; effective_date=2019-09-16; holder_outcome=swap; swap_new_shares=2; swap_old_shares=3; acquirer=BAYERCROP; old_face_value=10; acquirer_face_value=10; record_date=2019-09-30; trading_resumed=no | shares_available_date |
 | L2-ONELIFECAP | UNCHECKED | event_type=no_cessation; holder_outcome=continues |  |
-| L2-OPTOCIRCUI | UNCHECKED | event_type=suspension; suspended_date=2021-11-12; holder_outcome=continues | last_trade_date, trading_resumed, resumed_date |
+| L2-OPTOCIRCUI | UNCHECKED | event_type=suspension; suspended_date=2021-11-12; holder_outcome=continues | last_trade_date, trading_resumed, resumed_date, announced_date, effective_date |
 | L2-ORBITCORP | UNCHECKED | event_type=compulsory_delisting; announced_date=2018-05-22; effective_date=2018-08-08; holder_outcome=none_documented; trading_resumed=no; suspended_date=2018-02-06; last_trade_date=2018-02-05 |  |
-| L2-ORCHIDPHAR | UNCHECKED | event_type=insolvency_resolution; suspended_date=2019-07-25; last_trade_date=2019-07-24; record_date=2019-07-27; holder_outcome=continues; swap_new_shares=408164; swap_old_shares=88964327; old_face_value=10; shares_available_date=2020-11-02; trading_resumed=yes; resumed_date=2020-11-02 |  |
+| L2-ORCHIDPHAR | UNCHECKED | event_type=insolvency_resolution; suspended_date=2019-07-25; last_trade_date=2019-07-24; record_date=2019-07-27; holder_outcome=continues; swap_new_shares=408164; swap_old_shares=88964327; old_face_value=10; shares_available_date=2020-11-02; trading_resumed=yes; resumed_date=2020-11-02; announced_date=2019-07-01 | effective_date |
 | L2-ORIENTBANK | UNCHECKED | event_type=merger; suspended_date=2020-03-23; last_trade_date=2020-03-20; announced_date=2019-08-30; effective_date=2020-04-01; holder_outcome=swap; swap_new_shares=1150; swap_old_shares=1000; acquirer=PNB; old_face_value=10; acquirer_face_value=2; record_date=2020-03-25; shares_available_date=2020-04-15; trading_resumed=no |  |
-| L2-POLARIS | UNCHECKED | event_type=voluntary_delisting; suspended_date=2018-07-25; holder_outcome=cash; cash_per_share=480; acquirer=Virtusa Consulting Services Private Limited; cash_available_date=2018-02-14; trading_resumed=no | announced_date, effective_date |
-| L2-PSL | UNCHECKED | event_type=liquidation; suspended_date=2020-10-13; last_trade_date=2020-10-12; effective_date=2023-04-21; holder_outcome=none_documented; trading_resumed=no |  |
+| L2-POLARIS | UNCHECKED | event_type=voluntary_delisting; suspended_date=2018-07-25; effective_date=2018-08-01; holder_outcome=cash; cash_per_share=480; acquirer=Virtusa Consulting Services Private Limited; cash_available_date=2018-02-14; trading_resumed=no | announced_date, last_trade_date |
+| L2-PSL | UNCHECKED | event_type=liquidation; suspended_date=2020-10-13; last_trade_date=2020-10-12; effective_date=2023-04-21; holder_outcome=none_documented; trading_resumed=no; announced_date=2020-10-06 |  |
 | L2-RANBAXY | UNCHECKED | announced_date=2014-04-07; effective_date=2015-03-24; record_date=2015-04-07; holder_outcome=swap; swap_new_shares=8; swap_old_shares=10; acquirer=SUNPHARMA; old_face_value=5; acquirer_face_value=1; suspended_date=2015-04-06; last_trade_date=2015-04-01; event_type=merger; trading_resumed=no | shares_available_date |
 | L2-RCOM | UNCHECKED | event_type=no_cessation; holder_outcome=continues |  |
 | L2-REIAGROLTD | UNCHECKED | event_type=liquidation; announced_date=2017-09-25; suspended_date=2017-10-04; last_trade_date=2017-10-03; effective_date=2018-09-11; holder_outcome=none_documented; trading_resumed=no |  |
 | L2-RUCHISOYA | UNCHECKED | event_type=insolvency_resolution; suspended_date=2019-11-14; last_trade_date=2019-11-13; record_date=2019-11-16; holder_outcome=continues; swap_new_shares=3341007; swap_old_shares=334100722; old_face_value=2; shares_available_date=2020-01-24; trading_resumed=yes; resumed_date=2020-01-24 | announced_date, effective_date |
 | L2-SBBJ | UNCHECKED | event_type=merger; suspended_date=2017-03-16; last_trade_date=2017-03-15; announced_date=2016-05-17; effective_date=2017-04-01; holder_outcome=swap; swap_new_shares=28; swap_old_shares=10; acquirer=SBIN; old_face_value=10; acquirer_face_value=1; record_date=2017-03-17; trading_resumed=no | shares_available_date |
 | L2-SBT | UNCHECKED | event_type=merger; suspended_date=2017-03-16; last_trade_date=2017-03-15; announced_date=2016-05-17; effective_date=2017-04-01; holder_outcome=swap; swap_new_shares=22; swap_old_shares=10; acquirer=SBIN; old_face_value=10; acquirer_face_value=1; record_date=2017-03-17; trading_resumed=no | shares_available_date |
-| L2-SECURKLOUD | UNCHECKED | event_type=suspension; suspended_date=2019-11-04; holder_outcome=continues; trading_resumed=yes; resumed_date=2020-09-07 | last_trade_date |
+| L2-SECURKLOUD | UNCHECKED | event_type=suspension; suspended_date=2019-11-04; holder_outcome=continues; trading_resumed=yes; resumed_date=2020-09-07 | last_trade_date, announced_date, effective_date |
 | L2-SHASUNPHAR | UNCHECKED | event_type=merger; announced_date=2014-09-29; effective_date=2015-11-19; record_date=2015-11-19; holder_outcome=swap; swap_new_shares=5; swap_old_shares=16; acquirer=STAR; old_face_value=2; acquirer_face_value=10 | suspended_date, last_trade_date, trading_resumed, shares_available_date |
 | L2-SHILPI | UNCHECKED | event_type=liquidation; announced_date=2019-05-02; suspended_date=2019-05-16; last_trade_date=2019-05-15; effective_date=2020-03-02; holder_outcome=none_documented; trading_resumed=no |  |
 | L2-SHRENUJ | UNCHECKED | event_type=compulsory_delisting; announced_date=2018-05-22; effective_date=2018-08-08; holder_outcome=none_documented; trading_resumed=no | suspended_date, last_trade_date |
 | L2-SHRIRAMCIT | UNCHECKED | announced_date=2021-12-13; record_date=2022-11-30; holder_outcome=swap; swap_new_shares=155; swap_old_shares=100; acquirer=SHRIRAMFIN; old_face_value=10; acquirer_face_value=10; suspended_date=2022-11-29; last_trade_date=2022-11-28; event_type=merger; trading_resumed=no | effective_date, shares_available_date |
-| L2-SINTEX | UNCHECKED | event_type=insolvency_resolution; suspended_date=2022-03-22; holder_outcome=cancelled; effective_date=2023-03-10; trading_resumed=yes; resumed_date=2022-12-12 |  |
+| L2-SINTEX | UNCHECKED | event_type=insolvency_resolution; suspended_date=2022-03-22; holder_outcome=cancelled; effective_date=2023-03-10; trading_resumed=yes; resumed_date=2022-12-12; announced_date=2023-02-10 | last_trade_date |
 | L2-SKUMARSYNF | UNCHECKED | event_type=liquidation; announced_date=2018-02-02; effective_date=2021-02-24; holder_outcome=none_documented; trading_resumed=no | suspended_date, last_trade_date |
 | L2-SREINFRA | UNCHECKED | event_type=no_cessation; holder_outcome=continues; suspended_date=2023-08-14; trading_resumed=no |  |
-| L2-SUJANATOW | UNCHECKED | event_type=other; suspended_date=2013-08-07; last_trade_date=2013-08-06; record_date=2013-08-10; holder_outcome=continues; swap_new_shares=1; swap_old_shares=10; old_face_value=1; trading_resumed=yes; resumed_date=2013-09-11 |  |
-| L2-SUPPETRO | UNCHECKED | event_type=capital_reduction; holder_outcome=shares_and_cash; cash_per_share=6; record_date=2022-04-08; old_face_value=10; acquirer_face_value=4; swap_new_shares=1; swap_old_shares=1; trading_resumed=yes; resumed_date=2022-05-24 | effective_date, suspended_date, last_trade_date, cash_available_date |
-| L2-SUPREMEINF | UNCHECKED | event_type=suspension; suspended_date=2021-01-18; holder_outcome=continues; trading_resumed=yes; resumed_date=2021-11-02 | last_trade_date |
+| L2-SUJANATOW | UNCHECKED | event_type=other; suspended_date=2013-08-07; last_trade_date=2013-08-06; record_date=2013-08-10; holder_outcome=continues; swap_new_shares=1; swap_old_shares=10; old_face_value=1; trading_resumed=yes; resumed_date=2013-09-11 | announced_date, effective_date |
+| L2-SUPPETRO | UNCHECKED | event_type=capital_reduction; holder_outcome=shares_and_cash; cash_per_share=6; record_date=2022-04-08; old_face_value=10; acquirer_face_value=4; swap_new_shares=1; swap_old_shares=1; trading_resumed=yes; resumed_date=2022-05-24 | effective_date, suspended_date, last_trade_date, cash_available_date, announced_date |
+| L2-SUPREMEINF | UNCHECKED | event_type=suspension; suspended_date=2021-01-18; holder_outcome=continues; trading_resumed=yes; resumed_date=2021-11-02 | last_trade_date, announced_date, effective_date |
 | L2-SYNDIBANK | UNCHECKED | event_type=merger; suspended_date=2020-03-20; last_trade_date=2020-03-19; announced_date=2019-08-30; effective_date=2020-04-01; holder_outcome=swap; swap_new_shares=158; swap_old_shares=1000; acquirer=CANBK; old_face_value=10; acquirer_face_value=10; record_date=2020-03-23; trading_resumed=no | shares_available_date |
 | L2-TATASTLBSL | UNCHECKED | effective_date=2021-11-11; record_date=2021-11-16; holder_outcome=swap; swap_new_shares=1; swap_old_shares=15; acquirer=TATASTEEL; old_face_value=2; acquirer_face_value=10; suspended_date=2021-11-15; last_trade_date=2021-11-12; event_type=merger; trading_resumed=no | announced_date, shares_available_date |
 | L2-TECHNO | UNCHECKED | announced_date=2017-07-06; effective_date=2018-07-24; record_date=2018-08-09; holder_outcome=swap; swap_new_shares=1; swap_old_shares=1; acquirer=TECHNOE; old_face_value=2; acquirer_face_value=2; suspended_date=2018-08-08; last_trade_date=2018-08-07; event_type=merger; trading_resumed=no | shares_available_date |
-| L2-TUBEINVEST | UNCHECKED | event_type=capital_reduction; suspended_date=2017-08-24; last_trade_date=2017-08-23; effective_date=2017-08-01; record_date=2017-08-28; holder_outcome=continues; swap_new_shares=1; swap_old_shares=1; old_face_value=2; acquirer=TIINDIA; acquirer_face_value=1; trading_resumed=yes; resumed_date=2017-09-25 | shares_available_date |
+| L2-TUBEINVEST | UNCHECKED | event_type=capital_reduction; suspended_date=2017-08-24; last_trade_date=2017-08-23; effective_date=2017-08-01; record_date=2017-08-28; holder_outcome=continues; swap_new_shares=1; swap_old_shares=1; old_face_value=2; acquirer=TIINDIA; acquirer_face_value=1; trading_resumed=yes; resumed_date=2017-09-25 | shares_available_date, announced_date |
 | L2-UNITEDBNK | UNCHECKED | event_type=merger; suspended_date=2020-03-23; last_trade_date=2020-03-20; announced_date=2019-08-31; effective_date=2020-04-01; holder_outcome=swap; swap_new_shares=121; swap_old_shares=1000; acquirer=PNB; old_face_value=10; acquirer_face_value=2; record_date=2020-03-25; shares_available_date=2020-04-15; trading_resumed=no |  |
-| L2-UTTAMSTL | UNCHECKED | event_type=insolvency_resolution; suspended_date=2022-10-17; holder_outcome=cancelled; effective_date=2022-12-08; trading_resumed=no |  |
-| L2-VARUNSHIP | UNCHECKED | event_type=other; suspended_date=2015-07-30; last_trade_date=2015-07-29; record_date=2015-07-31; holder_outcome=continues; acquirer=Varun Resources Limited; Varun Global Limited | swap_new_shares, swap_old_shares, trading_resumed, shares_available_date |
-| L2-VIDEOIND | UNCHECKED | event_type=suspension; suspended_date=2021-06-16; holder_outcome=none_documented; record_date=2021-06-18; trading_resumed=no | effective_date |
+| L2-UTTAMSTL | UNCHECKED | event_type=insolvency_resolution; suspended_date=2022-10-17; holder_outcome=cancelled; effective_date=2022-12-08; trading_resumed=no; announced_date=2022-10-14 | last_trade_date |
+| L2-VARUNSHIP | UNCHECKED | event_type=other; suspended_date=2015-07-30; last_trade_date=2015-07-29; record_date=2015-07-31; holder_outcome=continues; acquirer=Varun Resources Limited; Varun Global Limited; announced_date=2012-12-14 | swap_new_shares, swap_old_shares, trading_resumed, shares_available_date, effective_date |
+| L2-VIDEOIND | UNCHECKED | event_type=suspension; suspended_date=2021-06-16; holder_outcome=none_documented; record_date=2021-06-18; trading_resumed=no; announced_date=2021-06-08 | effective_date, last_trade_date |
 | L2-VIJAYABANK | UNCHECKED | event_type=merger; suspended_date=2019-03-08; last_trade_date=2019-03-07; announced_date=2018-09-26; effective_date=2019-04-01; holder_outcome=swap; swap_new_shares=402; swap_old_shares=1000; acquirer=BANKBARODA; old_face_value=10; acquirer_face_value=2; record_date=2019-03-11; shares_available_date=2019-04-08; trading_resumed=no |  |
 | L2-WABCOINDIA | UNCHECKED | event_type=rename; holder_outcome=continues; effective_date=2022-04-01 |  |
 | L2-WYETH | UNCHECKED | announced_date=2013-11-25; effective_date=2014-12-01; record_date=2014-12-11; holder_outcome=swap; swap_new_shares=7; swap_old_shares=10; acquirer=PFIZER; old_face_value=10; acquirer_face_value=10; suspended_date=2014-12-10; last_trade_date=2014-12-09; event_type=merger; trading_resumed=no | shares_available_date |
-| L2-JBFIND | UNCHECKED | event_type=suspension; suspended_date=2023-03-13; last_trade_date=2023-10-03; announced_date=2023-02-08; holder_outcome=continues; trading_resumed=no |  |
+| L2-JBFIND | UNCHECKED | event_type=suspension; suspended_date=2023-03-13; last_trade_date=2023-10-03; announced_date=2023-02-08; holder_outcome=continues; trading_resumed=no | effective_date |
 
 ## List 3: Schemes (28 of 28 recorded)
 
@@ -141,28 +141,28 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 | L3-WELCORP-2014-02-18 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Welspun Enterprises share (Rs.10) for every 20 shares (Rs.5); entity=Welspun Enterprises Limited; new_shares=1; old_shares=20; record_date=2014-02-20; effective_date=2014-01-24; ex_date=2014-02-18 |  |
 | L3-BALKRISIND-2015-03-24 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Nirvikara Paper Mills share (Rs.10) for every 9 shares held; entity=Nirvikara Paper Mills Limited; new_shares=1; old_shares=9; record_date=2015-03-25; effective_date=2015-02-10; ex_date=2015-03-24 |  |
 | L3-ARVIND-2015-05-28 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Arvind Infrastructure share (Rs.10) for every 10 shares (Rs.10); entity=Arvind Infrastructure Limited; new_shares=1; old_shares=10; record_date=2015-05-29; ex_date=2015-05-28 | effective_date |
-| L3-ADANIENT-2015-06-03 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Three legs: 14,123 APSEZ shares per 10,000 AEL; 18,596 Adani Power shares per 10,000 AEL; 1 Adani Transmission share per 1 AEL. AEL shares retained.; entity=Adani Ports and SEZ; Adani Power; Adani Transmission; record_date=2015-06-04; ex_date=2015-06-03 | new_shares, old_shares, effective_date |
+| L3-ADANIENT-2015-06-03 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Three legs: 14,123 APSEZ shares per 10,000 AEL; 18,596 Adani Power shares per 10,000 AEL; 1 Adani Transmission share per 1 AEL. AEL shares retained.; entity=Adani Ports and SEZ; Adani Power; Adani Transmission; record_date=2015-06-04; effective_date=2015-05-22; ex_date=2015-06-03 | new_shares, old_shares |
 | L3-MASTEK-2015-06-12 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Shares of Minefields Computers Limited in ratio 1:1; entity=Minefields Computers Limited; new_shares=1; old_shares=1; record_date=2015-06-15; ex_date=2015-06-12 | effective_date |
 | L3-JSL-2015-11-19 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Jindal Stainless (Hisar) share (Rs.2) for every 1 share held; entity=Jindal Stainless (Hisar) Limited; new_shares=1; old_shares=1; record_date=2015-11-21; ex_date=2015-11-19 | effective_date |
 | L3-ABIRLANUVO-2016-01-20 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=26 Pantaloons Fashion & Retail shares (Rs.10) for every 5 shares (Rs.10); entity=Pantaloons Fashion & Retail Limited; new_shares=26; old_shares=5; record_date=2016-01-21; ex_date=2016-01-20 | effective_date |
 | L3-MFSL-2016-01-27 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Two legs: 1 new Max India (Resulting Co 1) share (Rs.2) per 1 share held, and 1 Max Ventures and Industries share (Rs.10) per 5 shares (Rs.2). Listed company (later Max Financial Services) retained.; entity=Max India (new, ex-Taurus Ventures); Max Ventures and Industries (ex-Capricorn Ventures); record_date=2016-01-28; effective_date=2016-01-15; ex_date=2016-01-27 | new_shares, old_shares |
-| L3-CGPOWER-2016-03-15 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Crompton Greaves Consumer Electricals shares 1:1; entity=Crompton Greaves Consumer Electricals Limited; new_shares=1; old_shares=1; record_date=2016-03-16; ex_date=2016-03-15 | effective_date |
+| L3-CGPOWER-2016-03-15 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Crompton Greaves Consumer Electricals shares 1:1; entity=Crompton Greaves Consumer Electricals Limited; new_shares=1; old_shares=1; record_date=2016-03-16; effective_date=2016-01-01; ex_date=2016-03-15 |  |
 | L3-STLTECH-2016-06-15 | UNCHECKED | scheme_effect=other; what_holder_got=Per 5 shares (Rs.2): residents choose 1 SPTL equity share or 1 redeemable preference share (Rs.2 at Rs.110.30 premium, with voluntary exit option); non-residents other than FIIs get 1 SPTL equity share. SPTL equity is unlisted. Listed shares retained.; entity=Sterlite Power Transmission Limited; new_shares=1; old_shares=5; record_date=2016-06-16; effective_date=2016-05-23; ex_date=2016-06-15 |  |
 | L3-JINDALSAW-2016-08-25 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=50 JITF Infralogistics shares (Rs.2) for every 622 shares (Rs.2); entity=JITF Infralogistics Limited; new_shares=50; old_shares=622; record_date=2016-08-27; effective_date=2016-08-05; ex_date=2016-08-25 |  |
-| L3-SINTEX-2017-05-25 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Sintex Plastics Technology share (Re.1) for every 2 shares (Re.1); entity=Sintex Plastics Technology Limited; new_shares=1; old_shares=2; record_date=2017-05-26; ex_date=2017-05-25 | effective_date |
+| L3-SINTEX-2017-05-25 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Sintex Plastics Technology shares (Re.1): 1 per 2 held for the Custom Moulding Undertaking plus 1 per 2 for the Prefab Undertaking, 2 per 2 in total; entity=Sintex Plastics Technology Limited; new_shares=2; old_shares=2; record_date=2017-05-26; ex_date=2017-05-25 | effective_date |
 | L3-GRASIM-2017-07-19 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=7 Aditya Birla Capital shares (Rs.10) for every 5 shares (Rs.2); entity=Aditya Birla Capital Limited; new_shares=7; old_shares=5; record_date=2017-07-20; ex_date=2017-07-19 | effective_date |
 | L3-RELCAPITAL-2017-09-05 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Reliance Home Finance shares 1:1; entity=Reliance Home Finance Limited; new_shares=1; old_shares=1; record_date=2017-09-06; ex_date=2017-09-05 | effective_date |
-| L3-IIFL-2017-10-17 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 5Paisa Capital share (Rs.10) for every 25 shares (Rs.2); entity=5Paisa Capital Limited; new_shares=1; old_shares=25; record_date=2017-10-18; ex_date=2017-10-17 | effective_date |
+| L3-IIFL-2017-10-17 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 5Paisa Capital share (Rs.10) for every 25 shares (Rs.2); entity=5Paisa Capital Limited; new_shares=1; old_shares=25; record_date=2017-10-18; effective_date=2017-09-30; ex_date=2017-10-17 |  |
 | L3-FRETAIL-2017-11-29 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Praxis Home Retail share (Rs.5) for every 20 shares (Rs.2); entity=Praxis Home Retail Limited; new_shares=1; old_shares=20; record_date=2017-11-30; effective_date=2017-11-20; ex_date=2017-11-29 |  |
 | L3-GAYAPROJ-2018-01-30 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Gayatri Highways share for each share held (ratio stated on Rs.10 basis; shares since split to Rs.2); entity=Gayatri Highways Limited (formerly Gayatri Domicile Private Limited); new_shares=1; old_shares=1; record_date=2018-01-31; effective_date=2017-11-23; ex_date=2018-01-30 |  |
 | L3-SUNDARMFIN-2018-02-01 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Sundaram Finance Holdings share (Rs.5) for every 1 share held; entity=Sundaram Finance Holdings Limited; new_shares=1; old_shares=1; record_date=2018-02-02; ex_date=2018-02-01 | effective_date |
 | L3-ADANIENT-2018-04-05 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=761 Adani Green Energy shares (Rs.10) for every 1000 AEL shares (Re.1); entity=Adani Green Energy Limited; new_shares=761; old_shares=1000; record_date=2018-04-06; ex_date=2018-04-05 | effective_date |
-| L3-STAR-2018-04-06 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Solara Active Pharma share (Rs.10) for every 6 Strides shares (Rs.10); entity=Solara Active Pharma Sciences Limited; new_shares=1; old_shares=6; record_date=2018-04-09; ex_date=2018-04-06 | effective_date |
-| L3-VIYASH-2018-04-06 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Solara Active Pharma share (Rs.10) for every 25 SeQuent shares (Rs.2); entity=Solara Active Pharma Sciences Limited; new_shares=1; old_shares=25; record_date=2018-04-09; ex_date=2018-04-06 | effective_date |
+| L3-STAR-2018-04-06 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Solara Active Pharma share (Rs.10) for every 6 Strides shares (Rs.10); entity=Solara Active Pharma Sciences Limited; new_shares=1; old_shares=6; record_date=2018-04-09; effective_date=2018-03-31; ex_date=2018-04-06 |  |
+| L3-VIYASH-2018-04-06 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Solara Active Pharma share (Rs.10) for every 25 SeQuent shares (Rs.2); entity=Solara Active Pharma Sciences Limited; new_shares=1; old_shares=25; record_date=2018-04-09; effective_date=2018-03-31; ex_date=2018-04-06 |  |
 | L3-ADANIENT-2018-09-06 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 Adani Gas share (Re.1) for every 1 AEL share; entity=Adani Gas Limited; new_shares=1; old_shares=1; record_date=2018-09-07; ex_date=2018-09-06 | effective_date |
 | L3-CESC-2018-10-30 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Two legs per 10 CESC shares: 6 RP-SG Retail shares (Rs.5) and 2 RP-SG Business Process Services shares (Rs.10); entity=RP-SG Retail Limited; RP-SG Business Process Services Limited; record_date=2018-10-31; ex_date=2018-10-30 | new_shares, old_shares, effective_date |
 | L3-BSOFT-2019-01-24 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=1 KPIT Engineering share for every 1 share held (ratio 1:1); entity=KPIT Engineering Limited; new_shares=1; old_shares=1; record_date=2019-01-25; effective_date=2019-01-15; ex_date=2019-01-24 |  |
-| L3-IIFL-2019-05-30 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Two legs: 1 IIFL Securities (ISL) share per 1 share held, and 1 IIFL Wealth (IWML) share per 7 shares held. Listed company (IIFL Finance) retained.; entity=IIFL Securities Limited; IIFL Wealth Management Limited; record_date=2019-05-31; ex_date=2019-05-30 | new_shares, old_shares, effective_date |
+| L3-IIFL-2019-05-30 | UNCHECKED | scheme_effect=other_company_shares; what_holder_got=Two legs: 1 IIFL Securities (ISL) share per 1 share held, and 1 IIFL Wealth (IWML) share per 7 shares held. Listed company (IIFL Finance) retained.; entity=IIFL Securities Limited; IIFL Wealth Management Limited; record_date=2019-05-31; effective_date=2019-05-13; ex_date=2019-05-30 | new_shares, old_shares |
 
 ## Open items
 
@@ -246,11 +246,11 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - L2-MONNETISPA: UNCHECKED; missing effective_date, swap_new_shares, swap_old_shares, resumed_date
 - L2-MONSANTO: UNCHECKED; missing shares_available_date
 - L2-ONELIFECAP: UNCHECKED
-- L2-OPTOCIRCUI: UNCHECKED; missing last_trade_date, trading_resumed, resumed_date
+- L2-OPTOCIRCUI: UNCHECKED; missing last_trade_date, trading_resumed, resumed_date, announced_date, effective_date
 - L2-ORBITCORP: UNCHECKED
-- L2-ORCHIDPHAR: UNCHECKED
+- L2-ORCHIDPHAR: UNCHECKED; missing effective_date
 - L2-ORIENTBANK: UNCHECKED
-- L2-POLARIS: UNCHECKED; missing announced_date, effective_date
+- L2-POLARIS: UNCHECKED; missing announced_date, last_trade_date
 - L2-PSL: UNCHECKED
 - L2-RANBAXY: UNCHECKED; missing shares_available_date
 - L2-RCOM: UNCHECKED
@@ -258,57 +258,57 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - L2-RUCHISOYA: UNCHECKED; missing announced_date, effective_date
 - L2-SBBJ: UNCHECKED; missing shares_available_date
 - L2-SBT: UNCHECKED; missing shares_available_date
-- L2-SECURKLOUD: UNCHECKED; missing last_trade_date
+- L2-SECURKLOUD: UNCHECKED; missing last_trade_date, announced_date, effective_date
 - L2-SHASUNPHAR: UNCHECKED; missing suspended_date, last_trade_date, trading_resumed, shares_available_date
 - L2-SHILPI: UNCHECKED
 - L2-SHRENUJ: UNCHECKED; missing suspended_date, last_trade_date
 - L2-SHRIRAMCIT: UNCHECKED; missing effective_date, shares_available_date
-- L2-SINTEX: UNCHECKED
+- L2-SINTEX: UNCHECKED; missing last_trade_date
 - L2-SKUMARSYNF: UNCHECKED; missing suspended_date, last_trade_date
 - L2-SREINFRA: UNCHECKED
-- L2-SUJANATOW: UNCHECKED
-- L2-SUPPETRO: UNCHECKED; missing effective_date, suspended_date, last_trade_date, cash_available_date
-- L2-SUPREMEINF: UNCHECKED; missing last_trade_date
+- L2-SUJANATOW: UNCHECKED; missing announced_date, effective_date
+- L2-SUPPETRO: UNCHECKED; missing effective_date, suspended_date, last_trade_date, cash_available_date, announced_date
+- L2-SUPREMEINF: UNCHECKED; missing last_trade_date, announced_date, effective_date
 - L2-SYNDIBANK: UNCHECKED; missing shares_available_date
 - L2-TATASTLBSL: UNCHECKED; missing announced_date, shares_available_date
 - L2-TECHNO: UNCHECKED; missing shares_available_date
-- L2-TUBEINVEST: UNCHECKED; missing shares_available_date
+- L2-TUBEINVEST: UNCHECKED; missing shares_available_date, announced_date
 - L2-UNITEDBNK: UNCHECKED
-- L2-UTTAMSTL: UNCHECKED
-- L2-VARUNSHIP: UNCHECKED; missing swap_new_shares, swap_old_shares, trading_resumed, shares_available_date
-- L2-VIDEOIND: UNCHECKED; missing effective_date
+- L2-UTTAMSTL: UNCHECKED; missing last_trade_date
+- L2-VARUNSHIP: UNCHECKED; missing swap_new_shares, swap_old_shares, trading_resumed, shares_available_date, effective_date
+- L2-VIDEOIND: UNCHECKED; missing effective_date, last_trade_date
 - L2-VIJAYABANK: UNCHECKED
 - L2-WABCOINDIA: UNCHECKED
 - L2-WYETH: UNCHECKED; missing shares_available_date
-- L2-JBFIND: UNCHECKED
+- L2-JBFIND: UNCHECKED; missing effective_date
 - L3-WIPRO-2013-04-09: UNCHECKED
 - L3-CENTURYPLY-2013-07-18: UNCHECKED; missing effective_date
 - L3-MARICO-2013-11-01: UNCHECKED; missing effective_date
 - L3-WELCORP-2014-02-18: UNCHECKED
 - L3-BALKRISIND-2015-03-24: UNCHECKED
 - L3-ARVIND-2015-05-28: UNCHECKED; missing effective_date
-- L3-ADANIENT-2015-06-03: UNCHECKED; missing new_shares, old_shares, effective_date
+- L3-ADANIENT-2015-06-03: UNCHECKED; missing new_shares, old_shares
 - L3-MASTEK-2015-06-12: UNCHECKED; missing effective_date
 - L3-JSL-2015-11-19: UNCHECKED; missing effective_date
 - L3-ABIRLANUVO-2016-01-20: UNCHECKED; missing effective_date
 - L3-MFSL-2016-01-27: UNCHECKED; missing new_shares, old_shares
-- L3-CGPOWER-2016-03-15: UNCHECKED; missing effective_date
+- L3-CGPOWER-2016-03-15: UNCHECKED
 - L3-STLTECH-2016-06-15: UNCHECKED
 - L3-JINDALSAW-2016-08-25: UNCHECKED
 - L3-SINTEX-2017-05-25: UNCHECKED; missing effective_date
 - L3-GRASIM-2017-07-19: UNCHECKED; missing effective_date
 - L3-RELCAPITAL-2017-09-05: UNCHECKED; missing effective_date
-- L3-IIFL-2017-10-17: UNCHECKED; missing effective_date
+- L3-IIFL-2017-10-17: UNCHECKED
 - L3-FRETAIL-2017-11-29: UNCHECKED
 - L3-GAYAPROJ-2018-01-30: UNCHECKED
 - L3-SUNDARMFIN-2018-02-01: UNCHECKED; missing effective_date
 - L3-ADANIENT-2018-04-05: UNCHECKED; missing effective_date
-- L3-STAR-2018-04-06: UNCHECKED; missing effective_date
-- L3-VIYASH-2018-04-06: UNCHECKED; missing effective_date
+- L3-STAR-2018-04-06: UNCHECKED
+- L3-VIYASH-2018-04-06: UNCHECKED
 - L3-ADANIENT-2018-09-06: UNCHECKED; missing effective_date
 - L3-CESC-2018-10-30: UNCHECKED; missing new_shares, old_shares, effective_date
 - L3-BSOFT-2019-01-24: UNCHECKED
-- L3-IIFL-2019-05-30: UNCHECKED; missing new_shares, old_shares, effective_date
+- L3-IIFL-2019-05-30: UNCHECKED; missing new_shares, old_shares
 
 ## Facts the rules may not cover
 
@@ -346,5 +346,4 @@ Official-source terms only; no prices. Full quotes, sources and both readings ar
 - L2-JBFIND: Suspended from 2023-03-13 (inside the window), but NSE's workbook gives the last day of trading as 2023-10-03.
 - L3-WIPRO-2013-04-09: Demerger with a holder option (unlisted share, preference share, or extra shares of the listed company from promoters) and a default that delivers more of the listed company.
 - L3-STLTECH-2016-06-15: Demerger with a holder option between an unlisted equity share and a redeemable preference share with an exit option.
-- L3-SINTEX-2017-05-25: Conflicting official wording: company record-date intimation says 1 for every 2; NSE circular CML35533 says "two equity shares of Sintex Plastics Technology Limited for every two Equity Shares held".
 - L3-GAYAPROJ-2018-01-30: Demerger ratio stated on pre-split Rs.10 shares ("at present" split into Rs.2); per-current-share basis is not restated.

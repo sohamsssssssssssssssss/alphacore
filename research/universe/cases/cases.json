@@ -9512,7 +9512,9 @@
   "missing": [
    "last_trade_date",
    "trading_resumed",
-   "resumed_date"
+   "resumed_date",
+   "announced_date",
+   "effective_date"
   ],
   "finder": {
    "id": "L2-OPTOCIRCUI",
@@ -9543,6 +9545,12 @@
     },
     "resumed_date": {
      "value": null
+    },
+    "announced_date": {
+     "value": null
+    },
+    "effective_date": {
+     "value": null
     }
    },
    "sources": [
@@ -9564,7 +9572,9 @@
    "missing": [
     "last_trade_date",
     "trading_resumed",
-    "resumed_date"
+    "resumed_date",
+    "announced_date",
+    "effective_date"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for OPTOCIRCUI",
@@ -9694,7 +9704,9 @@
   ],
   "status": "UNCHECKED",
   "disputes": [],
-  "missing": [],
+  "missing": [
+   "effective_date"
+  ],
   "finder": {
    "id": "L2-ORCHIDPHAR",
    "fields": {
@@ -9763,6 +9775,15 @@
      "src": 1,
      "page": 1,
      "quote": "with effect from November 02, 2020"
+    },
+    "announced_date": {
+     "value": "2019-07-01",
+     "src": 2,
+     "page": 1,
+     "quote": "about Approval of Resolution plan by NCLT,Chennai"
+    },
+    "effective_date": {
+     "value": null
     }
    },
    "sources": [
@@ -9788,7 +9809,9 @@
      "n": 3
     }
    ],
-   "missing": [],
+   "missing": [
+    "effective_date"
+   ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for ORCHIDPHAR",
     "NSE circular CML46195",
@@ -9970,7 +9993,7 @@
   "disputes": [],
   "missing": [
    "announced_date",
-   "effective_date"
+   "last_trade_date"
   ],
   "finder": {
    "id": "L2-POLARIS",
@@ -9991,7 +10014,10 @@
      "quote": "suspended w.e.f. July 25, 2018"
     },
     "effective_date": {
-     "value": null
+     "value": "2018-08-01",
+     "src": 1,
+     "page": 1,
+     "quote": "shall be withdrawn (delisted) w.e.f. August 01, 2018."
     },
     "holder_outcome": {
      "value": "cash",
@@ -10008,7 +10034,7 @@
     "acquirer": {
      "value": "Virtusa Consulting Services Private Limited",
      "src": 2,
-     "page": 1,
+     "page": 5,
      "quote": "Virtusa Consulting Services Private Limited"
     },
     "cash_available_date": {
@@ -10022,6 +10048,9 @@
      "src": 1,
      "page": 1,
      "quote": "shall be suspended w.e.f. July 25, 2018 on account of voluntary delisting"
+    },
+    "last_trade_date": {
+     "value": null
     }
    },
    "sources": [
@@ -10042,7 +10071,7 @@
    ],
    "missing": [
     "announced_date",
-    "effective_date"
+    "last_trade_date"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for POLARIS",
@@ -10112,6 +10141,12 @@
      "src": 2,
      "page": 1,
      "quote": "delist (withdraw the admission to dealings in) the equity shares of the following company w.e.f. April 21, 2023"
+    },
+    "announced_date": {
+     "value": "2020-10-06",
+     "src": 1,
+     "page": 1,
+     "quote": "for initiation of Liquidation of PSL Limited."
     }
    },
    "sources": [
@@ -10837,7 +10872,9 @@
   "status": "UNCHECKED",
   "disputes": [],
   "missing": [
-   "last_trade_date"
+   "last_trade_date",
+   "announced_date",
+   "effective_date"
   ],
   "finder": {
    "id": "L2-SECURKLOUD",
@@ -10874,6 +10911,12 @@
      "src": 1,
      "page": 1,
      "quote": "will revoke w.e.f. September 07, 2020."
+    },
+    "announced_date": {
+     "value": null
+    },
+    "effective_date": {
+     "value": null
     }
    },
    "sources": [
@@ -10893,7 +10936,9 @@
     }
    ],
    "missing": [
-    "last_trade_date"
+    "last_trade_date",
+    "announced_date",
+    "effective_date"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for SECURKLOUD",
@@ -11384,7 +11429,9 @@
   ],
   "status": "UNCHECKED",
   "disputes": [],
-  "missing": [],
+  "missing": [
+   "last_trade_date"
+  ],
   "finder": {
    "id": "L2-SINTEX",
    "fields": {
@@ -11423,6 +11470,15 @@
      "src": 1,
      "page": 1,
      "quote": "will be revoked w.e.f. December 12, 2022"
+    },
+    "announced_date": {
+     "value": "2023-02-10",
+     "src": 2,
+     "page": 1,
+     "quote": "Sintex Industries Limited has informed the Exchange about Approval of Resolution Plan by the Hon'ble National Company Law Tribunal Ahmedabad Bench"
+    },
+    "last_trade_date": {
+     "value": null
     }
    },
    "sources": [
@@ -11441,7 +11497,9 @@
      "n": 2
     }
    ],
-   "missing": [],
+   "missing": [
+    "last_trade_date"
+   ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for SINTEX",
     "NSE circular CML54777 (revocation per SAT order 2022-11-30)"
@@ -11633,7 +11691,10 @@
   ],
   "status": "UNCHECKED",
   "disputes": [],
-  "missing": [],
+  "missing": [
+   "announced_date",
+   "effective_date"
+  ],
   "finder": {
    "id": "L2-SUJANATOW",
    "fields": {
@@ -11696,6 +11757,12 @@
      "src": 2,
      "page": 1,
      "quote": "with effect from September 11, 2013"
+    },
+    "announced_date": {
+     "value": null
+    },
+    "effective_date": {
+     "value": null
     }
    },
    "sources": [
@@ -11714,7 +11781,10 @@
      "n": 2
     }
    ],
-   "missing": [],
+   "missing": [
+    "announced_date",
+    "effective_date"
+   ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for SUJANATOW",
     "NSE circular CML24364"
@@ -11749,7 +11819,8 @@
    "effective_date",
    "suspended_date",
    "last_trade_date",
-   "cash_available_date"
+   "cash_available_date",
+   "announced_date"
   ],
   "finder": {
    "id": "L2-SUPPETRO",
@@ -11825,6 +11896,9 @@
      "src": 1,
      "page": 1,
      "quote": "with effect from May 24, 2022"
+    },
+    "announced_date": {
+     "value": null
     }
    },
    "sources": [
@@ -11847,7 +11921,8 @@
     "effective_date",
     "suspended_date",
     "last_trade_date",
-    "cash_available_date"
+    "cash_available_date",
+    "announced_date"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for SUPPETRO",
@@ -11879,7 +11954,9 @@
   "status": "UNCHECKED",
   "disputes": [],
   "missing": [
-   "last_trade_date"
+   "last_trade_date",
+   "announced_date",
+   "effective_date"
   ],
   "finder": {
    "id": "L2-SUPREMEINF",
@@ -11916,6 +11993,12 @@
      "src": 1,
      "page": 1,
      "quote": "will be revoked w.e.f. November 2, 2021."
+    },
+    "announced_date": {
+     "value": null
+    },
+    "effective_date": {
+     "value": null
     }
    },
    "sources": [
@@ -11935,7 +12018,9 @@
     }
    ],
    "missing": [
-    "last_trade_date"
+    "last_trade_date",
+    "announced_date",
+    "effective_date"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for SUPREMEINF",
@@ -12385,7 +12470,8 @@
   "status": "UNCHECKED",
   "disputes": [],
   "missing": [
-   "shares_available_date"
+   "shares_available_date",
+   "announced_date"
   ],
   "finder": {
    "id": "L2-TUBEINVEST",
@@ -12470,6 +12556,9 @@
     },
     "shares_available_date": {
      "value": null
+    },
+    "announced_date": {
+     "value": null
     }
    },
    "sources": [
@@ -12503,7 +12592,8 @@
     }
    ],
    "missing": [
-    "shares_available_date"
+    "shares_available_date",
+    "announced_date"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for TUBEINVEST",
@@ -12672,7 +12762,9 @@
   ],
   "status": "UNCHECKED",
   "disputes": [],
-  "missing": [],
+  "missing": [
+   "last_trade_date"
+  ],
   "finder": {
    "id": "L2-UTTAMSTL",
    "fields": {
@@ -12705,6 +12797,15 @@
      "src": 1,
      "page": 1,
      "quote": "shall be withdrawn w.e.f December 08, 2022"
+    },
+    "announced_date": {
+     "value": "2022-10-14",
+     "src": 1,
+     "page": 1,
+     "quote": "has informed the Exchange about approval of resolution plan"
+    },
+    "last_trade_date": {
+     "value": null
     }
    },
    "sources": [
@@ -12716,7 +12817,9 @@
      "n": 1
     }
    ],
-   "missing": [],
+   "missing": [
+    "last_trade_date"
+   ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for UTTAMSTL",
     "NSE announcements only"
@@ -12748,7 +12851,8 @@
    "swap_new_shares",
    "swap_old_shares",
    "trading_resumed",
-   "shares_available_date"
+   "shares_available_date",
+   "effective_date"
   ],
   "finder": {
    "id": "L2-VARUNSHIP",
@@ -12800,6 +12904,15 @@
     },
     "shares_available_date": {
      "value": null
+    },
+    "announced_date": {
+     "value": "2012-12-14",
+     "src": 1,
+     "page": 1,
+     "quote": "has directed that a meeting of the Equity Shareholders"
+    },
+    "effective_date": {
+     "value": null
     }
    },
    "sources": [
@@ -12815,7 +12928,8 @@
     "swap_new_shares",
     "swap_old_shares",
     "trading_resumed",
-    "shares_available_date"
+    "shares_available_date",
+    "effective_date"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for VARUNSHIP",
@@ -12850,7 +12964,8 @@
   "status": "UNCHECKED",
   "disputes": [],
   "missing": [
-   "effective_date"
+   "effective_date",
+   "last_trade_date"
   ],
   "finder": {
    "id": "L2-VIDEOIND",
@@ -12887,6 +13002,15 @@
      "src": 1,
      "page": 1,
      "quote": "shall be suspended w.e.f June 16, 2021"
+    },
+    "announced_date": {
+     "value": "2021-06-08",
+     "src": 2,
+     "page": 1,
+     "quote": "earlier intimation s dated 8th June, 2021"
+    },
+    "last_trade_date": {
+     "value": null
     }
    },
    "sources": [
@@ -12906,7 +13030,8 @@
     }
    ],
    "missing": [
-    "effective_date"
+    "effective_date",
+    "last_trade_date"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for VIDEOIND",
@@ -13278,7 +13403,9 @@
   ],
   "status": "UNCHECKED",
   "disputes": [],
-  "missing": [],
+  "missing": [
+   "effective_date"
+  ],
   "finder": {
    "id": "L2-JBFIND",
    "fields": {
@@ -13317,6 +13444,9 @@
      "src": 1,
      "page": 1,
      "quote": "mentioned companies shall be suspended w.e.f. March 13, 2023."
+    },
+    "effective_date": {
+     "value": null
     }
    },
    "sources": [
@@ -13335,7 +13465,9 @@
      "n": 2
     }
    ],
-   "missing": [],
+   "missing": [
+    "effective_date"
+   ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for JBFIND (no suspension, revocation or delisting notice)",
     "NSE circular CML55555",
@@ -13442,7 +13574,7 @@
     "NSE corporate-announcements API (2012-2024) for WIPRO",
     "NSE corporate-actions export"
    ],
-   "notes": "new/old is the option (i) equity ratio; default option delivers additional WIPRO shares (1 per 1.65 resulting shares otherwise receivable).",
+   "notes": "new/old is the option (i) equity ratio; default option delivers additional WIPRO shares (1 per 1.65 resulting shares otherwise receivable). Scanned quote(s): page 1 of the 3rd PDF inside the zip, transcribed by eye. Scanned quote(s): page 1 of the 2nd PDF inside the zip, transcribed by eye.",
    "rules_gap": "Demerger with a holder option (unlisted share, preference share, or extra shares of the listed company from promoters) and a default that delivers more of the listed company."
   },
   "checker": null,
@@ -13681,31 +13813,31 @@
     "scheme_effect": {
      "value": "other_company_shares",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company"
     },
     "what_holder_got": {
      "value": "1 Welspun Enterprises share (Rs.10) for every 20 shares (Rs.5)",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company"
     },
     "entity": {
      "value": "Welspun Enterprises Limited",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company"
     },
     "new_shares": {
      "value": 1,
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company"
     },
     "old_shares": {
      "value": 20,
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company"
     },
     "record_date": {
@@ -13748,7 +13880,7 @@
     "NSE corporate-announcements API (2012-2024) for WELCORP",
     "NSE corporate-actions export"
    ],
-   "notes": ""
+   "notes": "Scanned quote(s): page 2 of the 1st PDF inside the zip, transcribed by eye."
   },
   "checker": null,
   "resolutions": {}
@@ -13978,8 +14110,7 @@
   "disputes": [],
   "missing": [
    "new_shares",
-   "old_shares",
-   "effective_date"
+   "old_shares"
   ],
   "finder": {
    "id": "L3-ADANIENT-2015-06-03",
@@ -13987,19 +14118,19 @@
     "scheme_effect": {
      "value": "other_company_shares",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "14,123 (fourteen thousand one hundred twenty three) equity shares in APSEZ of Rs.2/- each credited as fully paid-up for every 10,000 (ten thousand) equity shares of Re.1/- each"
     },
     "what_holder_got": {
      "value": "Three legs: 14,123 APSEZ shares per 10,000 AEL; 18,596 Adani Power shares per 10,000 AEL; 1 Adani Transmission share per 1 AEL. AEL shares retained.",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "14,123 (fourteen thousand one hundred twenty three) equity shares in APSEZ of Rs.2/- each credited as fully paid-up for every 10,000 (ten thousand) equity shares of Re.1/- each"
     },
     "entity": {
      "value": "Adani Ports and SEZ; Adani Power; Adani Transmission",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "14,123 (fourteen thousand one hundred twenty three) equity shares in APSEZ of Rs.2/- each credited as fully paid-up for every 10,000 (ten thousand) equity shares of Re.1/- each"
     },
     "new_shares": {
@@ -14015,7 +14146,10 @@
      "quote": "\"ADANIENT\",\"Adani Enterprises Limited\",\"EQ\",\"Scheme Of Arrangement\",\"1\",\"03-Jun-2015\",\"04-Jun-2015\""
     },
     "effective_date": {
-     "value": null
+     "value": "2015-05-22",
+     "src": 1,
+     "page": 1,
+     "quote": "the Company has made requisite filing on 22nd May, 2015 with the Registrar of Companies"
     },
     "ex_date": {
      "value": "2015-06-03",
@@ -14042,14 +14176,13 @@
    ],
    "missing": [
     "new_shares",
-    "old_shares",
-    "effective_date"
+    "old_shares"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for ADANIENT",
     "NSE corporate-actions export"
    ],
-   "notes": "Three ratios do not fit one new/old pair, so new_shares/old_shares are null; all legs are on page 2 of the synopsis: APL \"18,596 ... for every 10,000\"; ATL \"1 (one) equity share in ATL ... for every 1 (one) equity share\" (image transcription)."
+   "notes": "Three ratios do not fit one new/old pair, so new_shares/old_shares are null; all legs are on page 2 of the synopsis: APL \"18,596 ... for every 10,000\"; ATL \"1 (one) equity share in ATL ... for every 1 (one) equity share\" (image transcription). effective_date is the RoC filing date. Scanned quote(s): page 2 of the 1st PDF inside the zip, transcribed by eye."
   },
   "checker": null,
   "resolutions": {}
@@ -14385,19 +14518,19 @@
     "scheme_effect": {
      "value": "other_company_shares",
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "in the ratio of 1:1 i.e. 1 (one) equity share of Rs. 2 each of Resulting Company 1 to be issued for every 1 (one) equity share of Rs. 2 each of Max India"
     },
     "what_holder_got": {
      "value": "Two legs: 1 new Max India (Resulting Co 1) share (Rs.2) per 1 share held, and 1 Max Ventures and Industries share (Rs.10) per 5 shares (Rs.2). Listed company (later Max Financial Services) retained.",
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "in the ratio of 1:1 i.e. 1 (one) equity share of Rs. 2 each of Resulting Company 1 to be issued for every 1 (one) equity share of Rs. 2 each of Max India"
     },
     "entity": {
      "value": "Max India (new, ex-Taurus Ventures); Max Ventures and Industries (ex-Capricorn Ventures)",
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "in the ratio of 1:1 i.e. 1 (one) equity share of Rs. 2 each of Resulting Company 1 to be issued for every 1 (one) equity share of Rs. 2 each of Max India"
     },
     "new_shares": {
@@ -14456,7 +14589,7 @@
     "NSE corporate-announcements API (2012-2024) for MFSL",
     "NSE corporate-actions export"
    ],
-   "notes": "Second leg, synopsis page 2: \"1 (one) equity share of Rs. 10/- each of Resulting Company 2 to be issued for every 5 (five) equity shares of Rs. 2/- each\". Fractions sold by trustee, cash distributed."
+   "notes": "Second leg, synopsis page 2: \"1 (one) equity share of Rs. 10/- each of Resulting Company 2 to be issued for every 5 (five) equity shares of Rs. 2/- each\". Fractions sold by trustee, cash distributed. Scanned quote(s): page 3 of the 1st PDF inside the zip, transcribed by eye."
   },
   "checker": null,
   "resolutions": {}
@@ -14484,9 +14617,7 @@
   "purpose": "Scheme Of Arrangement",
   "status": "UNCHECKED",
   "disputes": [],
-  "missing": [
-   "effective_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L3-CGPOWER-2016-03-15",
    "fields": {
@@ -14527,7 +14658,10 @@
      "quote": "\"CGPOWER\",\"CG Power and Industrial Solutions Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"15-Mar-2016\",\"16-Mar-2016\""
     },
     "effective_date": {
-     "value": null
+     "value": "2016-01-01",
+     "src": 1,
+     "page": 15,
+     "quote": "The effective date of the Scheme is January 1, 2016."
     },
     "ex_date": {
      "value": "2016-03-15",
@@ -14552,9 +14686,7 @@
      "n": 2
     }
    ],
-   "missing": [
-    "effective_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for CGPOWER",
     "NSE corporate-actions export"
@@ -14630,7 +14762,7 @@
     "effective_date": {
      "value": "2016-05-23",
      "src": 3,
-     "page": 1,
+     "page": 2,
      "quote": "effective from May 23, 2016."
     },
     "ex_date": {
@@ -14668,7 +14800,7 @@
     "NSE corporate-announcements API (2012-2024) for STLTECH",
     "NSE corporate-actions export"
    ],
-   "notes": "Terms for FIIs differ (shares purchased by promoters). Default option not read.",
+   "notes": "Terms for FIIs differ (shares purchased by promoters). Default option not read. Scanned quote(s): page 2 of the 1st PDF inside the zip, transcribed by eye.",
    "rules_gap": "Demerger with a holder option between an unlisted equity share and a redeemable preference share with an exit option."
   },
   "checker": null,
@@ -14811,10 +14943,10 @@
      "quote": "1 (One) equity share of INR 1/- each credited as fully paid up of Sintex Plastics Technology Ltd, for every 2(Two) equity shares of INR 1/- each"
     },
     "what_holder_got": {
-     "value": "1 Sintex Plastics Technology share (Re.1) for every 2 shares (Re.1)",
-     "src": 1,
-     "page": 1,
-     "quote": "1 (One) equity share of INR 1/- each credited as fully paid up of Sintex Plastics Technology Ltd, for every 2(Two) equity shares of INR 1/- each"
+     "value": "Sintex Plastics Technology shares (Re.1): 1 per 2 held for the Custom Moulding Undertaking plus 1 per 2 for the Prefab Undertaking, 2 per 2 in total",
+     "src": 3,
+     "page": 3,
+     "quote": "every eligible equity shareholder of Sintex Industries Limited received two equity shares of Sintex Plastics Technology Limited for every two Equity Shares held"
     },
     "entity": {
      "value": "Sintex Plastics Technology Limited",
@@ -14823,16 +14955,16 @@
      "quote": "1 (One) equity share of INR 1/- each credited as fully paid up of Sintex Plastics Technology Ltd, for every 2(Two) equity shares of INR 1/- each"
     },
     "new_shares": {
-     "value": 1,
-     "src": 1,
-     "page": 1,
-     "quote": "1 (One) equity share of INR 1/- each credited as fully paid up of Sintex Plastics Technology Ltd, for every 2(Two) equity shares of INR 1/- each"
+     "value": 2,
+     "src": 3,
+     "page": 3,
+     "quote": "every eligible equity shareholder of Sintex Industries Limited received two equity shares of Sintex Plastics Technology Limited for every two Equity Shares held"
     },
     "old_shares": {
      "value": 2,
-     "src": 1,
-     "page": 1,
-     "quote": "1 (One) equity share of INR 1/- each credited as fully paid up of Sintex Plastics Technology Ltd, for every 2(Two) equity shares of INR 1/- each"
+     "src": 3,
+     "page": 3,
+     "quote": "every eligible equity shareholder of Sintex Industries Limited received two equity shares of Sintex Plastics Technology Limited for every two Equity Shares held"
     },
     "record_date": {
      "value": "2017-05-26",
@@ -14864,6 +14996,13 @@
      "retrieved_utc": "2026-12-21T17:36:08+00:00",
      "title": "corporate-actions/nse-2017.csv",
      "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML35533.zip",
+     "sha256": "1a312fdffbe270ac2a504febe9c13e35e47d48aa57db9dd6e6bc103b0367c46e",
+     "retrieved_utc": "2026-12-22T22:58:43Z",
+     "title": "CML35533.zip",
+     "n": 3
     }
    ],
    "missing": [
@@ -14873,8 +15012,7 @@
     "NSE corporate-announcements API (2012-2024) for SINTEX",
     "NSE corporate-actions export"
    ],
-   "notes": "NSE circular CML35533 words the allotment as \"two ... for every two\" Sintex Plastics shares; the company record-date text says 1 for 2. Checker should compare.",
-   "rules_gap": "Conflicting official wording: company record-date intimation says 1 for every 2; NSE circular CML35533 says \"two equity shares of Sintex Plastics Technology Limited for every two Equity Shares held\"."
+   "notes": "Company record-date text lists two legs (Custom Moulding; Prefab), each 1 new for every 2 held; NSE circular CML35533 states the total two for two."
   },
   "checker": null,
   "resolutions": {}
@@ -15007,31 +15145,31 @@
     "scheme_effect": {
      "value": "other_company_shares",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "Equity Shares will be allotted by RHFL in the ratio of 1:1 in terms of the Scheme of Arrangement."
     },
     "what_holder_got": {
      "value": "Reliance Home Finance shares 1:1",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "Equity Shares will be allotted by RHFL in the ratio of 1:1 in terms of the Scheme of Arrangement."
     },
     "entity": {
      "value": "Reliance Home Finance Limited",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "Equity Shares will be allotted by RHFL in the ratio of 1:1 in terms of the Scheme of Arrangement."
     },
     "new_shares": {
      "value": 1,
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "Equity Shares will be allotted by RHFL in the ratio of 1:1 in terms of the Scheme of Arrangement."
     },
     "old_shares": {
      "value": 1,
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "Equity Shares will be allotted by RHFL in the ratio of 1:1 in terms of the Scheme of Arrangement."
     },
     "record_date": {
@@ -15073,7 +15211,7 @@
     "NSE corporate-announcements API (2012-2024) for RELCAPITAL",
     "NSE corporate-actions export"
    ],
-   "notes": ""
+   "notes": "Scanned quote(s): page 2 of the 2nd PDF inside the zip, transcribed by eye."
   },
   "checker": null,
   "resolutions": {}
@@ -15099,9 +15237,7 @@
   "purpose": "Scheme Of Arrangement",
   "status": "UNCHECKED",
   "disputes": [],
-  "missing": [
-   "effective_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L3-IIFL-2017-10-17",
    "fields": {
@@ -15142,7 +15278,10 @@
      "quote": "\"IIFL\",\"IIFL Finance Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"17-Oct-2017\",\"18-Oct-2017\""
     },
     "effective_date": {
-     "value": null
+     "value": "2017-09-30",
+     "src": 3,
+     "page": 1,
+     "quote": "The aforesaid Scheme of Arrangement has become effective from September 30, 2017 as per necessary filings with MCA."
     },
     "ex_date": {
      "value": "2017-10-17",
@@ -15165,11 +15304,16 @@
      "retrieved_utc": "2026-12-21T17:36:08+00:00",
      "title": "corporate-actions/nse-2017.csv",
      "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/IIFL_RD_06102017204130.zip",
+     "sha256": "81bf775b4e9c28e2d6b1a98962f405a0b52cb1515172898dbdd6f8dbb7f4262e",
+     "retrieved_utc": "2026-12-23T07:31:57Z",
+     "title": "IIFL_RD_06102017204130.zip",
+     "n": 3
     }
    ],
-   "missing": [
-    "effective_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for IIFL",
     "NSE corporate-actions export"
@@ -15302,31 +15446,31 @@
     "scheme_effect": {
      "value": "other_company_shares",
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "in the ratio of 1 (One) equity share of 10/- (At present the 10 share split into 5 shares 2 each) each fully paid up held by such member in the demerged company, 1 (One) equity share"
     },
     "what_holder_got": {
      "value": "1 Gayatri Highways share for each share held (ratio stated on Rs.10 basis; shares since split to Rs.2)",
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "in the ratio of 1 (One) equity share of 10/- (At present the 10 share split into 5 shares 2 each) each fully paid up held by such member in the demerged company, 1 (One) equity share"
     },
     "entity": {
      "value": "Gayatri Highways Limited (formerly Gayatri Domicile Private Limited)",
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "in the ratio of 1 (One) equity share of 10/- (At present the 10 share split into 5 shares 2 each) each fully paid up held by such member in the demerged company, 1 (One) equity share"
     },
     "new_shares": {
      "value": 1,
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "in the ratio of 1 (One) equity share of 10/- (At present the 10 share split into 5 shares 2 each) each fully paid up held by such member in the demerged company, 1 (One) equity share"
     },
     "old_shares": {
      "value": 1,
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "in the ratio of 1 (One) equity share of 10/- (At present the 10 share split into 5 shares 2 each) each fully paid up held by such member in the demerged company, 1 (One) equity share"
     },
     "record_date": {
@@ -15376,7 +15520,7 @@
     "NSE corporate-announcements API (2012-2024) for GAYAPROJ",
     "NSE corporate-actions export"
    ],
-   "notes": "",
+   "notes": "Scanned quote(s): page 3 of the 2nd PDF inside the zip, transcribed by eye.",
    "rules_gap": "Demerger ratio stated on pre-split Rs.10 shares (\"at present\" split into Rs.2); per-current-share basis is not restated."
   },
   "checker": null,
@@ -15413,31 +15557,31 @@
     "scheme_effect": {
      "value": "other_company_shares",
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "is 1 (One) equity share of Rs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share"
     },
     "what_holder_got": {
      "value": "1 Sundaram Finance Holdings share (Rs.5) for every 1 share held",
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "is 1 (One) equity share of Rs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share"
     },
     "entity": {
      "value": "Sundaram Finance Holdings Limited",
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "is 1 (One) equity share of Rs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share"
     },
     "new_shares": {
      "value": 1,
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "is 1 (One) equity share of Rs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share"
     },
     "old_shares": {
      "value": 1,
      "src": 1,
-     "page": 1,
+     "page": 3,
      "quote": "is 1 (One) equity share of Rs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share"
     },
     "record_date": {
@@ -15479,7 +15623,7 @@
     "NSE corporate-announcements API (2012-2024) for SUNDARMFIN",
     "NSE corporate-actions export"
    ],
-   "notes": ""
+   "notes": "Scanned quote(s): page 3 of the 1st PDF inside the zip, transcribed by eye."
   },
   "checker": null,
   "resolutions": {}
@@ -15608,9 +15752,7 @@
   "purpose": "Scheme Of Arrangement",
   "status": "UNCHECKED",
   "disputes": [],
-  "missing": [
-   "effective_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L3-STAR-2018-04-06",
    "fields": {
@@ -15651,7 +15793,10 @@
      "quote": "\"STAR\",\"Strides Pharma Science Limited\",\"EQ\",\" Scheme Of Arrangement\",\"10\",\"06-Apr-2018\",\"09-Apr-2018\""
     },
     "effective_date": {
-     "value": null
+     "value": "2018-03-31",
+     "src": 1,
+     "page": 1,
+     "quote": "To make the Composite Scheme effective from Saturday, March 31, 2018"
     },
     "ex_date": {
      "value": "2018-04-06",
@@ -15676,9 +15821,7 @@
      "n": 2
     }
    ],
-   "missing": [
-    "effective_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for STAR",
     "NSE corporate-actions export"
@@ -15706,40 +15849,38 @@
   "purpose": "Scheme Of Arrangement",
   "status": "UNCHECKED",
   "disputes": [],
-  "missing": [
-   "effective_date"
-  ],
+  "missing": [],
   "finder": {
    "id": "L3-VIYASH-2018-04-06",
    "fields": {
     "scheme_effect": {
      "value": "other_company_shares",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "each of Solara shall be issued and allotted for every 25 (twenty-five) fully paid up equity shares of Rs. 2 (Rupees Two only) each held in Sequent"
     },
     "what_holder_got": {
      "value": "1 Solara Active Pharma share (Rs.10) for every 25 SeQuent shares (Rs.2)",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "each of Solara shall be issued and allotted for every 25 (twenty-five) fully paid up equity shares of Rs. 2 (Rupees Two only) each held in Sequent"
     },
     "entity": {
      "value": "Solara Active Pharma Sciences Limited",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "each of Solara shall be issued and allotted for every 25 (twenty-five) fully paid up equity shares of Rs. 2 (Rupees Two only) each held in Sequent"
     },
     "new_shares": {
      "value": 1,
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "each of Solara shall be issued and allotted for every 25 (twenty-five) fully paid up equity shares of Rs. 2 (Rupees Two only) each held in Sequent"
     },
     "old_shares": {
      "value": 25,
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "each of Solara shall be issued and allotted for every 25 (twenty-five) fully paid up equity shares of Rs. 2 (Rupees Two only) each held in Sequent"
     },
     "record_date": {
@@ -15749,7 +15890,10 @@
      "quote": "\"VIYASH\",\"Viyash Scientific Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"06-Apr-2018\",\"09-Apr-2018\""
     },
     "effective_date": {
-     "value": null
+     "value": "2018-03-31",
+     "src": 3,
+     "page": 1,
+     "quote": "To make the Composite Scheme effective from Saturday, March 31, 2018"
     },
     "ex_date": {
      "value": "2018-04-06",
@@ -15772,16 +15916,21 @@
      "retrieved_utc": "2026-12-21T17:36:10+00:00",
      "title": "corporate-actions/nse-2018.csv",
      "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/RD_27032018171755.zip",
+     "sha256": "5816e7a37429d72232db897118602e5ec70e97c7b26605dfe6f46f6eaf278a46",
+     "retrieved_utc": "2026-12-23T07:27:03Z",
+     "title": "RD_27032018171755.zip",
+     "n": 3
     }
    ],
-   "missing": [
-    "effective_date"
-   ],
+   "missing": [],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for VIYASH",
     "NSE corporate-actions export"
    ],
-   "notes": "Company was SeQuent Scientific (later Viyash Scientific)."
+   "notes": "Company was SeQuent Scientific (later Viyash Scientific). Scanned quote(s): page 2 of the 2nd PDF inside the zip, transcribed by eye."
   },
   "checker": null,
   "resolutions": {}
@@ -15983,7 +16132,7 @@
     "NSE corporate-announcements API (2012-2024) for CESC",
     "NSE corporate-actions export"
    ],
-   "notes": "Second leg, same letter: \"2 (two) fully paid up equity shares of INR 10 each of RP-SG Business Process Services Limited for every 10 equity shares\". Whether CESC's own share count/face value changed was not read."
+   "notes": "Second leg, same letter: \"2 (two) fully paid up equity shares of INR 10 each of RP-SG Business Process Services Limited for every 10 equity shares\". Whether CESC's own share count/face value changed was not read. The same letter: NCLT scheme effective from appointed date 2017-10-01 except Parts III, IX and XII(1); Part XII(1), reduction of face value of CESC equity shares, takes effect only after West Bengal Electricity Regulatory Commission approval. So no CESC share-capital change on this ex-date; no filing date stated, effective_date null."
   },
   "checker": null,
   "resolutions": {}
@@ -16018,31 +16167,31 @@
     "scheme_effect": {
      "value": "other_company_shares",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "KPIT Engineering Limited shall issue its equity shares to shareholders of KPIT Technologies Limited in the ratio 1:1."
     },
     "what_holder_got": {
      "value": "1 KPIT Engineering share for every 1 share held (ratio 1:1)",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "KPIT Engineering Limited shall issue its equity shares to shareholders of KPIT Technologies Limited in the ratio 1:1."
     },
     "entity": {
      "value": "KPIT Engineering Limited",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "KPIT Engineering Limited shall issue its equity shares to shareholders of KPIT Technologies Limited in the ratio 1:1."
     },
     "new_shares": {
      "value": 1,
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "KPIT Engineering Limited shall issue its equity shares to shareholders of KPIT Technologies Limited in the ratio 1:1."
     },
     "old_shares": {
      "value": 1,
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "KPIT Engineering Limited shall issue its equity shares to shareholders of KPIT Technologies Limited in the ratio 1:1."
     },
     "record_date": {
@@ -16054,7 +16203,7 @@
     "effective_date": {
      "value": "2019-01-15",
      "src": 1,
-     "page": 1,
+     "page": 2,
      "quote": "The effective date of the Scheme is January 15, 2019."
     },
     "ex_date": {
@@ -16085,7 +16234,7 @@
     "NSE corporate-announcements API (2012-2024) for BSOFT",
     "NSE corporate-actions export"
    ],
-   "notes": "Listed company renamed Birlasoft (BSOFT)."
+   "notes": "Listed company renamed Birlasoft (BSOFT). Scanned quote(s): page 2 of the 2nd PDF inside the zip, transcribed by eye."
   },
   "checker": null,
   "resolutions": {}
@@ -16113,8 +16262,7 @@
   "disputes": [],
   "missing": [
    "new_shares",
-   "old_shares",
-   "effective_date"
+   "old_shares"
   ],
   "finder": {
    "id": "L3-IIFL-2019-05-30",
@@ -16150,7 +16298,10 @@
      "quote": "\"IIFL\",\"IIFL Finance Limited\",\"EQ\",\" Scheme Of Arrangement\",\"2\",\"30-May-2019\",\"31-May-2019\""
     },
     "effective_date": {
-     "value": null
+     "value": "2019-05-13",
+     "src": 3,
+     "page": 1,
+     "quote": "The aforesaid Scheme of Arrangement has become effective from May 13, 2019 as per necessary filings with MCA."
     },
     "ex_date": {
      "value": "2019-05-30",
@@ -16173,12 +16324,18 @@
      "retrieved_utc": "2026-12-21T17:36:12+00:00",
      "title": "corporate-actions/nse-2019.csv",
      "n": 2
+    },
+    {
+     "url": "https://nsearchives.nseindia.in/corporate/Joyce_16052019153814_IIFL_210.zip",
+     "sha256": "63db266cc131bea3c0d7f4d7d60fda86aa45fbc62b8b4b58d02da1092dc2cabd",
+     "retrieved_utc": "2026-12-23T07:32:05Z",
+     "title": "Joyce_16052019153814_IIFL_210.zip",
+     "n": 3
     }
    ],
    "missing": [
     "new_shares",
-    "old_shares",
-    "effective_date"
+    "old_shares"
    ],
    "searched": [
     "NSE corporate-announcements API (2012-2024) for IIFL",
