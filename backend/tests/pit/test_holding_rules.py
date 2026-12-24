@@ -114,7 +114,8 @@ def cash(effective, due, per_share=100):
 
 
 def swap(effective, due, ratio=1.0, acquirer="ACQ"):
-    return Cessation("AAA", "swap", "c", effective=S[effective], ratio=ratio, acquirer=acquirer, share_date=S[due])
+    return Cessation("AAA", "swap", "c", effective=S[effective], ratio=ratio, acquirer=acquirer, share_date=S[due],
+                     basis_confirmed="synthetic terms")
 
 
 def test_cancellation_writes_the_position_to_zero():
@@ -348,6 +349,7 @@ def test_a_swap_acquirer_is_held_for_every_phase_one_check():
 # ---------- ledger capital reductions (A2 §1) ----------
 
 def reduction(ratio, i=E0 + 9, **kw):
+    kw.setdefault("basis_confirmed", "synthetic terms")
     return Cessation("AAA", "reduction", "c", effective=S[i], ratio=ratio, **kw)
 
 

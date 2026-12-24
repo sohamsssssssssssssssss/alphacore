@@ -88,7 +88,7 @@ def test_an_event_on_the_effective_session_stays_with_the_same_day_rule():
 
 
 def test_an_event_after_the_effective_date_is_not_the_terms_business():
-    flat_equity(run(swap(changed=X + 3, ratio=1.0)))
+    flat_equity(run(swap(changed=X + 3, ratio=1.0, dated=X - 1)))
 
 
 @pytest.mark.parametrize("x", [T - 5, T + 2], ids=["booked-at-the-mark", "effective-after-the-mark"])

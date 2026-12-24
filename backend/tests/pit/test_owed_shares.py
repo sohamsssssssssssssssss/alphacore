@@ -37,26 +37,26 @@ NAMES = pytest.mark.parametrize("old, new", [("N01", "N00"), ("N00", "N01")], id
 @NAMES
 @pytest.mark.parametrize("kind", ["reduction", "cash"])
 def test_delivered_then_converted_in_one_interval(old, new, kind):
-    refused(chain(old, new, E0 + 2, E0 + 5, E0 + 9, E1 + 3, kind), HELD, new)
+    refused(chain(old, new, E1 - 8, E1 - 5, E1 - 3, E1 + 1, kind), HELD, new)
 
 
 @NAMES
 @pytest.mark.parametrize("kind", ["reduction", "cash"])
 def test_due_from_a_company_whose_record_converts(old, new, kind):
     """Shares are delivered in the next interval; the company is not otherwise held."""
-    m = chain(old, new, E0 + 2, E1 + 5, E0 + 9, E1 + 3, kind)
+    m = chain(old, new, E1 - 8, E1 + 5, E1 - 3, E1 + 1, kind)
     m.members.update({r: v - {new} for r, v in m.members.items()})
     refused(m, HELD, new)
 
 
 @NAMES
 def test_the_same_at_the_terminal_mark(old, new):
-    refused(chain(old, new, E2 + 2, E2 + 5, E2 + 9, T + 8), HELD, new)
+    refused(chain(old, new, T - 8, T - 5, T - 3, T + 1), HELD, new)
 
 
 @NAMES
 def test_a_record_in_a_later_interval_is_settled(old, new):
-    m = chain(old, new, E0 + 2, E0 + 5, E1 + 4, E1 + 8)
+    m = chain(old, new, E1 - 8, E1 - 5, E2 - 3, E2 + 1)
     assert not simulator.walk(simulator.Data(m), FREE).problems
 
 

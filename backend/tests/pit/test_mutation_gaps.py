@@ -230,7 +230,7 @@ def test_shares_booked_at_the_mark_after_a_reduction_never_traded_again():
 def test_the_walk_checks_a_record_booked_at_the_mark_for_later_events():
     x = E2 + 3
     d = data(absent(x), [Action("AAA", Kind.SPLIT, S[x + 1], "c", old_shares=1, new_shares=2)],
-             [note(x), replace(CASH, effective=S[x], cash_date=S[x + 8])])
+             [note(x), replace(CASH, effective=S[x], cash_date=S[x + 8], basis_confirmed="order")])
     assert (Reason.CONFLICTING_EVIDENCE, "AAA") in {(p.reason, p.symbol) for p in simulator.walk(d, FREE).problems}
 
 

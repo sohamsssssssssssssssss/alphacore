@@ -4,6 +4,7 @@ date of its capital reduction with cash already holds the new shares.
 
 `closed(m, i)` removes the session S[i], so S[i] is a closed day and S[i + 1] the first session after it.
 """
+from functools import partial
 from dataclasses import replace
 
 import pytest
@@ -16,6 +17,9 @@ from tests.pit.market_helpers import S, market
 from tests.pit.test_amendment_4 import cash_reduction
 from tests.pit.test_claim_factors import swap_into
 from tests.pit.test_holding_rules import E0, E1, E2, FREE, T, absent, build, note, step
+
+# undated terms with later share events need a confirmation (A9 §9); these are on the effective-date basis
+Cessation = partial(Cessation, basis_confirmed="synthetic terms")
 
 
 def closed(m, i):

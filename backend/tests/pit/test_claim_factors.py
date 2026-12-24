@@ -1,4 +1,5 @@
 """Amendment 8, second decision: a claim's value and share count use the acquirer's factors, or the run aborts."""
+from functools import partial
 from dataclasses import replace
 from datetime import timedelta
 
@@ -13,6 +14,9 @@ from tests.pit.market_helpers import S
 from tests.pit.test_amendment_4 import cash_reduction
 from tests.pit.test_final_findings import loaded, scheme_market
 from tests.pit.test_holding_rules import E1, E2, FREE, T, absent, build, cut, flat_equity, note, run, step
+
+# undated terms with later share events need a confirmation (A9 §9); these are on the effective-date basis
+Cessation = partial(Cessation, basis_confirmed="synthetic terms")
 
 AFTER_MARK = len(S) - 1
 ABORT = Reason.EFFECTIVE_ON_EXECUTION

@@ -1,4 +1,5 @@
 """One or more tests per Amendment 4 decision, on the small hand-made market of test_holding_rules."""
+from functools import partial
 from dataclasses import replace
 
 import pytest
@@ -13,6 +14,9 @@ from .market_helpers import bars
 from .test_holding_rules import (COSTLY, E0, E1, E2, FREE, S, T, X, _no_open, aborts, absent, act, build, cash,
                                  flat, flat_equity, gone, note, reduction, run, step, swap, Cessation)
 from .test_runner import phase_one, repo  # noqa: F401  (fixture)
+
+# undated terms with later share events need a confirmation (A9 §9); these are on the effective-date basis
+Cessation = partial(Cessation, basis_confirmed="synthetic terms")
 
 
 def acq(price=200, **extra):

@@ -5,6 +5,7 @@ import os
 import random
 import subprocess
 import sys
+from functools import partial
 from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
@@ -26,6 +27,9 @@ from .test_amendment_4 import cash_reduction
 from .test_amendment_5 import DAY, DIK, cash_record, loaded, stopping
 from .test_holding_rules import E1, E2, FREE, absent, build, note
 from .test_runner import declare, repo, yahoo  # noqa: F401
+
+# undated terms with later share events need a confirmation (A9 §9); these are on the effective-date basis
+Cessation = partial(Cessation, basis_confirmed="synthetic terms")
 
 BASKET = Config(min_eligible=5, top_divisor=3)
 

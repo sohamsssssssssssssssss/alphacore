@@ -1,6 +1,7 @@
 """Review R3 (arithmetic). Expected values are computed here from the rule text, not with the code's helpers."""
 import math
 import random
+from functools import partial
 from dataclasses import replace
 
 import numpy as np
@@ -8,12 +9,15 @@ import pytest
 
 from experiments.pit import actions as ac
 from experiments.pit import report, simulator
-from experiments.pit.aborts import Reason
+from experiments.pit.aborts import PitAbort, Reason
 from experiments.pit.actions import Action, Kind
 from experiments.pit.bhavcopy import Row
 from experiments.pit.inputs import Cessation, Config, Market
 
 from .market_helpers import S, market, month_ends
+
+# undated terms with later share events need a confirmation (A9 §9); these are on the effective-date basis
+Cessation = partial(Cessation, basis_confirmed="synthetic terms")
 
 ENDS = month_ends(S)
 CFG = Config(min_eligible=4, top_divisor=1)
@@ -65,18 +69,16 @@ def test_terminal_consideration_uses_the_shares_held_on_its_effective_date(kind)
 def test_shares_delivered_at_an_open_take_their_own_consideration_at_that_open(old, new):
     """A2 s1: "A held name with no valid observation at a scheduled execution open is frozen" and its value
     changes to the "documented amount per share from the legal effective date"; cash "usable" from the
-    proceeds-availability date. Both dates have passed at E1, so the delivered shares are cash at E1."""
+    proceeds-availability date. Since Amendment 9 §10, a company's own record in the interval in which shares of a
+    claim reach it aborts, whichever name sorts first."""
     m = build({old: E1 - 8, new: E1 - 5},
               {old: [Cessation(old, "swap", "src", effective=S[E1 - 5], ratio=1.0, acquirer=new,
                                share_date=S[E1 - 4])],
                new: [Cessation(new, "cash", "src", effective=S[E1 - 3], cash_per_share=70.0, cash_date=S[E1 - 2])]},
               outside=("YYY",))
-    got = simulator.simulate(m, replace(CFG, min_eligible=3))
-    first, second = got.rebalances
-    paid = {new: 70.0 * first.holdings.get(new, 0.0), old: 70.0 * first.holdings[old]}
-    pre_trade = first.cash + sum(paid.values()) + sum(100.0 * q for s, q in first.holdings.items() if s not in paid)
-    assert new not in second.holdings
-    assert second.equity + second.costs == pytest.approx(pre_trade, rel=1e-12)
+    with pytest.raises(PitAbort) as e:
+        simulator.simulate(m, replace(CFG, min_eligible=3))
+    assert {(p.reason, p.symbol) for p in e.value.problems} == {(Reason.EFFECTIVE_ON_EXECUTION, new)}
 
 
 # ---------- report: carried prices at the terminal mark ----------
@@ -342,4 +344,5 @@ def test_phase_one_checks_shares_delivered_between_the_last_execution_and_the_ma
                                  share_date=S[E1 + 4])],
                "YYY": [Cessation("YYY", "cash", "src", effective=S[E1 + 6])]}, outside=("YYY",))
     problems = simulator.walk(simulator.Data(m), CFG).problems
-    assert [(p.reason, p.symbol) for p in problems] == [(Reason.MISSING_TERMS, "YYY")]
+    assert [(p.reason, p.symbol) for p in problems] == [(Reason.MISSING_TERMS, "YYY"),
+                                                      (Reason.EFFECTIVE_ON_EXECUTION, "YYY")]

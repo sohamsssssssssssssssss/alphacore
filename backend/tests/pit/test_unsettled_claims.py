@@ -108,7 +108,7 @@ def test_an_event_after_the_record_is_not_applied_to_it(kind, event):
     terms = dict(cash=dict(cash_per_share=100.0, cash_date=S[x + 8]),
                  swap=dict(ratio=1.0, share_date=S[x + 8], acquirer="ACQ"))[kind]
     m = build(absent(x), [Action("AAA", source="c", ex_date=S[x + 1], **event)],
-              [note(x), Cessation("AAA", kind, "order", effective=S[x], **terms)])
+              [note(x), Cessation("AAA", kind, "order", effective=S[x], basis_confirmed="order", **terms)])
     refused(without(m), AFTER, "AAA")
 
 
