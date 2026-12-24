@@ -78,7 +78,7 @@ An event that changes a share count (the list in §7; a dividend does not count)
 
 **Readings.** Where there was a choice, the one that aborts was taken.
 
-- The date of the document is the record's `terms_dated`. If it is missing, every such event before the effective date in the data window counts. The record's `announced` field is not used for this: it does not say which document states the terms.
+- The date of the document is the record's `terms_dated`. If it is missing, every such event before the effective date in the data window counts, and every such event after it through the delivery (the share date, or for cash terms the cash date; the mark if there is none). An undated document may already state the later share basis (added 2026-12-24, after a second outside review and before the code). The record's `announced` field is not used for this: it does not say which document states the terms.
 - An event that takes effect on the document's own date counts.
 - The confirmation is the record's `basis_confirmed`, which names its source. An empty value is no confirmation.
 - A capital reduction booked as a claim (with cash, on a name that does not keep trading) is such a record. A reduction without cash, or with cash on a name that keeps trading, is a corporate action: its ratio is a proportion of the shares held, which an earlier split or bonus does not change.
@@ -98,3 +98,4 @@ Added 2026-12-24 (IST), after four fresh reviews of the code for §9 and before 
 - **A cash date without an amount** (`MISSING_TERMS`). A swap or reduction record names a date for cash and no amount. An amount of zero is written as zero.
 
 Signal, top fifth, weights, costs, statistics, pass bar and predictions are unchanged. Where this file conflicts with the protocol or Amendments 1 to 8, this file applies.
+- **A company's own record while its shares are owed** (`EFFECTIVE_ON_EXECUTION`; added 2026-12-24, after a second outside review and before the code). Over one processing interval (after one execution, up to the next one or the mark, and the terminal valuation), shares from another company's claim arrive in a company, or are due from it, and a ledger record of that company itself converts a holding in the same interval, or takes effect in it and would convert one. This does not depend on the order of the names or of the records.
