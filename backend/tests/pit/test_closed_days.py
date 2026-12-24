@@ -8,7 +8,7 @@ from dataclasses import replace
 
 import pytest
 
-from experiments.pit import report, simulator
+from experiments.pit import cases, report, simulator
 from experiments.pit.aborts import PitAbort, Reason, Scope
 from experiments.pit.actions import Action, Kind
 from experiments.pit.inputs import Cessation, Config
@@ -337,3 +337,23 @@ def test_a_cancellation_needs_no_order():
     m = swapped(S[n], S[E1 - 3], split(S[n], "AAA"), who="AAA")
     m.cessations["AAA"][1] = Cessation("AAA", "cancelled", "c", effective=S[n])
     assert unordered(m) is None
+
+
+def shown(m):
+    walk = simulator.walk(simulator.Data(m), FREE)
+    (row,) = cases.rows(m, lambda s, day: s, [], walk.problems)
+    return row[0], row[1], row[2]
+
+
+@pytest.mark.parametrize("record_day, action_day", [(n, n + 1), (n, n), (n + 1, n)],
+                         ids=["record-closed", "both-closed", "action-closed"])
+def test_cases_dates_an_unordered_pair_by_the_action(record_day, action_day):
+    name, on, event = shown(closed(swapped(S[record_day], S[E1 - 3], split(S[action_day])), n))
+    assert (name, on) == ("ACQ", S[action_day].isoformat()) and f"split action {on}" in event, event
+
+
+def test_cases_dates_an_unconfirmed_factor_by_the_factor():
+    x = E1 - 10
+    m = swap_into(x, dark=(E1 - 8, 10_000), share=len(S) - 1)
+    name, on, event = shown(m)
+    assert (name, on) == ("ACQ", S[x + 1].isoformat()) and f"reduction record {on}" in event, event

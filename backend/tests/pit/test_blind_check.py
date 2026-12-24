@@ -449,3 +449,19 @@ def test_whatever_stops_while_a_file_is_read_is_about_that_file(error, where):
     (problem,) = e.value.problems
     assert problem.paths == ("terms/x.jsonl",) and bool(problem.where) == where
     assert not where or re.fullmatch(r"ValueError at backend/tests/pit/test_blind_check\.py:\d+", problem.where)
+
+
+def test_cases_names_every_missing_and_every_unlisted_file(tmp_path, repo):
+    root, universe = write_archive(tmp_path / "a"), universe_file(tmp_path, NAMES)
+    extra = [f"terms/extra{i}.jsonl" for i in range(7)]
+    for path in extra:
+        (root / path).write_text("")
+    runner.check(root, universe, tmp_path / "1.json", repo=repo, window=WINDOW)
+    assert f"| file: {', '.join(extra)} |" in (tmp_path / "1.CASES.md").read_text()
+    for path in extra:
+        (root / path).unlink()
+    gone = sorted(p.relative_to(root).as_posix() for p in (root / "bhavcopy").iterdir())[:7]
+    for path in gone:
+        (root / path).unlink()
+    runner.check(root, universe, tmp_path / "2.json", repo=repo, window=WINDOW)
+    assert f"| file: {', '.join(gone)} |" in (tmp_path / "2.CASES.md").read_text()
