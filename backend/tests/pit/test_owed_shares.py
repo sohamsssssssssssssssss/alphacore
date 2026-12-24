@@ -84,3 +84,11 @@ def test_terms_that_need_nothing_more(split_at, changes):
     assert not simulator.walk(simulator.Data(m), FREE).problems
     r = simulator.simulate(m, FREE)
     assert r.returns == pytest.approx([0] * len(r.returns), abs=1e-12)
+
+
+def test_phase_one_checks_an_own_reduction_booked_at_the_mark_that_resumes_later():
+    """Fuzz seed 123, shrunk: a split, then an undated own reduction just before the mark; trading resumes after it."""
+    price = lambda i: None if T <= i < T + 24 else 100 if i < T - 20 else 50
+    split = Action("AAA", Kind.SPLIT, S[T - 20], "c", old_shares=1, new_shares=2)
+    reduction = replace(cash_reduction(), effective=S[T - 1], share_date=S[T - 1], cash_date=S[T - 1])
+    refused(build(price, [split], [note(T), reduction]), Reason.MISSING_TERMS, "AAA")

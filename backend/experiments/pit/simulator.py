@@ -837,13 +837,15 @@ def walk(data, config, sensitivity=False):
         if sensitivity and not resumed:
             continue
         record = attempt(data.consideration, s, end, spent, bool(resumed))
-        if record is not None:
+        # what the book applies at the mark: a name that resumes only later has not yet resumed there
+        booked = record or attempt(data.consideration, s, mark, spent, bool(resumed))
+        if booked is not None:
             converted.add(s)
-            if record.kind == "swap" and record.acquirer != s:
-                owed.add(record.acquirer)
-            if problem := data.unordered(record, s) or data.after_record(record, s, mark):
+            if booked.kind == "swap" and booked.acquirer != s:
+                owed.add(booked.acquirer)
+            if problem := data.unordered(booked, s) or data.after_record(booked, s, mark):
                 problems.append(problem)
-            bought(record, s)
+            bought(booked, s)
         if record is not None and record.kind == "swap" and (record.acquirer != s
                                                              or data.closed_from(s, record.effective)):
             claimed(record)
