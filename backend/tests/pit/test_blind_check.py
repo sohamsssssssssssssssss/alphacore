@@ -12,7 +12,7 @@ from functools import partial
 import pytest
 
 from experiments.pit import cases, loader, runner, simulator
-from experiments.pit.aborts import PitAbort, Problem, Reason
+from experiments.pit.aborts import PitAbort, PitError, Problem, Reason
 from experiments.pit.inputs import Cessation, Config
 from tests.pit.archive_helpers import NAMES, WINDOW, closes, universe_file, write_archive
 from tests.pit.market_helpers import S
@@ -398,3 +398,54 @@ def test_a_program_error_shows_its_type_and_the_line_that_raised_it(tmp_path, re
     line = boom.__code__.co_firstlineno + 1
     assert f"| {kind} at backend/tests/pit/test_blind_check.py:{line} |" in text
     assert not LEAKS.search(text) and "N00" not in text, text
+
+
+def drop(root, path):
+    manifest = json.loads((root / "MANIFEST.json").read_text())
+    manifest["files"] = [e for e in manifest["files"] if e["path"] != path]
+    (root / "MANIFEST.json").write_text(json.dumps(manifest))
+
+
+def listed_file_of(tmp_path, repo, change):
+    root = write_archive(tmp_path / "a")
+    change(root)
+    runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
+    return (tmp_path / "c.CASES.md").read_text()
+
+
+def added(root, path, payload):
+    manifest = json.loads((root / "MANIFEST.json").read_text())
+    (root / path).write_bytes(payload)
+    manifest["files"].append({"path": path, "sha256": hashlib.sha256(payload).hexdigest()})
+    (root / "MANIFEST.json").write_text(json.dumps(manifest))
+
+
+@pytest.mark.parametrize("path,change", [
+    ("symbolchange.csv", lambda root: (root / "symbolchange.csv").unlink()),                    # listed, not there
+    ("symbolchange.csv", lambda root: (drop(root, "symbolchange.csv"), (root / "symbolchange.csv").unlink())),
+    ("MANIFEST.json", lambda root: (root / "MANIFEST.json").write_text("not json")),
+    ("bhavcopy/cmNOTADATEbhav.csv.zip", lambda root: added(root, "bhavcopy/cmNOTADATEbhav.csv.zip", b"x")),
+    ("bhavcopy/cm03JUN2013copy.csv.zip", lambda root: added(
+        root, "bhavcopy/cm03JUN2013copy.csv.zip", (root / "bhavcopy" / "cm03JUN2013bhav.csv.zip").read_bytes())),
+], ids=["listed-but-missing", "not-listed-and-missing", "manifest", "bad-name", "two-for-a-day"])
+def test_cases_names_the_file_a_structural_case_is_about(tmp_path, repo, path, change):
+    assert f"| file: {path} |" in listed_file_of(tmp_path, repo, change)
+
+
+@pytest.mark.parametrize("path,payload", [
+    ("terms/actions.jsonl", b"not json\n"),
+    ("terms/cessations.jsonl", b'{"kind": "gone", "security": "N00"}\n'),
+])
+def test_cases_names_a_terms_file_that_is_wrong_without_a_program_error(tmp_path, repo, path, payload):
+    assert f"| file: {path} |" in broken(tmp_path, repo, path, payload)
+
+
+@pytest.mark.parametrize("error,where", [
+    (PitError(Problem(Reason.MISSING_TERMS, SENTINEL)), False), (ValueError(SENTINEL), True)])
+def test_whatever_stops_while_a_file_is_read_is_about_that_file(error, where):
+    with pytest.raises(PitAbort) as e:
+        with loader.in_file("terms/x.jsonl"):
+            raise error
+    (problem,) = e.value.problems
+    assert problem.paths == ("terms/x.jsonl",) and bool(problem.where) == where
+    assert not where or re.fullmatch(r"ValueError at backend/tests/pit/test_blind_check\.py:\d+", problem.where)

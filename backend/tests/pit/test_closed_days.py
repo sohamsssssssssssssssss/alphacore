@@ -315,3 +315,25 @@ def test_a_wholly_negative_interval_states_the_stronger_evidence():
     worse = report.verdict({"ci_lower": -0.5, "ci_upper": -0.1})
     assert worse[0] == failed[0] and worse[1] == [*failed[1], report.WHOLLY_NEGATIVE]
     assert report.verdict({"ci_lower": -0.5, "ci_upper": 0.0}) == failed
+
+
+def dividend(day, who):
+    return Action(who, Kind.DIVIDEND, day, "c", amount=4)
+
+
+def test_a_closed_day_dividend_of_the_acquirer_on_the_effective_session_is_still_unordered():
+    assert unordered(closed(swapped(S[n], S[E1 - 3], dividend(S[n], "ACQ")), n)).symbol == "ACQ"
+
+
+def test_a_closed_day_dividend_of_the_replaced_company_matters_only_after_the_mark():
+    before = closed(swapped(S[n], S[E1 - 3], dividend(S[n], "AAA"), who="AAA"), n)
+    assert unordered(before) is None
+    after = after_mark(S[T + 4], S[T + 4])
+    after.actions["AAA"] = [dividend(S[T + 4], "AAA")]
+    assert unordered(closed(after, T + 4)).symbol == "AAA"
+
+
+def test_a_cancellation_needs_no_order():
+    m = swapped(S[n], S[E1 - 3], split(S[n], "AAA"), who="AAA")
+    m.cessations["AAA"][1] = Cessation("AAA", "cancelled", "c", effective=S[n])
+    assert unordered(m) is None
