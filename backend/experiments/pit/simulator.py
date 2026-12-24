@@ -384,6 +384,32 @@ class Data:
         return any(self.observed(s, d)
                    for d in self.m.sessions[bisect_right(self.m.sessions, valued):bisect_right(self.m.sessions, day)])
 
+    def session(self, day):
+        """The session on which something dated `day` takes effect."""
+        i = bisect_left(self.m.sessions, day)
+        return self.m.sessions[i] if i < len(self.m.sessions) else day
+
+    def claim_after(self, record, s):
+        """The date after which acquirer factors act on the claim: a company's own reduction is not one of them."""
+        return self.session(record.effective) if record.acquirer == s else record.effective
+
+    def unconfirmed(self, record, s, through, asof):
+        """
+        Amendment 8: the Problem if the acquirer has a factor on the claim, dated up to `through`, that trading
+        up to `asof` does not confirm; else None.
+        """
+        acquirer, after = record.acquirer, self.claim_after(record, s)
+        for d in sorted(undecided(self.m, acquirer)):
+            if after < self.session(d) <= through and not _keeps(self.m, acquirer, d, asof):
+                # dated at the effective date, inside the span the acquirer is in scope for
+                return Problem(Reason.EFFECTIVE_ON_EXECUTION, f"claim from {s}: trading does not confirm the factor "
+                               f"dated {d}, so the claim cannot be valued or counted", acquirer, record.effective)
+        return None
+
+    def delivered(self, record, s, shares, asof):
+        """New shares of a claim, in the share basis of its share date (A4 §8c)."""
+        return shares * self.share_basis(record.acquirer, self.claim_after(record, s), record.share_date, asof)
+
     def share_basis(self, s, after, through, asof=None):
         """Multiplier that share-basis events in (after, through] put on a share count (A4 §8c)."""
         out = 1.0
@@ -392,14 +418,31 @@ class Data:
                 out /= e.g
         return out
 
-    def swap_value(self, record, s):
-        """Value of the new shares per old share: ratio x acquirer close, in the close's share basis."""
+    def swap_value(self, record, s, asof):
+        """
+        Value of the new shares per old share: ratio x acquirer close, in the close's share basis, with the
+        factors judged as of `asof`, the open that books the claim.
+        """
         day, close = self.acquirer_close(record, s)
-        return record.ratio * self.share_basis(record.acquirer, record.effective, day) * close
+        if problem := self.unconfirmed(record, s, day, asof):
+            raise PitAbort([problem])
+        return record.ratio * self.share_basis(record.acquirer, self.claim_after(record, s), day, asof) * close
 
     def new_shares_at_mark(self, record, s):
         """Value per old share of a claim not booked by the mark: effective after it, or with no close at all."""
-        return self.swap_value(record, s) if self.closed_from(s, record.effective) else 0.0
+        return self.swap_value(record, s, self.m.sessions[-1]) if self.closed_from(s, record.effective) else 0.0
+
+    def valued_after_mark(self, record, s):
+        """
+        For new shares of s's own reduction not delivered by the mark: None if the booked value stands, else
+        the first close after the mark, or False if there is none.
+        """
+        mark = self.m.terminal
+        valued = self.acquirer_close(record, s)[0]
+        later = [d for d in self.m.sessions if d > valued and self.observed(s, d)]
+        if valued >= mark or any(d <= mark for d in later):
+            return None
+        return later[0] if later else False
 
     def undelivered_at_mark(self, claim):
         """
@@ -407,15 +450,17 @@ class Data:
         close after the valuing one by the mark, else they are worth its first close after the mark, or nothing.
         """
         record = claim["record"]
-        s, mark = record.acquirer, self.m.terminal
-        valued = self.acquirer_close(record, s)[0]
-        later = [d for d in self.m.sessions if d > valued and self.observed(s, d)]
-        if valued >= mark or any(d <= mark for d in later):
+        s, end = record.acquirer, self.m.sessions[-1]
+        later = self.valued_after_mark(record, s)
+        if later is None:
             return claim["value"]
-        if not later:
+        if later is False:
             return 0.0
-        shares = self.shares_after(s, claim["shares"], record.share_date, later[0])
-        return shares / self.share_basis(s, later[0], record.share_date) * self.m.rows[s][later[0]].close
+        if problem := self.unconfirmed(record, s, max(record.share_date, later), end):
+            raise PitAbort([problem])
+        shares = self.delivered(record, s, claim["shares"], end)
+        shares = self.shares_after(s, shares, record.share_date, later, end)
+        return shares / self.share_basis(s, later, record.share_date, end) * self.m.rows[s][later].close
 
 def _factors(events, day):
     out = 1.0
@@ -507,6 +552,13 @@ def walk(data, config, sensitivity=False):
                 end = max(end, next((d for d in later if data.observed(acquirer, d)), end))
         claims.append((record.acquirer, record.effective, end))
 
+    def confirmed(record, s, through, day):
+        if problem := data.unconfirmed(record, s, through, data.holder_asof(record.acquirer, day)):
+            problems.append(problem)
+
+    def delivery(record, s, day):  # the execution (or the mark) that hands the shares over counts them
+        confirmed(record, s, record.share_date, day)
+
     def not_credited(s, record):  # A4 §8c: acquirer events between the effective date and delivery
         uncredited.extend(
             {"security": record.acquirer, "swapped_from": s, "date": e.effective.isoformat()}
@@ -549,7 +601,9 @@ def walk(data, config, sensitivity=False):
                     if got and got[0] >= day:  # not known at this open: still carried (A4 §8a, A5 §3)
                         pending.add(s)
                         continue
-                    shares_due.append((record.share_date, record.acquirer))
+                    if got:
+                        confirmed(record, s, got[0], day)
+                    shares_due.append((record.share_date, record.acquirer, record, s))
                     not_credited(s, record)
                 held.remove(s)
                 pending.discard(s)
@@ -558,12 +612,13 @@ def walk(data, config, sensitivity=False):
                 else:
                     gone.add(s)
             arrived = False
-            for due, acquirer in shares_due:
+            for due, acquirer, record, source in shares_due:
                 if due <= day:  # held from delivery, even if it is sold at this very execution
+                    delivery(record, source, day)
                     held.add(acquirer)
                     arrived = True
                     intervals.setdefault(acquirer, []).append((plan[k - 1][1], day))
-            shares_due = [(due, acquirer) for due, acquirer in shares_due if due > day]
+            shares_due = [x for x in shares_due if x[0] > day]
             if not arrived:
                 break
         on_effective_date(day)  # shares delivered at this open are held into it too
@@ -596,10 +651,12 @@ def walk(data, config, sensitivity=False):
     mark, end = data.m.terminal, sessions[-1]
     conflicts(mark)
     todo, queued = sorted(held), set(held)
-    while todo or any(due <= mark for due, _ in shares_due):  # evidence that only the terminal mark consults
-        for due, acquirer in [*shares_due]:  # delivered by the mark: held there, with its own consideration
+    while todo or any(x[0] <= mark for x in shares_due):  # evidence that only the terminal mark consults
+        for item in [*shares_due]:  # delivered by the mark: held there, with its own consideration
+            due, acquirer, record, source = item
             if due <= mark:
-                shares_due.remove((due, acquirer))
+                shares_due.remove(item)
+                delivery(record, source, mark)
                 intervals.setdefault(acquirer, []).append((plan[-1][1], mark))
                 if acquirer not in queued:
                     todo.append(acquirer)
@@ -618,10 +675,16 @@ def walk(data, config, sensitivity=False):
         if record is not None and record.kind == "swap" and (record.acquirer != s
                                                              or data.closed_from(s, record.effective)):
             claimed(record)
-            attempt(data.acquirer_close, record, s)
+            got = attempt(data.acquirer_close, record, s)
+            if got:
+                confirmed(record, s, got[0], mark)
             not_credited(s, record)
-            if record.acquirer != s:
-                shares_due.append((record.share_date, record.acquirer))
+            shares_due.append((record.share_date, record.acquirer, record, s))
+    for _, acquirer, record, source in shares_due:  # own new shares still undelivered: perhaps a later close
+        if acquirer == source and data.closed_from(source, record.effective):
+            later = data.valued_after_mark(record, source)
+            if later:
+                confirmed(record, source, max(record.share_date, later), mark)
     return Walk(intervals, list(cases.values()), list(dict.fromkeys(problems)), uncredited, claims)
 
 
@@ -694,11 +757,8 @@ class _Book:
                 if record.cash_per_share:
                     self._claim(day, record.cash_date, shares * record.cash_per_share, None, 0.0)
                 if record.kind == "swap":
-                    # its own new shares: a factor a later trade puts on this reduction is not booked twice
-                    known = day if record.acquirer == s else record.share_date
-                    delivered = shares * record.ratio * data.share_basis(record.acquirer, record.effective,
-                                                                         record.share_date, known)
-                    self._claim(day, record.share_date, shares * data.swap_value(record, s), record, delivered)
+                    value = shares * data.swap_value(record, s, data.holder_asof(record.acquirer, day))
+                    self._claim(day, record.share_date, value, record, shares * record.ratio, s)
                     arrived |= record.share_date <= day
             if not arrived:
                 break
@@ -711,8 +771,8 @@ class _Book:
         if problems:
             raise PitAbort(problems)
 
-    def _claim(self, day, due, value, record, shares):
-        claim = {"due": due, "value": value, "record": record, "shares": shares}
+    def _claim(self, day, due, value, record, shares, source=None):
+        claim = {"due": due, "value": value, "record": record, "shares": shares, "from": source}
         self.claims.append(claim)
         if due <= day:
             self._settle(claim, day)
@@ -723,7 +783,12 @@ class _Book:
         if record is None:
             self.cash += claim["value"]
             return
-        shares = self.data.shares_after(record.acquirer, claim["shares"], record.share_date, day)
+        data, source = self.data, claim["from"]
+        asof = data.holder_asof(record.acquirer, day)
+        if problem := data.unconfirmed(record, source, record.share_date, asof):
+            raise PitAbort([problem])
+        shares = data.delivered(record, source, claim["shares"], asof)
+        shares = data.shares_after(record.acquirer, shares, record.share_date, day)
         self.holdings[record.acquirer] = self.holdings.get(record.acquirer, 0.0) + shares
 
     def trade(self, rank, day, basket, cm, config, last_close_exit):
@@ -808,7 +873,8 @@ class _Book:
                 if record.kind != "cancelled":  # it counts even if the proceeds arrive later (A4 §10)
                     value = record.cash_per_share
                     if record.kind == "swap":
-                        value += (data.new_shares_at_mark if record.acquirer == s else data.swap_value)(record, s)
+                        value += (data.new_shares_at_mark(record, s) if record.acquirer == s
+                                  else data.swap_value(record, s, end))
                     total += data.shares_after(s, shares, day, record.effective) * value  # A2: shares held then
                 continue
             later = next((d for d in data.m.sessions[data.index[day] + 1:] if data.observed(s, d)), None)
