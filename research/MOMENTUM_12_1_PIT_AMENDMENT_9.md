@@ -11,7 +11,7 @@ Phase 1 writes two files.
 - **Sealed record.** The full record. Phase 2 uses it. Nobody reads it before the run. Its sha256 is published.
 - **CASES.** For people. One row per case: symbol, date, event, reason, and the document that is missing. It has no arm, nothing on whether a name was held or eligible, no count per arm, no overlap and no number of portfolios affected. It lists every problem that aborts, alphabetically by symbol. It says that a listed name is in scope and nothing more.
 
-The reason and the missing document are one fixed sentence each per abort reason, never the raw detail of the problem. The date is a date from the input files (a record's effective or suspension date, an action's ex-date, or the first session of a spell without trading), not the execution at which the code met the case.
+The reason and the missing document are one fixed sentence each per abort reason, never the raw detail of the problem. The date comes from the data (a record's effective or suspension date, an action's ex-date, the first session of a spell without trading, the day of a price that does not agree, or a rank date), not the execution at which the code met the case.
 
 The console prints only pass or fail, the number of cases, the two paths and the sha256. A phase 1 run that stops on an unexpected error prints no more than that. The error goes into the sealed record.
 
@@ -44,11 +44,13 @@ No other parameters, seed, market or window is tried in response. Every complete
 
 ## 6. One run
 
-If the process dies before any result file exists, it may be repeated on the identical commit, inputs and config, after the interruption is logged in `ATTEMPTS.md` and merged; the owner then removes the `RESERVED` file. If a result file (`result.json`, `RESULT.md` or `ABORT.md`) exists, complete or not, there is no second run.
+If the process dies before any result file exists, it may be repeated on the identical commit, inputs and config, after the interruption is logged in `ATTEMPTS.md` and merged; the owner then removes the `RESERVED` file. If a result file (`result.json`, `RESULT.md` or `ABORT.md`) exists, complete or not, there is no second run, except that after an `ABORT.md` alone, with no `result.json` or `RESULT.md`, another attempt may follow the dated amendment that §5 requires.
 
 ## 7. Dates on closed days
 
 A record or action may be dated on a day that is not a session. It takes effect on the first session after it (Amendment 3 §7, and Amendment 8's reading). Wherever such a date is compared with an execution, a holding, a name-month or the start of a data window, that session is used. The order of two dated documents still follows their dates, except in one case: a capital reduction with cash and another action of the same company that take effect on the same session count as being on the same date.
+
+A claim is not ordered against a corporate action that takes effect on the same session as its effective date or share date where either of the two is dated on a closed day: the acquirer's actions for a swap, and the company's own for a record that takes effect after the terminal mark. The run aborts (`SAME_DAY_ORDER`). Phase 1 lists it.
 
 ## 8. A name bought on the effective date of its capital reduction with cash
 
