@@ -99,3 +99,17 @@ def test_two_processes_at_once_give_one_run(checked, tmp_path):
     assert (outs[winner] / "result.json").exists()
     assert list(outs[1 - winner].iterdir()) == []
     assert "registry17-" in ended[1 - winner][0][0]
+
+
+def test_an_edited_sealed_record_is_not_a_second_run(checked, tmp_path):
+    root, universe, record, repo, _ = checked
+    complete(checked, tmp_path, tmp_path / "a")
+    record.write_bytes(record.read_bytes() + b"\n")
+    (repo / "research" / "momentum" / "pit" / "RUN_DECLARATION.md").write_text(
+        f"- sealed_sha256: {hashlib.sha256(record.read_bytes()).hexdigest()}\n")
+    git(repo, "add", "research")
+    git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "declare again")
+    git(repo, "push", "-q", "origin", "HEAD:main")
+    with pytest.raises(runner.Refused, match="not one that phase 1 logged"):
+        run(checked, tmp_path / "b")
+    assert not (tmp_path / "b").exists()

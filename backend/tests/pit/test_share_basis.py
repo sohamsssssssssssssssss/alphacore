@@ -144,3 +144,11 @@ def test_a_confirmation_needs_a_source_and_the_date_is_a_date(tmp_path, repo, re
 
 def test_the_ledger_reader_takes_both_fields(tmp_path, repo):
     assert rows(tmp_path, repo, terms_dated="2013-09-20", basis_confirmed="order p.1")["status"] == "pass"
+
+
+@pytest.mark.parametrize("kind", ["swap", "reduction"])
+def test_a_cash_date_needs_an_amount(tmp_path, repo, kind):
+    record = event(kind, "2013-10-10", ratio=1, share_date="2013-11-01", cash_date="2013-11-01",
+                   **({"acquirer": "N06"} if kind == "swap" else {}))
+    got = phase_one(tmp_path, repo, series=stopped("N05", date(2013, 9, 16)), terms={"cessations": [NOTE, record]})
+    assert got["status"] == "fail" and any("without its amount" in p["detail"] for p in got["problems"]), got["problems"]

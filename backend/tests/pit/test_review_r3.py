@@ -51,6 +51,7 @@ def test_terminal_consideration_uses_the_shares_held_on_its_effective_date(kind)
     same function does apply it.)"""
     terms = dict(cash=dict(cash_per_share=50.0, cash_date=S[MARK + 30]),
                  swap=dict(ratio=0.5, acquirer="ZZZ", share_date=S[MARK + 30]))[kind]
+    terms["basis_confirmed"] = "terms per share after the bonus"  # A9 §9
     m = build({"AAA": MARK - 4},
               {"AAA": [Cessation("AAA", kind, "src", effective=S[MARK + 10], **terms)]},
               {"AAA": [Action("AAA", Kind.BONUS, S[MARK + 3], "src", a=1, b=1)]}, outside=("ZZZ",))
