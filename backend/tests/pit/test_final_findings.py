@@ -276,7 +276,7 @@ def test_shares_delivered_at_that_open_are_held_into_it():
     m = replace(m, members={d: v - {"Z"} for d, v in m.members.items()})  # held only through the swap
     config = Config(min_eligible=4, top_divisor=1)
     # listed twice: the claim's share count uses that factor too (A8), and Z is held into it
-    assert walked(m, config) == [("Z", S_[x - 3]), ("Z", S_[x])]
+    assert walked(m, config) == [("Z", S_[x]), ("Z", S_[x])]  # the count's factor, and held into: both dated by the factor
     assert aborted(walk_to(m, config, S_[x])) == (S_[x], [(EOE, "Z")])
 
 

@@ -66,11 +66,11 @@ class Archive:
             raise _abort(Reason.SCHEMA, f"manifest: {exc}", "MANIFEST.json") from exc
         on_disk = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()} - {"MANIFEST.json"}
         if on_disk - self.entries.keys():
-            extra = sorted(on_disk - self.entries.keys())[:5]
-            raise _abort(Reason.CHECKSUM, f"files not in the manifest: {extra}", *extra)
+            extra = sorted(on_disk - self.entries.keys())
+            raise _abort(Reason.CHECKSUM, f"files not in the manifest: {extra[:5]}", *extra)
         if self.entries.keys() - on_disk:
-            gone = sorted(self.entries.keys() - on_disk)[:5]
-            raise _abort(Reason.MISSING_FILE, f"listed files missing: {gone}", *gone)
+            gone = sorted(self.entries.keys() - on_disk)
+            raise _abort(Reason.MISSING_FILE, f"listed files missing: {gone[:5]}", *gone)
         self.hashes = {"MANIFEST.json": hashlib.sha256(manifest).hexdigest()}
         for path in sorted(self.entries):  # parsed or not, circulars included
             self._verified(path)

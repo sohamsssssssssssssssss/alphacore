@@ -420,7 +420,7 @@ class Data:
                 if (closed and not (d in self.index and day in self.index)) or (
                         ordinary and counts and not (scheme and who == s)):  # its own row is the record's (A5 §1)
                     return Problem(Reason.SAME_DAY_ORDER, f"claim from {s}: the action dated {d} and the record's "
-                                   f"date {day} take effect on one session", who, day)
+                                   f"date {day} take effect on one session", who, d)  # CASES shows the action's date
         return None
 
     def _dated(self, s):
@@ -446,9 +446,9 @@ class Data:
         acquirer, after = record.acquirer, self.claim_after(record, s)
         for d in sorted(undecided(self.m, acquirer)):
             if after < self.session(d) and d <= through and not _keeps(self.m, acquirer, d, asof):
-                # dated at the effective date, inside the span the acquirer is in scope for
+                # dated by the factor: it is what CASES shows, and it falls inside the span the acquirer is in scope for
                 return Problem(Reason.EFFECTIVE_ON_EXECUTION, f"claim from {s}: trading does not confirm the factor "
-                               f"dated {d}, so the claim cannot be valued or counted", acquirer, record.effective)
+                               f"dated {d}, so the claim cannot be valued or counted", acquirer, d)
         return None
 
     def delivered(self, record, s, shares, asof):
