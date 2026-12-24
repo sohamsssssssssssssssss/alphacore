@@ -422,7 +422,7 @@ def added(root, path, payload):
 
 @pytest.mark.parametrize("path,change", [
     ("symbolchange.csv", lambda root: (root / "symbolchange.csv").unlink()),                    # listed, not there
-    ("symbolchange.csv", lambda root: (drop(root, "symbolchange.csv"), (root / "symbolchange.csv").unlink())),
+    ("terms/actions.jsonl", lambda root: (drop(root, "terms/actions.jsonl"), (root / "terms/actions.jsonl").unlink())),
     ("MANIFEST.json", lambda root: (root / "MANIFEST.json").write_text("not json")),
     ("bhavcopy/cmNOTADATEbhav.csv.zip", lambda root: added(root, "bhavcopy/cmNOTADATEbhav.csv.zip", b"x")),
     ("bhavcopy/cm03JUN2013copy.csv.zip", lambda root: added(
