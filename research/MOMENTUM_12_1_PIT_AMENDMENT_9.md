@@ -79,8 +79,17 @@ An event that changes a share count (the list in §7; a dividend does not count)
 - The date of the document is the record's `terms_dated`. If it is missing, every such event before the effective date in the data window counts. The record's `announced` field is not used for this: it does not say which document states the terms.
 - An event that takes effect on the document's own date counts.
 - The confirmation is the record's `basis_confirmed`, which names its source. An empty value is no confirmation.
-- A capital reduction, with new shares or cash, is such a record.
+- A capital reduction booked as a claim (with cash, on a name that does not keep trading) is such a record. A reduction without cash, or with cash on a name that keeps trading, is a corporate action: its ratio is a proportion of the shares held, which an earlier split or bonus does not change.
 - An acquirer's scheme row always counts. A scheme row of the company whose shares are replaced is the record's own row, and does not count, when it is within 60 days of the record and the company did not keep trading after it (Amendment 5 §1); otherwise it counts.
 - A cancellation states no terms and needs no confirmation.
+
+## 10. Claims the documents do not settle
+
+Added 2026-12-24 (IST), after four fresh reviews of the code for §9 and before the code below, in the same state of the data as above. Each case aborts for a name in scope, and phase 1 lists it.
+
+- **Shares received after a company's own cash reduction** (`EFFECTIVE_ON_EXECUTION`). The reduction is about to convert a holding, and some of it was bought or delivered on or after the session on which the reduction takes effect.
+- **A company's own cash reduction at the terminal mark** (`EFFECTIVE_ON_EXECUTION`). The name is held there, and either it kept trading by all sessions but not by the mark, or the reduction takes effect on the mark session, the name trades there and does not keep trading.
+- **A claim inside a delayed open** (`SAME_DAY_ORDER`). A demerger or distribution of the acquirer or the replaced company is priced at a later open than its ex-date, and the record's effective date, or for the acquirer the share date, falls from the ex-date session up to but not on that open.
+- **An event of the replaced company after its record** (`CONFLICTING_EVIDENCE`). An action of the replaced company that changes a holding, a dividend included, takes effect after the record's effective session and by the execution that books the claim. This does not apply to a company's own reduction.
 
 Signal, top fifth, weights, costs, statistics, pass bar and predictions are unchanged. Where this file conflicts with the protocol or Amendments 1 to 8, this file applies.
