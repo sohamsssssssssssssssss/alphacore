@@ -94,7 +94,7 @@ Added 2026-12-24 (IST), after four fresh reviews of the code for §9 and before 
 - **A claim inside a delayed open** (`SAME_DAY_ORDER`). A demerger or distribution of the acquirer or the replaced company is priced at a later open than its ex-date, and the record's effective date, or for the acquirer the share date, falls from the ex-date session up to but not on that open. A company's own cash reduction is not one of these for its own claim.
 - **An event of the replaced company after its record** (`CONFLICTING_EVIDENCE`). An action of the replaced company that changes a holding, a dividend included, takes effect after the record's effective session and by the execution that books the claim. This does not apply to a company's own reduction.
 - **Terms dated after the effective date** (`MISSING_TERMS`). An event that changes a share count takes effect after the record's effective session and on or before the document's date, and nothing confirms the basis (§9).
-- **Two records, two bases** (`CONFLICTING_EVIDENCE`). Records of one consideration that differ in `terms_dated` or `basis_confirmed` are two different considerations, whatever order they are in.
+- **Two records with the same terms** (not an abort of its own). Their documents' dates and confirmations are not terms. A sourced confirmation on any of them settles the basis. Without one, the run aborts (`MISSING_TERMS`, §9) if any of them fails §9, whatever their order.
 - **A cash date without an amount** (`MISSING_TERMS`). A swap or reduction record names a date for cash and no amount. An amount of zero is written as zero.
 
 Signal, top fifth, weights, costs, statistics, pass bar and predictions are unchanged. Where this file conflicts with the protocol or Amendments 1 to 8, this file applies.
