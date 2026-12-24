@@ -172,7 +172,7 @@ class Data:
         trade since then confirmed. The name was dark at `previous`, so these shares have not been traded since.
         """
         before, now = self.holder_asof(s, previous), self.holder_asof(s, day)
-        if not any(a.if_trading and a.ex_date < previous and _keeps(self.m, s, a.ex_date, now)  # bought on it: already ex
+        if not any(a.if_trading and self.session(a.ex_date) < previous and _keeps(self.m, s, a.ex_date, now)  # bought on it: already ex
                    and not _keeps(self.m, s, a.ex_date, before) for a in self.m.actions.get(s, [])):
             return 1.0
         return (holding_after(1.0, self.events_at(s, now), date.min, previous)
@@ -297,13 +297,13 @@ class Data:
         `previous` and s trade again by `day`? Then A4 §9 applies from the effective date (A5, last case).
         """
         for c in self.m.cessations.get(s, []):
-            if not (c.kind == "reduction" and c.cash_per_share and c.effective and previous <= c.effective < day
+            if not (c.kind == "reduction" and c.cash_per_share and c.effective and previous <= self.session(c.effective) < day
                     and not trading_cash_reduction(self.m, s, c, day)):
                 continue
             record = replace(c, kind="swap", acquirer=s)
             if not self.traded_since(record, s, day):
                 continue
-            if c.effective == previous:
+            if self.session(c.effective) == previous:
                 raise stop(Reason.CONFLICTING_EVIDENCE, "capital reduction effective on an execution day: "
                            "entitlement at that open is not stated", s, previous)
             valued = self.acquirer_close(record, s)[0]
@@ -343,7 +343,8 @@ class Data:
         if own:
             if (s, record.effective) in spent:
                 return None
-            if any(a.ex_date == record.effective and a.kind is not ac.Kind.REDUCTION for a in self.m.actions.get(s, [])):
+            if any(a.ex_date and self.session(a.ex_date) == self.session(record.effective) and a.kind is not ac.Kind.REDUCTION
+                   for a in self.m.actions.get(s, [])):
                 raise stop(Reason.CONFLICTING_EVIDENCE, "another action on the effective date of a capital reduction "
                            "with cash: entitlement is not stated", s, day)
             others = [a.ex_date for a in self.m.actions.get(s, []) if a.kind is ac.Kind.REDUCTION and a.ex_date
@@ -389,6 +390,17 @@ class Data:
         i = bisect_left(self.m.sessions, day)
         return self.m.sessions[i] if i < len(self.m.sessions) else day
 
+    def bought_on_date(self, record, s, executions):
+        """
+        Amendment 9 §8: the Problem if s's own reduction, about to convert a holding, took effect at an execution:
+        a holding bought at that open was bought ex, and one held into it has already aborted.
+        """
+        day = self.session(record.effective)
+        if record.acquirer != s or day not in executions:
+            return None
+        return Problem(Reason.EFFECTIVE_ON_EXECUTION, "bought or held at an execution on the effective date of its "
+                       "capital reduction with cash, then converted", s, day)
+
     def claim_after(self, record, s):
         """The date after which acquirer factors act on the claim: a company's own reduction is not one of them."""
         return self.session(record.effective) if record.acquirer == s else record.effective
@@ -400,7 +412,7 @@ class Data:
         """
         acquirer, after = record.acquirer, self.claim_after(record, s)
         for d in sorted(undecided(self.m, acquirer)):
-            if after < self.session(d) <= through and not _keeps(self.m, acquirer, d, asof):
+            if after < self.session(d) and d <= through and not _keeps(self.m, acquirer, d, asof):
                 # dated at the effective date, inside the span the acquirer is in scope for
                 return Problem(Reason.EFFECTIVE_ON_EXECUTION, f"claim from {s}: trading does not confirm the factor "
                                f"dated {d}, so the claim cannot be valued or counted", acquirer, record.effective)
@@ -559,10 +571,17 @@ def walk(data, config, sensitivity=False):
     def delivery(record, s, day):  # the execution (or the mark) that hands the shares over counts them
         confirmed(record, s, record.share_date, day)
 
+    executions = {day for _, day in plan}
+
+    def bought(record, s):
+        problem = data.bought_on_date(record, s, executions)
+        if problem and not any((p.reason, p.symbol, p.on) == (problem.reason, s, problem.on) for p in problems):
+            problems.append(problem)
+
     def not_credited(s, record):  # A4 §8c: acquirer events between the effective date and delivery
         uncredited.extend(
             {"security": record.acquirer, "swapped_from": s, "date": e.effective.isoformat()}
-            for e in data.events_at(record.acquirer, record.share_date)
+            for e in data.events.get(record.acquirer, [])
             if record.effective < e.effective <= record.share_date and not math.isclose(e.f, e.g))
 
     def conflicts(day):
@@ -605,6 +624,7 @@ def walk(data, config, sensitivity=False):
                         confirmed(record, s, got[0], day)
                     shares_due.append((record.share_date, record.acquirer, record, s))
                     not_credited(s, record)
+                    bought(record, s)
                 held.remove(s)
                 pending.discard(s)
                 if record.acquirer == s:
@@ -646,7 +666,7 @@ def walk(data, config, sensitivity=False):
             if (k + 1 < len(plan) and not data.tradeable(s, following) and in_effect(s, following)
                     and not replaced(s, following)):
                 continue  # a second carried execution follows, and the source is in effect there (A4 §4)
-            if not any(day < d < following and not seen(s, d, following) for d in starts(s)):  # A5 §2
+            if not any(day < data.session(d) < following and not seen(s, d, following) for d in starts(s)):  # A5 §2
                 problems.append(Problem(Reason.CARRY_UNDOCUMENTED, "held name-month with no valid observation", s, day))
     mark, end = data.m.terminal, sessions[-1]
     conflicts(mark)
@@ -679,6 +699,7 @@ def walk(data, config, sensitivity=False):
             if got:
                 confirmed(record, s, got[0], mark)
             not_credited(s, record)
+            bought(record, s)
             shares_due.append((record.share_date, record.acquirer, record, s))
     for _, acquirer, record, source in shares_due:  # own new shares still undelivered: perhaps a later close
         if acquirer == source and data.closed_from(source, record.effective):
@@ -720,12 +741,14 @@ class _Book:
         self.data, self.cash, self.holdings, self.claims, self.day = data, float(cash), {}, [], None
         self.gone = {}  # security -> record that replaced its shares
         self.spent = set()  # (security, effective) of capital reductions with cash already applied
+        self.executions = set()
 
     def advance(self, day, consider, mark=False):
         """Corporate actions, claims falling due and documented consideration, all before day's open."""
         data, previous = self.data, self.day
         if not mark:
             self._abort_on_effective_date(day)
+            self.executions.add(day)
         if previous is not None:
             self.holdings = {s: data.shares_after(s, q, previous, day, data.holder_asof(s, day))
                              * data.confirmed_late(s, previous, day) for s, q in self.holdings.items()}
@@ -744,6 +767,8 @@ class _Book:
                     continue  # the close that values it comes after this open: still carried (A4 §8a)
                 if mark and record.acquirer == s and not data.closed_from(s, record.effective):
                     continue  # nothing values the new shares: the mark counts the cash only (answer 8)
+                if problem := data.bought_on_date(record, s, self.executions):
+                    raise PitAbort([problem])
                 shares = self.holdings.pop(s)
                 if record.acquirer == s:  # the claim is on the effective-date holding; later events hit the new shares
                     # the holding before the effective date: a factor later trades put on that date is not used

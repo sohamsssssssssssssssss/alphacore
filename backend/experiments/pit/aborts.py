@@ -1,6 +1,7 @@
 """Typed abort reasons and the scope gate (PIT Amendment 2, 'Scope of per-security aborts')."""
 from __future__ import annotations
 
+from bisect import bisect_left
 from dataclasses import dataclass
 from datetime import date
 from enum import Enum
@@ -86,8 +87,8 @@ class Scope:
     is reduced to its latest symbol, so a problem under an old or a later name still matches.
     """
 
-    def __init__(self, symbol_changes):
-        self.changes, self.intervals = list(symbol_changes), {}
+    def __init__(self, symbol_changes, sessions=()):
+        self.changes, self.intervals, self.sessions = list(symbol_changes), {}, sessions
 
     def _key(self, symbol, on):
         from .identity import FORMATION_START, canonical, untagged  # identity imports this module
@@ -101,7 +102,12 @@ class Scope:
 
     def __call__(self, symbol, on=None):
         spans = self.intervals.get(self._key(symbol, on), [])
-        return bool(spans) if on is None else any(start <= on <= end for start, end in spans)
+        if on is None:
+            return bool(spans)
+        # a date on a closed day takes effect on the next session (A9 §7)
+        i = bisect_left(self.sessions, on)
+        takes = self.sessions[i] if i < len(self.sessions) else on
+        return any(start <= takes and on <= end for start, end in spans)
 
 
 def gate(problems, scope):

@@ -104,7 +104,7 @@ class Prepared:
         return Problem(problem.reason, problem.detail, self.loaded.symbol(problem.symbol, problem.on), problem.on)
 
     def _scope(self, held):
-        d, scope = self.loaded, Scope(self.loaded.changes)
+        d, scope = self.loaded, Scope(self.loaded.changes, self.loaded.sessions)
         index = {day: i for i, day in enumerate(d.sessions)}
         for arm in ARMS:
             for rank, names in d.listed[arm].items():
