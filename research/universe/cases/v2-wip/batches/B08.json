@@ -1,0 +1,459 @@
+[
+ {
+  "id": "L2-MANPASAND",
+  "list": 2,
+  "symbol": "MANPASAND",
+  "list_symbols": [
+   "MANPASAND"
+  ],
+  "company": "Manpasand Beverages Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/content/circulars/CML61734.pdf",
+   "https://nsearchives.nseindia.in/corporate/IVRCLINFRA_31082020212345_notice.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MANPASAND&from_date=01-01-2012&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-MAXINDIA",
+  "list": 2,
+  "symbol": "MAXINDIA",
+  "list_symbols": [
+   "MAXINDIA"
+  ],
+  "company": "Max India Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/MAXHEALTH_21082020135313_PressReleaseAugust212020.pdf",
+   "https://nsearchives.nseindia.in/corporate/MAXINDIA_01062020145346_DISMAXRECDATEINTIMATION01062020.pdf",
+   "https://nsearchives.nseindia.in/corporate/rajinder_24122018141709_sedisclosure24122018_060.PDF",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MAXINDIA&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-MERCATOR",
+  "list": 2,
+  "symbol": "MERCATOR",
+  "list_symbols": [
+   "MERCATOR"
+  ],
+  "company": "Mercator Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+   "https://nsearchives.nseindia.in/corporate/MERCATOR_08032023192143_IntimationofliquidationorderMercator0832023signed.pdf",
+   "https://www.bseindia.com/xml-data/corpfiling/AttachHis/cee3a188-ed7c-4973-bdb1-0c7c9dce4929.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MERCATOR&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-MINDTREE",
+  "list": 2,
+  "symbol": "MINDTREE",
+  "list_symbols": [
+   "MINDTREE"
+  ],
+  "company": "MindTree Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/corporate/LTI_25112022173148_Intimationofallotmentofshares.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML54688.pdf",
+   "https://nsearchives.nseindia.in/corporate/MINDTREE_14112022163157_StockExchangeIntimationNovember142022.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MINDTREE&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-MONNETISPA",
+  "list": 2,
+  "symbol": "MONNETISPA",
+  "list_symbols": [
+   "MONNETISPA"
+  ],
+  "company": "Monnet Ispat and Energy Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "retained_percent_of_capital_value",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Disclosure_Reg30_26072018180015_071.zip",
+   "https://nsearchives.nseindia.in/corporate/MONNETISPA.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSWISPL&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MONNETISPA&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-MONSANTO",
+  "list": 2,
+  "symbol": "MONSANTO",
+  "list_symbols": [
+   "MONSANTO"
+  ],
+  "company": "Monsanto India Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/MONSANTO_16092019144455_SEintimationeffectivedate_146.pdf",
+   "https://nsearchives.nseindia.in/corporate/listcontract3_24092019192406_Monsanto_RD_276.pdf",
+   "https://www.bseindia.com/bseplus/AnnualReport/506285/5062850320.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MONSANTO&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-NITINFIRE",
+  "list": 2,
+  "symbol": "NITINFIRE",
+  "list_symbols": [
+   "NITINFIRE"
+  ],
+  "company": "Nitin Fire Protection Industries Limited",
+  "on_lists": [
+   "Aug2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+   "https://nsearchives.nseindia.in/corporate/NITINFIRE_09022022143134_UpdateonCIRP9Feb2022liqdngoingconcn.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=NITINFIRE&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-ONELIFECAP",
+  "list": 2,
+  "symbol": "ONELIFECAP",
+  "list_symbols": [
+   "ONELIFECAP"
+  ],
+  "company": "Onelife Capital Advisors Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "listed_on_retrieval_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+  ]
+ },
+ {
+  "id": "L2-OPTOCIRCUI",
+  "list": 2,
+  "symbol": "OPTOCIRCUI",
+  "list_symbols": [
+   "OPTOCIRCUI"
+  ],
+  "company": "Opto Circuits (India) Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+   "https://nsearchives.nseindia.in/content/circulars/CML49887.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML50260.pdf"
+  ]
+ },
+ {
+  "id": "L2-ORBITCORP",
+  "list": 2,
+  "symbol": "ORBITCORP",
+  "list_symbols": [
+   "ORBITCORP"
+  ],
+  "company": "Orbit Corporation Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML36826.pdf",
+   "https://nsearchives.nseindia.in/corporate/14th_Final_Public_Notice_27072018_English_26072018183517.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ORBITCORP&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ORBITCORP&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ }
+]

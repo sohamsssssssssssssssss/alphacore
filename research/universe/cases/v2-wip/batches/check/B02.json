@@ -1,0 +1,527 @@
+[
+ {
+  "id": "L2-ABIRLANUVO",
+  "list": 2,
+  "symbol": "ABIRLANUVO",
+  "list_symbols": [
+   "ABIRLANUVO"
+  ],
+  "company": "Aditya Birla Nuvo Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/circulars/CML35351.pdf",
+   "https://nsearchives.nseindia.com/corporate/ABIRLANUVO_11082016174045.zip",
+   "https://nsearchives.nseindia.com/corporate/ABIRLANUVO_record_20062017195925.zip",
+   "https://nsearchives.nseindia.com/corporate/BSENSEAllotment_11072017150242_645.zip",
+   "https://nsearchives.nseindia.com/corporate/SEs_Scheme_SubDivision_Grasim_06102016192538_265.zip",
+   "https://nsearchives.nseindia.com/corporate/Update_on_Scheme_Of_Arrangement_01062017185416_906.zip",
+   "https://nsearchives.nseindia.in/content/circulars/CML35351.pdf",
+   "https://nsearchives.nseindia.in/corporate/ABIRLANUVO_record_20062017195925.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ABIRLANUVO&from_date=01-01-2013&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+   "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true"
+  ]
+ },
+ {
+  "id": "L2-ADVANTA",
+  "list": 2,
+  "symbol": "ADVANTA",
+  "list_symbols": [
+   "ADVANTA"
+  ],
+  "company": "Advanta Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/circulars/CML33129.pdf",
+   "https://nsearchives.nseindia.com/corporate/Advanta.zip",
+   "https://nsearchives.nseindia.com/corporate/Intimation23062016_23062016161056_722.zip",
+   "https://nsearchives.nseindia.com/corporate/Outcome-of-Committee-Meeting-for-allotment-of-shares_08082016174849_829.zip",
+   "https://nsearchives.nseindia.com/corporate/Outcome23112015_23112015093850_275.zip",
+   "https://nsearchives.nseindia.com/corporate/UPL_MR_23112015100201.zip",
+   "https://nsearchives.nseindia.com/corporate/Updateonamlgamation21Jul16_21072016123537_156.zip",
+   "https://nsearchives.nseindia.in/content/circulars/CML33129.pdf",
+   "https://nsearchives.nseindia.in/corporate/Advanta.zip",
+   "https://nsearchives.nseindia.in/corporate/Outcome-of-Committee-Meeting-for-allotment-of-shares_08082016174849_829.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ADVANTA&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-ALBK",
+  "list": 2,
+  "symbol": "ALBK",
+  "list_symbols": [
+   "ALBK"
+  ],
+  "company": "Allahabad Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/circulars/CML44133.pdf",
+   "https://nsearchives.nseindia.com/corporate/ALBK_05032020215752_Approval_Share_Exchange_Ratio.pdf",
+   "https://nsearchives.nseindia.com/corporate/ALBK_06032020161106_ALBK.pdf",
+   "https://nsearchives.nseindia.com/corporate/ALBK_16092019180309_BOD_MEET_OUTCOME_257.pdf",
+   "https://nsearchives.nseindia.com/corporate/ALBK_17032020180722_Update_Fair_Equity_Exchange_Ratio.pdf",
+   "https://nsearchives.nseindia.com/corporate/ALBK_31082019140219_AMALAGAMATION_DOC_058.pdf",
+   "https://nsearchives.nseindia.com/corporate/INDIANB_01042020163337_AllotmentofSec01042020SE.pdf",
+   "https://nsearchives.nseindia.com/corporate/INDIANB_05032020185759_IBABSCHEMETOSE05032020.pdf",
+   "https://nsearchives.nseindia.com/corporate/INDIANB_05032020215844_SwapRatioGRCRecordDateSE05032020.pdf",
+   "https://nsearchives.nseindia.com/corporate/INDIANB_17032020165011_FinalSwapRatioSE17032020.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML44133.pdf",
+   "https://nsearchives.nseindia.in/corporate/ALBK_05032020215752_Approval_Share_Exchange_Ratio.pdf",
+   "https://nsearchives.nseindia.in/corporate/ALBK_06032020161106_ALBK.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ALBK&from_date=01-01-2013&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ALBK&from_date=30-08-2019&to_date=05-09-2019",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INDIANB&from_date=23-03-2020&to_date=31-05-2020"
+  ]
+ },
+ {
+  "id": "L2-ALOKTEXT",
+  "list": 2,
+  "symbol": "ALOKTEXT",
+  "list_symbols": [
+   "ALOKTEXT"
+  ],
+  "company": "Alok Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "new_face_value",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+   "https://nsearchives.nseindia.com/corporate/ALOKTEXT_18042019180556_AlokNSEletter18042019_277.pdf",
+   "https://nsearchives.nseindia.com/corporate/listcontract1_1332019122442_Alok_NCLTOrderdated08032018_040.pdf",
+   "https://nsearchives.nseindia.com/corporate/listcontract1_23012020080627_ALOKTEXT_006.pdf",
+   "https://nsearchives.nseindia.in/corporate/ALOKTEXT_18042019180556_AlokNSEletter18042019_277.pdf",
+   "https://nsearchives.nseindia.in/corporate/listcontract1_23012020080627_ALOKTEXT_006.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ALOKTEXT&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-AMTEKAUTO",
+  "list": 2,
+  "symbol": "AMTEKAUTO",
+  "list_symbols": [
+   "AMTEKAUTO"
+  ],
+  "company": "Amtek Auto Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/circulars/CML49655.pdf",
+   "https://nsearchives.nseindia.com/corporate/AMTEKAUTO_10072020193056_AAL_ANNOUCEMENT_NCLT_ORDER.pdf",
+   "https://nsearchives.nseindia.com/corporate/AMTEKAUTO_13072020210629_AAL_CERTIFIEDORDER_UPLOAD_FINAL_compressed.pdf",
+   "https://nsearchives.nseindia.in/corporate/AMTEKAUTO_10072020193056_AAL_ANNOUCEMENT_NCLT_ORDER.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=AMTEKAUTO&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-ANDHRABANK",
+  "list": 2,
+  "symbol": "ANDHRABANK",
+  "list_symbols": [
+   "ANDHRABANK"
+  ],
+  "company": "Andhra Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/circulars/CML44134.pdf",
+   "https://nsearchives.nseindia.com/corporate/ANDHRABANK_05032020174220_shareexchangeratioandscheme.pdf",
+   "https://nsearchives.nseindia.com/corporate/ANDHRABANK_17032020174725_finalswapratio.pdf",
+   "https://nsearchives.nseindia.com/corporate/UNIONBANK_01042020231513_20200401_Allotment_of_Equity_Shares.pdf",
+   "https://nsearchives.nseindia.com/corporate/UNIONBANK_05032020172300_20200305_Intimation_of_Share_Exchange_Ratio_to_SE.pdf",
+   "https://nsearchives.nseindia.com/corporate/UNIONBANK_30082019201536_20190830_Amalgamation_of_Andha_and_Corporation_with_Union_Bank_563.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML44134.pdf",
+   "https://nsearchives.nseindia.in/corporate/ANDHRABANK_05032020174220_shareexchangeratioandscheme.pdf",
+   "https://nsearchives.nseindia.in/corporate/CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
+   "https://nsearchives.nseindia.in/corporate/UNIONBANK_01042020231513_20200401_Allotment_of_Equity_Shares.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ANDHRABANK&from_date=01-01-2013&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ANDHRABANK&from_date=30-08-2019&to_date=02-09-2019"
+  ]
+ },
+ {
+  "id": "L2-BHARATFIN",
+  "list": 2,
+  "symbol": "BHARATFIN",
+  "list_symbols": [
+   "BHARATFIN",
+   "SKSMICRO"
+  ],
+  "company": "Bharat Financial Inclusion Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/circulars/CML41580.pdf",
+   "https://nsearchives.nseindia.com/corporate/BHARATFIN_19062019160727_SEIntimationEffectivedateofScheme_171.pdf",
+   "https://nsearchives.nseindia.com/corporate/INDUSINDBK1_04072019180734_DisclosureEffectivenessofScheme_235.pdf",
+   "https://nsearchives.nseindia.com/corporate/INDUSINDBK1_06072019150122_OutcomeFC_041.pdf",
+   "https://nsearchives.nseindia.com/corporate/Outcomeofboardmeeting14102017_14102017142441_335.zip",
+   "https://nsearchives.nseindia.com/corporate/listcontract3_20062019132505_Bharat_RD_126.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML41580.pdf",
+   "https://nsearchives.nseindia.in/corporate/listcontract3_20062019132505_Bharat_RD_126.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=BHARATFIN&from_date=01-01-2013&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=BHARATFIN&from_date=10-10-2017&to_date=20-10-2017"
+  ]
+ },
+ {
+  "id": "L2-BRFL",
+  "list": 2,
+  "symbol": "BRFL",
+  "list_symbols": [
+   "BRFL"
+  ],
+  "company": "Bombay Rayon Fashions Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+   "https://nsearchives.nseindia.com/corporate/BRFL_03122026112438_certified_copy_of_order_8_Sept_2026.pdf",
+   "https://nsearchives.nseindia.com/corporate/BRFL_07062022185535_OutcomeNSE.pdf",
+   "https://nsearchives.nseindia.com/corporate/BRFL_08062022205159_IntimationofCIRP.pdf",
+   "https://nsearchives.nseindia.com/corporate/BRFL_09082024191524_BRFLSignFinal.pdf",
+   "https://nsearchives.nseindia.com/corporate/BRFL_10112023171302_RPIntimation.pdf",
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx"
+  ]
+ },
+ {
+  "id": "L2-CAIRN",
+  "list": 2,
+  "symbol": "CAIRN",
+  "list_symbols": [
+   "CAIRN"
+  ],
+  "company": "Cairn India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/circulars/CML34872.pdf",
+   "https://nsearchives.nseindia.com/corporate/PressRelease_11042017191316_728.zip",
+   "https://nsearchives.nseindia.com/corporate/StockExchangeLetter_22072016170628_422.zip",
+   "https://nsearchives.nseindia.com/corporate/Stock_Exchange_Letter_140615_06152015080302_.zip",
+   "https://nsearchives.nseindia.com/corporate/VEDLEffectivenessOfMerger_11042017190432_700.zip",
+   "https://nsearchives.nseindia.com/corporate/VEDLOutcomeOfAllotmentCommitteeMeeting28April2017_28042017140052_171.zip",
+   "https://nsearchives.nseindia.in/content/circulars/CML34872.pdf",
+   "https://nsearchives.nseindia.in/corporate/PressRelease_11042017191316_728.zip",
+   "https://nsearchives.nseindia.in/corporate/VEDLOutcomeOfAllotmentCommitteeMeeting28April2017_28042017140052_171.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CAIRN&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-CAPF",
+  "list": 2,
+  "symbol": "CAPF",
+  "list_symbols": [
+   "CAPF"
+  ],
+  "company": "Capital First Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/circulars/CML39943.pdf",
+   "https://nsearchives.nseindia.com/corporate/CFL_BoardMeeting_13012018_130120181339.zip",
+   "https://nsearchives.nseindia.com/corporate/IDFCBANK_18122018203855_IDFCBANKPRESSRELEASE18122018_179.pdf",
+   "https://nsearchives.nseindia.com/corporate/listcontract1_07012019081026_IDFCBANK_010.pdf",
+   "https://nsearchives.nseindia.com/corporate/listcontract3_13122018154732_CFL_NCLT_OrderSanctioningTheSchemeOfAmalgamation_13122018_083.pdf",
+   "https://nsearchives.nseindia.com/corporate/listcontract4_1912201882539_CFL_Intimation_of_Record_Date_Equity_008.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML39943.pdf",
+   "https://nsearchives.nseindia.in/corporate/listcontract4_1912201882539_CFL_Intimation_of_Record_Date_Equity_008.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CAPF&from_date=01-01-2013&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=IDFCFIRSTB&from_date=12-01-2018&to_date=16-01-2018"
+  ]
+ }
+]

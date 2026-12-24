@@ -1,0 +1,770 @@
+[
+ {
+  "id": "L2-DISHMAN",
+  "company": "Dishman Pharmaceuticals and Chemicals Limited",
+  "symbol": "DISHMAN",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2016-02-24",
+     "url": "https://nsearchives.nseindia.com/corporate/NSEBSEScheme_25022016080947_593.zip",
+     "page": "NSEBSEScheme.pdf#1",
+     "quote": "on 24 February,\n2016, has considered and approved",
+     "sha256": "c7a17109f580560ded11dcb8d058c7e6d4c6225357f470300939a51df7a0d1a0",
+     "retrieved_utc": "2026-12-24T17:21:43+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2016-02-24",
+     "url": "https://nsearchives.nseindia.com/corporate/NSEBSEScheme_25022016080947_593.zip",
+     "page": "NSEBSEScheme.pdf#1",
+     "quote": "24\" February, 2016",
+     "sha256": "c7a17109f580560ded11dcb8d058c7e6d4c6225357f470300939a51df7a0d1a0",
+     "retrieved_utc": "2026-12-24T17:21:43+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2016-07-12"
+   },
+   {
+    "field": "allotment_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2017-06-06",
+     "url": "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/IM_DCAL.pdf",
+     "page": "133",
+     "quote": "on 6th June 2017, our Company has issued and allotted its Shares to",
+     "sha256": "2227088bf9cc919bde562c6f8c0ef7806df4e70532edb4cbe010aae7abf42eea",
+     "retrieved_utc": "2026-12-24T19:03:47+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 DCAL equity share of face value INR 2 for every 1 DPCL equity share of face value INR 2",
+     "url": "https://nsearchives.nseindia.com/corporate/dishman_19052017171956.zip",
+     "page": "dishman.pdf#7",
+     "quote": "equity share of the face value of INR 2/-\neach of DCAL, for every 1 (One) fully paid up equity share of the face \nvalue of INR 2/- each held in DPCL",
+     "sha256": "9914b14ec97edbc0813786f65d8acf31757515e36a5824aa1e1f4535b2f26b95",
+     "retrieved_utc": "2026-12-24T16:59:42+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 share of INR 2 face value of DCAL for 1 share of INR 2 face value of DPCL; scheme first stated before the 1:1 bonus of May 2016",
+     "url": "https://nsearchives.nseindia.com/corporate/NSEBSEScheme_25022016080947_593.zip",
+     "page": "NSEBSEScheme.pdf#2",
+     "quote": "1 (One) fully paid up equity share of the face value of INR 2/- each of CAIL, for every",
+     "sha256": "c7a17109f580560ded11dcb8d058c7e6d4c6225357f470300939a51df7a0d1a0",
+     "retrieved_utc": "2026-12-24T17:21:43+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Dishman Pharmaceuticals and Chemicals Limited",
+    "symbol": "DISHMAN",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/dishman_19052017171956.zip",
+    "page": "dishman.pdf#6",
+    "quote": "The Scheme has become effective upon filing of certified copy of said \norder of Hon’ble High Court, Gujarat with the Office of Registrar of \nCompanies, Gujarat/MCA on 17th March, 2017",
+    "sha256": "9914b14ec97edbc0813786f65d8acf31757515e36a5824aa1e1f4535b2f26b95",
+    "retrieved_utc": "2026-12-24T16:59:42+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-DRDATSONS",
+  "company": "Dr. Datson's Labs Limited",
+  "symbol": "DRDATSONS",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.com/corporate/13th_Final_Public_Notice_15062018_English_18062018175803.zip",
+     "page": "13th_Final_Public_Notice_15062018_English.pdf#1",
+     "quote": "Companies delisted due to liquidation.",
+     "sha256": "33b5dd7764d777a986b3efded09dd462be0453e252adcfdc9b85b89ef6ece0bf",
+     "retrieved_utc": "2026-12-24T17:23:17+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.com/corporate/13th_Final_Public_Notice_15062018_English_18062018175803.zip",
+     "page": "13th_Final_Public_Notice_15062018_English.pdf#1",
+     "quote": "Companies delisted due to liquidation",
+     "sha256": "33b5dd7764d777a986b3efded09dd462be0453e252adcfdc9b85b89ef6ece0bf",
+     "retrieved_utc": "2026-12-24T17:23:17+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "compulsory_delisting"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-06-15",
+     "url": "https://nsearchives.nseindia.com/corporate/13th_Final_Public_Notice_15062018_English_18062018175803.zip",
+     "page": "13th_Final_Public_Notice_15062018_English.pdf#1",
+     "quote": "Date: June 15, 2018",
+     "sha256": "33b5dd7764d777a986b3efded09dd462be0453e252adcfdc9b85b89ef6ece0bf",
+     "retrieved_utc": "2026-12-24T17:23:17+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-06-18",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DRDATSONS&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "ssion to dealings in) equity shares of the Dr. Datson's Labs Limited w.e.f. July 02, 2018.",
+     "sha256": "167250282cf009febfa775e56625dffc6ca4dba69f25adfb1b7c5901f241b924",
+     "retrieved_utc": "2026-12-24T17:17:10+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-02-02"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-ELDERPHARM",
+  "company": "Elder Pharmaceuticals Limited",
+  "symbol": "ELDERPHARM",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.com/corporate/12th_Final_Public_Notice_18052018_English_18052018215321.zip",
+     "page": "12th_Final_Public_Notice_18052018_English.pdf#1",
+     "quote": "Companies delisted by BSE due to liquidation.",
+     "sha256": "25861d14e0e4902e920b58de7cfefaee9c50ab302b3a4631f5d69b39b80c1111",
+     "retrieved_utc": "2026-12-24T17:23:43+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.com/corporate/12th_Final_Public_Notice_18052018_English_18052018215321.zip",
+     "page": "12th_Final_Public_Notice_18052018_English.pdf#1",
+     "quote": "Companies delisted by BSE due to liquidation",
+     "sha256": "25861d14e0e4902e920b58de7cfefaee9c50ab302b3a4631f5d69b39b80c1111",
+     "retrieved_utc": "2026-12-24T17:23:43+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "compulsory_delisting"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-05-19",
+     "url": "https://nsearchives.nseindia.com/corporate/12th_Final_Public_Notice_18052018_English_18052018215321.zip",
+     "page": "12th_Final_Public_Notice_18052018_English.pdf#1",
+     "quote": "Date: May 19, 2018",
+     "sha256": "25861d14e0e4902e920b58de7cfefaee9c50ab302b3a4631f5d69b39b80c1111",
+     "retrieved_utc": "2026-12-24T17:23:43+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-05-18",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ELDERPHARM&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "equity shares of the Elder Pharmaceuticals Limited  w.e.f. May 30, 2018",
+     "sha256": "d11860f95b1a6846620872dcb1392da122efeb4f8fe3eccc1db4850e6a478b15",
+     "retrieved_utc": "2026-12-24T17:17:16+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-02-28"
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.com/corporate/EPL_31DEC_02132015171903_.zip",
+     "page": "EPL_31DEC.pdf#1",
+     "quote": "(FACE VALUE OF SHARES Rs. 10/-)",
+     "sha256": "92f1c08cf654489aa2489dde6d83b82b3e703c329de8d23b7839120bca64387e",
+     "retrieved_utc": "2026-12-24T18:59:16+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-EQUITAS",
+  "company": "Equitas Holdings Limited",
+  "symbol": "EQUITAS",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "231 ESFB shares of Rs 10 each for every 100 EHL shares of Rs 10 each",
+     "url": "https://nsearchives.nseindia.com/corporate/EQUITAS_21032022184037_EHLAmalgamation21032022.pdf",
+     "page": "4",
+     "quote": "shall be allotted 231 Equity Shares of \nRs.10/- each credited as fully paid up of the Transferee Company in respect of every \n100 Equity Shares of Rs.10/- each fully paid up held by them in the Transferor",
+     "sha256": "1caf1d0a304029829181965aaad9350ab773ed9483b36c24f4299961516b4725",
+     "retrieved_utc": "2026-12-24T17:30:56+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "231 ESFB shares of Rs 10 for every 100 EHL shares of Rs 10",
+     "url": "https://nsearchives.nseindia.com/corporate/EQUITAS_21032022184037_EHLAmalgamation21032022.pdf",
+     "page": "4",
+     "quote": "100 Equity Shares of Rs.10/- each fully paid up held by them in the Transferor",
+     "sha256": "1caf1d0a304029829181965aaad9350ab773ed9483b36c24f4299961516b4725",
+     "retrieved_utc": "2026-12-24T17:30:56+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Equitas Holdings Limited / Equitas Small Finance Bank Limited",
+    "symbol": "EQUITAS/EQUITASBNK",
+    "type": "scheme",
+    "ex_date": "2023-02-03",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=EQUITAS&from_date=01-01-2013&to_date=20-12-2026",
+    "page": "1",
+    "quote": "shall be suspended w.e.f. February 03, 2023 (i.e., closing hours of trading on February 02, 2023) on account of Scheme of Amalgamation.",
+    "sha256": "d4d2e3e3588db6336b2617ccf9a45da0e7f17e480687f830c127a5d4d1dacdb7",
+    "retrieved_utc": "2026-12-24T17:17:22+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-ERAINFRA",
+  "company": "Era Infra Engineering Limited",
+  "symbol": "ERAINFRA",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-07-27",
+     "url": "https://nsearchives.nseindia.com/corporate/14th_Final_Public_Notice_27072018_English_26072018182549.zip",
+     "page": "14th_Final_Public_Notice_27072018_English.pdf#1",
+     "quote": "Date: July 27, 2018",
+     "sha256": "cfbba9a4557a5090d4a6f93d8f8bc112dc5190c787a8311def2e8be9e8902c7b",
+     "retrieved_utc": "2026-12-24T17:23:58+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-07-26",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ERAINFRA&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "equity shares of the Era Infra Engineering Limited w.e.f. August 08, 2018",
+     "sha256": "1b2c6ecad72c2b56d392affc666a60209e598e3db8e46d0ec2e9f81b0b298813",
+     "retrieved_utc": "2026-12-24T17:17:26+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-02-28"
+   },
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "none_documented"
+    },
+    "reading_B": {
+     "value": "continues",
+     "url": "https://nsearchives.nseindia.com/annual_reports/AR_32270_ERAINFRA_2024_2025_A_20455161_05122026121657.pdf",
+     "page": "61",
+     "quote": "The public shareholding was reduced and consolidated from 11,35,78,660 equity shares of",
+     "sha256": "f17d060c055485ee465182fd00f740bf9e0acef70b2c56ef136e18ab436ca1c9",
+     "retrieved_utc": "2026-12-24T19:09:07+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "none_documented"
+   },
+   {
+    "field": "cash_per_share",
+    "reading_A": {
+     "value": 2.0,
+     "url": "https://nsearchives.nseindia.com/corporate/14th_Final_Public_Notice_27072018_English_26072018182549.zip",
+     "page": "14th_Final_Public_Notice_27072018_English.pdf#1",
+     "quote": "6. Era Infra Engineering Limited | **Fair Value:- Rs. 2.00",
+     "sha256": "cfbba9a4557a5090d4a6f93d8f8bc112dc5190c787a8311def2e8be9e8902c7b",
+     "retrieved_utc": "2026-12-24T17:23:58+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   },
+   {
+    "field": "terms_dated",
+    "reading_A": {
+     "value": "2018-07-27",
+     "document": "NSE final public notice",
+     "url": "https://nsearchives.nseindia.com/corporate/14th_Final_Public_Notice_27072018_English_26072018182549.zip",
+     "page": "14th_Final_Public_Notice_27072018_English.pdf#1",
+     "quote": "Date: July 27, 2018",
+     "sha256": "cfbba9a4557a5090d4a6f93d8f8bc112dc5190c787a8311def2e8be9e8902c7b",
+     "retrieved_utc": "2026-12-24T17:23:58+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not applicable"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Era Infra Engineering Limited",
+    "symbol": "ERAINFRA",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/annual_reports/AR_32270_ERAINFRA_2024_2025_A_20455161_05122026121657.pdf",
+    "page": "61",
+    "quote": "The public shareholding was reduced and consolidated from 11,35,78,660 equity shares of",
+    "sha256": "f17d060c055485ee465182fd00f740bf9e0acef70b2c56ef136e18ab436ca1c9",
+    "retrieved_utc": "2026-12-24T19:09:07+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-ESSAROIL",
+  "company": "Essar Oil Limited",
+  "symbol": "ESSAROIL",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2014-06-22",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ESSAROIL&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "held on June 22, 2014 and the intimation of proposed voluntary delisting",
+     "sha256": "5c3e090c0834dc45947c25eac075b95e6ad01d715d421aa05a7307aa5ad6a54e",
+     "retrieved_utc": "2026-12-24T17:17:34+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2014-06-23",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ESSAROIL&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "the outcome of the meeting of the Board of Directors of the Company held on June 22, 2014 and the intimation of proposed voluntary delisting",
+     "sha256": "5c3e090c0834dc45947c25eac075b95e6ad01d715d421aa05a7307aa5ad6a54e",
+     "retrieved_utc": "2026-12-24T17:17:34+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2014-06-23"
+   },
+   {
+    "field": "cash_available_date",
+    "reading_A": {
+     "value": "2016-02-17",
+     "url": "https://nsearchives.nseindia.com/corporate/Exit-offer-letter-SEs-transfer-form-filed1_16022016174917_265.zip",
+     "page": "Exit-offer-letter-SEs-transfer-form-filed1.pdf#2",
+     "quote": "from February 17, 2016 to February 16, 2017",
+     "sha256": "a6c5e86db7df856726addf962c3dcc3bd28f6206be75ebee7318138cbe65f92e",
+     "retrieved_utc": "2026-12-24T17:05:48+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2016-02-17",
+     "url": "https://nsearchives.nseindia.com/corporate/Exit-offer-letter-SEs-transfer-form-filed1_16022016174917_265.zip",
+     "page": "Exit-offer-letter-SEs-transfer-form-filed1.pdf#2",
+     "quote": "from February 17, 2016 to February 16, 2017",
+     "sha256": "a6c5e86db7df856726addf962c3dcc3bd28f6206be75ebee7318138cbe65f92e",
+     "retrieved_utc": "2026-12-24T17:05:48+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2016-01-05"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "cash per equity share of face value Rs 10",
+     "url": "https://nsearchives.nseindia.com/corporate/Exit-offer-letter-SEs-transfer-form-filed1_16022016174917_265.zip",
+     "page": "Exit-offer-letter-SEs-transfer-form-filed1.pdf#3",
+     "quote": "equity shares of face value of Rs 10 /- each held by you in Essar Oil Limited",
+     "sha256": "a6c5e86db7df856726addf962c3dcc3bd28f6206be75ebee7318138cbe65f92e",
+     "retrieved_utc": "2026-12-24T17:05:48+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Rs 262.80 per equity share of face value Rs 10",
+     "url": "https://nsearchives.nseindia.com/corporate/Exit-offer-letter-SEs-transfer-form-filed1_16022016174917_265.zip",
+     "page": "Exit-offer-letter-SEs-transfer-form-filed1.pdf#3",
+     "quote": "equity shares of face value of Rs 10 /- each held by you in Essar Oil Limited",
+     "sha256": "a6c5e86db7df856726addf962c3dcc3bd28f6206be75ebee7318138cbe65f92e",
+     "retrieved_utc": "2026-12-24T17:05:48+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-FKONCO",
+  "company": "Fresenius Kabi Oncology Limited",
+  "symbol": "FKONCO",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2013-04-16",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=FKONCO&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "has received a letter dated April 16, 2013",
+     "sha256": "b34ffb3f1719f098c88bc6843a2f144cca8215d992de29e0c572d17421244954",
+     "retrieved_utc": "2026-12-24T17:17:38+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2013-04-17",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=FKONCO&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "notifying the Company of its intention to make a voluntary delisting offer",
+     "sha256": "b34ffb3f1719f098c88bc6843a2f144cca8215d992de29e0c572d17421244954",
+     "retrieved_utc": "2026-12-24T17:17:38+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2013-04-17"
+   },
+   {
+    "field": "cash_available_date",
+    "reading_A": {
+     "value": "2014-01-10",
+     "url": "https://nsearchives.nseindia.com/corporate/FKONO_update_30122013_12302013120801_1.zip",
+     "page": "FKONO_update_30122013.pdf#1",
+     "quote": "from January 10, 2014 to January 9, 2015",
+     "sha256": "b625eb291b2fca9d30163f70d607429941d7fc201be4637235513bbb9e27f2fb",
+     "retrieved_utc": "2026-12-24T17:30:10+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2014-01-10",
+     "url": "https://nsearchives.nseindia.com/corporate/FKONO_update_30122013_12302013120801_1.zip",
+     "page": "FKONO_update_30122013.pdf#1",
+     "quote": "from January 10, 2014 to January 9, 2015",
+     "sha256": "b625eb291b2fca9d30163f70d607429941d7fc201be4637235513bbb9e27f2fb",
+     "retrieved_utc": "2026-12-24T17:30:10+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2013-11-07"
+   },
+   {
+    "field": "acquirer",
+    "reading_A": {
+     "value": "Fresenius Kabi (Singapore) Pte Ltd",
+     "url": "https://nsearchives.nseindia.com/corporate/freseniusFKO_31102013_10312013125201_1.zip",
+     "page": "freseniusFKO_31102013.pdf#1",
+     "quote": "Fresenius Kabi (Singapore) Pte Ltd (“Acquirer”)",
+     "sha256": "5881502eac6b40337833204eeae9940d55d91329be32bf0bf5426e19e36e2309",
+     "retrieved_utc": "2026-12-24T16:59:45+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Fresenius Kabi (Singapore) Pte Limited",
+     "url": "https://nsearchives.nseindia.com/corporate/FKONO_update_30122013_12302013120801_1.zip",
+     "page": "FKONO_update_30122013.pdf#1",
+     "quote": "Fresenius Kabi (Singapore) Pte Limited",
+     "sha256": "b625eb291b2fca9d30163f70d607429941d7fc201be4637235513bbb9e27f2fb",
+     "retrieved_utc": "2026-12-24T17:30:10+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "cash per share of face value Re 1",
+     "url": "https://nsearchives.nseindia.com/corporate/freseniusFKO_31102013_10312013125201_1.zip",
+     "page": "freseniusFKO_31102013.pdf#1",
+     "quote": "equity shares of the Company with a face value of Re. 1 each",
+     "sha256": "5881502eac6b40337833204eeae9940d55d91329be32bf0bf5426e19e36e2309",
+     "retrieved_utc": "2026-12-24T16:59:45+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Rs 135 per share of face value Re 1",
+     "url": "https://nsearchives.nseindia.com/corporate/freseniusFKO_31102013_10312013125201_1.zip",
+     "page": "freseniusFKO_31102013.pdf#1",
+     "quote": "with a face value of Re. 1 each",
+     "sha256": "5881502eac6b40337833204eeae9940d55d91329be32bf0bf5426e19e36e2309",
+     "retrieved_utc": "2026-12-24T16:59:45+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-FRETAIL",
+  "company": "Future Retail Limited",
+  "symbol": "FRETAIL",
+  "differences": [
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "none_documented"
+    },
+    "reading_B": {
+     "value": "none_documented"
+    },
+    "reading_C": "continues"
+   },
+   {
+    "field": "trading_resumed",
+    "reading_A": {
+     "value": "no",
+     "url": "https://nsearchives.nseindia.com//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "page": "xl/worksheets/sheet3.xml#1",
+     "quote": "<c r=\"B21\" s=\"5\" t=\"s\"><v>222</v></c><c r=\"C21\" s=\"5\" t=\"s\"><v>223</v></c><c r=\"D21\" s=\"15\" t=\"s\"><v>286</v></c><c r=\"E21\" s=\"16\"><v>45506</v>",
+     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+     "retrieved_utc": "2026-12-24T17:00:18+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "no",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML63189.pdf",
+     "page": "1",
+     "quote": "from August 02, 2024 (i.e., closing hour of trading on August 01, 2024) on account of initiation of Liquidation",
+     "sha256": "a1154cae823cb2c8808d4f3f696d9e36fe5dbdd261b289ed61bf0c48604b1d6f",
+     "retrieved_utc": "2026-12-24T19:06:13+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "last_trade_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2024-08-01",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML63189.pdf",
+     "page": "1",
+     "quote": "from August 02, 2024 (i.e., closing hour of trading on August 01, 2024) on account of initiation of Liquidation",
+     "sha256": "a1154cae823cb2c8808d4f3f696d9e36fe5dbdd261b289ed61bf0c48604b1d6f",
+     "retrieved_utc": "2026-12-24T19:06:13+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-FUTUREVENT",
+  "company": null,
+  "symbol": "FUTUREVENT",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2012-11-09",
+     "url": "https://nsearchives.nseindia.com/corporate/FutureVenIndia_NCCM_07022013.zip",
+     "page": "FurureVentures_NCCM_07022013.pdf#11",
+     "quote": "approved by the Board of Directors of the Company in its meeting held on November",
+     "sha256": "6a5727eb8be0d080a8d9cdc755e9ffc0a34f014f450e088a11f64e6b507967e4",
+     "retrieved_utc": "2026-12-24T17:36:26+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2012-11-09",
+     "url": "https://nsearchives.nseindia.com/corporate/FutureVenIndia_NCCM_07022013.zip",
+     "page": "FurureVentures_NCCM_07022013.pdf#4",
+     "quote": "Board of Directors of the Applicant Company at its meeting, held on 09th November, 2012",
+     "sha256": "6a5727eb8be0d080a8d9cdc755e9ffc0a34f014f450e088a11f64e6b507967e4",
+     "retrieved_utc": "2026-12-24T17:36:26+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2013-05-15"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2013-05-29",
+     "url": "https://nsearchives.nseindia.com/corporate/FLFL_30sep2013_S_10312013175902_.zip",
+     "page": "FLFL_30sep2013_S.pdf#2",
+     "quote": "The Scheme was made effective on 29 May, 2013",
+     "sha256": "19bc1c7772b9d132dce5ade1f6a1af1b1d2c54c56f05837b22e5b59a0cab3255",
+     "retrieved_utc": "2026-12-24T19:03:07+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "trading_resumed",
+    "reading_A": {
+     "value": "yes",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=FCONSUMER&from_date=01-01-2013&to_date=31-12-2014",
+     "page": "1",
+     "quote": "the name of Future Ventures India Limited shall be changed to Future Consumer Enterprise Limited and the trading symbol of the Company be changed",
+     "sha256": "0c3458e4e96d84637662642ebca07f2c861ca7a0f6c1457c2f1bb9149c1bf6fe",
+     "retrieved_utc": "2026-12-24T17:35:28+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "yes",
+     "url": "https://nsearchives.nseindia.com/content/press/03072013.htm",
+     "page": "1",
+     "quote": "recommenced on the Exchange pursuant to Composite Scheme of Arrangement and Amalgamation w.e.f . July 04, 2013.",
+     "sha256": "560212e4ffbc142aa9e90789382c0887f935b889c185eef17021ef44c0380e86",
+     "retrieved_utc": "2026-12-24T19:02:45+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2013-10-01",
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "FLFL,Future Lifestyle Fashions Limited,BZ,01-OCT-2013,2,1,INE452O01016,2",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "resumed_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2013-07-04",
+     "url": "https://nsearchives.nseindia.com/content/press/03072013.htm",
+     "page": "1",
+     "quote": "recommenced on the Exchange pursuant to Composite Scheme of Arrangement and Amalgamation w.e.f . July 04, 2013.",
+     "sha256": "560212e4ffbc142aa9e90789382c0887f935b889c185eef17021ef44c0380e86",
+     "retrieved_utc": "2026-12-24T19:02:45+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "allotment_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2013-06-25",
+     "url": "https://nsearchives.nseindia.com/corporate/FLFL_30sep2013_S_10312013175902_.zip",
+     "page": "FLFL_30sep2013_S.pdf#3",
+     "quote": "on 25 June, 2013",
+     "sha256": "19bc1c7772b9d132dce5ade1f6a1af1b1d2c54c56f05837b22e5b59a0cab3255",
+     "retrieved_utc": "2026-12-24T19:03:07+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "listing_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2013-10-01",
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "FLFL,Future Lifestyle Fashions Limited,BZ,01-OCT-2013,2,1,INE452O01016,2",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 FLFL share of Rs 2 for every 31 FVIL shares held; FVIL face value reduced from Rs 10 to Rs 6 on a record date on or after the demerger record date",
+     "url": "https://nsearchives.nseindia.com/corporate/FutureVenIndia_NCCM_07022013.zip",
+     "page": "FurureVentures_NCCM_07022013.pdf#11",
+     "quote": "for every 31 (Thirty One) fully paid up equity shares held by them in FVIL",
+     "sha256": "6a5727eb8be0d080a8d9cdc755e9ffc0a34f014f450e088a11f64e6b507967e4",
+     "retrieved_utc": "2026-12-24T17:36:26+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 FLFL share of Rs 2 for every 31 FVIL shares (record date 2013-06-24, same record date as face value reduction Rs 10 to Rs 6)",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=FUTUREVENT&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "shall stand reduced from Rs.10/- each to Rs.6/- per share",
+     "sha256": "363a7702365c9c9a478c484540fd2629644acdc7f271aa5560ea5c876aa267fa",
+     "retrieved_utc": "2026-12-24T17:17:44+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Future Lifestyle Fashions Limited",
+    "symbol": "FLFL",
+    "type": "split",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/FLFL_30sep2013_S_10312013175902_.zip",
+    "page": "FLFL_30sep2013_S.pdf#3",
+    "quote": "were sub-divided in November 2012",
+    "sha256": "19bc1c7772b9d132dce5ade1f6a1af1b1d2c54c56f05837b22e5b59a0cab3255",
+    "retrieved_utc": "2026-12-24T19:03:07+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-GAMMONIND",
+  "company": "Gammon India Limited",
+  "symbol": "GAMMONIND",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2024-05-09",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GAMMONIND&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "\"an_dt\":\"09-May-2024",
+     "sha256": "714cad644a4669834a321f1e7e8048912aad8050847dfe9f47016df9adb11973",
+     "retrieved_utc": "2026-12-24T17:18:05+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2024-05-09",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GAMMONIND&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "about the delisting of equity shares of Gammon India Limited w.e.f. May 10, 2024",
+     "sha256": "714cad644a4669834a321f1e7e8048912aad8050847dfe9f47016df9adb11973",
+     "retrieved_utc": "2026-12-24T17:18:05+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-11-01"
+   },
+   {
+    "field": "trading_resumed",
+    "reading_A": {
+     "value": "no",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GAMMONIND&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "Accordingly, the status of the Company would be changed from  Delisted  to  Suspended  with effect from February 25, 2026.",
+     "sha256": "714cad644a4669834a321f1e7e8048912aad8050847dfe9f47016df9adb11973",
+     "retrieved_utc": "2026-12-24T17:18:05+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "no",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GAMMONIND&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "restore the listing of the Company. Accordingly, the status of the Company would be changed from",
+     "sha256": "714cad644a4669834a321f1e7e8048912aad8050847dfe9f47016df9adb11973",
+     "retrieved_utc": "2026-12-24T17:18:05+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ }
+]

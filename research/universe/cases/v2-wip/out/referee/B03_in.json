@@ -1,0 +1,942 @@
+[
+ {
+  "id": "L2-CASTEXTECH",
+  "company": "Castex Technologies Limited",
+  "symbol": "CASTEXTECH",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2020-12-17",
+     "url": "https://nsearchives.nseindia.in/corporate/CASTEXTECH_17122020141834_Final_CTL_Intimation_Order.pdf",
+     "page": "1",
+     "quote": "Date: 17\" December 2020",
+     "sha256": "cd03b2b1596fb2a346e416613d96de7f5d0a0b0f642db21cdf34c99cb7daa947",
+     "retrieved_utc": "2026-12-24T17:32:40+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2020-12-17",
+     "url": "https://nsearchives.nseindia.in/corporate/CASTEXTECH_17122020141834_Final_CTL_Intimation_Order.pdf",
+     "page": "1",
+     "quote": "Date: 17\" December 2020",
+     "sha256": "cd03b2b1596fb2a346e416613d96de7f5d0a0b0f642db21cdf34c99cb7daa947",
+     "retrieved_utc": "2026-12-24T17:32:40+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2020-03-17"
+   },
+   {
+    "field": "last_trade_date",
+    "reading_A": {
+     "value": "2021-07-20",
+     "url": "https://archives.nseindia.com/content/circulars/CML48999.pdf",
+     "page": "1",
+     "quote": "suspended from trading w.e.f. July 22, 2021 (i.e., closing hours of trading on July 20, 2021)",
+     "sha256": "d12e70dade84f07341a90cb5d796d426ed50b25b42274fdfb29df2c34d9b11bb",
+     "retrieved_utc": "2026-12-24T17:31:41+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-07-20",
+     "url": "https://archives.nseindia.com/content/circulars/CML48999.pdf",
+     "page": "1",
+     "quote": "suspended from trading w.e.f. July 22, 2021 (i.e., closing hours of trading on July 20, 2021)",
+     "sha256": "d12e70dade84f07341a90cb5d796d426ed50b25b42274fdfb29df2c34d9b11bb",
+     "retrieved_utc": "2026-12-24T17:31:41+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/CASTEXTECH_14082021163616_CASTEXQ1RESULT14082021SIGNED.pdf",
+     "page": "2",
+     "quote": "Value of Rs.2",
+     "sha256": "7f6127d1e64b7cae1772202044323c0d088c2fd7d0b61f2bb5286cdcba48870d",
+     "retrieved_utc": "2026-12-24T17:33:09+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/CASTEXTECH_14082021163616_CASTEXQ1RESULT14082021SIGNED.pdf",
+     "page": "2",
+     "quote": "Value of Rs.2",
+     "sha256": "7f6127d1e64b7cae1772202044323c0d088c2fd7d0b61f2bb5286cdcba48870d",
+     "retrieved_utc": "2026-12-24T17:33:09+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "acquirer",
+    "reading_A": {
+     "value": "Decan Value Investors L.P. and DVI PE (Mauritius) Ltd",
+     "url": "https://nsearchives.nseindia.in/corporate/CASTEXTECH_17122020141834_Final_CTL_Intimation_Order.pdf",
+     "page": "1",
+     "quote": "Resolution Plan submitted by Decan Value Investors L.P. and DVI PE (Mauritius)",
+     "sha256": "cd03b2b1596fb2a346e416613d96de7f5d0a0b0f642db21cdf34c99cb7daa947",
+     "retrieved_utc": "2026-12-24T17:32:40+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Deccan Value Investors L.P. and DVI PE (Mauritius) Ltd",
+     "url": "https://nsearchives.nseindia.in/corporate/CASTEXTECH_17122020141834_Final_CTL_Intimation_Order.pdf",
+     "page": "1",
+     "quote": "approval of the Resolution Plan submitted by Decan Value Investors L.P. and DVI PE (Mauritius)",
+     "sha256": "cd03b2b1596fb2a346e416613d96de7f5d0a0b0f642db21cdf34c99cb7daa947",
+     "retrieved_utc": "2026-12-24T17:32:40+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "no exit price per share to existing equity shareholders (liquidation value NIL); no face value or share count stated for it",
+     "url": "https://nsearchives.nseindia.in/corporate/CASTEXTECH_17122020141834_Final_CTL_Intimation_Order.pdf",
+     "page": "1",
+     "quote": "no exit price shall be paid to the equity shareholders",
+     "sha256": "cd03b2b1596fb2a346e416613d96de7f5d0a0b0f642db21cdf34c99cb7daa947",
+     "retrieved_utc": "2026-12-24T17:32:40+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-CASTROL",
+  "company": "Castrol India Limited",
+  "symbol": "CASTROL",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2013-04-26",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CASTROL&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "at its meeting held on April 26, 2013, inter alia, has decided to return Rs. 5/- per share",
+     "sha256": "99641abe0289b5c4804a8054b41e60b5127a51a511c1ccf6435ce74615579d1e",
+     "retrieved_utc": "2026-12-24T17:15:32+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2013-04-26",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CASTROL&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "has decided to return Rs. 5/- per share to the shareholders of the Company thereby reducing the nominal value of the shares from Rs. 10/- to Rs. 5/-.",
+     "sha256": "99641abe0289b5c4804a8054b41e60b5127a51a511c1ccf6435ce74615579d1e",
+     "retrieved_utc": "2026-12-24T17:15:32+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2014-01-24"
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "2014-03-14",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML26149.pdf",
+     "page": "1",
+     "quote": "with effect from March 14, 2014",
+     "sha256": "9833093c9d632ab4713947ffef37685d505cff48b304b97523d27df2ce673216",
+     "retrieved_utc": "2026-12-24T17:00:34+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not applicable"
+    },
+    "reading_C": "2014-03-14"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Rs.5 per share returned on each share whose face value is reduced from Rs.10 to Rs.5",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CASTROL&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "has decided to return Rs. 5/- per share to the shareholders of the Company thereby reducing the nominal value of the shares from Rs. 10/- to Rs. 5/-",
+     "sha256": "99641abe0289b5c4804a8054b41e60b5127a51a511c1ccf6435ce74615579d1e",
+     "retrieved_utc": "2026-12-24T17:15:32+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Rs 5 per equity share; face value reduced from Rs 10 to Rs 5 (stated after the 2012 1:1 bonus)",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CASTROL&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "has decided to return Rs. 5/- per share to the shareholders of the Company thereby reducing the nominal value of the shares from Rs. 10/- to Rs. 5/-.",
+     "sha256": "99641abe0289b5c4804a8054b41e60b5127a51a511c1ccf6435ce74615579d1e",
+     "retrieved_utc": "2026-12-24T17:15:32+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Castrol India Limited",
+    "symbol": "CASTROL / CASTROLIND",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/content/circulars/CML26149.pdf",
+    "page": "1",
+    "quote": "Scheme of Arrangement involving reduction of share capital",
+    "sha256": "9833093c9d632ab4713947ffef37685d505cff48b304b97523d27df2ce673216",
+    "retrieved_utc": "2026-12-24T17:00:34+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Castrol India Limited",
+    "symbol": "CASTROLIND",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/content/circulars/CML26149.pdf",
+    "page": "2",
+    "quote": "Equity shares of Rs. 5/- each issued pursuant to Scheme of",
+    "sha256": "9833093c9d632ab4713947ffef37685d505cff48b304b97523d27df2ce673216",
+    "retrieved_utc": "2026-12-24T17:00:34+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-CMC",
+  "company": "CMC Limited",
+  "symbol": "CMC",
+  "differences": [
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2015-10-01",
+     "url": "https://nsearchives.nseindia.in/corporate/TCVS_13102015170844.zip",
+     "page": "TCVS.pdf#10",
+     "quote": "The Scheme came into effect on\r\nOctober 1, 2015.",
+     "sha256": "5cedc877e4ca97af99ecc5684c40ea503f6a7177bdaabcbba161620076dbc953",
+     "retrieved_utc": "2026-12-24T17:23:51+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2015-10-01",
+     "url": "https://nsearchives.nseindia.in/corporate/TCVS_13102015170844.zip",
+     "page": "TCVS.pdf#10",
+     "quote": "October 1, 2015.",
+     "sha256": "5cedc877e4ca97af99ecc5684c40ea503f6a7177bdaabcbba161620076dbc953",
+     "retrieved_utc": "2026-12-24T17:23:51+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "2015-10-09",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML30918.pdf",
+     "page": "1",
+     "quote": "admitted to dealings on \r\nthe National Stock Exchange (Capital Market segment) with effect from October 9, 2015",
+     "sha256": "e306486ad25a7cff29565b90d75a9ba7dcc4a750a801cc97e51c9362bead71e6",
+     "retrieved_utc": "2026-12-24T17:00:46+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": "2015-10-09"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "79 TCS equity shares of Re. 1 each for every 100 CMC equity shares of Rs. 10 each, fully paid up; TCS's own 51.12% holding cancelled",
+     "url": "https://nsearchives.nseindia.in/corporate/TCS_CMC_RD_22092015101811.zip",
+     "page": "TCS_CMC_RD.pdf#2",
+     "quote": "issue and allot 79 equity shares of Re.1 each fully\npaid up in its capital in respect of every 100 equity shares of Rs.10 each",
+     "sha256": "190763c2d6833c79f8437483cc91790c727cf7e4d2c65af4d88dfc4d61151ba1",
+     "retrieved_utc": "2026-12-24T17:11:31+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "79 TCS shares of Re 1 per 100 CMC shares of Rs 10; TCS-held CMC shares cancelled",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CMC&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "79 (seventy nine) equity shares of Rs. 1 each of TCS will be issued and allotted as fully paid up equity shares for every 100 (one hundred) equity shares of Rs. 10 each",
+     "sha256": "4d98cbc6298b97f250c6d10950d699b77a99801f069ce615dc890813abee87b5",
+     "retrieved_utc": "2026-12-24T17:15:42+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "CMC Limited / Tata Consultancy Services Limited",
+    "symbol": "CMC / TCS",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CMC&from_date=22-09-2015&to_date=31-12-2015",
+    "page": "1",
+    "quote": "TCS has fixed October 01, 2015 as the Record Date",
+    "sha256": "e74507cdb6207dc1e771e1391a608a70ea67228d089db3280825463a59e6dadb",
+    "retrieved_utc": "2026-12-24T17:15:54+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Tata Consultancy Services Limited",
+    "symbol": "TCS",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/annual_reports/AR_8912_TCS_2015_2016_11072016143835.zip",
+    "page": "AR_2015_2016.pdf#218",
+    "quote": "CMC Limited has been amalgamated with the Company with effect from April 1, 2015",
+    "sha256": "a5d6a5bd9287c18d2a61ab5d1a5fb2d33af46fa745aa1f00a0f2e0becf6895b9",
+    "retrieved_utc": "2026-12-24T17:00:27+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-COFFEEDAY",
+  "company": "Coffee Day Enterprises Limited",
+  "symbol": "COFFEEDAY",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2020-01-30",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=COFFEEDAY&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "will be suspended with effect from February 03, 2020 on account of non-compliance",
+     "sha256": "d547a6abf0ff0a43b17462bdbf8912753bf6ae666b23ee8333df40e7620b8781",
+     "retrieved_utc": "2026-12-24T17:16:06+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2020-01-30",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=COFFEEDAY&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "30-Jan-2020",
+     "sha256": "d547a6abf0ff0a43b17462bdbf8912753bf6ae666b23ee8333df40e7620b8781",
+     "retrieved_utc": "2026-12-24T17:16:06+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/COFFEEDAY_13112019154305_FS30062019_381.pdf",
+     "page": "9",
+     "quote": "face value or Rs. l 0 each",
+     "sha256": "2dd8ee25eee3d856cb183e80c089f8e46e43815cd4a713bff873c407a87f7cad",
+     "retrieved_utc": "2026-12-24T17:34:27+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/COFFEEDAY_13112019154305_FS30062019_381.pdf",
+     "page": "9",
+     "quote": "Paid-up equity share capital (face value or Rs. l 0 each)",
+     "sha256": "2dd8ee25eee3d856cb183e80c089f8e46e43815cd4a713bff873c407a87f7cad",
+     "retrieved_utc": "2026-12-24T17:34:27+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-COREEDUTEC",
+  "company": "CORE Education & Technologies Limited",
+  "symbol": "COREEDUTEC",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "compulsory_delisting",
+     "url": "https://nsearchives.nseindia.in/corporate/13th_Final_Public_Notice_15062018_English_18062018175747.zip",
+     "page": "13th_Final_Public_Notice_15062018_English.pdf#1",
+     "quote": "Companies delisted due to liquidation.",
+     "sha256": "50510cf2fe3f6f321c6bca1491e65be24f9573ff5e71f1dc4db940e29592c2f6",
+     "retrieved_utc": "2026-12-24T17:35:18+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.in/corporate/13th_Final_Public_Notice_15062018_English_18062018175747.zip",
+     "page": "13th_Final_Public_Notice_15062018_English.pdf#1",
+     "quote": "Companies delisted due to liquidation.",
+     "sha256": "50510cf2fe3f6f321c6bca1491e65be24f9573ff5e71f1dc4db940e29592c2f6",
+     "retrieved_utc": "2026-12-24T17:35:18+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "compulsory_delisting"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-02-28",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=COREEDUTEC&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "the Exchange on February 28, 2018 has issued public notice in the newspaper for",
+     "sha256": "ddeb80708aa23161bac799e1c87f581133b6e09fb5e6b9804fc61e8e896bc748",
+     "retrieved_utc": "2026-12-24T17:16:16+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-01-09",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=COREEDUTEC&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "09-Jan-2018",
+     "sha256": "ddeb80708aa23161bac799e1c87f581133b6e09fb5e6b9804fc61e8e896bc748",
+     "retrieved_utc": "2026-12-24T17:16:16+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-02-28"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-CORPBANK",
+  "company": "Corporation Bank",
+  "symbol": "CORPBANK",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2019-08-31",
+     "url": "https://nsearchives.nseindia.in/corporate/CORPBANK_31082019114947_SELetter31082019_019.pdf",
+     "page": "1",
+     "quote": "Date: 31 1t 3IdI7 August 2019",
+     "sha256": "d3e92c11565a6f3aa77f3d48547eafbe216a1ce0e677f6b5e358576aca00e06d",
+     "retrieved_utc": "2026-12-24T17:25:53+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-08-31",
+     "url": "https://nsearchives.nseindia.in/corporate/CORPBANK_31082019114947_SELetter31082019_019.pdf",
+     "page": "1",
+     "quote": "may consider amalgamation of the Andhra Bank and Corporation",
+     "sha256": "d3e92c11565a6f3aa77f3d48547eafbe216a1ce0e677f6b5e358576aca00e06d",
+     "retrieved_utc": "2026-12-24T17:25:53+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2019-11-23"
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "2020-04-16",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML44134.pdf",
+     "page": "1",
+     "quote": "admitted to dealings on \nthe National Stock Exchange (Capital Market segment) with effect from April 16, 2020",
+     "sha256": "51e30801ff4d640da645212cf6787188b9da9ce5712857e173c84e783637224e",
+     "retrieved_utc": "2026-12-24T17:01:53+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": "2020-04-16"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "330 Union Bank shares of face value Rs.10 for every 1,000 Corporation Bank shares of face value Rs.2 held as on the record date",
+     "url": "https://nsearchives.nseindia.in/corporate/CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
+     "page": "2",
+     "quote": "330 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India for every \n1,000 equity shares of the face value of Rs.2 each fully paid up held in the Corporation Bank",
+     "sha256": "089655824e29f7ce3cbbf245e318713d83d71b306844bae88f4936e15e180e0e",
+     "retrieved_utc": "2026-12-24T16:58:41+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "330 Union Bank shares of Rs 10 per 1,000 Corporation Bank shares of Rs 2 held on the record date",
+     "url": "https://nsearchives.nseindia.com/corporate/CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
+     "page": "2",
+     "quote": "1,000 equity shares of the face value of Rs.2 each fully paid up held in the Corporation Bank",
+     "sha256": "089655824e29f7ce3cbbf245e318713d83d71b306844bae88f4936e15e180e0e",
+     "retrieved_utc": "2026-12-24T16:58:41+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Corporation Bank / Union Bank of India (Andhra Bank also amalgamating)",
+    "symbol": "CORPBANK / UNIONBANK",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
+    "page": "1",
+    "quote": "has notified the Amalgamation of Andhra Bank and Corporation Bank",
+    "sha256": "089655824e29f7ce3cbbf245e318713d83d71b306844bae88f4936e15e180e0e",
+    "retrieved_utc": "2026-12-24T16:58:41+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Union Bank of India",
+    "symbol": "UNIONBANK",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
+    "page": "1",
+    "quote": "Andhra Bank and Corporation Bank",
+    "sha256": "089655824e29f7ce3cbbf245e318713d83d71b306844bae88f4936e15e180e0e",
+    "retrieved_utc": "2026-12-24T16:58:41+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-COX&KINGS",
+  "company": "Cox & Kings Limited",
+  "symbol": "COX&KINGS",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "compulsory_delisting",
+     "url": "https://nsearchives.nseindia.in/corporate/COX&KINGS_22022023163647_Delist.pdf",
+     "page": "1",
+     "quote": "Public Notice for compulsory delisting of",
+     "sha256": "d398fe88a4af634515e6f37bbf4e8bad41ca23df8fdcbd7a629f43034be7c3f6",
+     "retrieved_utc": "2026-12-24T17:05:24+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.in/corporate/COX&KINGS_22022023163647_Delist.pdf",
+     "page": "1",
+     "quote": "Company Delisted pursuant to Liquidation",
+     "sha256": "d398fe88a4af634515e6f37bbf4e8bad41ca23df8fdcbd7a629f43034be7c3f6",
+     "retrieved_utc": "2026-12-24T17:05:24+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "compulsory_delisting"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2023-02-22",
+     "url": "https://archives.nseindia.com/content/circulars/CML55718.pdf",
+     "page": "1",
+     "quote": "Date: February 22, 2023",
+     "sha256": "8c0abe8a4b7a8dcb489556e65967a4877421b9d1acc998903e937403b3ac3673",
+     "retrieved_utc": "2026-12-24T18:57:01+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-12-20",
+     "url": "https://nsearchives.nseindia.in/corporate/COX&KINGS_21122021121202_IntimationforLiquidation20122021.pdf",
+     "page": "1",
+     "quote": "December 20, 2021",
+     "sha256": "3389542d8a553d9d71162980987c05608f730096efbaec6a3160b003b7643549",
+     "retrieved_utc": "2026-12-24T18:55:15+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2023-02-22"
+   },
+   {
+    "field": "suspended_date",
+    "reading_A": {
+     "value": "2022-02-11",
+     "url": "https://archives.nseindia.com/content/circulars/CML51284.pdf",
+     "page": "1",
+     "quote": "will be suspended with effect \nfrom February 11, 2022 (i.e., closing hours of trading on February 10, 2022)",
+     "sha256": "aa55c934d5b65b1eecbc1f08525c6b546b6fdc2ed80ae313eec19f0371cb91ae",
+     "retrieved_utc": "2026-12-24T18:55:43+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2022-02-11",
+     "url": "https://archives.nseindia.com/content/circulars/CML51284.pdf",
+     "page": "1",
+     "quote": "from February 11, 2022 (i.e., closing hours of trading on February 10, 2022) on account of initiation of",
+     "sha256": "aa55c934d5b65b1eecbc1f08525c6b546b6fdc2ed80ae313eec19f0371cb91ae",
+     "retrieved_utc": "2026-12-24T18:55:43+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "last_trade_date",
+    "reading_A": {
+     "value": "2022-02-10",
+     "url": "https://archives.nseindia.com/content/circulars/CML51284.pdf",
+     "page": "1",
+     "quote": "will be suspended with effect \nfrom February 11, 2022 (i.e., closing hours of trading on February 10, 2022)",
+     "sha256": "aa55c934d5b65b1eecbc1f08525c6b546b6fdc2ed80ae313eec19f0371cb91ae",
+     "retrieved_utc": "2026-12-24T18:55:43+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2022-02-10",
+     "url": "https://archives.nseindia.com/content/circulars/CML51284.pdf",
+     "page": "1",
+     "quote": "from February 11, 2022 (i.e., closing hours of trading on February 10, 2022) on account of initiation of",
+     "sha256": "aa55c934d5b65b1eecbc1f08525c6b546b6fdc2ed80ae313eec19f0371cb91ae",
+     "retrieved_utc": "2026-12-24T18:55:43+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-DALMIABHA",
+  "company": "Dalmia Bharat Limited",
+  "symbol": "DALMIABHA",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2016-11-05",
+     "url": "https://nsearchives.nseindia.in/corporate/DBLOutComeofBMandpressrelease_06112016113847_106.zip",
+     "page": "DBLOutComeofBMandpressrelease.pdf#1",
+     "quote": "at its meeting\r\nheld on November 5, 2016 has considered and approved",
+     "sha256": "dfe4aa1f12058bfb481d18e88be351aa930c7f1e12a864301fd0e513d7a45e52",
+     "retrieved_utc": "2026-12-24T17:27:28+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2016-11-05",
+     "url": "https://nsearchives.nseindia.in/corporate/DBLOutComeofBMandpressrelease_06112016113847_106.zip",
+     "page": "DBLOutComeofBMandpressrelease.pdf#1",
+     "quote": "November 5, 2016",
+     "sha256": "dfe4aa1f12058bfb481d18e88be351aa930c7f1e12a864301fd0e513d7a45e52",
+     "retrieved_utc": "2026-12-24T17:27:28+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-01-29"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2018-10-30",
+     "url": "https://nsearchives.nseindia.in/corporate/Mchheda_20112018193459_StockExchangerecorddateintimation_336.zip",
+     "page": "StockExchangerecorddateintimation.pdf#1",
+     "quote": "the aforesaid Scheme has been implemented on October 30, 2018",
+     "sha256": "201d08f30e674452b4a6435688857d2a845c4d8a66d2e43c137d88cce1b3d5b8",
+     "retrieved_utc": "2026-12-24T16:59:21+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-10-30",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_3110201892234_SEintimationScheme_013.pdf",
+     "page": "1",
+     "quote": "approved October 30, 2018 to be the date for implementing the Scheme",
+     "sha256": "f826a8116cfc248e6ca2c5531d4f11ad10c0ca2d4ac2279d5449a257ddfbc371",
+     "retrieved_utc": "2026-12-24T17:12:36+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "2019-01-22",
+     "url": "https://nsearchives.nseindia.in/corporate/DALBHARAT_22012019171550_UpdateonListingandTrading_211.pdf",
+     "page": "1",
+     "quote": "have started trading today, 22nd January 2019.",
+     "sha256": "bfdc0ad8ebe572ebf403b1764d881e2623e75e7b5b9d925ca07db832fca809db",
+     "retrieved_utc": "2026-12-24T17:28:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": "2019-01-22"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "2 Odisha Cement shares of face value Rs.2 (after the scheme's reduction from Rs.10) for every 1 Dalmia Bharat share of face value Rs.2",
+     "url": "https://nsearchives.nseindia.in/corporate/DBLOutComeofBMandpressrelease_06112016113847_106.zip",
+     "page": "DBLOutComeofBMandpressrelease.pdf#5",
+     "quote": "issued 2 (two) equity shares of face value of INR 2 each fully paid up of ODCL, for every 1\n{one) equity shares of face value of INR 2 each fully paid up held in DBL.",
+     "sha256": "dfe4aa1f12058bfb481d18e88be351aa930c7f1e12a864301fd0e513d7a45e52",
+     "retrieved_utc": "2026-12-24T17:27:28+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2 Odisha Cement shares of Rs 2 for every 1 Dalmia Bharat share of Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/DBLOutComeofBMandpressrelease_06112016113847_106.zip",
+     "page": "DBLOutComeofBMandpressrelease.pdf#5",
+     "quote": "equity shares of face value of INR 2 each fully paid up held in DBL.",
+     "sha256": "dfe4aa1f12058bfb481d18e88be351aa930c7f1e12a864301fd0e513d7a45e52",
+     "retrieved_utc": "2026-12-24T17:27:28+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Odisha Cement Limited / OCL India Limited",
+    "symbol": "DALBHARAT / OCL",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/listcontract3_15102018192815_MergerOfOCLandRecordDateFixation_372.pdf",
+    "page": "1",
+    "quote": "October 26, 2018 to be the date for implementing the Scheme (”Implementation Date",
+    "sha256": "a7ce7dbfa52ace8d5e073290fd76f483fafe0040f07d82cdeb7ed89f8ad8303e",
+    "retrieved_utc": "2026-12-24T19:00:44+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Dalmia Bharat Limited / Odisha Cement Limited",
+    "symbol": "DALMIABHA / DALBHARAT",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/Mchheda_20112018193459_StockExchangerecorddateintimation_336.zip",
+    "page": "StockExchangerecorddateintimation.pdf#1",
+    "quote": "the aforesaid Scheme has been implemented on October 30, 2018",
+    "sha256": "201d08f30e674452b4a6435688857d2a845c4d8a66d2e43c137d88cce1b3d5b8",
+    "retrieved_utc": "2026-12-24T16:59:21+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Dalmia Bharat Limited / Odisha Cement Limited",
+    "symbol": "DALMIABHA",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/listcontract1_3110201892234_SEintimationScheme_013.pdf",
+    "page": "1",
+    "quote": "Scheme of Arrangement and Amalgamation amongst Dalmia Bharat Limited",
+    "sha256": "f826a8116cfc248e6ca2c5531d4f11ad10c0ca2d4ac2279d5449a257ddfbc371",
+    "retrieved_utc": "2026-12-24T17:12:36+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Odisha Cement Limited (merger of OCL India Limited)",
+    "symbol": "OCL",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/listcontract3_15102018192815_MergerOfOCLandRecordDateFixation_372.pdf",
+    "page": "2",
+    "quote": "fixed October 26, 2018",
+    "sha256": "a7ce7dbfa52ace8d5e073290fd76f483fafe0040f07d82cdeb7ed89f8ad8303e",
+    "retrieved_utc": "2026-12-24T19:00:44+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-DENABANK",
+  "company": "Dena Bank",
+  "symbol": "DENABANK",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-09-18",
+     "url": "https://nsearchives.nseindia.in/corporate/DENABANK_18092018153327_BSENSEClarification18092018_079.pdf",
+     "page": "1",
+     "quote": "decided that Dena Bank, Bank of Baroda and Vijaya \nBank may consider amalgamation",
+     "sha256": "0f724d55c30d5ed88944318fa5af185d14b91e87091899b239837a9762f0fed5",
+     "retrieved_utc": "2026-12-24T17:26:30+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-09-18",
+     "url": "https://nsearchives.nseindia.in/corporate/DENABANK_18092018153327_BSENSEClarification18092018_079.pdf",
+     "page": "1",
+     "quote": "may consider amalgamation of the three Banks.",
+     "sha256": "0f724d55c30d5ed88944318fa5af185d14b91e87091899b239837a9762f0fed5",
+     "retrieved_utc": "2026-12-24T17:26:30+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-12-21"
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "2019-04-08",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML40685.pdf",
+     "page": "1",
+     "quote": "with effect from April 08, 2019",
+     "sha256": "4c02841d79d22e8db21420c5d33f8ae04ce84aa9c16ec520a9ae57fd44bac9d4",
+     "retrieved_utc": "2026-12-24T17:01:19+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": "2019-04-08"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "110 Bank of Baroda shares of Rs.2 each for every 1000 Dena Bank shares of Rs.10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_212019155631_NSEBSE02012019_110.pdf",
+     "page": "1",
+     "quote": "110 equity shares of Rs. 2/- each of Bank of Baroda for every 1000 equity shares of Rs.10/- each of Dena Bank.",
+     "sha256": "7a05ea85e91291624c3b7d3279112491b8002a1ab00eecf9dc75e1b2a3995f5d",
+     "retrieved_utc": "2026-12-24T16:59:54+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "110 Bank of Baroda shares of Rs 2 per 1000 Dena Bank shares of Rs 10",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_212019155631_NSEBSE02012019_110.pdf",
+     "page": "1",
+     "quote": "110 equity shares of Rs. 2/- each of Bank of Baroda for every 1000 equity shares of Rs.10/- each of Dena Bank.",
+     "sha256": "7a05ea85e91291624c3b7d3279112491b8002a1ab00eecf9dc75e1b2a3995f5d",
+     "retrieved_utc": "2026-12-24T16:59:54+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Dena Bank / Bank of Baroda (Vijaya Bank also amalgamating)",
+    "symbol": "DENABANK / BANKBARODA",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/listcontract1_21022019134708_BANKOFBARODA_02_085.zip",
+    "page": "BANKOFBARODA.pdf#1",
+    "quote": "Amalgamation of Vijaya Bank and Dena Bank with Bank of Baroda",
+    "sha256": "26b5c45303d1a4200ea3244a37cada8a355f0ce22388ecff061d46b9a1796712",
+    "retrieved_utc": "2026-12-24T16:59:52+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Bank of Baroda",
+    "symbol": "BANKBARODA",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/BANKBARODA_01042019095708_Allotment_036.pdf",
+    "page": "1",
+    "quote": "Amalgamation of Vijaya Bank and Dena Bank with Bank of Baroda",
+    "sha256": "1382909eed138610096374f5c84b1daaba7a5fbf3162ab5eba5297acc1be0c4a",
+    "retrieved_utc": "2026-12-24T16:58:33+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-DHFL",
+  "company": "Dewan Housing Finance Corporation Limited",
+  "symbol": "DHFL",
+  "differences": [
+   {
+    "field": "last_trade_date",
+    "reading_A": {
+     "value": "2021-06-11",
+     "url": "https://nsearchives.nseindia.in/corporate/DHFL_12062021220516_1963_Regulation_30_Suspension_trading_equity_sharesdt12062021.pdf",
+     "page": "3",
+     "quote": "suspended from trading w.e.f. June 14, 2021 (i.e. closing hours of trading on June \n11, 2021)",
+     "sha256": "d273e9b1b8254066979a27438ad4d652eb9e83cbfa4a185c3eb24df19b11810a",
+     "retrieved_utc": "2026-12-24T18:57:48+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-06-11",
+     "url": "https://nsearchives.nseindia.in/corporate/DHFL_12062021220516_1963_Regulation_30_Suspension_trading_equity_sharesdt12062021.pdf",
+     "page": "3",
+     "quote": "w.e.f. June 14, 2021 (i.e. closing hours of trading on June",
+     "sha256": "d273e9b1b8254066979a27438ad4d652eb9e83cbfa4a185c3eb24df19b11810a",
+     "retrieved_utc": "2026-12-24T18:57:48+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/1993_Outcome_of_MC_Meeting_30_June_2021_13082021203542.pdf",
+     "page": "2",
+     "quote": "Face value\"' 10/",
+     "sha256": "8988c0a9b59bd10dee83787b7e938a4c67f3a8caa13dbe4011d20f1278b59013",
+     "retrieved_utc": "2026-12-24T18:58:32+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/1993_Outcome_of_MC_Meeting_30_June_2021_13082021203542.pdf",
+     "page": "16",
+     "quote": "Earnings per share (Face value of 'I: 10 each)",
+     "sha256": "8988c0a9b59bd10dee83787b7e938a4c67f3a8caa13dbe4011d20f1278b59013",
+     "retrieved_utc": "2026-12-24T18:58:32+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "terms_dated",
+    "reading_A": {
+     "value": "2021-06-09",
+     "document": "DHFL clarification on resolution plan status",
+     "url": "https://nsearchives.nseindia.in/corporate/DHFL_09062021105829_1960_clarification__regarding_resolution_plan_status_dt_09062021.pdf",
+     "page": "1",
+     "quote": "by way of a capital reduction without payment of any price to the shareholders/ such person.",
+     "sha256": "4626c8d1c921a1950dcdda807e60a3f56d8e470e538867b3e48f43ca7662a4cb",
+     "retrieved_utc": "2026-12-24T18:58:21+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-06-08",
+     "document": "DHFL clarification letter on NCLT approval (no value to equity)",
+     "url": "https://nsearchives.nseindia.in/corporate/DHFL_09062021105829_1960_clarification__regarding_resolution_plan_status_dt_09062021.pdf",
+     "page": "1",
+     "quote": "without payment of any price to the shareholders/ such person.",
+     "sha256": "4626c8d1c921a1950dcdda807e60a3f56d8e470e538867b3e48f43ca7662a4cb",
+     "retrieved_utc": "2026-12-24T18:58:21+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "all existing equity shares extinguished by capital reduction with no price; stated per the whole shareholding, no face value or share count basis",
+     "url": "https://nsearchives.nseindia.in/corporate/DHFL_09062021105829_1960_clarification__regarding_resolution_plan_status_dt_09062021.pdf",
+     "page": "1",
+     "quote": "by way of a capital reduction without payment of any price to the shareholders/ such person.",
+     "sha256": "4626c8d1c921a1950dcdda807e60a3f56d8e470e538867b3e48f43ca7662a4cb",
+     "retrieved_utc": "2026-12-24T18:58:21+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Dewan Housing Finance Corporation Limited / Piramal Capital & Housing Finance Limited",
+    "symbol": "DHFL",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/PEL_01102021100633_PEL_SE_Intimation_Reverse_Merger_20210930.pdf",
+    "page": "1",
+    "quote": "PCHFL has merged into DHFL with effect",
+    "sha256": "820a165093aeddf9ef9b440a2feadfe4efe8e1d712889033b4e6f8ac747a0c40",
+    "retrieved_utc": "2026-12-24T18:58:06+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Piramal Capital & Housing Finance Limited",
+    "symbol": "",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/PEL_01102021100633_PEL_SE_Intimation_Reverse_Merger_20210930.pdf",
+    "page": "1",
+    "quote": "PCHFL has merged into DHFL with effect",
+    "sha256": "820a165093aeddf9ef9b440a2feadfe4efe8e1d712889033b4e6f8ac747a0c40",
+    "retrieved_utc": "2026-12-24T18:58:06+00:00",
+    "quote_verified": true
+   }
+  ]
+ }
+]

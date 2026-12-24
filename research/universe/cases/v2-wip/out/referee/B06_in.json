@@ -1,0 +1,594 @@
+[
+ {
+  "id": "L2-HDIL",
+  "company": "Housing Development and Infrastructure Limited",
+  "symbol": "HDIL",
+  "differences": [
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "HDIL,Housing Development and Infrastructure Limited,BZ,24-JUL-2007,10,1,INE191I01012,10",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/HDIL_13012026160147_SE_Q1_and_Q2_HDIL.pdf",
+     "page": "3",
+     "quote": "(Face Value of Rs.10/- Per Share)",
+     "sha256": "e18d4046452fd5df009212c67be906bbd7427ea9140f5285c2d21e590b683816",
+     "retrieved_utc": "2026-12-24T19:03:25+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-HEXAWARE",
+  "company": "Hexaware Technologies Limited",
+  "symbol": "HEXAWARE",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2020-06-05",
+     "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_06092020145848_Intimation.pdf",
+     "page": "9",
+     "quote": "The receipt of the Offer Letter was intimated by the Company to the Stock Exchanges on June 5, 2020.",
+     "sha256": "44a7712c5f2839a2db5e8237b70bcd0760baaeb01d12150df671355ec934df30",
+     "retrieved_utc": "2026-12-24T17:06:13+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2020-06-05",
+     "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_05062020093520_Intimation.pdf",
+     "page": "1",
+     "quote": "Date: June 5, 2020",
+     "sha256": "f4a6e7a159e565aa883c19b16775b08be7823ead7bc0313ec4f2210d6f26fb17",
+     "retrieved_utc": "2026-12-24T19:03:17+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "cash_available_date",
+    "reading_A": {
+     "value": "2020-09-30",
+     "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_23092020091131_SubmissionofNewsPaperClippingsmadebyHTGlobal.pdf",
+     "page": "2",
+     "quote": "The last date for payment of consideration to all the Public Shareholders (in respect of whom no regulatory approvals are required) and whose Bids have been accepted will be Wednesday, September 30, 2020.",
+     "sha256": "b3f8a5b28e334c7db8f3c67c7e1f0212c60d699605ff24d82755c9cbbc2a54ec",
+     "retrieved_utc": "2026-12-24T17:06:19+00:00",
+     "quote_verified": false
+    },
+    "reading_B": {
+     "value": "2020-09-29",
+     "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_06092020145848_Intimation.pdf",
+     "page": "3",
+     "quote": "Proposed date for payment of consideration# Tuesday, September 29, 2020",
+     "sha256": "44a7712c5f2839a2db5e8237b70bcd0760baaeb01d12150df671355ec934df30",
+     "retrieved_utc": "2026-12-24T17:06:13+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "cash_payment_date",
+    "reading_A": {
+     "value": "2020-09-30",
+     "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_23092020091131_SubmissionofNewsPaperClippingsmadebyHTGlobal.pdf",
+     "page": "2",
+     "quote": "The last date for payment of consideration to all the Public Shareholders (in respect of whom no regulatory approvals are required) and whose Bids have been accepted will be Wednesday, September 30, 2020.",
+     "sha256": "b3f8a5b28e334c7db8f3c67c7e1f0212c60d699605ff24d82755c9cbbc2a54ec",
+     "retrieved_utc": "2026-12-24T17:06:19+00:00",
+     "quote_verified": false
+    },
+    "reading_B": {
+     "value": "2020-09-29",
+     "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_06092020145848_Intimation.pdf",
+     "page": "3",
+     "quote": "Proposed date for payment of consideration# Tuesday, September 29, 2020",
+     "sha256": "44a7712c5f2839a2db5e8237b70bcd0760baaeb01d12150df671355ec934df30",
+     "retrieved_utc": "2026-12-24T17:06:13+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Exit price Rs 475 per equity share of face value Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_06112020174218_CopyofExitLetterOfOffertoResidualShareholders.pdf",
+     "page": "20",
+     "quote": "for tender of Equity Shares of face value of Rs 2/- each of",
+     "sha256": "5bd4bd239fb16b82bc4b56e7c807da8128bfdc6f2d0c5125490f7d1cd94e2563",
+     "retrieved_utc": "2026-12-24T17:27:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Rs 475 per equity share of face value Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_06112020174218_CopyofExitLetterOfOffertoResidualShareholders.pdf",
+     "page": "2",
+     "quote": "fully paid-up equity shares of face value of Rs 2/- each",
+     "sha256": "5bd4bd239fb16b82bc4b56e7c807da8128bfdc6f2d0c5125490f7d1cd94e2563",
+     "retrieved_utc": "2026-12-24T17:27:59+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-INGVYSYABK",
+  "company": "ING Vysya Bank Limited",
+  "symbol": "INGVYSYABK",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Ratio is stated on Kotak shares of Rs 5 each for ING Vysya shares of Rs 10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/ing_amal_11202014175501_1.zip",
+     "page": "ing_amal.pdf#1",
+     "quote": "725 equity shares of Rs. 5/- each of Kotak Mahindra Bank for every 1000 equity shares of Rs. 10/- each held in ING Vysya Bank.",
+     "sha256": "ec220ee2664bbcf4aef359f52fb2d97cbb4094a8a5bb4487d136261026d19be8",
+     "retrieved_utc": "2026-12-24T17:12:14+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "725 Kotak shares of Rs 5 each for every 1000 ING Vysya shares of Rs 10 each (before Kotak's July 2015 1:1 bonus)",
+     "url": "https://nsearchives.nseindia.in/corporate/KOTAK_04212015125501_1.zip",
+     "page": "KOTAK.pdf#1",
+     "quote": "725 equity shares of Rs. 5 each of KMBL for every 1000 equity shares of Rs. 10 each held",
+     "sha256": "42033e233b75a3d5978bf402cfa6250d07e2a57c9c30690ec6e3ce5e2ede55dd",
+     "retrieved_utc": "2026-12-24T17:07:31+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-INNOIND",
+  "company": "Innoventive Industries Limited",
+  "symbol": "INNOIND",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "compulsory_delisting",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INNOIND&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "decided to delist (withdraw the admission to dealings in) equity shares of the Innoventive Industries Limited w.e.f. July 02, 2018.",
+     "sha256": "22895855782cbc4fa6089120c8e85fe50f7d036a008bb449192434a61f0ad42e",
+     "retrieved_utc": "2026-12-24T17:20:08+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.in/corporate/13th_Final_Public_Notice_15062018_English_18062018180110.zip",
+     "page": "13th_Final_Public_Notice_15062018_English.pdf#1",
+     "quote": "Companies delisted due to liquidation.",
+     "sha256": "0e4e9dcd89d9e07d3eeb739285971f981162da9f40d134e3271ce0d4e1b970f4",
+     "retrieved_utc": "2026-12-24T17:29:51+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "compulsory_delisting"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-02-28",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INNOIND&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "the Exchange on February 28, 2018 has issued public notice in the newspaper for",
+     "sha256": "22895855782cbc4fa6089120c8e85fe50f7d036a008bb449192434a61f0ad42e",
+     "retrieved_utc": "2026-12-24T17:20:08+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2017-12-14",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INNOIND&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "\"an_dt\":\"14-Dec-2017 11:05:00\",\"attFilePath\":null,\"attFileSize\":null,\"attchmntFile\":\"https://nsearchives.nseindia.in/corporate/IntimationtoSE_14122017110510_065.zip\",\"attchmntText\":\"Innoventive Industries Limited has informed the Exchange regarding 'Intimation of Liquidation Process and appointment of Liquidator'.",
+     "sha256": "22895855782cbc4fa6089120c8e85fe50f7d036a008bb449192434a61f0ad42e",
+     "retrieved_utc": "2026-12-24T17:20:08+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-02-28"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-INOXLEISUR",
+  "company": "INOX Leisure Limited",
+  "symbol": "INOXLEISUR",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Ratio stated on 10 INOX shares of Rs 10 each for 3 PVR shares of Rs 10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/INOXLEISUR_27032022150059_Regn_30_ILL_27032022.pdf",
+     "page": "1",
+     "quote": "holding 10 equity shares of INR 10 each fully paid up of the Company as on the Record Date (as defined in the Scheme) will receive 3 equity shares of INR 10 each fully paid up of the Transferee Company.",
+     "sha256": "5956af3fff94dae4c8b0611667d6d2e8483594ac0a21a046bd7a5ac285fc8da0",
+     "retrieved_utc": "2026-12-24T17:06:34+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "3 PVR shares of Rs 10 each for every 10 INOX shares of Rs 10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/INOXLEISUR_27032022150059_Regn_30_ILL_27032022.pdf",
+     "page": "1",
+     "quote": "shareholders of the \nCompany, holding 10 equity shares of INR 10 each fully paid up of the Company as on the \nRecord Date",
+     "sha256": "5956af3fff94dae4c8b0611667d6d2e8483594ac0a21a046bd7a5ac285fc8da0",
+     "retrieved_utc": "2026-12-24T17:06:34+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-IVRCLINFRA",
+  "company": "IVRCL Limited",
+  "symbol": "IVRCLINFRA",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "suspension",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/9366fa7d-cf4c-4d09-8622-1b7859479e4e.pdf",
+     "page": "21",
+     "quote": "The trading in the shares has been suspended by NSE & BSE from 3rd September 2019 due to Liquidation of the Company as a going concern.",
+     "sha256": "2421b7fba7ecb233a5568fb0bbe573ecfcd2f0aa5ccde5b81392db3cbf2ee875",
+     "retrieved_utc": "2026-12-24T17:13:26+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.in/corporate/IVRCLINFRA_29072019152126_NCLT_230.pdf",
+     "page": "1",
+     "quote": "the National Company Law Tribunal on 26th July \n2019 have allowed the application.",
+     "sha256": "bf66702c744c056261d9e81c9b514e27344c291fff0e9e93fc5860107b2f56c5",
+     "retrieved_utc": "2026-12-24T17:33:47+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "liquidation"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2019-09-03",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/9366fa7d-cf4c-4d09-8622-1b7859479e4e.pdf",
+     "page": "21",
+     "quote": "The trading in the shares has been suspended by NSE & BSE from 3rd September 2019 due to Liquidation of the Company as a going concern.",
+     "sha256": "2421b7fba7ecb233a5568fb0bbe573ecfcd2f0aa5ccde5b81392db3cbf2ee875",
+     "retrieved_utc": "2026-12-24T17:13:26+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-JBFIND",
+  "company": "JBF Industries Limited",
+  "symbol": "JBFIND",
+  "differences": [
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2023-03-13",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML55555.pdf",
+     "page": "1",
+     "quote": "trading in securities of below mentioned companies shall be suspended w.e.f. March 13, 2023.",
+     "sha256": "72e9645c0c4354446ffba4631fd5657b37cf5a4543229a5828d9a7927656801d",
+     "retrieved_utc": "2026-12-24T17:03:07+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2023-03-13",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML55555.pdf",
+     "page": "1",
+     "quote": "suspended w.e.f. March 13, 2023. Details are as under:",
+     "sha256": "72e9645c0c4354446ffba4631fd5657b37cf5a4543229a5828d9a7927656801d",
+     "retrieved_utc": "2026-12-24T17:03:07+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "none_documented"
+    },
+    "reading_B": {
+     "value": "none_documented"
+    },
+    "reading_C": "continues"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-JMTAUTOLTD",
+  "company": "JMT Auto Limited",
+  "symbol": "JMTAUTOLTD",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2023-08-21",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JMTAUTOLTD&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "Oral Order for Approval of Resolution Plan of Corporate Insolvency Resolution Process",
+     "sha256": "f9aeeae4b26dc8743b3ad69f97d0a035af1cbb68322dc2ce5147fdc68324794b",
+     "retrieved_utc": "2026-12-24T17:20:33+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2023-08-21",
+     "url": "https://nsearchives.nseindia.in/corporate/JMTAUTOLTD_22082023140859_Delisting_Disclosure_JMT_AUTO_LTD.pdf",
+     "page": "1",
+     "quote": "our disclosure dated 21 August 2023 wherein it was intimated that vide order dated \n21 August 2023",
+     "sha256": "b9b1edbe5441ac037f9659955b9dacfe6e831369a2fdcdf94766e75520073066",
+     "retrieved_utc": "2026-12-24T17:06:49+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2023-08-22"
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/JMT_AUTO_LTD_Audited_Financials_2022_23_28102023162735.pdf",
+     "page": "26",
+     "quote": "(Nominal value of share Re. 1 each)",
+     "sha256": "6534cde4b9a21c4381ae51cdac52a0c76bf44adbd76b4c006849d4dcc18ff615",
+     "retrieved_utc": "2026-12-24T18:55:03+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/JMT_AUTO_LTD_Audited_Financials_2022_23_28102023162735.pdf",
+     "page": "28",
+     "quote": "503,832,140 Equity Shares of Rs. 1/- each",
+     "sha256": "6534cde4b9a21c4381ae51cdac52a0c76bf44adbd76b4c006849d4dcc18ff615",
+     "retrieved_utc": "2026-12-24T18:55:03+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "cash_per_share",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not applicable"
+    },
+    "reading_C": 0
+   },
+   {
+    "field": "acquirer_symbol",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "RKFORGE",
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "RKFORGE,Ramkrishna Forgings Limited,EQ,05-MAY-2004,2,1,INE399G01023,2",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-JPINFRATEC",
+  "company": "Jaypee Infratech Limited",
+  "symbol": "JPINFRATEC",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2023-03-07",
+     "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_07032023161605_JIL_Disclosure_07032023.pdf",
+     "page": "1",
+     "quote": "the Hon'ble NCLT pronounced its order today on 7thMarch 2023",
+     "sha256": "d8fd96965148f5e0f3753e8d00308fef773bd0b4ab1962c24588648c61190af1",
+     "retrieved_utc": "2026-12-24T18:55:40+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2023-03-07",
+     "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_07032023161605_JIL_Disclosure_07032023.pdf",
+     "page": "1",
+     "quote": "pronounced its order today on 7thMarch 2023",
+     "sha256": "d8fd96965148f5e0f3753e8d00308fef773bd0b4ab1962c24588648c61190af1",
+     "retrieved_utc": "2026-12-24T18:55:40+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_20022025121509_Clarification_Dec2023_20022025.pdf",
+     "page": "6",
+     "quote": "Paid-up Equity Share Capital (Face Value of ₹ 10/- each )",
+     "sha256": "b23f0557366f5dbf945923bf23ae76d78607248bba025a14218e2988b230e2f1",
+     "retrieved_utc": "2026-12-24T18:56:01+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_20022025121509_Clarification_Dec2023_20022025.pdf",
+     "page": "6",
+     "quote": "Paid-up Equity Share Capital (Face Value of ₹ 10/- each )",
+     "sha256": "b23f0557366f5dbf945923bf23ae76d78607248bba025a14218e2988b230e2f1",
+     "retrieved_utc": "2026-12-24T18:56:01+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "cash_available_date",
+    "reading_A": {
+     "value": "2024-10-17",
+     "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_20022025121509_Clarification_Dec2023_20022025.pdf",
+     "page": "33",
+     "quote": "has been made in accordance with the approved resolution plan between 17th and 19th October 2024.",
+     "sha256": "b23f0557366f5dbf945923bf23ae76d78607248bba025a14218e2988b230e2f1",
+     "retrieved_utc": "2026-12-24T18:56:01+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2024-10-17",
+     "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_20022025121509_Clarification_Dec2023_20022025.pdf",
+     "page": "33",
+     "quote": "has been made in accordance with the approved resolution plan between 17th and 19th October 2024.",
+     "sha256": "b23f0557366f5dbf945923bf23ae76d78607248bba025a14218e2988b230e2f1",
+     "retrieved_utc": "2026-12-24T18:56:01+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "terms_dated",
+    "reading_A": {
+     "value": "2023-03-07",
+     "document": "Company disclosure of NCLT approval of resolution plan",
+     "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_07032023161605_JIL_Disclosure_07032023.pdf",
+     "page": "2",
+     "quote": "Public Existing shareholders shall be given an aggregate exit at a price of Rs. 0.14 crore",
+     "sha256": "d8fd96965148f5e0f3753e8d00308fef773bd0b4ab1962c24588648c61190af1",
+     "retrieved_utc": "2026-12-24T18:55:40+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-07-12",
+     "document": "Disclosure of 12 July 2021",
+     "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_12072021162841_Stock_Exchange_Disclosure_12072021.pdf",
+     "page": "2",
+     "quote": "0.14 crore which is not less than the liquidation value",
+     "sha256": "1ab1f54358a66783f86b58dc5c6c4e81349109dd6594d9974abc6dfe484a96fc",
+     "retrieved_utc": "2026-12-24T19:08:28+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Only an aggregate amount (Rs 0.14 crore) is stated, for public shareholders holding 54,19,33,497 equity shares; no per-share figure",
+     "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_20062024140606_2024_06_20_JIL_Clarification_Record_Date.pdf",
+     "page": "1",
+     "quote": "to determine public shareholders holding 54,19,33,497 equity shares entitled for payment of aggregate exit price of Rs. 0.14 crore",
+     "sha256": "f1248d6af36bcd576f58b31086fa331f8a48125971a7524d336e1b6aedf55495",
+     "retrieved_utc": "2026-12-24T17:06:55+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Aggregate Rs 0.14 crore for public shareholders holding 54,19,33,497 shares of Rs 10; no per-share figure printed",
+     "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_20062024140606_2024_06_20_JIL_Clarification_Record_Date.pdf",
+     "page": "1",
+     "quote": "54,19,33,497 equity \nshares entitled for \npayment of aggregate \nexit price of Rs. 0.14",
+     "sha256": "f1248d6af36bcd576f58b31086fa331f8a48125971a7524d336e1b6aedf55495",
+     "retrieved_utc": "2026-12-24T17:06:55+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Jaypee Infratech Limited",
+    "symbol": "JPINFRATEC",
+    "type": "reduction",
+    "ex_date": "2024-06-21",
+    "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_20062024140606_2024_06_20_JIL_Clarification_Record_Date.pdf",
+    "page": "1",
+    "quote": "Reduction of entire share Capital consisting of 138,89,33,497 equity shares; delisting and extinguishment thereof.",
+    "sha256": "f1248d6af36bcd576f58b31086fa331f8a48125971a7524d336e1b6aedf55495",
+    "retrieved_utc": "2026-12-24T17:06:55+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-JSLHISAR",
+  "company": "Jindal Stainless (Hisar) Limited",
+  "symbol": "JSLHISAR",
+  "differences": [
+   {
+    "field": "acquirer_face_value",
+    "reading_A": {
+     "value": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/JSLHISAR_29122020174132_outcome.pdf",
+     "page": "7",
+     "quote": "shares of face value of Rs. 2 each of the · Amalgamated",
+     "sha256": "e43ce816590e8fd3b6dec625dfc7aa890ed9070cd3d2d871a78b3a3a006d2eac",
+     "retrieved_utc": "2026-12-24T17:26:46+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 2,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML56316.pdf",
+     "page": "3",
+     "quote": "Face Value (In Rs.) 2",
+     "sha256": "79e476003033d4a0a24af0e203472af9e0402c25d8edf6f5872cbb5ca68444da",
+     "retrieved_utc": "2026-12-24T17:03:25+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "195 JSL shares of Rs 2 each for every 100 JSHL shares of Rs 2 each",
+     "url": "https://nsearchives.nseindia.in/corporate/JSLHISAR_29122020174132_outcome.pdf",
+     "page": "7",
+     "quote": "for every 100 (One Hundred} fully paid up equity shares of face value of Rs. 2 each",
+     "sha256": "e43ce816590e8fd3b6dec625dfc7aa890ed9070cd3d2d871a78b3a3a006d2eac",
+     "retrieved_utc": "2026-12-24T17:26:46+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "195 JSL shares of Rs 2 for every 100 JSHL shares of Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/JSLHISAR_29122020174132_outcome.pdf",
+     "page": "7",
+     "quote": "shall be issued and allotted as fully paid up equity \nshares to the eqtlity shareholders of the Amalgamating \nCompany No. 1, for every 100 (One Hundred} fully paid up \nequity shares of face value of Rs. 2 each",
+     "sha256": "e43ce816590e8fd3b6dec625dfc7aa890ed9070cd3d2d871a78b3a3a006d2eac",
+     "retrieved_utc": "2026-12-24T17:26:46+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Jindal Stainless Limited",
+    "symbol": "JSL",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/JSL_16032023192233_JSLINT.pdf",
+    "page": "1",
+    "quote": "taken on record the cancellation of 16,82,84,309 equity shares held by JSHL in the Company",
+    "sha256": "2769da7a16b390b0a37fa9842bfcd11a064f1c1b78f322fe3d556ab413990500",
+    "retrieved_utc": "2026-12-24T17:07:12+00:00",
+    "quote_verified": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,454 @@
+[
+ {
+  "id": "L2-UBHOLDINGS",
+  "list": 2,
+  "symbol": "UBHOLDINGS",
+  "list_symbols": [
+   "UBHOLDINGS"
+  ],
+  "company": "United Breweries (Holdings) Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=UBHOLDINGS&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-UJJIVAN",
+  "list": 2,
+  "symbol": "UJJIVAN",
+  "list_symbols": [
+   "UJJIVAN"
+  ],
+  "company": "Ujjivan Financial Services Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/corporate/UJJIVANSFB_06052024135940_13_Intimation_Allotment_Shares_Reverse_Merger_06052024.pdf",
+   "https://nsearchives.nseindia.com/corporate/UJJIVAN_19042024181253_07_Intimation_NCLT_Sanction_Reverse_Merger.pdf",
+   "https://nsearchives.nseindia.com/corporate/UJJIVAN_30042024014035_10_UFSL_INC_28_Intimation_30042024.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML62219.pdf",
+   "https://nsearchives.nseindia.in/corporate/UJJIVANSFB_06052024135940_13_Intimation_Allotment_Shares_Reverse_Merger_06052024.pdf",
+   "https://nsearchives.nseindia.in/corporate/UJJIVAN_19042024181253_07_Intimation_NCLT_Sanction_Reverse_Merger.pdf",
+   "https://nsearchives.nseindia.in/corporate/UJJIVAN_30042024014035_10_UFSL_INC_28_Intimation_30042024.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=UJJIVAN&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-UNITEDBNK",
+  "list": 2,
+  "symbol": "UNITEDBNK",
+  "list_symbols": [
+   "UNITEDBNK"
+  ],
+  "company": "United Bank of India",
+  "on_lists": [
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+   "https://nsearchives.nseindia.in/corporate/PNB_14042020130900_Intimation_trading_14042020.pdf",
+   "https://nsearchives.nseindia.in/corporate/UNITEDBNK_31082019130655_Amalgamation31082019_040.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=UNITEDBNK&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-UTTAMSTL",
+  "list": 2,
+  "symbol": "UTTAMSTL",
+  "list_symbols": [
+   "UTTAMSTL"
+  ],
+  "company": "Uttam Galva Steels Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=UTTAMSTL&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-VARUNSHIP",
+  "list": 2,
+  "symbol": "VARUNSHIP",
+  "list_symbols": [
+   "VARUNSHIP"
+  ],
+  "company": "Varun Shipping Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "demerger_entity",
+   "demerger_new_shares",
+   "demerger_old_shares",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/VarunShipping_NCCM_13122012.zip",
+   "https://nsearchives.nseindia.in/corporate/Varun_RD.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=VARUNSHIP&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=VARUNSHIP&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-VIDEOIND",
+  "list": 2,
+  "symbol": "VIDEOIND",
+  "list_symbols": [
+   "VIDEOIND"
+  ],
+  "company": "Videocon Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+   "https://nsearchives.nseindia.in/corporate/VIDEOIND_15062021194518_VILRecordDateIntimation.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=VIDEOIND&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-VIJAYABANK",
+  "list": 2,
+  "symbol": "VIJAYABANK",
+  "list_symbols": [
+   "VIJAYABANK"
+  ],
+  "company": "Vijaya Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/jyotsna_1892018184831_NSE_195.pdf",
+   "https://nsearchives.nseindia.in/corporate/listcontract3_2022019174427_BOBAmal_211.pdf",
+   "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20190405-46",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=VIJAYABANK&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-WABCOINDIA",
+  "list": 2,
+  "symbol": "WABCOINDIA",
+  "list_symbols": [
+   "WABCOINDIA"
+  ],
+  "company": null,
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ZFCVINDIA&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-WYETH",
+  "list": 2,
+  "symbol": "WYETH",
+  "list_symbols": [
+   "WYETH"
+  ],
+  "company": "Wyeth Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML28602.pdf",
+   "https://nsearchives.nseindia.in/corporate/Note_12022014173202_1.zip",
+   "https://nsearchives.nseindia.in/corporate/Wyeth-SE_12012014182901_1.zip",
+   "https://nsearchives.nseindia.in/corporate/pfizer_01132015082102_1.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=PFIZER&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=WYETH&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L3-ABIRLANUVO-2016-01-20",
+  "list": 3,
+  "symbol": "ABIRLANUVO",
+  "list_symbols": [
+   "ABIRLANUVO"
+  ],
+  "company": "Aditya Birla Nuvo Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "ABIRLANUVO",
+  "ex_date": "2016-01-20",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ABIRLANUVO&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true"
+  ]
+ }
+]

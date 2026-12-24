@@ -1,0 +1,380 @@
+[
+ {
+  "id": "L3-GAYAPROJ-2018-01-30",
+  "list": 3,
+  "symbol": "GAYAPROJ",
+  "list_symbols": [
+   "GAYAPROJ"
+  ],
+  "company": "Gayatri Projects Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "GAYAPROJ",
+  "ex_date": "2018-01-30",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Doc_18012018104925.zip",
+   "https://nsearchives.nseindia.in/corporate/SchemeEffectivedate_24112017115706_701.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true"
+  ]
+ },
+ {
+  "id": "L3-GRASIM-2017-07-19",
+  "list": 3,
+  "symbol": "GRASIM",
+  "list_symbols": [
+   "GRASIM"
+  ],
+  "company": "Grasim Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": true,
+  "export_symbol": "GRASIM",
+  "ex_date": "2017-07-19",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/GRASIM_23062017171214.zip",
+   "https://nsearchives.nseindia.in/corporate/GrasimSEsIntimationAgreementIssueAllotshares_29062017190206_353.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GRASIM&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true"
+  ]
+ },
+ {
+  "id": "L3-IIFL-2017-10-17",
+  "list": 3,
+  "symbol": "IIFL",
+  "list_symbols": [
+   "IIFL",
+   "INDIAINFO"
+  ],
+  "company": "IIFL Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "IIFL",
+  "ex_date": "2017-10-17",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/IIFL_RD_06102017204130.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=IIFL&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true"
+  ]
+ },
+ {
+  "id": "L3-IIFL-2019-05-30",
+  "list": 3,
+  "symbol": "IIFL",
+  "list_symbols": [
+   "IIFL",
+   "INDIAINFO"
+  ],
+  "company": "IIFL Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "IIFL",
+  "ex_date": "2019-05-30",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Joyce_16052019153814_IIFL_210.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=IIFL&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2019&to_date=31-12-2019&csv=true"
+  ]
+ },
+ {
+  "id": "L3-JINDALSAW-2016-08-25",
+  "list": 3,
+  "symbol": "JINDALSAW",
+  "list_symbols": [
+   "JINDALSAW"
+  ],
+  "company": "Jindal Saw Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "JINDALSAW",
+  "ex_date": "2016-08-25",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://bseindia.com/xml-data/corpfiling/CorpAttachment/2016/3/CEC78B7B_8809_4E47_A325_5EBAD15BEC5F_105624.pdf",
+   "https://nsearchives.nseindia.in/corporate/Synopsis.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true"
+  ]
+ },
+ {
+  "id": "L3-JSL-2015-11-19",
+  "list": 3,
+  "symbol": "JSL",
+  "list_symbols": [
+   "JSL"
+  ],
+  "company": "Jindal Stainless Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "JSL",
+  "ex_date": "2015-11-19",
+  "purpose": "Composite Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/JSL_RD_09112015183245.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSL&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true"
+  ]
+ },
+ {
+  "id": "L3-MARICO-2013-11-01",
+  "list": 3,
+  "symbol": "MARICO",
+  "list_symbols": [
+   "MARICO"
+  ],
+  "company": "Marico Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "MARICO",
+  "ex_date": "2013-11-01",
+  "purpose": "Scheme Of Arrangement And First Interim Dividend",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Marico.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MARICO&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2013&to_date=31-12-2013&csv=true"
+  ]
+ },
+ {
+  "id": "L3-MASTEK-2015-06-12",
+  "list": 3,
+  "symbol": "MASTEK",
+  "list_symbols": [
+   "MASTEK"
+  ],
+  "company": "Mastek Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "MASTEK",
+  "ex_date": "2015-06-12",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/mastek_040620150001_06042015183802_1.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MASTEK&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true"
+  ]
+ },
+ {
+  "id": "L3-MFSL-2016-01-27",
+  "list": 3,
+  "symbol": "MFSL",
+  "list_symbols": [
+   "MAX",
+   "MFSL"
+  ],
+  "company": "Max Financial Services Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "MFSL",
+  "ex_date": "2016-01-27",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "entity_2",
+   "new_shares_2",
+   "old_shares_2",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Max_synopsis_19012016200705.zip",
+   "https://nsearchives.nseindia.in/corporate/SEDISCLOSURE_15012016142542_138.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MFSL&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true"
+  ]
+ },
+ {
+  "id": "L3-RELCAPITAL-2017-09-05",
+  "list": 3,
+  "symbol": "RELCAPITAL",
+  "list_symbols": [
+   "RELCAPITAL"
+  ],
+  "company": "Reliance Capital Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "RELCAPITAL",
+  "ex_date": "2017-09-05",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Relcap_record_251.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true"
+  ]
+ }
+]

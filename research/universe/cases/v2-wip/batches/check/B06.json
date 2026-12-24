@@ -1,0 +1,485 @@
+[
+ {
+  "id": "L2-HDIL",
+  "list": 2,
+  "symbol": "HDIL",
+  "list_symbols": [
+   "HDIL"
+  ],
+  "company": "Housing Development and Infrastructure Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+   "https://nsearchives.nseindia.in/corporate/HDIL_08102025113931_Intimation_of_42nd_CoC_Meeting_.pdf",
+   "https://nsearchives.nseindia.in/corporate/HDIL_27062025213739_Intimation_SE_for_Approval_of_Resolution_Plans.pdf"
+  ]
+ },
+ {
+  "id": "L2-HEXAWARE",
+  "list": 2,
+  "symbol": "HEXAWARE",
+  "list_symbols": [
+   "HEXAWARE"
+  ],
+  "company": "Hexaware Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.in/corporate/HEXAWARE_06092020145848_Intimation.pdf",
+   "https://nsearchives.nseindia.in/corporate/HEXAWARE_06112020174218_CopyofExitLetterOfOffertoResidualShareholders.pdf",
+   "https://nsearchives.nseindia.in/corporate/HEXAWARE_19102020223622_Intimation.pdf",
+   "https://nsearchives.nseindia.in/corporate/HEXAWARE_23092020091131_SubmissionofNewsPaperClippingsmadebyHTGlobal.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=HEXAWARE&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-INGVYSYABK",
+  "list": 2,
+  "symbol": "INGVYSYABK",
+  "list_symbols": [
+   "INGVYSYABK"
+  ],
+  "company": "ING Vysya Bank Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.in/content/circulars/CML29527.pdf",
+   "https://nsearchives.nseindia.in/corporate/ING_01_04012015080802_1.zip",
+   "https://nsearchives.nseindia.in/corporate/KOTAK_04212015125501_1.zip",
+   "https://nsearchives.nseindia.in/corporate/ing_amal_11202014175501_1.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INGVYSYABK&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KOTAKBANK&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true"
+  ]
+ },
+ {
+  "id": "L2-INNOIND",
+  "list": 2,
+  "symbol": "INNOIND",
+  "list_symbols": [
+   "INNOIND"
+  ],
+  "company": "Innoventive Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+   "https://nsearchives.nseindia.in/corporate/INNOIND_31Mar14_B_05312014095102_.zip",
+   "https://nsearchives.nseindia.in/corporate/IntimationCIRP_25012017152215_888.zip",
+   "https://nsearchives.nseindia.in/corporate/IntimationtoSE_14122017110510_065.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INNOIND&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-INOXLEISUR",
+  "list": 2,
+  "symbol": "INOXLEISUR",
+  "list_symbols": [
+   "INOXLEISUR"
+  ],
+  "company": "INOX Leisure Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/corporate/PVR_23022023152037_PVRReg30IntimationletterShareallotment.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML55933.pdf",
+   "https://nsearchives.nseindia.in/corporate/INOXLEISUR_07022023131742_Intimation_se.pdf",
+   "https://nsearchives.nseindia.in/corporate/INOXLEISUR_27032022150059_Regn_30_ILL_27032022.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INOXLEISUR&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-IVRCLINFRA",
+  "list": 2,
+  "symbol": "IVRCLINFRA",
+  "list_symbols": [
+   "IVRCLINFRA"
+  ],
+  "company": "IVRCL Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+   "https://nsearchives.nseindia.in/corporate/IVRCLINFRA_29072019152126_NCLT_230.pdf",
+   "https://www.bseindia.com/xml-data/corpfiling/AttachHis/9366fa7d-cf4c-4d09-8622-1b7859479e4e.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=IVRCLINFRA&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=IVRCLINFRA&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-JBFIND",
+  "list": 2,
+  "symbol": "JBFIND",
+  "list_symbols": [
+   "JBFIND"
+  ],
+  "company": "JBF Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013",
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "NSE SOP suspension workbook (found by finder A)"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+   "https://nsearchives.nseindia.in/content/circulars/CML55555.pdf",
+   "https://nsearchives.nseindia.in/corporate/JBFIND_30012024152852_NCLTordercopy.pdf",
+   "https://nsearchives.nseindia.in/corporate/listcontract1_2882018143810_SchemeofCompromiseandArrangementNSE_223.pdf"
+  ]
+ },
+ {
+  "id": "L2-JMTAUTOLTD",
+  "list": 2,
+  "symbol": "JMTAUTOLTD",
+  "list_symbols": [
+   "JMTAUTOLTD"
+  ],
+  "company": "JMT Auto Limited",
+  "on_lists": [
+   "Aug2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_List__20261211122353.xlsx",
+   "https://nsearchives.nseindia.in/corporate/JMTAUTOLTD_22082023140859_Delisting_Disclosure_JMT_AUTO_LTD.pdf",
+   "https://nsearchives.nseindia.in/corporate/JMTAUTOLTD_23082023151311_JMT_AUTO_Detailed_Disclosure_Resolution_Plan_Reg_30.pdf",
+   "https://nsearchives.nseindia.in/corporate/JMT_AUTO_LTD_Audited_Financials_2022_23_28102023162735.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JMTAUTOLTD&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JMTAUTOLTD&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-JPINFRATEC",
+  "list": 2,
+  "symbol": "JPINFRATEC",
+  "list_symbols": [
+   "JPINFRATEC"
+  ],
+  "company": "Jaypee Infratech Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "aggregate_exit_price_rs_crore",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.in/corporate/JPINFRATEC_07032023161605_JIL_Disclosure_07032023.pdf",
+   "https://nsearchives.nseindia.in/corporate/JPINFRATEC_08032023163009_Second_disclosure_08032023.pdf",
+   "https://nsearchives.nseindia.in/corporate/JPINFRATEC_08062024162537_2024_06_08_JIL_BM_Outcome.pdf",
+   "https://nsearchives.nseindia.in/corporate/JPINFRATEC_20022025121509_Clarification_Dec2023_20022025.pdf",
+   "https://nsearchives.nseindia.in/corporate/JPINFRATEC_20062024140606_2024_06_20_JIL_Clarification_Record_Date.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JPINFRATEC&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JPINFRATEC&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-JSLHISAR",
+  "list": 2,
+  "symbol": "JSLHISAR",
+  "list_symbols": [
+   "JSLHISAR"
+  ],
+  "company": "Jindal Stainless (Hisar) Limited",
+  "on_lists": [
+   "Feb2022",
+   "Mar2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+   "https://nsearchives.nseindia.in/content/circulars/CML56316.pdf",
+   "https://nsearchives.nseindia.in/corporate/JSLHISAR_02032023181505_JSHLINT.pdf",
+   "https://nsearchives.nseindia.in/corporate/JSLHISAR_23022023191319_JSHLoutcome.pdf",
+   "https://nsearchives.nseindia.in/corporate/JSLHISAR_23022023191635_JSHLoutcome.pdf",
+   "https://nsearchives.nseindia.in/corporate/JSLHISAR_29122020174132_outcome.pdf",
+   "https://nsearchives.nseindia.in/corporate/JSLHISAR_29122020174713_JSHLPR.pdf",
+   "https://nsearchives.nseindia.in/corporate/JSL_16032023192233_JSLINT.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSLHISAR&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSLHISAR&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ }
+]

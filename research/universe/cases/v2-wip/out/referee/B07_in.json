@@ -1,0 +1,687 @@
+[
+ {
+  "id": "L2-JSWISPAT",
+  "company": null,
+  "symbol": "JSWISPAT",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 JSW Steel equity share of face value Rs 10 for every 72 fully paid-up JSWISL equity shares of face value Rs 10 held on the Record Date",
+     "url": "https://nsearchives.nseindia.in/corporate/JSW.zip",
+     "page": "stock exchange.pdf#1",
+     "quote": "For every 72 (Seventy Two) fully paid-up equity shares of face value of Rs 10/-",
+     "sha256": "b78e221259e50d0cd3b711d14c97c97a3f47972658b373cb49c4d91311eb8e05",
+     "retrieved_utc": "2026-12-24T17:07:18+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 JSW Steel equity share of face value Rs 10 for every 72 fully paid JSW Ispat equity shares of face value Rs 10",
+     "url": "https://nsearchives.nseindia.com/corporate/jswsteel_pr_03092012.zip",
+     "page": "jswsteel_pr_03092012.pdf#2",
+     "quote": "entitled to 1 (One) equity share of\nface value Rs. 10/- (Rupees Ten Only) each of the Company for every 72 (Seventy\nTwo) fully paid up equity shares of Rs. 10/- (Rupees Ten Only) each of JSW Ispat",
+     "sha256": "c597424c741b2bbe20da7dcf23b2035e7b298771aa1f8ecc1fc5a054795beb3b",
+     "retrieved_utc": "2026-12-24T17:32:10+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-JYOTISTRUC",
+  "company": "Jyoti Structures Limited",
+  "symbol": "JYOTISTRUC",
+  "differences": [
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 2,
+     "url": "https://nsearchives.nseindia.com/corporate/JYOTISTRUC_31MAR2013_B_Q4A.zip",
+     "page": "JYOTISTRUC_31mar2013_B.pdf#1",
+     "quote": "(Face value %. 2/- each)",
+     "sha256": "f186bc1e38408ef0b71d63e0b7d02d52287187299fafbfa9d1b6e82fcb00e970",
+     "retrieved_utc": "2026-12-24T19:09:32+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 2,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JYOTISTRUC&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "equity shares of face value of Rs. 2/- each on rights basis",
+     "sha256": "2f3ccae4eeff9f247a236a77208e9744c498a90374074850af8b59a7b7263221",
+     "retrieved_utc": "2026-12-24T19:10:48+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-KEMROCK",
+  "company": "Kemrock Industries and Exports Limited",
+  "symbol": "KEMROCK",
+  "differences": [
+   {
+    "field": "suspended_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2016-09-08",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML33002.pdf",
+     "page": "1",
+     "quote": "will be suspended w.e.f September 08, 2016 on account of non-compliance",
+     "sha256": "be1116a00db34791df877cef625ff208e6db02aeba8808da2fd83cd479c1467c",
+     "retrieved_utc": "2026-12-24T19:12:07+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.com/corporate/KEMROCK_results_14082015184733.zip",
+     "page": "KEMROCK_results.pdf#2",
+     "quote": "(Face value Rs. 10 per share)",
+     "sha256": "894fd60d3455c4e97cd24401fa9a467d4bb53b3743dedea7882fbce367d8be5e",
+     "retrieved_utc": "2026-12-24T19:00:20+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.com/corporate/KEMROCK_results_14082015184733.zip",
+     "page": "KEMROCK_results.pdf#2",
+     "quote": "(Face value Rs. 10 per share)",
+     "sha256": "894fd60d3455c4e97cd24401fa9a467d4bb53b3743dedea7882fbce367d8be5e",
+     "retrieved_utc": "2026-12-24T19:00:20+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-KGL",
+  "company": "Karuturi Global Limited",
+  "symbol": "KGL",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "liquidation",
+     "url": "https://ibbi.gov.in//uploads/order/d598784457a95639f1a869b1eb8d01d1.pdf",
+     "page": "4",
+     "quote": "Corporate Debtor to be liquidated in the manner as laid down",
+     "sha256": "4c7c4c08b46ab5a8bc0bf887732f82353b34b1aaacb323781b8b787ae7a795ed",
+     "retrieved_utc": "2026-12-24T18:56:43+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML47886.pdf",
+     "page": "1",
+     "quote": "on account of initiation of Liquidation by Hon’ble National Company Law Tribunal",
+     "sha256": "eee8b3012fab61ccfc9ce97024f476dccae1a6a6e9e1e26cb6590fe7def37454",
+     "retrieved_utc": "2026-12-24T19:12:44+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "suspension"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2020-09-14",
+     "url": "https://nsearchives.nseindia.com/corporate/KGL_14092020231625_LiquidationExchangeNotification.pdf",
+     "page": "1",
+     "quote": "Date: l4-09-2020",
+     "sha256": "60e624c4041dc6817ef4a45966f2d5aeaf9924745dfd0bbc047dcbeed928662f",
+     "retrieved_utc": "2026-12-24T18:56:06+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2020-09-14",
+     "url": "https://nsearchives.nseindia.com/corporate/KGL_14092020231625_LiquidationExchangeNotification.pdf",
+     "page": "1",
+     "quote": "Date: l4-09-2020",
+     "sha256": "60e624c4041dc6817ef4a45966f2d5aeaf9924745dfd0bbc047dcbeed928662f",
+     "retrieved_utc": "2026-12-24T18:56:06+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "last_trade_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2021-04-12",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML47886.pdf",
+     "page": "1",
+     "quote": "will be suspended with effect from April 13, 2021 (Closing hour of trading on April \n12, 2021) on account of initiation of Liquidation",
+     "sha256": "eee8b3012fab61ccfc9ce97024f476dccae1a6a6e9e1e26cb6590fe7def37454",
+     "retrieved_utc": "2026-12-24T19:12:44+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-KSK",
+  "company": "KSK Energy Ventures Limited",
+  "symbol": "KSK",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.in/corporate/KSK_22062021105337_3_Delisting_of_securities.pdf",
+     "page": "2",
+     "quote": "disposing of Liquidation process of the Company",
+     "sha256": "e600cc85ec5ba3f90e428d5fc04d4e2d42401e3fd9a9da24d356fc29dc74f6fd",
+     "retrieved_utc": "2026-12-24T17:07:39+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.com/corporate/KSK_22062021105616_3_Updates.pdf",
+     "page": "4",
+     "quote": "existing shareholders will become claimants from liquidation proceeds under section 53 of the IBC",
+     "sha256": "d2d5d980ca59c71c5d9133b7eae8eda855a4555e7cdf77ae6bce99f68ca67af3",
+     "retrieved_utc": "2026-12-24T17:36:47+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "insolvency_resolution"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2020-03-02",
+     "url": "https://nsearchives.nseindia.com/corporate/KSK_02032020175612_KSKEVLREg30Intimation.pdf",
+     "page": "1",
+     "quote": "to proceed for liquidation of the Company",
+     "sha256": "1766e76371966fd34c5584fd412f8a530deffb77dc1e84803f3e1fe0f7e6ef45",
+     "retrieved_utc": "2026-12-24T17:37:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2020-03-02",
+     "url": "https://nsearchives.nseindia.com/corporate/KSK_02032020175612_KSKEVLREg30Intimation.pdf",
+     "page": "1",
+     "quote": "Date: 2nd March, 2020",
+     "sha256": "1766e76371966fd34c5584fd412f8a530deffb77dc1e84803f3e1fe0f7e6ef45",
+     "retrieved_utc": "2026-12-24T17:37:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2021-06-22"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-KSOILS",
+  "company": "K S Oils Limited",
+  "symbol": "KSOILS",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2016-12-04",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KSOILS&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "on December 04, 2016  has  issued public notice in the newspaper for compulsory delisting",
+     "sha256": "d23c35c191082aa15eed52feb1304b7d958ad803db7fb48901efb04ea4b5f776",
+     "retrieved_utc": "2026-12-24T17:23:21+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2016-12-04",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KSOILS&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "the Exchange on December 04, 2016  has  issued public notice in the newspaper for compulsory delisting",
+     "sha256": "d23c35c191082aa15eed52feb1304b7d958ad803db7fb48901efb04ea4b5f776",
+     "retrieved_utc": "2026-12-24T17:23:21+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2016-12-07"
+   },
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "none_documented"
+    },
+    "reading_B": {
+     "value": "continues",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KSOILS&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "Withdrawal of delisting of equity shares of K.S. Oil Limited (KSOILS)",
+     "sha256": "d23c35c191082aa15eed52feb1304b7d958ad803db7fb48901efb04ea4b5f776",
+     "retrieved_utc": "2026-12-24T17:23:21+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "none_documented"
+   },
+   {
+    "field": "record_date",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "2025-07-15",
+     "url": "https://nsearchives.nseindia.com/corporate/KSOILS_03072025120003_Notice_of_Record_Date_for_Reduction_of_Capital_NCLT_Order.pdf",
+     "page": "1",
+     "quote": "The record date is July \n15, 2025 for extinguishment/Cancellation",
+     "sha256": "342309c6f6de9438864fdca756a4347a33d246a33a231383d125d21a7e37f3c4",
+     "retrieved_utc": "2026-12-24T18:59:33+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "allotment_date",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "2025-08-01",
+     "url": "https://nsearchives.nseindia.com/corporate/KSOILS_01082025153904_Intimation_of_Allotment_pursuant_to_NCLT_order.pdf",
+     "page": "1",
+     "quote": "allotment of 84,92,549 (Eighty Four Lakh Ninety Two Thousand Five Hundred Forty Nine) equity shares",
+     "sha256": "b89dee0f082d3a42cd3e16d797749bf21f373aceab6e559687531a70f97f87d8",
+     "retrieved_utc": "2026-12-24T18:59:12+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "K S Oils Limited",
+    "symbol": "KSOILS",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/KSOILS_03072025120003_Notice_of_Record_Date_for_Reduction_of_Capital_NCLT_Order.pdf",
+    "page": "1",
+    "quote": "continue to own 1 Equity shares in the Company for every 50 shares",
+    "sha256": "342309c6f6de9438864fdca756a4347a33d246a33a231383d125d21a7e37f3c4",
+    "retrieved_utc": "2026-12-24T18:59:33+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-KWALITY",
+  "company": "kwality limited",
+  "symbol": "KWALITY",
+  "differences": [
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 1,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KWALITY&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "equity shares of face value of Rs. 1/- each allotted to Ms. Sonika Gupta",
+     "sha256": "9a9df32a4729b1145f086ff86af09505005795e913add1546f0c324bff3c88cf",
+     "retrieved_utc": "2026-12-24T17:23:39+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML35351.pdf",
+     "page": "4",
+     "quote": "Equity shares of Re. 1/- each issued under ESOP.",
+     "sha256": "3fd57e7c33420d555042a53ce7be3c18bb1ce1a427aed0a246efde2c7ec98716",
+     "retrieved_utc": "2026-12-24T17:01:04+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-LAKSHVILAS",
+  "company": "Lakshmi Vilas Bank Limited",
+  "symbol": "LAKSHVILAS",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2020-11-17",
+     "url": "https://nsearchives.nseindia.in/corporate/LAKSHVILAS_17112020193112_LettertoSE17112020.pdf",
+     "page": "6",
+     "quote": "RBI announces Draft Scheme of Amalgamation",
+     "sha256": "ef1c99ff2a0ff1766b86b00d5b06209db7ca2855bc8849b93e0ea8f4a44a4b8e",
+     "retrieved_utc": "2026-12-24T17:07:45+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2020-11-17",
+     "url": "https://nsearchives.nseindia.in/corporate/LAKSHVILAS_17112020193112_LettertoSE17112020.pdf",
+     "page": "6",
+     "quote": "draft scheme of \namalgamation of The Lakshmi Vilas Bank Ltd. (LVB) with DBS Bank India Ltd.",
+     "sha256": "ef1c99ff2a0ff1766b86b00d5b06209db7ca2855bc8849b93e0ea8f4a44a4b8e",
+     "retrieved_utc": "2026-12-24T17:07:45+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2020-11-25"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-LITL",
+  "company": "Lanco Infratech Limited",
+  "symbol": "LITL",
+  "differences": [
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 1,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=LITL&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "allotment of Equity Shares of Re.1/- each",
+     "sha256": "8b1c8f0da448715e147431961f2772799f711ff9fcadbb046ca050c7c1922dee",
+     "retrieved_utc": "2026-12-24T17:24:40+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/LITLFinacialResults31122017_14022018161140.zip",
+     "page": "LITLFinacialResults31122017.pdf#2",
+     "quote": "(face vatue of Re.1/- per share)",
+     "sha256": "c3e44bf04cad6d51e11c3d04d5101639c1b5b811fbe784d88c05fec5d8201c27",
+     "retrieved_utc": "2026-12-24T19:15:59+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-MANDHANA",
+  "company": "Mandhana Industries Limited",
+  "symbol": "MANDHANA",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "insolvency_resolution",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_04022019120904_Mandhna_073.PDF",
+     "page": "1",
+     "quote": "whose shares shall stand reduced, pursuant to the Resolution",
+     "sha256": "b601488a10cf6216d0e883b108246c6799bd7e479d0c8c8e9451e05b9225289b",
+     "retrieved_utc": "2026-12-24T17:12:20+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "insolvency_resolution",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+     "page": "CML41178.pdf#1",
+     "quote": "post capital \nreduction pursuant to Resolution Plan approved by NCLT vide order dated November 30, 2018",
+     "sha256": "0fa8ff719cba7a4a2a6635f05e8181ddc873006fe74093f3c10359b8c3a0cde8",
+     "retrieved_utc": "2026-12-24T17:01:23+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "capital_reduction"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-07-10",
+     "url": "https://nsearchives.nseindia.com/corporate/ApprovalofresolutionbyCOC_10072018134941_510.zip",
+     "page": "ApprovalofresolutionbyCOC.pdf#1",
+     "quote": "has approved the \nresolution plan with requisite majority",
+     "sha256": "e13c06998d53f808ef881fe6325714582284df8aca45a81b4a5218bfa3893b96",
+     "retrieved_utc": "2026-12-24T17:33:41+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-07-10",
+     "url": "https://nsearchives.nseindia.com/corporate/ApprovalofresolutionbyCOC_10072018134941_510.zip",
+     "page": "ApprovalofresolutionbyCOC.pdf#1",
+     "quote": "10th July, 2018",
+     "sha256": "e13c06998d53f808ef881fe6325714582284df8aca45a81b4a5218bfa3893b96",
+     "retrieved_utc": "2026-12-24T17:33:41+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-12-04"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2019-02-18",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+     "page": "MIL_SHP.pdf#1",
+     "quote": "indicate date of allotment/extinguishment: 18th February, 2019",
+     "sha256": "0fa8ff719cba7a4a2a6635f05e8181ddc873006fe74093f3c10359b8c3a0cde8",
+     "retrieved_utc": "2026-12-24T17:01:23+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": null
+   },
+   {
+    "field": "trading_resumed",
+    "reading_A": {
+     "value": "yes",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+     "page": "CML41178.pdf#1",
+     "quote": "Recommencement of trading in equity shares of Mandhana Industries Limited post capital",
+     "sha256": "0fa8ff719cba7a4a2a6635f05e8181ddc873006fe74093f3c10359b8c3a0cde8",
+     "retrieved_utc": "2026-12-24T17:01:23+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "yes",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+     "page": "CML41178.pdf#1",
+     "quote": "with effect from June 04, 2019",
+     "sha256": "0fa8ff719cba7a4a2a6635f05e8181ddc873006fe74093f3c10359b8c3a0cde8",
+     "retrieved_utc": "2026-12-24T17:01:23+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "no"
+   },
+   {
+    "field": "swap_new_shares",
+    "reading_A": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_04022019120904_Mandhna_073.PDF",
+     "page": "1",
+     "quote": "reduced to 1/10th (One Tenth)",
+     "sha256": "b601488a10cf6216d0e883b108246c6799bd7e479d0c8c8e9451e05b9225289b",
+     "retrieved_utc": "2026-12-24T17:12:20+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not applicable"
+    },
+    "reading_C": 1
+   },
+   {
+    "field": "swap_old_shares",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_04022019120904_Mandhna_073.PDF",
+     "page": "1",
+     "quote": "reduced to 1/10th (One Tenth)",
+     "sha256": "b601488a10cf6216d0e883b108246c6799bd7e479d0c8c8e9451e05b9225289b",
+     "retrieved_utc": "2026-12-24T17:12:20+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not applicable"
+    },
+    "reading_C": 10
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "2019-06-04",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+     "page": "CML41178.pdf#1",
+     "quote": "This circular shall be effective from June 04, 2019.",
+     "sha256": "0fa8ff719cba7a4a2a6635f05e8181ddc873006fe74093f3c10359b8c3a0cde8",
+     "retrieved_utc": "2026-12-24T17:01:23+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-06-04",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+     "page": "CML41178.pdf#1",
+     "quote": "with effect from June 04, 2019",
+     "sha256": "0fa8ff719cba7a4a2a6635f05e8181ddc873006fe74093f3c10359b8c3a0cde8",
+     "retrieved_utc": "2026-12-24T17:01:23+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "resumed_date",
+    "reading_A": {
+     "value": "2019-06-04",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+     "page": "CML41178.pdf#1",
+     "quote": "list of securities further admitted to dealings on the National Stock \nExchange (Capital Market segment) with effect from June 04, 2019",
+     "sha256": "0fa8ff719cba7a4a2a6635f05e8181ddc873006fe74093f3c10359b8c3a0cde8",
+     "retrieved_utc": "2026-12-24T17:01:23+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-06-04",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+     "page": "CML41178.pdf#1",
+     "quote": "with effect from June 04, 2019",
+     "sha256": "0fa8ff719cba7a4a2a6635f05e8181ddc873006fe74093f3c10359b8c3a0cde8",
+     "retrieved_utc": "2026-12-24T17:01:23+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "allotment_date",
+    "reading_A": {
+     "value": "2019-02-18",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+     "page": "MIL_SHP.pdf#1",
+     "quote": "indicate date of allotment/extinguishment: 18th February, 2019",
+     "sha256": "0fa8ff719cba7a4a2a6635f05e8181ddc873006fe74093f3c10359b8c3a0cde8",
+     "retrieved_utc": "2026-12-24T17:01:23+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "per existing equity share held on the record date: number of shares reduced to one tenth (fraction rounded to 1); shares of Rs 10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_04022019120904_Mandhna_073.PDF",
+     "page": "1",
+     "quote": "the number of Equity \nShares existing as on record date shall be reduced to 1/10th (One Tenth)",
+     "sha256": "b601488a10cf6216d0e883b108246c6799bd7e479d0c8c8e9451e05b9225289b",
+     "retrieved_utc": "2026-12-24T17:12:20+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "existing number of shares reduced to 1/10th; shares of Rs 10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract4_6122018143913_IntimationofNCLTOrdersalientfeatures_083.pdf",
+     "page": "1",
+     "quote": "reduced to 1/10thby reduction in number of shares",
+     "sha256": "767075524c75087e7e29237f519ea0e3e3ca89ef53bc98562dea3c401135e149",
+     "retrieved_utc": "2026-12-24T17:12:48+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Mandhana Industries Limited",
+    "symbol": "MANDHANA",
+    "type": "demerger",
+    "ex_date": "2016-09-22",
+    "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+    "page": "1",
+    "quote": "Scheme Of Demerger",
+    "sha256": "8b3e9e251215e187b982be29d93e081d6e47056a4c95dab0fe9a14228d836eb5",
+    "retrieved_utc": "2026-12-24T16:56:41+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "GB Global Limited",
+    "symbol": "GBGLOBAL",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/GBGLOBAL_02062021162416_SalientFeaturesResolutionPlan.pdf",
+    "page": "3",
+    "quote": "written down from \n33,14,295 to 33,145 shares of INR 10 each",
+    "sha256": "438cd2012b8398099c82bdc4d017a35eb34e770d260d11f53dcad32eb98b8e0b",
+    "retrieved_utc": "2026-12-24T17:34:38+00:00",
+    "quote_verified": true
+   }
+  ]
+ }
+]

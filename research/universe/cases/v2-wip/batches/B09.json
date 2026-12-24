@@ -1,0 +1,459 @@
+[
+ {
+  "id": "L2-ORCHIDPHAR",
+  "list": 2,
+  "symbol": "ORCHIDPHAR",
+  "list_symbols": [
+   "ORCHIDCHEM"
+  ],
+  "company": "Orchid Pharma Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML46195.zip",
+   "https://nsearchives.nseindia.in/corporate/listcontract3_17072019173458_Orchid_RD_250.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ORCHIDPHAR&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-ORIENTBANK",
+  "list": 2,
+  "symbol": "ORIENTBANK",
+  "list_symbols": [
+   "ORIENTBANK"
+  ],
+  "company": "Oriental Bank of Commerce",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/ORIENTBANK_30082019192148_Reg30_515.pdf",
+   "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+   "https://nsearchives.nseindia.in/corporate/PNB_14042020130900_Intimation_trading_14042020.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ORIENTBANK&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-POLARIS",
+  "list": 2,
+  "symbol": "POLARIS",
+  "list_symbols": [
+   "POLARIS"
+  ],
+  "company": "POLARIS CONSULTING & SERVICES LIMITED",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/exitofferltrtoSE_12072018142936_407.zip",
+   "https://nsearchives.nseindia.in/corporate/ltrtose8218_08022018193333_100.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=POLARIS&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-PSL",
+  "list": 2,
+  "symbol": "PSL",
+  "list_symbols": [
+   "PSL"
+  ],
+  "company": "PSL Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/PSL_20042023182600_FPN.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=PSL&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=PSL&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-PUNJLLOYD",
+  "list": 2,
+  "symbol": "PUNJLLOYD",
+  "list_symbols": [
+   "PUNJLLOYD"
+  ],
+  "company": "Punj Lloyd Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+   "https://nsearchives.nseindia.in/corporate/PUNJLLOYD_31052022160008_SEBILODRREG30IntimationCIRPliquidation.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=PUNJLLOYD&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-RANBAXY",
+  "list": 2,
+  "symbol": "RANBAXY",
+  "list_symbols": [
+   "RANBAXY"
+  ],
+  "company": "Ranbaxy Laboratories Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML29464.pdf",
+   "https://nsearchives.nseindia.in/corporate/SUNPHARMA_update00000_03242015170402_1.zip",
+   "https://nsearchives.nseindia.in/corporate/sunpharma_04102015175001_1.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RANBAXY&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SUNPHARMA&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-RCOM",
+  "list": 2,
+  "symbol": "RCOM",
+  "list_symbols": [
+   "RCOM"
+  ],
+  "company": "Reliance Communications Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "listed_on_retrieval_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+  ]
+ },
+ {
+  "id": "L2-REIAGROLTD",
+  "list": 2,
+  "symbol": "REIAGROLTD",
+  "list_symbols": [
+   "REIAGROLTD"
+  ],
+  "company": "Rei Agro Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/15th_Final_Public_Notice_17082018_English_16082018182757.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=REIAGROLTD&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-RELCAPITAL",
+  "list": 2,
+  "symbol": "RELCAPITAL",
+  "list_symbols": [
+   "RELCAPITAL"
+  ],
+  "company": "Reliance Capital Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/RELCAPITAL_01102024155937_Intimation_Ext_AGM_date_01102024.pdf",
+   "https://nsearchives.nseindia.in/corporate/RELCAPITAL_28022024102347_NCLT_detailed_disclosure_28022024.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RELCAPITAL&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-ROLTA",
+  "list": 2,
+  "symbol": "ROLTA",
+  "list_symbols": [
+   "ROLTA"
+  ],
+  "company": "Rolta India Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/ROLTA_31122025190947_RoltaRecordDateDisclosure.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ROLTA&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ROLTA&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ }
+]

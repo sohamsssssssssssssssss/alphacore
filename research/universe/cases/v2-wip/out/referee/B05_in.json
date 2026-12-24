@@ -1,0 +1,723 @@
+[
+ {
+  "id": "L2-GDL",
+  "company": "Gateway Distriparks Limited",
+  "symbol": "GDL",
+  "differences": [
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2021-12-28",
+     "url": "https://nsearchives.nseindia.in/corporate/GDL_29122021104031_GDLINC28.pdf",
+     "page": "1",
+     "quote": "Date” of the Scheme shall be 28 December 2021",
+     "sha256": "ac845b9455c14d26e024fa7796305884af3168e15e265a850a3a6c5d7fddb018",
+     "retrieved_utc": "2026-12-24T17:27:49+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-12-28",
+     "url": "https://nsearchives.nseindia.in/corporate/GDL_29122021104031_GDLINC28.pdf",
+     "page": "1",
+     "quote": "The “Effective \nDate” of the Scheme shall be 28 December 2021",
+     "sha256": "ac845b9455c14d26e024fa7796305884af3168e15e265a850a3a6c5d7fddb018",
+     "retrieved_utc": "2026-12-24T17:27:49+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "2022-03-22",
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "GATEWAY,Gateway Distriparks Limited,EQ,22-MAR-2022,10,1,INE079J01017,10",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": "2022-03-22"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Stated per 1 fully paid GDL share of face value Rs 10, giving GRFL shares of face value Rs 10 (GDL share count as held on the Record Date)",
+     "url": "https://nsearchives.nseindia.in/corporate/GDL_28092020134441_GDLOUTCOMEREG30.pdf",
+     "page": "6",
+     "quote": "4(four) fully paid up equity shares of GRFL of INR 10 (Rupees 10) each, for every 1 (one) fully paid up equity shares of INR 10 (Rupees Ten) each",
+     "sha256": "1e3fe159575870699aeff18c84b01892acf08674c9c32ee21e0ce3d1d469c811",
+     "retrieved_utc": "2026-12-24T17:27:35+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "4 GRFL shares of INR 10 each for every 1 GDL share of INR 10 each",
+     "url": "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/IM_GATEWAY.pdf",
+     "page": "68",
+     "quote": "4 (Four) \nequity shares of GRFL of INR 10 each fully paid up for every 1 (One) equity share of GDL of INR 10 each",
+     "sha256": "4fef57186162d805ffa7bb3bc6b62814bf72b3259107e86609fe1b687b13df81",
+     "retrieved_utc": "2026-12-24T17:30:07+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "both",
+    "symbol": "GDL",
+    "type": "scheme",
+    "ex_date": "2022-01-05",
+    "url": "https://nsearchives.nseindia.in/corporate/GDL_28092020134441_GDLOUTCOMEREG30.pdf",
+    "page": "1",
+    "quote": "amalgamation (merger by absorption) of the Company (post amalgamation of GEIPL with the Company) with Gateway Rail Freight Limited",
+    "sha256": "1e3fe159575870699aeff18c84b01892acf08674c9c32ee21e0ce3d1d469c811",
+    "retrieved_utc": "2026-12-24T17:27:35+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Gateway Rail Freight Limited",
+    "symbol": "GATEWAY (unlisted then)",
+    "type": "reduction",
+    "ex_date": "2021-12-28",
+    "url": "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/IM_GATEWAY.pdf",
+    "page": "37",
+    "quote": "Cancelled pursuant to the",
+    "sha256": "4fef57186162d805ffa7bb3bc6b62814bf72b3259107e86609fe1b687b13df81",
+    "retrieved_utc": "2026-12-24T17:30:07+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Gateway Distriparks Limited",
+    "symbol": "GDL",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/GDL_28092020134441_GDLOUTCOMEREG30.pdf",
+    "page": "6",
+    "quote": "4(four) fully paid up equity shares of GRFL of INR 10 (Rupees 10) each, for every 1 (one) fully paid",
+    "sha256": "1e3fe159575870699aeff18c84b01892acf08674c9c32ee21e0ce3d1d469c811",
+    "retrieved_utc": "2026-12-24T17:27:35+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-GEODESIC",
+  "company": "Geodesic Limited",
+  "symbol": "GEODESIC",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-08-16",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GEODESIC&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "\"an_dt\":\"16-Aug-2018 18:29:00\",\"attFilePath\":null,\"attFileSize\":null,\"attchmntFile\":\"https://nsearchives.nseindia.in/corporate/15th_Final_Public_Notice_17082018_English_16082018182904.zip\",\"attchmntText\":\"Members of the Exchange are hereby notified that in terms of Securities and Exchange Board of India (Delisting of Equity Shares) Regulations, 2009, Section 21A of the Securities Contract (Regulations) Act, 1956, Securities Contract (Regulations) Rules, 1957 and Bye Laws & Regulations of National Stock Exchange of India Limited, it has been decided to delist (withdraw the admission to dealings in) the equity shares of the Geodesic Limited w.e.f. September 11, 2018",
+     "sha256": "1223c24ea1494cb2c50248d8fe73aa3b35e6537bf4b93a052a94a288e1005c6d",
+     "retrieved_utc": "2026-12-24T17:18:27+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-02-02",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GEODESIC&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "the Exchange on February 02, 2018 has issued public notice in the newspaper for proposed compulsory delisting",
+     "sha256": "1223c24ea1494cb2c50248d8fe73aa3b35e6537bf4b93a052a94a288e1005c6d",
+     "retrieved_utc": "2026-12-24T17:18:27+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-02-02"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-GEOMETRIC",
+  "company": "Geometric Limited",
+  "symbol": "GEOMETRIC",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2016-04-01",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GEOMETRIC&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "Outcome of Board Meeting of the Company held on April 01, 2016",
+     "sha256": "bae033e21fab7166c484b3cde4358201031279adf09cd422fd2f6022c53c00ea",
+     "retrieved_utc": "2026-12-24T17:18:33+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2016-04-01",
+     "url": "https://nsearchives.nseindia.in/corporate/GL_BM_Outcome_1-Apr-2016_04042016075413_094.zip",
+     "page": "GL_BM_Outcome_1-Apr-2016.pdf#1",
+     "quote": "on April 1, 2016, has considered and approved",
+     "sha256": "39e8e71333807b1bd913ccc4b7ac6cf1d2a48a6db8b39a22ada3df282f0bd877",
+     "retrieved_utc": "2026-12-24T17:36:30+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2016-04-04"
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "2017-04-12",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML34614.pdf",
+     "page": "1",
+     "quote": "with effect from April 12, 2017",
+     "sha256": "8cb39455816d77b8136b463c07a77cd847470409bb482a2f8d342852139c9c40",
+     "retrieved_utc": "2026-12-24T17:00:58+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": "2017-04-12"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "10 HCL shares of Rs 2 for every 43 Geometric shares of Rs 2; separately 1 3DPLM redeemable preference share of Rs 68 per Geometric share",
+     "url": "https://nsearchives.nseindia.in/corporate/GL_BM_Outcome_1-Apr-2016_04042016075413_094.zip",
+     "page": "GL_BM_Outcome_1-Apr-2016.pdf#3",
+     "quote": "10 equity shares of HL of Rs. 2 each, fully paid up to be issued for every 43 equity shares of Rs. 2 each held by equity shareholders of the Company",
+     "sha256": "39e8e71333807b1bd913ccc4b7ac6cf1d2a48a6db8b39a22ada3df282f0bd877",
+     "retrieved_utc": "2026-12-24T17:36:30+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "10 HCL shares of Rs 2 each for every 43 Geometric shares of Rs 2 each",
+     "url": "https://nsearchives.nseindia.in/corporate/UpdateSchemeOfArrangement_02032017170826_719.zip",
+     "page": "UpdateSchemeOfArrangement.pdf#2",
+     "quote": "in the ratio of 10 (ten) equity shares of the Company of Rs. 2 (Rupees Two only) each, fully paid up for every 43 (forty-three) Equity share of Rs. 2 (Rupees Two only) each",
+     "sha256": "e66fb1dffe6ab00d78da2f21c070d0c48082f56d46b56494f23a14fca3cc4f36",
+     "retrieved_utc": "2026-12-24T16:59:39+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Geometric Limited",
+    "symbol": "GEOMETRIC",
+    "type": "demerger",
+    "ex_date": "2017-03-14",
+    "url": "https://nsearchives.nseindia.in/corporate/recordDate_06032017172908_445.zip",
+    "page": "Detailed Note.pdf#1",
+    "quote": "was transferred to HCL or",
+    "sha256": "13e90f5277558ca11c90b22838bc48074c1f58c3ce6e429850cb3974ff339668",
+    "retrieved_utc": "2026-12-24T17:34:23+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Geometric Limited",
+    "symbol": "GEOMETRIC",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/GL_BM_Outcome_1-Apr-2016_04042016075413_094.zip",
+    "page": "GL_BM_Outcome_1-Apr-2016.pdf#3",
+    "quote": "10 equity shares of HL of Rs. 2 each, fully paid up to be issued for every 43",
+    "sha256": "39e8e71333807b1bd913ccc4b7ac6cf1d2a48a6db8b39a22ada3df282f0bd877",
+    "retrieved_utc": "2026-12-24T17:36:30+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-GITANJALI",
+  "company": "Gitanjali Gems Limited",
+  "symbol": "GITANJALI",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML60926.pdf",
+     "page": "1",
+     "quote": "ordered the commencement of the liquidation",
+     "sha256": "3358e03a9176b0a0ac278706228cb17a0a870df1b6cd04ab40931192c43c181a",
+     "retrieved_utc": "2026-12-24T17:31:08+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML60926.pdf",
+     "page": "1",
+     "quote": "ordered the commencement of the liquidation \nprocess for Gitanjali Gems Limited",
+     "sha256": "3358e03a9176b0a0ac278706228cb17a0a870df1b6cd04ab40931192c43c181a",
+     "retrieved_utc": "2026-12-24T17:31:08+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "suspension"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2024-02-13",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GITANJALI&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "\"an_dt\":\"13-Feb-2024 17:05:26\",\"attFilePath\":null,\"attFileSize\":null,\"attchmntFile\":\"https://nsearchives.nseindia.in/corporate/GITANJALI_13022024170526_Gitanjali.pdf\",\"attchmntText\":\"Gitanjali Gems Limited has informed the Exchange about Liquidation Process",
+     "sha256": "c96d4312042b5537fc4018a86e099c0e5b329d013c08a176fac75aac027fe6c5",
+     "retrieved_utc": "2026-12-24T17:18:39+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2024-02-13",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GITANJALI&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "Gitanjali Gems Limited has informed the Exchange about Liquidation Process",
+     "sha256": "c96d4312042b5537fc4018a86e099c0e5b329d013c08a176fac75aac027fe6c5",
+     "retrieved_utc": "2026-12-24T17:18:39+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2019-06-18"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-GRUH",
+  "company": "Gruh Finance Limited",
+  "symbol": "GRUH",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2019-01-07",
+     "url": "https://nsearchives.nseindia.in/corporate/GRUH_19092019105906_Intimation_SE_Reg30_190919_023.pdf",
+     "page": "1",
+     "quote": "at its meeting held on January 7, 2019, approved the scheme of amalgamation",
+     "sha256": "98a61d345a09a3961185922053922083024cb24097eaf378f7a21d8174a5c219",
+     "retrieved_utc": "2026-12-24T17:33:31+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-01-07",
+     "url": "https://nsearchives.nseindia.in/corporate/GRUH_07012019171927_GRUH_SE_intimation_179.pdf",
+     "page": "1",
+     "quote": "meeting held today (i.e. \nJanuary 7, 2019)",
+     "sha256": "d91cf9c70acd2f39608aca8b1fa270b9cc95ffbdb11fa8300daf0db3282cafd0",
+     "retrieved_utc": "2026-12-24T17:35:31+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-12-21"
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "2019-10-30",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML42525.pdf",
+     "page": "1",
+     "quote": "with effect from October 30, 2019",
+     "sha256": "c26af30d14a0bef3b2773a439f1a84c0a67d8f323eaa004c5b9b5508729fcd59",
+     "retrieved_utc": "2026-12-24T17:01:35+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": "2019-10-30"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "568 Bandhan shares of face value Rs 10 for every 1,000 Gruh shares of face value Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/GRUH_07012019171927_GRUH_SE_intimation_179.pdf",
+     "page": "4",
+     "quote": "568 equity shares (credited as fully paid up) of face value of Rs. 10 (Rupees ten) each of the Transferee Company for every 1,000 fully paid up equity shares of face value of Rs. 2 (Rupees two) each of the Transferor Company",
+     "sha256": "d91cf9c70acd2f39608aca8b1fa270b9cc95ffbdb11fa8300daf0db3282cafd0",
+     "retrieved_utc": "2026-12-24T17:35:31+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "568 Bandhan shares of Rs 10 for every 1,000 GRUH shares of face value Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/BANDHANBNK_21102019203802_Allotmentofshares_21102019_163.pdf",
+     "page": "2",
+     "quote": "568 equity shares of the Bank of Rs. 10 each fully paid-up for every 1,000 \nshares of Rs. 2 each fully paid-up held in the GRUH",
+     "sha256": "fd4d65ee1b34989082cdfb370173149b9e7a85e1bcad58d1cb0b84beaa062630",
+     "retrieved_utc": "2026-12-24T17:04:47+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "both",
+    "symbol": "GRUH/BANDHANBNK",
+    "type": "scheme",
+    "ex_date": "2019-10-16",
+    "url": "https://nsearchives.nseindia.com/corporate/listcontract3_04102019132710_Gruh_RD_052.pdf",
+    "page": "1",
+    "quote": "scheme of amalgamation between GRUH Finance",
+    "sha256": "e9fd1c67580d79e877a2f274d90c2124841bbdbb484a33c3d8096a5141b64131",
+    "retrieved_utc": "2026-12-24T16:59:57+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Gruh Finance Limited",
+    "symbol": "GRUH",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/GRUH_07012019171927_GRUH_SE_intimation_179.pdf",
+    "page": "4",
+    "quote": "568 equity shares (credited as fully paid up) of face value \nof Rs. 10 (Rupees ten) each of the Transferee Company for every 1,000 fully paid up \nequity shares of face value of Rs. 2 (Rupees two) each",
+    "sha256": "d91cf9c70acd2f39608aca8b1fa270b9cc95ffbdb11fa8300daf0db3282cafd0",
+    "retrieved_utc": "2026-12-24T17:35:31+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-GSKCONS",
+  "company": "GlaxoSmithKline Consumer Healthcare Limited",
+  "symbol": "GSKCONS",
+  "differences": [
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "2020-04-29",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML44248.pdf",
+     "page": "1",
+     "quote": "with effect from April 29, 2020",
+     "sha256": "c411dfac7608ea8ab85efad76bd0502b0c95cf8e4c0c911bbe0cd7079696a419",
+     "retrieved_utc": "2026-12-24T17:01:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": "2020-04-29"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "4.39 HUL shares of face value Rs 1 for every 1 GSKCH share of face value Rs 10, held as on the Record Date",
+     "url": "https://nsearchives.nseindia.com/corporate/GSKCONS_01042020122800_GSKRECORDDATE.pdf",
+     "page": "1",
+     "quote": "4.39 (four decimal three nine) equity shares of the Transferee Company having a face value INR 1 (Indian Rupee One) each, as fully paid-up, for every 1 (one) equity share of the Transferor Company having a face value INR 10 (Indian Rupees Ten) each",
+     "sha256": "d50f668807250d26175f989068d89784ec083255eef4712984a5c90c3ccb53e9",
+     "retrieved_utc": "2026-12-24T16:59:02+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "4.39 HUL shares of INR 1 for every 1 GSK CH share of INR 10",
+     "url": "https://nsearchives.nseindia.in/corporate/GSKCONS_01042020122800_GSKRECORDDATE.pdf",
+     "page": "1",
+     "quote": "be issued and allotted 4.39 (four decimal three nine) equity shares of the Transferee Company having a \nface value INR 1 (Indian Rupee One) each, as fully paid-up, for every 1 (one) equity share of the Transferor \nCompany having a face value INR 10 (Indian Rupees Ten) each",
+     "sha256": "d50f668807250d26175f989068d89784ec083255eef4712984a5c90c3ccb53e9",
+     "retrieved_utc": "2026-12-24T16:59:02+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "both",
+    "symbol": "GSKCONS/HINDUNILVR",
+    "type": "scheme",
+    "ex_date": "2020-04-16",
+    "url": "https://nsearchives.nseindia.com/corporate/GSKCONS_01042020122800_GSKRECORDDATE.pdf",
+    "page": "1",
+    "quote": "merger by absorption among GlaxoSmithKline Consumer Healthcare Limited and Hindustan",
+    "sha256": "d50f668807250d26175f989068d89784ec083255eef4712984a5c90c3ccb53e9",
+    "retrieved_utc": "2026-12-24T16:59:02+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "GlaxoSmithKline Consumer Healthcare Limited",
+    "symbol": "GSKCONS",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/listcontract3_312201814858_GSKNSE1_178.pdf",
+    "page": "3",
+    "quote": "4.39 equity shares of HUL for \nevery 1 equity share of the Company",
+    "sha256": "b90e789339eab3e33972723896bd0b8f73e1592935ba627b7f320e2fff6ff1fa",
+    "retrieved_utc": "2026-12-24T17:34:08+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-GTOFFSHORE",
+  "company": "GOL Offshore Limited",
+  "symbol": "GTOFFSHORE",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.in/corporate/13th_Final_Public_Notice_15062018_English_18062018180050.zip",
+     "page": "13th_Final_Public_Notice_15062018_English.pdf#1",
+     "quote": "Companies delisted due to liquidation",
+     "sha256": "2f0bbfd57def0810e2102ec8282b1b679b5e66393cefda6f0c5c4a8c759f1455",
+     "retrieved_utc": "2026-12-24T17:24:34+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.in/corporate/13th_Final_Public_Notice_15062018_English_18062018180050.zip",
+     "page": "13th_Final_Public_Notice_15062018_English.pdf#1",
+     "quote": "Companies delisted due to liquidation.",
+     "sha256": "2f0bbfd57def0810e2102ec8282b1b679b5e66393cefda6f0c5c4a8c759f1455",
+     "retrieved_utc": "2026-12-24T17:24:34+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "compulsory_delisting"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-06-18",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GTOFFSHORE&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "\"an_dt\":\"18-Jun-2018 18:00:00\",\"attFilePath\":null,\"attFileSize\":null,\"attchmntFile\":\"https://nsearchives.nseindia.in/corporate/13th_Final_Public_Notice_15062018_English_18062018180050.zip\",\"attchmntText\":\"Members of the Exchange are hereby notified that in terms of Securities and Exchange Board of India (Delisting of Equity Shares) Regulations, 2009, Section 21A of the Securities Contract (Regulations) Act, 1956, Securities Contract (Regulations) Rules, 1957 and Bye Laws & Regulations of National Stock Exchange of India Limited, it has been decided to delist (withdraw the admission to dealings in) equity shares of the GOL Offshore Limited w.e.f. July 02, 2018",
+     "sha256": "68d1a956f7283e7d21ed355204053af627384688867ebf46924e6e94b64946f0",
+     "retrieved_utc": "2026-12-24T17:19:10+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-02-02",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GTOFFSHORE&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "the Exchange on February 02, 2018 has issued public notice in the newspaper for  proposed compulsory delisting",
+     "sha256": "68d1a956f7283e7d21ed355204053af627384688867ebf46924e6e94b64946f0",
+     "retrieved_utc": "2026-12-24T17:19:10+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-02-02"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-GUJNRECOKE",
+  "company": "Gujarat NRE Coke Limited",
+  "symbol": "GUJNRECOKE",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2021-09-27",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJNRECOKE&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "\"an_dt\":\"27-Sep-2021 19:32:37\",\"attFilePath\":null,\"attFileSize\":null,\"attchmntFile\":\"https://nsearchives.nseindia.in/corporate/GUJNRECOKE_27092021193237_Final_Public_Notice_English.pdf\",\"attchmntText\":\"Members of the Exchange are hereby notified that in terms of Regulations of the Securities and Exchange Board of India (Delisting of Equity Shares) Regulations, 2021, Section 21A of the Securities Contract (Regulations) Act, 1956, Securities Contract (Regulations) Rules, 1957 and Bye-Laws of the Exchange, it has been decided to delist (withdraw the admission to dealings in) equity shares of Gujarat NRE Coke Limited",
+     "sha256": "e9d645485121c62c0cf2f123ae37d3da36203aba1d4ac863f1c34175d903ed1b",
+     "retrieved_utc": "2026-12-24T17:19:21+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-11-01",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJNRECOKE&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "the Exchange on November 01, 2018 has issued public notice in the newspaper for proposed delisting",
+     "sha256": "e9d645485121c62c0cf2f123ae37d3da36203aba1d4ac863f1c34175d903ed1b",
+     "retrieved_utc": "2026-12-24T17:19:21+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-11-01"
+   },
+   {
+    "field": "last_trade_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2018-02-09",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML36879.pdf",
+     "page": "1",
+     "quote": "suspended from trading with effect from February 12, 2018 (closing hours of trading on February \n09, 2018)",
+     "sha256": "8731d8ba661d4ad3ff6737f1e17bdf1ae4ae9cb5344937edaccde7087ce89a13",
+     "retrieved_utc": "2026-12-24T19:10:34+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJNRECOKE&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "allotted 2,50,00,000 equity shares of Rs. 10/- each at par",
+     "sha256": "e9d645485121c62c0cf2f123ae37d3da36203aba1d4ac863f1c34175d903ed1b",
+     "retrieved_utc": "2026-12-24T17:19:21+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJNRECOKE&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "allotted 2,50,00,000 equity shares of Rs. 10/- each at par",
+     "sha256": "e9d645485121c62c0cf2f123ae37d3da36203aba1d4ac863f1c34175d903ed1b",
+     "retrieved_utc": "2026-12-24T17:19:21+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-GUJRATGAS",
+  "company": "Gujarat Gas Company Limited",
+  "symbol": "GUJRATGAS",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2014-04-21",
+     "url": "https://nsearchives.nseindia.in/corporate/GUJARATGAS_22042014_04222014100012_.zip",
+     "page": "GUJARATGAS_22042014.pdf#1",
+     "quote": "at its meeting held on April 21, 2014 considered and approved",
+     "sha256": "ac63aaf05f3f40f662d4fdf21d0e76e8c82f7502f2bc45b7f033b6cf9591faac",
+     "retrieved_utc": "2026-12-24T18:55:12+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2014-02-24",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJRATGAS&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "at its meeting held on February 24, 2014 have granted its in-principle approval",
+     "sha256": "9f82e2d48e02a3afd17541a5b6c419de1cd8755a0a9a89b3d1f7694c9f2485b8",
+     "retrieved_utc": "2026-12-24T17:19:27+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2014-02-24"
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "2015-09-15",
+     "url": "https://www.bseindia.com/bseplus/annualreport/539336/5393360315.pdf",
+     "page": "21",
+     "quote": "with effect from 15th September, 2015",
+     "sha256": "aaa14236656e66ff0a9b92437b29917c96b8ca8be77016c8f71cf0b8941fff91",
+     "retrieved_utc": "2026-12-24T17:13:18+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2015-06-25",
+     "url": "https://www.bseindia.com/bseplus/annualreport/539336/5393360315.pdf",
+     "page": "21",
+     "quote": "allotted on 2nd June, 2015, were credited by the Depositories into the shareholders account on 25th June, 2015",
+     "sha256": "aaa14236656e66ff0a9b92437b29917c96b8ca8be77016c8f71cf0b8941fff91",
+     "retrieved_utc": "2026-12-24T17:13:18+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2015-09-15"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 share of Rs 10 of GDNL per 1 GGCL share of Rs 2, stated on GDNL capital after the proportionate reduction under the scheme (valuation report ratio was 38:1 before reduction)",
+     "url": "https://nsearchives.nseindia.in/corporate/gujaratgas_12052014201102_1.zip",
+     "page": "gujaratgas.pdf#25",
+     "quote": "1 (one) equity share of Rs.10/- each, credited as fully-paid up of Transferee Company for",
+     "sha256": "03073a3e6c63d878dc57b33298f9a8faf0ae8a09c12a47f8af7334ec1d8da3ba",
+     "retrieved_utc": "2026-12-24T17:37:37+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 share of Rs 10 of GDNL for every 1 GGCL share of Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/GUJARATGAS_22042014_04222014100012_.zip",
+     "page": "GUJARATGAS_22042014.pdf#1",
+     "quote": "1 (one) equity share of Rs.10/- each, credited as fully-paid up of GDNL, for every 1 \n(one) equity share of Rs. 2/- each held by equity shareholders of the GGCL",
+     "sha256": "ac63aaf05f3f40f662d4fdf21d0e76e8c82f7502f2bc45b7f033b6cf9591faac",
+     "retrieved_utc": "2026-12-24T18:55:12+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "both",
+    "symbol": "GUJRATGAS",
+    "type": "scheme",
+    "ex_date": "2015-05-27",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJRATGAS&from_date=01-01-2012&to_date=31-12-2024",
+    "page": "1",
+    "quote": "the merger of Gujarat Gas Company Limited along with other Transferor Companies",
+    "sha256": "9f82e2d48e02a3afd17541a5b6c419de1cd8755a0a9a89b3d1f7694c9f2485b8",
+    "retrieved_utc": "2026-12-24T17:19:27+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Gujarat Gas Limited (formerly GSPC Distribution Networks Limited)",
+    "symbol": "unlisted at the time",
+    "type": "reduction",
+    "ex_date": "2015-05-14",
+    "url": "https://www.bseindia.com/bseplus/annualreport/539336/5393360315.pdf",
+    "page": "21",
+    "quote": "with effect from 14th May 2015 (the Effective Date), the Company has reduced its Equity Share Capital",
+    "sha256": "aaa14236656e66ff0a9b92437b29917c96b8ca8be77016c8f71cf0b8941fff91",
+    "retrieved_utc": "2026-12-24T17:13:18+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Gujarat Gas Limited (formerly GSPC Distribution Networks Limited, unlisted then)",
+    "symbol": "GUJGASLTD",
+    "type": "reduction",
+    "ex_date": "2015-05-14",
+    "url": "https://www.bseindia.com/bseplus/annualreport/539336/5393360315.pdf",
+    "page": "21",
+    "quote": "with effect from 14th May 2015 (the Effective Date), the Company has reduced its Equity Share Capital",
+    "sha256": "aaa14236656e66ff0a9b92437b29917c96b8ca8be77016c8f71cf0b8941fff91",
+    "retrieved_utc": "2026-12-24T17:13:18+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Gujarat Gas Company Limited",
+    "symbol": "GUJRATGAS",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/GUJARATGAS_22042014_04222014100012_.zip",
+    "page": "GUJARATGAS_22042014.pdf#1",
+    "quote": "1 (one) equity share of Rs.10/- each, credited as fully-paid up of GDNL, for every 1 \n(one) equity share of Rs. 2/- each held by equity shareholders of the GGCL",
+    "sha256": "ac63aaf05f3f40f662d4fdf21d0e76e8c82f7502f2bc45b7f033b6cf9591faac",
+    "retrieved_utc": "2026-12-24T18:55:12+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-GVKPIL",
+  "company": "GVK Power & Infrastructure Limited",
+  "symbol": "GVKPIL",
+  "differences": [
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "GVKPIL,GVK Power & Infrastructure Limited,BE,27-FEB-2006,1,1,INE251H01024,1",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "GVKPIL,GVK Power & Infrastructure Limited,BE,27-FEB-2006,1,1,INE251H01024,1",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ }
+]

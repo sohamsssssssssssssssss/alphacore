@@ -1,0 +1,683 @@
+[
+ {
+  "id": "L2-ABIRLANUVO",
+  "company": "Aditya Birla Nuvo Limited",
+  "symbol": "ABIRLANUVO",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2016-08-11",
+     "url": "https://nsearchives.nseindia.com/corporate/ABIRLANUVO_11082016174045.zip",
+     "page": "ABIRLANUVO.pdf#2",
+     "quote": "Mumbai, August 11, 2016",
+     "sha256": "d7fd7feb5943c416428dc3bb0387d0a8eb0b8f947cdc196c0155c9e29ce462e0",
+     "retrieved_utc": "2026-12-24T17:32:03+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2016-08-11",
+     "url": "https://nsearchives.nseindia.com/corporate/ABIRLANUVO_11082016174045.zip",
+     "page": "ABIRLANUVO.pdf#2",
+     "quote": "at their respective meetings held today, approved the",
+     "sha256": "d7fd7feb5943c416428dc3bb0387d0a8eb0b8f947cdc196c0155c9e29ce462e0",
+     "retrieved_utc": "2026-12-24T17:32:03+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2015-05-04"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Announced as 3 Grasim shares (then Rs.10 face value, sub-division recommended, ratio to be adjusted) per 10 ABNL shares; final: 15 Grasim shares of Rs.2 per 10 ABNL shares of Rs.10",
+     "url": "https://nsearchives.nseindia.com/corporate/ABIRLANUVO_11082016174045.zip",
+     "page": "ABIRLANUVO.pdf#3",
+     "quote": "The Board of Grasim has also recommended sub division of its equity shares of Rs. 10 each into 5 equity shares of Rs. 2 each. The exchange ratio as stated above would be adjusted accordingly",
+     "sha256": "d7fd7feb5943c416428dc3bb0387d0a8eb0b8f947cdc196c0155c9e29ce462e0",
+     "retrieved_utc": "2026-12-24T17:32:03+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "15 Grasim shares of Rs 2 (post sub-division of 6 Oct 2016) for every 10 ABNL shares of Rs 10; the 11 Aug 2016 3:10 ratio was on Grasim Rs 10 shares",
+     "url": "https://nsearchives.nseindia.com/corporate/SEs_Scheme_SubDivision_Grasim_06102016192538_265.zip",
+     "page": "SEs_Scheme_SubDivision_Grasim.pdf#1",
+     "quote": "each equity share of Grasim Industries Limited (Grasim) having face value of € 10 each",
+     "sha256": "6e6c1d6bc5da4b8e276e89b6b7565c99408791b8eeb5fa7c32f0c29c340e74e1",
+     "retrieved_utc": "2026-12-24T17:32:52+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-ADVANTA",
+  "company": "Advanta Limited",
+  "symbol": "ADVANTA",
+  "differences": [
+   {
+    "field": "trading_resumed",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "no",
+     "url": "https://nsearchives.nseindia.com/corporate/Updateonamlgamation21Jul16_21072016123537_156.zip",
+     "page": "Updateonamlgamation21Jul16.pdf#1",
+     "quote": "The Scheme has become effective on 20 July 2016",
+     "sha256": "1d76850f52fcdb97ee6b3a00f93939a290f2cf7139b1e1617724be8805c66be2",
+     "retrieved_utc": "2026-12-24T17:37:15+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Per one fully paid Advanta equity share of face value Rs.2 held on the record date: one UPL equity share of Rs.2 and three UPL preference shares of Rs.10",
+     "url": "https://nsearchives.nseindia.com/corporate/Updateonamlgamation21Jul16_21072016123537_156.zip",
+     "page": "Updateonamlgamation21Jul16.pdf#1",
+     "quote": "For every one equity share of the Transferor Company of the face value of Rs. 2/-",
+     "sha256": "1d76850f52fcdb97ee6b3a00f93939a290f2cf7139b1e1617724be8805c66be2",
+     "retrieved_utc": "2026-12-24T17:37:15+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "per one Advanta equity share of face value Rs 2: one UPL equity share of Rs 2 plus three UPL preference shares of Rs 10",
+     "url": "https://nsearchives.nseindia.com/corporate/Updateonamlgamation21Jul16_21072016123537_156.zip",
+     "page": "Updateonamlgamation21Jul16.pdf#1",
+     "quote": "For every one equity share of the Transferor Company of the face value of Rs. 2/-",
+     "sha256": "1d76850f52fcdb97ee6b3a00f93939a290f2cf7139b1e1617724be8805c66be2",
+     "retrieved_utc": "2026-12-24T17:37:15+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-ALBK",
+  "company": "Allahabad Bank",
+  "symbol": "ALBK",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2019-08-31",
+     "url": "https://nsearchives.nseindia.com/corporate/ALBK_31082019140219_AMALAGAMATION_DOC_058.pdf",
+     "page": "1",
+     "quote": "Date: 31.08.2019",
+     "sha256": "01854f01b56ffa16ed20a178d3eb62bf260ef01e2c6a3db3ebf097b34992c7f0",
+     "retrieved_utc": "2026-12-24T17:22:38+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-08-30",
+     "url": "https://nsearchives.nseindia.com/corporate/ALBK_31082019140219_AMALAGAMATION_DOC_058.pdf",
+     "page": "1",
+     "quote": "letter No. F. No. 7 /93/2019-BOA.I dated 30.08.2019 that the Alternative",
+     "sha256": "01854f01b56ffa16ed20a178d3eb62bf260ef01e2c6a3db3ebf097b34992c7f0",
+     "retrieved_utc": "2026-12-24T17:22:38+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2020-03-05"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Ratio is stated on equity shares of Rs.10 face value of both banks: 115 Indian Bank shares for every 1000 Allahabad Bank shares",
+     "url": "https://nsearchives.nseindia.com/corporate/INDIANB_05032020215844_SwapRatioGRCRecordDateSE05032020.pdf",
+     "page": "1",
+     "quote": "115 equity shares of Rs.10/- each of Indian Bank for every 1000 shares of Rs.10/- each of Allahabad Bank",
+     "sha256": "749d8ed390b75871df1cecde52e5c59ebdcba6f9a82550059378a5ea33f19fae",
+     "retrieved_utc": "2026-12-24T17:25:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "115 Indian Bank shares of Rs 10 for every 1000 Allahabad Bank shares of Rs 10",
+     "url": "https://nsearchives.nseindia.com/corporate/ALBK_05032020215752_Approval_Share_Exchange_Ratio.pdf",
+     "page": "1",
+     "quote": "of tl0.00 each of Allahabad Bank (Transferor Bank)",
+     "sha256": "d40e306beb38a5c4d7610d98abfb7923fbe5fe8f8f3411db8f0f54e3a123a065",
+     "retrieved_utc": "2026-12-24T16:58:24+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-ALOKTEXT",
+  "company": "Alok Industries Limited",
+  "symbol": "ALOKTEXT",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "capital_reduction",
+     "url": "https://nsearchives.nseindia.com/corporate/listcontract1_23012020080627_ALOKTEXT_006.pdf",
+     "page": "1",
+     "quote": "Reduction in the face value of the Subscribed, Issued and Paid-up Equity Share Capital of the Company from Rs. 10/- to Re. 1/- per share",
+     "quote_verified": true,
+     "sha256": "1a8aab1ab9046d1f3a16c0fd6909e883b984513b05579a2c251d14d1e9b0e036",
+     "retrieved_utc": "2026-12-24T17:12:32+00:00"
+    },
+    "reading_B": {
+     "value": "insolvency_resolution",
+     "url": "https://nsearchives.nseindia.com/corporate/ALOKTEXT_18042019180556_AlokNSEletter18042019_277.pdf",
+     "page": "1",
+     "quote": "approval of the resolution plan of JM Financial Asset",
+     "sha256": "724371096d760f4e7bc0f8e8922b1f8ff4d633ace7d7fb54442d0c3ec5675408",
+     "retrieved_utc": "2026-12-24T17:04:17+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "capital_reduction"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2019-03-13",
+     "url": "https://nsearchives.nseindia.com/corporate/listcontract1_1332019122442_Alok_NCLTOrderdated08032018_040.pdf",
+     "page": "1",
+     "quote": "13 March 2019",
+     "sha256": "baf8f116e038268f7fd44b8ded7d9084e46c49a17d809eef92b35d5181d88195",
+     "retrieved_utc": "2026-12-24T18:57:46+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-03-09",
+     "url": "https://nsearchives.nseindia.com/corporate/ALOKTEXT_18042019180556_AlokNSEletter18042019_277.pdf",
+     "page": "1",
+     "quote": "pursuant to its communication dated March 9, 2019",
+     "sha256": "724371096d760f4e7bc0f8e8922b1f8ff4d633ace7d7fb54442d0c3ec5675408",
+     "retrieved_utc": "2026-12-24T17:04:17+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2020-01-23"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2020-02-03",
+     "url": "https://nsearchives.nseindia.com/corporate/listcontract1_23012020080627_ALOKTEXT_006.pdf",
+     "page": "1",
+     "quote": "The Record Date has been fixed as Monday the 3rd February 2020 for the purpose of",
+     "sha256": "1a8aab1ab9046d1f3a16c0fd6909e883b984513b05579a2c251d14d1e9b0e036",
+     "retrieved_utc": "2026-12-24T17:12:32+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "resumed_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2020-02-19",
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "ALOKINDS,Alok Industries Limited,EQ,19-FEB-2020,1,1",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2020-02-19"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Face value of each issued and outstanding equity share reduced from Rs.10 to Re.1, without payout; no share-count change stated for public holders",
+     "url": "https://nsearchives.nseindia.com/corporate/ALOKTEXT_18042019180556_AlokNSEletter18042019_277.pdf",
+     "page": "2",
+     "quote": "The Resolution Plan proposes reduction of the Company's share capital without any payout to the shareholders, by reducing the face value of each issued and outstanding equity share of the Company from INR 10 to Re.",
+     "sha256": "724371096d760f4e7bc0f8e8922b1f8ff4d633ace7d7fb54442d0c3ec5675408",
+     "retrieved_utc": "2026-12-24T17:04:17+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "face value of each issued share reduced from Rs 10 to Re 1; no cash or share ratio",
+     "url": "https://nsearchives.nseindia.com/corporate/ALOKTEXT_18042019180556_AlokNSEletter18042019_277.pdf",
+     "page": "2",
+     "quote": "by reducing the face value of each",
+     "sha256": "724371096d760f4e7bc0f8e8922b1f8ff4d633ace7d7fb54442d0c3ec5675408",
+     "retrieved_utc": "2026-12-24T17:04:17+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Alok Industries Limited",
+    "symbol": "ALOKTEXT",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/listcontract1_23012020080627_ALOKTEXT_006.pdf",
+    "page": "1",
+    "quote": "Reduction in the face value of the Subscribed, Issued and Paid-up Equity Share Capital of the Company from Rs. 10/- to Re. 1/- per share",
+    "quote_verified": true,
+    "sha256": "1a8aab1ab9046d1f3a16c0fd6909e883b984513b05579a2c251d14d1e9b0e036",
+    "retrieved_utc": "2026-12-24T17:12:32+00:00"
+   },
+   {
+    "company": "Alok Industries Limited",
+    "symbol": "ALOKINDS",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://www.alokind.com/assets/pdf/investor-relations/notice/2020-21/09102020_Allotment_of_Shares.pdf",
+    "page": "1",
+    "quote": "Reduction of capital by cancellation and extinguishment of 10,827 equity shares",
+    "sha256": "d5376118729c5ec8c51e68c672ddbbcb4a75dc7d05d2de932025b32d051f74d9",
+    "retrieved_utc": "2026-12-24T19:10:53+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-AMTEKAUTO",
+  "company": "Amtek Auto Limited",
+  "symbol": "AMTEKAUTO",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2020-07-10",
+     "url": "https://nsearchives.nseindia.com/corporate/AMTEKAUTO_10072020193056_AAL_ANNOUCEMENT_NCLT_ORDER.pdf",
+     "page": "1",
+     "quote": "Date : 10 July, 2020",
+     "sha256": "514f2844af4218ed997899e1ee9299dc1f14a7180b1b0e8c0fde3a103526dc97",
+     "retrieved_utc": "2026-12-24T17:04:23+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2020-07-10",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=AMTEKAUTO&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "Resolution Plan has been approved submitted by Resolution Applicant .vide order dated 09th July, 2020.",
+     "sha256": "63dac1d2453adb25801eb006ddd6dc62cb4ac10494c4b81214fcc23f5aff3f22",
+     "retrieved_utc": "2026-12-24T17:14:14+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-07-25"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-ANDHRABANK",
+  "company": "Andhra Bank",
+  "symbol": "ANDHRABANK",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2019-08-30",
+     "url": "https://nsearchives.nseindia.com/corporate/UNIONBANK_30082019201536_20190830_Amalgamation_of_Andha_and_Corporation_with_Union_Bank_563.pdf",
+     "page": "1",
+     "quote": "August 30, 2019",
+     "sha256": "1239127b27d78c2239f09f9ad672bd424e525812a230101154ee0a9fe1bf6421",
+     "retrieved_utc": "2026-12-24T17:24:03+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-08-30",
+     "url": "https://nsearchives.nseindia.com/corporate/UNIONBANK_30082019201536_20190830_Amalgamation_of_Andha_and_Corporation_with_Union_Bank_563.pdf",
+     "page": "1",
+     "quote": "may consider amalgamation of the Andhra Bank and Corporation Bank",
+     "sha256": "1239127b27d78c2239f09f9ad672bd424e525812a230101154ee0a9fe1bf6421",
+     "retrieved_utc": "2026-12-24T17:24:03+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2019-08-31"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Ratio stated on Rs.10 face value shares of both banks, per 1,000 Andhra Bank shares held on the record date",
+     "url": "https://nsearchives.nseindia.com/corporate/UNIONBANK_05032020172300_20200305_Intimation_of_Share_Exchange_Ratio_to_SE.pdf",
+     "page": "2",
+     "quote": "325 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India for every 1,000 equity shares of the face value of Rs.10 each fully paid up held in the Andhra Bank as on the record date.",
+     "sha256": "db31739456c23e34b20fa78a30e1a9e4c6bc46c09db89c99649872128f07e9ed",
+     "retrieved_utc": "2026-12-24T17:24:13+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "325 Union Bank shares of Rs 10 for every 1000 Andhra Bank shares of Rs 10",
+     "url": "https://nsearchives.nseindia.com/corporate/UNIONBANK_05032020172300_20200305_Intimation_of_Share_Exchange_Ratio_to_SE.pdf",
+     "page": "2",
+     "quote": "325 equity shares of the face value of Rs.10 each fully paid up in Union Bank of India for",
+     "sha256": "db31739456c23e34b20fa78a30e1a9e4c6bc46c09db89c99649872128f07e9ed",
+     "retrieved_utc": "2026-12-24T17:24:13+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Union Bank of India",
+    "symbol": "UNIONBANK",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/UNIONBANK_01042020231513_20200401_Allotment_of_Equity_Shares.pdf",
+    "page": "1",
+    "quote": "pursuant to the amalgamation scheme",
+    "sha256": "f9bb6ab2a17e90567b988edc2dae5def3de557c55bb66ab09d254311b53c9861",
+    "retrieved_utc": "2026-12-24T17:11:37+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-BHARATFIN",
+  "company": "Bharat Financial Inclusion Limited",
+  "symbol": "BHARATFIN",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2017-10-14",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=BHARATFIN&from_date=10-10-2017&to_date=20-10-2017",
+     "page": "1",
+     "quote": "a press release dated October 14, 2017, titled \\\"Press Release -IndusInd Bank and Bharat Financial Inclusion Announce Merger\\\"",
+     "sha256": "e7dd29beeb8bfebde96897a1a3636245f980af8c37da3f986a2dab62128ea8a8",
+     "retrieved_utc": "2026-12-24T17:27:52+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2017-10-14",
+     "url": "https://nsearchives.nseindia.com/corporate/Outcomeofboardmeeting14102017_14102017142441_335.zip",
+     "page": "Outcomeofboardmeeting14102017.pdf#1",
+     "quote": "have considered and approved a Composite Scheme of",
+     "sha256": "af74b70def525174129a303e7685aeb34789adb35ae032beb91f10f5dc8690c1",
+     "retrieved_utc": "2026-12-24T17:29:12+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2017-02-02"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "639 IndusInd Bank shares for every 1,000 BFIL equity shares of face value Rs.10 held on the record date",
+     "url": "https://nsearchives.nseindia.com/corporate/listcontract3_20062019132505_Bharat_RD_126.pdf",
+     "page": "1",
+     "quote": "639 (six hundred and thirty nine) equity shares of the Bank, credited as fully paid-up, for every 1,000 (one thousand) equity shares of the face value of INR 10/- (Rupees ten) each fully paid-up held by such member in BFIL.",
+     "sha256": "2d4615510b35f02d6b067015eb513d2e4f44681723674bffa5f10a5e61f5eadf",
+     "retrieved_utc": "2026-12-24T17:00:00+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "639 IndusInd Bank shares (Rs 10) for every 1,000 BFIL shares of face value Rs 10",
+     "url": "https://nsearchives.nseindia.com/corporate/BHARATFIN_19062019160727_SEIntimationEffectivedateofScheme_171.pdf",
+     "page": "2",
+     "quote": "for every 1,000 (one thousand) equity shares of the face value of INR 10/- (Rupees ten) each",
+     "sha256": "91ba498d2e7c7fc8853a18cbe9e475e7229102f24f534b14236ff02a9f323bef",
+     "retrieved_utc": "2026-12-24T17:29:24+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-BRFL",
+  "company": "Bombay Rayon Fashions Limited",
+  "symbol": "BRFL",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.com/corporate/BRFL_10112023171302_RPIntimation.pdf",
+     "page": "1",
+     "quote": "The Hon’ble NCLT has approved the liquidation of the Corporate Debtor.",
+     "sha256": "a149e4b7a4a8a633cbb2f1b5d24d25f41392ab022d35d69fcd906c19fd467e82",
+     "retrieved_utc": "2026-12-24T19:02:02+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "suspension",
+     "url": "https://nsearchives.nseindia.com//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "page": "xl/worksheets/sheet2.xml#1",
+     "quote": "<c r=\"E37\" s=\"13\"><v>44704</v></c><c r=\"F37\" s=\"13\"><v>44907</v></c>",
+     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+     "retrieved_utc": "2026-12-24T17:00:18+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "suspension"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2023-11-10",
+     "url": "https://nsearchives.nseindia.com/corporate/BRFL_10112023171302_RPIntimation.pdf",
+     "page": "1",
+     "quote": "NSE/BSE/2023- 24 10 November 2023",
+     "sha256": "a149e4b7a4a8a633cbb2f1b5d24d25f41392ab022d35d69fcd906c19fd467e82",
+     "retrieved_utc": "2026-12-24T19:02:02+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": null
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2022-05-23",
+     "url": "https://nsearchives.nseindia.com//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "page": "xl/worksheets/sheet2.xml#1",
+     "quote": "<c r=\"E37\" s=\"13\"><v>44704</v></c><c r=\"F37\" s=\"13\"><v>44907</v></c>",
+     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+     "retrieved_utc": "2026-12-24T17:00:18+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "cancelled",
+     "url": "https://nsearchives.nseindia.com/corporate/BRFL_03122026112438_certified_copy_of_order_8_Sept_2026.pdf",
+     "page": "8",
+     "quote": "we allow cancellations and extinguishments of existing capital without any consideration or payment.",
+     "sha256": "5c742802e02365a664097a57787d1fb72930e45c4bc60b56b6d987a436f53951",
+     "retrieved_utc": "2026-12-24T19:02:12+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "cancelled",
+     "url": "https://nsearchives.nseindia.com/corporate/BRFL_03122026112438_certified_copy_of_order_8_Sept_2026.pdf",
+     "page": "8",
+     "quote": "cancellations and extinguishments of existing capital without any",
+     "sha256": "5c742802e02365a664097a57787d1fb72930e45c4bc60b56b6d987a436f53951",
+     "retrieved_utc": "2026-12-24T19:02:12+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "trading_resumed",
+    "reading_A": {
+     "value": "no",
+     "url": "https://nsearchives.nseindia.com//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "page": "xl/worksheets/sheet2.xml#1",
+     "quote": "<c r=\"E37\" s=\"13\"><v>44704</v></c><c r=\"F37\" s=\"13\"><v>44907</v></c>",
+     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+     "retrieved_utc": "2026-12-24T17:00:18+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "no",
+     "url": "https://nsearchives.nseindia.com//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+     "page": "xl/worksheets/sheet2.xml#1",
+     "quote": "<c r=\"E37\" s=\"13\"><v>44704</v></c><c r=\"F37\" s=\"13\"><v>44907</v></c>",
+     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+     "retrieved_utc": "2026-12-24T17:00:18+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "acquirer",
+    "reading_A": {
+     "value": "OCL Iron & Steels Limited",
+     "url": "https://nsearchives.nseindia.com/corporate/BRFL_03122026112438_certified_copy_of_order_8_Sept_2026.pdf",
+     "page": "2",
+     "quote": "by OCL Iron & Steels Limited",
+     "sha256": "5c742802e02365a664097a57787d1fb72930e45c4bc60b56b6d987a436f53951",
+     "retrieved_utc": "2026-12-24T19:02:12+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not applicable"
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "All existing shares of the corporate debtor extinguished without consideration (not stated per face value or share count)",
+     "url": "https://nsearchives.nseindia.com/corporate/BRFL_03122026112438_certified_copy_of_order_8_Sept_2026.pdf",
+     "page": "8",
+     "quote": "permit all existing shares of the Corporate Debtor to be extinguished",
+     "sha256": "5c742802e02365a664097a57787d1fb72930e45c4bc60b56b6d987a436f53951",
+     "retrieved_utc": "2026-12-24T19:02:12+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-CAIRN",
+  "company": "Cairn India Limited",
+  "symbol": "CAIRN",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2015-06-14",
+     "url": "https://nsearchives.nseindia.com/corporate/Stock_Exchange_Letter_140615_06152015080302_.zip",
+     "page": "Stock_Exchange_Letter_140615.pdf#2",
+     "quote": "14th June 2015",
+     "sha256": "a8f8060cf52dc41c075cf34cb71defe02895ef4d4b9051b39bada6167ea54cc2",
+     "retrieved_utc": "2026-12-24T17:35:43+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2015-06-14",
+     "url": "https://nsearchives.nseindia.com/corporate/Stock_Exchange_Letter_140615_06152015080302_.zip",
+     "page": "Stock_Exchange_Letter_140615.pdf#2",
+     "quote": "today announce a merger between Vedanta Limited",
+     "sha256": "a8f8060cf52dc41c075cf34cb71defe02895ef4d4b9051b39bada6167ea54cc2",
+     "retrieved_utc": "2026-12-24T17:35:43+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2015-06-09"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Per one fully paid Cairn equity share of Rs.10: one Vedanta equity share of Re.1 and four Rs.10 redeemable preference shares (final terms)",
+     "url": "https://nsearchives.nseindia.com/corporate/VEDLOutcomeOfAllotmentCommitteeMeeting28April2017_28042017140052_171.zip",
+     "page": "VEDLOutcomeOfAllotmentCommitteeMeeting28April2017.pdf#1",
+     "quote": "1 (One) fully paid up equity share of face value of Re.1/- (Rupee One Only) each of Vedanta for every 1 (One) fully paid-up equity share of Rs.10/- (Rupees Ten Only) each held in Cairn.",
+     "sha256": "7e2b134b19657e6f3853a6708f02a8600be69e7a0c44865deab09c75b37a67a3",
+     "retrieved_utc": "2026-12-24T17:11:43+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "per one Cairn India share of Rs 10: one Vedanta equity share of Re 1 plus four 7.5% redeemable preference shares of Rs 10",
+     "url": "https://nsearchives.nseindia.com/corporate/VEDLOutcomeOfAllotmentCommitteeMeeting28April2017_28042017140052_171.zip",
+     "page": "VEDLOutcomeOfAllotmentCommitteeMeeting28April2017.pdf#1",
+     "quote": "for every 1 (One) fully paid-up equity share of Rs.10/- (Rupees Ten Only) each held in Cairn.",
+     "sha256": "7e2b134b19657e6f3853a6708f02a8600be69e7a0c44865deab09c75b37a67a3",
+     "retrieved_utc": "2026-12-24T17:11:43+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-CAPF",
+  "company": "Capital First Limited",
+  "symbol": "CAPF",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-01-13",
+     "url": "https://nsearchives.nseindia.com/corporate/IDFCBANK_18122018203855_IDFCBANKPRESSRELEASE18122018_179.pdf",
+     "page": "3",
+     "quote": "The merger was announced on January 13, 2018",
+     "sha256": "5c16a21a0382faa89cb5a5b3358b49e52c19932470a16e0d10b08b088de8c3e4",
+     "retrieved_utc": "2026-12-24T17:30:34+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-01-13",
+     "url": "https://nsearchives.nseindia.com/corporate/IDFCBANK_18122018203855_IDFCBANKPRESSRELEASE18122018_179.pdf",
+     "page": "3",
+     "quote": "The merger was announced on January 13, 2018",
+     "sha256": "5c16a21a0382faa89cb5a5b3358b49e52c19932470a16e0d10b08b088de8c3e4",
+     "retrieved_utc": "2026-12-24T17:30:34+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-01-11"
+   },
+   {
+    "field": "acquirer",
+    "reading_A": {
+     "value": "IDFC Bank Limited",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML39943.pdf",
+     "page": "2",
+     "quote": "Name of the Company IDFC Bank Limited",
+     "sha256": "915c1fbd9b33b71ea8ab6e47bfa044027013b4e1ead7f87356f597e00f9bcc02",
+     "retrieved_utc": "2026-12-24T17:01:16+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "IDFC Bank Limited",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML39943.pdf",
+     "page": "2",
+     "quote": "Name of the Company IDFC Bank Limited",
+     "sha256": "915c1fbd9b33b71ea8ab6e47bfa044027013b4e1ead7f87356f597e00f9bcc02",
+     "retrieved_utc": "2026-12-24T17:01:16+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "IDFCFIRSTB"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "139 IDFC Bank shares of Rs.10 each for every 10 Capital First shares of Rs.10 each held on the record date",
+     "url": "https://nsearchives.nseindia.com/corporate/listcontract4_1912201882539_CFL_Intimation_of_Record_Date_Equity_008.pdf",
+     "page": "2",
+     "quote": "139 Equity Shares of Rs. 10 each of IDFC Bank, fully paid-up, for every 10 Equity Shares of Rs. 10 each, fully paid-up, held by such member in Capital First Limited.",
+     "sha256": "29ea03003f9c5af3ad016752fc80e75ef21ed5bd3cac8b209aa9894557bbec62",
+     "retrieved_utc": "2026-12-24T17:00:04+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "139 IDFC Bank shares of Rs 10 for every 10 Capital First shares of Rs 10",
+     "url": "https://nsearchives.nseindia.com/corporate/listcontract4_1912201882539_CFL_Intimation_of_Record_Date_Equity_008.pdf",
+     "page": "2",
+     "quote": "Equity Shares of Rs. 10 each, fully paid-up, held by such member in Capital First Limited.",
+     "sha256": "29ea03003f9c5af3ad016752fc80e75ef21ed5bd3cac8b209aa9894557bbec62",
+     "retrieved_utc": "2026-12-24T17:00:04+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ }
+]

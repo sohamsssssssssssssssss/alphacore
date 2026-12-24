@@ -1,0 +1,437 @@
+[
+ {
+  "id": "L1-BEL-2019-03-19",
+  "company": "Bharat Electronics Limited",
+  "symbol": "BEL",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Re 0.70 per equity share of face value Re 1 each (2nd interim)",
+     "url": "https://nsearchives.nseindia.in/corporate/BEL_09032019161924_NSE_052.pdf",
+     "page": "1",
+     "quote": "declared second Interim Dividend of Re 0.70 per equity\nshare of Re 1/- each fully paid-up (70%)",
+     "sha256": "4be2b30c5cd287862822479f277e26b9a018244d876818728ff93f1d6bca003f",
+     "retrieved_utc": "2026-12-24T17:01:32+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Re 0.70 per equity share of Re 1 each, fully paid-up (70%)",
+     "url": "https://nsearchives.nseindia.in/corporate/BEL_09032019161924_NSE_052.pdf",
+     "page": "1",
+     "quote": "share of Re 1/- each fully paid-up (70%) for the financial year 2018-2019.",
+     "sha256": "4be2b30c5cd287862822479f277e26b9a018244d876818728ff93f1d6bca003f",
+     "retrieved_utc": "2026-12-24T17:01:32+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L1-GRINFRA-2022-11-17",
+  "company": "G R Infraprojects Limited",
+  "symbol": "GRINFRA",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not applicable"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L1-JSWENERGY-2017-06-30",
+  "company": "JSW Energy Limited",
+  "symbol": "JSWENERGY",
+  "differences": [
+   {
+    "field": "cash_payment_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2017-08-11",
+     "url": "https://nsearchives.nseindia.in/corporate/JSWENERGY_29042017191740.zip",
+     "page": "JSWENERGY.pdf#2",
+     "quote": "Annual General Meeting, shall be paid on or before 11\" August, 2017.",
+     "sha256": "1a5d0fa85fa16b6b7306ce9af9305e2f623d4f11b2df02e2d56d078f597dae62",
+     "retrieved_utc": "2026-12-24T17:02:03+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Rs 0.50 (5%) per equity share of Rs 10",
+     "url": "https://nsearchives.nseindia.com/corporate/LettertoBSENSENoticeofAGM201617_22062017133109_083.zip",
+     "page": "LettertoBSENSENoticeofAGM201617.pdf#2",
+     "quote": "dividend of `0.50 (i.e.5%) per Equity Share of `10.",
+     "sha256": "3dc52712e4ef46e7ba196041f1730ce9838194e23ef64ea61f4b7a97c0527afb",
+     "retrieved_utc": "2026-12-24T17:06:34+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "0.50 per equity share of 10 each (5%), on the paid up equity capital for the year ended 31 March 2017",
+     "url": "https://nsearchives.nseindia.in/corporate/JSWENERGY_29042017191740.zip",
+     "page": "JSWENERGY.pdf#2",
+     "quote": "Recommended payment of dividend of 20.50 per Equity Share of 210 each (5%), on the",
+     "sha256": "1a5d0fa85fa16b6b7306ce9af9305e2f623d4f11b2df02e2d56d078f597dae62",
+     "retrieved_utc": "2026-12-24T17:02:03+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L1-LAKSHVILAS-2014-07-25",
+  "company": "Lakshmi Vilas Bank Limited",
+  "symbol": "LAKSHVILAS",
+  "differences": [
+   {
+    "field": "dividend_share_basis",
+    "reading_A": {
+     "value": "AGM notice: FY2013-14 dividend paid to members on the register as on 28.07.2014 (the record date fixed for both dividend and rights). The Letter of Offer separately says rights shares rank pari passu including dividend; no document seen says they received the FY2013-14 dividend",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_4840_LAKSHVILAS_2013_2014_04092014112104.zip",
+     "page": "LVbank/87th Annual Report, Notice, Postal Ballot & Proxy - 2013-2014.pdf#105",
+     "quote": "The Dividend, if declared, will be paid to those members whose names stand on the Register of Members of the\nBank as on 28.07.2014 (Record Date).",
+     "sha256": "f260b8189c504214c4eec36ac87dece50228cf6ccdf5600a6c404b3bbb8e094d",
+     "retrieved_utc": "2026-12-24T17:19:14+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "members on the Register of Members as on 2014-07-28 (record date, the same as for the rights issue)",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_4840_LAKSHVILAS_2013_2014_04092014112104.zip",
+     "page": "LVbank/87th Annual Report, Notice, Postal Ballot & Proxy - 2013-2014.pdf#105",
+     "quote": "6. The Dividend, if declared, will be paid to those members whose names stand on the Register of Members of the Bank as on 28.07.2014 (Record Date).",
+     "sha256": "f260b8189c504214c4eec36ac87dece50228cf6ccdf5600a6c404b3bbb8e094d",
+     "retrieved_utc": "2026-12-24T17:19:14+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "allotment_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2014-09-02",
+     "url": "https://nsearchives.nseindia.com/content/equities/f_LAKSHVILAS.pdf",
+     "page": "72",
+     "quote": "September 2, 2014 81,260,919 10 50 178,821,609 1,788,216,090 Cash Rights issue December 3,",
+     "sha256": "2af79e38ee3ebc5df2d732ce0977f03a640980cd7c5ae8a2f3e353e56732072a",
+     "retrieved_utc": "2026-12-24T17:26:16+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Rights: 5 for 6 on shares of face value Rs 10 held on 28-Jul-2014, Rs 50 incl. premium Rs 40. Dividend Rs 1.00 per share (10%)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1407492759261.pdf",
+     "page": "35",
+     "quote": "on a rights basis in the ratio of 5 Equity Shares for every 6 Equity Shares \nheld by them on the Record Date (i.e. July 28, 2014).",
+     "sha256": "ffd16c89838aca4517e8c49ba37293a4a058d64cb28426d6f1b5c16ba770bf2c",
+     "retrieved_utc": "2026-12-24T17:02:22+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Rights: 5 fully paid-up equity shares (face value 10) for every 6 fully paid-up equity shares held on the record date 2014-07-28; dividend 10% on the equity share capital for FY 2013-14, to members as on 2014-07-28",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1407492759261.pdf",
+     "page": "1",
+     "quote": "AGGREGATING TO ` 4,097.87 MILLION TO OUR EXISTING EQUITY SHAREHOLDERS ON A RIGHTS BASIS IN THE RATIO OF 5 FULLY PAID-UP EQUITY SHARE(S) FOR EVERY 6 FULLY PAID-UP EQUITY SHARE(S) HELD BY THE EXISTING EQUITY SHAREHOLDERS ON THE RECORD DATE, I.E. JULY 28, 2014 (“THE ISSUE”). THE ISSUE PRICE FOR THE EQUITY SHARE IS 5 TIMES THE FACE VALUE OF THE EQUITY SHARE. FOR FURTHER DETAILS, PLEASE SEE THE CHAPTER",
+     "sha256": "ffd16c89838aca4517e8c49ba37293a4a058d64cb28426d6f1b5c16ba770bf2c",
+     "retrieved_utc": "2026-12-24T17:02:22+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L1-MOIL-2022-02-17",
+  "company": "MOIL Limited",
+  "symbol": "MOIL",
+  "differences": [
+   {
+    "field": "ex_date",
+    "reading_A": {
+     "value": "2022-02-24",
+     "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true",
+     "page": "1",
+     "quote": "Interim Dividend - Rs 3 Per Share",
+     "sha256": "631ab56f685bde46f077382905d76196ce35e65bf06978b609885ba581c4eade",
+     "retrieved_utc": "2026-12-24T16:57:11+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2022-02-17",
+     "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true",
+     "page": "1",
+     "quote": "Interim Divdend",
+     "sha256": "631ab56f685bde46f077382905d76196ce35e65bf06978b609885ba581c4eade",
+     "retrieved_utc": "2026-12-24T16:57:11+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2022-02-24"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Rs 3 per equity share of face value Rs 10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/MOIL_11022022150819_RESULTS_Q3.pdf",
+     "page": "1",
+     "quote": "Declared interim dividend Rs.3 per equity share of face value Rs.10 each",
+     "sha256": "05e588cceacbd508b78b947dd07c909ac490cd70ac84369d6c5df251292b6ac6",
+     "retrieved_utc": "2026-12-24T17:02:34+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Rs.3 per equity share of face value Rs.10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/MOIL_11022022150819_RESULTS_Q3.pdf",
+     "page": "1",
+     "quote": "2. Declared interim dividend Rs.3 per equity share of face value Rs.10 each for the financial year ending on 31st March, 2022.",
+     "sha256": "05e588cceacbd508b78b947dd07c909ac490cd70ac84369d6c5df251292b6ac6",
+     "retrieved_utc": "2026-12-24T17:02:34+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L1-NFL-2017-09-19",
+  "company": "National Fertilizers Limited",
+  "symbol": "NFL",
+  "differences": [
+   {
+    "field": "cash_payment_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2017-10-26",
+     "url": "https://nsearchives.nseindia.com/corporate/NSE123_28092017170130_380.zip",
+     "page": "NSE123.pdf#1",
+     "quote": "Dividend will be paid on or before 26\" October, 2017 to the eligible shareholders as per",
+     "sha256": "4389f5fbb393f3d3e0cc2610d32b27761bf45bdf073742e7984d8bbf3982d0a0",
+     "retrieved_utc": "2026-12-24T17:08:37+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Rs 0.85 per equity share of Rs 10 each (8.50%)",
+     "url": "https://nsearchives.nseindia.com/corporate/NSE123_28092017170130_380.zip",
+     "page": "NSE123.pdf#1",
+     "quote": "approved the dividend of 8.50% (%0.85 per equity share of %10 each)",
+     "sha256": "4389f5fbb393f3d3e0cc2610d32b27761bf45bdf073742e7984d8bbf3982d0a0",
+     "retrieved_utc": "2026-12-24T17:08:37+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "0.85 per equity share of 10 each, 8.50% on paid up equity capital of 490.58 crore",
+     "url": "https://nsearchives.nseindia.in/corporate/NSEIntimation_05092017140735_532.zip",
+     "page": "NSEIntimation.pdf#1",
+     "quote": "a dividend of 8.50% on its paid up equity capital of 490.58 for the year 2016-17 crore, i.e. %0.85 per equity share of €10 each.",
+     "sha256": "5decb992e8e29f28119886a9b90eb1ba0885e188c75004a76ae1ee1e315e5fc9",
+     "retrieved_utc": "2026-12-24T17:02:39+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L1-SINTEX-2016-08-08",
+  "company": "Sintex Industries Limited",
+  "symbol": "SINTEX",
+  "differences": [
+   {
+    "field": "dividend_share_basis",
+    "reading_A": {
+     "value": "AGM notice: 9 August 2016 is the record date for entitlement to the FY2015-16 dividend (rights shares were allotted 26-Sep-2016). The Letter of Offer separately says rights shares rank pari passu including dividends; no document seen says they received the FY2015-16 dividend",
+     "url": "https://nsearchives.nseindia.com/corporate/SintexAGMnotice_29082016180519_754.zip",
+     "page": "SintexAGMnotice.pdf#6",
+     "quote": "Date to ascertain the entitlement for the payment of the Dividend",
+     "sha256": "e130abd2247f0311986960ed396d6d3284069cd7ceeec160f01a32a9cf999431",
+     "retrieved_utc": "2026-12-24T17:10:55+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "holders as on the record date 2016-08-09",
+     "url": "https://nsearchives.nseindia.com/corporate/SintexAGMnotice_29082016180519_754.zip",
+     "page": "SintexAGMnotice.pdf#6",
+     "quote": "c) The Company has fixed Tuesday, 9th August, 2016 as the Record Date to ascertain the entitlement for the payment of the Dividend for the financial year ended March 31, 2016.",
+     "sha256": "e130abd2247f0311986960ed396d6d3284069cd7ceeec160f01a32a9cf999431",
+     "retrieved_utc": "2026-12-24T17:10:55+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "cash_payment_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2016-09-30",
+     "url": "https://nsearchives.nseindia.com/corporate/SintexAGMnotice_29082016180519_754.zip",
+     "page": "SintexAGMnotice.pdf#6",
+     "quote": "declared at the Annual General Meeting, will be dispatched/ remitted commencing on or from 30.09.2016.",
+     "sha256": "e130abd2247f0311986960ed396d6d3284069cd7ceeec160f01a32a9cf999431",
+     "retrieved_utc": "2026-12-24T17:10:55+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Rights: 26 for every 151 fully paid-up shares of Re 1 held on 9-Aug-2016, Rs 65 incl. premium Rs 64. Dividend Re 0.70 per equity share of Re 1",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1471930651920.pdf",
+     "page": "4",
+     "quote": "in the ratio of 26 Rights \nEquity Shares for 151 fully paid-up Equity Shares held by such Eligible Shareholder on the \nRecord Date, that is, August 9, 2016",
+     "sha256": "c4b1899c303a53941be673ba39cb6813bbe4359f25ebe70dfc1d8d6bfe3d024a",
+     "retrieved_utc": "2026-12-24T17:11:47+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Dividend Rs. 0.70 per equity share of Re. 1; rights 26 for every 151 equity shares held on the record date, 446,550,721 shares of face value 1 outstanding before the issue",
+     "url": "https://nsearchives.nseindia.in/corporate/SINTEX01_28072016151539_300.zip",
+     "page": "SINTEX01.pdf#2",
+     "quote": "7. | Outstanding equity | 446,550,721 equity shares of face value of = | each shares prior to the Rights Issue",
+     "sha256": "a938934ca39218b328cd88a2ef50ed0cdc911dc67ca499ba16e0e25d6827dc61",
+     "retrieved_utc": "2026-12-24T17:02:58+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L1-VEDL-2022-03-09",
+  "company": "Vedanta Limited",
+  "symbol": "VEDL",
+  "differences": [
+   {
+    "field": "cash_payment_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2022-03-23",
+     "url": "https://www.vedantalimited.com/eng/investor-relations-shareholder-information.php",
+     "page": "1",
+     "quote": "2021-22 (Third Interim Dividend) ₹1/- Mar 23, 2022 1300 13.00",
+     "sha256": "c835509434fb59bf7cc8b2bc70596ae13392f5ab1deaf8e35a91cdc566762e52",
+     "retrieved_utc": "2026-12-24T17:27:01+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Rs 13 per equity share, 1300% on face value of Re 1 per share",
+     "url": "https://nsearchives.nseindia.in/corporate/VEDL_02032022161728_VEDLIntimationOfDeclarationOfDividedn2March2022.pdf",
+     "page": "1",
+     "quote": "approved Third Interim Dividend of ₹ 13 per equity share i.e. 1300% on face value \nof Re. 1/- per share",
+     "sha256": "911f4ae5eeef6d87b02f1eb44881fbefe479dcabc39cd6fa04ea47da08bc5c54",
+     "retrieved_utc": "2026-12-24T17:03:10+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "13 per equity share, 1300% on face value of Re. 1 per share",
+     "url": "https://nsearchives.nseindia.in/corporate/VEDL_02032022161728_VEDLIntimationOfDeclarationOfDividedn2March2022.pdf",
+     "page": "1",
+     "quote": "2022 have approved Third Interim Dividend of ₹ 13 per equity share i.e. 1300% on face value of Re. 1/- per share for the Financial Year 2021-22 amounting to c. ₹ 4,832 Crores.",
+     "sha256": "911f4ae5eeef6d87b02f1eb44881fbefe479dcabc39cd6fa04ea47da08bc5c54",
+     "retrieved_utc": "2026-12-24T17:03:10+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L1-VIPIND-2022-03-08",
+  "company": "VIP Industries Limited",
+  "symbol": "VIPIND",
+  "differences": [
+   {
+    "field": "cash_payment_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2022-03-15",
+     "url": "https://nsearchives.nseindia.in/corporate/VIPIND_01032022173523_Outcome_1.pdf",
+     "page": "1",
+     "quote": "Financial Year 2021-22. The Interim Dividend for the Financial Year 2021-22 shall be paid on or after 15th March, 2022.",
+     "sha256": "8c59089baeaa56533c53288e1b6097f511ecfdaaadd62294ee39e76f4d3b958e",
+     "retrieved_utc": "2026-12-24T17:03:16+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Rs 2.50 per equity share of face value Rs 2 each",
+     "url": "https://nsearchives.nseindia.in/corporate/VIPIND_01032022173523_Outcome_1.pdf",
+     "page": "1",
+     "quote": "declared an Interim Dividend of \nRs. 2.50/- (Rupees Two and Fifty Paise) per equity share of face value of Rs. 2/- each",
+     "sha256": "8c59089baeaa56533c53288e1b6097f511ecfdaaadd62294ee39e76f4d3b958e",
+     "retrieved_utc": "2026-12-24T17:03:16+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Rs. 2.50 per equity share of face value of Rs. 2 each",
+     "url": "https://nsearchives.nseindia.in/corporate/VIPIND_01032022173523_Outcome_1.pdf",
+     "page": "1",
+     "quote": "Directors at its meeting held today i.e. 1st March, 2022 has declared an Interim Dividend of Rs. 2.50/- (Rupees Two and Fifty Paise) per equity share of face value of Rs. 2/- each for the Financial Year 2021-22. The Interim Dividend for the Financial Year 2021-22 shall be paid on or",
+     "sha256": "8c59089baeaa56533c53288e1b6097f511ecfdaaadd62294ee39e76f4d3b958e",
+     "retrieved_utc": "2026-12-24T17:03:16+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-ABGSHIP",
+  "company": "ABG Shipyard Limited",
+  "symbol": "ABGSHIP",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2020-02-07",
+     "url": "https://nsearchives.nseindia.in/corporate/SHILPI_12022020165053_DELISTED.pdf",
+     "page": "1",
+     "quote": "Date: February 07, 2020",
+     "sha256": "597025d2c87f344771740a5e7f073debe1c74b3c1534eb36fc8d3543def1b4e4",
+     "retrieved_utc": "2026-12-24T17:10:15+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-11-26",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ABGSHIP&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "the Exchange on November 26, 2019 has issued public notice in the newspaper for proposed compulsory delisting of equity shares of the company",
+     "sha256": "cfd80722dc1c9fd77effd7fe3de3b0deff6514f90658bc61534932c130f8cbc4",
+     "retrieved_utc": "2026-12-24T17:03:28+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2019-04-30"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ }
+]

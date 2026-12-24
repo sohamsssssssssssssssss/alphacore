@@ -1,0 +1,74 @@
+{
+ "cases": 70,
+ "batches_skipped": [
+  "B08",
+  "B09",
+  "B10",
+  "B11",
+  "B12",
+  "B13",
+  "B14",
+  "B15"
+ ],
+ "before": {
+  "CONFIRMED": 18,
+  "NOT FOUND": 26,
+  "RESOLVED": 10,
+  "DISPUTED": 16
+ },
+ "after": {
+  "CONFIRMED": 26,
+  "RESOLVED": 16,
+  "DISPUTED": 13,
+  "NOT FOUND": 15
+ },
+ "terms_dated": {
+  "found": 44,
+  "not applicable": 20,
+  "not found": 6
+ },
+ "changes": 97,
+ "events_between": [
+  [
+   "L1-LAKSHVILAS-2014-07-25",
+   "Lakshmi Vilas Bank Limited",
+   "rights",
+   "2014-07-25",
+   "2014-05-14",
+   "2014-09-02"
+  ],
+  [
+   "L1-SINTEX-2016-08-08",
+   "Sintex Industries Limited",
+   "rights",
+   "2016-08-08",
+   "2016-05-30",
+   "2016-09-30"
+  ],
+  [
+   "L2-ABIRLANUVO",
+   "Grasim Industries Limited",
+   "split",
+   "2016-10-06",
+   "2016-08-11",
+   "2017-07-13"
+  ],
+  [
+   "L2-DISHMAN",
+   "Dishman Pharmaceuticals and Chemicals Limited",
+   "bonus",
+   "2016-05-02",
+   "2016-02-24",
+   "2017-09-21"
+  ],
+  [
+   "L2-JPINFRATEC",
+   "Jaypee Infratech Limited",
+   "reduction",
+   "2024-06-21",
+   "2021-07-12",
+   "2025-02-21"
+  ]
+ ],
+ "events_unplaceable": 35
+}

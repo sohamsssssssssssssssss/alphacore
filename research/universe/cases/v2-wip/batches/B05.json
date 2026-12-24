@@ -1,0 +1,459 @@
+[
+ {
+  "id": "L2-GDL",
+  "list": 2,
+  "symbol": "GDL",
+  "list_symbols": [
+   "GDL"
+  ],
+  "company": "Gateway Distriparks Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+   "https://nsearchives.nseindia.com/corporate/GDL_25082021115243_GDLCCMNOTICE.pdf",
+   "https://nsearchives.nseindia.com/corporate/GDL_27122021181402_GDLOUTCOME_MERGERRECDT.pdf",
+   "https://nsearchives.nseindia.in/corporate/GDL_25082021115243_GDLCCMNOTICE.pdf",
+   "https://nsearchives.nseindia.in/corporate/GDL_27122021181402_GDLOUTCOME_MERGERRECDT.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GDL&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-GEODESIC",
+  "list": 2,
+  "symbol": "GEODESIC",
+  "list_symbols": [
+   "GEODESIC"
+  ],
+  "company": "Geodesic Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GEODESIC&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-GEOMETRIC",
+  "list": 2,
+  "symbol": "GEOMETRIC",
+  "list_symbols": [
+   "GEOMETRIC"
+  ],
+  "company": "Geometric Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/corporate/UpdateSchemeOfArrangement_02032017170826_719.zip",
+   "https://nsearchives.nseindia.in/content/circulars/CML34614.pdf",
+   "https://nsearchives.nseindia.in/corporate/AllotmentofShares_20032017190321_270.zip",
+   "https://nsearchives.nseindia.in/corporate/UpdateSchemeOfArrangement_02032017170826_719.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GEOMETRIC&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-GITANJALI",
+  "list": 2,
+  "symbol": "GITANJALI",
+  "list_symbols": [
+   "GITANJALI"
+  ],
+  "company": "Gitanjali Gems Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+   "https://nsearchives.nseindia.in/corporate/GITANJALI_13022024170526_Gitanjali.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GITANJALI&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-GRUH",
+  "list": 2,
+  "symbol": "GRUH",
+  "list_symbols": [
+   "GRUH"
+  ],
+  "company": "Gruh Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/corporate/listcontract3_04102019132710_Gruh_RD_052.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML42525.pdf",
+   "https://nsearchives.nseindia.in/corporate/BANDHANBNK_21102019203802_Allotmentofshares_21102019_163.pdf",
+   "https://nsearchives.nseindia.in/corporate/listcontract3_04102019132710_Gruh_RD_052.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GRUH&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-GSKCONS",
+  "list": 2,
+  "symbol": "GSKCONS",
+  "list_symbols": [
+   "GSKCONS"
+  ],
+  "company": "GlaxoSmithKline Consumer Healthcare Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/corporate/GSKCONS_01042020122800_GSKRECORDDATE.pdf",
+   "https://nsearchives.nseindia.com/corporate/HINDUNILVR_21042020175547_IntimationofAllotmentofSharespursuanttoSchemeofAmalgamation.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML44248.pdf",
+   "https://nsearchives.nseindia.in/corporate/GSKCONS_01042020122800_GSKRECORDDATE.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GSKCONS&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-GTOFFSHORE",
+  "list": 2,
+  "symbol": "GTOFFSHORE",
+  "list_symbols": [
+   "GTOFFSHORE"
+  ],
+  "company": "GOL Offshore Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GTOFFSHORE&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-GUJNRECOKE",
+  "list": 2,
+  "symbol": "GUJNRECOKE",
+  "list_symbols": [
+   "GUJNRECOKE"
+  ],
+  "company": "Gujarat NRE Coke Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Gujarat_NRE_Coke.pdf",
+   "https://nsearchives.nseindia.in/corporate/GUJNRECOKE_27092021193237_Final_Public_Notice_English.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJNRECOKE&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-GUJRATGAS",
+  "list": 2,
+  "symbol": "GUJRATGAS",
+  "list_symbols": [
+   "GUJRATGAS"
+  ],
+  "company": "Gujarat Gas Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://www.bseindia.com/bseplus/annualreport/539336/5393360315.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJRATGAS&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJRATGAS&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-GVKPIL",
+  "list": 2,
+  "symbol": "GVKPIL",
+  "list_symbols": [
+   "GVKPIL"
+  ],
+  "company": "GVK Power & Infrastructure Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "listed_on_retrieval_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+  ]
+ }
+]

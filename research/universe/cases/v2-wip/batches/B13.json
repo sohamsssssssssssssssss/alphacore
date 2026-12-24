@@ -1,0 +1,388 @@
+[
+ {
+  "id": "L3-ADANIENT-2015-06-03",
+  "list": 3,
+  "symbol": "ADANIENT",
+  "list_symbols": [
+   "ADANIENT"
+  ],
+  "company": "Adani Enterprises Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "ADANIENT",
+  "ex_date": "2015-06-03",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "entity_2",
+   "new_shares_2",
+   "old_shares_2",
+   "entity_3",
+   "new_shares_3",
+   "old_shares_3",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true"
+  ]
+ },
+ {
+  "id": "L3-ADANIENT-2018-04-05",
+  "list": 3,
+  "symbol": "ADANIENT",
+  "list_symbols": [
+   "ADANIENT"
+  ],
+  "company": "Adani Enterprises Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "ADANIENT",
+  "ex_date": "2018-04-05",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Doc_044.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true"
+  ]
+ },
+ {
+  "id": "L3-ADANIENT-2018-09-06",
+  "list": 3,
+  "symbol": "ADANIENT",
+  "list_symbols": [
+   "ADANIENT"
+  ],
+  "company": "Adani Enterprises Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "ADANIENT",
+  "ex_date": "2018-09-06",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/cdharod_29082018132836_intimation_107.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true"
+  ]
+ },
+ {
+  "id": "L3-ARVIND-2015-05-28",
+  "list": 3,
+  "symbol": "ARVIND",
+  "list_symbols": [
+   "ARVIND"
+  ],
+  "company": "Arvind Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "ARVIND",
+  "ex_date": "2015-05-28",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ARVIND&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true"
+  ]
+ },
+ {
+  "id": "L3-BALKRISIND-2015-03-24",
+  "list": 3,
+  "symbol": "BALKRISIND",
+  "list_symbols": [
+   "BALKRISIND"
+  ],
+  "company": "Balkrishna Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "BALKRISIND",
+  "ex_date": "2015-03-24",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Balkrishna_16032015_03162015171302_1.zip",
+   "https://nsearchives.nseindia.in/corporate/Notice_04102015170401_1.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=BALKRISIND&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=31-12-2015&csv=true"
+  ]
+ },
+ {
+  "id": "L3-BSOFT-2019-01-24",
+  "list": 3,
+  "symbol": "BSOFT",
+  "list_symbols": [
+   "BSOFT",
+   "KPIT"
+  ],
+  "company": "BIRLASOFT LIMITED",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "BSOFT",
+  "ex_date": "2019-01-24",
+  "purpose": "Composite Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/listcontract1_16012019162652_KPIT_RD_170.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2019&to_date=31-12-2019&csv=true"
+  ]
+ },
+ {
+  "id": "L3-CENTURYPLY-2013-07-18",
+  "list": 3,
+  "symbol": "CENTURYPLY",
+  "list_symbols": [
+   "CENTURYPLY"
+  ],
+  "company": "Century Plyboards (India) Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "CENTURYPLY",
+  "ex_date": "2013-07-18",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CENTURYPLY&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2013&to_date=31-12-2013&csv=true"
+  ]
+ },
+ {
+  "id": "L3-CESC-2018-10-30",
+  "list": 3,
+  "symbol": "CESC",
+  "list_symbols": [
+   "CESC"
+  ],
+  "company": "CESC Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "CESC",
+  "ex_date": "2018-10-30",
+  "purpose": "Composite Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true"
+  ]
+ },
+ {
+  "id": "L3-CGPOWER-2016-03-15",
+  "list": 3,
+  "symbol": "CGPOWER",
+  "list_symbols": [
+   "CGPOWER",
+   "CROMPGREAV"
+  ],
+  "company": "CG Power and Industrial Solutions Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "CGPOWER",
+  "ex_date": "2016-03-15",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/CGCEL_Information_Memorandum.pdf",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true"
+  ]
+ },
+ {
+  "id": "L3-FRETAIL-2017-11-29",
+  "list": 3,
+  "symbol": "FRETAIL",
+  "list_symbols": [
+   "FRETAIL"
+  ],
+  "company": "Future Retail Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "FRETAIL",
+  "ex_date": "2017-11-29",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Record_Date_Praxis_Demerger_21112017185641_124.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true"
+  ]
+ }
+]

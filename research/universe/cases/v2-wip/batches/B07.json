@@ -1,0 +1,460 @@
+[
+ {
+  "id": "L2-JSWISPAT",
+  "list": 2,
+  "symbol": "JSWISPAT",
+  "list_symbols": [
+   "JSWISPAT"
+  ],
+  "company": null,
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML23790.pdf",
+   "https://nsearchives.nseindia.in/corporate/JSW.zip",
+   "https://nsearchives.nseindia.in/corporate/JSWISPAT_update_03062013_06032013114402_2.zip",
+   "https://nsearchives.nseindia.in/corporate/JSWSteel_allot_18062013_06182013133201_1.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSWISPAT&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSWSTEEL&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-JYOTISTRUC",
+  "list": 2,
+  "symbol": "JYOTISTRUC",
+  "list_symbols": [
+   "JYOTISTRUC"
+  ],
+  "company": "Jyoti Structures Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+  ]
+ },
+ {
+  "id": "L2-KEMROCK",
+  "list": 2,
+  "symbol": "KEMROCK",
+  "list_symbols": [
+   "KEMROCK"
+  ],
+  "company": "Kemrock Industries and Exports Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/12th_Final_Public_Notice_18052018_English_18052018215432.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KEMROCK&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KEMROCK&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-KGL",
+  "list": 2,
+  "symbol": "KGL",
+  "list_symbols": [
+   "KGL"
+  ],
+  "company": "Karuturi Global Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/content/circulars/CML61734.pdf",
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KGL&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-KSK",
+  "list": 2,
+  "symbol": "KSK",
+  "list_symbols": [
+   "KSK"
+  ],
+  "company": "KSK Energy Ventures Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/content/circulars/CML61734.pdf",
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+   "https://nsearchives.nseindia.in/corporate/KSK_22062021105337_3_Delisting_of_securities.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KSK&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-KSOILS",
+  "list": 2,
+  "symbol": "KSOILS",
+  "list_symbols": [
+   "KSOILS"
+  ],
+  "company": "K S Oils Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KSOILS&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-KWALITY",
+  "list": 2,
+  "symbol": "KWALITY",
+  "list_symbols": [
+   "KWALITY"
+  ],
+  "company": "kwality limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/KWALITY_25012022182450_IntimationofDelistingofKwalityLimited.pdf",
+   "https://nsearchives.nseindia.in/corporate/KWALITY_28092021112313_Intimationforsaleprocess.pdf",
+   "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6ca4a395-7614-4346-837c-c2b128384169.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KWALITY&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KWALITY&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-LAKSHVILAS",
+  "list": 2,
+  "symbol": "LAKSHVILAS",
+  "list_symbols": [
+   "LAKSHVILAS"
+  ],
+  "company": "Lakshmi Vilas Bank Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/LAKSHVILAS_17112020193112_LettertoSE17112020.pdf",
+   "https://nsearchives.nseindia.in/corporate/LAKSHVILAS_25112020170320_LettertoSE25112020.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=LAKSHVILAS&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-LITL",
+  "list": 2,
+  "symbol": "LITL",
+  "list_symbols": [
+   "LITL"
+  ],
+  "company": "Lanco Infratech Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/rrai_24092019184528_19th_Final_Public_Notice_19092019_English_254.pdf",
+   "https://www.bseindia.com/xml-data/corpfiling/CorpAttachment/2018/8/a4e55661-4931-4789-9ac9-b7776e8dc926.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=LITL&from_date=01-01-2012&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-MANDHANA",
+  "list": 2,
+  "symbol": "MANDHANA",
+  "list_symbols": [
+   "MANDHANA"
+  ],
+  "company": "Mandhana Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML41178.zip",
+   "https://nsearchives.nseindia.in/corporate/listcontract1_04022019120904_Mandhna_073.PDF",
+   "https://nsearchives.nseindia.in/corporate/listcontract4_6122018143913_IntimationofNCLTOrdersalientfeatures_083.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GBGLOBAL&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GBGLOBAL&from_date=01-01-2013&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MANDHANA&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MANDHANA&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ }
+]

@@ -1,0 +1,470 @@
+[
+ {
+  "id": "L2-CASTEXTECH",
+  "list": 2,
+  "symbol": "CASTEXTECH",
+  "list_symbols": [
+   "AMTEKINDIA"
+  ],
+  "company": "Castex Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+   "https://nsearchives.nseindia.in/corporate/CASTEXTECH_02122021112632_CASTEXTECHREG30and47PostDelistingPA.pdf",
+   "https://nsearchives.nseindia.in/corporate/CASTEXTECH_30102021145959_DelistingNewspaperpubCastex.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CASTEXTECH&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CASTEXTECH&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-CASTROL",
+  "list": 2,
+  "symbol": "CASTROL",
+  "list_symbols": [
+   "CASTROL"
+  ],
+  "company": "Castrol India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+   "https://nsearchives.nseindia.in/content/circulars/CML26149.pdf",
+   "https://nsearchives.nseindia.in/corporate/CASTROl_24012014_24012014095346.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CASTROL&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-CMC",
+  "list": 2,
+  "symbol": "CMC",
+  "list_symbols": [
+   "CMC"
+  ],
+  "company": "CMC Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/annual_reports/AR_8912_TCS_2015_2016_11072016143835.zip",
+   "https://nsearchives.nseindia.in/content/circulars/CML30918.pdf",
+   "https://nsearchives.nseindia.in/corporate/TCS_CMC_RD_22092015101811.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CMC&from_date=01-01-2013&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CMC&from_date=22-09-2015&to_date=31-12-2015"
+  ]
+ },
+ {
+  "id": "L2-COFFEEDAY",
+  "list": 2,
+  "symbol": "COFFEEDAY",
+  "list_symbols": [
+   "COFFEEDAY"
+  ],
+  "company": "Coffee Day Enterprises Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/COFFEEDAY_17042021132304_RevocationDisclosure.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=COFFEEDAY&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=COFFEEDAY&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-COREEDUTEC",
+  "list": 2,
+  "symbol": "COREEDUTEC",
+  "list_symbols": [
+   "COREEDUTEC"
+  ],
+  "company": "CORE Education & Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=COREEDUTEC&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-CORPBANK",
+  "list": 2,
+  "symbol": "CORPBANK",
+  "list_symbols": [
+   "CORPBANK"
+  ],
+  "company": "Corporation Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/corporate/CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML44134.pdf",
+   "https://nsearchives.nseindia.in/corporate/CORPBANK_05032020175453_SELetterOnSWAPRatio.pdf",
+   "https://nsearchives.nseindia.in/corporate/UNIONBANK_01042020231513_20200401_Allotment_of_Equity_Shares.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CORPBANK&from_date=01-01-2013&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CORPBANK&from_date=30-08-2019&to_date=05-09-2019"
+  ]
+ },
+ {
+  "id": "L2-COX&KINGS",
+  "list": 2,
+  "symbol": "COX&KINGS",
+  "list_symbols": [
+   "COX&KINGS"
+  ],
+  "company": "Cox & Kings Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/COX&KINGS_22022023163647_Delist.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=COX%26KINGS&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-DALMIABHA",
+  "list": 2,
+  "symbol": "DALMIABHA",
+  "list_symbols": [
+   "DALMIABHA"
+  ],
+  "company": "Dalmia Bharat Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+   "https://nsearchives.nseindia.com/corporate/Mchheda_20112018193459_StockExchangerecorddateintimation_336.zip",
+   "https://nsearchives.nseindia.in/corporate/Mchheda_20112018193459_StockExchangerecorddateintimation_336.zip",
+   "https://nsearchives.nseindia.in/corporate/listcontract1_3110201892234_SEintimationScheme_013.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DALMIABHA&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-DENABANK",
+  "list": 2,
+  "symbol": "DENABANK",
+  "list_symbols": [
+   "DENABANK"
+  ],
+  "company": "Dena Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/corporate/BANKBARODA_01042019095708_Allotment_036.pdf",
+   "https://nsearchives.nseindia.com/corporate/listcontract1_21022019134708_BANKOFBARODA_02_085.zip",
+   "https://nsearchives.nseindia.com/corporate/listcontract1_212019155631_NSEBSE02012019_110.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML40685.pdf",
+   "https://nsearchives.nseindia.in/corporate/listcontract1_21022019134708_BANKOFBARODA_02_085.zip",
+   "https://nsearchives.nseindia.in/corporate/listcontract1_212019155631_NSEBSE02012019_110.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DENABANK&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-DHFL",
+  "list": 2,
+  "symbol": "DHFL",
+  "list_symbols": [
+   "DHFL"
+  ],
+  "company": "Dewan Housing Finance Corporation Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+   "https://nsearchives.nseindia.in/corporate/DHFL_14062021223517_1964_Intimation_Disclosure_of_Resolution_Plan_dt_14062021.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DHFL&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ }
+]

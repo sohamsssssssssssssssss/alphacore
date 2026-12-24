@@ -1,0 +1,384 @@
+[
+ {
+  "id": "L1-BEL-2019-03-19",
+  "list": 1,
+  "symbol": "BEL",
+  "list_symbols": [
+   "BEL"
+  ],
+  "company": "Bharat Electronics Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2019-03-19",
+  "purpose": "Interim Dividend - Re 0.70 Per Share (rows ex 19-Mar-2019 and 27-Mar-2019)",
+  "fields_to_find": [
+   "event_type",
+   "dividend_type",
+   "dividend_per_share",
+   "dividend_percent",
+   "face_value",
+   "record_date",
+   "ex_date",
+   "same_dividend",
+   "other_ex_date",
+   "effective_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/BEL_09032019161924_NSE_052.pdf",
+   "https://nsearchives.nseindia.in/corporate/listcontract1_11032019090716_BEL_029.pdf",
+   "https://nsearchives.nseindia.in/corporate/listcontract3_26032019171342_BEL_Rd_217.pdf",
+   "https://www.nseindia.com/api/corporates-corporateActions?index=equities&symbol=BEL&from_date=01-03-2019&to_date=30-04-2019"
+  ]
+ },
+ {
+  "id": "L1-GRINFRA-2022-11-17",
+  "list": 1,
+  "symbol": "GRINFRA",
+  "list_symbols": [
+   "GRINFRA"
+  ],
+  "company": "G R Infraprojects Limited",
+  "on_lists": [
+   "Mar2022"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-11-17",
+  "purpose": "Interim Dividend",
+  "fields_to_find": [
+   "event_type",
+   "dividend_type",
+   "dividend_per_share",
+   "dividend_percent",
+   "face_value",
+   "record_date",
+   "ex_date",
+   "effective_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/GRINFRA_01112022192015_IntimationofBoardMeeting.pdf",
+   "https://nsearchives.nseindia.in/corporate/GRINFRA_10112022181433_Updateondividend.2.pdf",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true"
+  ]
+ },
+ {
+  "id": "L1-JSWENERGY-2017-06-30",
+  "list": 1,
+  "symbol": "JSWENERGY",
+  "list_symbols": [
+   "JSWENERGY"
+  ],
+  "company": "JSW Energy Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2017-06-30",
+  "purpose": "Annual General Meeting/ Dividend - Re 0.0 Per Share",
+  "fields_to_find": [
+   "event_type",
+   "dividend_type",
+   "dividend_per_share",
+   "dividend_percent",
+   "face_value",
+   "record_date",
+   "ex_date",
+   "effective_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/JSWENERGY_29042017191740.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true"
+  ]
+ },
+ {
+  "id": "L1-LAKSHVILAS-2014-07-25",
+  "list": 1,
+  "symbol": "LAKSHVILAS",
+  "list_symbols": [
+   "LAKSHVILAS"
+  ],
+  "company": "Lakshmi Vilas Bank Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2014-07-25",
+  "purpose": "Dividend Re1/- Per Share + Rights Issue 5:6",
+  "fields_to_find": [
+   "event_type",
+   "dividend_type",
+   "dividend_per_share",
+   "dividend_percent",
+   "face_value",
+   "record_date",
+   "ex_date",
+   "rights_new",
+   "rights_held",
+   "rights_issue_price",
+   "rights_premium",
+   "dividend_share_basis",
+   "effective_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=LAKSHVILAS&from_date=01-04-2014&to_date=30-09-2014",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2014&to_date=31-12-2014&csv=true",
+   "https://www.sebi.gov.in/sebi_data/attachdocs/1407492759261.pdf"
+  ]
+ },
+ {
+  "id": "L1-MOIL-2022-02-17",
+  "list": 1,
+  "symbol": "MOIL",
+  "list_symbols": [
+   "MOIL"
+  ],
+  "company": "MOIL Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-02-17",
+  "purpose": "Interim Divdend",
+  "fields_to_find": [
+   "event_type",
+   "dividend_type",
+   "dividend_per_share",
+   "dividend_percent",
+   "face_value",
+   "record_date",
+   "ex_date",
+   "effective_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/MOIL_03022022224600_Record_date_03022022.pdf",
+   "https://nsearchives.nseindia.in/corporate/MOIL_11022022150819_RESULTS_Q3.pdf",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true"
+  ]
+ },
+ {
+  "id": "L1-NFL-2017-09-19",
+  "list": 1,
+  "symbol": "NFL",
+  "list_symbols": [
+   "NFL"
+  ],
+  "company": "National Fertilizers Limited",
+  "on_lists": [
+   "Feb2022",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2017-09-19",
+  "purpose": "Annual General Meeting- Re 0.85 Per Share (Purpose Revised)",
+  "fields_to_find": [
+   "event_type",
+   "dividend_type",
+   "dividend_per_share",
+   "dividend_percent",
+   "face_value",
+   "record_date",
+   "ex_date",
+   "effective_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/NSEIntimation_05092017140735_532.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=NFL&from_date=01-05-2017&to_date=30-09-2017",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true"
+  ]
+ },
+ {
+  "id": "L1-SINTEX-2016-08-08",
+  "list": 1,
+  "symbol": "SINTEX",
+  "list_symbols": [
+   "SINTEX"
+  ],
+  "company": "Sintex Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "ex_date": "2016-08-08",
+  "purpose": "Dividend - Re 0.70/- Per Share/ Right 26:151",
+  "fields_to_find": [
+   "event_type",
+   "dividend_type",
+   "dividend_per_share",
+   "dividend_percent",
+   "face_value",
+   "record_date",
+   "ex_date",
+   "rights_new",
+   "rights_held",
+   "rights_issue_price",
+   "rights_premium",
+   "dividend_share_basis",
+   "effective_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/SINTEX01_28072016151539_300.zip",
+   "https://nsearchives.nseindia.in/corporate/SINTEX_dividend1_30052016142940.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true"
+  ]
+ },
+ {
+  "id": "L1-VEDL-2022-03-09",
+  "list": 1,
+  "symbol": "VEDL",
+  "list_symbols": [
+   "SESAGOA",
+   "VEDL"
+  ],
+  "company": "Vedanta Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-03-09",
+  "purpose": "Interim Dividend",
+  "fields_to_find": [
+   "event_type",
+   "dividend_type",
+   "dividend_per_share",
+   "dividend_percent",
+   "face_value",
+   "record_date",
+   "ex_date",
+   "effective_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/VEDL_02032022161728_VEDLIntimationOfDeclarationOfDividedn2March2022.pdf",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true"
+  ]
+ },
+ {
+  "id": "L1-VIPIND-2022-03-08",
+  "list": 1,
+  "symbol": "VIPIND",
+  "list_symbols": [
+   "VIPIND"
+  ],
+  "company": "VIP Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "ex_date": "2022-03-08",
+  "purpose": "Interim Dividend",
+  "fields_to_find": [
+   "event_type",
+   "dividend_type",
+   "dividend_per_share",
+   "dividend_percent",
+   "face_value",
+   "record_date",
+   "ex_date",
+   "effective_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/VIPIND_01032022173523_Outcome_1.pdf",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true"
+  ]
+ },
+ {
+  "id": "L2-ABGSHIP",
+  "list": 2,
+  "symbol": "ABGSHIP",
+  "list_symbols": [
+   "ABGSHIP"
+  ],
+  "company": "ABG Shipyard Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ABGSHIP&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ }
+]

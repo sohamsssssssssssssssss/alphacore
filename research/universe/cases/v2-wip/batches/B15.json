@@ -1,0 +1,270 @@
+[
+ {
+  "id": "L3-SINTEX-2017-05-25",
+  "list": 3,
+  "symbol": "SINTEX",
+  "list_symbols": [
+   "SINTEX"
+  ],
+  "company": "Sintex Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "export_symbol": "SINTEX",
+  "ex_date": "2017-05-25",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML35533.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SINTEX&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2017&to_date=31-12-2017&csv=true"
+  ]
+ },
+ {
+  "id": "L3-STAR-2018-04-06",
+  "list": 3,
+  "symbol": "STAR",
+  "list_symbols": [
+   "STAR"
+  ],
+  "company": "Strides Pharma Science Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "STAR",
+  "ex_date": "2018-04-06",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/RD_27032018171755.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true"
+  ]
+ },
+ {
+  "id": "L3-STLTECH-2016-06-15",
+  "list": 3,
+  "symbol": "STLTECH",
+  "list_symbols": [
+   "STLTECH",
+   "STRTECH"
+  ],
+  "company": "Sterlite Technologies Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "STLTECH",
+  "ex_date": "2016-06-15",
+  "purpose": "Sheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "preference_alternative",
+   "default_option",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/NewsreleaseSchemeofArrangements_24052016082817_397.zip",
+   "https://nsearchives.nseindia.in/corporate/RD_STRTECH.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true"
+  ]
+ },
+ {
+  "id": "L3-SUNDARMFIN-2018-02-01",
+  "list": 3,
+  "symbol": "SUNDARMFIN",
+  "list_symbols": [
+   "SUNDARMFIN"
+  ],
+  "company": "Sundaram Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "SUNDARMFIN",
+  "ex_date": "2018-02-01",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Docs_23012018185827.zip",
+   "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true"
+  ]
+ },
+ {
+  "id": "L3-VIYASH-2018-04-06",
+  "list": 3,
+  "symbol": "VIYASH",
+  "list_symbols": [
+   "SEQUENT"
+  ],
+  "company": "Viyash Scientific Limited",
+  "on_lists": [
+   "Feb2022",
+   "Mar2022"
+  ],
+  "excluded_49": false,
+  "export_symbol": "VIYASH",
+  "ex_date": "2018-04-06",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/RD_27032018171755.zip",
+   "https://nsearchives.nseindia.in/corporate/RD_Seq_27032018172344.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2018&to_date=31-12-2018&csv=true"
+  ]
+ },
+ {
+  "id": "L3-WELCORP-2014-02-18",
+  "list": 3,
+  "symbol": "WELCORP",
+  "list_symbols": [
+   "WELCORP"
+  ],
+  "company": "Welspun Corp Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "export_symbol": "WELCORP",
+  "ex_date": "2014-02-18",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/WELCORP_12022014_12022014103613.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2014&to_date=31-12-2014&csv=true"
+  ]
+ },
+ {
+  "id": "L3-WIPRO-2013-04-09",
+  "list": 3,
+  "symbol": "WIPRO",
+  "list_symbols": [
+   "WIPRO"
+  ],
+  "company": "Wipro Limited",
+  "on_lists": [
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "Sep2017"
+  ],
+  "excluded_49": true,
+  "export_symbol": "WIPRO",
+  "ex_date": "2013-04-09",
+  "purpose": "Scheme Of Arrangement",
+  "fields_to_find": [
+   "scheme_effect",
+   "what_holder_got",
+   "entity",
+   "new_shares",
+   "old_shares",
+   "record_date",
+   "effective_date",
+   "ex_date",
+   "preference_alternative",
+   "default_option",
+   "exchange_offer_wipro_shares",
+   "exchange_offer_per_resulting_shares",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
+   "https://nsearchives.nseindia.in/corporate/wiproltd_NOTCCM_11122012.zip",
+   "https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=01-01-2013&to_date=31-12-2013&csv=true"
+  ]
+ }
+]

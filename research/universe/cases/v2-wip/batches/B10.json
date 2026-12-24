@@ -1,0 +1,467 @@
+[
+ {
+  "id": "L2-RUCHISOYA",
+  "list": 2,
+  "symbol": "RUCHISOYA",
+  "list_symbols": [
+   "RUCHISOYA"
+  ],
+  "company": "Ruchi Soya Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML43307.zip",
+   "https://nsearchives.nseindia.in/corporate/RUCHISOYA_07092019220325_letter_to_S_E_dtd_07092019_165.pdf",
+   "https://nsearchives.nseindia.in/corporate/listcontract1_05112019161919_RUCHISOYA_278.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RUCHISOYA&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-SBBJ",
+  "list": 2,
+  "symbol": "SBBJ",
+  "list_symbols": [
+   "SBBJ"
+  ],
+  "company": "State Bank of Bikaner and Jaipur",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML34562.pdf",
+   "https://nsearchives.nseindia.in/corporate/23022017_23022017173343_294.zip",
+   "https://nsearchives.nseindia.in/corporate/24032017_24032017194410_004.zip",
+   "https://nsearchives.nseindia.in/corporate/SBIN_03032017193305.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SBBJ&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-SBT",
+  "list": 2,
+  "symbol": "SBT",
+  "list_symbols": [
+   "SBT"
+  ],
+  "company": "State Bank of Travancore",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML34562.pdf",
+   "https://nsearchives.nseindia.in/corporate/24032017_24032017194410_004.zip",
+   "https://nsearchives.nseindia.in/corporate/NSEBSESBIMerger17052016_17052016174222_706.zip",
+   "https://nsearchives.nseindia.in/corporate/SBIN_03032017193305.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SBT&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-SECURKLOUD",
+  "list": 2,
+  "symbol": "SECURKLOUD",
+  "list_symbols": [
+   "8KMILES"
+  ],
+  "company": "SECUREKLOUD TECHNOLOGIES LIMITED",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+   "https://nsearchives.nseindia.in/content/circulars/CML42373.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML45513.pdf"
+  ]
+ },
+ {
+  "id": "L2-SHASUNPHAR",
+  "list": 2,
+  "symbol": "SHASUNPHAR",
+  "list_symbols": [
+   "SHASUNPHAR"
+  ],
+  "company": "Shasun Pharmaceuticals Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML31366.pdf",
+   "https://nsearchives.nseindia.in/corporate/Shasun_Star_06112015185754.zip",
+   "https://nsearchives.nseindia.in/corporate/Strides_Shasun_-_Allotment_20112015164423.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHASUNPHAR&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-SHILPI",
+  "list": 2,
+  "symbol": "SHILPI",
+  "list_symbols": [
+   "SHILPI"
+  ],
+  "company": "Shilpi Cable Technologies Limited",
+  "on_lists": [
+   "Aug2017",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/SHILPI_12022020165053_DELISTED.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHILPI&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHILPI&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-SHREEASHTA",
+  "list": 2,
+  "symbol": "SHREEASHTA",
+  "list_symbols": [
+   "SHREEASHTA"
+  ],
+  "company": "Shree Ashtavinayak Cine Vision Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHREEASHTA&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-SHRENUJ",
+  "list": 2,
+  "symbol": "SHRENUJ",
+  "list_symbols": [
+   "SHRENUJ"
+  ],
+  "company": "Shrenuj & Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/corporate/14th_Final_Public_Notice_27072018_English_26072018183704.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHRENUJ&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHRENUJ&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-SHRIRAMCIT",
+  "list": 2,
+  "symbol": "SHRIRAMCIT",
+  "list_symbols": [
+   "SHRIRAMCIT"
+  ],
+  "company": "Shriram City Union Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in/content/circulars/CML55035.pdf",
+   "https://nsearchives.nseindia.in/corporate/SHRIRAMCIT_19112022202900_IntimationoffilingofFormINC28dated19112022.pdf",
+   "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_12122022193215_OutcomeofBMNSEBSE.pdf",
+   "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_16112022172154_NSEBSEDisclosureunderReg30BoardMeeting16112022.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHRIRAMCIT&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-SINTEX",
+  "list": 2,
+  "symbol": "SINTEX",
+  "list_symbols": [
+   "SINTEX"
+  ],
+  "company": "Sintex Industries Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "first_suspended_date",
+   "first_suspension_revoked_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "lead_urls": [
+   "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_List__20261211122353.xlsx",
+   "https://nsearchives.nseindia.in/content/circulars/CML35533.zip",
+   "https://nsearchives.nseindia.in/content/circulars/CML54777.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SINTEX&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SINTEX&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ }
+]
