@@ -90,7 +90,8 @@ def test_a_factor_dated_on_a_closed_share_date_must_be_confirmed_at_delivery():
         m.cessations["AAA"][1] = replace(swap, share_date=day)
         return m
 
-    assert ("EFFECTIVE_ON_EXECUTION", "ACQ") in both(at, j)
+    for d in (j, j + 1):
+        assert ("EFFECTIVE_ON_EXECUTION", "ACQ") in outcome(closed(at(S[d]), j))
 
 
 @pytest.mark.parametrize("i", [E0, E2], ids=["next-execution", "terminal-mark"])
@@ -113,6 +114,62 @@ def test_a_name_bought_on_the_effective_date_of_its_cash_reduction_is_not_conver
                 k_impact=0, brokerage_per_trade=0.0, stt_rate=0), FREE, False)
         book.terminal_value(m.terminal, consider=True)
     assert [p.reason for p in e.value.problems] == [Reason.EFFECTIVE_ON_EXECUTION]
+
+
+# ---------- a claim and an action that take effect on one session ----------
+
+def swapped(effective, share_date, action=None, who="ACQ", price_at=E0 + 8):
+    m = build(absent(E0 + 7), cessations=[note(E0 + 7), Cessation("AAA", "swap", "c", effective=effective, ratio=1.0,
+                                                                  acquirer="ACQ", share_date=share_date)],
+              others={"ACQ": step(price_at, 50)})
+    if action:
+        m.actions[who] = [action]
+    return m
+
+
+def split(day, who="ACQ"):
+    return Action(who, Kind.SPLIT, day, "c", old_shares=1, new_shares=2)
+
+
+def after_mark(effective, ex_date):
+    return build(absent(T - 3), cessations=[note(T - 3), Cessation("AAA", "cash", "c", effective=effective,
+                                                                   cash_per_share=100, cash_date=S[T + 20])],
+                 actions=[Action("AAA", Kind.SPLIT, ex_date, "c", old_shares=1, new_shares=2)])
+
+
+n = E0 + 7  # closed, with the session n + 1 after it
+j = E1 - 4
+UNORDERED = {
+    "effective-and-acquirer-split": (lambda: closed(swapped(S[n], S[E1 - 3], split(S[n])), n), "ACQ"),
+    "action-before-record": (lambda: closed(closed(swapped(S[n + 1], S[E1 - 3], split(S[n]), price_at=n + 2), n + 1), n),
+                             "ACQ"),
+    "record-closed-action-on-the-session": (lambda: closed(swapped(S[n], S[E1 - 3], split(S[n + 1])), n), "ACQ"),
+    "share-date-and-acquirer-demerger": (lambda: closed(swapped(S[E0 + 9], S[j], Action("ACQ", Kind.DEMERGER, S[j], "c"),
+                                                                price_at=j + 1), j), "ACQ"),
+    "after-the-mark": (lambda: closed(after_mark(S[T + 4], S[T + 4]), T + 4), "AAA"),
+}
+
+
+@pytest.mark.parametrize("name", UNORDERED)
+def test_a_claim_and_an_action_on_one_session_with_a_closed_date_are_not_ordered(name):
+    make, who = UNORDERED[name]
+    m = make()
+    assert (Reason.SAME_DAY_ORDER, who) in {(p.reason, p.symbol) for p in
+                                            simulator.walk(simulator.Data(m), FREE).problems}
+    data = simulator.Data(m)  # the book refuses on its own
+    with pytest.raises(PitAbort) as e:
+        book = simulator._Book(data, FREE.budget)
+        for rank, day in simulator.schedule(data):
+            book.advance(day, consider=True)
+            book.trade(rank, day, sorted(data.eligible(rank)[1]), simulator.CostModel(
+                k_impact=0, brokerage_per_trade=0.0, stt_rate=0), FREE, False)
+        book.terminal_value(m.terminal, consider=True)
+    assert [(p.reason, p.symbol) for p in e.value.problems] == [(Reason.SAME_DAY_ORDER, who)]
+
+
+def test_session_dates_and_an_acquirer_action_a_day_apart_are_unaffected():
+    for m in (swapped(S[n], S[E1 - 3], split(S[n])), closed(swapped(S[n], S[E1 - 3], split(S[n + 2])), n)):
+        assert simulator.walk(simulator.Data(m), FREE).problems == []
 
 
 # ---------- places that already agree ----------
