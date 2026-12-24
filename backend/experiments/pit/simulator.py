@@ -852,7 +852,7 @@ class _Book:
         if problem := data.unconfirmed(record, source, record.share_date, asof):
             raise PitAbort([problem])
         shares = data.delivered(record, source, claim["shares"], asof)
-        shares = data.shares_after(record.acquirer, shares, record.share_date, day)
+        shares = data.shares_after(record.acquirer, shares, record.share_date, day, asof)
         self.holdings[record.acquirer] = self.holdings.get(record.acquirer, 0.0) + shares
 
     def trade(self, rank, day, basket, cm, config, last_close_exit):
@@ -945,7 +945,7 @@ class _Book:
                 continue
             later = next((d for d in data.m.sessions[data.index[day] + 1:] if data.observed(s, d)), None)
             if later is not None:
-                total += data.shares_after(s, shares, day, later) * data.m.rows[s][later].close
+                total += data.shares_after(s, shares, day, later, end) * data.m.rows[s][later].close
         return total
 
 
