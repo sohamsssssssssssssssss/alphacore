@@ -91,7 +91,8 @@ def with_cash_reduction(market, name, x, gap, factor=0.9, ratio=0.8):
         rows[day] = replace(row, prevclose=price or row.prevclose)
         price = row.close
     record = Cessation(name, "reduction", "order", effective=S[x], ratio=ratio, cash_per_share=10,
-                       cash_date=S[x + gap], share_date=S[x + gap])
+                       cash_date=S[x + gap], share_date=S[x + gap],
+                       basis_confirmed="synthetic terms, on the effective-date basis")  # A9 §9
     note = Cessation(name, "suspension", "circular", effective=S[x + 1])
     return replace(market, rows={**market.rows, name: rows},
                    cessations={**market.cessations, name: [note, record]})

@@ -25,7 +25,8 @@ def swap(x=X, changed=CHANGE, *, ratio=2.0, events=None, dated=None, confirmed="
     share = x + 8 if x < T - 10 else AFTER_MARK
     record = Cessation("AAA", "swap", "order", effective=S[x], ratio=ratio, share_date=S[share], acquirer="ACQ",
                        terms_dated=None if dated is None else S[dated], basis_confirmed=confirmed)
-    m = build(absent(x), cessations=[note(x), record], others={"ACQ": step(changed, 50)})
+    dark = min(x, T - 2)
+    m = build(absent(dark), cessations=[note(dark), record], others={"ACQ": step(changed, 50)})
     m.members.update({r: v - {"ACQ"} for r, v in m.members.items()})
     m.actions["ACQ"] = [split("ACQ", changed)] if events is None else events
     return m
@@ -39,10 +40,10 @@ def cash(*, confirmed="", dated=None, events=None):
                  cessations=[note(X), record])
 
 
-def refused(m, reason=Reason.MISSING_TERMS):
-    """The walk lists it under the replaced company, and the book refuses on its own."""
+def refused(m, reason=Reason.MISSING_TERMS, name="AAA"):
+    """The walk lists it, under the replaced company unless said, and the book refuses on its own."""
     d = simulator.Data(m)
-    assert {(p.reason, p.symbol) for p in simulator.walk(d, FREE).problems} == {(reason, "AAA")}
+    assert {(p.reason, p.symbol) for p in simulator.walk(d, FREE).problems} == {(reason, name)}
     with pytest.raises(PitAbort) as e:
         book = simulator._Book(d, FREE.budget)
         for rank, day in simulator.schedule(d):
@@ -50,7 +51,7 @@ def refused(m, reason=Reason.MISSING_TERMS):
             book.trade(rank, day, sorted(d.eligible(rank)[1]), simulator.CostModel(
                 k_impact=0, brokerage_per_trade=0.0, stt_rate=0), FREE, False)
         book.terminal_value(m.terminal, consider=True)
-    assert [(p.reason, p.symbol) for p in e.value.problems] == [(reason, "AAA")]
+    assert [(p.reason, p.symbol) for p in e.value.problems] == [(reason, name)]
 
 
 @pytest.mark.parametrize("dated", [None, CHANGE - 4, CHANGE], ids=["no-date", "dated-before", "dated-that-day"])
@@ -83,7 +84,7 @@ def test_a_dividend_does_not_count():
 
 
 def test_an_event_on_the_effective_session_stays_with_the_same_day_rule():
-    refused(swap(changed=X), Reason.SAME_DAY_ORDER)
+    refused(swap(changed=X), Reason.SAME_DAY_ORDER, "ACQ")
 
 
 def test_an_event_after_the_effective_date_is_not_the_terms_business():
@@ -110,6 +111,7 @@ def test_an_acquirer_split_does_not_touch_cash_terms():
     m = build(absent(X), cessations=[note(X), Cessation("AAA", "cash", "c", effective=S[X], cash_per_share=100,
                                                         cash_date=S[X + 8], acquirer="ACQ")])
     m.actions["ACQ"] = [split("ACQ", CHANGE)]
+    m.members.update({r: v - {"ACQ"} for r, v in m.members.items()})
     flat_equity(run(m))
 
 

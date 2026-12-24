@@ -384,6 +384,10 @@ def _load(root, universe_path, window):
                 problems.append(Problem(Reason.MISSING_TERMS, "capital reduction without new shares per old share",
                                         raw.get("security")))
                 continue
+            if not isinstance(raw.get("basis_confirmed", ""), str):  # a bare true names no source
+                problems.append(Problem(Reason.SCHEMA, f"basis_confirmed must name its source: {raw}",
+                                        paths=("terms/cessations.jsonl",)))
+                continue
             on = raw.get("suspended") or raw.get("effective")
             if not on or not raw.get("source"):
                 problems.append(Problem(Reason.MISSING_TERMS, "cessation record without a date or source",

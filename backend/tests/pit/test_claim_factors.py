@@ -318,7 +318,8 @@ def test_a_name_dark_at_the_mark_takes_a_factor_dated_on_its_first_later_close()
 ], ids=["stays-dark", "confirmed-after-the-record"])
 def test_a_record_after_the_mark_is_on_the_shares_held_then(price, worth):
     consolidation = Action("AAA", Kind.REDUCTION, S[T + 1], "row", old_shares=2, new_shares=1, if_trading=True)
-    cash = Cessation("AAA", "cash", "order", effective=S[T + 3], cash_per_share=100.0, cash_date=S[T + 6])
+    cash = Cessation("AAA", "cash", "order", effective=S[T + 3], cash_per_share=100.0, cash_date=S[T + 6],
+                     basis_confirmed="per new share")  # A9 §9
     book = simulator._Book(simulator.Data(build(price, actions=[consolidation], cessations=[note(T), cash])), 0.0)
     book.holdings, book.day = {"AAA": 100.0}, S[T - 1]
     assert book.terminal_value(S[T], consider=True) == pytest.approx(worth)

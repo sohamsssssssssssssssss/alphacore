@@ -406,6 +406,8 @@ class Data:
         Amendment 9 §7: the Problem if a claim and a corporate action take effect on one session and are not ordered:
         a date is on a closed day, or the action changes a share count the ratio may or may not already include.
         """
+        if problem := self.off_basis(record, s):
+            return problem
         own, pairs = record.acquirer == s, []  # (the record's date, whose action, closed-day rule, ordinary rule)
         if record.kind == "swap":
             pairs.append((record.share_date, record.acquirer, True, False))
@@ -421,6 +423,28 @@ class Data:
                         ordinary and counts and not (scheme and who == s)):  # its own row is the record's (A5 §1)
                     return Problem(Reason.SAME_DAY_ORDER, f"claim from {s}: the action dated {d} and the record's "
                                    f"date {day} take effect on one session", who, d)  # CASES shows the action's date
+        return None
+
+    def off_basis(self, record, s):
+        """
+        Amendment 9 §9: the Problem if a share count changed between the document that states the terms and their
+        effective date, and nothing confirms which basis the ratio or the cash is on.
+        """
+        if record.kind == "cancelled" or record.basis_confirmed.strip():
+            return None
+        since, effective = record.terms_dated, self.session(record.effective)
+        swapped = record.kind == "swap" and record.acquirer != s
+        for who in [s] + [record.acquirer] * swapped:  # the acquirer's events touch the ratio only
+            for d, counts, scheme in self._dated(who):
+                if not counts or not self.session(d) < effective:
+                    continue
+                if (d < self.m.sessions[0]) if since is None else (self.session(d) < since):
+                    continue
+                if (scheme and who == s and abs((d - record.effective).days) <= ac.MOVED_DAYS
+                        and not _keeps(self.m, s, d, None)):  # the record's own row, not read (A5 §1)
+                    continue
+                return Problem(Reason.MISSING_TERMS, f"claim from {s}: the share count of {who} changes on {d}, "
+                               "after the terms were stated, and no source confirms their basis", s, record.effective)
         return None
 
     def _dated(self, s):

@@ -28,6 +28,8 @@ class Cessation:
     label: str = ""                 # merger, liquidation, voluntary delisting, ...
     announced: date | None = None
     suspended: date | None = None
+    terms_dated: date | None = None  # the date of the document that states the terms
+    basis_confirmed: str = ""        # source confirming the terms are on the effective-date share basis
 
 
 @dataclass(frozen=True)

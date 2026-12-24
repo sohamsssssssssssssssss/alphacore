@@ -5,6 +5,7 @@ paid after the data end, acquirer events and missing acquirer closes), capital r
 changes and missing opens. Without a variant the rules settle every case. A variant makes a market that must
 abort, or that exercises a rule only an unusual day reaches. No market data.
 """
+from functools import partial
 import random
 from datetime import date
 
@@ -14,6 +15,8 @@ from experiments.pit.inputs import Cessation, Market
 
 from .helpers import weekdays
 from .market_helpers import month_ends
+
+Cessation = partial(Cessation, basis_confirmed="synthetic terms, on the effective-date basis")  # A9 §9
 
 S = weekdays(date(2014, 1, 1), 470)
 ENDS = month_ends(S)

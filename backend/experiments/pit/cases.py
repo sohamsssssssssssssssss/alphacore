@@ -26,7 +26,8 @@ TABLE = {
     Reason.UNRESOLVED_RECORDS: ("Records of one event disagree.", SOURCE + "the terms."),
     Reason.UNDOCUMENTED_EVENT: ("An action has no ex-date.", SOURCE + "the ex-date."),
     Reason.NO_OPEN_WITHIN_5: ("There is no opening price soon enough after an action.", SOURCE + "the terms."),
-    Reason.MISSING_TERMS: ("The terms of an event are incomplete.", SOURCE + "the missing terms."),
+    Reason.MISSING_TERMS: ("The terms of an event are incomplete.",
+                           SOURCE + "the missing terms, or the share basis they are stated on."),
     Reason.UNCLEAR_SHARE_COUNT: ("The change in the number of shares is unclear.", SOURCE + "the share ratio."),
     Reason.DIVIDEND_GE_PRICE: ("A dividend is not below the price.", SOURCE + "the dividend."),
     Reason.UNSUPPORTED_EVENT: ("An event is of a type the rules do not cover.", SOURCE + "the terms."),
@@ -110,6 +111,6 @@ def rows(market, symbol, data, walk):
 
 
 def render(found):
-    lines = ["# Registry #17: phase 1 cases", "", f"{len(found)} case(s). A listed name is in scope. Nothing more "
-             "is said.", "", "| Symbol | Date | Event | Reason | Missing document |", "|---|---|---|---|---|"]
+    lines = ["# Registry #17: phase 1 cases", "", f"{len(found)} case(s). A listed name is in scope. Amendment 9 §1 "
+             "says what a row can show.", "", "| Symbol | Date | Event | Reason | Missing document |", "|---|---|---|---|---|"]
     return "\n".join(lines + [f"| {' | '.join(r)} |" for r in found]) + "\n"
