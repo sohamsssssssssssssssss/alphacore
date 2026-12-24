@@ -52,6 +52,8 @@ No other parameters, seed, market or window is tried in response. Every complete
 
 If the process dies before any result file exists, it may be repeated on the identical commit, inputs and config, after the interruption is logged in `ATTEMPTS.md` and merged; the owner then removes the `RESERVED` file. Phase 2 also reserves the declared run itself. Before it computes any performance it creates, exclusively, `registry17-<sealed sha256>.reserved` in the repository's common git directory (`git rev-parse --git-common-dir`), which every worktree of a clone shares, and refuses if that file exists, whatever output directory it was given. After a logged and merged interruption the owner removes it together with `RESERVED`. The limit: a separate clone has its own git directory and is stopped only by this rule.
 
+Phase 2 also refuses unless the declared sealed sha256 is one that phase 1 wrote to `ATTEMPTS.md`, as merged: a sealed record edited by hand, even by one byte, is not a new run.
+
 If a result file (`result.json`, `RESULT.md` or `ABORT.md`) exists, complete or not, there is no second run, except that after an `ABORT.md` alone, with no `result.json` or `RESULT.md`, another attempt may follow the dated amendment that §5 requires.
 
 ## 7. Dates on closed days
@@ -91,5 +93,8 @@ Added 2026-12-24 (IST), after four fresh reviews of the code for §9 and before 
 - **A company's own cash reduction at the terminal mark** (`EFFECTIVE_ON_EXECUTION`). The name is held there, and either it kept trading by all sessions but not by the mark, or the reduction takes effect on the mark session, the name trades there and does not keep trading.
 - **A claim inside a delayed open** (`SAME_DAY_ORDER`). A demerger or distribution of the acquirer or the replaced company is priced at a later open than its ex-date, and the record's effective date, or for the acquirer the share date, falls from the ex-date session up to but not on that open.
 - **An event of the replaced company after its record** (`CONFLICTING_EVIDENCE`). An action of the replaced company that changes a holding, a dividend included, takes effect after the record's effective session and by the execution that books the claim. This does not apply to a company's own reduction.
+- **Terms dated after the effective date** (`MISSING_TERMS`). An event that changes a share count takes effect after the record's effective session and on or before the document's date, and nothing confirms the basis (§9).
+- **Two records, two bases** (`CONFLICTING_EVIDENCE`). Records of one consideration that differ in `terms_dated` or `basis_confirmed` are two different considerations, whatever order they are in.
+- **A cash date without an amount** (`MISSING_TERMS`). A swap or reduction record names a date for cash and no amount. An amount of zero is written as zero.
 
 Signal, top fifth, weights, costs, statistics, pass bar and predictions are unchanged. Where this file conflicts with the protocol or Amendments 1 to 8, this file applies.
