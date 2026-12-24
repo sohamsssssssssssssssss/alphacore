@@ -13,6 +13,8 @@ Phase 1 writes two files.
 
 The reason and the missing document are one fixed sentence each per abort reason, never the raw detail of the problem. The date comes from the data (a record's effective or suspension date, an action's ex-date, the first session of a spell without trading, the day of a price that does not agree, or a rank date), not the execution at which the code met the case.
 
+For a case about an input file, CASES also shows the file's path inside the archive. A file that only one arm reads (the monthly lists and the change notices) gets no path, only the sentence. For a program error, CASES also shows the exception type and the repository file and line where it was raised: no message, value, symbol or traceback. This applies also where the loader reports a program error as an unreadable input.
+
 The console prints only pass or fail, the number of cases, the two paths and the sha256. A phase 1 run that stops on an unexpected error prints no more than that. The error goes into the sealed record.
 
 The sealed record is a plain file. It is sealed by rule; its hash shows only that it was not changed. Phase 2's `ABORT.md` is a published diagnostic and gives full detail.
@@ -31,6 +33,8 @@ Every phase 1 attempt is kept in `research/momentum/pit/ATTEMPTS.md`: number, UT
 
 Merging the declaration moves `HEAD` past the commit that was checked. Phase 2 therefore runs at `origin/main` with a clean tree, where the checked commit is an ancestor of `HEAD` and the only paths that differ from it are `research/momentum/pit/RUN_DECLARATION.md`, `ATTEMPTS.md`, `DECISIONS.md` and files under `research/momentum/forward/`. "The identical commit" below means this.
 
+Everything else that is to be merged, including the registration of #18, goes in before the check that counts. Anything merged later outside the listed paths means a new check.
+
 ## 5. Outcomes, fixed now
 
 | Outcome | Condition | What follows |
@@ -48,9 +52,11 @@ If the process dies before any result file exists, it may be repeated on the ide
 
 ## 7. Dates on closed days
 
-A record or action may be dated on a day that is not a session. It takes effect on the first session after it (Amendment 3 §7, and Amendment 8's reading). Wherever such a date is compared with an execution, a holding, a name-month or the start of a data window, that session is used. The order of two dated documents still follows their dates, except in one case: a capital reduction with cash and another action of the same company that take effect on the same session count as being on the same date.
+A record or action may be dated on a day that is not a session. It takes effect on the first session after it (Amendment 3 §7, and Amendment 8's reading). Wherever such a date is compared with an execution, a holding, a name-month or the start of a data window, that session is used. The order of two dated documents still follows their dates, and a capital reduction with cash and another action of the same company that take effect on the same session count as being on the same date.
 
 A claim is not ordered against a corporate action that takes effect on the same session as its effective date or share date where either of the two is dated on a closed day: the acquirer's actions for a swap, and the company's own for a record that takes effect after the terminal mark. The run aborts (`SAME_DAY_ORDER`). Phase 1 lists it.
+
+The same abort applies on an ordinary session when a swap's effective date is the session of an acquirer event that changes its share count: a split, bonus, consolidation, rights issue, demerger, capital reduction or scheme row. The documents do not say whether the ratio is before or after the event, and neither order is assumed. It applies likewise to such an action or reduction of the company whose shares are replaced, on the effective date of a swap or cash record. A dividend does not count. The company's scheme row beside its own record is that record's (Amendment 5 §1) and does not count.
 
 ## 8. A name bought on the effective date of its capital reduction with cash
 
