@@ -240,7 +240,14 @@ def test_a_claim_delivered_by_the_mark_is_checked_there():
 
 
 def test_a_claim_delivered_by_the_mark_may_be_confirmed_after_it():
-    assert run(swap_into(E2 - 10, red=T - 2, dark=(T - 1, T + 1), share=T - 1)).terminal_equity > 0
+    assert run(swap_into(E2 - 10, scheme=T - 2, dark=(T - 1, T + 1), share=T - 1)).terminal_equity > 0
+
+
+def test_a_reduction_the_mark_cannot_settle_on_delivered_shares_aborts():
+    """A9 §10: the acquirer keeps trading by all sessions but not by the mark."""
+    with pytest.raises(PitAbort) as e:
+        run(swap_into(E2 - 10, red=T - 2, dark=(T - 1, T + 1), share=T - 1))
+    assert {(p.reason, p.symbol) for p in e.value.problems} == {(ABORT, "ACQ")}
 
 
 def test_an_own_claim_booked_at_the_mark_is_on_the_holding_before_the_effective_date():

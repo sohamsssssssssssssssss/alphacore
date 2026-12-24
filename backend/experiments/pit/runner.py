@@ -344,12 +344,6 @@ def _preconditions(record_path, out, repo):
     changed = _git(repo, "diff", "--name-only", "--no-renames", record["code_commit"], head).splitlines()
     if [p for p in changed if p not in MAY_DIFFER and not p.startswith(FORWARD)]:
         raise Refused("code, rules or inputs changed since the check")
-    try:  # an edited record would be a new hash, and so a new reservation (A9 §6)
-        attempts = _git(repo, "show", f"HEAD:{ATTEMPTS}")
-    except subprocess.CalledProcessError:
-        attempts = ""
-    if f"| {declared[0]} |" not in attempts:
-        raise Refused("the sealed record is not one that phase 1 logged in ATTEMPTS.md")
     return record, head, shared
 
 
@@ -375,6 +369,12 @@ def run(archive, universe, record_path, out=OUT, repo=REPO, window=Window(), con
     differs = sorted(k for k in {*rebuilt, *record} if text(rebuilt, k) != text(record, k))
     if differs:
         raise Refused(f"the rebuilt record differs from the supplied one, in: {', '.join(differs)}")
+    try:  # an edited record would be a new hash, and so a new reservation (A9 §6)
+        attempts = _git(repo, "show", f"HEAD:{ATTEMPTS}")
+    except subprocess.CalledProcessError:
+        attempts = ""
+    if f"| {hashlib.sha256(record_path.read_bytes()).hexdigest()} |" not in attempts:
+        raise Refused("the sealed record is not one that phase 1 logged in ATTEMPTS.md")
     out.mkdir(parents=True, exist_ok=True)
     try:
         for path in (shared, out / RESERVATION):  # shared first: a refused run leaves nothing in out

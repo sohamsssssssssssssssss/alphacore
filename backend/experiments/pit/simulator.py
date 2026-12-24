@@ -441,6 +441,8 @@ class Data:
             if who not in self._delayed:
                 self._delayed[who] = security_events(self.m, who).demergers if who in self.m.rows else []
             for x in self._delayed[who]:
+                if who == s == record.acquirer and self.session(x["ex_date"]) == self.session(record.effective):
+                    continue  # its own reduction is not a factor on its own claim (A8)
                 if day and self.session(x["ex_date"]) <= self.session(day) < x["open_date"]:
                     return Problem(Reason.SAME_DAY_ORDER, f"claim from {s}: {day} falls between the ex-date "
                                    f"{x['ex_date']} of {who} and the open that prices it", who, x["ex_date"])
