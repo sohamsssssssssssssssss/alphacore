@@ -836,9 +836,12 @@ def walk(data, config, sensitivity=False):
             cases.setdefault(s, _case(data, s, mark))
         if sensitivity and not resumed:
             continue
+        listed = len(problems)
         record = attempt(data.consideration, s, end, spent, bool(resumed))
         # what the book applies at the mark: a name that resumes only later has not yet resumed there
-        booked = record or attempt(data.consideration, s, mark, spent, bool(resumed))
+        booked = record
+        if booked is None and len(problems) == listed:  # a bad record is listed once, not again by date
+            booked = attempt(data.consideration, s, mark, spent, bool(resumed))
         if booked is not None:
             converted.add(s)
             if booked.kind == "swap" and booked.acquirer != s:
