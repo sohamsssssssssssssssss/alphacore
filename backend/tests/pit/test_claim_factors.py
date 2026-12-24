@@ -310,3 +310,15 @@ def test_shares_delivered_by_the_mark_take_a_factor_dated_on_it():
 def test_a_name_dark_at_the_mark_takes_a_factor_dated_on_its_first_later_close():
     price = lambda i: 100 if i < T else None if i < T + 3 else 50
     flat_equity(run(build(price, actions=[scheme_row("AAA", T + 3)], scheme_dates={"AAA": {S[T + 3]}})))
+
+
+@pytest.mark.parametrize("price, worth", [
+    (lambda i: 100 if i < T else None, 100 * 100),                                # no later trade: no factor
+    (lambda i: 100 if i < T else None if i < T + 4 else 200, 50 * 100),           # 2 old for 1, confirmed later
+], ids=["stays-dark", "confirmed-after-the-record"])
+def test_a_record_after_the_mark_is_on_the_shares_held_then(price, worth):
+    consolidation = Action("AAA", Kind.REDUCTION, S[T + 1], "row", old_shares=2, new_shares=1, if_trading=True)
+    cash = Cessation("AAA", "cash", "order", effective=S[T + 3], cash_per_share=100.0, cash_date=S[T + 6])
+    book = simulator._Book(simulator.Data(build(price, actions=[consolidation], cessations=[note(T), cash])), 0.0)
+    book.holdings, book.day = {"AAA": 100.0}, S[T - 1]
+    assert book.terminal_value(S[T], consider=True) == pytest.approx(worth)
