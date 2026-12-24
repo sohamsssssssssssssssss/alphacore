@@ -140,6 +140,7 @@ def after_mark(effective, ex_date):
 n = E0 + 7  # closed, with the session n + 1 after it
 j = E1 - 4
 UNORDERED = {
+    "ledger-reduction": (lambda: closed(acquirer_event("ledger-reduction", S[n]), n), "ACQ"),
     "effective-and-acquirer-split": (lambda: closed(swapped(S[n], S[E1 - 3], split(S[n])), n), "ACQ"),
     "action-before-record": (lambda: closed(closed(swapped(S[n + 1], S[E1 - 3], split(S[n]), price_at=n + 2), n + 1), n),
                              "ACQ"),
@@ -167,9 +168,71 @@ def test_a_claim_and_an_action_on_one_session_with_a_closed_date_are_not_ordered
     assert [(p.reason, p.symbol) for p in e.value.problems] == [(Reason.SAME_DAY_ORDER, who)]
 
 
-def test_session_dates_and_an_acquirer_action_a_day_apart_are_unaffected():
-    for m in (swapped(S[n], S[E1 - 3], split(S[n])), closed(swapped(S[n], S[E1 - 3], split(S[n + 2])), n)):
-        assert simulator.walk(simulator.Data(m), FREE).problems == []
+def test_an_acquirer_action_a_session_after_a_closed_effective_date_is_ordered():
+    m = closed(swapped(S[n], S[E1 - 3], split(S[n + 2])), n)
+    assert simulator.walk(simulator.Data(m), FREE).problems == []
+
+
+# ---------- an ordinary session: the ratio may be before or after the event ----------
+
+def acquirer_event(name, day):
+    """The swap effective S[n], with one acquirer event of this kind dated `day`."""
+    m = swapped(S[n], S[E1 - 3])
+    if name == "scheme-row":
+        m.scheme_dates["ACQ"] = {day}
+    elif name == "ledger-reduction":
+        m.cessations["ACQ"] = [Cessation("ACQ", "reduction", "c", effective=day, ratio=0.5)]
+    else:
+        m.actions["ACQ"] = [{
+            "split": Action("ACQ", Kind.SPLIT, day, "c", old_shares=1, new_shares=2),
+            "consolidation": Action("ACQ", Kind.SPLIT, day, "c", old_shares=2, new_shares=1),
+            "bonus": Action("ACQ", Kind.BONUS, day, "c", a=1, b=1),
+            "rights": Action("ACQ", Kind.RIGHTS, day, "c", a=1, b=4, issue_price=50),
+            "demerger": Action("ACQ", Kind.DEMERGER, day, "c"),
+            "reduction": Action("ACQ", Kind.REDUCTION, day, "c", old_shares=4, new_shares=1),
+            "dividend": Action("ACQ", Kind.DIVIDEND, day, "c", amount=4),
+        }[name]]
+    return m
+
+
+def unordered_listed(m):
+    return [p.symbol for p in simulator.walk(simulator.Data(m), FREE).problems if p.reason is Reason.SAME_DAY_ORDER]
+
+
+SHARE_EVENTS = ["split", "consolidation", "bonus", "rights", "demerger", "reduction", "ledger-reduction", "scheme-row"]
+
+
+@pytest.mark.parametrize("name", SHARE_EVENTS)
+def test_a_share_count_event_on_the_effective_session_aborts(name):
+    m = acquirer_event(name, S[n])
+    assert unordered_listed(m) == ["ACQ"]
+    assert ("SAME_DAY_ORDER", "ACQ") in outcome(m)
+
+
+@pytest.mark.parametrize("day", [n - 1, n + 1], ids=["session-before", "session-after"])
+@pytest.mark.parametrize("name", SHARE_EVENTS)
+def test_a_share_count_event_a_session_away_is_ordered(name, day):
+    assert unordered_listed(acquirer_event(name, S[day])) == []
+
+
+def test_a_dividend_on_the_effective_session_is_as_it_was():
+    m = acquirer_event("dividend", S[n])
+    assert unordered_listed(m) == []
+    assert outcome(m) == pytest.approx([-0.082916667, 0.0, 0.0])  # the value before this rule
+
+
+@pytest.mark.parametrize("record", ["swap", "cash"])
+def test_the_replaced_companys_own_split_on_the_effective_session_aborts(record):
+    m = swapped(S[n], S[E1 - 3], split(S[n], "AAA"), who="AAA")
+    if record == "cash":
+        m.cessations["AAA"][1] = Cessation("AAA", "cash", "c", effective=S[n], cash_per_share=100, cash_date=S[E1 - 3])
+    assert unordered_listed(m) == ["AAA"]
+
+
+def test_its_own_scheme_row_beside_the_record_is_the_records():
+    m = swapped(S[n], S[E1 - 3])
+    m.scheme_dates["AAA"] = {S[n]}
+    assert unordered_listed(m) == []
 
 
 def unordered(m):
@@ -187,9 +250,9 @@ def test_a_scheme_row_of_the_acquirer_counts_as_an_action():
 
 @pytest.mark.parametrize("make", [
     lambda: closed(swapped(S[n], S[E1 - 3], Action("ACQ", Kind.NO_EFFECT, S[n], "c")), n),
-    lambda: closed(swapped(S[n], S[E1 - 3], split(S[n], "AAA"), who="AAA"), n),  # before the mark, its own action
+    lambda: closed(swapped(S[n], S[E1 - 3], split(S[n + 2], "AAA"), who="AAA"), n),  # its own, a session later
     lambda: closed(build(absent(n + 1), cessations=[note(n + 1), reduction_on(S[n], share_date=S[n])]), n),
-], ids=["no-effect-row", "own-action-before-the-mark", "a-reduction-is-not-another-action-to-itself"])
+], ids=["no-effect-row", "own-action-a-session-later", "a-reduction-is-not-another-action-to-itself"])
 def test_what_needs_no_order_is_not_stopped(make):
     assert unordered(make()) is None
 

@@ -332,3 +332,68 @@ def test_a_file_moved_out_of_the_code_counts_as_changed(checked, tmp_path):
     git(repo, "mv", "f", "research/momentum/forward/f")
     commit(repo)
     refused(checked, tmp_path, "changed since the check")
+
+
+# ---------- a file-level case names the file, unless only one arm reads it ----------
+
+def broken(tmp_path, repo, path, payload):
+    root = write_archive(tmp_path / "a")
+    manifest = json.loads((root / "MANIFEST.json").read_text())
+    (root / path).write_bytes(payload)
+    entry = next((e for e in manifest["files"] if e["path"] == path), None)
+    if entry is None:
+        manifest["files"].append(entry := {"path": path})
+    entry["sha256"] = hashlib.sha256(payload).hexdigest()
+    (root / "MANIFEST.json").write_text(json.dumps(manifest))
+    got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
+    assert got["status"] == "fail"
+    text = (tmp_path / "c.CASES.md").read_text()
+    assert not LEAKS.search(text), text
+    assert not any(f"| {name} |" in text for name in NAMES)
+    return text
+
+
+@pytest.mark.parametrize("path,payload", [
+    ("bhavcopy/cm03JUN2013bhav.csv.zip", b"not a zip"),
+    ("actions/nse.csv", b"\xff\xfe nonsense"),
+    ("symbolchange.csv", b"\xff\xfe"),
+    ("terms/holidays.json", b"not json"),
+    ("terms/reviews.jsonl", b'{"nope": 1}\n'),
+    ("terms/actions.jsonl", b'{"nope": 1}\n'),
+    ("terms/cessations.jsonl", b'{"kind": "cash", "nope": 1, "security": "N00", "effective": "x", "source": "c"}\n'),
+])
+def test_cases_names_a_file_both_arms_read(tmp_path, repo, path, payload):
+    assert f"| file: {path} |" in broken(tmp_path, repo, path, payload)
+
+
+@pytest.mark.parametrize("path", ["lists/indices_dataJun2013.zip", "terms/notices.jsonl"])
+def test_cases_names_no_file_that_one_arm_alone_reads(tmp_path, repo, path):
+    text = broken(tmp_path, repo, path, b'{"nope": 1}\n')
+    assert path not in text and "lists/" not in text
+
+
+def test_an_unlisted_file_and_a_changed_file_are_named(tmp_path, repo):
+    root, universe = write_archive(tmp_path / "a"), universe_file(tmp_path, NAMES)
+    (root / "terms" / "extra.jsonl").write_text("")
+    runner.check(root, universe, tmp_path / "1.json", repo=repo, window=WINDOW)
+    assert "| file: terms/extra.jsonl |" in (tmp_path / "1.CASES.md").read_text()
+    (root / "terms" / "extra.jsonl").unlink()
+    (root / "symbolchange.csv").write_text("changed")
+    runner.check(root, universe, tmp_path / "2.json", repo=repo, window=WINDOW)
+    assert "| file: symbolchange.csv |" in (tmp_path / "2.CASES.md").read_text()
+
+
+# ---------- a program error is located, and nothing else is said ----------
+
+@pytest.mark.parametrize("where,kind", [("build_record", "ValueError"), ("raw_rows", "KeyError")])
+def test_a_program_error_shows_its_type_and_the_line_that_raised_it(tmp_path, repo, monkeypatch, where, kind):
+    def boom(*a):
+        raise {"ValueError": ValueError, "KeyError": KeyError}[kind]("SENTINEL N00 held")
+
+    monkeypatch.setattr(runner if where == "build_record" else loader, where, boom)
+    root, universe = gap(tmp_path)
+    runner.check(root, universe, tmp_path / "c.json", repo=repo, window=WINDOW)
+    text = (tmp_path / "c.CASES.md").read_text()
+    line = boom.__code__.co_firstlineno + 1
+    assert f"| {kind} at backend/tests/pit/test_blind_check.py:{line} |" in text
+    assert not LEAKS.search(text) and "N00" not in text, text
