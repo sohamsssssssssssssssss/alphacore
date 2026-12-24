@@ -401,6 +401,25 @@ class Data:
         return Problem(Reason.EFFECTIVE_ON_EXECUTION, "bought or held at an execution on the effective date of its "
                        "capital reduction with cash, then converted", s, day)
 
+    def unordered(self, record, s):
+        """
+        Amendment 9 §7: the Problem if the claim's effective or share date and a corporate action take effect on one
+        session, at least one of the two being dated on a closed day.
+        """
+        own, pairs = record.acquirer == s, []
+        if record.kind == "swap":
+            pairs = [(record.share_date, record.acquirer)] + ([] if own else [(record.effective, record.acquirer)])
+        if record.kind != "cancelled" and not own and record.effective > self.m.terminal:
+            pairs.append((record.effective, s))  # the mark adjusts the old shares up to the effective date
+        for day, who in pairs:
+            dates = [a.ex_date for a in self.m.actions.get(who, []) if a.ex_date and a.kind is not ac.Kind.NO_EFFECT]
+            for d in dates + undecided(self.m, who):
+                if (self.session(d) == self.session(day) and not (d in self.index and day in self.index)
+                        and not (own and d == record.effective)):
+                    return Problem(Reason.SAME_DAY_ORDER, f"claim from {s}: the action dated {d} and the record's date "
+                                   f"{day} take effect on one session", who, day)
+        return None
+
     def claim_after(self, record, s):
         """The date after which acquirer factors act on the claim: a company's own reduction is not one of them."""
         return self.session(record.effective) if record.acquirer == s else record.effective
@@ -614,6 +633,8 @@ def walk(data, config, sensitivity=False):
                 record = attempt(data.consideration, s, day, spent, bool(resumed))
                 if record is None:
                     continue
+                if problem := data.unordered(record, s):
+                    problems.append(problem)
                 if record.kind == "swap":
                     claimed(record)
                     got = attempt(data.acquirer_close, record, s)
@@ -692,6 +713,8 @@ def walk(data, config, sensitivity=False):
         if sensitivity and not resumed:
             continue
         record = attempt(data.consideration, s, end, spent, bool(resumed))
+        if record is not None and (problem := data.unordered(record, s)):
+            problems.append(problem)
         if record is not None and record.kind == "swap" and (record.acquirer != s
                                                              or data.closed_from(s, record.effective)):
             claimed(record)
@@ -767,6 +790,8 @@ class _Book:
                     continue  # the close that values it comes after this open: still carried (A4 §8a)
                 if mark and record.acquirer == s and not data.closed_from(s, record.effective):
                     continue  # nothing values the new shares: the mark counts the cash only (answer 8)
+                if problem := data.unordered(record, s):
+                    raise PitAbort([problem])
                 if problem := data.bought_on_date(record, s, self.executions):
                     raise PitAbort([problem])
                 shares = self.holdings.pop(s)
@@ -895,6 +920,8 @@ class _Book:
                 continue
             record = data.consideration(s, end, self.spent)
             if record is not None:
+                if problem := data.unordered(record, s):
+                    raise PitAbort([problem])
                 if record.kind != "cancelled":  # it counts even if the proceeds arrive later (A4 §10)
                     value = record.cash_per_share
                     if record.kind == "swap":
