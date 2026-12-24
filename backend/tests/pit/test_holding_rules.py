@@ -219,7 +219,8 @@ def cut(m, k):
                   {s: [a for a in v if a.ex_date <= m.sessions[execution]] for s, v in m.actions.items()},
                   {r: m.members[r] for r in ranks}, last,
                   {s: [c for c in v if c.effective <= m.sessions[execution]] for s, v in m.cessations.items()},
-                  reviews=m.reviews)
+                  reviews=m.reviews,
+                  scheme_dates={s: {d for d in v if d <= m.sessions[execution]} for s, v in m.scheme_dates.items()})
 
 
 def scramble(m, k, seed):
