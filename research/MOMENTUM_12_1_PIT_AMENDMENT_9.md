@@ -9,7 +9,9 @@ The reason: the phase 1 record hides returns but shows which names each arm held
 Phase 1 writes two files.
 
 - **Sealed record.** The full record. Phase 2 uses it. Nobody reads it before the run. Its sha256 is published.
-- **CASES.** For people. One row per case: symbol, date, event, reason, and the document that is missing. It has no arm, nothing on whether a name was held or eligible, no count per arm, no overlap and no number of portfolios affected. It lists every problem that aborts, alphabetically by symbol. It says that a listed name is in scope and nothing more.
+- **CASES.** For people. One row per case: symbol, date, event, reason, and the document that is missing. It has no arm column, no count per arm, no overlap and no number of portfolios affected. It lists every problem that aborts, alphabetically by symbol.
+
+What a row does reveal (corrected 2026-12-24, after an outside review and before the run): some reasons arise only for a name that the benchmark of one arm held, or for the acquirer of such a name. A listed name can therefore show that it was eligible and could be bought, and the public membership lists can show in which arm. CASES never shows that the momentum basket held or ranked a name: which cases are found does not depend on the signal.
 
 The reason and the missing document are one fixed sentence each per abort reason, never the raw detail of the problem. The date comes from the data (a record's effective or suspension date, an action's ex-date, the first session of a spell without trading, the day of a price that does not agree, or a rank date), not the execution at which the code met the case.
 
@@ -48,7 +50,9 @@ No other parameters, seed, market or window is tried in response. Every complete
 
 ## 6. One run
 
-If the process dies before any result file exists, it may be repeated on the identical commit, inputs and config, after the interruption is logged in `ATTEMPTS.md` and merged; the owner then removes the `RESERVED` file. If a result file (`result.json`, `RESULT.md` or `ABORT.md`) exists, complete or not, there is no second run, except that after an `ABORT.md` alone, with no `result.json` or `RESULT.md`, another attempt may follow the dated amendment that §5 requires.
+If the process dies before any result file exists, it may be repeated on the identical commit, inputs and config, after the interruption is logged in `ATTEMPTS.md` and merged; the owner then removes the `RESERVED` file. Phase 2 also reserves the declared run itself. Before it computes any performance it creates, exclusively, `registry17-<sealed sha256>.reserved` in the repository's common git directory (`git rev-parse --git-common-dir`), which every worktree of a clone shares, and refuses if that file exists, whatever output directory it was given. After a logged and merged interruption the owner removes it together with `RESERVED`. The limit: a separate clone has its own git directory and is stopped only by this rule.
+
+If a result file (`result.json`, `RESULT.md` or `ABORT.md`) exists, complete or not, there is no second run, except that after an `ABORT.md` alone, with no `result.json` or `RESULT.md`, another attempt may follow the dated amendment that §5 requires.
 
 ## 7. Dates on closed days
 
@@ -61,5 +65,21 @@ The same abort applies on an ordinary session when a swap's effective date is th
 ## 8. A name bought on the effective date of its capital reduction with cash
 
 A name bought at the open on the effective date of its own capital reduction with cash holds shares already ex. If the rules would later treat that holding as the old shares and convert it, the run aborts (`EFFECTIVE_ON_EXECUTION`). Phase 1 lists it. This fault was on `main` before these fixes.
+
+## 9. Share basis of documented terms
+
+Added 2026-12-24 (IST), after an outside review and before the code, in the same state of the data as above. The documents did not say what to do when a share count changes between the document that states the terms and the date they take effect.
+
+A swap ratio, or cash per old share, is used only if its share basis is known to be that of the record's effective date.
+
+An event that changes a share count (the list in §7; a dividend does not count) puts this in doubt if it takes effect after the date of the document that states the terms and before the effective date. An event of the company whose shares are replaced puts the ratio and the cash in doubt; an event of the acquirer puts the ratio in doubt. The record then needs a sourced confirmation that its terms are on the effective-date basis. Without it the run aborts (`MISSING_TERMS`) for a case in scope. Phase 1 lists it. The code never adjusts a ratio itself. Events on the effective session stay with §7.
+
+**Readings.** Where there was a choice, the one that aborts was taken.
+
+- The date of the document is the record's `terms_dated`. If it is missing, every such event before the effective date in the data window counts. The record's `announced` field is not used for this: it does not say which document states the terms.
+- An event that takes effect on the document's own date counts.
+- The confirmation is the record's `basis_confirmed`, which names its source. An empty value is no confirmation.
+- A capital reduction, with new shares or cash, is such a record. A company's scheme row counts when it takes effect before the effective date.
+- A cancellation states no terms and needs no confirmation.
 
 Signal, top fifth, weights, costs, statistics, pass bar and predictions are unchanged. Where this file conflicts with the protocol or Amendments 1 to 8, this file applies.
