@@ -344,6 +344,12 @@ def _preconditions(record_path, out, repo):
     changed = _git(repo, "diff", "--name-only", "--no-renames", record["code_commit"], head).splitlines()
     if [p for p in changed if p not in MAY_DIFFER and not p.startswith(FORWARD)]:
         raise Refused("code, rules or inputs changed since the check")
+    try:  # an edited record would be a new hash, and so a new reservation (A9 §6)
+        attempts = _git(repo, "show", f"HEAD:{ATTEMPTS}")
+    except subprocess.CalledProcessError:
+        attempts = ""
+    if f"| {declared[0]} |" not in attempts:
+        raise Refused("the sealed record is not one that phase 1 logged in ATTEMPTS.md")
     return record, head, shared
 
 

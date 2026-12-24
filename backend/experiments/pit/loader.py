@@ -388,6 +388,10 @@ def _load(root, universe_path, window):
                 problems.append(Problem(Reason.SCHEMA, f"basis_confirmed must name its source: {raw}",
                                         paths=("terms/cessations.jsonl",)))
                 continue
+            if (raw.get("kind") in ("swap", "reduction") and raw.get("cash_date")
+                    and raw.get("cash_per_share") is None):  # read as no cash, it would be paid as 0
+                problems.append(Problem(Reason.MISSING_TERMS, "a cash date without its amount", raw.get("security")))
+                continue
             on = raw.get("suspended") or raw.get("effective")
             if not on or not raw.get("source"):
                 problems.append(Problem(Reason.MISSING_TERMS, "cessation record without a date or source",

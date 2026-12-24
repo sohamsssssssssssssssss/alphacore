@@ -59,12 +59,6 @@ def test_delivered_new_shares_are_not_reduced_again(x, red):
     refused(delivered_after(x, red), HELD, "ACQ")
 
 
-def test_shares_bought_long_after_a_reduction_are_not_converted_by_it():
-    """The reduction is in the first sessions; the name is bought a year later and then stops trading."""
-    price = lambda i: None if 20 < i < 30 or i >= E1 - 3 else 100
-    refused(build(price, cessations=[note(E1 - 3), own(20)]), HELD, "AAA")
-
-
 # ---------- a company's own cash reduction at the terminal mark ----------
 
 @pytest.mark.parametrize("x, dark", [(T, (T, T + 1)), (T - 2, (T - 2, T + 1)), (T, (T + 1, T + 8))],

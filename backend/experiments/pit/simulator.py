@@ -136,7 +136,7 @@ class Data:
         self.m = market
         self.events = events if events is not None else {s: security_events(market, s).events for s in market.rows}
         self.index = {d: i for i, d in enumerate(market.sessions)}
-        self._elig, self._events = {}, {}
+        self._elig, self._events, self._delayed = {}, {}, {}
 
     def events_at(self, s, asof):
         """s's events as they could be known on `asof`."""
@@ -328,7 +328,8 @@ class Data:
         if cancelled:  # documented cancellation overrides any merger or delisting label
             return replace(cancelled[0], kind="cancelled")
         # competing records of one consideration, judged on all of them so a later one changes no earlier value
-        if len({(c.kind, c.effective, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date)
+        if len({(c.kind, c.effective, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date,
+                 c.terms_dated, c.basis_confirmed)
                 for c in records if c.kind in ("cash", "swap")}) > 1:
             raise stop(Reason.CONFLICTING_EVIDENCE, "two different considerations", s, day)
         due = [c for c in due if c.kind != "reduction"
@@ -336,7 +337,8 @@ class Data:
         if not due:
             return None  # a reduction without cash is the capital-reduction action; counted there, once
         record = due[0]
-        terms = {(c.kind, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date) for c in due}
+        terms = {(c.kind, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date,
+                  c.terms_dated, c.basis_confirmed) for c in due}
         if len(terms) > 1:
             raise stop(Reason.CONFLICTING_EVIDENCE, "two different considerations", s, day)
         own = record.kind == "reduction"
@@ -390,23 +392,23 @@ class Data:
         i = bisect_left(self.m.sessions, day)
         return self.m.sessions[i] if i < len(self.m.sessions) else day
 
-    def bought_on_date(self, record, s, executions):
+    def bought_on_date(self, record, s, executions, entered):
         """
-        Amendment 9 §8: the Problem if s's own reduction, about to convert a holding, took effect at an execution:
-        a holding bought at that open was bought ex, and one held into it has already aborted.
+        Amendment 9 §8 and §10: the Problem if s's own reduction, about to convert a holding, took effect at an
+        execution, or some of the holding was bought or delivered (`entered`) on or after its effective date.
         """
         day = self.session(record.effective)
-        if record.acquirer != s or day not in executions:
+        if record.acquirer != s or (day not in executions and entered.get(s, date.min) < day):
             return None
-        return Problem(Reason.EFFECTIVE_ON_EXECUTION, "bought or held at an execution on the effective date of its "
-                       "capital reduction with cash, then converted", s, day)
+        return Problem(Reason.EFFECTIVE_ON_EXECUTION, "shares bought or delivered on or after the effective date of "
+                       "its capital reduction with cash, then converted", s, day)
 
     def unordered(self, record, s):
         """
         Amendment 9 §7: the Problem if a claim and a corporate action take effect on one session and are not ordered:
         a date is on a closed day, or the action changes a share count the ratio may or may not already include.
         """
-        if problem := self.off_basis(record, s):
+        if problem := self.off_basis(record, s) or self.inside_delayed_open(record, s):
             return problem
         own, pairs = record.acquirer == s, []  # (the record's date, whose action, closed-day rule, ordinary rule)
         if record.kind == "swap":
@@ -425,6 +427,49 @@ class Data:
                                    f"date {day} take effect on one session", who, d)  # CASES shows the action's date
         return None
 
+    def inside_delayed_open(self, record, s):
+        """
+        Amendment 9 §10: the Problem if a claim takes effect, or its shares arrive, between the ex-date of a
+        demerger or distribution and the later open that prices it.
+        """
+        if record.kind == "cancelled":
+            return None
+        checks = [(s, record.effective)]
+        if record.kind == "swap":
+            checks += [(record.acquirer, record.effective), (record.acquirer, record.share_date)]
+        for who, day in checks:
+            if who not in self._delayed:
+                self._delayed[who] = security_events(self.m, who).demergers if who in self.m.rows else []
+            for x in self._delayed[who]:
+                if day and self.session(x["ex_date"]) <= self.session(day) < x["open_date"]:
+                    return Problem(Reason.SAME_DAY_ORDER, f"claim from {s}: {day} falls between the ex-date "
+                                   f"{x['ex_date']} of {who} and the open that prices it", who, x["ex_date"])
+        return None
+
+    def after_record(self, record, s, day):
+        """Amendment 9 §10: the Problem if s's holding changes between its record and the booking at `day`."""
+        if record.kind == "cancelled" or record.acquirer == s:
+            return None
+        for e in self.events.get(s, []):
+            if self.session(record.effective) < e.effective <= day and (e.f, e.g) != (1.0, 1.0):
+                return Problem(Reason.CONFLICTING_EVIDENCE, f"an event dated {e.effective} changes the holding after "
+                               f"the record of {record.effective}", s, e.effective)
+        return None
+
+    def undecided_at_mark(self, s, spent):
+        """Amendment 9 §10: the Problem if the mark cannot tell whether s's own cash reduction is a claim."""
+        mark = self.m.terminal
+        for c in cash_reductions(self.m, s):
+            on = self.session(c.effective)
+            if on > mark or (s, c.effective) in spent:
+                continue
+            keeps = trading_cash_reduction(self.m, s, c)
+            if ((keeps and not trading_cash_reduction(self.m, s, c, mark))
+                    or (not keeps and on == mark and self.observed(s, mark))):
+                return Problem(Reason.EFFECTIVE_ON_EXECUTION, "capital reduction with cash that the terminal mark "
+                               "cannot settle", s, on)
+        return None
+
     def off_basis(self, record, s):
         """
         Amendment 9 §9: the Problem if a share count changed between the document that states the terms and their
@@ -436,9 +481,10 @@ class Data:
         swapped = record.kind == "swap" and record.acquirer != s
         for who in [s] + [record.acquirer] * swapped:  # the acquirer's events touch the ratio only
             for d, counts, scheme in self._dated(who):
-                if not counts or not self.session(d) < effective:
-                    continue
-                if (d < self.m.sessions[0]) if since is None else (self.session(d) < since):
+                on = self.session(d)
+                before = on < effective and (d >= self.m.sessions[0] if since is None else on >= since)
+                later = since is not None and effective < on <= since  # the document is dated after both
+                if not counts or not (before or later):
                     continue
                 if (scheme and who == s and abs((d - record.effective).days) <= ac.MOVED_DAYS
                         and not _keeps(self.m, s, d, None)):  # the record's own row, not read (A5 §1)
@@ -583,6 +629,7 @@ def walk(data, config, sensitivity=False):
     sessions, index = data.m.sessions, data.index
     held, shares_due, carried, gone, spent, pending = set(), [], {}, set(), set(), set()
     intervals, cases, problems, uncredited, claims = {}, {}, [], [], []
+    entered = {}  # security -> the last execution (or the mark) that added shares of it
 
     def attempt(fn, *args):
         try:
@@ -626,12 +673,13 @@ def walk(data, config, sensitivity=False):
             problems.append(problem)
 
     def delivery(record, s, day):  # the execution (or the mark) that hands the shares over counts them
+        entered[record.acquirer] = day
         confirmed(record, s, record.share_date, day)
 
     executions = {day for _, day in plan}
 
     def bought(record, s):
-        problem = data.bought_on_date(record, s, executions)
+        problem = data.bought_on_date(record, s, executions, entered)
         if problem and not any((p.reason, p.symbol, p.on) == (problem.reason, s, problem.on) for p in problems):
             problems.append(problem)
 
@@ -673,6 +721,8 @@ def walk(data, config, sensitivity=False):
                     continue
                 if problem := data.unordered(record, s):
                     problems.append(problem)
+                if problem := data.after_record(record, s, day):
+                    problems.append(problem)
                 if record.kind == "swap":
                     claimed(record)
                     got = attempt(data.acquirer_close, record, s)
@@ -706,6 +756,8 @@ def walk(data, config, sensitivity=False):
             if data.tradeable(s, day):
                 if s in held:
                     attempt(data.adv, s, rank, day, True)
+                if s in eligible and s not in held:
+                    entered[s] = day
                 held.add(s) if s in eligible else held.discard(s)
         following = days[k + 1]
         for s in sorted(held):
@@ -743,6 +795,8 @@ def walk(data, config, sensitivity=False):
         if not todo:
             continue
         s = todo.pop(0)
+        if not sensitivity and (problem := data.undecided_at_mark(s, spent)):
+            problems.append(problem)
         resumed = attempt(data.resumed, s, plan[-1][1], mark)
         if data.observed(s, mark) and not resumed:
             continue
@@ -751,8 +805,10 @@ def walk(data, config, sensitivity=False):
         if sensitivity and not resumed:
             continue
         record = attempt(data.consideration, s, end, spent, bool(resumed))
-        if record is not None and (problem := data.unordered(record, s)):
-            problems.append(problem)
+        if record is not None:
+            if problem := data.unordered(record, s) or data.after_record(record, s, mark):
+                problems.append(problem)
+            bought(record, s)
         if record is not None and record.kind == "swap" and (record.acquirer != s
                                                              or data.closed_from(s, record.effective)):
             claimed(record)
@@ -803,6 +859,7 @@ class _Book:
         self.gone = {}  # security -> record that replaced its shares
         self.spent = set()  # (security, effective) of capital reductions with cash already applied
         self.executions = set()
+        self.entered = {}  # security -> the last execution (or the mark) that added shares of it
 
     def advance(self, day, consider, mark=False):
         """Corporate actions, claims falling due and documented consideration, all before day's open."""
@@ -815,6 +872,9 @@ class _Book:
                              * data.confirmed_late(s, previous, day) for s, q in self.holdings.items()}
         for claim in [c for c in self.claims if c["due"] <= day]:
             self._settle(claim, day)
+        if mark and consider and (problems := [p for s in sorted(self.holdings)
+                                               if (p := data.undecided_at_mark(s, self.spent))]):
+            raise PitAbort(problems)
         for _ in range(len(data.m.cessations) + 1):  # as in walk; the bound ends a circular swap
             arrived = False
             for s in sorted(self.holdings):
@@ -828,9 +888,9 @@ class _Book:
                     continue  # the close that values it comes after this open: still carried (A4 §8a)
                 if mark and record.acquirer == s and not data.closed_from(s, record.effective):
                     continue  # nothing values the new shares: the mark counts the cash only (answer 8)
-                if problem := data.unordered(record, s):
+                if problem := data.unordered(record, s) or data.after_record(record, s, day):
                     raise PitAbort([problem])
-                if problem := data.bought_on_date(record, s, self.executions):
+                if problem := data.bought_on_date(record, s, self.executions, self.entered):
                     raise PitAbort([problem])
                 shares = self.holdings.pop(s)
                 if record.acquirer == s:  # the claim is on the effective-date holding; later events hit the new shares
@@ -878,6 +938,7 @@ class _Book:
         shares = data.delivered(record, source, claim["shares"], asof)
         shares = data.shares_after(record.acquirer, shares, record.share_date, day, asof)
         self.holdings[record.acquirer] = self.holdings.get(record.acquirer, 0.0) + shares
+        self.entered[record.acquirer] = day
 
     def trade(self, rank, day, basket, cm, config, last_close_exit):
         data = self.data
@@ -921,6 +982,7 @@ class _Book:
             state, info = _sell_only(state, price, adv, equity, cm, config.spread_bps)
         self.cash = state["cash"]
         self.holdings = {s: q for s, q in state["holdings"].items() if s not in pending}
+        self.entered.update({s: day for s in self.holdings if s not in before})
         trades = {s: (self.holdings.get(s, 0.0) - before.get(s, 0.0)) * price[s] for s in price
                   if self.holdings.get(s, 0.0) != before.get(s, 0.0)}
         claims = sum(pending.values())
@@ -958,7 +1020,8 @@ class _Book:
                 continue
             record = data.consideration(s, end, self.spent)
             if record is not None:
-                if problem := data.unordered(record, s):
+                if problem := (data.unordered(record, s) or data.after_record(record, s, day)
+                               or data.bought_on_date(record, s, self.executions, self.entered)):
                     raise PitAbort([problem])
                 if record.kind != "cancelled":  # it counts even if the proceeds arrive later (A4 §10)
                     value = record.cash_per_share
