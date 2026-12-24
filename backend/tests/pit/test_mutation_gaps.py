@@ -26,21 +26,6 @@ def data(aaa=absent(X), actions=(), cessations=(CASH,), **kw):
     return simulator.Data(build(aaa, list(actions), list(cessations), **kw))
 
 
-# ---------- competing records that differ only in their share basis ----------
-
-@pytest.mark.parametrize("change", [dict(basis_confirmed="order p.1"), dict(terms_dated=S[X - 1])],
-                         ids=["basis", "dated"])
-@pytest.mark.parametrize("record, day", [
-    (CASH, X - 1),  # not yet due: only the check over all records sees them
-    (replace(cash_reduction(), effective=S[X]), X),  # a reduction is only in the check over the due ones
-], ids=["cash-not-due", "reduction-due"])
-def test_records_that_differ_in_share_basis_conflict(record, day, change):
-    d = data(cessations=[record, replace(record, **change)])
-    with pytest.raises(PitAbort) as e:
-        d.consideration("AAA", S[day])
-    assert e.value.problems[0].reason is Reason.CONFLICTING_EVIDENCE
-
-
 def test_a_blank_confirmation_names_no_source():
     d = data(actions=[Action("AAA", Kind.SPLIT, S[X - 6], "c", old_shares=1, new_shares=2)])
     assert d.off_basis(replace(CASH, basis_confirmed="  "), "AAA").reason is Reason.MISSING_TERMS

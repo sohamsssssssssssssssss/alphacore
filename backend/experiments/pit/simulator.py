@@ -328,17 +328,18 @@ class Data:
         if cancelled:  # documented cancellation overrides any merger or delisting label
             return replace(cancelled[0], kind="cancelled")
         # competing records of one consideration, judged on all of them so a later one changes no earlier value
-        if len({(c.kind, c.effective, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date,
-                 c.terms_dated, c.basis_confirmed)
+        if len({(c.kind, c.effective, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date)
                 for c in records if c.kind in ("cash", "swap")}) > 1:
             raise stop(Reason.CONFLICTING_EVIDENCE, "two different considerations", s, day)
         due = [c for c in due if c.kind != "reduction"
                or (c.cash_per_share and not trading_cash_reduction(self.m, s, c, day))]
         if not due:
             return None  # a reduction without cash is the capital-reduction action; counted there, once
-        record = due[0]
-        terms = {(c.kind, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date,
-                  c.terms_dated, c.basis_confirmed) for c in due}
+        # same terms, different documents (A9 §10): a confirmation settles it; else the one that aborts
+        record = (next((c for c in due if c.basis_confirmed.strip()), None)
+                  or next((c for c in due if self.off_basis(replace(c, acquirer=s) if c.kind == "reduction" else c, s)),
+                          due[0]))
+        terms = {(c.kind, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date) for c in due}
         if len(terms) > 1:
             raise stop(Reason.CONFLICTING_EVIDENCE, "two different considerations", s, day)
         own = record.kind == "reduction"

@@ -123,10 +123,34 @@ def test_a_document_dated_after_a_later_split_needs_a_confirmation():
     refused(m, Reason.MISSING_TERMS, "AAA")
 
 
-@pytest.mark.parametrize("flip", [False, True], ids=["confirmed-first", "confirmed-last"])
-def test_the_order_of_two_records_does_not_decide(flip):
+def two_records(flip, split, *changes):
+    """Two documents state the same terms; `split` cuts the acquirer's share basis before the effective date."""
     x = E1 - 3
-    swap = Cessation("AAA", "swap", "order", effective=S[x], ratio=1.0, share_date=S[x + 8], acquirer="ACQ")
-    records = [replace(swap, basis_confirmed="order p.1"), swap]
-    m = without(build(absent(x), cessations=[note(x), *records[::-1 if flip else 1]]))
-    refused(m, Reason.CONFLICTING_EVIDENCE, "AAA")
+    swap = Cessation("AAA", "swap", "order", effective=S[x], ratio=2.0 if split else 1.0, share_date=S[x + 8], acquirer="ACQ")
+    records = [replace(swap, **c) for c in changes]
+    m = without(build(absent(x), cessations=[note(x), *records[::-1 if flip else 1]],
+                      others={"ACQ": lambda i: 100 if i < x - 2 or not split else 50}))
+    if split:
+        m.actions["ACQ"] = [Action("ACQ", Kind.SPLIT, S[x - 2], "c", old_shares=1, new_shares=2)]
+    return m
+
+
+BOTH = pytest.mark.parametrize("flip", [False, True], ids=["as-written", "reversed"])
+
+
+@BOTH
+@pytest.mark.parametrize("split, changes", [
+    (False, [dict(terms_dated=S[E1 - 9]), dict(terms_dated=S[E1 - 6])]),
+    (True, [dict(terms_dated=S[E1 - 9], basis_confirmed="order p.1"), dict(terms_dated=S[E1 - 9])])],
+    ids=["no-event", "one-confirmed"])
+def test_two_records_with_the_same_terms_are_one(flip, split, changes):
+    d = simulator.Data(two_records(flip, split, *changes))
+    assert not simulator.walk(d, FREE).problems
+    r = simulator.simulate(d.m, FREE)
+    assert r.returns == pytest.approx([0] * len(r.returns), abs=1e-12)
+
+
+@BOTH
+def test_one_record_off_basis_and_no_confirmation_aborts(flip):
+    m = two_records(flip, True, dict(terms_dated=S[E1 - 4]), dict(terms_dated=S[E1 - 9]))
+    refused(m, Reason.MISSING_TERMS, "AAA")
