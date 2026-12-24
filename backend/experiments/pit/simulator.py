@@ -189,8 +189,8 @@ class Data:
     def open(self, s, day):
         return self.m.rows[s][day].open
 
-    def shares_after(self, s, shares, after, through, asof=None):
-        return holding_after(shares, self.events_at(s, asof or through), after, through)
+    def shares_after(self, s, shares, after, through, asof):
+        return holding_after(shares, self.events_at(s, asof), after, through)
 
     def carry(self, s, day):
         """(value per current share at day's open, source date): last close x every factor since it."""
@@ -455,10 +455,10 @@ class Data:
         """New shares of a claim, in the share basis of its share date (A4 §8c)."""
         return shares * self.share_basis(record.acquirer, self.claim_after(record, s), record.share_date, asof)
 
-    def share_basis(self, s, after, through, asof=None):
+    def share_basis(self, s, after, through, asof):
         """Multiplier that share-basis events in (after, through] put on a share count (A4 §8c)."""
         out = 1.0
-        for e in self.events_at(s, asof or through):
+        for e in self.events_at(s, asof):
             if after < e.effective <= through:
                 out /= e.g
         return out
@@ -941,7 +941,7 @@ class _Book:
                     if record.kind == "swap":
                         value += (data.new_shares_at_mark(record, s) if record.acquirer == s
                                   else data.swap_value(record, s, end))
-                    total += data.shares_after(s, shares, day, record.effective) * value  # A2: shares held then
+                    total += data.shares_after(s, shares, day, record.effective, end) * value  # A2: shares held then
                 continue
             later = next((d for d in data.m.sessions[data.index[day] + 1:] if data.observed(s, d)), None)
             if later is not None:
