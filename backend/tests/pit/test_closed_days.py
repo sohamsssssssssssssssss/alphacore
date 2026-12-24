@@ -1,0 +1,169 @@
+"""
+Amendment 9 §7 and §8: a date on a closed day takes effect on the next session, and a name bought on the effective
+date of its capital reduction with cash already holds the new shares.
+
+`closed(m, i)` removes the session S[i], so S[i] is a closed day and S[i + 1] the first session after it.
+"""
+from dataclasses import replace
+
+import pytest
+
+from experiments.pit import report, simulator
+from experiments.pit.aborts import PitAbort, Reason, Scope
+from experiments.pit.actions import Action, Kind
+from experiments.pit.inputs import Cessation, Config
+from tests.pit.market_helpers import S, market
+from tests.pit.test_amendment_4 import cash_reduction
+from tests.pit.test_claim_factors import swap_into
+from tests.pit.test_holding_rules import E0, E1, E2, FREE, T, absent, build, note, step
+
+
+def closed(m, i):
+    day = S[i]
+    return replace(m, sessions=[d for d in m.sessions if d != day],
+                   rows={s: {d: r for d, r in v.items() if d != day} for s, v in m.rows.items()},
+                   terminal=S[i + 1] if m.terminal == day else m.terminal)
+
+
+def outcome(m, config=FREE):
+    try:
+        return [round(r, 9) + 0.0 for r in simulator.simulate(m, config).returns]
+    except PitAbort as e:
+        return sorted({(p.reason.value, p.symbol) for p in e.problems})
+
+
+def both(build_at, i, config=FREE):
+    """The outcome with the date on the closed day S[i], which must be that of the same date on S[i + 1]."""
+    on_closed, on_session = (outcome(closed(build_at(S[d]), i), config) for d in (i, i + 1))
+    assert on_closed == on_session
+    return on_closed
+
+
+def test_a_scheme_row_on_a_closed_day_is_not_applied_again_to_shares_bought_after_it():
+    flat = {n: (lambda i: 100.0) for n in "BCDE"}
+    probe = market({"A": lambda i: 100.0, **flat}, [12, 13, 14, 15])
+    x = S.index(simulator.schedule(simulator.Data(probe))[0][1])
+
+    def at(day):
+        return market({"A": lambda i: 100.0 if i < x + 1 else 50.0, **flat}, [12, 13, 14, 15],
+                      actions={"A": [Action("A", Kind.DEMERGER, day, "row", if_trading=True)]})
+
+    assert both(at, x, Config(min_eligible=4, top_divisor=1))[0] == pytest.approx(0, abs=1e-6)
+
+
+def reduction_on(day, **kw):
+    terms = dict(cash_date=S[E2 + 3], share_date=S[E2 + 4], **kw)
+    return replace(cash_reduction(**terms), effective=day)
+
+
+def test_a_resumed_reduction_dated_before_an_execution_is_not_skipped():
+    at = lambda day: build(absent(E0 + 2, E0 + 11, step(E0 + 2, 180)), cessations=[note(E0 + 2), reduction_on(day)])
+    assert ("CONFLICTING_EVIDENCE", "AAA") in both(at, E0)
+
+
+def test_a_source_dated_on_a_closed_day_before_the_next_execution_does_not_cover_the_name_month():
+    at = lambda day: build(absent(E2), cessations=[Cessation("AAA", "suspension", "c", effective=day)])
+    assert ("CARRY_UNDOCUMENTED", "AAA") in both(at, T)
+
+
+@pytest.mark.parametrize("split_closed", [False, True])
+def test_another_action_on_the_same_session_as_a_reduction_is_not_silently_lost(split_closed):
+    i = E0 + 7
+
+    def run(reduction_day, split_day):
+        m = build(absent(i + 2, E2 + 5), cessations=[note(i + 2), reduction_on(S[reduction_day])],
+                  actions=[Action("AAA", Kind.SPLIT, S[split_day], "c", old_shares=1, new_shares=2)])
+        return outcome(closed(m, i))
+
+    got = run(i + 1, i) if split_closed else run(i, i + 1)
+    assert got == run(i + 1, i + 1)
+    assert ("CONFLICTING_EVIDENCE", "AAA") in got
+
+
+def test_a_factor_dated_on_a_closed_share_date_must_be_confirmed_at_delivery():
+    j = E1 + 5
+
+    def at(day):
+        m = swap_into(E1 - 3, share=j, dark=(j + 2, j + 7), scheme=j, price=lambda i: 100)
+        m.scheme_dates["ACQ"] = {day}
+        swap = m.cessations["AAA"][1]
+        m.cessations["AAA"][1] = replace(swap, share_date=day)
+        return m
+
+    assert ("EFFECTIVE_ON_EXECUTION", "ACQ") in both(at, j)
+
+
+@pytest.mark.parametrize("i", [E0, E2], ids=["next-execution", "terminal-mark"])
+def test_a_name_bought_on_the_effective_date_of_its_cash_reduction_is_not_converted(i):
+    def at(day):
+        m = build(absent(i + 2), cessations=[note(i + 2), reduction_on(day)])
+        m.members.update({r: v - {"AAA"} for r, v in m.members.items() if r < S[i - 1]})  # first bought at S[i + 1]
+        return m
+
+    assert ("EFFECTIVE_ON_EXECUTION", "AAA") in both(at, i)
+    m = closed(at(S[i]), i)  # the book refuses on its own
+    data = simulator.Data(m)
+    with pytest.raises(PitAbort) as e:
+        book = simulator._Book(data, FREE.budget)
+        for rank, day in simulator.schedule(data):
+            book.advance(day, consider=True)
+            book.trade(rank, day, sorted(data.eligible(rank)[1]), simulator.CostModel(
+                k_impact=0, brokerage_per_trade=0.0, stt_rate=0), FREE, False)
+        book.terminal_value(m.terminal, consider=True)
+    assert [p.reason for p in e.value.problems] == [Reason.EFFECTIVE_ON_EXECUTION]
+
+
+# ---------- places that already agree ----------
+
+OUT = E0 + 7  # a closed day in the middle of a name-month
+
+
+def gone(record):
+    return build(absent(OUT), cessations=[note(OUT), record])
+
+
+AGREE = {
+    "cash": lambda day: gone(Cessation("AAA", "cash", "c", effective=day, cash_per_share=90, cash_date=S[E1 + 5])),
+    "cash-date": lambda day: gone(Cessation("AAA", "cash", "c", effective=S[E0 + 3], cash_per_share=90, cash_date=day)),
+    "cancelled": lambda day: gone(Cessation("AAA", "cancelled", "c", effective=day)),
+    "swap": lambda day: gone(Cessation("AAA", "swap", "c", effective=day, ratio=1.0, acquirer="ACQ",
+                                       share_date=S[E1 - 3])),
+    "share-date": lambda day: gone(Cessation("AAA", "swap", "c", effective=S[E0 + 3], ratio=1.0, acquirer="ACQ",
+                                             share_date=day)),
+    "suspension": lambda day: build(absent(OUT, E1 + 5), cessations=[Cessation("AAA", "suspension", "c",
+                                                                               effective=day)]),
+    "split": lambda day: build(step(OUT + 1, 50), actions=[Action("AAA", Kind.SPLIT, day, "c", old_shares=1,
+                                                                  new_shares=2)]),
+    "typed-and-ledger-reduction": lambda day: build(
+        step(OUT + 1, 180), cessations=[reduction_on(day)],
+        actions=[Action("AAA", Kind.REDUCTION, S[OUT + 1], "c", old_shares=2, new_shares=1, with_cash=True)]),
+}
+
+
+@pytest.mark.parametrize("name", AGREE)
+def test_a_closed_day_date_gives_the_outcome_of_the_next_session(name):
+    both(AGREE[name], OUT)
+
+
+def test_a_problem_dated_on_a_closed_day_is_in_scope_from_the_next_session():
+    m = closed(build(), OUT)
+    scope = Scope([], m.sessions)
+    scope.add({"AAA"}, S[OUT + 1], S[OUT + 9])
+    assert scope("AAA", S[OUT])
+    assert not scope("AAA", S[OUT - 1])
+
+
+def test_another_listed_event_of_the_acquirer_is_reported_even_if_confirmed_after_the_share_date():
+    j = E1 - 4
+    m = swap_into(E1 - 10, share=j, dark=(j + 1, j + 3), price=step(j, 50))
+    m.cessations.pop("ACQ")
+    m.actions["ACQ"] = [Action("ACQ", Kind.DEMERGER, S[j], "row", if_trading=True)]
+    walk = simulator.walk(simulator.Data(m), FREE)
+    assert walk.problems == []
+    assert [(x["security"], x["date"]) for x in walk.uncredited] == [("ACQ", S[j].isoformat())]
+
+
+def test_a_wholly_negative_interval_states_the_stronger_evidence():
+    failed = report.verdict({"ci_lower": -0.5, "ci_upper": 0.2})
+    worse = report.verdict({"ci_lower": -0.5, "ci_upper": -0.1})
+    assert worse[0] == failed[0] and worse[1] == [*failed[1], report.WHOLLY_NEGATIVE]
