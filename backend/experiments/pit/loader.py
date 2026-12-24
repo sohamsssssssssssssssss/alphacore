@@ -14,6 +14,7 @@ import json
 import re
 from bisect import bisect_left, bisect_right
 from collections import Counter
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, fields, replace
 from datetime import date, datetime, timedelta
 from itertools import combinations, groupby
@@ -26,7 +27,7 @@ from . import actions as ac
 from . import identity as idn
 from . import monthly_lists as ml
 from . import reader
-from .aborts import PitAbort, PitError, Problem, Reason
+from .aborts import PitAbort, PitError, Problem, Reason, raised_at
 from .bhavcopy import SERIES, parse_bhavcopy, select_rows, valid_observation
 from .inputs import Cessation
 from .sessions import build_sessions, check_coverage
@@ -49,8 +50,8 @@ class Window:
             y, m = (y, m + 1) if m < 12 else (y + 1, 1)
 
 
-def _abort(reason, detail):
-    return PitAbort([Problem(reason, detail)])
+def _abort(reason, detail, *paths):
+    return PitAbort([Problem(reason, detail, paths=paths)])
 
 
 class Archive:
@@ -62,12 +63,14 @@ class Archive:
             manifest = (root / "MANIFEST.json").read_bytes()
             self.entries = {e["path"]: e for e in json.loads(manifest)["files"]}
         except (OSError, ValueError, KeyError) as exc:
-            raise _abort(Reason.SCHEMA, f"manifest: {exc}") from exc
+            raise _abort(Reason.SCHEMA, f"manifest: {exc}", "MANIFEST.json") from exc
         on_disk = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()} - {"MANIFEST.json"}
         if on_disk - self.entries.keys():
-            raise _abort(Reason.CHECKSUM, f"files not in the manifest: {sorted(on_disk - self.entries.keys())[:5]}")
+            extra = sorted(on_disk - self.entries.keys())[:5]
+            raise _abort(Reason.CHECKSUM, f"files not in the manifest: {extra}", *extra)
         if self.entries.keys() - on_disk:
-            raise _abort(Reason.MISSING_FILE, f"listed files missing: {sorted(self.entries.keys() - on_disk)[:5]}")
+            gone = sorted(self.entries.keys() - on_disk)[:5]
+            raise _abort(Reason.MISSING_FILE, f"listed files missing: {gone}", *gone)
         self.hashes = {"MANIFEST.json": hashlib.sha256(manifest).hexdigest()}
         for path in sorted(self.entries):  # parsed or not, circulars included
             self._verified(path)
@@ -77,14 +80,14 @@ class Archive:
 
     def read(self, path):
         if path not in self.entries:
-            raise _abort(Reason.MISSING_FILE, f"{path} is not in the manifest")
+            raise _abort(Reason.MISSING_FILE, f"{path} is not in the manifest", path)
         return self._verified(path)
 
     def _verified(self, path):
         data = (self.root / path).read_bytes()
         digest = hashlib.sha256(data).hexdigest()
         if digest != self.entries[path]["sha256"]:
-            raise _abort(Reason.CHECKSUM, f"{path} does not match its manifest checksum")
+            raise _abort(Reason.CHECKSUM, f"{path} does not match its manifest checksum", path)
         self.hashes[path] = digest
         return data
 
@@ -92,7 +95,7 @@ class Archive:
         try:
             return [json.loads(line) for line in self.read(path).decode().splitlines() if line.strip()]
         except ValueError as exc:
-            raise _abort(Reason.SCHEMA, f"{path}: {exc}") from exc
+            raise _abort(Reason.SCHEMA, f"{path}: {exc}", path) from exc
 
 
 def _record(cls, raw, **mapped):
@@ -103,6 +106,20 @@ def _record(cls, raw, **mapped):
         return cls(**{**out, **mapped})
     except (KeyError, TypeError, ValueError) as exc:
         raise _abort(Reason.SCHEMA, f"{cls.__name__} record {raw}: {exc}") from exc
+
+
+@contextmanager
+def in_file(path):
+    """Whatever stops while `path` is being read is about that file."""
+    try:
+        yield
+    except PitAbort as exc:
+        raise PitAbort([replace(p, paths=p.paths or (path,)) for p in exc.problems]) from exc
+    except PitError as exc:
+        raise PitAbort([replace(exc.problem, paths=(path,))]) from exc
+    except Exception as exc:  # parsers raise many types
+        raise PitAbort([Problem(Reason.SCHEMA, f"{path}: {type(exc).__name__}: {exc}", paths=(path,),
+                                where=raised_at(exc))]) from exc
 
 
 class SymbolIndex:
@@ -236,16 +253,15 @@ def load(root, universe_path, window=Window()):
     except PitError as exc:
         raise PitAbort([exc.problem]) from exc
     except Exception as exc:  # parsers raise many types; any of them means an unusable file
-        raise _abort(Reason.SCHEMA, f"{type(exc).__name__}: {exc}") from exc
+        raise PitAbort([Problem(Reason.SCHEMA, f"{type(exc).__name__}: {exc}", where=raised_at(exc))]) from exc
 
 
 def _load(root, universe_path, window):
     archive = Archive(root)
-    try:
+    with in_file("symbolchange.csv"):
         changes = idn.SymbolChanges(idn.read_symbol_changes(archive.read("symbolchange.csv").decode("utf-8-sig")))
+    with in_file("terms/holidays.json"):
         holidays = {date.fromisoformat(k): v for k, v in json.loads(archive.read("terms/holidays.json")).items()}
-    except ValueError as exc:
-        raise _abort(Reason.SCHEMA, str(exc)) from exc
     universe_bytes = universe_path.read_bytes()
     frozen = _read_universe(universe_bytes)
 
@@ -258,9 +274,11 @@ def _load(root, universe_path, window):
 
     term_actions = archive.records("terms/actions.jsonl")
     cessation_records = archive.records("terms/cessations.jsonl")
-    links = [_record(idn.IsinLink, r) for r in archive.records("terms/isin_links.jsonl")]
-    notices = [_record(ml.Notice, r, added=frozenset(r.get("added", ())), removed=frozenset(r.get("removed", ())))
-               for r in archive.records("terms/notices.jsonl")]
+    with in_file("terms/isin_links.jsonl"):
+        links = [_record(idn.IsinLink, r) for r in archive.records("terms/isin_links.jsonl")]
+    with in_file("terms/notices.jsonl"):
+        notices = [_record(ml.Notice, r, added=frozenset(r.get("added", ())), removed=frozenset(r.get("removed", ())))
+                   for r in archive.records("terms/notices.jsonl")]
 
     wanted = set(frozen) | set(UNIVERSE_49) | set(idn.OMITTED_SYMBOLS)
     wanted |= {s for l in lists.values() for s in l.symbols}
@@ -279,12 +297,13 @@ def _load(root, universe_path, window):
         try:
             day = datetime.strptime(path.rsplit("/", 1)[1][2:11], "%d%b%Y").date()
         except ValueError as exc:
-            raise _abort(Reason.SCHEMA, f"bhavcopy file name {path}") from exc
+            raise _abort(Reason.SCHEMA, f"bhavcopy file name {path}", path) from exc
         if not window.start <= day <= window.end:
             continue
         if day in by_day or day in weekend_rows:  # A2 §2: a second file is a second row for every name
-            raise _abort(Reason.DUPLICATE_ROW, f"two bhavcopy files for {day}: {path}")
-        parsed = parse_bhavcopy(archive.read(path), day)
+            raise _abort(Reason.DUPLICATE_ROW, f"two bhavcopy files for {day}: {path}", path)
+        with in_file(path):
+            parsed = parse_bhavcopy(archive.read(path), day)
         kept = [r for r in parsed if r.symbol in wanted or r.isin in linked]
         (weekend_rows if day.weekday() >= 5 else by_day)[day] = kept
         if day.weekday() < 5:
@@ -325,11 +344,12 @@ def _load(root, universe_path, window):
 
     export = []
     for path in archive.names("actions/"):
-        data = archive.read(path)
-        retrieved = archive.entries[path].get("retrieved")
-        export += [{**r, "source": f"{path} sha256 {archive.hashes[path]} row {r['row']}",
-                    "retrieved": retrieved and date.fromisoformat(retrieved), "file": path}
-                   for r in ac.read_action_export(data.decode("utf-8-sig"))]
+        with in_file(path):
+            data = archive.read(path)
+            retrieved = archive.entries[path].get("retrieved")
+            export += [{**r, "source": f"{path} sha256 {archive.hashes[path]} row {r['row']}",
+                        "retrieved": retrieved and date.fromisoformat(retrieved), "file": path}
+                       for r in ac.read_action_export(data.decode("utf-8-sig"))]
     history = ac.RowHistory(export, changes, lookup.key)  # every row, including those after the price window
     spans = [(date.fromisoformat(archive.entries[p]["from"]), date.fromisoformat(archive.entries[p]["to"]))
              for p in archive.names("actions/")]
@@ -342,36 +362,39 @@ def _load(root, universe_path, window):
         return security
 
     typed, actions = {}, {}  # typed: (security, date) -> typed records
-    for raw in term_actions:
-        record = _record(ac.Action, raw, kind=ac.Kind(raw["kind"]))
-        security = resolve(record.symbol, record.ex_date or window.start, "typed action")
-        if security is not None:
-            actions.setdefault(security, []).append(record)
-            # an unevidenced revision must not remove the old record unseen (A3 §11)
-            evidenced = record.revises and ac._dated(record) and record.announced < record.revises
-            for d in {record.ex_date, record.revises if evidenced else None} - {None}:
-                typed.setdefault((security, d), []).append(record)
+    with in_file("terms/actions.jsonl"):
+        for raw in term_actions:
+            record = _record(ac.Action, raw, kind=ac.Kind(raw["kind"]))
+            security = resolve(record.symbol, record.ex_date or window.start, "typed action")
+            if security is not None:
+                actions.setdefault(security, []).append(record)
+                # an unevidenced revision must not remove the old record unseen (A3 §11)
+                evidenced = record.revises and ac._dated(record) and record.announced < record.revises
+                for d in {record.ex_date, record.revises if evidenced else None} - {None}:
+                    typed.setdefault((security, d), []).append(record)
 
     cessations = {}
-    for raw in cessation_records:
-        if raw.get("kind") not in (*simulator.CONSIDERATION, "suspension"):
-            problems.append(Problem(Reason.SCHEMA, f"unknown cessation kind: {raw}"))
-            continue
-        if raw.get("kind") == "reduction" and "ratio" not in raw:  # an absent ratio must not read as zero
-            problems.append(Problem(Reason.MISSING_TERMS, "capital reduction without new shares per old share",
-                                    raw.get("security")))
-            continue
-        on = raw.get("suspended") or raw.get("effective")
-        if not on or not raw.get("source"):
-            problems.append(Problem(Reason.MISSING_TERMS, "cessation record without a date or source",
-                                    raw.get("security")))
-            continue
-        on = date.fromisoformat(on)
-        security = resolve(raw["security"], min(on, window.end), "cessation record")
-        acquirer = resolve(raw["acquirer"], min(on, window.end), "acquirer") if raw.get("acquirer") else None
-        if security is not None:
-            cessations.setdefault(security, []).append(
-                _record(Cessation, raw, security=security, acquirer=acquirer))
+    with in_file("terms/cessations.jsonl"):
+        for raw in cessation_records:
+            if raw.get("kind") not in (*simulator.CONSIDERATION, "suspension"):
+                problems.append(Problem(Reason.SCHEMA, f"unknown cessation kind: {raw}",
+                                        paths=("terms/cessations.jsonl",)))
+                continue
+            if raw.get("kind") == "reduction" and "ratio" not in raw:  # an absent ratio must not read as zero
+                problems.append(Problem(Reason.MISSING_TERMS, "capital reduction without new shares per old share",
+                                        raw.get("security")))
+                continue
+            on = raw.get("suspended") or raw.get("effective")
+            if not on or not raw.get("source"):
+                problems.append(Problem(Reason.MISSING_TERMS, "cessation record without a date or source",
+                                        raw.get("security")))
+                continue
+            on = date.fromisoformat(on)
+            security = resolve(raw["security"], min(on, window.end), "cessation record")
+            acquirer = resolve(raw["acquirer"], min(on, window.end), "acquirer") if raw.get("acquirer") else None
+            if security is not None:
+                cessations.setdefault(security, []).append(
+                    _record(Cessation, raw, security=security, acquirer=acquirer))
 
     frozen_list = ml.MonthlyList(FROZEN_AS_OF, frozen)
     mapped, found, logged = ac.map_action_rows(export, lookup, [*lists.values(), frozen_list], changes)
@@ -450,20 +473,22 @@ def _load(root, universe_path, window):
         actions.setdefault(security, []).extend(a for a in records if not have[a.kind])
 
     confirmed = {}
-    for raw in confirmations:
-        day = date.fromisoformat(raw["ex_date"])
-        security = resolve(raw["symbol"], day, "confirmation")
-        if not raw.get("source"):
-            problems.append(Problem(Reason.MISSING_TERMS, "confirmation without a source", raw["symbol"], day))
-        elif security is not None:
-            confirmed.setdefault(security, set()).add((day, raw["flag"]))
+    with in_file("terms/confirmations.jsonl"):
+        for raw in confirmations:
+            day = date.fromisoformat(raw["ex_date"])
+            security = resolve(raw["symbol"], day, "confirmation")
+            if not raw.get("source"):
+                problems.append(Problem(Reason.MISSING_TERMS, "confirmation without a source", raw["symbol"], day))
+            elif security is not None:
+                confirmed.setdefault(security, set()).add((day, raw["flag"]))
 
     reviews = {}
-    for raw in archive.records("terms/reviews.jsonl"):
-        day = date.fromisoformat(raw["date"])
-        security = resolve(raw["symbol"], day, "review")
-        if raw["result"] != "no_missing_action" or _sourced_review(raw):
-            reviews[(security, day)] = raw["result"]
+    with in_file("terms/reviews.jsonl"):
+        for raw in archive.records("terms/reviews.jsonl"):
+            day = date.fromisoformat(raw["date"])
+            security = resolve(raw["symbol"], day, "review")
+            if raw["result"] != "no_missing_action" or _sourced_review(raw):
+                reviews[(security, day)] = raw["result"]
 
     rank_dates = {ym: max(d for d in sessions if (d.year, d.month) == ym) for ym in window.months()}
     for ym, rank in rank_dates.items():

@@ -403,22 +403,36 @@ class Data:
 
     def unordered(self, record, s):
         """
-        Amendment 9 §7: the Problem if the claim's effective or share date and a corporate action take effect on one
-        session, at least one of the two being dated on a closed day.
+        Amendment 9 §7: the Problem if a claim and a corporate action take effect on one session and are not ordered:
+        a date is on a closed day, or the action changes a share count the ratio may or may not already include.
         """
-        own, pairs = record.acquirer == s, []
+        own, pairs = record.acquirer == s, []  # (the record's date, whose action, closed-day rule, ordinary rule)
         if record.kind == "swap":
-            pairs = [(record.share_date, record.acquirer)] + ([] if own else [(record.effective, record.acquirer)])
-        if record.kind != "cancelled" and not own and record.effective > self.m.terminal:
-            pairs.append((record.effective, s))  # the mark adjusts the old shares up to the effective date
-        for day, who in pairs:
-            dates = [a.ex_date for a in self.m.actions.get(who, []) if a.ex_date and a.kind is not ac.Kind.NO_EFFECT]
-            for d in dates + undecided(self.m, who):
-                if (self.session(d) == self.session(day) and not (d in self.index and day in self.index)
-                        and not (own and d == record.effective)):
-                    return Problem(Reason.SAME_DAY_ORDER, f"claim from {s}: the action dated {d} and the record's date "
-                                   f"{day} take effect on one session", who, day)
+            pairs.append((record.share_date, record.acquirer, True, False))
+            if not own:
+                pairs.append((record.effective, record.acquirer, True, True))
+        if record.kind != "cancelled" and not own:  # the mark adjusts the old shares up to a later effective date
+            pairs.append((record.effective, s, record.effective > self.m.terminal, True))
+        for day, who, closed, ordinary in pairs:
+            for d, counts, scheme in self._dated(who):
+                if self.session(d) != self.session(day) or (own and d == record.effective):
+                    continue
+                if (closed and not (d in self.index and day in self.index)) or (
+                        ordinary and counts and not (scheme and who == s)):  # its own row is the record's (A5 §1)
+                    return Problem(Reason.SAME_DAY_ORDER, f"claim from {s}: the action dated {d} and the record's "
+                                   f"date {day} take effect on one session", who, day)
         return None
+
+    def _dated(self, s):
+        """(date, changes a share count, is a scheme row) of everything that can act on s's shares."""
+        for a in self.m.actions.get(s, []):
+            if a.ex_date and a.kind is not ac.Kind.NO_EFFECT:
+                yield a.ex_date, a.kind is not ac.Kind.DIVIDEND, False
+        for c in self.m.cessations.get(s, []):
+            if c.kind == "reduction" and c.effective:
+                yield c.effective, True, False
+        for d in self.m.scheme_dates.get(s, ()):
+            yield d, True, True
 
     def claim_after(self, record, s):
         """The date after which acquirer factors act on the claim: a company's own reduction is not one of them."""

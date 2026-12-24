@@ -57,8 +57,10 @@ TABLE = {
                                     "documents.", SOURCE + "whether it applies on that date."),
 }
 
-CRASHED = ("-", "-", "-", "Phase 1 stopped on a program error.", "None: the program must be looked at.")
+def crashed(where):
+    return ("-", "-", where, "Phase 1 stopped on a program error.", "None: the program must be looked at.")
 NEAR_DAYS = 60
+ONE_ARM = ("lists/", "terms/notices.jsonl")  # read for one arm's membership only: never named (A9 §1)
 
 
 def _records(market, s):
@@ -91,7 +93,11 @@ def rows(market, symbol, data, walk):
     found = set()
 
     def add(p, name, on, records):
-        found.add((name or "-", on.isoformat() if on else "-", _event(records, on) if on else "-", *TABLE[p.reason]))
+        event = _event(records, on) if on else "-"
+        shown = [x for x in p.paths if not x.startswith(ONE_ARM)]
+        # a bad file and a fault in the program look alike to the loader, so both are said
+        event = "; ".join([f"file: {', '.join(shown)}"] * bool(shown) + [p.where] * bool(p.where)) or event
+        found.add((name or "-", on.isoformat() if on else "-", event, *TABLE[p.reason]))
 
     for p in data:
         s = next((s for s in market.rows if p.on and symbol(s, p.on) == p.symbol), None)

@@ -619,6 +619,11 @@ class Portfolio:
             sec = self.run.security(name)
             own = record.kind == "reduction" and record.cash_per_share and record.ratio
             record = self.as_swap(name, record)
+            if not own and record.kind in ("cash", "swap"):     # A9 §7: the ratio's side of the event is not said
+                whose = {name, record.acquirer} if record.kind == "swap" else {name}
+                if any(a.ex_date == record.effective and a.kind not in (Kind.DIVIDEND, Kind.NO_EFFECT)
+                       for s in whose for a in self.run.market.actions.get(s, [])):
+                    raise ReferenceAbort(f"{name}: a share event on the effective date of its {record.kind}")
             if own and mark and not self.closes_from(name, record.effective):
                 continue                                    # A6 answer 8: frozen_terminal counts the cash
             after = self.valuation_close(name, record.effective)[0] if own else None

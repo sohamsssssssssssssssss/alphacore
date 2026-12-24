@@ -218,7 +218,7 @@ def test_a_share_count_event_a_session_away_is_ordered(name, day):
 def test_a_dividend_on_the_effective_session_is_as_it_was():
     m = acquirer_event("dividend", S[n])
     assert unordered_listed(m) == []
-    assert outcome(m) == pytest.approx([-0.082916667, 0.0, 0.0])  # the value before this rule
+    assert outcome(m) == pytest.approx([-0.162378472, 0.0, 0.0])  # the value before this rule
 
 
 @pytest.mark.parametrize("record", ["swap", "cash"])

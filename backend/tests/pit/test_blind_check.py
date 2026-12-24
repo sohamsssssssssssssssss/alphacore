@@ -363,7 +363,8 @@ def broken(tmp_path, repo, path, payload):
     ("terms/cessations.jsonl", b'{"kind": "cash", "nope": 1, "security": "N00", "effective": "x", "source": "c"}\n'),
 ])
 def test_cases_names_a_file_both_arms_read(tmp_path, repo, path, payload):
-    assert f"| file: {path} |" in broken(tmp_path, repo, path, payload)
+    assert re.search(rf"\| file: {re.escape(path)}(; \w+ at backend/experiments/pit/\w+\.py:\d+)? \|",
+                     broken(tmp_path, repo, path, payload))
 
 
 @pytest.mark.parametrize("path", ["lists/indices_dataJun2013.zip", "terms/notices.jsonl"])

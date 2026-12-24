@@ -26,7 +26,7 @@ from pathlib import Path
 from . import actions as ac
 from . import cases
 from . import loader, reader, report, simulator
-from .aborts import PitAbort, Problem, Reason, Scope, render_abort_md
+from .aborts import PitAbort, Problem, Reason, Scope, raised_at, render_abort_md
 from .identity import untagged
 from .inputs import Config, Market
 from .loader import Window
@@ -280,7 +280,7 @@ def check(archive, universe, record_path, repo=REPO, window=Window(), config=Con
             found = cases.rows(Market([], {}, {}, {}, None), lambda s, day: s, exc.problems, [])
         else:
             record.update(problems=[], crash=traceback.format_exc())
-            found = [cases.CRASHED]
+            found = [cases.crashed(raised_at(exc))]
         text = json.dumps({**record, **bound}, indent=2, default=str)
     sealed = (text + "\n").encode()
     with record_path.open("xb") as f:

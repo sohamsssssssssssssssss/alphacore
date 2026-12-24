@@ -19,7 +19,7 @@ BASKET, BENCHMARK = Config(min_eligible=5, top_divisor=3), Config(min_eligible=5
 RUNS = [("basket", BASKET, False), ("benchmark", BENCHMARK, False),
         ("sensitivity basket", BASKET, True), ("sensitivity benchmark", BENCHMARK, True)]
 ABORTS = (PitAbort, reference.ReferenceAbort)  # ReferenceUnsure is never agreement: it fails the test
-REFERENCE_REASON = {"99.5%": Reason.LOCKED_ABOVE_TARGET, "invested fraction": Reason.INVESTED_GATE,
+REFERENCE_REASON = {"a share event on the effective date": Reason.SAME_DAY_ORDER, "99.5%": Reason.LOCKED_ABOVE_TARGET, "invested fraction": Reason.INVESTED_GATE,
                     "without documented": Reason.CARRY_UNDOCUMENTED, "without a source": Reason.CARRY_UNDOCUMENTED,
                     "eligible at": Reason.TOO_FEW_ELIGIBLE}
 

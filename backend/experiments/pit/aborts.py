@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 from bisect import bisect_left
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from enum import Enum
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
 
 
 class Reason(str, Enum):
@@ -60,6 +63,20 @@ class Problem:
     detail: str
     symbol: str | None = None
     on: date | None = None
+    # what CASES may add (Amendment 9 §1): archive paths, and where a program error was raised
+    paths: tuple = field(default=(), compare=False)
+    where: str | None = field(default=None, compare=False)
+
+
+def raised_at(exc):
+    """'Type at repo/file.py:line' of the deepest repository frame. No message and no value."""
+    frame, found = exc.__traceback__, "?"
+    while frame:
+        path = Path(frame.tb_frame.f_code.co_filename).resolve()
+        if path.is_relative_to(REPO) and "site-packages" not in path.parts:
+            found = f"{path.relative_to(REPO).as_posix()}:{frame.tb_lineno}"
+        frame = frame.tb_next
+    return f"{type(exc).__name__} at {found}"
 
 
 class PitError(Exception):

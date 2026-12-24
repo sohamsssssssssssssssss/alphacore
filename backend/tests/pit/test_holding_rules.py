@@ -251,7 +251,11 @@ def test_later_inputs_change_no_earlier_trade(change):
     for seed in range(90):
         m, _ = random_market.make(seed)
         config = Config(min_eligible=5, top_divisor=3)
-        full = run(m, config)
+        try:
+            full = run(m, config)
+        except PitAbort as exc:  # A9 §7: a share event on a swap's effective date has no stated order
+            assert {p.reason for p in exc.problems} == {Reason.SAME_DAY_ORDER}, seed
+            continue
         k = 1 + seed % 3
         day = m.sessions[m.sessions.index(sorted(m.members)[k]) + 1]
         other = cut(m, k) if change == "delete" else scramble(m, k, seed)
