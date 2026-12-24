@@ -1,4 +1,5 @@
 """Two-phase runner on a synthetic archive: phase 1 prints no performance, phase 2 refuses unless clean."""
+import hashlib
 import json
 import subprocess
 import sys
@@ -43,7 +44,19 @@ def checked(archive, repo, tmp_path):
     root, universe = archive
     record = tmp_path / "check.json"
     got = runner.check(root, universe, record, repo=repo, window=WINDOW)
+    declare(repo, record)
     return root, universe, record, repo, got
+
+
+def declare(repo, record):
+    """Merge a run declaration for this sealed record, with the attempts log, as Amendment 9 §4 does."""
+    folder = repo / "research" / "momentum" / "pit"
+    folder.mkdir(parents=True, exist_ok=True)
+    sha = hashlib.sha256(record.read_bytes()).hexdigest() if record.exists() else "0" * 64
+    (folder / "RUN_DECLARATION.md").write_text(f"- sealed_sha256: {sha}\n")
+    git(repo, "add", "research")
+    git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "declare", "--allow-empty")
+    git(repo, "push", "-q", "origin", "HEAD:main")
 
 
 def run(checked, out, **kw):
@@ -111,6 +124,8 @@ def test_run_writes_result_for_both_arms(checked, tmp_path):
 def test_phase_two_refusals(checked, tmp_path, why, break_it):
     root, _, record, repo, _ = checked
     break_it(root, record, repo)
+    if why in ("input hashes differ", "code commit differs"):
+        declare(repo, record)  # so that the later check is the one that refuses
     with pytest.raises(runner.Refused, match=why):
         run(checked, tmp_path / "out")
     assert not (tmp_path / "out").exists()
@@ -161,7 +176,7 @@ def test_export_row_without_terms_is_never_silently_dropped(tmp_path, repo):
     assert got["status"] == "fail" and [p["reason"] for p in got["problems"]] == ["MISSING_TERMS"]
     terms = {"actions": [{"symbol": "N00", "kind": "dividend", "amount": 0.1, "component": "interim", "ex_date": "2013-06-03", "source": "c"}]}
     root = write_archive(tmp_path / "b", export_rows=[("N00", "Interim Dividend", date(2013, 6, 3))], terms=terms)
-    got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
+    got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "d.json", repo=repo, window=WINDOW)
     assert got["status"] == "pass"
 
 
@@ -257,6 +272,7 @@ def event(kind, effective, **kw):
 
 
 def phase_one(tmp_path, repo, **kw):
+    tmp_path.mkdir(exist_ok=True)
     root = write_archive(tmp_path / "a", **kw)
     return runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
 
