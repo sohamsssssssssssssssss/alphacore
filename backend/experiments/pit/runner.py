@@ -60,9 +60,16 @@ def _create(path, text):
         f.write(text)
 
 
-def _reserved(out):
-    return Refused(f"{out / RESERVATION} exists: a phase 2 run was started here. If no result file exists, log the "
-                   "interruption in ATTEMPTS.md and merge it; only then may the owner remove the file (A9 §6)")
+def _shared(repo, sealed):
+    """The reservation of this sealed record, in the git directory that all worktrees of the clone share."""
+    common = repo / _git(repo, "rev-parse", "--git-common-dir")  # may be relative to repo
+    return common.resolve() / f"registry17-{hashlib.sha256(sealed).hexdigest()}.reserved"
+
+
+def _reserved(out, shared):
+    return Refused(f"{shared} or {out / RESERVATION} exists: a phase 2 run was already started; the first file names "
+                   "its output directory. The owner removes both files only after an interruption with no result file "
+                   "is logged and merged in ATTEMPTS.md (A9 §6)")
 
 
 class Prepared:
@@ -304,13 +311,15 @@ def _log_attempt(path, commit, input_hash, sha, count):
 def _preconditions(record_path, out, repo):
     if any((out / name).exists() for name in RESULTS):
         raise Refused(f"{out} already has a result or an abort; a further step needs a new amendment")
-    if (out / RESERVATION).exists():  # before the git checks: inside the repository it also dirties the tree
-        raise _reserved(out)
     try:
         sealed = record_path.read_bytes()
         record = json.loads(sealed)
     except (OSError, ValueError):
-        record = {}
+        sealed, record = b"", {}
+    shared = _shared(repo, sealed)
+    # before the git checks: inside the repository, RESERVED also dirties the tree
+    if (out / RESERVATION).exists() or shared.exists():
+        raise _reserved(out, shared)
     if record.get("status") != "pass":
         raise Refused("no passing check record")
     _git(repo, "fetch", "-q", "origin")
@@ -335,12 +344,12 @@ def _preconditions(record_path, out, repo):
     changed = _git(repo, "diff", "--name-only", "--no-renames", record["code_commit"], head).splitlines()
     if [p for p in changed if p not in MAY_DIFFER and not p.startswith(FORWARD)]:
         raise Refused("code, rules or inputs changed since the check")
-    return record, head
+    return record, head, shared
 
 
 def run(archive, universe, record_path, out=OUT, repo=REPO, window=Window(), config=Config(),
         yahoo=report.YAHOO, expected_yahoo_rows=107):
-    record, head = _preconditions(record_path, out, repo)
+    record, head, shared = _preconditions(record_path, out, repo)
     if any(record.get(k) != v for k, v in _bound(config, window).items()):
         raise Refused("config or window differs from the one that was checked")
     try:  # before the run: no detail of a problem is printed
@@ -362,9 +371,10 @@ def run(archive, universe, record_path, out=OUT, repo=REPO, window=Window(), con
         raise Refused(f"the rebuilt record differs from the supplied one, in: {', '.join(differs)}")
     out.mkdir(parents=True, exist_ok=True)
     try:
-        _create(out / RESERVATION, f"phase 2 started at commit {head}\n")
+        for path in (shared, out / RESERVATION):  # shared first: a refused run leaves nothing in out
+            _create(path, f"phase 2 started at commit {head}, output {out.resolve()}\n")
     except FileExistsError:
-        raise _reserved(out) from None
+        raise _reserved(out, shared) from None
 
     def abort(problems):
         _create(out / "ABORT.md", render_abort_md(problems, listed))
