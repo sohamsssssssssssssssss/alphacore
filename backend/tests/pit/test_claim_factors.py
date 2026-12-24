@@ -12,7 +12,7 @@ from experiments.pit.inputs import Cessation
 from tests.pit.market_helpers import S
 from tests.pit.test_amendment_4 import cash_reduction
 from tests.pit.test_final_findings import loaded, scheme_market
-from tests.pit.test_holding_rules import E1, E2, FREE, T, absent, build, cut, note, run, step
+from tests.pit.test_holding_rules import E1, E2, FREE, T, absent, build, cut, flat_equity, note, run, step
 
 AFTER_MARK = len(S) - 1
 ABORT = Reason.EFFECTIVE_ON_EXECUTION
@@ -295,3 +295,18 @@ def test_only_the_scheme_part_of_a_row_waits_for_a_trade(tmp_path):
 def test_the_same_terms_from_a_scheme_row_and_a_typed_record_are_one_record():
     typed = Action("AAA", Kind.SPLIT, S[E1], "c", old_shares=10, new_shares=2)
     assert ac._terms(typed) == ac._terms(replace(typed, if_trading=True))
+
+
+def scheme_row(symbol, day):
+    return Action(symbol, Kind.DEMERGER, S[day], "row", if_trading=True)
+
+
+def test_shares_delivered_by_the_mark_take_a_factor_dated_on_it():
+    m = swap_into(E2 - 3, share=T - 2, scheme=T, price=lambda i: 100 if i < T else 50)
+    m.actions["ACQ"] = [scheme_row("ACQ", T)]
+    flat_equity(run(m))
+
+
+def test_a_name_dark_at_the_mark_takes_a_factor_dated_on_its_first_later_close():
+    price = lambda i: 100 if i < T else None if i < T + 3 else 50
+    flat_equity(run(build(price, actions=[scheme_row("AAA", T + 3)], scheme_dates={"AAA": {S[T + 3]}})))
