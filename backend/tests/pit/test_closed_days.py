@@ -172,6 +172,28 @@ def test_session_dates_and_an_acquirer_action_a_day_apart_are_unaffected():
         assert simulator.walk(simulator.Data(m), FREE).problems == []
 
 
+def unordered(m):
+    record = next(c for c in m.cessations["AAA"] if c.kind != "suspension")
+    if record.kind == "reduction":
+        record = replace(record, kind="swap", acquirer="AAA")
+    return simulator.Data(m).unordered(record, "AAA")
+
+
+def test_a_scheme_row_of_the_acquirer_counts_as_an_action():
+    m = closed(swapped(S[n], S[E1 - 3]), n)
+    m.scheme_dates["ACQ"] = {S[n]}
+    assert unordered(m).symbol == "ACQ"
+
+
+@pytest.mark.parametrize("make", [
+    lambda: closed(swapped(S[n], S[E1 - 3], Action("ACQ", Kind.NO_EFFECT, S[n], "c")), n),
+    lambda: closed(swapped(S[n], S[E1 - 3], split(S[n], "AAA"), who="AAA"), n),  # before the mark, its own action
+    lambda: closed(build(absent(n + 1), cessations=[note(n + 1), reduction_on(S[n], share_date=S[n])]), n),
+], ids=["no-effect-row", "own-action-before-the-mark", "a-reduction-is-not-another-action-to-itself"])
+def test_what_needs_no_order_is_not_stopped(make):
+    assert unordered(make()) is None
+
+
 # ---------- places that already agree ----------
 
 OUT = E0 + 7  # a closed day in the middle of a name-month
