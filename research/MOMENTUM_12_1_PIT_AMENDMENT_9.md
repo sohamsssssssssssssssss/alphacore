@@ -79,7 +79,8 @@ An event that changes a share count (the list in §7; a dividend does not count)
 - The date of the document is the record's `terms_dated`. If it is missing, every such event before the effective date in the data window counts. The record's `announced` field is not used for this: it does not say which document states the terms.
 - An event that takes effect on the document's own date counts.
 - The confirmation is the record's `basis_confirmed`, which names its source. An empty value is no confirmation.
-- A capital reduction, with new shares or cash, is such a record. A company's scheme row counts when it takes effect before the effective date.
+- A capital reduction, with new shares or cash, is such a record.
+- An acquirer's scheme row always counts. A scheme row of the company whose shares are replaced is the record's own row, and does not count, when it is within 60 days of the record and the company did not keep trading after it (Amendment 5 §1); otherwise it counts.
 - A cancellation states no terms and needs no confirmation.
 
 Signal, top fifth, weights, costs, statistics, pass bar and predictions are unchanged. Where this file conflicts with the protocol or Amendments 1 to 8, this file applies.
