@@ -25,7 +25,7 @@ from .random_market import EXEC, S
 from .test_amendment_4 import cash_reduction
 from .test_amendment_5 import DAY, DIK, cash_record, loaded, stopping
 from .test_holding_rules import E1, E2, FREE, absent, build, note
-from .test_runner import repo, yahoo  # noqa: F401
+from .test_runner import declare, repo, yahoo  # noqa: F401
 
 BASKET = Config(min_eligible=5, top_divisor=3)
 
@@ -467,10 +467,11 @@ def test_a_changed_file_that_nothing_parses_stops_both_phases(tmp_path, repo, pa
     listed_file(root, path, b"as downloaded")
     universe, record = universe_file(tmp_path, NAMES), tmp_path / "check.json"
     assert runner.check(root, universe, record, repo=repo, window=WINDOW)["status"] == "pass"
+    declare(repo, record)
     (root / path).write_bytes(b"changed since")
-    with pytest.raises(runner.Refused, match="checksum"):
+    with pytest.raises(runner.Refused, match="inputs no longer load"):  # the reason goes to phase 1's CASES
         runner.run(root, universe, record, tmp_path / "out", repo=repo, window=WINDOW)
-    got = runner.check(root, universe, record, repo=repo, window=WINDOW)
+    got = runner.check(root, universe, tmp_path / "again.json", repo=repo, window=WINDOW)
     assert got["status"] == "fail" and [p["reason"] for p in got["problems"]] == ["CHECKSUM"]
     assert not (tmp_path / "out").exists()
 
@@ -481,6 +482,7 @@ def checked_archive(tmp_path, repo, **kw):
     root, universe = write_archive(tmp_path / "a", **kw), universe_file(tmp_path, NAMES[:55] + ["NEWCO"])
     record = tmp_path / "check.json"
     assert runner.check(root, universe, record, repo=repo, window=WINDOW)["status"] == "pass"
+    declare(repo, record)
     return root, universe, record
 
 
@@ -507,6 +509,7 @@ def test_phase_two_needs_the_config_and_window_that_were_checked(tmp_path, repo,
 def test_phase_two_refuses_a_record_it_cannot_rebuild(tmp_path, repo, key, value):
     root, universe, record = checked_archive(tmp_path, repo)
     record.write_text(json.dumps({**json.loads(record.read_text()), key: value}))
+    declare(repo, record)  # even a declared record must be one phase 2 can rebuild
     with pytest.raises(runner.Refused, match=f"rebuilt record differs.*{key}"):
         run_two(repo, tmp_path, root, universe, record)
     assert not (tmp_path / "out").exists()
@@ -566,7 +569,7 @@ def test_a_crash_leaves_the_reservation_and_the_next_run_says_so(tmp_path, repo,
     out = repo / "out"  # inside the repository, as the real one is: not reported as "tree is not clean"
     with pytest.raises(Crash):
         run_two(repo, tmp_path, *checked, out=out)
-    with pytest.raises(runner.Refused, match="RESERVED exists.*crash"):
+    with pytest.raises(runner.Refused, match="RESERVED exists.*interruption"):
         run_two(repo, tmp_path, *checked, out=out)
 
 

@@ -1,21 +1,30 @@
 """
 Two-phase runner for registry #17.
 
-  python -m experiments.pit.runner check ARCHIVE --record PATH    loads, runs every input abort, completes the
-                                                                  case ledger; prints no price performance
-  python -m experiments.pit.runner run ARCHIVE --record PATH      only after a passing check of the same inputs
-                                                                  and code, at origin/main with a clean tree
+  python -m experiments.pit.runner check ARCHIVE --record PATH    loads and runs every input abort; writes the
+                                                                  sealed record at PATH, which nobody reads before
+                                                                  the run, and the blind CASES file beside it
+  python -m experiments.pit.runner run ARCHIVE --record PATH      only with a merged run declaration of the sealed
+                                                                  record's sha256, at origin/main with a clean tree
+
+Amendment 9 holds the run rules.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import logging
+import re
 import subprocess
+import traceback
+import warnings
 from dataclasses import asdict
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from . import actions as ac
+from . import cases
 from . import loader, reader, report, simulator
 from .aborts import PitAbort, Problem, Reason, Scope, render_abort_md
 from .identity import untagged
@@ -29,6 +38,12 @@ OUT = REPO / "research" / "momentum" / "pit"
 ARMS = ("point_in_time", "frozen_list")
 ARM_GATES = (Reason.TOO_FEW_ELIGIBLE, Reason.NEVER_STARTS, Reason.INVESTED_GATE)
 RESERVATION = "RESERVED"  # written before any performance is computed, and never removed by the code
+RESULTS = ("result.json", "RESULT.md", "ABORT.md")
+ATTEMPTS = "research/momentum/pit/ATTEMPTS.md"
+DECLARATION = "research/momentum/pit/RUN_DECLARATION.md"
+# what may differ between the checked commit and the one phase 2 runs at (A9 §4)
+MAY_DIFFER = (DECLARATION, ATTEMPTS, "research/momentum/pit/DECISIONS.md")
+FORWARD = "research/momentum/forward/"
 PRICE_DETAIL = (Reason.PREVCLOSE_MISMATCH, Reason.UNMATCHED_FACTOR, Reason.DIRECTION, Reason.DIVIDEND_GE_PRICE)
 
 
@@ -46,8 +61,8 @@ def _create(path, text):
 
 
 def _reserved(out):
-    return Refused(f"{out / RESERVATION} exists: a phase 2 run was started here. If it left no result it may have "
-                   "crashed after computing performance; do not remove the file without the owner's decision")
+    return Refused(f"{out / RESERVATION} exists: a phase 2 run was started here. If no result file exists, log the "
+                   "interruption in ATTEMPTS.md and merge it; only then may the owner remove the file (A9 §6)")
 
 
 class Prepared:
@@ -58,6 +73,7 @@ class Prepared:
         self.problems = list(loaded.problems)
         self.demergers, self.events, self.data, self.walks, self.arm_aborts, self.flagged = [], {}, {}, {}, {}, []
         self.walk_problems = []  # about held names by construction, so never filtered by scope
+        self.walk_raw = []  # the same, still under security ids, for the CASES file
         self.priors, self.idle, self.bases, self.twice, self.matches = [], [], [], [], []
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
                       loaded.weekend, loaded.reviews, loaded.confirmed)
@@ -81,6 +97,7 @@ class Prepared:
             except PitAbort as exc:
                 self.arm_aborts[arm] = exc.problems
                 continue
+            self.walk_raw += self.walks[arm].problems
             self.walk_problems += [self._named(p) for p in self.walks[arm].problems]
             for security, spans in self.walks[arm].held.items():
                 held.setdefault(security, []).extend(spans)
@@ -140,6 +157,13 @@ class Prepared:
         except PitAbort as exc:
             stop, listed = exc.problems, exc.listed
         return list(dict.fromkeys(stop + self.walk_problems)), listed
+
+    def cases(self):
+        """The blind rows of every problem that aborts, either arm's own gate included."""
+        walked = set(self.walk_problems)
+        data = [p for p in self.gate()[0] if p not in walked]
+        data += [p for problems in self.arm_aborts.values() for p in problems]
+        return cases.rows(self.loaded, self.loaded.symbol, data, self.walk_raw)
 
 
 def _row(p):
@@ -230,23 +254,61 @@ def _bound(config, window):
     return _json({"config": asdict(config), "window": asdict(window)})
 
 
+def cases_path(record_path):
+    return record_path.with_name(record_path.stem + ".CASES.md")
+
+
 def check(archive, universe, record_path, repo=REPO, window=Window(), config=Config()):
+    """
+    Writes the sealed record and the CASES file, neither over an existing one, and logs the attempt however it
+    ends. The returned record also carries the sealed file's sha256 and the number of cases.
+    """
+    listed = cases_path(record_path)
+    for path in (record_path, listed):
+        if path.exists():
+            raise Refused(f"{path} exists: every attempt is kept, so give a new --record path")
+    commit = _git(repo, "rev-parse", "HEAD")
+    bound = {**_bound(config, window), "code_commit": commit}
     try:
-        record = build_record(Prepared(loader.load(archive, universe, window), config), config)
-    except PitAbort as exc:
-        record = {"status": "fail", "input_hash": None, "problems": [_row(p) for p in exc.problems]}
-    record.update(_bound(config, window), code_commit=_git(repo, "rev-parse", "HEAD"))
-    record_path.write_text(json.dumps(record, indent=2, default=str) + "\n")
-    return json.loads(record_path.read_text())
+        prepared = Prepared(loader.load(archive, universe, window), config)
+        record, found = build_record(prepared, config), prepared.cases()
+        text = json.dumps({**record, **bound}, indent=2, default=str)
+    except BaseException as exc:  # nothing about a case may reach the console, a traceback included
+        record = {"status": "fail", "input_hash": None}
+        if isinstance(exc, PitAbort):
+            record["problems"] = [_row(p) for p in exc.problems]
+            found = cases.rows(Market([], {}, {}, {}, None), lambda s, day: s, exc.problems, [])
+        else:
+            record.update(problems=[], crash=traceback.format_exc())
+            found = [cases.CRASHED]
+        text = json.dumps({**record, **bound}, indent=2, default=str)
+    sealed = (text + "\n").encode()
+    with record_path.open("xb") as f:
+        f.write(sealed)
+    _create(listed, cases.render(found))
+    sha = hashlib.sha256(sealed).hexdigest()
+    got = json.loads(sealed)
+    _log_attempt(repo / ATTEMPTS, commit, got["input_hash"], sha, len(found))
+    return {**got, "sealed_sha256": sha, "case_count": len(found)}
+
+
+def _log_attempt(path, commit, input_hash, sha, count):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    before = path.read_text() if path.exists() else ""
+    number = 1 + len(re.findall(r"^\| \d+ \|", before, re.M))
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with path.open("a") as f:
+        f.write(f"| {number} | {now} | {commit} | {input_hash or '-'} | {sha} | {count} |\n")
 
 
 def _preconditions(record_path, out, repo):
-    if (out / "result.json").exists() or (out / "ABORT.md").exists():
+    if any((out / name).exists() for name in RESULTS):
         raise Refused(f"{out} already has a result or an abort; a further step needs a new amendment")
     if (out / RESERVATION).exists():  # before the git checks: inside the repository it also dirties the tree
         raise _reserved(out)
     try:
-        record = json.loads(record_path.read_text())
+        sealed = record_path.read_bytes()
+        record = json.loads(sealed)
     except (OSError, ValueError):
         record = {}
     if record.get("status") != "pass":
@@ -257,8 +319,22 @@ def _preconditions(record_path, out, repo):
         raise Refused("HEAD is not origin/main")
     if _git(repo, "status", "--porcelain"):
         raise Refused("tree is not clean")
-    if record["code_commit"] != head:
-        raise Refused("code commit differs from the one that was checked")
+    try:
+        declaration = _git(repo, "show", f"HEAD:{DECLARATION}")
+    except subprocess.CalledProcessError:
+        raise Refused(f"no run declaration is merged at {DECLARATION}") from None
+    declared = re.findall(r"^- sealed_sha256: ([0-9a-f]{64})$", declaration, re.M)
+    if len(declared) != 1:
+        raise Refused("the run declaration does not have one filled-in sealed_sha256 line")
+    if declared[0] != hashlib.sha256(sealed).hexdigest():
+        raise Refused("the sealed record differs from the declared one")
+    try:
+        _git(repo, "merge-base", "--is-ancestor", record["code_commit"], head)
+    except subprocess.CalledProcessError:
+        raise Refused("code commit differs from the one that was checked") from None
+    changed = _git(repo, "diff", "--name-only", "--no-renames", record["code_commit"], head).splitlines()
+    if [p for p in changed if p not in MAY_DIFFER and not p.startswith(FORWARD)]:
+        raise Refused("code, rules or inputs changed since the check")
     return record, head
 
 
@@ -267,16 +343,19 @@ def run(archive, universe, record_path, out=OUT, repo=REPO, window=Window(), con
     record, head = _preconditions(record_path, out, repo)
     if any(record.get(k) != v for k, v in _bound(config, window).items()):
         raise Refused("config or window differs from the one that was checked")
-    try:
+    try:  # before the run: no detail of a problem is printed
         prepared = Prepared(loader.load(archive, universe, window), config)
-    except PitAbort as exc:
-        raise Refused(f"inputs no longer load: {exc}") from exc
-    if prepared.loaded.input_hash != record["input_hash"]:
-        raise Refused("input hashes differ from the ones that were checked")
-    stop, listed = prepared.gate()
-    if stop:
-        raise Refused("phase 1 does not pass on these inputs")
-    rebuilt = _json({**build_record(prepared, config), **_bound(config, window), "code_commit": head})
+        if prepared.loaded.input_hash != record["input_hash"]:
+            raise Refused("input hashes differ from the ones that were checked")
+        stop, listed = prepared.gate()
+        if stop:
+            raise Refused("phase 1 does not pass on these inputs")
+        rebuilt = _json({**build_record(prepared, config), **_bound(config, window),
+                         "code_commit": record["code_commit"]})
+    except Refused:
+        raise
+    except Exception:
+        raise Refused("inputs no longer load: phase 2 stopped before the run") from None
     text = lambda r, k: json.dumps(r.get(k), sort_keys=True)  # text, so that NaN equals NaN
     differs = sorted(k for k in {*rebuilt, *record} if text(rebuilt, k) != text(record, k))
     if differs:
@@ -320,11 +399,18 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     p.add_argument("phase", choices=["check", "run"])
     p.add_argument("archive", type=Path)
-    p.add_argument("--record", type=Path, required=True, help="phase 1 record; keep it outside the repository")
+    p.add_argument("--record", type=Path, required=True, help="sealed record; keep it outside the repository")
     args = p.parse_args(argv)
     if args.phase == "check":
-        got = check(args.archive, UNIVERSE, args.record)
-        print(f"check {got['status']}: {len(got['problems'])} aborting problems; record at {args.record}")
+        warnings.simplefilter("ignore")
+        logging.disable(logging.CRITICAL)  # a library's message could name what it was reading
+        try:
+            got = check(args.archive, UNIVERSE, args.record)
+        except Refused as exc:
+            print(f"refused: {exc}")
+            return 2
+        print("\n".join([f"check {got['status']}", f"cases: {got['case_count']}", f"CASES: {cases_path(args.record)}",
+                         f"sealed record: {args.record}", f"sealed sha256: {got['sealed_sha256']}"]))
         return 0 if got["status"] == "pass" else 1
     try:
         got = run(args.archive, UNIVERSE, args.record)

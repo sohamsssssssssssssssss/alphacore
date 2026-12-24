@@ -238,7 +238,7 @@ def test_bad_typed_records_abort(tmp_path, repo):
             ({"actions": [{"symbol": "GHOST", "kind": "dividend", "ex_date": "2013-06-03", "amount": 1,
                            "source": "c"}]}, "UNMATCHED_ACTION_ROW")]):
         root = write_archive(tmp_path / f"t{n}", terms=terms)
-        got = runner.check(root, universe, tmp_path / "c.json", repo=repo, window=WINDOW)
+        got = runner.check(root, universe, tmp_path / f"c{n}.json", repo=repo, window=WINDOW)
         assert got["status"] == "fail" and reason in {p["reason"] for p in got["problems"]}, (reason, got["problems"])
 
 
