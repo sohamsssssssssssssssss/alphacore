@@ -337,7 +337,7 @@ class Data:
             return None  # a reduction without cash is the capital-reduction action; counted there, once
         # same terms, different documents (A9 §10): a confirmation settles it; else the one that aborts
         record = (next((c for c in due if c.basis_confirmed.strip()), None)
-                  or next((c for c in due if self.off_basis(replace(c, acquirer=s) if c.kind == "reduction" else c, s)),
+                  or next((c for c in due if self.off_basis(c, s)),
                           due[0]))
         terms = {(c.kind, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date) for c in due}
         if len(terms) > 1:

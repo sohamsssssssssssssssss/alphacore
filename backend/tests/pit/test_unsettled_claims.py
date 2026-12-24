@@ -151,6 +151,12 @@ def test_two_records_with_the_same_terms_are_one(flip, split, changes):
 
 
 @BOTH
+def test_a_blank_confirmation_does_not_outrank_a_sourced_one(flip):
+    m = two_records(flip, True, dict(basis_confirmed="  "), dict(basis_confirmed="order p.1"))
+    assert not simulator.walk(simulator.Data(m), FREE).problems
+
+
+@BOTH
 def test_one_record_off_basis_and_no_confirmation_aborts(flip):
     m = two_records(flip, True, dict(terms_dated=S[E1 - 4]), dict(terms_dated=S[E1 - 9]))
     refused(m, Reason.MISSING_TERMS, "AAA")

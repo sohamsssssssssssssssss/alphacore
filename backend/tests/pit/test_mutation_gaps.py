@@ -272,3 +272,11 @@ def test_a_cash_amount_of_zero_is_an_amount(tmp_path, repo):
                    cash_per_share=0, acquirer="N06")
     got = phase_one(tmp_path, repo, series=stopped("N05", date(2013, 9, 16)), terms={"cessations": [NOTE, record]})
     assert not any("without its amount" in p["detail"] for p in got.get("problems", [])), got
+
+
+def test_only_a_reduction_on_the_ex_date_itself_is_excused_from_its_delayed_open():
+    d = delayed("AAA")
+    own = replace(CASH, kind="swap", acquirer="AAA", ratio=1.0, share_date=S[X + 4])
+    assert d.inside_delayed_open(replace(CASH, effective=S[D]), "AAA").reason is Reason.SAME_DAY_ORDER
+    assert d.inside_delayed_open(replace(own, effective=S[D + 1]), "AAA").reason is Reason.SAME_DAY_ORDER
+    assert d.inside_delayed_open(replace(own, effective=S[D]), "AAA") is None
