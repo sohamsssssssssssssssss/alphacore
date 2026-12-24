@@ -1,0 +1,144 @@
+"""Amendment 9 §9: documented terms are used only if their share basis is that of the effective date."""
+from datetime import date
+
+import pytest
+
+from experiments.pit import simulator
+from experiments.pit.aborts import PitAbort, Reason
+from experiments.pit.actions import Action, Kind
+from experiments.pit.inputs import Cessation
+from tests.pit.market_helpers import S
+from tests.pit.test_holding_rules import E1, FREE, T, absent, build, flat_equity, note, run, step
+from tests.pit.test_runner import NOTE, event, phase_one, repo, stopped  # noqa: F401  (repo is a fixture)
+
+X = E1 - 3  # the effective date: the name is dark from it and the claim is booked at E1
+CHANGE = X - 6
+AFTER_MARK = len(S) - 1
+
+
+def split(symbol, at):
+    return Action(symbol, Kind.SPLIT, S[at], "c", old_shares=1, new_shares=2)
+
+
+def swap(x=X, changed=CHANGE, *, ratio=2.0, events=None, dated=None, confirmed=""):
+    """AAA into ACQ (100 before `changed`, 50 from it); `ratio` 2 is on the basis after a 2-for-1 split."""
+    share = x + 8 if x < T - 10 else AFTER_MARK
+    record = Cessation("AAA", "swap", "order", effective=S[x], ratio=ratio, share_date=S[share], acquirer="ACQ",
+                       terms_dated=None if dated is None else S[dated], basis_confirmed=confirmed)
+    m = build(absent(x), cessations=[note(x), record], others={"ACQ": step(changed, 50)})
+    m.members.update({r: v - {"ACQ"} for r, v in m.members.items()})
+    m.actions["ACQ"] = [split("ACQ", changed)] if events is None else events
+    return m
+
+
+def cash(*, confirmed="", dated=None, events=None):
+    """AAA splits 2 for 1, then is paid 50 a share: right only if 50 is per new share."""
+    record = Cessation("AAA", "cash", "order", effective=S[X], cash_per_share=50, cash_date=S[X + 8],
+                       terms_dated=None if dated is None else S[dated], basis_confirmed=confirmed)
+    return build(absent(X, price=step(CHANGE, 50)), actions=[split("AAA", CHANGE)] if events is None else events,
+                 cessations=[note(X), record])
+
+
+def refused(m, reason=Reason.MISSING_TERMS):
+    """The walk lists it under the replaced company, and the book refuses on its own."""
+    d = simulator.Data(m)
+    assert {(p.reason, p.symbol) for p in simulator.walk(d, FREE).problems} == {(reason, "AAA")}
+    with pytest.raises(PitAbort) as e:
+        book = simulator._Book(d, FREE.budget)
+        for rank, day in simulator.schedule(d):
+            book.advance(day, consider=True)
+            book.trade(rank, day, sorted(d.eligible(rank)[1]), simulator.CostModel(
+                k_impact=0, brokerage_per_trade=0.0, stt_rate=0), FREE, False)
+        book.terminal_value(m.terminal, consider=True)
+    assert [(p.reason, p.symbol) for p in e.value.problems] == [(reason, "AAA")]
+
+
+@pytest.mark.parametrize("dated", [None, CHANGE - 4, CHANGE], ids=["no-date", "dated-before", "dated-that-day"])
+def test_an_acquirer_split_after_the_terms_needs_a_confirmation(dated):
+    refused(swap(dated=dated))
+
+
+@pytest.mark.parametrize("m", [
+    lambda: swap(confirmed="order p.3: ratio on the new shares"),
+    lambda: swap(dated=CHANGE + 1),  # the document is later than the split
+], ids=["confirmed", "dated-after"])
+def test_terms_on_the_effective_basis_are_used_as_written(m):
+    flat_equity(run(m()))
+
+
+@pytest.mark.parametrize("kind", [Kind.SPLIT, Kind.BONUS, Kind.REDUCTION, Kind.RIGHTS, Kind.DEMERGER])
+def test_every_share_event_counts(kind):
+    terms = dict(a=1, b=1, issue_price=50, old_shares=2, new_shares=1)
+    refused(swap(events=[Action("ACQ", kind, S[CHANGE], "c", **terms)]))
+
+
+def test_an_acquirers_scheme_row_counts():
+    m = swap(events=[])
+    m.scheme_dates["ACQ"] = {S[CHANGE]}
+    refused(m)
+
+
+def test_a_dividend_does_not_count():
+    run(swap(ratio=1.0, events=[Action("ACQ", Kind.DIVIDEND, S[CHANGE], "c", amount=1)]))
+
+
+def test_an_event_on_the_effective_session_stays_with_the_same_day_rule():
+    refused(swap(changed=X), Reason.SAME_DAY_ORDER)
+
+
+def test_an_event_after_the_effective_date_is_not_the_terms_business():
+    flat_equity(run(swap(changed=X + 3, ratio=1.0)))
+
+
+@pytest.mark.parametrize("x", [T - 5, T + 2], ids=["booked-at-the-mark", "effective-after-the-mark"])
+def test_a_swap_valued_at_the_mark_needs_it_too(x):
+    refused(swap(x=x, changed=T - 9))
+
+
+def test_a_split_of_the_replaced_company_needs_it_for_a_swap_and_for_cash():
+    refused(cash())
+    m = swap(events=[], ratio=1.0)
+    m.actions["AAA"] = [split("AAA", CHANGE)]
+    refused(m)
+
+
+def test_confirmed_cash_is_paid_per_share_held():
+    flat_equity(run(cash(confirmed="scheme order, per new share")))
+
+
+def test_an_acquirer_split_does_not_touch_cash_terms():
+    m = build(absent(X), cessations=[note(X), Cessation("AAA", "cash", "c", effective=S[X], cash_per_share=100,
+                                                        cash_date=S[X + 8], acquirer="ACQ")])
+    m.actions["ACQ"] = [split("ACQ", CHANGE)]
+    flat_equity(run(m))
+
+
+def test_the_replaced_companys_own_scheme_row_is_the_records():
+    m = build(absent(X - 2), cessations=[note(X - 2), Cessation("AAA", "cash", "c", effective=S[X],
+                                                                cash_per_share=100, cash_date=S[X + 8])])
+    m.scheme_dates["AAA"] = {S[X - 2]}
+    run(m)
+
+
+def test_a_cancellation_states_no_terms():
+    m = build(absent(X, price=step(CHANGE, 50)), actions=[split("AAA", CHANGE)],
+              cessations=[note(X), Cessation("AAA", "cancelled", "c", effective=S[X])])
+    run(m)
+
+
+# ---------- the ledger reader and phase 1 ----------
+
+def rows(tmp_path, repo, **record):
+    return phase_one(tmp_path, repo, series=stopped("N05", date(2013, 9, 16)),
+                     terms={"cessations": [NOTE, event("cash", "2013-10-10", cash_per_share=50,
+                                                       cash_date="2013-11-01", **record)]})
+
+
+@pytest.mark.parametrize("record", [dict(basis_confirmed=True), dict(terms_dated="soon")], ids=["bare-true", "no-date"])
+def test_a_confirmation_needs_a_source_and_the_date_is_a_date(tmp_path, repo, record):
+    got = rows(tmp_path, repo, **record)
+    assert got["status"] == "fail" and {p["reason"] for p in got["problems"]} == {"SCHEMA"}
+
+
+def test_the_ledger_reader_takes_both_fields(tmp_path, repo):
+    assert rows(tmp_path, repo, terms_dated="2013-09-20", basis_confirmed="order p.1")["status"] == "pass"
