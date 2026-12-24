@@ -1,6 +1,10 @@
 """Amendment 9: the blind CASES file and console, the attempts log, and the declaration phase 2 needs."""
 import hashlib
+import json
+import logging
 import re
+import subprocess
+import sys
 from dataclasses import replace
 from datetime import date
 from functools import partial
@@ -9,7 +13,7 @@ import pytest
 
 from experiments.pit import cases, loader, runner, simulator
 from experiments.pit.aborts import PitAbort, Problem, Reason
-from experiments.pit.inputs import Cessation
+from experiments.pit.inputs import Cessation, Config
 from tests.pit.archive_helpers import NAMES, WINDOW, closes, universe_file, write_archive
 from tests.pit.market_helpers import S
 from tests.pit.test_claim_factors import swap_into
@@ -75,6 +79,21 @@ def test_the_same_case_met_twice_is_one_row_and_rows_are_in_symbol_order():
            Problem(Reason.CARRY_UNDOCUMENTED, "c", "AAA", S[E1])]
     got = cases.rows(m, lambda s, day: s, [], met)
     assert [(r[0], r[1]) for r in got] == [("AAA", S[E0 + 5].isoformat()), ("BBB", "-")]
+
+
+def test_the_date_is_the_last_the_files_give_up_to_the_problem_and_the_event_those_within_60_days():
+    m = build(cessations=[note(E0 - 70), note(E0 + 5), cash(E0 + 9, E2), note(E0 + 40)])
+
+    def row(data, walk):
+        (got,) = cases.rows(m, lambda s, day: s, data, walk)
+        return got[1], got[2]
+
+    shown = "; ".join(f"{what} {S[i].isoformat()}" for i, what in
+                      ((E0 + 5, "suspension record"), (E0 + 9, "cash record"), (E0 + 40, "suspension record")))
+    on_record = Problem(Reason.MISSING_TERMS, "", "AAA", S[E0 + 9])
+    assert row([], [on_record]) == (S[E0 + 9].isoformat(), shown)
+    assert row([], [replace(on_record, on=S[E0 + 20])]) == (S[E0 + 9].isoformat(), shown)
+    assert row([on_record], []) == (S[E0 + 9].isoformat(), shown)
 
 
 # ---------- the runner ----------
@@ -236,3 +255,80 @@ def test_phase_two_refuses_without_printing_detail(checked, tmp_path, monkeypatc
     with pytest.raises(runner.Refused) as e:
         run(checked, tmp_path / "out")
     assert "SENTINEL" not in str(e.value)
+
+
+def test_the_scope_of_a_prepared_run_knows_the_sessions(tmp_path):
+    root, universe = gap(tmp_path)
+    loaded = loader.load(root, universe, WINDOW)
+    assert runner.Prepared(loaded, Config()).scope.sessions == loaded.sessions
+
+
+def test_a_walk_case_is_listed_once_under_the_date_of_its_record(tmp_path, repo):
+    series = closes()
+    series["N05"] = {d: p for d, p in series["N05"].items() if d < date(2013, 9, 16)}
+    terms = {"cessations": [
+        {"security": "N05", "kind": "suspension", "source": "c", "suspended": "2013-09-16"},
+        {"security": "N05", "kind": "cash", "source": "c", "effective": "2013-10-10", "cash_per_share": 50}]}
+    root = write_archive(tmp_path / "a", series=series, terms=terms)
+    got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
+    listed = [line for line in (tmp_path / "c.CASES.md").read_text().splitlines() if line.startswith("| N05")]
+    assert got["case_count"] == len(listed) == 1 and listed[0].startswith("| N05 | 2013-10-10 |"), listed
+
+
+def test_an_arm_that_never_starts_is_listed_even_when_the_check_passes(tmp_path, repo):
+    root = write_archive(tmp_path / "a")
+    got = runner.check(root, universe_file(tmp_path, NAMES[:3]), tmp_path / "c.json", repo=repo, window=WINDOW)
+    assert got["status"] == "pass" and got["case_count"] == 1
+    assert "No rank date meets the data minimum." in (tmp_path / "c.CASES.md").read_text()
+
+
+def test_an_existing_cases_file_stops_the_check_before_anything_is_written(tmp_path, repo):
+    root, universe = gap(tmp_path)
+    (tmp_path / "c.CASES.md").write_text("earlier")
+    with pytest.raises(runner.Refused, match="exists"):
+        runner.check(root, universe, tmp_path / "c.json", repo=repo, window=WINDOW)
+    assert not (tmp_path / "c.json").exists() and (tmp_path / "c.CASES.md").read_text() == "earlier"
+
+
+def test_a_librarys_log_message_does_not_reach_the_console(tmp_path, repo, monkeypatch, capsys):
+    real = runner.build_record
+
+    def noisy(*args):
+        log = logging.getLogger("some.library")
+        handler = logging.StreamHandler(sys.stderr)
+        log.addHandler(handler)
+        try:
+            log.error(SENTINEL)
+        finally:
+            log.removeHandler(handler)
+        return real(*args)
+
+    monkeypatch.setattr(runner, "build_record", noisy)
+    root, universe = gap(tmp_path)
+    console(monkeypatch, capsys, root, universe, repo, tmp_path / "c.json")  # asserts stderr is empty
+    assert logging.root.manager.disable == 0  # and logging is as it was
+
+
+def test_two_sealed_lines_are_not_a_declaration(checked, tmp_path):
+    repo = checked[3]
+    path = repo / "research" / "momentum" / "pit" / "RUN_DECLARATION.md"
+    path.write_text(path.read_text() * 2)
+    commit(repo, "research")
+    refused(checked, tmp_path, "one filled-in sealed_sha256")
+
+
+def test_a_checked_commit_that_is_not_an_ancestor_is_refused(checked, tmp_path):
+    record, repo = checked[2], checked[3]
+    orphan = subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", "commit-tree",
+                             "HEAD^{tree}", "-m", "other"], check=True, capture_output=True, text=True).stdout.strip()
+    record.write_text(json.dumps({**json.loads(record.read_text()), "code_commit": orphan}))
+    declare(repo, record)
+    refused(checked, tmp_path, "code commit differs")
+
+
+def test_a_file_moved_out_of_the_code_counts_as_changed(checked, tmp_path):
+    repo = checked[3]
+    (repo / "research" / "momentum" / "forward").mkdir(parents=True)
+    git(repo, "mv", "f", "research/momentum/forward/f")
+    commit(repo)
+    refused(checked, tmp_path, "changed since the check")

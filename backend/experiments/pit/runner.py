@@ -403,12 +403,15 @@ def main(argv=None):
     args = p.parse_args(argv)
     if args.phase == "check":
         warnings.simplefilter("ignore")
+        level = logging.root.manager.disable
         logging.disable(logging.CRITICAL)  # a library's message could name what it was reading
         try:
             got = check(args.archive, UNIVERSE, args.record)
         except Refused as exc:
             print(f"refused: {exc}")
             return 2
+        finally:
+            logging.disable(level)
         print("\n".join([f"check {got['status']}", f"cases: {got['case_count']}", f"CASES: {cases_path(args.record)}",
                          f"sealed record: {args.record}", f"sealed sha256: {got['sealed_sha256']}"]))
         return 0 if got["status"] == "pass" else 1

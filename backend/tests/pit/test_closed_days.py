@@ -52,12 +52,12 @@ def test_a_scheme_row_on_a_closed_day_is_not_applied_again_to_shares_bought_afte
 
 
 def reduction_on(day, **kw):
-    terms = dict(cash_date=S[E2 + 3], share_date=S[E2 + 4], **kw)
+    terms = {"cash_date": S[E2 + 3], "share_date": S[E2 + 4], **kw}
     return replace(cash_reduction(**terms), effective=day)
 
 
 def test_a_resumed_reduction_dated_before_an_execution_is_not_skipped():
-    at = lambda day: build(absent(E0 + 2, E0 + 11, step(E0 + 2, 180)), cessations=[note(E0 + 2), reduction_on(day)])
+    at = lambda day: build(absent(E0 + 2, E0 + 11, step(E0 + 2, 180)), cessations=[note(E0 + 2), reduction_on(day, share_date=S[E0 + 5])])
     assert ("CONFLICTING_EVIDENCE", "AAA") in both(at, E0)
 
 
@@ -101,8 +101,10 @@ def test_a_name_bought_on_the_effective_date_of_its_cash_reduction_is_not_conver
         return m
 
     assert ("EFFECTIVE_ON_EXECUTION", "AAA") in both(at, i)
-    m = closed(at(S[i]), i)  # the book refuses on its own
+    m = closed(at(S[i]), i)
     data = simulator.Data(m)
+    assert Reason.EFFECTIVE_ON_EXECUTION in {p.reason for p in simulator.walk(data, FREE).problems}  # phase 1 lists it
+    # the book refuses on its own
     with pytest.raises(PitAbort) as e:
         book = simulator._Book(data, FREE.budget)
         for rank, day in simulator.schedule(data):
@@ -151,6 +153,9 @@ def test_a_problem_dated_on_a_closed_day_is_in_scope_from_the_next_session():
     scope.add({"AAA"}, S[OUT + 1], S[OUT + 9])
     assert scope("AAA", S[OUT])
     assert not scope("AAA", S[OUT - 1])
+    scope = Scope([], m.sessions)
+    scope.add({"AAA"}, S[OUT - 5], S[OUT])  # a span that ends on the closed day still holds it
+    assert scope("AAA", S[OUT])
 
 
 def test_another_listed_event_of_the_acquirer_is_reported_even_if_confirmed_after_the_share_date():
@@ -167,3 +172,4 @@ def test_a_wholly_negative_interval_states_the_stronger_evidence():
     failed = report.verdict({"ci_lower": -0.5, "ci_upper": 0.2})
     worse = report.verdict({"ci_lower": -0.5, "ci_upper": -0.1})
     assert worse[0] == failed[0] and worse[1] == [*failed[1], report.WHOLLY_NEGATIVE]
+    assert report.verdict({"ci_lower": -0.5, "ci_upper": 0.0}) == failed
