@@ -1,5 +1,4 @@
 """Amendment 9 §9: documented terms are used only if their share basis is that of the effective date."""
-from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -136,9 +135,9 @@ def own(split_at, *, dated=None, confirmed=""):
     record = Cessation("AAA", "reduction", "order", effective=S[X], ratio=0.5, cash_per_share=40,
                        share_date=S[X + 9], cash_date=S[X + 15], terms_dated=None if dated is None else S[dated],
                        basis_confirmed=confirmed)
-    price = absent(X + 1, X + 8, lambda i: 100 if i < X else 120 if i < split_at else 30)
-    return build(price, actions=[Action("AAA", Kind.SPLIT, S[split_at], "c", old_shares=1, new_shares=4)],
-                 cessations=[note(X + 1), record])
+    price = absent(X + 1, X + 8, lambda i: 100 if i < X else 120 if split_at is None or i < split_at else 30)
+    split = [] if split_at is None else [Action("AAA", Kind.SPLIT, S[split_at], "c", old_shares=1, new_shares=4)]
+    return build(price, actions=split, cessations=[note(X + 1), record])
 
 
 BETWEEN, AFTER_CASH = X + 11, X + 17
@@ -177,10 +176,7 @@ def test_where_an_event_can_be_to_doubt_undated_terms(day, doubted):
 
 
 def test_an_undated_own_reduction_is_not_an_event_against_its_own_terms():
-    m = own(AFTER_CASH)
-    m.actions["AAA"] = []  # no share event but the record itself
-    m = replace(m, rows={**m.rows, "AAA": {d: replace(r, open=120, high=120, low=120, close=120) if d > S[X] else r
-                                           for d, r in m.rows["AAA"].items()}})
+    m = own(None)  # no share event but the record itself
     record = m.cessations["AAA"][1]
     assert simulator.Data(m).off_basis(record, "AAA") is None  # as the ledger states it
     flat_equity(run(m))                                        # and as the claim it is booked as
