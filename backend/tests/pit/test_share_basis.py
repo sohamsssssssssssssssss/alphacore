@@ -128,6 +128,45 @@ def test_a_cancellation_states_no_terms():
     run(m)
 
 
+# ---------- undated terms: any share event, at any date ----------
+
+def own(split_at, *, dated=None, confirmed=""):
+    """AAA: half a share plus 40 cash at X (last close 120, then dark); shares X+9, cash X+15, one 4-for-1 split."""
+    record = Cessation("AAA", "reduction", "order", effective=S[X], ratio=0.5, cash_per_share=40,
+                       share_date=S[X + 9], cash_date=S[X + 15], terms_dated=None if dated is None else S[dated],
+                       basis_confirmed=confirmed)
+    price = absent(X + 1, X + 8, lambda i: 100 if i < X else 120 if i < split_at else 30)
+    return build(price, actions=[Action("AAA", Kind.SPLIT, S[split_at], "c", old_shares=1, new_shares=4)],
+                 cessations=[note(X + 1), record])
+
+
+BETWEEN, AFTER_CASH = X + 11, X + 17
+
+
+@pytest.mark.parametrize("m", [
+    lambda: own(BETWEEN),                                      # after the shares, before the cash
+    lambda: own(AFTER_CASH),
+    lambda: swap(changed=T + 30, ratio=1.0),                   # an acquirer split long after, past the mark
+], ids=["before-the-cash", "after-the-cash", "acquirer-much-later"])
+def test_undated_terms_are_doubted_by_a_share_event_at_any_date(m):
+    refused(m())
+
+
+@pytest.mark.parametrize("m", [
+    lambda: own(BETWEEN, dated=X - 1),
+    lambda: own(BETWEEN, confirmed="order p.2: per old share"),
+    lambda: own(AFTER_CASH, dated=X - 1),
+    lambda: swap(changed=T + 30, ratio=1.0, dated=X - 1),
+    lambda: swap(changed=10**6, ratio=1.0, events=[]),         # no share event at all
+], ids=["dated", "confirmed", "dated-split-after-cash", "dated-acquirer", "no-share-event"])
+def test_undated_terms_with_nothing_to_doubt_them_still_run(m):
+    flat_equity(run(m()))
+
+
+def test_terms_dated_after_a_split_between_the_shares_and_the_cash_are_doubted():
+    refused(own(BETWEEN, dated=BETWEEN))
+
+
 # ---------- the ledger reader and phase 1 ----------
 
 def rows(tmp_path, repo, **record):

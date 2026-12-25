@@ -173,8 +173,8 @@ def test_the_interval_is_open_at_its_start_and_closed_at_its_end():
     assert moved(S[E1 - 6], S[E1]) == ["N00"]
 
 
-@pytest.mark.parametrize("event, listed", [(E1 - 2, True), (E1 - 1, False)], ids=["on-the-cash-date", "after-it"])
-def test_undated_cash_terms_look_through_the_cash_date(event, listed):
+@pytest.mark.parametrize("event", [E1 - 2, E1 - 1, T + 30], ids=["on-the-cash-date", "after-it", "past-the-mark"])
+def test_undated_cash_terms_are_doubted_by_any_later_event(event):
     record = Cessation("AAA", "cash", "order", effective=S[E1 - 6], cash_per_share=100.0, cash_date=S[E1 - 2])
     d = simulator.Data(build(absent(E1 - 6), [Action("AAA", Kind.BONUS, S[event], "c", a=1, b=1)], [record]))
-    assert (d.off_basis(record, "AAA") is not None) is listed
+    assert d.off_basis(record, "AAA") is not None
