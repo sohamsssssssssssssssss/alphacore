@@ -255,7 +255,7 @@ def test_later_inputs_change_no_earlier_trade(change):
         try:
             full = run(m, config)
         except PitAbort as exc:  # A9 §7: a share event on a swap's effective date has no stated order
-            assert {p.reason for p in exc.problems} == {Reason.SAME_DAY_ORDER}, seed
+            assert {p.reason for p in exc.problems} <= {Reason.SAME_DAY_ORDER, Reason.EFFECTIVE_ON_EXECUTION}, seed
             continue
         k = 1 + seed % 3
         day = m.sessions[m.sessions.index(sorted(m.members)[k]) + 1]

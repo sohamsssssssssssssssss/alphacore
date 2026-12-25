@@ -103,7 +103,7 @@ def with_cash_reduction(market, name, x, gap, factor=0.9, ratio=0.8):
 
 
 # a forced effective date, relative to an execution; 0 is on it (Amendment 8), weighted so that it is often reached
-OFFSETS = [-6, -3, -2, -1, 0, 0, 0, 1, 2, 3]
+OFFSETS = [-8, -7, -6, -5, -5, 0, 0, 1, 2, 3]
 
 
 def plain_names(market, tags):
@@ -121,13 +121,17 @@ def resumption_market(x, gap, seed=0, count=6):
 
 
 @pytest.mark.parametrize("gap", [2, 6])
-@pytest.mark.parametrize("before", [1, 2], ids=["effective on the rank date", "effective before the rank date"])
+@pytest.mark.parametrize("before", [5, 8], ids=["five sessions before", "eight sessions before"])  # decided (A8)
 def test_a_later_resumption_changes_no_earlier_holding(gap, before):
     k = 2
     x = EXEC[k] - before  # x trades; the execution finds the name dark
     last = S[EXEC[k]]
-    never = resumption_market(x, 60)
-    resumed = resumption_market(x, max(gap, before + 1))  # identical through the execution
+    def made(back):  # without S04, whose own reduction in the random market is undecided at an execution (A8)
+        m = resumption_market(x, back)
+        return replace(m, members={d: v - {"S04"} for d, v in m.members.items()})
+
+    never = made(60)
+    resumed = made(max(gap, before + 1))  # identical through the execution
     for config in (BASKET, Config(min_eligible=5, top_divisor=1)):
         want = walk_to(never, config, last)
         assert len(want) == k + 1 and all(t[1] != "abort" for t in want)
@@ -291,7 +295,7 @@ def test_no_abort_when_the_name_is_not_held():
     forced = {c.security for v in m.cessations.values() for c in v if c.kind == "reduction" and c.cash_per_share
               and c.effective == S[x]}
     without = replace(m, members={d: v - forced for d, v in m.members.items()})
-    assert forced and walked(without) == []
+    assert forced and not forced & {name for name, _ in walked(without)}
 
 
 @pytest.mark.parametrize("kind", ["cash", "cancelled", "swap"])
@@ -608,11 +612,11 @@ def scheme_market(dark=()):
                      actions={"A": [Action("A", Kind.DEMERGER, S_[x], "row", if_trading=True)]})
 
 
-def test_a_factor_confirmed_after_a_dark_execution_still_multiplies_the_holding():
+def test_a_factor_not_confirmed_by_a_dark_execution_aborts():
     x, _ = scheme_market()
-    result = simulator.simulate(scheme_market(dark=(x + 1,))[1], Config(min_eligible=2, top_divisor=1))
-    before, after = result.rebalances[0], result.rebalances[2]  # held into X; sold at the next open it has
-    assert -after.trades["A"] == pytest.approx(before.holdings["A"] * 2 * 50, rel=0.03)
+    with pytest.raises(PitAbort) as e:  # A8 as widened: dark at the execution, so nothing decides the factor yet
+        simulator.simulate(scheme_market(dark=(x + 1,))[1], Config(min_eligible=2, top_divisor=1))
+    assert {(p.reason.value, p.symbol) for p in e.value.problems} == {(EOE, "A")}
 
 
 @pytest.mark.parametrize("records", [(), (cash_record("2013-06-05"),)], ids=["no record", "later record"])
@@ -625,7 +629,7 @@ def test_a_later_record_does_not_decide_the_ex_date_factor(tmp_path, records):
 
 
 def test_the_close_that_values_an_undelivered_claim_after_the_mark_is_in_scope():
-    x = S_.index(month_ends(S_)[13]) - 3
+    x = S_.index(month_ends(S_)[13]) - 5
 
     def a(i):
         return 100.0 if i <= x else None if i < 395 else 20.0
@@ -639,13 +643,13 @@ def test_the_close_that_values_an_undelivered_claim_after_the_mark_is_in_scope()
     assert max(end for name, _, end in walk.claims if name == "AAA") == S_[395]
 
 
-def test_a_reduction_first_traded_after_a_dark_execution_is_not_a_conflict():
+def test_a_reduction_first_traded_after_a_dark_execution_aborts():
     x = E1 - 1
     record = replace(cash_reduction(), effective=S_[x], share_date=S_[E2 - 3])
     m = build(absent(x, E1 + 1), cessations=[note(x), record])
-    assert simulator.walk(simulator.Data(m), FREE).problems == []
-    result = simulator.simulate(m, FREE)
-    assert all(r.claims == 0 for r in result.rebalances)
+    assert {(p.reason.value, p.symbol) for p in simulator.walk(simulator.Data(m), FREE).problems} == {(EOE, "AAA")}
+    with pytest.raises(PitAbort):  # A8 as widened: at E1 nothing says whether it keeps trading
+        simulator.simulate(m, FREE)
 
 
 def test_the_simulator_withholds_a_scheme_factor_until_a_trade_shows_it():

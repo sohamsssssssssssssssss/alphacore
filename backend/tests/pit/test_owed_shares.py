@@ -57,7 +57,7 @@ def test_the_same_at_the_terminal_mark(old, new):
 
 @NAMES
 def test_a_record_in_a_later_interval_is_settled(old, new):
-    m = chain(old, new, E1 - 8, E1 - 5, E2 - 3, E2 + 1)
+    m = chain(old, new, E1 - 8, E1 - 5, E2 - 3, E2 - 1)
     assert not simulator.walk(simulator.Data(m), FREE).problems
 
 
