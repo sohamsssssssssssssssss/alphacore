@@ -84,7 +84,7 @@ def test_a_dividend_does_not_count():
 
 
 def test_an_event_on_the_effective_session_stays_with_the_same_day_rule():
-    refused(swap(changed=X), Reason.SAME_DAY_ORDER, "ACQ")
+    refused(swap(changed=X, dated=X - 1), Reason.SAME_DAY_ORDER, "ACQ")
 
 
 def test_an_event_after_the_effective_date_is_not_the_terms_business():

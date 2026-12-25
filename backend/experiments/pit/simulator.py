@@ -493,26 +493,27 @@ class Data:
     def off_basis(self, record, s):
         """
         Amendment 9 §9: the Problem if a share count changed between the document that states the terms and their
-        effective date, and nothing confirms which basis the ratio or the cash is on.
+        effective date, or at any date if the document is undated, and nothing confirms the basis.
         """
         if record.kind == "cancelled" or record.basis_confirmed.strip():
             return None
         since, effective = record.terms_dated, self.session(record.effective)
         swapped = record.kind == "swap" and record.acquirer != s
-        delivery = record.share_date or record.cash_date or self.m.terminal
+        own = record.kind == "reduction" or (record.kind == "swap" and record.acquirer == s)
         for who in [s] + [record.acquirer] * swapped:  # the acquirer's events touch the ratio only
             for d, counts, scheme in self._dated(who):
                 on = self.session(d)
-                before = on < effective and (d >= self.m.sessions[0] if since is None else on >= since)
-                later = since is not None and effective < on <= since  # the document is dated after both
-                undated = since is None and effective < on <= self.session(delivery)
-                if not counts or not (before or later or undated):
+                if since is None:  # written at any time; an own reduction on its effective session is the record
+                    doubt = d >= self.m.sessions[0] and not (own and on == effective)
+                else:
+                    doubt = since <= on < effective or effective < on <= since  # the latter: dated after both
+                if not counts or not doubt:
                     continue
                 if (scheme and who == s and abs((d - record.effective).days) <= ac.MOVED_DAYS
                         and not _keeps(self.m, s, d, None)):  # the record's own row, not read (A5 §1)
                     continue
-                return Problem(Reason.MISSING_TERMS, f"claim from {s}: the share count of {who} changes on {d}, "
-                               "after the terms were stated, and no source confirms their basis", s, record.effective)
+                return Problem(Reason.MISSING_TERMS, f"claim from {s}: the share count of {who} changes on {d} "
+                               "and no source confirms the basis of the terms", s, record.effective)
         return None
 
     def _dated(self, s):

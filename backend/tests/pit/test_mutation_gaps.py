@@ -213,7 +213,8 @@ def book_over(d, m):
 
 def test_shares_booked_at_the_mark_after_a_reduction_never_traded_again():
     x, red = E2 + 3, E2 + 6
-    swap = Cessation("AAA", "swap", "order", effective=S[x], ratio=1.0, share_date=S[x + 1], acquirer="ACQ")
+    swap = Cessation("AAA", "swap", "order", effective=S[x], ratio=1.0, share_date=S[x + 1], acquirer="ACQ",
+                     basis_confirmed="synthetic terms")
     d = data(absent(x), cessations=[note(x), swap], others={"ACQ": lambda i: 100 if i < red else None})
     d.m.members.update({r: v - {"ACQ"} for r, v in d.m.members.items()})
     record = replace(cash_reduction(), security="ACQ", effective=S[red], share_date=S[red + 9], cash_date=S[red + 9])

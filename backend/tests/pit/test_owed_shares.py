@@ -73,13 +73,13 @@ def undated(split_at, **changes):
     return m
 
 
-def test_undated_terms_and_a_split_before_delivery_abort():
-    refused(undated(E1 - 6), Reason.MISSING_TERMS, "AAA")
+@pytest.mark.parametrize("split_at", [E1 - 6, E1 - 2], ids=["before-delivery", "after-delivery"])
+def test_undated_terms_and_a_later_split_abort(split_at):
+    refused(undated(split_at), Reason.MISSING_TERMS, "AAA")
 
 
 @pytest.mark.parametrize("split_at, changes", [
-    (E1 - 6, dict(basis_confirmed="order p.1", ratio=1.0)), (E1 - 2, dict(ratio=1.0)),
-    (E1 - 6, dict(terms_dated=S[E1 - 9], ratio=1.0))], ids=["confirmed", "after-delivery", "dated-before"])
+    (E1 - 6, dict(basis_confirmed="order p.1", ratio=1.0)), (E1 - 6, dict(terms_dated=S[E1 - 9], ratio=1.0))], ids=["confirmed", "dated-before"])
 def test_terms_that_need_nothing_more(split_at, changes):
     m = undated(split_at, **changes)
     assert not simulator.walk(simulator.Data(m), FREE).problems
