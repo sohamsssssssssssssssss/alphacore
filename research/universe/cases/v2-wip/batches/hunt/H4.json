@@ -1,0 +1,288 @@
+[
+ {
+  "id": "L2-LITL",
+  "company": "Lanco Infratech Limited",
+  "symbol": "LITL",
+  "not_found": [
+   "suspended_date",
+   "last_trade_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "NSE suspension date and last trade date not found (2019 notice says trading already suspended for LODR non-compliance); no distribution to equity holders found",
+   "Suspension date not found in any document seen (June 2019 notice only says suspended for non-compliance). No payment to holders documented."
+  ],
+  "places_already_searched": [
+   "NSE SOP suspension list and delisted list",
+   "NSE announcements 2012-2026",
+   "NSE announcements LITL 2012-2026",
+   "NSE circulars CML42490, CML49429",
+   "batch documents",
+   "cached NSE circulars and suspension lists",
+   "tools/ca.py LITL",
+   "web search for suspension circular",
+   "web search for the NSE suspension circular"
+  ]
+ },
+ {
+  "id": "L2-ORCHIDPHAR",
+  "company": "Orchid Pharma Limited",
+  "symbol": "ORCHIDPHAR",
+  "not_found": [
+   "allotment_date"
+  ],
+  "readers_notes": [
+   "No date stated for credit/allotment of consolidated shares to existing holders; ex-date of reduction not in NSE corporate actions. The 03-2020 new issue to creditors/Dhanuka is not a holder event. Record date 2019-07-27 was the one carried out (restated March/April 2020).",
+   "No per-share swap ratio stated, only share totals (408164 for 88964327); record date 2019-07-27 precedes effective date 2020-03-31; allotment/credit date to old holders not found (temporary ISIN credit mentioned in circular, undated); reduction could also be labelled capital_reduction; new symbol ORCHPHARMA, series BZ."
+  ],
+  "places_already_searched": [
+   "NSE announcements ORCHIDPHAR 2012-2024",
+   "NSE announcements ORCHIDPHAR/ORCHIDCHEM/ORCHPHARMA",
+   "NSE circular CML46195",
+   "ca.py",
+   "ca.py ORCHIDPHAR/ORCHIDCHEM/ORCHPHARMA",
+   "company letter 2019-07-04",
+   "company letter 2020-04-01 (MC decisions of 2020-03-31: no old-holder allotment)",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-PSL",
+  "company": "PSL Limited",
+  "symbol": "PSL",
+  "not_found": [
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "Both a liquidation order (2020-09-11) and a compulsory delisting notice (label recorded) exist. NSE notice states no fair value or holder payment; it says the company is delisted pursuant to liquidation (page read from image; text layer lacks it).",
+   "Both liquidation (NCLT order 2020-09-11) and compulsory delisting labels apply; the NSE public notice (image in PSL_20042023182600_FPN.pdf) is titled compulsory delisting and says 'Company Delisted pursuant to Liquidation' (not in PDF text layer). Face value from the results for the quarter ended 30 June 2020 (dated 14 Sept 2020). No cash/exit price stated in documents seen."
+  ],
+  "places_already_searched": [
+   "NCLT liquidation order filed by company",
+   "NSE announcements PSL 2012-2026",
+   "NSE public notice PDF 20-04-2023",
+   "ca.py PSL",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-PUNJLLOYD",
+  "company": "Punj Lloyd Limited",
+  "symbol": "PUNJLLOYD",
+  "not_found": [
+   "last_trade_date",
+   "record_date"
+  ],
+  "readers_notes": [
+   "Both liquidation (NSE suspension list sheet 'Liquidation'; label recorded) and a later going-concern acquisition with capital cancellation (2026) exist. No document states a separate effective date of extinguishment; 2026-03-24 is the date the new paid-up capital took effect. Last trading day not stated. Exchange approvals pending; relisting of new shares not found. EPC demerger scheme awaits approvals.",
+   "Liquidation (2022) and acquisition plan in liquidation (2026, could be labelled insolvency_resolution) both documented. Existing shares extinguished for nil consideration; no date stated on which the extinguishment took effect (NCLT orders 2026-02-12 and 2026-02-17), no record date; company stays listed and trading still suspended. Last trade date not stated. trading_resumed=no rests on the NSE 16 Dec 2026 suspension list, 'Liquidation' sheet: the quoted 44841 is the Date of Suspension cell (Excel serial) in the PUNJLLOYD row."
+  ],
+  "places_already_searched": [
+   "NSE announcements PUNJLLOYD 2013-2026",
+   "NSE suspension list 16-12-2026 xlsx",
+   "NSE suspension list 2026-12-16",
+   "WebSearch for NSE suspension circular",
+   "annual audited results FY2026 (01-06-2026)",
+   "ca.py",
+   "ca.py PUNJLLOYD",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-REIAGROLTD",
+  "company": "Rei Agro Limited",
+  "symbol": "REIAGROLTD",
+  "not_found": [
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "Both a liquidation and an NSE delisting exist (API row and 22-05-2018 notice speak of delisting/compulsory delisting; final notice heads it 'delisted due to liquidation', label recorded). No fair value or holder payment stated.",
+   "Notice separates this company as delisted due to liquidation (not under compulsory delisting); both labels could be argued. No cash/exit value stated."
+  ],
+  "places_already_searched": [
+   "NSE announcements REIAGROLTD",
+   "NSE announcements REIAGROLTD 2012-2024",
+   "NSE public notices 22-05-2018 and 17-08-2018",
+   "ca.py",
+   "ca.py REIAGROLTD",
+   "liquidator intimation",
+   "listed documents",
+   "results filings"
+  ]
+ },
+ {
+  "id": "L2-RELCAPITAL",
+  "company": "Reliance Capital Limited",
+  "symbol": "RELCAPITAL",
+  "not_found": [
+   "last_trade_date",
+   "record_date"
+  ],
+  "readers_notes": [
+   "No record date or date of actual extinguishment stated. The exchange notice says 'remain to be suspended' from 2024-03-01, so an earlier suspension start / last trading day may exist and was not found. NSE delisting notice is headed 'Voluntary Delisting' pursuant to the resolution plan. Completed extinguishment of the old shares is not documented (documents say proposed to be cancelled).",
+   "Equity to be extinguished for NIL consideration (liquidation value nil). Circular says trading 'shall remain' suspended from 2024-03-01, so an earlier start date may exist; last trade date and record date for cancellation not found."
+  ],
+  "places_already_searched": [
+   "NCLT approval disclosures 27/28-02-2024",
+   "NSE announcements RELCAPITAL 2013-2026",
+   "NSE circular CML60913",
+   "Q2 FY24 results",
+   "ca.py",
+   "ca.py RELCAPITAL",
+   "delisting application letter 2025-01-21 (no record date or extinguishment date)",
+   "delisting letters 2025",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-ROLTA",
+  "company": "Rolta India Limited",
+  "symbol": "ROLTA",
+  "not_found": [
+   "last_trade_date"
+  ],
+  "readers_notes": [
+   "Extinguishment happens on the 'Transfer Date' under the plan; that date was not found. Last trading day not stated. Completed extinguishment of the old shares is not documented (documents say proposed to be cancelled).",
+   "Existing shares cancelled without any payment on the 'Transfer Date' (date not stated; after delisting). Last trade date not stated (suspended before market hours 2025-12-17)."
+  ],
+  "places_already_searched": [
+   "FY2025 results",
+   "NSE announcements ROLTA 2012-2026",
+   "ca.py",
+   "ca.py ROLTA",
+   "company letter 2025-12-15",
+   "company letter 2025-12-19 (Monitoring Committee; no Transfer Date)",
+   "detailed disclosure 16-12-2025",
+   "listed documents",
+   "record date letter 31-12-2025"
+  ]
+ },
+ {
+  "id": "L2-RUCHISOYA",
+  "company": "Ruchi Soya Industries Limited",
+  "symbol": "RUCHISOYA",
+  "not_found": [
+   "allotment_date"
+  ],
+  "readers_notes": [
+   "The reduction is dated 2019-12-17 and the 2019-12-19 letter also calls all changes effective from 2019-12-18 (Closing Date). No allotment date for the consolidated shares found. Symbol RUCHI on relisting, later PATANJALI. Fractional entitlements go to a trust for sale. Label could also be read as capital_reduction. Resolution applicants (not acquirers of holders' shares): consortium of Patanjali Ayurved Limited, Divya Yog Mandir Trust, Patanjali Parivahan Private Limited and Patanjali Gramudyog Nyas.",
+   "allotment date of the consolidated shares not stated; relisting is under symbol RUCHI (RUCHISOYA ceased), later PATANJALI from 2022-07-13; fractional entitlements go to a trust for sale, no amount stated; effective_date is the reduction date, the plan closing date is 2019-12-18; NSE suspension notice and CML43307 describe this as capital reduction (and consolidation)"
+  ],
+  "places_already_searched": [
+   "07-09-2019 plan intimation, 05-11-2019 record date, 19-12-2019 closing letter",
+   "2017 CIRP letters",
+   "CML43307",
+   "NSE CML43307",
+   "NSE announcements RUCHISOYA 2012-2024, PATANJALI 01-02/2020",
+   "NSE announcements RUCHISOYA, PATANJALI",
+   "WebSearch for a revised recommencement circular",
+   "ca.py",
+   "ca.py RUCHISOYA, PATANJALI"
+  ]
+ },
+ {
+  "id": "L2-SECURKLOUD",
+  "company": "SECUREKLOUD TECHNOLOGIES LIMITED",
+  "symbol": "SECURKLOUD",
+  "not_found": [
+   "last_trade_date"
+  ],
+  "readers_notes": [
+   "last_trade_date not stated. No document about the Aug/Sep 2017 sample gap was found; the only suspension found is 2019-11-04 to 2020-09-07.",
+   "last trade date before suspension not stated; the SOP circular allows trade-for-trade on the first trading day of each week 15 days after suspension, no document seen says whether that happened; start of suspension on 2019-11-04 rests on the conditional October 2019 circular plus the later revocation circular"
+  ],
+  "places_already_searched": [
+   "EQUITY_L.csv",
+   "NSE CML42373, CML45513",
+   "NSE announcements SECURKLOUD",
+   "NSE announcements SECURKLOUD 2017-2024, 8KMILES",
+   "NSE circulars CML42373, CML45513",
+   "ca.py",
+   "ca.py 8KMILES, SECURKLOUD"
+  ]
+ },
+ {
+  "id": "L2-SHASUNPHAR",
+  "company": "Shasun Pharmaceuticals Limited",
+  "symbol": "SHASUNPHAR",
+  "not_found": [
+   "suspended_date",
+   "last_trade_date"
+  ],
+  "readers_notes": [
+   "suspended_date and last_trade_date: no NSE suspension circular or announcement found. Acquirer was renamed Strides Shasun Limited by the allotment letter of 2015-11-20 (later Strides Pharma Science Limited). Fractional entitlements go to a nominee for sale under the Scheme; no per-share cash stated.",
+   "NSE suspension date and last trade date of SHASUNPHAR not found; acquirer renamed to Strides Shasun Limited by 2015-11-20; fractional entitlements are consolidated and sold under the scheme, no amount or date stated"
+  ],
+  "places_already_searched": [
+   "CML31366",
+   "NSE CML31366",
+   "NSE Suspension_List xlsx (no SHASUNPHAR row)",
+   "NSE announcements SHASUNPHAR 2012-2024",
+   "NSE announcements STAR 09/2014-12/2016",
+   "NSE announcements STAR 2014-2016",
+   "WebSearch for NSE suspension circular",
+   "ca.py",
+   "ca.py SHASUNPHAR, STAR"
+  ]
+ },
+ {
+  "id": "L2-SHILPI",
+  "company": "Shilpi Cable Technologies Limited",
+  "symbol": "SHILPI",
+  "not_found": [
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date",
+   "terms_dated",
+   "basis"
+  ],
+  "readers_notes": [
+   "Label: NSE notice is a compulsory delisting notice and places SHILPI under 'Companies Delisted due to Liquidation' (NCLT liquidation order 2019-05-01); recorded compulsory_delisting. No exit price or distribution found. Face value from an August 2016 filing.",
+   "labels: exchange notice marks SHILPI as delisted due to liquidation, proposal notice says compulsory delisting; announced_date is the NCLT order date, the company letter disclosing it is dated 2019-05-02; no payment to holders documented"
+  ],
+  "places_already_searched": [
+   "June 2016 results",
+   "NCLT liquidation order as filed",
+   "NSE announcements SHILPI",
+   "NSE announcements SHILPI 2012-2024",
+   "NSE delisted-companies list",
+   "NSE delisting notices",
+   "NSE delisting public notices",
+   "ca.py",
+   "ca.py SHILPI",
+   "liquidation order disclosure"
+  ]
+ },
+ {
+  "id": "L2-SHREEASHTA",
+  "company": "Shree Ashtavinayak Cine Vision Limited",
+  "symbol": "SHREEASHTA",
+  "not_found": [
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date",
+   "terms_dated",
+   "basis"
+  ],
+  "readers_notes": [
+   "Label: NSE delisting notice places the company under 'Companies delisted due to liquidation' (provisional liquidator order 2013-09-12); recorded compulsory_delisting. No exit price or distribution found. Face value from the March 2013 results filing.",
+   "labels: exchange notice says delisted due to liquidation (proposal notice says compulsory delisting); announced_date is the NSE suspension notice announcing the provisional liquidator; the delisting proposal is 2018-02-02; no payment to holders documented"
+  ],
+  "places_already_searched": [
+   "31-Mar-2013 results",
+   "NSE announcements SHREEASHTA 2012-2026",
+   "NSE announcements SHREEASHTA 2013-2026",
+   "NSE delisted-companies list",
+   "NSE delisting public notices",
+   "ca.py",
+   "ca.py SHREEASHTA",
+   "initial and final public notices"
+  ]
+ }
+]

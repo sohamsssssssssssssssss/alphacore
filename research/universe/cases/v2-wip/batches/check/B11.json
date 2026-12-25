@@ -1,0 +1,500 @@
+[
+ {
+  "id": "L2-SKUMARSYNF",
+  "list": 2,
+  "symbol": "SKUMARSYNF",
+  "list_symbols": [
+   "SKUMARSYNF"
+  ],
+  "company": "S. Kumars Nationwide Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Kumars%20Nationwide%20Limited.pdf",
+   "https://nsearchives.nseindia.in/corporate/LetterSKumar_04232015180801_1.zip",
+   "https://nsearchives.nseindia.in/corporate/SKUMARSYNF_03022021210103_delisting_eng.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SKUMARSYNF&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SKUMARSYNF&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-SREINFRA",
+  "list": 2,
+  "symbol": "SREINFRA",
+  "list_symbols": [
+   "SREINFRA"
+  ],
+  "company": "SREI Infrastructure Finance Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.in/corporate/SREINFRA_11082023110643_sefinal.pdf",
+   "https://nsearchives.nseindia.in/corporate/SREINFRA_25092023195243_sedelisting.pdf",
+   "https://nsearchives.nseindia.in/corporate/SREINFRA_26092023120233_seintimationimc.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SREINFRA&from_date=01-01-2012&to_date=20-12-2026",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SREINFRA&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.srei.com/storage/app/media/2023/aug/sifl-filing-of-the-detailed-order-under-regulation-30-of-sebi-lodr2015-12082023.pdf"
+  ]
+ },
+ {
+  "id": "L2-SUJANATOW",
+  "list": 2,
+  "symbol": "SUJANATOW",
+  "list_symbols": [
+   "SUJANATOW"
+  ],
+  "company": null,
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.in/content/circulars/CML24364.pdf",
+   "https://nsearchives.nseindia.in/corporate/sujanatowersltd_27062013.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SUJANATOW&from_date=01-01-2012&to_date=31-12-2024"
+  ]
+ },
+ {
+  "id": "L2-SUPPETRO",
+  "list": 2,
+  "symbol": "SUPPETRO",
+  "list_symbols": [
+   "SUPPETRO"
+  ],
+  "company": "Supreme Petrochem Limited",
+  "on_lists": [
+   "Apr2013",
+   "Feb2022",
+   "Mar2022",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.in/content/circulars/CML52352.zip",
+   "https://nsearchives.nseindia.in/corporate/SUPPETRO_04042022174004_SHARE_CAPITAL_RECORD_DATE_BSE_NSE.pdf",
+   "https://nsearchives.nseindia.in/corporate/SUPPETRO_12032021191110_REDUCTION_SHARE_CAPITAL_BSE_NSE.pdf",
+   "https://nsearchives.nseindia.in/corporate/SUPPETRO_23022021165239_BM_NOTICE_12032021_BSE_NSE.pdf",
+   "https://nsearchives.nseindia.in/corporate/SUPPETRO_29032022214645_NCLT_ORDER_29032022_BSE_NSE.pdf",
+   "https://www.bseindia.com/bseplus/AnnualReport/500405/73522500405.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SPLPETRO&from_date=01-01-2021&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SUPPETRO&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.supremepetrochem.com/download/IMORTANT%20NOTICE_shares.pdf"
+  ]
+ },
+ {
+  "id": "L2-SUPREMEINF",
+  "list": 2,
+  "symbol": "SUPREMEINF",
+  "list_symbols": [
+   "SUPREMEINF"
+  ],
+  "company": "Supreme Infrastructure India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+   "https://nsearchives.nseindia.in/content/circulars/CML46677.pdf",
+   "https://nsearchives.nseindia.in/content/circulars/CML50081.pdf",
+   "https://nsearchives.nseindia.in/corporate/SUPREMEINF_04102019205647_IntimationNCLTFinal_250.pdf",
+   "https://nsearchives.nseindia.in/corporate/SUPREMEINF_27102019003737_INTIMATIONOFCIRPUPDATETOEXCHANGE_079.pdf",
+   "https://nsearchives.nseindia.in/corporate/SUPREMEINF_31122019173451_NCLTORDERUPDATETEXchange_064.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SUPREMEINF&from_date=01-01-2012&to_date=20-12-2026"
+  ]
+ },
+ {
+  "id": "L2-SYNDIBANK",
+  "list": 2,
+  "symbol": "SYNDIBANK",
+  "list_symbols": [
+   "SYNDIBANK"
+  ],
+  "company": "Syndicate Bank",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/circulars/CML44106.pdf",
+   "https://nsearchives.nseindia.in/corporate/CANBK_01042020135413_allotment.pdf",
+   "https://nsearchives.nseindia.in/corporate/CANBK_05032020180828_amalgamation.pdf",
+   "https://nsearchives.nseindia.in/corporate/SYNDIBANK_05032020181522_intimation.pdf",
+   "https://nsearchives.nseindia.in/corporate/SYNDIBANK_17032020162310_SEIntimation.pdf",
+   "https://nsearchives.nseindia.in/corporate/SYNDIBANK_30082019222758_bse_588.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SYNDIBANK&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SYNDIBANK&from_date=01-01-2019&to_date=31-12-2020"
+  ]
+ },
+ {
+  "id": "L2-TATASTLBSL",
+  "list": 2,
+  "symbol": "TATASTLBSL",
+  "list_symbols": [
+   "BHUSANSTL"
+  ],
+  "company": "Tata Steel Bsl Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.in/content/circulars/CML50465.pdf",
+   "https://nsearchives.nseindia.in/corporate/TATASTEEL_23112021111052_NSEBSE.pdf",
+   "https://nsearchives.nseindia.in/corporate/TATASTLBSL_02112021215543_TSBSL_Reg42_IntimationofRecordDatevr.pdf",
+   "https://nsearchives.nseindia.in/corporate/TATASTLBSL_11112021225813_TSBSL_Reg30_Scheme_of_Amalgamation11112021.pdf",
+   "https://nsearchives.nseindia.in/corporate/TATASTLBSL_25042019192959_Reg30Amalgamation25April2019_865.pdf",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TATASTLBSL&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TATASTLBSL&from_date=01-01-2017&to_date=31-12-2018",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TATASTLBSL&from_date=01-04-2019&to_date=31-12-2021",
+   "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2022&to_date=31-12-2022&csv=true"
+  ]
+ },
+ {
+  "id": "L2-TECHNO",
+  "list": 2,
+  "symbol": "TECHNO",
+  "list_symbols": [
+   "TECHNO"
+  ],
+  "company": "Techno Electric & Engineering Company Limited",
+  "on_lists": [
+   "Apr2013",
+   "Aug2017",
+   "May2013",
+   "Sep2017"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.in/content/circulars/CML39548.zip",
+   "https://nsearchives.nseindia.in/corporate/OutcomeofBMmerger_06072017160945_233.zip",
+   "https://nsearchives.nseindia.in/corporate/RD_30072018202546_30072018202620_30072018203207.zip",
+   "https://nsearchives.nseindia.in/corporate/StockExchangeUpdate30072018_30072018163408_006.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TECHNO&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TECHNO&from_date=01-01-2016&to_date=31-12-2019",
+   "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true"
+  ]
+ },
+ {
+  "id": "L2-TUBEINVEST",
+  "list": 2,
+  "symbol": "TUBEINVEST",
+  "list_symbols": [
+   "TUBEINVEST"
+  ],
+  "company": "Tube Investments of India Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "symbol absent from 3 Apr 2023 bhavcopy"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "resumed_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/content/circulars/CML35867.pdf",
+   "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+   "https://nsearchives.nseindia.in/corporate/AlltofSharesTIFHLnTIIon1stSept2017_04092017093658_199.zip",
+   "https://nsearchives.nseindia.in/corporate/DemergerintimationtoBSENSE_03112016163955_417.zip",
+   "https://nsearchives.nseindia.in/corporate/SchofArrgEffectiveDateIntioBSENSE_01082017195842_542.zip",
+   "https://nsearchives.nseindia.in/corporate/TUBEINVEST_14082017092547.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TUBEINVEST&from_date=01-01-2012&to_date=31-12-2024",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TUBEINVEST&from_date=01-01-2016&to_date=31-12-2018"
+  ]
+ },
+ {
+  "id": "L2-TULIP",
+  "list": 2,
+  "symbol": "TULIP",
+  "list_symbols": [
+   "TULIP"
+  ],
+  "company": "Tulip Telecom Limited",
+  "on_lists": [
+   "Apr2013",
+   "May2013"
+  ],
+  "excluded_49": false,
+  "why": [
+   "named in task",
+   "symbol absent from 3 Apr 2023 bhavcopy",
+   "in NSE delisted file",
+   "gap in month-start samples; a case only if NSE shows suspension"
+  ],
+  "fields_to_find": [
+   "event_type",
+   "announced_date",
+   "effective_date",
+   "holder_outcome",
+   "trading_resumed",
+   "suspended_date",
+   "last_trade_date",
+   "old_face_value",
+   "cash_per_share",
+   "cash_available_date",
+   "acquirer",
+   "acquirer_face_value",
+   "swap_new_shares",
+   "swap_old_shares",
+   "record_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "cash_payment_date",
+   "acquirer_symbol"
+  ],
+  "documents": [
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+   "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Tulip%20Telecom%20Limited.pdf",
+   "https://nsearchives.nseindia.in/corporate/12th_Final_Public_Notice_18052018_English_18052018215245.zip",
+   "https://nsearchives.nseindia.in/corporate/6thInitialPublicNotice_28022018_English_28022018183954.zip",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TULIP&from_date=01-01-2009&to_date=31-12-2012",
+   "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TULIP&from_date=01-01-2013&to_date=20-12-2026"
+  ]
+ }
+]

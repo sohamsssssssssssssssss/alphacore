@@ -1,0 +1,794 @@
+[
+ {
+  "id": "L3-GAYAPROJ-2018-01-30",
+  "company": "Gayatri Projects Limited",
+  "symbol": "GAYAPROJ",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Equity shares of Gayatri Highways Limited (Rs.2 each), allotted in addition to the Gayatri Projects shares held",
+     "url": "https://nsearchives.nseindia.com/corporate/SEIntimationGHLAllotment_02022018170830_417.zip",
+     "page": "SEIntimationGHLAllotment.pdf#1",
+     "quote": "1 (One) Equity share of Rs.2/- each (fully paid-up) of Gayatri Highways Limited (Resulting Company) issued and allotted for every 1 (One) Equity share of Rs .2/- each (fully paid-up) held by the shareholders in Gayatri Projects Limited",
+     "sha256": "cdcaf9bd57d1a1ecb25f0e5cdb5b9b01025e7a183a1fe7e07db055780158a425",
+     "retrieved_utc": "2026-12-25T06:14:50+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 equity share of Rs.2 of Gayatri Highways Limited for every 1 equity share of Rs.2 held in Gayatri Projects Limited, which the holder keeps",
+     "url": "https://nsearchives.nseindia.com/corporate/SEIntimationGHLAllotment_02022018170830_417.zip",
+     "page": "SEIntimationGHLAllotment.pdf#1",
+     "quote": "issued and allotted for every 1 (One) Equity share of Rs .2/- each (fully paid-up) held by the",
+     "sha256": "cdcaf9bd57d1a1ecb25f0e5cdb5b9b01025e7a183a1fe7e07db055780158a425",
+     "retrieved_utc": "2026-12-25T06:14:50+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Gayatri Highways share for each share held (ratio stated on Rs.10 basis; shares since split to Rs.2)"
+   },
+   {
+    "field": "entity",
+    "reading_A": {
+     "value": "Gayatri Highways Limited",
+     "url": "https://nsearchives.nseindia.com/corporate/SEIntimationGHLAllotment_02022018170830_417.zip",
+     "page": "SEIntimationGHLAllotment.pdf#1",
+     "quote": "1 (One) Equity share of Rs.2/- each (fully paid-up) of Gayatri Highways Limited (Resulting Company) issued and allotted for every 1 (One) Equity share of Rs .2/- each (fully paid-up) held by the shareholders in Gayatri Projects Limited",
+     "sha256": "cdcaf9bd57d1a1ecb25f0e5cdb5b9b01025e7a183a1fe7e07db055780158a425",
+     "retrieved_utc": "2026-12-25T06:14:50+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Gayatri Highways Limited",
+     "url": "https://nsearchives.nseindia.com/corporate/SEIntimationGHLAllotment_02022018170830_417.zip",
+     "page": "SEIntimationGHLAllotment.pdf#1",
+     "quote": "of Gayatri Highways Limited (Resulting Company)",
+     "sha256": "cdcaf9bd57d1a1ecb25f0e5cdb5b9b01025e7a183a1fe7e07db055780158a425",
+     "retrieved_utc": "2026-12-25T06:14:50+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Gayatri Highways Limited (formerly Gayatri Domicile Private Limited)"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Board approval of 2016-07-16 states the 1:1 ratio on Rs 10 face shares of both companies; after the Feb 2017 split the record-date and allotment notices state 1:1 on Rs 2 shares of both",
+     "url": "https://nsearchives.nseindia.com/corporate/Doc_18012018104925.zip",
+     "page": "Annexure-II.pdf#3",
+     "quote": "(At present the “10 share split into 5 shares °2 each)",
+     "sha256": "6d903bd0407954020ecaf73e6d129cfa83f8d406ff5ec936c3f1166689ac422e",
+     "retrieved_utc": "2026-12-24T17:05:39+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Terms of 16 Jul 2016 are 1:1 on Rs 10 shares; record date and allotment letters state 1:1 on Rs 2 shares (both companies sub-divided Rs 10 into Rs 2 in between)",
+     "url": "https://nsearchives.nseindia.com/corporate/Doc_18012018104925.zip",
+     "page": "Annexure-II.pdf#3",
+     "quote": "share split into 5 shares",
+     "sha256": "6d903bd0407954020ecaf73e6d129cfa83f8d406ff5ec936c3f1166689ac422e",
+     "retrieved_utc": "2026-12-24T17:05:39+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Gayatri Highways Limited",
+    "symbol": "GAYAHWS",
+    "type": "split",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/Doc_18012018104925.zip",
+    "page": "Annexure-II.pdf#3",
+    "quote": "after sub-division of equity",
+    "sha256": "6d903bd0407954020ecaf73e6d129cfa83f8d406ff5ec936c3f1166689ac422e",
+    "retrieved_utc": "2026-12-24T17:05:39+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Gayatri Highways Limited",
+    "symbol": "GAYAHWS",
+    "type": "split",
+    "ex_date": "2017-12-12",
+    "url": "https://bseindia.com/xml-data/corpfiling/CorpAttachment/2018/6/2e761442-3705-4043-a234-bb46ecc2ce73.pdf",
+    "page": "3",
+    "quote": "The Company has sub-divided its face value from Rs. 10/- to Rs. 2/- on 12th December, 2017",
+    "sha256": "791f6163a5c7bc15a12f2c35fbf3ccfa29b224aaa63cf741b893c725a2910a69",
+    "retrieved_utc": "2026-12-25T06:16:59+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-GRASIM-2017-07-19",
+  "company": "Grasim Industries Limited",
+  "symbol": "GRASIM",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Equity shares of Aditya Birla Capital Limited (Rs.10 each) for the demerged financial services business, in addition to the Grasim shares held",
+     "url": "https://nsearchives.nseindia.com/corporate/GRASIM_23062017171214.zip",
+     "page": "GRASIM.pdf#1",
+     "quote": "ratio of 7 (Seven) fully paid up equity share of = 10/- (Rupees Ten) each of",
+     "sha256": "0743cd8c7fdf107cf52522f8670db5cac7e0dacd17d8c1fd2317f3765f117149",
+     "retrieved_utc": "2026-12-24T17:06:03+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "7 equity shares of Rs.10 of Aditya Birla Capital Limited for every 5 equity shares of Rs.2 held in Grasim, which the holder keeps",
+     "url": "https://nsearchives.nseindia.com/corporate/BSENSECostofAcquisition_13092017134016_512.zip",
+     "page": "BSENSECostofAcquisition.pdf#2",
+     "quote": "ABCL for every 5 (Five) fully paid up equity shares of",
+     "sha256": "288ff47b6a56fc1dae1f93164dc6498aa3dabc8245bcb5dfe194679edb6ffa31",
+     "retrieved_utc": "2026-12-25T06:19:10+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "7 Aditya Birla Capital shares (Rs.10) for every 5 shares (Rs.2)"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "First stated as 7 ABFSL shares of Rs 10 for every 1 Grasim share of Rs 10; restated after the 2016-10-06 sub-division as 7 of Rs 10 for every 5 Grasim shares of Rs 2",
+     "url": "https://nsearchives.nseindia.com/corporate/SEs_Scheme_SubDivision_Grasim_06102016192538_265.zip",
+     "page": "SEs_Scheme_SubDivision_Grasim.pdf#1",
+     "quote": "credited as fully paid up for every 5 (five) equity shares of € 2 each",
+     "sha256": "6e6c1d6bc5da4b8e276e89b6b7565c99408791b8eeb5fa7c32f0c29c340e74e1",
+     "retrieved_utc": "2026-12-24T17:32:52+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Original 7:1 is on Grasim Rs.10 shares; after the 6 Oct 2016 sub-division it is 7 ABCL Rs.10 shares for every 5 Grasim Rs.2 shares",
+     "url": "https://nsearchives.nseindia.com/corporate/SEs_Scheme_SubDivision_Grasim_06102016192538_265.zip",
+     "page": "SEs_Scheme_SubDivision_Grasim.pdf#1",
+     "quote": "credited as fully paid up for every 5 (five) equity shares of",
+     "sha256": "6e6c1d6bc5da4b8e276e89b6b7565c99408791b8eeb5fa7c32f0c29c340e74e1",
+     "retrieved_utc": "2026-12-24T17:32:52+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-IIFL-2017-10-17",
+  "company": "IIFL Finance Limited",
+  "symbol": "IIFL",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Equity shares of 5paisa Capital Limited (Rs.10 each), in addition to the IIFL Holdings shares held",
+     "url": "https://nsearchives.nseindia.com/corporate/IIFL_RD_06102017204130.zip",
+     "page": "IIFL_RD.pdf#1",
+     "quote": "Pursuant to the Scheme of Arrangement, 1 \n{One) fully paid up New Equity Share of Rs.",
+     "sha256": "81bf775b4e9c28e2d6b1a98962f405a0b52cb1515172898dbdd6f8dbb7f4262e",
+     "retrieved_utc": "2026-12-24T17:06:22+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 equity share of Rs.10 of 5paisa Capital Limited for every 25 equity shares of Rs.2 held in IIFL Holdings, which the holder keeps",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2018/1537524147655.pdf",
+     "page": "23",
+     "quote": "allotted one Equity Share of ` 10 each of our Company for every 25 equity shares of ` 2 each",
+     "sha256": "e4855bee57a6777381b056d65b8dab1d33219dbe8eecc317a1ab471c7e5e7aeb",
+     "retrieved_utc": "2026-12-25T10:45:36+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 5Paisa Capital share (Rs.10) for every 25 shares (Rs.2)"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 Rs.10 share of 5paisa for every 25 IIFL Holdings shares of Rs.2 each",
+     "url": "https://nsearchives.nseindia.com/corporate/IIFL_RD_06102017204130.zip",
+     "page": "IIFL_RD.pdf#1",
+     "quote": "for every 25 \n(Twenty Five) fully paid up equity shares of \nRs. 2 (Rupees Two) each held by them",
+     "sha256": "81bf775b4e9c28e2d6b1a98962f405a0b52cb1515172898dbdd6f8dbb7f4262e",
+     "retrieved_utc": "2026-12-24T17:06:22+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "5paisa Rs.10 shares per 25 IIFL Holdings Rs.2 shares",
+     "url": "https://nsearchives.nseindia.com/corporate/IIFL_RD_06102017204130.zip",
+     "page": "IIFL_RD.pdf#1",
+     "quote": "Rs. 2 (Rupees Two) each held by them",
+     "sha256": "81bf775b4e9c28e2d6b1a98962f405a0b52cb1515172898dbdd6f8dbb7f4262e",
+     "retrieved_utc": "2026-12-24T17:06:22+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-IIFL-2019-05-30",
+  "company": "IIFL Finance Limited",
+  "symbol": "IIFL",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Shares of two companies in addition to the IIFL shares held: 1 IIFL Securities (Rs.2) per 1 share, and 1 IIFL Wealth Management (Rs.2) per 7 shares",
+     "url": "https://nsearchives.nseindia.com/corporate/Joyce_16052019153814_IIFL_210.zip",
+     "page": "RecordDateIntimation_IIFL.pdf#1",
+     "quote": "shall issue \nand allot 1 (One) fully paid up new \nequity share of INR 2 each of IIFL \nSecurities for every 1 (One) equity \nshare of INR 2 each of IIFL Holdings",
+     "sha256": "63db266cc131bea3c0d7f4d7d60fda86aa45fbc62b8b4b58d02da1092dc2cabd",
+     "retrieved_utc": "2026-12-24T17:07:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Per Rs.2 IIFL Holdings share: 1 Rs.2 share of IIFL Securities for every 1 held, and 1 Rs.2 share of IIFL Wealth Management for every 7 held; IIFL shares retained",
+     "url": "https://nsearchives.nseindia.com/corporate/IIFL_12062019175817_SEIntimationofallotmentFINAL_284.pdf",
+     "page": "1",
+     "quote": "IWML has allotted 1(one) fully paid \nup Equity Shares of Rs. 2/- each of IWML for every 7 (Seven)",
+     "sha256": "42d9c998b73ed11e06722521313252bfd48d406d9978102190b25f71bf2da647",
+     "retrieved_utc": "2026-12-25T10:47:26+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Two legs: 1 IIFL Securities (ISL) share per 1 share held, and 1 IIFL Wealth (IWML) share per 7 shares held. Listed company (IIFL Finance) retained."
+   },
+   {
+    "field": "entity",
+    "reading_A": {
+     "value": "IIFL Securities Limited",
+     "url": "https://nsearchives.nseindia.com/corporate/Joyce_16052019153814_IIFL_210.zip",
+     "page": "RecordDateIntimation_IIFL.pdf#1",
+     "quote": "shall issue \nand allot 1 (One) fully paid up new \nequity share of INR 2 each of IIFL \nSecurities for every 1 (One) equity \nshare of INR 2 each of IIFL Holdings",
+     "sha256": "63db266cc131bea3c0d7f4d7d60fda86aa45fbc62b8b4b58d02da1092dc2cabd",
+     "retrieved_utc": "2026-12-24T17:07:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "IIFL Securities Limited",
+     "url": "https://nsearchives.nseindia.com/corporate/Joyce_16052019153814_IIFL_210.zip",
+     "page": "RecordDateIntimation_IIFL.pdf#1",
+     "quote": "Pursuant to the Scheme IIFL Securities",
+     "sha256": "63db266cc131bea3c0d7f4d7d60fda86aa45fbc62b8b4b58d02da1092dc2cabd",
+     "retrieved_utc": "2026-12-24T17:07:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "IIFL Securities Limited; IIFL Wealth Management Limited"
+   },
+   {
+    "field": "new_shares",
+    "reading_A": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.com/corporate/Joyce_16052019153814_IIFL_210.zip",
+     "page": "RecordDateIntimation_IIFL.pdf#1",
+     "quote": "shall issue \nand allot 1 (One) fully paid up new \nequity share of INR 2 each of IIFL \nSecurities for every 1 (One) equity \nshare of INR 2 each of IIFL Holdings",
+     "sha256": "63db266cc131bea3c0d7f4d7d60fda86aa45fbc62b8b4b58d02da1092dc2cabd",
+     "retrieved_utc": "2026-12-24T17:07:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.com/corporate/IIFL_12062019175817_SEIntimationofallotmentFINAL_284.pdf",
+     "page": "1",
+     "quote": "ISL has allotted 1 (One) fully paid up Equity \nShare",
+     "sha256": "42d9c998b73ed11e06722521313252bfd48d406d9978102190b25f71bf2da647",
+     "retrieved_utc": "2026-12-25T10:47:26+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_shares",
+    "reading_A": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.com/corporate/Joyce_16052019153814_IIFL_210.zip",
+     "page": "RecordDateIntimation_IIFL.pdf#1",
+     "quote": "shall issue \nand allot 1 (One) fully paid up new \nequity share of INR 2 each of IIFL \nSecurities for every 1 (One) equity \nshare of INR 2 each of IIFL Holdings",
+     "sha256": "63db266cc131bea3c0d7f4d7d60fda86aa45fbc62b8b4b58d02da1092dc2cabd",
+     "retrieved_utc": "2026-12-24T17:07:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.com/corporate/IIFL_12062019175817_SEIntimationofallotmentFINAL_284.pdf",
+     "page": "1",
+     "quote": "of ISL for every 1 (one) fully paid up Equity Shares",
+     "sha256": "42d9c998b73ed11e06722521313252bfd48d406d9978102190b25f71bf2da647",
+     "retrieved_utc": "2026-12-25T10:47:26+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Rs.2 face value shares of both resulting companies against Rs.2 shares of IIFL Holdings",
+     "url": "https://nsearchives.nseindia.com/corporate/Joyce_16052019153814_IIFL_210.zip",
+     "page": "RecordDateIntimation_IIFL.pdf#1",
+     "quote": "shall issue \nand allot 1 (One) fully paid up new \nequity share of INR 2 each of IIFL \nSecurities for every 1 (One) equity \nshare of INR 2 each of IIFL Holdings",
+     "sha256": "63db266cc131bea3c0d7f4d7d60fda86aa45fbc62b8b4b58d02da1092dc2cabd",
+     "retrieved_utc": "2026-12-24T17:07:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Both ratios are stated on INR 2 face value shares of IIFL Holdings and of each resulting company",
+     "url": "https://nsearchives.nseindia.com/corporate/Joyce_16052019153814_IIFL_210.zip",
+     "page": "RecordDateIntimation_IIFL.pdf#1",
+     "quote": "for every 1 (One) equity",
+     "sha256": "63db266cc131bea3c0d7f4d7d60fda86aa45fbc62b8b4b58d02da1092dc2cabd",
+     "retrieved_utc": "2026-12-24T17:07:29+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-JINDALSAW-2016-08-25",
+  "company": "Jindal Saw Limited",
+  "symbol": "JINDALSAW",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Equity shares of JITF Infralogistics Limited (Rs.2 each), in addition to the Jindal Saw shares held",
+     "url": "https://nsearchives.nseindia.com/corporate/SE_12092016_JindalSaw_12092016164231_431.zip",
+     "page": "SE_12092016_JindalSaw.pdf#2",
+     "quote": "1 shall be issued 50(Fifty) equity share of face value Rs.2(Rupees Two only) each",
+     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
+     "retrieved_utc": "2026-12-25T10:50:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "50 equity shares of Rs.2 of JITF Infralogistics Limited for every 622 equity shares of Rs.2 held in Jindal Saw, which the holder keeps",
+     "url": "https://www.bseindia.com/bseplus/AnnualReport/540311/5403110317.pdf",
+     "page": "8",
+     "quote": "of 50 shares for every 622 equity shares of ` 2",
+     "sha256": "495bc209decfddc02008376ec6d221ecdb130327f2e52bb00fc8b203075e6d9f",
+     "retrieved_utc": "2026-12-25T10:53:21+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "50 JITF Infralogistics shares (Rs.2) for every 622 shares (Rs.2)"
+   },
+   {
+    "field": "terms_dated",
+    "reading_A": {
+     "value": "2016-03-03",
+     "document": "Notice of court convened meetings (scheme)",
+     "url": "https://bseindia.com/xml-data/corpfiling/CorpAttachment/2016/3/CEC78B7B_8809_4E47_A325_5EBAD15BEC5F_105624.pdf",
+     "page": "27",
+     "quote": "that for every 622 (six hundred and twenty two) equity",
+     "sha256": "464f76d7df43a2d75b97ca79e2a60c0727d5b793e93ed684f19289c8581896f2",
+     "retrieved_utc": "2026-12-24T16:58:05+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2015-11-10",
+     "document": "SPA Capital fairness opinion",
+     "url": "https://bseindia.com/xml-data/corpfiling/CorpAttachment/2016/3/CEC78B7B_8809_4E47_A325_5EBAD15BEC5F_105624.pdf",
+     "page": "57",
+     "quote": "50 equity share of Rs. Two each as fully paid up in JITF Infralogistics Limited for",
+     "sha256": "464f76d7df43a2d75b97ca79e2a60c0727d5b793e93ed684f19289c8581896f2",
+     "retrieved_utc": "2026-12-24T16:58:05+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "50 Rs.2 shares of JITF Infralogistics for every 622 Rs.2 shares of Jindal Saw",
+     "url": "https://nsearchives.nseindia.com/corporate/SE_12092016_JindalSaw_12092016164231_431.zip",
+     "page": "SE_12092016_JindalSaw.pdf#2",
+     "quote": "such that for every 622(Six",
+     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
+     "retrieved_utc": "2026-12-25T10:50:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Ratio stated on Rs.2 face value shares of both Jindal Saw and JITF Infralogistics",
+     "url": "https://bseindia.com/xml-data/corpfiling/CorpAttachment/2016/3/CEC78B7B_8809_4E47_A325_5EBAD15BEC5F_105624.pdf",
+     "page": "13",
+     "quote": "622 Equity Shares of the face value of Rs.2/- each",
+     "sha256": "464f76d7df43a2d75b97ca79e2a60c0727d5b793e93ed684f19289c8581896f2",
+     "retrieved_utc": "2026-12-24T16:58:05+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-JSL-2015-11-19",
+  "company": "Jindal Stainless Limited",
+  "symbol": "JSL",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Equity shares of Jindal Stainless (Hisar) Limited (Rs.2 each), in addition to the Jindal Stainless shares held",
+     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
+     "page": "JSL_RD.pdf#1",
+     "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1)\nequity share held by them in Jindal Stainless Limited",
+     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
+     "retrieved_utc": "2026-12-24T17:07:15+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 equity share of Rs.2 of Jindal Stainless (Hisar) Limited for every 1 equity share held in Jindal Stainless, which the holder keeps",
+     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
+     "page": "JSL_RD.pdf#1",
+     "quote": "equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1)",
+     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
+     "retrieved_utc": "2026-12-24T17:07:15+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Jindal Stainless (Hisar) share (Rs.2) for every 1 share held"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 Rs.2 share of Jindal Stainless (Hisar) for every 1 share of Jindal Stainless (Rs.2 each)",
+     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
+     "page": "JSL_RD.pdf#5",
+     "quote": "for every 1 (one) equity share having",
+     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
+     "retrieved_utc": "2026-12-24T17:07:15+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1:1, resulting company share of Rs.2 face value per Jindal Stainless share",
+     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
+     "page": "JSL_RD.pdf#1",
+     "quote": "equity share held by them in Jindal Stainless Limited, each fully paid-up",
+     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
+     "retrieved_utc": "2026-12-24T17:07:15+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-MARICO-2013-11-01",
+  "company": "Marico Limited",
+  "symbol": "MARICO",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Equity shares of Marico Kaya Enterprises Limited (Rs.10 each), in addition to the Marico shares held; fractions sold for cash",
+     "url": "https://nsearchives.nseindia.com/corporate/Marico.zip",
+     "page": "Marico_update.pdf#1",
+     "quote": "Kaya shall be\nissued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each",
+     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
+     "retrieved_utc": "2026-12-24T17:08:22+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 equity share of Rs.10 of Marico Kaya Enterprises for every 50 Marico shares of Re.1 (Marico shares retained); the same ex-date also carried a first interim dividend of Re.0.75 per Marico share",
+     "url": "https://www.bseindia.com/bseplus/AnnualReport/538503/5385030314.pdf",
+     "page": "13",
+     "quote": "for every 50 fully paid-up equity shares of INR",
+     "sha256": "af99bac3a62a8dabe251458939a0e8165981c1bb7953b9f8eac396d2959b856b",
+     "retrieved_utc": "2026-12-25T11:24:25+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Marico Kaya Enterprises share (Rs.10) for every 50 Marico shares (Re.1); the row also carries a first interim dividend"
+   },
+   {
+    "field": "listing_date",
+    "reading_A": {
+     "value": "2014-07-01",
+     "url": "https://nsearchives.nseindia.com/corporate/MAKE_pr_07012014131601_1.zip",
+     "page": "MAKE_pr.pdf#1",
+     "quote": "today announced their listing on the \nNSE & BSE",
+     "sha256": "23edea9a0853a9a5ea9b8e9db76b0b69668fd55169632c00a9627f815399b447",
+     "retrieved_utc": "2026-12-25T10:59:39+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2014-06-30",
+     "url": "https://www.bseindia.com/bseplus/AnnualReport/538503/5385030314.pdf",
+     "page": "31",
+     "quote": "from June 30, 2014",
+     "sha256": "af99bac3a62a8dabe251458939a0e8165981c1bb7953b9f8eac396d2959b856b",
+     "retrieved_utc": "2026-12-25T11:24:25+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "cash_payment_date",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "2013-11-26",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MARICO&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "Payment of First Interim Dividend for the Financial Year 2013-14. Further, the dividend payment date is November 26, 2013",
+     "sha256": "5327b147cc512b8d5fd08377905b5ef727d64bde0e17e9d03cc6d4c2847edaaf",
+     "retrieved_utc": "2026-12-24T17:26:08+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 Rs.10 share of Marico Kaya for every 50 Marico shares of Re.1 each",
+     "url": "https://nsearchives.nseindia.com/corporate/Marico.zip",
+     "page": "Marico_update.pdf#1",
+     "quote": "Kaya shall be\nissued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each",
+     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
+     "retrieved_utc": "2026-12-24T17:08:22+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 MaKE share of Rs.10 for every 50 Marico shares of Re.1; dividend Re.0.75 per Re.1 share",
+     "url": "https://www.bseindia.com/bseplus/AnnualReport/538503/5385030314.pdf",
+     "page": "13",
+     "quote": "for every 50 fully paid-up equity shares of INR 1",
+     "sha256": "af99bac3a62a8dabe251458939a0e8165981c1bb7953b9f8eac396d2959b856b",
+     "retrieved_utc": "2026-12-25T11:24:25+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-MASTEK-2015-06-12",
+  "company": "Mastek Limited",
+  "symbol": "MASTEK",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Equity shares of Majesco Limited (then Minefields Computers Limited, Rs.5 each), in addition to the Mastek shares held",
+     "url": "https://nsearchives.nseindia.com/corporate/mastek_040620150001_06042015183802_1.zip",
+     "page": "mastek_040620150001.pdf#1",
+     "quote": "in the ratio of 1:1, pursuant to Part II of the\nScheme of Arrangement",
+     "sha256": "e2a5bc931404e180fea40f83fcbef4a13e74d78cf42b5f9d9d6a9ebef29e3699",
+     "retrieved_utc": "2026-12-24T17:12:54+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 equity share of Rs.5 of Majesco Limited for every 1 Mastek share held, which the holder keeps",
+     "url": "https://www.bseindia.com/bseplus/annualreport/539289/5392890316.pdf",
+     "page": "28",
+     "quote": "share held in Mastek, while retaining their existing Mastek",
+     "sha256": "850a9d636836c6b8479984128dd00297684e93698f8343d401b1ba0a4bebcbc1",
+     "retrieved_utc": "2026-12-25T11:10:22+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Shares of Minefields Computers Limited in ratio 1:1"
+   },
+   {
+    "field": "entity",
+    "reading_A": {
+     "value": "Majesco Limited",
+     "url": "https://nsearchives.nseindia.com/corporate/mastek_040620150001_06042015183802_1.zip",
+     "page": "mastek_040620150001.pdf#1",
+     "quote": "Minefields Computers Limited (to be renamed as Majesco Limited)",
+     "sha256": "e2a5bc931404e180fea40f83fcbef4a13e74d78cf42b5f9d9d6a9ebef29e3699",
+     "retrieved_utc": "2026-12-24T17:12:54+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Majesco Limited",
+     "url": "https://www.bseindia.com/bseplus/annualreport/539289/5392890316.pdf",
+     "page": "55",
+     "quote": "Majesco Limited has issued one Equity share to shareholders of Mastek",
+     "sha256": "850a9d636836c6b8479984128dd00297684e93698f8343d401b1ba0a4bebcbc1",
+     "retrieved_utc": "2026-12-25T11:10:22+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Minefields Computers Limited"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2015-06-01",
+     "url": "https://www.bseindia.com/bseplus/annualreport/539289/5392890316.pdf",
+     "page": "28",
+     "quote": "the said scheme become effective from \nJune 1, 2015.",
+     "sha256": "850a9d636836c6b8479984128dd00297684e93698f8343d401b1ba0a4bebcbc1",
+     "retrieved_utc": "2026-12-25T11:10:22+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2015-06-01",
+     "url": "https://www.bseindia.com/bseplus/annualreport/539289/5392890316.pdf",
+     "page": "28",
+     "quote": "the said scheme become effective from \nJune 1, 2015",
+     "sha256": "850a9d636836c6b8479984128dd00297684e93698f8343d401b1ba0a4bebcbc1",
+     "retrieved_utc": "2026-12-25T11:10:22+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 Majesco share (Rs.5 face) for every 1 Mastek share held",
+     "url": "https://www.bseindia.com/bseplus/annualreport/539289/5392890316.pdf",
+     "page": "41",
+     "quote": "allotted 2,28,12,795 \nEquity Shares at face value of ` 5/- each",
+     "sha256": "850a9d636836c6b8479984128dd00297684e93698f8343d401b1ba0a4bebcbc1",
+     "retrieved_utc": "2026-12-25T11:10:22+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1:1; Majesco equity shares have face value Rs.5",
+     "url": "https://www.bseindia.com/bseplus/annualreport/539289/5392890316.pdf",
+     "page": "41",
+     "quote": "Equity Shares at face value of ` 5/- each",
+     "sha256": "850a9d636836c6b8479984128dd00297684e93698f8343d401b1ba0a4bebcbc1",
+     "retrieved_utc": "2026-12-25T11:10:22+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-MFSL-2016-01-27",
+  "company": "Max Financial Services Limited",
+  "symbol": "MFSL",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Shares of two companies in addition to the Max Financial (ex Max India) shares held: 1 new Max India (Rs.2) per 1 share, and 1 Max Ventures and Industries (Rs.10) per 5 shares",
+     "url": "https://nsearchives.nseindia.com/corporate/SEDISCLOSURE_15012016142542_138.zip",
+     "page": "SEDISCLOSURE.PDF#2",
+     "quote": "One equity share of Rs. 2/- each of Resulting Company 1 for every one",
+     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
+     "retrieved_utc": "2026-12-24T17:10:12+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Per Rs.2 MFSL share (retained): 1 Rs.2 share of Max India Limited (formerly Taurus Ventures) for every 1, and 1 Rs.10 share of Max Ventures and Industries for every 5",
+     "url": "https://nsearchives.nseindia.com/corporate/SEDISCLOSURE_15012016142542_138.zip",
+     "page": "SEDISCLOSURE.PDF#2",
+     "quote": "One equity share of Rs. 10/- each of Resulting Company 2 for every five",
+     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
+     "retrieved_utc": "2026-12-24T17:10:12+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Two legs: 1 new Max India (Resulting Co 1) share (Rs.2) per 1 share held, and 1 Max Ventures and Industries share (Rs.10) per 5 shares (Rs.2). Listed company (later Max Financial Services) retained."
+   },
+   {
+    "field": "entity",
+    "reading_A": {
+     "value": "Max India Limited",
+     "url": "https://nsearchives.nseindia.com/corporate/SEdisclosure13072016_13072016121817_127.zip",
+     "page": "SEdisclosure13072016.pdf#1",
+     "quote": "Max India Limited (formerly ‘Taurus",
+     "sha256": "2aa8f90a5f05d28bbd1872a226bcc6192a577a3553933f35aa38d8c8a2c350de",
+     "retrieved_utc": "2026-12-25T11:12:44+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Max India Limited",
+     "url": "https://nsearchives.nseindia.com/corporate/SEdisclosure16052016_16052016104316_606.zip",
+     "page": "SEdisclosure16052016.pdf#1",
+     "quote": "one equity share of Rs. 2/- each of Max India Limited",
+     "sha256": "698e181dd44ee419a4052d052eeae925574dc819e5a2db12b0b2539102b35d4c",
+     "retrieved_utc": "2026-12-25T11:12:11+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Max India (new, ex-Taurus Ventures); Max Ventures and Industries (ex-Capricorn Ventures)"
+   },
+   {
+    "field": "entity_2",
+    "reading_A": {
+     "value": "Max Ventures and Industries Limited",
+     "url": "https://nsearchives.nseindia.com/corporate/MVILlistingpressrelease_21062016125447_964.zip",
+     "page": "MVILlistingpressrelease.pdf#2",
+     "quote": "Max Ventures and Industries Limited (MVIL), one of the three new holding companies",
+     "sha256": "02ab08bf7ce5e02b0886da64b952ee5ffa31b41f8a35fd6c9c9ea91307dd45e4",
+     "retrieved_utc": "2026-12-25T11:12:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Max Ventures and Industries Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/MVILlistingpressrelease_21062016125447_964.zip",
+     "page": "MVILlistingpressrelease.pdf#3",
+     "quote": "equity share of Rs. 10/- each of Max Ventures and Industries",
+     "sha256": "02ab08bf7ce5e02b0886da64b952ee5ffa31b41f8a35fd6c9c9ea91307dd45e4",
+     "retrieved_utc": "2026-12-25T11:12:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Capricorn Ventures Limited (Resulting Company-2)"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Ratios stated on Rs.2 face value shares of Max India/Max Financial: 1 Rs.2 share of new Max India per 1; 1 Rs.10 share of Max Ventures per 5",
+     "url": "https://nsearchives.nseindia.com/corporate/SEDISCLOSURE_15012016142542_138.zip",
+     "page": "SEDISCLOSURE.PDF#2",
+     "quote": "One equity share of Rs. 10/- each of Resulting Company 2 for every five",
+     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
+     "retrieved_utc": "2026-12-24T17:10:12+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Ratios stated on Rs.2 MFSL shares; Max India shares Rs.2, MaxVIL shares Rs.10",
+     "url": "https://nsearchives.nseindia.com/corporate/SEdisclosure27012015_01272015140402_.zip",
+     "page": "SEdisclosure27012015.pdf#5",
+     "quote": "for every 5 equity shares of Rs. 2/- each held in Max Financial",
+     "sha256": "d1a50fc243dc4f93623fefe4c9e82b936c8c563629ffe5e7320625028076534e",
+     "retrieved_utc": "2026-12-25T11:11:53+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-RELCAPITAL-2017-09-05",
+  "company": "Reliance Capital Limited",
+  "symbol": "RELCAPITAL",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Equity shares of Reliance Home Finance Limited (Rs.10 each), in addition to the Reliance Capital shares held",
+     "url": "https://nsearchives.nseindia.com/corporate/Relcap_record_251.zip",
+     "page": "Relcap_record.pdf#1",
+     "quote": "Equity Shares of Rs.10/- of RHFL is to be issued and allotted to the\nshareholders of RCap in the ratio of 1:1.",
+     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
+     "retrieved_utc": "2026-12-24T17:10:06+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 equity share of Rs.10 of Reliance Home Finance Limited for every 1 Reliance Capital share of Rs.10, which the holder keeps",
+     "url": "https://nsearchives.nseindia.com/corporate/Relcap_record_251.zip",
+     "page": "Relcap_Details of scheme.pdf#2",
+     "quote": "Equity Share of Rs.10 each fully paid-up of Reliance Home Finance Limited for every 1",
+     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
+     "retrieved_utc": "2026-12-24T17:10:06+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Reliance Home Finance shares 1:1"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2017-09-05",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_13497_RHFL_2017_2018_20092018192736.zip",
+     "page": "AR_2017_2018.pdf#15",
+     "quote": "became effective on September 5, 2017",
+     "sha256": "eccf32076b0d45be5526f0798597aaeec716a1b6564d4068d14a551e4c7c0ee1",
+     "retrieved_utc": "2026-12-25T11:21:48+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2017-09-05",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_13497_RHFL_2017_2018_20092018192736.zip",
+     "page": "AR_2017_2018.pdf#15",
+     "quote": "became effective on September 5, 2017 on filing with the",
+     "sha256": "eccf32076b0d45be5526f0798597aaeec716a1b6564d4068d14a551e4c7c0ee1",
+     "retrieved_utc": "2026-12-25T11:21:48+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 Rs.10 share of Reliance Home Finance for every 1 Rs.10 share of Reliance Capital",
+     "url": "https://nsearchives.nseindia.com/corporate/RCL_Intimation_to_Stock_Exchanges_28102016_28102016191338_747.zip",
+     "page": "RCL_Intimation_to_Stock_Exchanges_28102016.pdf#3",
+     "quote": "1 (One) Equity Share of Rs.1 0 each fully paid-up of RHFL for every 1 (One)",
+     "sha256": "a79518d06f6173f60c6d816440db8230658e3c946cf70f798f5076e3b0b0fb17",
+     "retrieved_utc": "2026-12-25T11:17:38+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1:1, Rs.10 fully paid shares of both RHFL and Reliance Capital",
+     "url": "https://nsearchives.nseindia.com/corporate/RCL_Intimation_to_Stock_Exchanges_28102016_28102016191338_747.zip",
+     "page": "RCL_Intimation_to_Stock_Exchanges_28102016.pdf#3",
+     "quote": "of Rs.1 0 each fully paid up held in RCap",
+     "sha256": "a79518d06f6173f60c6d816440db8230658e3c946cf70f798f5076e3b0b0fb17",
+     "retrieved_utc": "2026-12-25T11:17:38+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ }
+]

@@ -1,0 +1,634 @@
+[
+ {
+  "id": "L2-RUCHISOYA",
+  "company": "Ruchi Soya Industries Limited",
+  "symbol": "RUCHISOYA",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2017-12-21",
+     "url": "https://nsearchives.nseindia.in/corporate/lettertoSE_21122017182255_964.zip",
+     "page": "lettertoSE.pdf#1",
+     "quote": "December 21, 2017",
+     "sha256": "f851c985cfadb2cb5a9cedf2c4725c94680426d000bc44478ad1ea273e9e375f",
+     "retrieved_utc": "2026-12-25T05:48:10+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2017-12-09",
+     "url": "https://nsearchives.nseindia.in/corporate/lettertoSE09122017_09122017165920_018.zip",
+     "page": "lettertoSE09122017.pdf#1",
+     "quote": "have been admitted on",
+     "sha256": "c8a1d7b2c10c34499747ce7ae9b0835adf3a2331cd4c95191aaa2951ccdd7d64",
+     "retrieved_utc": "2026-12-25T06:08:13+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2019-12-17",
+     "url": "https://nsearchives.nseindia.in/corporate/RUCHISOYA_19122019213742_letter_to_SE_dtd_19_12_2019_193.pdf",
+     "page": "1",
+     "quote": "has been reduced, consolidated, cancelled and extinguished on December 17, 2019",
+     "sha256": "b505c4951a3156e48ac73241c7299800b7688a075a8bc1bdebbed4e0aa4622d2",
+     "retrieved_utc": "2026-12-24T19:19:57+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-12-17",
+     "url": "https://nsearchives.nseindia.in/corporate/RUCHISOYA_19122019213742_letter_to_SE_dtd_19_12_2019_193.pdf",
+     "page": "1",
+     "quote": "has been reduced, consolidated, cancelled and extinguished on December 17, 2019",
+     "sha256": "b505c4951a3156e48ac73241c7299800b7688a075a8bc1bdebbed4e0aa4622d2",
+     "retrieved_utc": "2026-12-24T19:19:57+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "equity shares of Rs 2 reduced to 2 paisa each, then 100 of 2 paisa consolidated into 1 share of Rs 2 (33,41,00,722 shares into 33,41,007)",
+     "url": "https://nsearchives.nseindia.in/corporate/RUCHISOYA_07092019220325_letter_to_S_E_dtd_07092019_165.pdf",
+     "page": "6",
+     "quote": "consolidating 100 equity shares of 2 paisa each into 1 equity share of Rs. 2/- each",
+     "sha256": "26059c0f414683be2a363f6835cd5d64c81bd5760f003b24093357dd75c4ccea",
+     "retrieved_utc": "2026-12-24T17:10:00+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "100 shares of 2 paisa (reduced from Rs 2) consolidate into 1 share of Rs 2; 33,41,00,722 shares become 33,41,007",
+     "url": "https://nsearchives.nseindia.in/corporate/RUCHISOYA_07092019220325_letter_to_S_E_dtd_07092019_165.pdf",
+     "page": "6",
+     "quote": "of the RSIL shall be reduced from Rs. 66,82,01,444 divided into 33,41,00,722 equity",
+     "sha256": "26059c0f414683be2a363f6835cd5d64c81bd5760f003b24093357dd75c4ccea",
+     "retrieved_utc": "2026-12-24T17:10:00+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SBBJ",
+  "company": "State Bank of Bikaner and Jaipur",
+  "symbol": "SBBJ",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2016-05-17",
+     "url": "https://nsearchives.nseindia.in/corporate/20160517165258_17052016172333_675.zip",
+     "page": "20160517165258.pdf#1",
+     "quote": "in-principle approval of the Board of Directors of the Bank accorded to enter into negotiation with State Bank of India",
+     "sha256": "79071ef568ad56153228b980ce4e18dd76858360cfe3130f968d47782b37e195",
+     "retrieved_utc": "2026-12-25T05:28:31+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2016-08-18",
+     "url": "https://nsearchives.nseindia.in/corporate/SBBJSchemeAcq_18082016174632_210.zip",
+     "page": "SBBJSchemeAcq.pdf#1",
+     "quote": "August 18, 2016",
+     "sha256": "53ceed0987071771eca0fd6fc360857f991c0309dcce089710317a58256a4153",
+     "retrieved_utc": "2026-12-25T05:28:37+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2016-05-17"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "28 SBI equity shares of face value Re 1 for every 10 SBBJ equity shares of face value Rs 10",
+     "url": "https://nsearchives.nseindia.in/corporate/SBIN_03032017193305.zip",
+     "page": "SBIN.pdf#1",
+     "quote": "be issued in lieu of 10 equity shares of SBBJ of the Face Value of Rs. 10 each",
+     "sha256": "83d3b8325a9d0991bebc941749077ccc54fbea8b473409fd2a25191bdde117db",
+     "retrieved_utc": "2026-12-24T17:10:09+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Ratio is 28 SBI shares of Re 1 face value for every 10 SBBJ shares of Rs 10 face value",
+     "url": "https://nsearchives.nseindia.in/corporate/SBIN_03032017193305.zip",
+     "page": "SBIN.pdf#1",
+     "quote": "28 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBBJ of the Face Value of Rs. 10 each",
+     "sha256": "83d3b8325a9d0991bebc941749077ccc54fbea8b473409fd2a25191bdde117db",
+     "retrieved_utc": "2026-12-24T17:10:09+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SBT",
+  "company": "State Bank of Travancore",
+  "symbol": "SBT",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2016-05-17",
+     "url": "https://nsearchives.nseindia.in/corporate/NSEBSESBIMerger17052016_17052016174222_706.zip",
+     "page": "NSEBSESBIMerger17052016.pdf#1",
+     "quote": "in-principle approval of the Board of Directors of the Bank accorded to enter into negotiation with State Bank of India",
+     "sha256": "dfb85a2dd2878c40e2e57c1efff27cdeb78f9ab4fed2a7e78536025ec70788d1",
+     "retrieved_utc": "2026-12-24T17:08:34+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2016-08-18",
+     "url": "https://nsearchives.nseindia.in/corporate/NSEBSEMergerOutcome18082016_18082016193415_266.zip",
+     "page": "NSEBSEMergerOutcome18082016.pdf#1",
+     "quote": "at its meeting held on 18\" August, 2016 have accorded their approval to the Scheme of Acquisition",
+     "sha256": "5ba07c2fe17c8abe81b446868117e4699245e0ff5bb36e9555c69164755db860",
+     "retrieved_utc": "2026-12-25T05:28:41+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2016-05-17"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "22 SBI equity shares of face value Re 1 for every 10 SBT equity shares of face value Rs 10",
+     "url": "https://nsearchives.nseindia.in/corporate/SBIN_03032017193305.zip",
+     "page": "SBIN.pdf#1",
+     "quote": "be issued in lieu of 10 equity shares of SBT of the Face Value of Rs. 10 each",
+     "sha256": "83d3b8325a9d0991bebc941749077ccc54fbea8b473409fd2a25191bdde117db",
+     "retrieved_utc": "2026-12-24T17:10:09+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Ratio is 22 SBI shares of Re 1 face value for every 10 SBT shares of Rs 10 face value",
+     "url": "https://nsearchives.nseindia.in/corporate/SBIN_03032017193305.zip",
+     "page": "SBIN.pdf#1",
+     "quote": "22 equity shares of SBI of the Face Value of Re. 1 each to be issued in lieu of 10 equity shares of SBT of the Face Value of Rs. 10 each",
+     "sha256": "83d3b8325a9d0991bebc941749077ccc54fbea8b473409fd2a25191bdde117db",
+     "retrieved_utc": "2026-12-24T17:10:09+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SECURKLOUD",
+  "company": "SECUREKLOUD TECHNOLOGIES LIMITED",
+  "symbol": "SECURKLOUD",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2019-10-11",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML42373.pdf",
+     "page": "1",
+     "quote": "Date : October 11, 2019",
+     "sha256": "c11ee4af97884bd0a562d5dad96b2b7789fa58eb958ddcc92d5316046b2537b7",
+     "retrieved_utc": "2026-12-24T17:01:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-10-11",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML42373.pdf",
+     "page": "1",
+     "quote": "Date : October 11, 2019",
+     "sha256": "c11ee4af97884bd0a562d5dad96b2b7789fa58eb958ddcc92d5316046b2537b7",
+     "retrieved_utc": "2026-12-24T17:01:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2019-11-04",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML42373.pdf",
+     "page": "1",
+     "quote": "the trading in securities of below named companies will be suspended w.e.f. November 04, 2019",
+     "sha256": "c11ee4af97884bd0a562d5dad96b2b7789fa58eb958ddcc92d5316046b2537b7",
+     "retrieved_utc": "2026-12-24T17:01:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-11-04",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML42373.pdf",
+     "page": "1",
+     "quote": "the trading in securities of below named companies will be suspended w.e.f. November 04, 2019.",
+     "sha256": "c11ee4af97884bd0a562d5dad96b2b7789fa58eb958ddcc92d5316046b2537b7",
+     "retrieved_utc": "2026-12-24T17:01:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 5,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML45513.pdf",
+     "page": "1",
+     "quote": "Face value (in Rs.) 5",
+     "sha256": "481bf0a046a64c376965cab93141907f1fb914ee30de59452aecf2bad81e0435",
+     "retrieved_utc": "2026-12-24T17:02:05+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 5,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML45513.pdf",
+     "page": "1",
+     "quote": "Face value (in Rs.) 5",
+     "sha256": "481bf0a046a64c376965cab93141907f1fb914ee30de59452aecf2bad81e0435",
+     "retrieved_utc": "2026-12-24T17:02:05+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SHASUNPHAR",
+  "company": "Shasun Pharmaceuticals Limited",
+  "symbol": "SHASUNPHAR",
+  "differences": [
+   {
+    "field": "trading_resumed",
+    "reading_A": {
+     "value": "no",
+     "url": "https://nsearchives.nseindia.in/corporate/Strides_Shasun_-_Allotment_20112015164423.zip",
+     "page": "Strides_Shasun_-_Allotment.pdf#1",
+     "quote": "to the Shareholders of erstwhile Shasun Pharmaceuticals Limited",
+     "sha256": "33a8aac6f10534afdba1bc17a4a48966b95d1c46c6df58e873994b4a8ab67da8",
+     "retrieved_utc": "2026-12-24T17:11:13+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "no",
+     "url": "https://nsearchives.nseindia.in/corporate/SHASUN_PR_29092014144907.zip",
+     "page": "SHASUN_PR.pdf#2",
+     "quote": "Shasun will be amalgamated with and into Strides",
+     "sha256": "e857c85497c68b262570bd36df8ab169ff18b6fc38428439fa592bef71e39736",
+     "retrieved_utc": "2026-12-25T05:35:03+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "5 Strides equity shares of Rs 10 each for every 16 Shasun equity shares of Rs 2 each",
+     "url": "https://nsearchives.nseindia.in/corporate/Shasun_Star_06112015185754.zip",
+     "page": "Shasun_Star.pdf#1",
+     "quote": "exchange ratio of 5 (five) equity shares of Rs. 10/- each of Strides for every 16 (sixteen) equity shares of Rs. 2/- each held in Shasun",
+     "sha256": "69dda5bc5019be5d8200326934cc598e616b545455d74f77fe69342560d6bd95",
+     "retrieved_utc": "2026-12-24T17:11:04+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Ratio stated on Strides shares of Rs 10 each for Shasun shares of Rs 2 each",
+     "url": "https://nsearchives.nseindia.in/corporate/Shasun_Star_06112015185754.zip",
+     "page": "Shasun_Star.pdf#1",
+     "quote": "in the exchange ratio of 5 (five) equity shares of Rs. 10/- each of Strides for every 16 (sixteen) equity shares of Rs. 2/- each held in Shasun",
+     "sha256": "69dda5bc5019be5d8200326934cc598e616b545455d74f77fe69342560d6bd95",
+     "retrieved_utc": "2026-12-24T17:11:04+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SHILPI",
+  "company": "Shilpi Cable Technologies Limited",
+  "symbol": "SHILPI",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "compulsory_delisting",
+     "url": "https://nsearchives.nseindia.in/corporate/SHILPI_12022020165053_DELISTED.pdf",
+     "page": "1",
+     "quote": "Public Notice for compulsory delisting of equity shares of companies",
+     "sha256": "597025d2c87f344771740a5e7f073debe1c74b3c1534eb36fc8d3543def1b4e4",
+     "retrieved_utc": "2026-12-24T17:10:15+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.in/corporate/SHILPI_12022020165053_DELISTED.pdf",
+     "page": "1",
+     "quote": "Companies Delisted due to Liquidation.",
+     "sha256": "597025d2c87f344771740a5e7f073debe1c74b3c1534eb36fc8d3543def1b4e4",
+     "retrieved_utc": "2026-12-24T17:10:15+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "liquidation"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2019-11-26",
+     "url": "https://nsearchives.nseindia.in/corporate/rrai_02122019184738_10th_Initial_Public_Notice_26112019_English_504.pdf",
+     "page": "1",
+     "quote": "Date: November 26, 2019",
+     "sha256": "9dd0be74613bc41c1adbf5ac5224b8fa6b3386c933e2f619a8d621032667b7a1",
+     "retrieved_utc": "2026-12-24T19:22:03+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-05-01",
+     "url": "https://nsearchives.nseindia.in/corporate/SHILPI_02052019205017_LIQ_444.pdf",
+     "page": "2",
+     "quote": "Order delivered on:.01.05.2019",
+     "sha256": "7f945473cc025ed51bd6f65e8cf62219649401798858a3920ea31cf8f08b3be1",
+     "retrieved_utc": "2026-12-24T19:21:55+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2019-05-02"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SHREEASHTA",
+  "company": "Shree Ashtavinayak Cine Vision Limited",
+  "symbol": "SHREEASHTA",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "compulsory_delisting",
+     "url": "https://nsearchives.nseindia.in/corporate/5th_Initial_Public_Notice_02022018_English_02022018194230.zip",
+     "page": "5th_Initial_Public_Notice_02022018_English.pdf#1",
+     "quote": "Public Notice for compulsory delisting of equity shares of companies",
+     "sha256": "845f4342469f8c3a6f31b4e523acd57258a02cd7bf817a6e74e67c45f717a41d",
+     "retrieved_utc": "2026-12-25T05:41:28+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.in/corporate/13th_Final_Public_Notice_15062018_English_18062018180221.zip",
+     "page": "13th_Final_Public_Notice_15062018_English.pdf#1",
+     "quote": "Companies delisted due to liquidation.",
+     "sha256": "85da97c16ce98c62c56ec8ef98eb8946c791366b1262f7d3f59e14ee44216951",
+     "retrieved_utc": "2026-12-24T19:22:12+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "compulsory_delisting"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-02-02",
+     "url": "https://nsearchives.nseindia.in/corporate/5th_Initial_Public_Notice_02022018_English_02022018194230.zip",
+     "page": "5th_Initial_Public_Notice_02022018_English.pdf#1",
+     "quote": "Date: February 02, 2018",
+     "sha256": "845f4342469f8c3a6f31b4e523acd57258a02cd7bf817a6e74e67c45f717a41d",
+     "retrieved_utc": "2026-12-25T05:41:28+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2014-06-12",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SHREEASHTA&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "2014-06-12",
+     "sha256": "dc2eddab26f27e92ebe7f4b289c290e4655081fb1249c8e672072aa6e18cfd35",
+     "retrieved_utc": "2026-12-24T17:36:10+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-02-02"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SHRENUJ",
+  "company": "Shrenuj & Company Limited",
+  "symbol": "SHRENUJ",
+  "differences": [
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "none_documented",
+     "url": "https://nsearchives.nseindia.in/corporate/14th_Final_Public_Notice_27072018_English_26072018183704.zip",
+     "page": "14th_Final_Public_Notice_27072018_English.pdf#1",
+     "quote": "The Company shall be moved to the",
+     "sha256": "cfd7fea078387d1607b3346dc76e27f7564d0430398ee2c79d402c9f4e8bdb59",
+     "retrieved_utc": "2026-12-24T17:03:47+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "cash",
+     "url": "https://nsearchives.nseindia.in/corporate/14th_Final_Public_Notice_27072018_English_26072018183704.zip",
+     "page": "14th_Final_Public_Notice_27072018_English.pdf#1",
+     "quote": "The onus of giving exit to the public shareholders and providing information to the stock exchanges for fair valuation is on the promoters",
+     "sha256": "cfd7fea078387d1607b3346dc76e27f7564d0430398ee2c79d402c9f4e8bdb59",
+     "retrieved_utc": "2026-12-24T17:03:47+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "none_documented"
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/ConsolidatedResults311215_11022016181758.zip",
+     "page": "ConsolidatedResults311215.pdf#2",
+     "quote": "Face value of Rs.2/-each",
+     "sha256": "c451b6bbe898f643861c5a7a26090f3e9189c387a2bd6cf0ac8e38ae30b70dc2",
+     "retrieved_utc": "2026-12-25T05:54:31+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/ConsolidatedResults311215_11022016181758.zip",
+     "page": "ConsolidatedResults311215.pdf#2",
+     "quote": "Face value of Rs.2/-each",
+     "sha256": "c451b6bbe898f643861c5a7a26090f3e9189c387a2bd6cf0ac8e38ae30b70dc2",
+     "retrieved_utc": "2026-12-25T05:54:31+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SHRIRAMCIT",
+  "company": "Shriram City Union Finance Limited",
+  "symbol": "SHRIRAMCIT",
+  "differences": [
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2022-11-19",
+     "url": "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_19112022211821_BSENSEFORMINC28SCUFwithSTFC.pdf",
+     "page": "1",
+     "quote": "the Company has filed with the Registrar of Companies, Ministry of Corporate Affairs, the Common Order dated November 14, 2022",
+     "sha256": "e3cf65653f3fb7662089c80d6cef1808638edbcc3a90303716b78f912fecf3ee",
+     "retrieved_utc": "2026-12-25T05:39:20+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2022-11-19",
+     "url": "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_19112022211821_BSENSEFORMINC28SCUFwithSTFC.pdf",
+     "page": "1",
+     "quote": "the Company has filed with the Registrar of Companies, Ministry of Corporate Affairs, the Common Order dated November 14, 2022",
+     "sha256": "e3cf65653f3fb7662089c80d6cef1808638edbcc3a90303716b78f912fecf3ee",
+     "retrieved_utc": "2026-12-25T05:39:20+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "acquirer",
+    "reading_A": {
+     "value": "Shriram Transport Finance Company Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_16112022172154_NSEBSEDisclosureunderReg30BoardMeeting16112022.pdf",
+     "page": "1",
+     "quote": "Shriram Transport Finance Company Limited",
+     "sha256": "82bdf4861668afcf44d7a5c53aaa1767fa66dd6f8de521d036a34b8b65dcfbf2",
+     "retrieved_utc": "2026-12-24T17:10:30+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Shriram Transport Finance Company Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_16112022172154_NSEBSEDisclosureunderReg30BoardMeeting16112022.pdf",
+     "page": "1",
+     "quote": "Board of Directors of Shriram Transport Finance Company Limited",
+     "sha256": "82bdf4861668afcf44d7a5c53aaa1767fa66dd6f8de521d036a34b8b65dcfbf2",
+     "retrieved_utc": "2026-12-24T17:10:30+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "SHRIRAMFIN"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "155 STFC equity shares of Rs 10 each for every 100 SCUF equity shares of Rs 10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_12122022193215_OutcomeofBMNSEBSE.pdf",
+     "page": "1",
+     "quote": "for every 100 equity shares of Rs.10/- each fully paid up of SCUF, 155 equity shares of Rs.10/- each fully paid up of",
+     "sha256": "2666c8dfb0d648c22e1653840c6505d46b36c8fa5a65ee5c27d7266867c62854",
+     "retrieved_utc": "2026-12-24T17:10:28+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "155 STFC shares of Rs 10 for every 100 SCUF shares of Rs 10",
+     "url": "https://nsearchives.nseindia.in/corporate/SRTRANSFIN_12122022193215_OutcomeofBMNSEBSE.pdf",
+     "page": "1",
+     "quote": "for every 100 equity shares of Rs.10/- each fully paid up of SCUF, 155 equity shares of Rs.10/- each fully paid up of the Company",
+     "sha256": "2666c8dfb0d648c22e1653840c6505d46b36c8fa5a65ee5c27d7266867c62854",
+     "retrieved_utc": "2026-12-24T17:10:28+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SINTEX",
+  "company": "Sintex Industries Limited",
+  "symbol": "SINTEX",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2021-04-09",
+     "url": "https://nsearchives.nseindia.in/corporate/SINTEX_09042021172305_Invesco_NCLT_Admission.pdf",
+     "page": "1",
+     "quote": "April 9, 2021",
+     "sha256": "b4ea48fa1a3f778fa95241828b6fe81f5bf4f8066e7eca6564a87416c6b70d8f",
+     "retrieved_utc": "2026-12-25T05:51:04+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-04-09",
+     "url": "https://nsearchives.nseindia.in/corporate/SINTEX_09042021172305_Invesco_NCLT_Admission.pdf",
+     "page": "1",
+     "quote": "April 9, 2021",
+     "sha256": "b4ea48fa1a3f778fa95241828b6fe81f5bf4f8066e7eca6564a87416c6b70d8f",
+     "retrieved_utc": "2026-12-25T05:51:04+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2023-02-10"
+   },
+   {
+    "field": "trading_resumed",
+    "reading_A": {
+     "value": "no",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SINTEX&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "admission to dealings in securities of the company Sintex Industries Limited shall be withdrawn (delisted) w.e.f. March 10, 2023 pursuant to Hon",
+     "sha256": "1beea3f753d0172e0f6e12139a205d25ffb39355310bf906116724d2f31b8fd7",
+     "retrieved_utc": "2026-12-24T17:37:54+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "no",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SINTEX&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "the admission to dealings in securities of the company Sintex Industries Limited shall be withdrawn (delisted) w.e.f. March 10, 2023 pursuant to Hon ble National Company Law Tribunal (NCLT) order dated February 10, 2023.",
+     "sha256": "1beea3f753d0172e0f6e12139a205d25ffb39355310bf906116724d2f31b8fd7",
+     "retrieved_utc": "2026-12-24T17:37:54+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "yes"
+   },
+   {
+    "field": "suspended_date",
+    "reading_A": {
+     "value": "2023-02-13",
+     "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_List__20261211122353.xlsx",
+     "page": "xl/worksheets/sheet1.xml#1",
+     "quote": "<c r=\"D20\" s=\"10\"><v>44970</v></c>",
+     "sha256": "31b1941152b3f5fe81f118a13ee48dfdff6699b38d556c422a6bd83cfa45a044",
+     "retrieved_utc": "2026-12-24T17:00:15+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2023-02-13",
+     "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_List__20261211122353.xlsx",
+     "page": "xl/worksheets/sheet1.xml#1",
+     "quote": "<c r=\"D20\" s=\"10\"><v>44970</v></c>",
+     "sha256": "31b1941152b3f5fe81f118a13ee48dfdff6699b38d556c422a6bd83cfa45a044",
+     "retrieved_utc": "2026-12-24T17:00:15+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2022-03-22"
+   },
+   {
+    "field": "resumed_date",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "2022-12-12",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML54777.pdf",
+     "page": "1",
+     "quote": "the suspension of trading in equity shares of Sintex Industries Limited will be revoked w.e.f. December 12, 2022.",
+     "sha256": "d88ebbefaebb22a82682ec8fc7a22593a72aefdf55595488a118e1213f49e240",
+     "retrieved_utc": "2026-12-24T17:02:54+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2022-12-12"
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Sintex Industries Limited",
+    "symbol": "SINTEX",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/SINTEX_10022023145639_SE_Approval_Resolution_Plan.pdf",
+    "page": "1",
+    "quote": "reduction of share capital and delisting of equity shares with nil value",
+    "sha256": "d7948005ad3cc690fdc9cbb830175aaa0c464fc2e2cb6b880c8b32519e454b82",
+    "retrieved_utc": "2026-12-25T06:02:51+00:00",
+    "quote_verified": true
+   }
+  ]
+ }
+]

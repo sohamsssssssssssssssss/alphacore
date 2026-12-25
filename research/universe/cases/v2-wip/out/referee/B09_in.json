@@ -1,0 +1,785 @@
+[
+ {
+  "id": "L2-ORCHIDPHAR",
+  "company": "Orchid Pharma Limited",
+  "symbol": "ORCHIDPHAR",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "capital_reduction",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_17072019173458_Orchid_RD_250.pdf",
+     "page": "2",
+     "quote": "the existing issued, subscribed and paid-up equity share capital of Orchid",
+     "sha256": "a98e59baae330fc47d2e830aca9d688586032cc828afcb5a863a3b0b2c6300d2",
+     "retrieved_utc": "2026-12-24T17:12:39+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "insolvency_resolution",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_17072019173458_Orchid_RD_250.pdf",
+     "page": "1",
+     "quote": "has approved the resolution plan submitted by Dhanuka Laboratories Limited, Gurgaon, Haryana under Section 31 of",
+     "sha256": "a98e59baae330fc47d2e830aca9d688586032cc828afcb5a863a3b0b2c6300d2",
+     "retrieved_utc": "2026-12-24T17:12:39+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "insolvency_resolution"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2019-07-05",
+     "url": "https://nsearchives.nseindia.in/corporate/ORCHIDPHAR_05072019123225_upload0507_037.pdf",
+     "page": "4",
+     "quote": "post reduction and consoltdanon ofthe existing",
+     "sha256": "1e346e437aaf4d62cd85ee872da32199a019899360988d7b524aba0b249526f1",
+     "retrieved_utc": "2026-12-24T19:21:02+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-06-29",
+     "url": "https://nsearchives.nseindia.in/corporate/ORCHIDPHAR_01072019115908_NSETOUPLOAD0107_292.pdf",
+     "page": "1",
+     "quote": "Approval of Resolution Plan by NCLT, Chennai",
+     "sha256": "a7b0d257dbc0618fdc5d0873b8f2d5a343f4063c3c710f0f60ee6f7d3af159d6",
+     "retrieved_utc": "2026-12-24T19:20:19+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2019-07-01"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2020-03-31",
+     "url": "https://nsearchives.nseindia.in/corporate/ORCHIDPHAR_03042020160754_0304toupload.pdf",
+     "page": "1",
+     "quote": "all of which are effective from March 31, 2020",
+     "sha256": "6cdcfdabcf6fa71e1cc4c745ce942ee4deddaa5b92f2e986b6aeac6cefac0c54",
+     "retrieved_utc": "2026-12-24T19:20:15+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2020-03-31",
+     "url": "https://nsearchives.nseindia.in/corporate/ORCHIDPHAR_03042020160754_0304toupload.pdf",
+     "page": "1",
+     "quote": "all of which are effective from March 31, 2020.",
+     "sha256": "6cdcfdabcf6fa71e1cc4c745ce942ee4deddaa5b92f2e986b6aeac6cefac0c54",
+     "retrieved_utc": "2026-12-24T19:20:15+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "acquirer_face_value",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not applicable"
+    },
+    "reading_C": 10
+   },
+   {
+    "field": "shares_available_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2020-11-02",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML46195.zip",
+     "page": "CML46195.pdf#1",
+     "quote": "list of securities further admitted to dealings on the",
+     "sha256": "88b60e35026e4975f9abd24bedf040d47b5d3000fd81b66bb7f415bc8b06fd1a",
+     "retrieved_utc": "2026-12-24T17:02:13+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2020-11-02"
+   },
+   {
+    "field": "terms_dated",
+    "reading_A": {
+     "date": "2019-07-05",
+     "document": "Company letter with salient features of approved resolution plan (reduction 8,89,64,327 to 4,08,164 shares; scanned page, figures read from page image, text layer garbled)",
+     "url": "https://nsearchives.nseindia.in/corporate/ORCHIDPHAR_05072019123225_upload0507_037.pdf",
+     "page": "2",
+     "quote": "c): Reflection andConsoIIdatzbn",
+     "value": "2019-07-05",
+     "sha256": "1e346e437aaf4d62cd85ee872da32199a019899360988d7b524aba0b249526f1",
+     "retrieved_utc": "2026-12-24T19:21:02+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-07-17",
+     "document": "Company record date letter",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_17072019173458_Orchid_RD_250.pdf",
+     "page": "2",
+     "quote": "existing issued, subscribed and paid-up equity share capital of Orchid\nPharma Limited shall be reduced and consolidated from Rs.88,96,43,270 divided into\n8,89,64,327 equity shares of Rs.10 each to Rs.40,81,640 divided into 4,08,164 equity shares\nof Rs.10 each.",
+     "sha256": "a98e59baae330fc47d2e830aca9d688586032cc828afcb5a863a3b0b2c6300d2",
+     "retrieved_utc": "2026-12-24T17:12:39+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Existing 8,89,64,327 equity shares of Rs.10 each reduced and consolidated into 4,08,164 equity shares of Rs.10 each (held as on record date July 27, 2019)",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_17072019173458_Orchid_RD_250.pdf",
+     "page": "2",
+     "quote": "8,89,64,327 equity shares of Rs.10 each to Rs.40,81,640 divided into 4,08,164 equity shares",
+     "sha256": "a98e59baae330fc47d2e830aca9d688586032cc828afcb5a863a3b0b2c6300d2",
+     "retrieved_utc": "2026-12-24T17:12:39+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Ratio stated as totals: 8,89,64,327 shares of Rs.10 reduced and consolidated into 4,08,164 shares of Rs.10",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_17072019173458_Orchid_RD_250.pdf",
+     "page": "2",
+     "quote": "existing issued, subscribed and paid-up equity share capital of Orchid\nPharma Limited shall be reduced and consolidated from Rs.88,96,43,270 divided into\n8,89,64,327 equity shares of Rs.10 each to Rs.40,81,640 divided into 4,08,164 equity shares\nof Rs.10 each.",
+     "sha256": "a98e59baae330fc47d2e830aca9d688586032cc828afcb5a863a3b0b2c6300d2",
+     "retrieved_utc": "2026-12-24T17:12:39+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-ORIENTBANK",
+  "company": "Oriental Bank of Commerce",
+  "symbol": "ORIENTBANK",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1150 PNB shares of Rs.2 each for every 1000 OBC shares of Rs.10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+     "page": "1",
+     "quote": "1150 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of",
+     "sha256": "f49bee578bbfa019ae0c8673c6e3f02e49bdb8c655321e5894eb46a91d929528",
+     "retrieved_utc": "2026-12-24T17:09:07+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1150 PNB shares of Rs.2 for every 1000 OBC shares of Rs.10",
+     "url": "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+     "page": "1",
+     "quote": "1150 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of",
+     "sha256": "f49bee578bbfa019ae0c8673c6e3f02e49bdb8c655321e5894eb46a91d929528",
+     "retrieved_utc": "2026-12-24T17:09:07+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Oriental Bank of Commerce",
+    "symbol": "ORIENTBANK",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+    "page": "9",
+    "quote": "It shall come into force on the 1stday of April, 2020",
+    "sha256": "f49bee578bbfa019ae0c8673c6e3f02e49bdb8c655321e5894eb46a91d929528",
+    "retrieved_utc": "2026-12-24T17:09:07+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Punjab National Bank",
+    "symbol": "PNB",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+    "page": "9",
+    "quote": "It shall come into force on the 1stday of April, 2020",
+    "sha256": "f49bee578bbfa019ae0c8673c6e3f02e49bdb8c655321e5894eb46a91d929528",
+    "retrieved_utc": "2026-12-24T17:09:07+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Oriental Bank of Commerce / Punjab National Bank",
+    "symbol": "ORIENTBANK/PNB",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+    "page": "1",
+    "quote": "1150 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of",
+    "sha256": "f49bee578bbfa019ae0c8673c6e3f02e49bdb8c655321e5894eb46a91d929528",
+    "retrieved_utc": "2026-12-24T17:09:07+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-POLARIS",
+  "company": "POLARIS CONSULTING & SERVICES LIMITED",
+  "symbol": "POLARIS",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2017-10-31",
+     "url": "https://nsearchives.nseindia.in/corporate/SE_31_10_2017_31102017175335_859.zip",
+     "page": "SE_31_10_2017.pdf#1",
+     "quote": "for voluntary delisting of equity",
+     "sha256": "ce888984ad1dacd8c38f29fad2553f070dfead1bdfa89fd75bccc8c278c7d413",
+     "retrieved_utc": "2026-12-25T05:33:49+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2017-10-31",
+     "url": "https://nsearchives.nseindia.in/corporate/SE_31_10_2017_31102017175335_859.zip",
+     "page": "SE_31_10_2017.pdf#1",
+     "quote": "for voluntary delisting of equity",
+     "sha256": "ce888984ad1dacd8c38f29fad2553f070dfead1bdfa89fd75bccc8c278c7d413",
+     "retrieved_utc": "2026-12-25T05:33:49+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "cash_available_date",
+    "reading_A": {
+     "value": "2018-08-01",
+     "url": "https://nsearchives.nseindia.in/corporate/ltrtoSE26718_26072018170519_031.zip",
+     "page": "ltrtoSE26718.pdf#4",
+     "quote": "Exit Period Opening Date: August 1, 2018",
+     "sha256": "3bad2a5a8dbaabcfca5623550f911a9e2362f6a83ecb640b6b3386f0781457aa",
+     "retrieved_utc": "2026-12-25T05:32:20+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-08-01",
+     "url": "https://nsearchives.nseindia.in/corporate/ltrtoSE26718_26072018170519_031.zip",
+     "page": "ltrtoSE26718.pdf#4",
+     "quote": "Exit Period Opening Date: August 1, 2018",
+     "sha256": "3bad2a5a8dbaabcfca5623550f911a9e2362f6a83ecb640b6b3386f0781457aa",
+     "retrieved_utc": "2026-12-25T05:32:20+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Exit price of Rs 480 per fully paid equity share of face value Rs 5",
+     "url": "https://nsearchives.nseindia.in/corporate/ltrtose8218_08022018193333_100.zip",
+     "page": "ltrtose8218.pdf#5",
+     "quote": "equity shares of the Company with a face value of Rs. 5 each",
+     "sha256": "c758c921527e5fef237757179e7220c409f5bf0c2d0cad4cd9c60d225fc7f2ef",
+     "retrieved_utc": "2026-12-24T17:12:51+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Rs.480 per equity share of face value Rs.5",
+     "url": "https://nsearchives.nseindia.in/corporate/ltrtoSE26718_26072018170519_031.zip",
+     "page": "ltrtoSE26718.pdf#4",
+     "quote": "equity shares of face value of Rs. 5/- each of the Company",
+     "sha256": "3bad2a5a8dbaabcfca5623550f911a9e2362f6a83ecb640b6b3386f0781457aa",
+     "retrieved_utc": "2026-12-25T05:32:20+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-PSL",
+  "company": "PSL Limited",
+  "symbol": "PSL",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "compulsory_delisting",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=PSL&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "In terms of Regulation 32(1) of Securities and Exchange Board of India (Delisting of Equity Shares) Regulations, 2021",
+     "sha256": "622cff10d7a743db598ca5c7dd3e4b48f9d9526a924149f019f57abd54b0bb85",
+     "retrieved_utc": "2026-12-24T17:30:43+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "compulsory_delisting",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=PSL&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "it has been decided to delist (withdraw the admission to dealings in) equity shares of the PSL Limited w.e.f. April 21, 2023.",
+     "sha256": "622cff10d7a743db598ca5c7dd3e4b48f9d9526a924149f019f57abd54b0bb85",
+     "retrieved_utc": "2026-12-24T17:30:43+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "liquidation"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2023-04-20",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=PSL&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "it is hereby notified that it has been decided to delist (withdraw the admission to dealings in) equity shares of the PSL Limited w.e.f. April 21, 2023",
+     "sha256": "622cff10d7a743db598ca5c7dd3e4b48f9d9526a924149f019f57abd54b0bb85",
+     "retrieved_utc": "2026-12-24T17:30:43+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2023-04-20",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=PSL&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "it has been decided to delist (withdraw the admission to dealings in) equity shares of the PSL Limited w.e.f. April 21, 2023.",
+     "sha256": "622cff10d7a743db598ca5c7dd3e4b48f9d9526a924149f019f57abd54b0bb85",
+     "retrieved_utc": "2026-12-24T17:30:43+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2020-10-06"
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/finalresultssept14_14092020174636.zip",
+     "page": "finalresultssept14.pdf#2",
+     "quote": "Paid-up Equity Share Capital (Face Value of Rs. 10",
+     "sha256": "c9529260e74a6f5fdee33475a574b647c1d0abb8e5d801f3ed4545ca247beb74",
+     "retrieved_utc": "2026-12-25T05:35:53+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/finalresultssept14_14092020174636.zip",
+     "page": "finalresultssept14.pdf#2",
+     "quote": "Paid-up Equity Share Capital (Face Value of Rs. 101- each)",
+     "sha256": "c9529260e74a6f5fdee33475a574b647c1d0abb8e5d801f3ed4545ca247beb74",
+     "retrieved_utc": "2026-12-25T05:35:53+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-PUNJLLOYD",
+  "company": "Punj Lloyd Limited",
+  "symbol": "PUNJLLOYD",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2022-05-27",
+     "url": "https://nsearchives.nseindia.in/corporate/PUNJLLOYD_31052022160008_SEBILODRREG30IntimationCIRPliquidation.pdf",
+     "page": "2",
+     "quote": "Order Pronounced on: 27/05/2022",
+     "sha256": "7b7ec58a7e47a7c664f48ebf334f540e574532656737b5f049e1ccbe7c0f44f4",
+     "retrieved_utc": "2026-12-24T17:09:21+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2022-05-31",
+     "url": "https://nsearchives.nseindia.in/corporate/PUNJLLOYD_31052022160008_SEBILODRREG30IntimationCIRPliquidation.pdf",
+     "page": "1",
+     "quote": "May 31,2022",
+     "sha256": "7b7ec58a7e47a7c664f48ebf334f540e574532656737b5f049e1ccbe7c0f44f4",
+     "retrieved_utc": "2026-12-24T17:09:21+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2022-05-31"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2026-03-24",
+     "url": "https://nsearchives.nseindia.in/corporate/PUNJLLOYD_01062026214640_LetterOutcome.pdf",
+     "page": "47",
+     "quote": "w.e.f March 24, 2026 is Rs. 1,000,000/- divided",
+     "sha256": "11354ab264b06b469287ca880ccab6edb6bca278a22c9c612b6b01857e420ab2",
+     "retrieved_utc": "2026-12-25T05:40:48+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    },
+    "reading_C": null
+   },
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "cancelled",
+     "url": "https://nsearchives.nseindia.in/corporate/PUNJLLOYD_13022026195906_SEBILODRREG30SEIntimationimplementtionplan130226_.pdf",
+     "page": "1",
+     "quote": "shall stand cancelled for NIL consideration",
+     "sha256": "21676312024915253c50274d92dba710a70f021885cc8e26a20417e461f9dd88",
+     "retrieved_utc": "2026-12-25T05:37:40+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "cancelled",
+     "url": "https://nsearchives.nseindia.in/corporate/PUNJLLOYD_01062026214640_LetterOutcome.pdf",
+     "page": "47",
+     "quote": "the entire existing Paid up Share Capital of the Company Comprising of 33,55,95,745",
+     "sha256": "11354ab264b06b469287ca880ccab6edb6bca278a22c9c612b6b01857e420ab2",
+     "retrieved_utc": "2026-12-25T05:40:48+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "none_documented"
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/PUNJLLOYD_01062026214640_LetterOutcome.pdf",
+     "page": "47",
+     "quote": "Equity Shares with a Face Value of Rs. 2/- per share stands extinguished",
+     "sha256": "11354ab264b06b469287ca880ccab6edb6bca278a22c9c612b6b01857e420ab2",
+     "retrieved_utc": "2026-12-25T05:40:48+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 2,
+     "url": "https://nsearchives.nseindia.in/corporate/PUNJLLOYD_01062026214640_LetterOutcome.pdf",
+     "page": "47",
+     "quote": "Equity Shares with a Face Value of Rs. 2/- per share stands extinguished.",
+     "sha256": "11354ab264b06b469287ca880ccab6edb6bca278a22c9c612b6b01857e420ab2",
+     "retrieved_utc": "2026-12-25T05:40:48+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "33,55,95,745 existing equity shares of Rs.2 each extinguished for nil consideration",
+     "url": "https://nsearchives.nseindia.in/corporate/PUNJLLOYD_01062026214640_LetterOutcome.pdf",
+     "page": "47",
+     "quote": "the entire existing Paid up Share Capital of the Company Comprising of 33,55,95,745",
+     "sha256": "11354ab264b06b469287ca880ccab6edb6bca278a22c9c612b6b01857e420ab2",
+     "retrieved_utc": "2026-12-25T05:40:48+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-RANBAXY",
+  "company": "Ranbaxy Laboratories Limited",
+  "symbol": "RANBAXY",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2014-04-06",
+     "url": "https://nsearchives.nseindia.in/corporate/SUNPHARMA_pr_07042014_04072014082402_1.zip",
+     "page": "SUNPHARMA_pr_07042014.pdf#1",
+     "quote": "April 6, 2014",
+     "sha256": "09a46884d01ea46f7652e71561cbe82ddeb4fc5b4f4266557c28b35c2c09a82d",
+     "retrieved_utc": "2026-12-25T05:45:22+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2014-04-06",
+     "url": "https://nsearchives.nseindia.in/corporate/SUNPHARMA_pr_07042014_04072014082402_1.zip",
+     "page": "SUNPHARMA_pr_07042014.pdf#1",
+     "quote": "Mumbai and Gurgaon, India: April 6, 2014",
+     "sha256": "09a46884d01ea46f7652e71561cbe82ddeb4fc5b4f4266557c28b35c2c09a82d",
+     "retrieved_utc": "2026-12-25T05:45:22+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2014-04-07"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "8 Sun Pharma equity shares of Re.1 each for every 10 Ranbaxy equity shares of Rs.5 each",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RANBAXY&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "Record Date as April 7, 2015 to determine the names of the shareholders of erstwhile Ranbaxy who would be entitled to receive 8 ( eight) equity shares of Re.1 each of the Company for every 10 (ten) equity shares of Rs.5 each",
+     "sha256": "137a6509be65f30d77fc2d60f9d0169eaa089aadccde57eddb2a3bf01e6cf8db",
+     "retrieved_utc": "2026-12-24T17:31:35+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "8 Sun shares of Re.1 for every 10 Ranbaxy shares of Rs.5 (press release: 0.8 for each)",
+     "url": "https://nsearchives.nseindia.in/corporate/sunpharma_04102015175001_1.zip",
+     "page": "sunpharma.pdf#1",
+     "quote": "(eight) equity shares of Re. 1 each of the\nCompany for every 10 (ten) equity shares of Rs,5 each of erstwhile Ranbaxy held.",
+     "sha256": "42a843aede257cafe3424f6db88c13894efe4b941caab238448c8a2ed328b132",
+     "retrieved_utc": "2026-12-24T17:13:06+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Ranbaxy Laboratories Limited",
+    "symbol": "RANBAXY",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/SUNPHARMA_update00000_03242015170402_1.zip",
+    "page": "SUNPHARMA_update00000.pdf#1",
+    "quote": "which is in the nature of merger of",
+    "sha256": "73524abd03227ef16b89e113f777c6aed2b5b3e20118b6664a61ad441bce7fe6",
+    "retrieved_utc": "2026-12-24T17:10:33+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Sun Pharmaceutical Industries Limited",
+    "symbol": "SUNPHARMA",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/SUNPHARMA_update00000_03242015170402_1.zip",
+    "page": "SUNPHARMA_update00000.pdf#1",
+    "quote": "which is in the nature of merger of",
+    "sha256": "73524abd03227ef16b89e113f777c6aed2b5b3e20118b6664a61ad441bce7fe6",
+    "retrieved_utc": "2026-12-24T17:10:33+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Ranbaxy / Sun Pharma",
+    "symbol": "RANBAXY/SUNPHARMA",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/sunpharma_04102015175001_1.zip",
+    "page": "sunpharma.pdf#1",
+    "quote": "(eight) equity shares of Re. 1 each of the\nCompany for every 10 (ten) equity shares of Rs,5 each of erstwhile Ranbaxy held.",
+    "sha256": "42a843aede257cafe3424f6db88c13894efe4b941caab238448c8a2ed328b132",
+    "retrieved_utc": "2026-12-24T17:13:06+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-RCOM",
+  "company": "Reliance Communications Limited",
+  "symbol": "RCOM",
+  "differences": [
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 5,
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "RCOM,Reliance Communications Limited,BE,06-MAR-2006,5,1,INE330H01018,5",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 5,
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "RCOM,Reliance Communications Limited,BE,06-MAR-2006,5,1,INE330H01018,5",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Reliance Communications Limited",
+    "symbol": "RCOM",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RCOM&from_date=01-01-2012&to_date=20-12-2026",
+    "page": "1",
+    "quote": "SSTL Scheme of Arrangement made effective",
+    "sha256": "f291427069053328151a93962ea2b05887aebc7eacaae661d127aecc9db12ec9",
+    "retrieved_utc": "2026-12-25T05:49:01+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-REIAGROLTD",
+  "company": "Rei Agro Limited",
+  "symbol": "REIAGROLTD",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2017-08-24",
+     "url": "https://nsearchives.nseindia.in/corporate/19871_AAA_31082017155004.zip",
+     "page": "19871_AAA.pdf#1",
+     "quote": "vide its order dated 24% August, 2017",
+     "sha256": "5f884214ca5df6c799870ac5cf021fbadd78d6c91d41a22234bb59f22ab04fbc",
+     "retrieved_utc": "2026-12-25T05:50:30+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2017-08-29",
+     "url": "https://nsearchives.nseindia.in/corporate/19871_AAA_31082017155004.zip",
+     "page": "19871_AAA.pdf#1",
+     "quote": "Dated: 29th August, 2017",
+     "sha256": "5f884214ca5df6c799870ac5cf021fbadd78d6c91d41a22234bb59f22ab04fbc",
+     "retrieved_utc": "2026-12-25T05:50:30+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2017-09-25"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-RELCAPITAL",
+  "company": "Reliance Capital Limited",
+  "symbol": "RELCAPITAL",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2024-02-27",
+     "url": "https://nsearchives.nseindia.in/corporate/RELCAPITAL_27022024105324_Intimation_to_SE_NCLT_plan_approved.pdf",
+     "page": "1",
+     "quote": "has orally pronounced an order today i.e. February 27, 2024",
+     "sha256": "2678ad5ef075909fe5cd1c02dcbe02cd17f1c86e580864450a5d64edff15e34d",
+     "retrieved_utc": "2026-12-25T05:54:04+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2024-02-27",
+     "url": "https://nsearchives.nseindia.in/corporate/RELCAPITAL_27022024105324_Intimation_to_SE_NCLT_plan_approved.pdf",
+     "page": "1",
+     "quote": "February 27, 2024",
+     "sha256": "2678ad5ef075909fe5cd1c02dcbe02cd17f1c86e580864450a5d64edff15e34d",
+     "retrieved_utc": "2026-12-25T05:54:04+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2024-02-29"
+   },
+   {
+    "field": "acquirer",
+    "reading_A": {
+     "value": "IndusInd International Holdings Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/RELCAPITAL_28022024102347_NCLT_detailed_disclosure_28022024.pdf",
+     "page": "1",
+     "quote": "IndusInd International Holdings",
+     "sha256": "992f79be62b7812a49dca6f1d3b337c9d4e8ae96f54883d028d2bb342ac20e8b",
+     "retrieved_utc": "2026-12-24T17:09:51+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "IndusInd International Holdings Ltd.",
+     "url": "https://nsearchives.nseindia.in/corporate/RELCAPITAL_27022024105324_Intimation_to_SE_NCLT_plan_approved.pdf",
+     "page": "1",
+     "quote": "submitted by IndusInd International Holdings Ltd.",
+     "sha256": "2678ad5ef075909fe5cd1c02dcbe02cd17f1c86e580864450a5d64edff15e34d",
+     "retrieved_utc": "2026-12-25T05:54:04+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Entire existing share capital cancelled for NIL consideration; public shareholding after plan: NIL",
+     "url": "https://nsearchives.nseindia.in/corporate/RELCAPITAL_28022024102347_NCLT_detailed_disclosure_28022024.pdf",
+     "page": "2",
+     "quote": "the entire existing share capital of RCL is proposed to be cancelled and extinguished for",
+     "sha256": "992f79be62b7812a49dca6f1d3b337c9d4e8ae96f54883d028d2bb342ac20e8b",
+     "retrieved_utc": "2026-12-24T17:09:51+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Reliance Capital Limited",
+    "symbol": "RELCAPITAL",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/RELCAPITAL_28022024102347_NCLT_detailed_disclosure_28022024.pdf",
+    "page": "5",
+    "quote": "the entire existing share capital of RCL is proposed to be cancelled and extinguished for",
+    "sha256": "992f79be62b7812a49dca6f1d3b337c9d4e8ae96f54883d028d2bb342ac20e8b",
+    "retrieved_utc": "2026-12-24T17:09:51+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-ROLTA",
+  "company": "Rolta India Limited",
+  "symbol": "ROLTA",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2025-12-15",
+     "url": "https://nsearchives.nseindia.in/corporate/ROLTA_31122025190947_RoltaRecordDateDisclosure.pdf",
+     "page": "1",
+     "quote": "vide its order dated December 15, 2025",
+     "sha256": "b1ae7bb577e508d504e58324dafed75eaede5e7e28c9775c02f0aa363cee481d",
+     "retrieved_utc": "2026-12-24T17:09:57+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2025-12-15",
+     "url": "https://nsearchives.nseindia.in/corporate/ROLTA_15122025162710_Rolta_Resolution_Plan_1512.pdf",
+     "page": "1",
+     "quote": "December 15, 2025",
+     "sha256": "8a60b1697728f042f443497b67a69934546d52243224d65f58cdb745d2126bcb",
+     "retrieved_utc": "2026-12-25T05:55:06+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2025-12-31"
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/ROLTA_30052025224953_Standalone_Consol_March_2025.pdf",
+     "page": "8",
+     "quote": "Paid up Equity Share Capital (Face value X 10 each)",
+     "sha256": "90ef5d89720f13f4e8a9f273f150b84ebe246768de0bb22aaaaaffcb007b1b3a",
+     "retrieved_utc": "2026-12-25T05:55:48+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/ROLTA_30052025224953_Standalone_Consol_March_2025.pdf",
+     "page": "8",
+     "quote": "Paid up Equity Share Capital (Face value X 10 each)",
+     "sha256": "90ef5d89720f13f4e8a9f273f150b84ebe246768de0bb22aaaaaffcb007b1b3a",
+     "retrieved_utc": "2026-12-25T05:55:48+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Entire existing paid-up share capital to be cancelled without payment; liquidation value to equity shareholders NIL",
+     "url": "https://nsearchives.nseindia.in/corporate/ROLTA_16122025231700_Signed_Detailed_Disclosure_-_16122025_.pdf",
+     "page": "9",
+     "quote": "alributable to the equity shareholders is NIL",
+     "sha256": "9d30fd1edfd01c03c4a4adcd101385705a742f122a2bc1c5b69c0fa044300621",
+     "retrieved_utc": "2026-12-25T05:55:16+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Rolta India Limited",
+    "symbol": "ROLTA",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/ROLTA_16122025231700_Signed_Detailed_Disclosure_-_16122025_.pdf",
+    "page": "8",
+    "quote": "completely cancelled and all rights of the shareholders are proposed to be exbnguished",
+    "sha256": "9d30fd1edfd01c03c4a4adcd101385705a742f122a2bc1c5b69c0fa044300621",
+    "retrieved_utc": "2026-12-25T05:55:16+00:00",
+    "quote_verified": true
+   }
+  ]
+ }
+]

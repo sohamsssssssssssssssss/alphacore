@@ -1,0 +1,112 @@
+{"id": "L2-SREINFRA", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-SREINFRA", "field": "holder_outcome", "result": "ok", "note": ""}
+{"id": "L2-SUJANATOW", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-SUJANATOW", "field": "effective_date", "result": "error", "note": "DISPUTED not borne out: both readings are the same 2013-09-11 from circular CML24364, which dates re-admission (shares_available_date), not effect of the consolidation; no document seen states an effective date (record date 2013-08-10, suspension from 2013-08-07 are not one), so value should be 'not found'; no override written"}
+{"id": "L2-SUJANATOW", "field": "shares_available_date", "result": "ok", "note": ""}
+{"id": "L2-SUPPETRO", "field": "announced_date", "result": "weak", "note": "date on page, not in quote"}
+{"id": "L2-SUPPETRO", "field": "effective_date", "result": "weak", "note": "2022-04-08 is a record date 'for the purpose of giving effect'; no document seen states it as the effective date (INC-28 filed 2022-03-29, RoC approval 2022-04-19)"}
+{"id": "L2-SUPPETRO", "field": "holder_outcome", "result": "weak", "note": "quote shows the Rs 6 cash; shares kept (face value Rs 10 to Rs 4) only in the rest of the passage, not in quote"}
+{"id": "L2-SUPPETRO", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-SUPREMEINF", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-SUPREMEINF", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L2-SUPREMEINF", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-SYNDIBANK", "field": "acquirer_face_value", "result": "ok", "note": ""}
+{"id": "L2-SYNDIBANK", "field": "announced_date", "result": "weak", "note": "date on page, not in quote"}
+{"id": "L2-SYNDIBANK", "field": "swap_old_shares", "result": "ok", "note": ""}
+{"id": "L2-SYNDIBANK", "field": "terms_dated", "result": "weak", "note": "date on page, not in quote"}
+{"id": "L2-TATASTLBSL", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-TECHNO", "field": "acquirer_symbol", "result": "weak", "note": "quote 'Symbol TECHNOE' does not name the company or show it is the acquirer (CML39548 pdf#1-2 does)"}
+{"id": "L2-TECHNO", "field": "trading_resumed", "result": "weak", "note": "quote shows the suspension only; non-resumption not in quote"}
+{"id": "L2-TUBEINVEST", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-TULIP", "field": "announced_date", "result": "ok", "note": "28 Feb and 18 May documents both exist; by the earliest-announcement convention 2018-02-28 (initial notice, also cited in the 18 May letter) looks settleable"}
+{"id": "L2-TULIP", "field": "event_type", "result": "weak", "note": "both listed readings are identical; the real conflict is in the same letter's body (delisted by BSE 'due to liquidation'), not quoted"}
+{"id": "L2-TULIP", "field": "suspended_date", "result": "ok", "note": ""}
+{"id": "L2-UBHOLDINGS", "field": "announced_date", "result": "weak", "note": "both listed readings are the 2017-02-08 winding-up letter; the competing date (NSE 7th initial public notice, proposed compulsory delisting, 2018-05-22, names UBHL) is not listed"}
+{"id": "L2-UBHOLDINGS", "field": "event_type", "result": "weak", "note": "both listed readings are 'liquidation', so no conflict is shown; final notice itself puts UBHL under section II 'delisted due to liquidation'; the only compulsory-delisting support seen is the 2018-05-22 initial notice, not quoted"}
+{"id": "L2-UBHOLDINGS", "field": "suspended_date", "result": "ok", "note": ""}
+{"id": "L2-UBHOLDINGS", "field": "trading_resumed", "result": "weak", "note": "'no' quote is a note to section I (compulsory delisting) but UBHL is in section II; CML35606 is the proper source; no/yes turns on whether weekly trade-for-trade counts, not on a document conflict"}
+{"id": "L2-UJJIVAN", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-UNITEDBNK", "field": "announced_date", "result": "weak", "note": "date on page, not in quote"}
+{"id": "L2-UTTAMSTL", "field": "cash_per_share", "result": "ok", "note": ""}
+{"id": "L2-UTTAMSTL", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-VARUNSHIP", "field": "acquirer", "result": "weak", "note": "quote says 'VRL' only, not the legal name Varun Resources Limited"}
+{"id": "L2-VARUNSHIP", "field": "announced_date", "result": "weak", "note": "quote is only the letter date; merger of VSCL is stated in the body (pdf#1-2), not in quote"}
+{"id": "L2-VARUNSHIP", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-VARUNSHIP", "field": "holder_outcome", "result": "weak", "note": "quote says VSCL ceases to exist, not that holders get shares (pdf#14 'Four [4] equity shares' does)"}
+{"id": "L2-VARUNSHIP", "field": "swap_new_shares", "result": "ok", "note": ""}
+{"id": "L2-VARUNSHIP", "field": "swap_old_shares", "result": "ok", "note": ""}
+{"id": "L2-VARUNSHIP", "field": "trading_resumed", "result": "weak", "note": "quote shows the suspension only; non-resumption not in quote"}
+{"id": "L2-VIDEOIND", "field": "announced_date", "result": "weak", "note": "date on page, not in quote"}
+{"id": "L2-VIDEOIND", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L2-VIDEOIND", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-VIJAYABANK", "field": "announced_date", "result": "weak", "note": "date on page, not in quote"}
+{"id": "L2-WABCOINDIA", "field": "announced_date", "result": "weak", "note": "date on page, not in quote"}
+{"id": "L2-WYETH", "field": "announced_date", "result": "weak", "note": "quote is only the letter date; amalgamation approval is in the body, not in quote"}
+{"id": "L3-ABIRLANUVO-2016-01-20", "field": "entity", "result": "ok", "note": ""}
+{"id": "L3-ABIRLANUVO-2016-01-20", "field": "what_holder_got", "result": "ok", "note": ""}
+{"id": "L3-ADANIENT-2015-06-03", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L3-ADANIENT-2015-06-03", "field": "entity", "result": "ok", "note": ""}
+{"id": "L3-ADANIENT-2015-06-03", "field": "entity_2", "result": "ok", "note": ""}
+{"id": "L3-ADANIENT-2015-06-03", "field": "entity_3", "result": "ok", "note": ""}
+{"id": "L3-ADANIENT-2015-06-03", "field": "new_shares", "result": "ok", "note": "page image checked"}
+{"id": "L3-ADANIENT-2015-06-03", "field": "old_shares", "result": "ok", "note": "page image checked"}
+{"id": "L3-ADANIENT-2015-06-03", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-ADANIENT-2018-04-05", "field": "effective_date", "result": "weak", "note": "appointed date: AR says 'became effective from its appointed date of 1st April, 2018'; no separate effective date found"}
+{"id": "L3-ADANIENT-2018-04-05", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-ADANIENT-2018-09-06", "field": "effective_date", "result": "weak", "note": "appointed date: AR says 'effective from its appointed date of 28th August, 2018'; no separate effective date found"}
+{"id": "L3-ADANIENT-2018-09-06", "field": "terms_dated", "result": "weak", "note": "date on page, not in quote (18 January 2018 is on pdf#1)"}
+{"id": "L3-ADANIENT-2018-09-06", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-ARVIND-2015-05-28", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L3-ARVIND-2015-05-28", "field": "entity", "result": "ok", "note": ""}
+{"id": "L3-ARVIND-2015-05-28", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-BALKRISIND-2015-03-24", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-BSOFT-2019-01-24", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-CENTURYPLY-2013-07-18", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-CESC-2018-10-30", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L3-CESC-2018-10-30", "field": "entity", "result": "ok", "note": ""}
+{"id": "L3-CESC-2018-10-30", "field": "new_shares", "result": "ok", "note": ""}
+{"id": "L3-CESC-2018-10-30", "field": "old_shares", "result": "ok", "note": ""}
+{"id": "L3-CESC-2018-10-30", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-CGPOWER-2016-03-15", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-FRETAIL-2017-11-29", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-GAYAPROJ-2018-01-30", "field": "entity", "result": "ok", "note": ""}
+{"id": "L3-GAYAPROJ-2018-01-30", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-GRASIM-2017-07-19", "field": "scheme_effect", "result": "ok", "note": ""}
+{"id": "L3-GRASIM-2017-07-19", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-IIFL-2017-10-17", "field": "basis", "result": "ok", "note": ""}
+{"id": "L3-IIFL-2017-10-17", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-IIFL-2019-05-30", "field": "entity", "result": "ok", "note": ""}
+{"id": "L3-IIFL-2019-05-30", "field": "new_shares", "result": "ok", "note": ""}
+{"id": "L3-IIFL-2019-05-30", "field": "old_shares", "result": "ok", "note": ""}
+{"id": "L3-IIFL-2019-05-30", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-JINDALSAW-2016-08-25", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-JSL-2015-11-19", "field": "scheme_effect", "result": "ok", "note": ""}
+{"id": "L3-JSL-2015-11-19", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-MARICO-2013-11-01", "field": "allotment_date", "result": "ok", "note": ""}
+{"id": "L3-MARICO-2013-11-01", "field": "basis", "result": "ok", "note": ""}
+{"id": "L3-MARICO-2013-11-01", "field": "what_holder_got", "result": "weak", "note": "retention not in quote; fractions-for-cash and interim dividend also not in quote"}
+{"id": "L3-MASTEK-2015-06-12", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L3-MASTEK-2015-06-12", "field": "entity", "result": "ok", "note": ""}
+{"id": "L3-MASTEK-2015-06-12", "field": "what_holder_got", "result": "ok", "note": ""}
+{"id": "L3-MFSL-2016-01-27", "field": "allotment_date", "result": "ok", "note": ""}
+{"id": "L3-MFSL-2016-01-27", "field": "entity", "result": "ok", "note": ""}
+{"id": "L3-MFSL-2016-01-27", "field": "entity_2", "result": "ok", "note": ""}
+{"id": "L3-MFSL-2016-01-27", "field": "what_holder_got", "result": "weak", "note": "quote says 'Resulting Company 1/2', names Max India / MVIL and retention not in quote"}
+{"id": "L3-RELCAPITAL-2017-09-05", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L3-RELCAPITAL-2017-09-05", "field": "old_shares", "result": "ok", "note": ""}
+{"id": "L3-RELCAPITAL-2017-09-05", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-SINTEX-2017-05-25", "field": "new_shares", "result": "ok", "note": ""}
+{"id": "L3-SINTEX-2017-05-25", "field": "old_shares", "result": "ok", "note": ""}
+{"id": "L3-SINTEX-2017-05-25", "field": "what_holder_got", "result": "weak", "note": "two demerger legs and retention not in quote"}
+{"id": "L3-STAR-2018-04-06", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-STLTECH-2016-06-15", "field": "default_option", "result": "ok", "note": ""}
+{"id": "L3-STLTECH-2016-06-15", "field": "preference_alternative", "result": "weak", "note": "quote lacks the per-5-shares ratio and the Rs 112.30 exit (same page pdf#3)"}
+{"id": "L3-STLTECH-2016-06-15", "field": "what_holder_got", "result": "weak", "note": "quote gives the equity leg only; preference leg, retention and non-resident rule (pdf#25-26, confirmed) not in quote"}
+{"id": "L3-SUNDARMFIN-2018-02-01", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-VIYASH-2018-04-06", "field": "allotment_date", "result": "ok", "note": ""}
+{"id": "L3-VIYASH-2018-04-06", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-WELCORP-2014-02-18", "field": "what_holder_got", "result": "weak", "note": "retention not in quote"}
+{"id": "L3-WIPRO-2013-04-09", "field": "default_option", "result": "weak", "note": "quote stops before the 1.65 ratio (same page, image checked)"}
+{"id": "L3-WIPRO-2013-04-09", "field": "entity", "result": "ok", "note": ""}
+{"id": "L3-WIPRO-2013-04-09", "field": "preference_alternative", "result": "weak", "note": "quote says 'Resulting Company'; resident-only limit and Wipro Enterprises name not in quote (same page)"}
+{"id": "L3-WIPRO-2013-04-09", "field": "what_holder_got", "result": "weak", "note": "quote gives the equity leg only; preference, exchange, default, custodian and retention not in quote"}

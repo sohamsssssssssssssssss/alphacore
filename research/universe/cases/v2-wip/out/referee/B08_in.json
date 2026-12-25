@@ -1,0 +1,737 @@
+[
+ {
+  "id": "L2-MANPASAND",
+  "company": "Manpasand Beverages Limited",
+  "symbol": "MANPASAND",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "compulsory_delisting",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML69465.pdf",
+     "page": "1",
+     "quote": "which has been compulsorily delisted by BSE Limited",
+     "sha256": "f82f6273b2a356d3ab991793fc86a2ddbfe379a2e7a960fec8fbabaee50bc433",
+     "retrieved_utc": "2026-12-24T19:19:41+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "compulsory_delisting",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML69465.pdf",
+     "page": "1",
+     "quote": "compulsorily delisted by BSE Limited",
+     "sha256": "f82f6273b2a356d3ab991793fc86a2ddbfe379a2e7a960fec8fbabaee50bc433",
+     "retrieved_utc": "2026-12-24T19:19:41+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "suspension"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2025-08-04",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML69465.pdf",
+     "page": "1",
+     "quote": "Date: August 04, 2025",
+     "sha256": "f82f6273b2a356d3ab991793fc86a2ddbfe379a2e7a960fec8fbabaee50bc433",
+     "retrieved_utc": "2026-12-24T19:19:41+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2025-08-04",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML69465.pdf",
+     "page": "1",
+     "quote": "Download Ref No: NSE/CML/69465 Date: August 04, 2025",
+     "sha256": "f82f6273b2a356d3ab991793fc86a2ddbfe379a2e7a960fec8fbabaee50bc433",
+     "retrieved_utc": "2026-12-24T19:19:41+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "continues",
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/FPN%20Manpasand%20English%202.pdf",
+     "page": "1",
+     "quote": "subject to the option of the public shareholders to retain their shares",
+     "sha256": "e001e55fd25172d14058397267ddf9839e7fc97d0f2e5f89e6791844dd90ac6d",
+     "retrieved_utc": "2026-12-24T19:19:49+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "none_documented",
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/FPN%20Manpasand%20English%202.pdf",
+     "page": "1",
+     "quote": "the promoter(s) of the company shall acquire the delisted equity shares from the public shareholders by paying them the value",
+     "sha256": "e001e55fd25172d14058397267ddf9839e7fc97d0f2e5f89e6791844dd90ac6d",
+     "retrieved_utc": "2026-12-24T19:19:49+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "none_documented"
+   },
+   {
+    "field": "suspended_date",
+    "reading_A": {
+     "value": "2019-11-04",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML42373.pdf",
+     "page": "1",
+     "quote": "the trading in securities of below \r\nnamed companies will be suspended w.e.f. November 04, 2019",
+     "sha256": "c11ee4af97884bd0a562d5dad96b2b7789fa58eb958ddcc92d5316046b2537b7",
+     "retrieved_utc": "2026-12-24T17:01:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-11-04",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML42373.pdf",
+     "page": "1",
+     "quote": "the trading in securities of below named companies will be suspended w.e.f. November 04, 2019.",
+     "sha256": "c11ee4af97884bd0a562d5dad96b2b7789fa58eb958ddcc92d5316046b2537b7",
+     "retrieved_utc": "2026-12-24T17:01:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/Outcomesofboardmeeting_10082017125918_837.zip",
+     "page": "pOutcomesofboardmeeting.pdf#2",
+     "quote": "Paid-up equity share capital (Face Value per share Rs.10/-)",
+     "sha256": "acf08f5749b79e87261cde5a0d4cc5e504cf003dcc1024d978c11d04bbc9bfa7",
+     "retrieved_utc": "2026-12-24T19:21:06+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/Outcomesofboardmeeting_10082017125918_837.zip",
+     "page": "Outcomesofboardmeeting.pdf#2",
+     "quote": "Paid-up equity share capital (Face Value per share Rs.10/-)",
+     "sha256": "acf08f5749b79e87261cde5a0d4cc5e504cf003dcc1024d978c11d04bbc9bfa7",
+     "retrieved_utc": "2026-12-24T19:21:06+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "fair value per share payable by promoters on delisted equity shares; no face value or share count stated",
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/FPN%20Manpasand%20English%202.pdf",
+     "page": "1",
+     "quote": "Fair value \r\n(Rs. per \r\nshare)",
+     "sha256": "e001e55fd25172d14058397267ddf9839e7fc97d0f2e5f89e6791844dd90ac6d",
+     "retrieved_utc": "2026-12-24T19:19:49+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-MAXINDIA",
+  "company": "Max India Limited",
+  "symbol": "MAXINDIA",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "99 MHIL shares of Rs.10 for every 100 Max India shares of Rs.2 (merger); separately 1 Advaita share of Rs.10 for every 5 Max India shares of Rs.2 (demerger)",
+     "url": "https://nsearchives.nseindia.in/corporate/MAXINDIA_01062020145346_DISMAXRECDATEINTIMATION01062020.pdf",
+     "page": "1",
+     "quote": "99 Equity Shares, of a face value of Rs. 10 each. of Max Healthcare Institute Limited, for every 100 Equity Shares, of a face value of Rs. 2 each, held by them in Max India.",
+     "sha256": "6acc3e1a63e37b19ee4e7cdfd0ccc8674c1f48dc06b54861894f7cd3cec1ceda",
+     "retrieved_utc": "2026-12-24T17:08:01+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "99 Rs 10 MHIL shares per 100 Max India shares of Rs 2; separately 1 Rs 10 Advaita (new Max India) share per 5 Max India shares",
+     "url": "https://nsearchives.nseindia.in/corporate/MAXINDIA_01062020145346_DISMAXRECDATEINTIMATION01062020.pdf",
+     "page": "1",
+     "quote": "1 Equity Share, of a face value of Rs. 10 each, fully paid up. of the Advaita Allied Health Services Limited for every 5 Equity Shares, of a face value of Rs. 2 each",
+     "sha256": "6acc3e1a63e37b19ee4e7cdfd0ccc8674c1f48dc06b54861894f7cd3cec1ceda",
+     "retrieved_utc": "2026-12-24T17:08:01+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Max India Limited",
+    "symbol": "MAXINDIA",
+    "type": "demerger",
+    "ex_date": "2020-06-15",
+    "url": "https://nsearchives.nseindia.in/corporate/MAXINDIA_01062020145346_DISMAXRECDATEINTIMATION01062020.pdf",
+    "page": "1",
+    "quote": "Monday, 15th June, 2020 has been fixed as the Record Date 1",
+    "sha256": "6acc3e1a63e37b19ee4e7cdfd0ccc8674c1f48dc06b54861894f7cd3cec1ceda",
+    "retrieved_utc": "2026-12-24T17:08:01+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Max India Limited",
+    "symbol": "MAXINDIA",
+    "type": "demerger",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/MAXINDIA_01062020145346_DISMAXRECDATEINTIMATION01062020.pdf",
+    "page": "3",
+    "quote": "Demerger of Demerged Undertaking 1 (as defined in the Scheme) from Max India into",
+    "sha256": "6acc3e1a63e37b19ee4e7cdfd0ccc8674c1f48dc06b54861894f7cd3cec1ceda",
+    "retrieved_utc": "2026-12-24T17:08:01+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Max Healthcare Institute Limited",
+    "symbol": "MAXHEALTH",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/MAXINDIA_01062020145346_DISMAXRECDATEINTIMATION01062020.pdf",
+    "page": "3",
+    "quote": "Amalgamation of Max India into and with MHIL.",
+    "sha256": "6acc3e1a63e37b19ee4e7cdfd0ccc8674c1f48dc06b54861894f7cd3cec1ceda",
+    "retrieved_utc": "2026-12-24T17:08:01+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-MERCATOR",
+  "company": "Mercator Limited",
+  "symbol": "MERCATOR",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2023-03-08",
+     "url": "https://nsearchives.nseindia.in/corporate/MERCATOR_08032023192143_IntimationofliquidationorderMercator0832023signed.pdf",
+     "page": "1",
+     "quote": "March 08, 2023",
+     "sha256": "6a3283159d81b197d7ab57e5de4e6a3fa09db231b5ce2804b68b6b390200f41a",
+     "retrieved_utc": "2026-12-24T17:08:04+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2023-02-21",
+     "url": "https://nsearchives.nseindia.in/corporate/MERCATOR_08032023192143_IntimationofliquidationorderMercator0832023signed.pdf",
+     "page": "1",
+     "quote": "vide order dated 21.02.2023 (made available on 08.03.2023)",
+     "sha256": "6a3283159d81b197d7ab57e5de4e6a3fa09db231b5ce2804b68b6b390200f41a",
+     "retrieved_utc": "2026-12-24T17:08:04+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2023-03-08"
+   },
+   {
+    "field": "last_trade_date",
+    "reading_A": {
+     "value": "2023-03-10",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML55931.pdf",
+     "page": "1",
+     "quote": "the trading in equity shares of below mentioned company will be suspended with effect from March 13, 2023 (i.e., closing hour of trading on March 10, 2023) on account of initiation of Liquidation Proceedings",
+     "sha256": "d287c4306286a8d0001b7ecc328b296be210a56754fe1302f6ae7d28ab263da3",
+     "retrieved_utc": "2026-12-25T06:02:47+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2023-03-10",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML55931.pdf",
+     "page": "1",
+     "quote": "will be suspended with effect from March 13, 2023 (i.e., closing hour of trading on March 10, 2023)",
+     "sha256": "d287c4306286a8d0001b7ecc328b296be210a56754fe1302f6ae7d28ab263da3",
+     "retrieved_utc": "2026-12-25T06:02:47+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/MERCATOR_28112024193618_Outcome_Mercator_signed.pdf",
+     "page": "4",
+     "quote": "Paid up equity share capital (FV of Re.1 per share)",
+     "sha256": "42abcc9672d3475dc22b4c7d4c454a178321fd6a2b15e3e76aaa81fcca0a26f1",
+     "retrieved_utc": "2026-12-25T05:58:39+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 1,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MERCATOR&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "Equity Shares of face value of Rs.1/- each at a premium of Rs .43.65 per equity share",
+     "sha256": "6eda32935a09a7dc7399ed38a14392d4b108213515248bb86dcaa5cae53f1fa4",
+     "retrieved_utc": "2026-12-24T17:26:55+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-MINDTREE",
+  "company": "MindTree Limited",
+  "symbol": "MINDTREE",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "73 LTI shares of Re.1 each for every 100 Mindtree shares of Rs.10 each, fully paid up",
+     "url": "https://nsearchives.nseindia.in/corporate/MINDTREE_06052022155227_DislosureunderReg30.pdf",
+     "page": "4",
+     "quote": "73 fully paid up equity shares of Re.1 each of LTI shall be issued and allotted for every 100 fully paid up equity shares of Rs.10 each held in Mindtree.",
+     "sha256": "1c670ae71668f32d3dfa83e6a2529cf67c6b6f5ca612413de35ad6d655ad6976",
+     "retrieved_utc": "2026-12-25T05:28:46+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "73 LTI shares of Re.1 each for every 100 Mindtree shares of Rs.10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/MINDTREE_06052022155227_DislosureunderReg30.pdf",
+     "page": "4",
+     "quote": "73 fully paid up equity shares of Re.1 each of LTI shall be issued and allotted for every 100 fully paid up equity shares of Rs.10 each held in Mindtree.",
+     "sha256": "1c670ae71668f32d3dfa83e6a2529cf67c6b6f5ca612413de35ad6d655ad6976",
+     "retrieved_utc": "2026-12-25T05:28:46+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Mindtree Limited",
+    "symbol": "MINDTREE",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/LTI_25112022173148_Intimationofallotmentofshares.pdf",
+    "page": "1",
+    "quote": "Scheme of Amalgamation and Arrangement",
+    "sha256": "75c2694f34bc2ebcefe0b79adce7147326a7087b9bfd3171f2320560f81e822a",
+    "retrieved_utc": "2026-12-24T16:59:17+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-MONNETISPA",
+  "company": "Monnet Ispat and Energy Limited",
+  "symbol": "MONNETISPA",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "insolvency_resolution",
+     "url": "https://nsearchives.nseindia.in/corporate/MONNETISPA.pdf",
+     "page": "1",
+     "quote": "reduction and consolidation of equity share capital of Monnet !spat and Energy limited",
+     "sha256": "9adfcf4c0dd304a95ebbb427d88617fe66ed58091ee11b4e522c2a9586ba169b",
+     "retrieved_utc": "2026-12-24T17:08:16+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "insolvency_resolution",
+     "url": "https://nsearchives.nseindia.in/corporate/Regulation30_MIEL_19072018_19072018200224_679.zip",
+     "page": "Regulation30_MIEL_19072018.pdf#1",
+     "quote": "Approval of the resolution plan under Section 31 of the Insolvency and Bankruptcy Code",
+     "sha256": "cff77cc6febbca77825b7774f98fda240815eda1ae364a0c7fba08c00e1b23b2",
+     "retrieved_utc": "2026-12-25T05:40:58+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "capital_reduction"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2018-08-31",
+     "url": "https://www.bseindia.com/bseplus/annualreport/513446/5134460319.pdf",
+     "page": "32",
+     "quote": "standing as on the effective date (i.e. 31st August, 2018).",
+     "sha256": "d5d3fa6779cce6912552f86a07ccf25d6652a9c9c64cf1c4520162c6a9169c53",
+     "retrieved_utc": "2026-12-25T05:41:20+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-08-31",
+     "url": "https://nsearchives.nseindia.in/corporate/Mchheda_4920186247_Outcome_BM_31082018_020.pdf",
+     "page": "1",
+     "quote": "as on 31 August 2018, the Company has completed the following",
+     "sha256": "0c32437abebd16cb5b1b56a1b8e84e883ad8b01931faf0837580752801f4e309",
+     "retrieved_utc": "2026-12-25T05:39:51+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "each non-promoter share of INR 10 reduced to INR 3.30 (33.06% of original value), then consolidated into shares of INR 10; holders of 3 or fewer shares not eliminated",
+     "url": "https://nsearchives.nseindia.in/corporate/MONNETISPA.pdf",
+     "page": "1",
+     "quote": "will be reduced on a proportionate basis to 33.06% of its original value without any payout i.e., one equity share of the Company of INR 10 each, held as on the record date, will be reduced to one equity share of INR 3.30 each.",
+     "sha256": "9adfcf4c0dd304a95ebbb427d88617fe66ed58091ee11b4e522c2a9586ba169b",
+     "retrieved_utc": "2026-12-24T17:08:16+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "non-promoter shares of INR 10 reduced to INR 3.30 then consolidated into INR 10 shares",
+     "url": "https://nsearchives.nseindia.in/corporate/MONNETISPA.pdf",
+     "page": "2",
+     "quote": "will be consolidated into equity shares of face value of INR 10 each",
+     "sha256": "9adfcf4c0dd304a95ebbb427d88617fe66ed58091ee11b4e522c2a9586ba169b",
+     "retrieved_utc": "2026-12-24T17:08:16+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Monnet Ispat and Energy Limited",
+    "symbol": "MONNETISPA",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/Mchheda_4920186247_Outcome_BM_31082018_020.pdf",
+    "page": "2",
+    "quote": "MSL has merged with and into the Company",
+    "sha256": "0c32437abebd16cb5b1b56a1b8e84e883ad8b01931faf0837580752801f4e309",
+    "retrieved_utc": "2026-12-25T05:39:51+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-MONSANTO",
+  "company": "Monsanto India Limited",
+  "symbol": "MONSANTO",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "2 BCSL shares of INR 10 each for every 3 MIL shares of INR 10 each; BCSL-held 7.82% of MIL cancelled without allotment",
+     "url": "https://nsearchives.nseindia.in/corporate/MONSANTO_14112018213641_outcome_921.pdf",
+     "page": "1",
+     "quote": "BCSL will issue and allot 2(two) equity shares of INR. 10/- (Rupees Ten only) each credited as fully paid-up equity shares of BCSL for every 3 (three) equity shares of INR. 10/- (Rupees Ten only) held in MIL",
+     "sha256": "5c97047dcffa6e19a5803388df56e25eda5c0aee84e65619225ac0b3283e11e9",
+     "retrieved_utc": "2026-12-25T05:33:15+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2 BCSL shares of Rs 10 for every 3 MIL shares of Rs 10 (to holders other than BCSL)",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract3_24092019192406_Monsanto_RD_276.pdf",
+     "page": "2",
+     "quote": "2 (Two) equity shares of INR. 10/- (Rupees Ten only) each credited as fully paid-up of the Company for every 3 (Three) equity shares of INR. 10/- (Rupees Ten only) held in MIL",
+     "sha256": "56c9c6cd0f7d7e0f3a7ade0ab4583b1811e7e996c2ea7ec614d8989e551d6eca",
+     "retrieved_utc": "2026-12-24T17:12:45+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Monsanto India Limited",
+    "symbol": "MONSANTO",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/MONSANTO_16092019144455_SEintimationeffectivedate_146.pdf",
+    "page": "1",
+    "quote": "The Scheme of Amalgamation of Monsanto India Limited",
+    "sha256": "8e47e8d562a3ddf55298a7cc87f3cb38c7fb9f323556ecc9f1f68c45451f8f99",
+    "retrieved_utc": "2026-12-24T17:08:19+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-NITINFIRE",
+  "company": "Nitin Fire Protection Industries Limited",
+  "symbol": "NITINFIRE",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2022-01-24",
+     "url": "https://nsearchives.nseindia.in/corporate/NITINFIRE_24012022162149_UpdateonCIRP24Jan2022Finalordercopy.pdf",
+     "page": "1",
+     "quote": "Date: January 24, 2022",
+     "sha256": "6bfe3cd657d43202ff1324865a3e0de9bf87340f0f3e66f69039d21731ed47ee",
+     "retrieved_utc": "2026-12-25T05:47:55+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2022-01-18",
+     "url": "https://nsearchives.nseindia.in/corporate/NITINFIRE_24012022162149_UpdateonCIRP24Jan2022Finalordercopy.pdf",
+     "page": "2",
+     "quote": "Order delivered on: 18.01.2022",
+     "sha256": "6bfe3cd657d43202ff1324865a3e0de9bf87340f0f3e66f69039d21731ed47ee",
+     "retrieved_utc": "2026-12-25T05:47:55+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2022-02-09"
+   },
+   {
+    "field": "last_trade_date",
+    "reading_A": {
+     "value": "2022-02-10",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML51284.pdf",
+     "page": "1",
+     "quote": "will be suspended with effect from February 11, 2022 (i.e., closing hours of trading on February 10, 2022) on account of initiation of Liquidation Proceedings",
+     "sha256": "aa55c934d5b65b1eecbc1f08525c6b546b6fdc2ed80ae313eec19f0371cb91ae",
+     "retrieved_utc": "2026-12-25T05:46:20+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2022-02-10",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML51284.pdf",
+     "page": "1",
+     "quote": "will be suspended with effect from February 11, 2022 (i.e., closing hours of trading on February 10, 2022)",
+     "sha256": "aa55c934d5b65b1eecbc1f08525c6b546b6fdc2ed80ae313eec19f0371cb91ae",
+     "retrieved_utc": "2026-12-25T05:46:20+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-ONELIFECAP",
+  "company": "Onelife Capital Advisors Limited",
+  "symbol": "ONELIFECAP",
+  "differences": [
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "ONELIFECAP,Onelife Capital Advisors Limited,BE,17-OCT-2011,10,1,INE912L01015,10",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "page": "1",
+     "quote": "ONELIFECAP,Onelife Capital Advisors Limited,BE,17-OCT-2011,10,1,INE912L01015,10",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-OPTOCIRCUI",
+  "company": "Opto Circuits (India) Limited",
+  "symbol": "OPTOCIRCUI",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2021-10-12",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML50260.pdf",
+     "page": "1",
+     "quote": "Download Ref No: NSE/CML/49887) dated October 12, 2021",
+     "sha256": "4c384335c39d4c7a28d0cd96e50fc344c2b546b55bd40a207701975394abfbfc",
+     "retrieved_utc": "2026-12-24T17:02:30+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-10-12",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML50260.pdf",
+     "page": "1",
+     "quote": "(Download Ref No: NSE/CML/49887) dated October 12, 2021.",
+     "sha256": "4c384335c39d4c7a28d0cd96e50fc344c2b546b55bd40a207701975394abfbfc",
+     "retrieved_utc": "2026-12-24T17:02:30+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2021-11-12",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML49887.pdf",
+     "page": "1",
+     "quote": "the trading in securities of below named Company shall be suspended w.e.f. November 12, 2021",
+     "sha256": "635ba53ce65128dac5275e83262ebe876bb360f3d310858350277ccca6817c42",
+     "retrieved_utc": "2026-12-24T17:02:21+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-11-12",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML49887.pdf",
+     "page": "1",
+     "quote": "trading in securities of below named Company shall be suspended w.e.f. November 12, 2021.",
+     "sha256": "635ba53ce65128dac5275e83262ebe876bb360f3d310858350277ccca6817c42",
+     "retrieved_utc": "2026-12-24T17:02:21+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "none_documented"
+    },
+    "reading_B": {
+     "value": "none_documented",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML75688.pdf",
+     "page": "4",
+     "quote": "these entities are already suspended",
+     "sha256": "218f476d921ca1e924ff64a4e9a4fd2d5a65b5c168512814566e2970d6becce9",
+     "retrieved_utc": "2026-12-24T19:11:16+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "continues"
+   },
+   {
+    "field": "trading_resumed",
+    "reading_A": {
+     "value": "no",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML75688.pdf",
+     "page": "1",
+     "quote": "as these entities are already suspended",
+     "sha256": "218f476d921ca1e924ff64a4e9a4fd2d5a65b5c168512814566e2970d6becce9",
+     "retrieved_utc": "2026-12-24T19:11:16+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "no",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML75688.pdf",
+     "page": "4",
+     "quote": "these entities are already suspended",
+     "sha256": "218f476d921ca1e924ff64a4e9a4fd2d5a65b5c168512814566e2970d6becce9",
+     "retrieved_utc": "2026-12-24T19:11:16+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-ORBITCORP",
+  "company": "Orbit Corporation Limited",
+  "symbol": "ORBITCORP",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-07-26",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ORBITCORP&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "26-Jul-2018",
+     "sha256": "926453bf383588f5d57154ada9b3f958dc03f8804f707a58dd7ba5585ff22703",
+     "retrieved_utc": "2026-12-24T17:29:11+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-07-26",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML38429.pdf",
+     "page": "1",
+     "quote": "Download Ref. No.: NSE/CML/38429 Date : July 26, 2018",
+     "sha256": "ad233d180de5f9bf98132748ba7443ef4ffc8689e7c316f7e7a6999db98203d0",
+     "retrieved_utc": "2026-12-25T10:50:04+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-05-22"
+   },
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "continues",
+     "url": "https://nsearchives.nseindia.in/corporate/14th_Final_Public_Notice_27072018_English_26072018183517.zip",
+     "page": "14th_Final_Public_Notice_27072018_English.pdf#1",
+     "quote": "The onus of giving exit to the public shareholders and providing information to the stock exchanges for fair valuation is on the promoters",
+     "sha256": "33d551ae0051d672538074fa7f76f8b11728b6c72740e3a05229e68e40576447",
+     "retrieved_utc": "2026-12-24T17:03:41+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "none_documented",
+     "url": "https://nsearchives.nseindia.in/corporate/14th_Final_Public_Notice_27072018_English_26072018183517.zip",
+     "page": "14th_Final_Public_Notice_27072018_English.pdf#1",
+     "quote": "The onus of giving exit to the public shareholders",
+     "sha256": "33d551ae0051d672538074fa7f76f8b11728b6c72740e3a05229e68e40576447",
+     "retrieved_utc": "2026-12-24T17:03:41+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "none_documented"
+   },
+   {
+    "field": "suspended_date",
+    "reading_A": {
+     "value": "2017-07-19",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML35203.pdf",
+     "page": "1",
+     "quote": "trading in below mentioned companies will be suspended w.e.f. July 19, 2017",
+     "sha256": "16bbf964c6882c6674c1ca56a8c4c2cce2294cc9ea83691fbc498c2ccc71e72a",
+     "retrieved_utc": "2026-12-25T05:54:44+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2017-07-19",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML35203.pdf",
+     "page": "1",
+     "quote": "would be suspended w.e.f. July 19, 2017",
+     "sha256": "16bbf964c6882c6674c1ca56a8c4c2cce2294cc9ea83691fbc498c2ccc71e72a",
+     "retrieved_utc": "2026-12-25T05:54:44+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-02-06"
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ORBITCORP&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "Warrants of face value of Rs.10/- each",
+     "sha256": "926453bf383588f5d57154ada9b3f958dc03f8804f707a58dd7ba5585ff22703",
+     "retrieved_utc": "2026-12-24T17:29:11+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/ORBITCORP_02112015175222.zip",
+     "page": "ORBITCORP.pdf#4",
+     "quote": "Face Value ofRs.10/-each",
+     "sha256": "8fca0687c67b54623ab4f54ee69d7b841d471cd03403d73261754d7dfffba584",
+     "retrieved_utc": "2026-12-25T10:53:11+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "fair value per delisted equity share; no face value or share count stated",
+     "url": "https://nsearchives.nseindia.in/corporate/14th_Final_Public_Notice_27072018_English_26072018183517.zip",
+     "page": "14th_Final_Public_Notice_27072018_English.pdf#1",
+     "quote": "Orbit Corporation Limited | **Fair Value:- Rs. 30.09",
+     "sha256": "33d551ae0051d672538074fa7f76f8b11728b6c72740e3a05229e68e40576447",
+     "retrieved_utc": "2026-12-24T17:03:41+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ }
+]

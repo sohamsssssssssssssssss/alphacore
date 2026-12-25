@@ -25,8 +25,8 @@ def write():
     running = json.loads((ROOT / "RUNNING.json").read_text())
     (ROOT / "RESUME.md").write_text(f"""# RESUME: case document swarm
 Time: {datetime.datetime.now().astimezone().isoformat(timespec='seconds')}
-Chat started in: /Users/soham/alphacore-wt (work folder /Users/soham/alphacore-wt/case-docs)
-Commit: none (the job forbids commit/push; no branch). Input taken from origin/main c05b0b8d71e1b3336b17e116ba33201486ab9299.
+Chat started in: ~/alphacore-wt (work folder ~/alphacore-wt/case-docs)
+Commit: 837cd9a (WIP, pushed at the user's request) on branch wip/case-docs-v2; checkout in tmp/push. Input taken from origin/main c05b0b8d71e1b3336b17e116ba33201486ab9299.
 Read with: PROGRESS.md (per-batch commands, consistency pass), PROTOCOL.md, REFEREE.md.
 
 ## Done on disk (finder cases / checker cases / referee items)

@@ -1,0 +1,281 @@
+[
+ {
+  "id": "L2-MANPASAND",
+  "company": "Manpasand Beverages Limited",
+  "symbol": "MANPASAND",
+  "not_found": [
+   "last_trade_date",
+   "cash_available_date",
+   "cash_payment_date",
+   "basis"
+  ],
+  "readers_notes": [
+   "old_face_value is from a 2017 document (no later split in NSE export); BSE delisting notice (reported dated 2025-08-01, would be earlier than announced_date) not retrieved from bseindia.com; last trade date not found (suspension circular allowed weekly trade-for-trade after 15 days for six months); holder_outcome continues means holders keep shares unless they sell to promoters at the fair value; the 2020 NSE notice was only a proposal.",
+   "holder_outcome: promoters must buy at fair value 35.77 and holders may retain; no document shows an exit offer made or paid. last_trade_date, cash dates not found. BSE's own delisting notice (date) not located; NSE circular 2025-08-04 used for announced_date; 2020-08-27 NSE notice only proposed delisting. Bonus 1:1 (ex 2017-09-27) is outside the window. NCLAT outcome after 2025-02-27 not traced."
+  ],
+  "places_already_searched": [
+   "CML42373",
+   "CML69465",
+   "CML69785",
+   "NSE announcements MANPASAND 2012-2026",
+   "NSE corporate actions 2011-2026",
+   "NSE public notice FPN Manpasand",
+   "NSE suspension list and delisted list xlsx (not listed there)",
+   "WebSearch bseindia.com for BSE delisting notice",
+   "WebSearch for BSE notice",
+   "listed NSE circulars and notices"
+  ]
+ },
+ {
+  "id": "L2-MERCATOR",
+  "company": "Mercator Limited",
+  "symbol": "MERCATOR",
+  "not_found": [
+   "effective_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "No delisting order or dissolution found. The 2023 Resolution Plan approval filing concerns the subsidiary Mercator Petroleum Limited, not this company.",
+   "No delisting notice found; as at 2026-12-16 the NSE list shows it suspended under Liquidation, so no effective_date. No distribution to shareholders documented. Company letter reporting the liquidation order is dated 2023-03-08."
+  ],
+  "places_already_searched": [
+   "CML55931",
+   "NSE SOP suspension list 16.12.2026",
+   "NSE announcements MERCATOR 2012-2024",
+   "NSE announcements MERCATOR 2012-2026",
+   "NSE corporate actions",
+   "NSE suspension list xlsx (date of suspension 44998)",
+   "liquidator filings 2024-2025",
+   "listed documents",
+   "tools/ca.py"
+  ]
+ },
+ {
+  "id": "L2-MONNETISPA",
+  "company": "Monnet Ispat and Energy Limited",
+  "symbol": "MONNETISPA",
+  "not_found": [
+   "shares_available_date",
+   "resumed_date",
+   "listing_date"
+  ],
+  "readers_notes": [
+   "resumed_date not found: CML38909 admits shares of AIONJSW (the merger allotment only) to dealings from 2018-09-19, but no document found states the date trading in the reduced/consolidated shares resumed (CML38800-38942 checked). Later event outside this case: JSW Ispat amalgamated into JSW Steel (record date 10 Aug 2023), ratio not collected. Milloret Steel merger into the company also took effect 31 Aug 2018.",
+   "Date trading resumed / consolidated shares listed (resumed_date, listing_date, shares_available_date) not found; the annual report only shows symbol AIONJSW after recommencement. Symbol changed MONNETISPA to AIONJSW to JSWISPL; later merged into JSW Steel (suspended 2023-08-10). event_type could also be read as capital_reduction. effective_date is the date the company reports the actions completed."
+  ],
+  "places_already_searched": [
+   "BSE annual report 2018-19",
+   "JSW Ispat annual report 2021-22 (BSE)",
+   "Monnet annual report 2018-19 (BSE)",
+   "NSE announcements MONNETISPA 2012-2024 and JSWISPL 2012-2024",
+   "NSE announcements MONNETISPA, AIONJSW Sep-Dec 2018, JSWISPL",
+   "NSE circulars CML38677, 38695, 38552, 39171",
+   "NSE circulars CML38800-CML38942, CML38909",
+   "WebSearch",
+   "WebSearch for NSE resumption circular",
+   "listed documents",
+   "resolution plan disclosures 19 and 26 Jul 2018",
+   "tools/ca.py"
+  ]
+ },
+ {
+  "id": "L2-MONSANTO",
+  "company": "Monsanto India Limited",
+  "symbol": "MONSANTO",
+  "not_found": [
+   "shares_available_date",
+   "listing_date"
+  ],
+  "readers_notes": [
+   "allotment_date 2019-10-04 is read from the image of the Financial Express notice (page 2, garbled text layer, so the quote cannot be machine-verified); the BCSL annual report 2019-20 p46 shows promoter allotment dated November 22, 2019 (disputed). Listing/dealing date of the new shares not found (BSE listing approval 2019-11-14 only; the notice says trading approval was still to be applied for).",
+   "allotment_date 2019-10-04 read from the page image of the 2019-11-16 newspaper notice (garbled text layer, quote cannot be machine-verified). The notice says trading approval was still to be applied for: shares_available_date and listing_date not found (BSE in-principle listing approval 2019-11-14)."
+  ],
+  "places_already_searched": [
+   "BSE annual report 2019-20",
+   "Bayer CropScience annual report 2019-20 (BSE)",
+   "Bayer intimation of 2019-11-16 (listed document), page image",
+   "NSE announcements BAYERCROP 2018-2024",
+   "NSE announcements BAYERCROP Sep-Dec 2019",
+   "NSE announcements MONSANTO 2012-2024",
+   "WebSearch bseindia/nseindia/bayer",
+   "WebSearch for NSE/BSE listing circular",
+   "bayer.in MIL-BCSL amalgamation page",
+   "listed documents",
+   "tools/ca.py"
+  ]
+ },
+ {
+  "id": "L2-NITINFIRE",
+  "company": "Nitin Fire Protection Industries Limited",
+  "symbol": "NITINFIRE",
+  "not_found": [
+   "effective_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "No document cancels or exchanges public shares (application pending per Sep 2026 results); face value quote is from an OCR-like text layer of the Mar 2025 results. The liquidator filed for liquidation in Jul 2019 (270 days expired); announced_date uses the first intimation of the order.",
+   "Sold as going concern; application to cancel existing shares and issue fresh ones pending at 2026-09-30, so holder outcome undetermined. No delisting; effective_date not found. The liquidation order text gives the CIRP admission as 22.10.2019, which conflicts with the 2018-10-22 filing (apparent typo). Company letter forwarding the order dated 2022-01-24."
+  ],
+  "places_already_searched": [
+   "CML51284",
+   "NSE SOP list 16.12.2026",
+   "NSE announcements NITINFIRE 2013-2026",
+   "NSE corporate actions",
+   "NSE suspension list xlsx (date of suspension 44603)",
+   "listed documents",
+   "tools/ca.py"
+  ]
+ },
+ {
+  "id": "L2-ORBITCORP",
+  "company": "Orbit Corporation Limited",
+  "symbol": "ORBITCORP",
+  "not_found": [
+   "cash_available_date",
+   "cash_payment_date",
+   "basis"
+  ],
+  "readers_notes": [
+   "BSE delisting notice (earlier than the NSE one) not retrieved; old_face_value from a 2014 warrant announcement; announced_date uses the NSE announcement of the delisting decision (the May 2018 notice was only a proposal).",
+   "Fair value 30.09 is the BSE-published value for the promoter exit; no exit offer or payment documented. Fair-value footnote says it is as per BSE's notice."
+  ],
+  "places_already_searched": [
+   "CML35203",
+   "CML36826",
+   "NSE announcements ORBITCORP",
+   "NSE announcements ORBITCORP 2012-2026",
+   "NSE circular CML38429",
+   "NSE corporate actions",
+   "NSE delisted companies xlsx",
+   "NSE public notices May and Jul 2018",
+   "listed circulars and public notices",
+   "tools/ca.py"
+  ]
+ },
+ {
+  "id": "L3-ADANIENT-2015-06-03",
+  "company": "Adani Enterprises Limited",
+  "symbol": "ADANIENT",
+  "not_found": [
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "Listing date 2015-07-31 is for Adani Transmission only; admission dates of the new Adani Ports and Adani Power shares not found. Fractional sale proceeds were payable but no payment date found. Reductions have no ex-date.",
+   "listing_date is ATL only; no listing/trading date for the new APSEZ and APL shares in the documents read"
+  ],
+  "places_already_searched": [
+   "ADANIENT and ADANITRANS annual reports 2015-16",
+   "NSE announcements ADANIENT, ADANIPORTS, ADANIPOWER, ADANIENSOL 2015-16",
+   "NSE corporate actions",
+   "annual reports 2015-16 of AEL, APSEZ, ATL",
+   "listed AEL/APSEZ intimations, media release"
+  ]
+ },
+ {
+  "id": "L3-ADANIENT-2018-04-05",
+  "company": "Adani Enterprises Limited",
+  "symbol": "ADANIENT",
+  "not_found": [
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "Effective date is the one the FY2018-19 annual report states (= appointed date); no separate RoC filing date found. No payment date for fractional proceeds.",
+   "effective_date is stated as \"effective from its appointed date\" (no separate ROC filing date seen); cost note says allotment on 8 April 2018 (a Sunday)"
+  ],
+  "places_already_searched": [
+   "ADANIENT and ADANIGREEN annual reports 2018-19",
+   "NSE announcements ADANIENT 2017-2019, ADANIGREEN 2018",
+   "NSE corporate actions",
+   "annual reports AEL 2017-18 and 2018-19, AGEL 2018-19",
+   "listed AEL intimations"
+  ]
+ },
+ {
+  "id": "L3-ARVIND-2015-05-28",
+  "company": "Arvind Limited",
+  "symbol": "ARVIND",
+  "not_found": [
+   "allotment_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "Allotment date not stated (AIL annual report gives only 25824307 shares allotted). Effective date stated as appointed date 2015-04-01; RoC filing was 2015-05-14. No payment date for fractional proceeds.",
+   "allotment_date not stated; effective_date is the scheme note/AR \"effective from 1 April 2015\" (appointed date), ROC filing was 14 May 2015; HC order date differs between the two annual reports"
+  ],
+  "places_already_searched": [
+   "ARVIND and ARVINFRA annual reports 2015-16",
+   "Arvind Infrastructure annual report 2015-16 (arvindsmartspaces.com)",
+   "BSE Arvind AGM notice 2015 (no allotment date)",
+   "BSE AttachHis 76a97a2a (404)",
+   "NSE announcements ARVIND 2012-2024, ARVSMART 2015-16",
+   "NSE announcements ARVIND, ARVINFRA",
+   "NSE corporate actions",
+   "WebSearch for allotment date",
+   "annual reports 2015-16 of Arvind and Arvind Infrastructure",
+   "listed Arvind filings",
+   "web search"
+  ]
+ },
+ {
+  "id": "L3-BALKRISIND-2015-03-24",
+  "company": "Balkrishna Industries Limited",
+  "symbol": "BALKRISIND",
+  "not_found": [
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "No payment date for fractional proceeds. The NPML cancellation and BPML amalgamation have no ex-date.",
+   "NPML symbol not stated; the 16 March 2015 overview prints no date (filing date used); terms_dated taken from the 30 January 2014 fairness report enclosed in the 4 July 2014 notice"
+  ],
+  "places_already_searched": [
+   "NSE announcements BALKRISIND 2012-2024, BALKRISHNA 2015-16",
+   "NSE corporate actions",
+   "NSE corporate actions and announcements",
+   "Nirvikara annual report 2015-16",
+   "annual reports Nirvikara 2014-15, Balkrishna Paper Mills 2015-16",
+   "listed BIL filings and BSE NPML letter"
+  ]
+ },
+ {
+  "id": "L3-CESC-2018-10-30",
+  "company": "CESC Limited",
+  "symbol": "CESC",
+  "not_found": [
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "Effective date: synopsis says 2018-10-12; board outcome also says effective from appointed date 2017-10-01. Parts III (Haldia Energy generation demerger), IX and XII section 1 deferred to WBERC approval. CESC Ventures annual report's 2,65,11,409 shares allotted 2018-11-14 confirm the same allotment date. No fractional cash payment date.",
+   "Part III (Haldia Energy, 5 per 10) and CESC face-value reduction/consolidation await WBERC approval per documents; company-level entity field lists RP-SG Retail, second resulting company in entity_2"
+  ],
+  "places_already_searched": [
+   "NSE announcements CESC 2017-2018",
+   "NSE corporate actions",
+   "Spencer's and CESC Ventures annual reports 2018-19",
+   "annual reports 2018-19 of Spencer's Retail and CESC Ventures",
+   "listed CESC intimations"
+  ]
+ },
+ {
+  "id": "L3-FRETAIL-2017-11-29",
+  "company": "Future Retail Limited",
+  "symbol": "FRETAIL",
+  "not_found": [
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "Date the fractional sale proceeds were paid not found. Other FRL schemes in the window (shares issued by FRL, July 2017; HyperCity retail undertaking, effective 2018) have no ex-date.",
+   ""
+  ],
+  "places_already_searched": [
+   "NSE announcements FRETAIL 2013-2026, PRAXIS 2017-18",
+   "NSE corporate actions",
+   "PRAXIS annual report 2017-18",
+   "Praxis annual report 2017-18",
+   "listed FRL filings"
+  ]
+ }
+]

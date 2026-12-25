@@ -1,0 +1,24 @@
+[
+ {
+  "id": "L3-STLTECH-2016-06-15",
+  "company": "Sterlite Technologies Limited",
+  "symbol": "STLTECH",
+  "not_found": [
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "SPTL equity is unlisted and the RPS were never listed (application withdrawn), so listing_date does not apply. Actual payment date of the exit-option consideration (Rs 112.30) not found. Other non-resident (excl. FII) holders got equity only, compulsorily sold to promoters.",
+   "No exact cash payment date: election notice gives only an indicative schedule (5th week of September 2016 for preference exit). Equity of Sterlite Power was never listed; preference share listing was withdrawn. Amalgamation of wholly owned Elitecore (effective 2016-05-20) issued no STL shares."
+  ],
+  "places_already_searched": [
+   "NSE announcements STLTECH 2015-2017, SPTL 2016-2017",
+   "NSE corporate actions",
+   "NSE corporate actions STLTECH/STRTECH",
+   "SPTL DRHP 2021 (BSE)",
+   "Sterlite Power DRHP",
+   "batch documents",
+   "effective-date, record-date, election notice, May 2015 press release",
+   "stl.tech"
+  ]
+ }
+]

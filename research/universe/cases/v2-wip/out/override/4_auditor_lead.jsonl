@@ -1,0 +1,4 @@
+{"id":"L2-SUJANATOW","field":"effective_date","verdict":"settled","value":"not found","why":"Audit: 2013-09-11 (CML24364) dates re-admission to trading, not the consolidation taking effect; no document states an effective date."}
+{"id":"L2-ALOKTEXT","field":"effective_date","verdict":"settled","value":"not found","why":"Audit: the readings did not conflict; no cached document states an effective date (2020-02-03 is only the record date)."}
+{"id":"L2-PUNJLLOYD","field":"effective_date","verdict":"settled","value":"not found","why":"Audit: no documentary conflict; no document dates the cancellation of the old shares."}
+{"id":"L2-ELDERPHARM","field":"announced_date","verdict":"DISPUTED","why":"event_type is DISPUTED (delisting vs liquidation), so the convention makes announced_date DISPUTED; audit note: the delisting reading alone would be 2018-05-18."}

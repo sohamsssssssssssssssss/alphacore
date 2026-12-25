@@ -1,0 +1,892 @@
+[
+ {
+  "id": "L2-UBHOLDINGS",
+  "company": "United Breweries (Holdings) Limited",
+  "symbol": "UBHOLDINGS",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.in/corporate/15th_Final_Public_Notice_17082018_English_16082018182657.zip",
+     "page": "15th_Final_Public_Notice_17082018_English.pdf#1",
+     "quote": "Companies delisted due to liquidation.",
+     "sha256": "8672812b459401fa6fb91788cb35a6d027c2225e35660fab76800552cfabe9df",
+     "retrieved_utc": "2026-12-24T19:22:18+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "liquidation",
+     "url": "https://nsearchives.nseindia.in/corporate/15th_Final_Public_Notice_17082018_English_16082018182657.zip",
+     "page": "15th_Final_Public_Notice_17082018_English.pdf#1",
+     "quote": "Companies delisted due to liquidation.",
+     "sha256": "8672812b459401fa6fb91788cb35a6d027c2225e35660fab76800552cfabe9df",
+     "retrieved_utc": "2026-12-24T19:22:18+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "compulsory_delisting"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2017-02-08",
+     "url": "https://nsearchives.nseindia.com/corporate/UBHLNSEWINDINGUPORDER7FEB2017_08022017180114_976.zip",
+     "page": "UBHLNSEWINDINGUPORDER7FEB2017.pdf#1",
+     "quote": "has ordered the Company to be wound up and has appointed the",
+     "sha256": "9abdd60668d9166dff27919d0140b98564309904527e32994599a371d419cc7c",
+     "retrieved_utc": "2026-12-25T05:28:12+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2017-02-08",
+     "url": "https://nsearchives.nseindia.com/corporate/UBHLNSEWINDINGUPORDER7FEB2017_08022017180114_976.zip",
+     "page": "UBHLNSEWINDINGUPORDER7FEB2017.pdf#1",
+     "quote": "February 8, 2017",
+     "sha256": "9abdd60668d9166dff27919d0140b98564309904527e32994599a371d419cc7c",
+     "retrieved_utc": "2026-12-25T05:28:12+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-05-22"
+   },
+   {
+    "field": "trading_resumed",
+    "reading_A": {
+     "value": "no",
+     "url": "https://nsearchives.nseindia.in/corporate/15th_Final_Public_Notice_17082018_English_16082018182657.zip",
+     "page": "15th_Final_Public_Notice_17082018_English.pdf#1",
+     "quote": "The above company cease to be listed on the stock exchange with effect from September 11, 2018.",
+     "sha256": "8672812b459401fa6fb91788cb35a6d027c2225e35660fab76800552cfabe9df",
+     "retrieved_utc": "2026-12-24T19:22:18+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "yes",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML37149.pdf",
+     "page": "1",
+     "quote": "the trading in the shares of the following non-compliant companies on Trade",
+     "sha256": "bef696d065d96734304efebf098f2f690b461c029cbde6e055b5a2f8ca0d7ab9",
+     "retrieved_utc": "2026-12-25T05:29:23+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "no"
+   },
+   {
+    "field": "suspended_date",
+    "reading_A": {
+     "value": "2017-09-08",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML35606.pdf",
+     "page": "1",
+     "quote": "will be suspended w.e.f. September 08, 2017 on account of non-compliance with Financial results",
+     "sha256": "1e250383b89c32212ab702d34b88a4b55e5964c0e75d1fc7b9de5b031e5e9856",
+     "retrieved_utc": "2026-12-25T05:29:11+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2017-09-08",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML35606.pdf",
+     "page": "1",
+     "quote": "Trading in the Equity Shares of the companies would be suspended w.e.f. September 08,",
+     "sha256": "1e250383b89c32212ab702d34b88a4b55e5964c0e75d1fc7b9de5b031e5e9856",
+     "retrieved_utc": "2026-12-25T05:29:11+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "last_trade_date",
+    "reading_A": {
+     "value": "2018-03-19",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML37149.pdf",
+     "page": "1",
+     "quote": "(i.e. w.e.f. closing hours of trading on March 19, 2018)",
+     "sha256": "bef696d065d96734304efebf098f2f690b461c029cbde6e055b5a2f8ca0d7ab9",
+     "retrieved_utc": "2026-12-25T05:29:23+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-03-19",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML37149.pdf",
+     "page": "1",
+     "quote": "March 20, 2018 (i.e. w.e.f. closing hours of trading on March 19, 2018).",
+     "sha256": "bef696d065d96734304efebf098f2f690b461c029cbde6e055b5a2f8ca0d7ab9",
+     "retrieved_utc": "2026-12-25T05:29:23+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-UJJIVAN",
+  "company": "Ujjivan Financial Services Limited",
+  "symbol": "UJJIVAN",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2021-10-30",
+     "url": "https://nsearchives.nseindia.com/corporate/UJJIVAN_30102021161330_39_Outcome_Board_30102021.pdf",
+     "page": "1",
+     "quote": "considered and approved a Scheme of",
+     "sha256": "1f17d2eec2ab7af41ea3689fea76b13a24c3e68a83bc4c71eadbf1f70d4b9506",
+     "retrieved_utc": "2026-12-25T05:31:58+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-10-30",
+     "url": "https://nsearchives.nseindia.com/corporate/UJJIVAN_30102021161330_39_Outcome_Board_30102021.pdf",
+     "page": "1",
+     "quote": "October 30, 2021",
+     "sha256": "1f17d2eec2ab7af41ea3689fea76b13a24c3e68a83bc4c71eadbf1f70d4b9506",
+     "retrieved_utc": "2026-12-25T05:31:58+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2022-10-14"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "116 Bank shares of Rs.10 face value for every 10 UFSL shares of Rs.10 face value",
+     "url": "https://nsearchives.nseindia.com/corporate/UJJIVAN_14102022174506_Outcome_BM_October_14_2022_UFSL.pdf",
+     "page": "4",
+     "quote": "of Rs. 10 (Rupees ten) each fully paid-up held by such",
+     "sha256": "8a18411105cf03b88370ee358b4b85e67de10055e95365c532fa4c18eb6d6678",
+     "retrieved_utc": "2026-12-25T05:32:17+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "equity shares of face value Rs 10 of the Bank for every 10 equity shares of face value Rs 10 of UFSL",
+     "url": "https://nsearchives.nseindia.com/corporate/UJJIVAN_14102022174506_Outcome_BM_October_14_2022_UFSL.pdf",
+     "page": "4",
+     "quote": "as fully paid-up, for every 10 (Ten) equity shares of the face",
+     "sha256": "8a18411105cf03b88370ee358b4b85e67de10055e95365c532fa4c18eb6d6678",
+     "retrieved_utc": "2026-12-25T05:32:17+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Ujjivan Financial Services Limited / Ujjivan Small Finance Bank Limited",
+    "symbol": "UJJIVAN",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/UJJIVAN_20042024155637_08_Intimation_book_closure_record_date.pdf",
+    "page": "1",
+    "quote": "has fixed May 03, 2024 as the",
+    "sha256": "d5820c32a916b7784ef12a4ad87677cd4237efce3d0b7aa736b233110adef2d7",
+    "retrieved_utc": "2026-12-25T05:32:33+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Ujjivan Small Finance Bank Limited",
+    "symbol": "UJJIVANSFB",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporate/UJJIVANSFB_06052024135940_13_Intimation_Allotment_Shares_Reverse_Merger_06052024.pdf",
+    "page": "1",
+    "quote": "extinguishment of 1,44,00,36,800",
+    "sha256": "8907ba9cb7bc619ca840d39bbd1a1ba222300e506697a6d8ea9e0b4b1555df0f",
+    "retrieved_utc": "2026-12-24T16:59:30+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Ujjivan Financial Services / Ujjivan Small Finance Bank",
+    "symbol": "UJJIVAN/UJJIVANSFB",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/content/circulars/CML61838.pdf",
+    "page": "1",
+    "quote": "Ujjivan Financial Services Limited UJJIVAN Scheme of Amalgamation",
+    "sha256": "844ffb6d0828c334a6b306290ef5bb3a26a079538c3e12820f90cd7b9c107f1c",
+    "retrieved_utc": "2026-12-25T05:33:37+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-UNITEDBNK",
+  "company": "United Bank of India",
+  "symbol": "UNITEDBNK",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "121 PNB shares of Rs.2 face value for every 1000 United Bank shares of Rs.10 face value",
+     "url": "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+     "page": "1",
+     "quote": "121 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of United",
+     "sha256": "f49bee578bbfa019ae0c8673c6e3f02e49bdb8c655321e5894eb46a91d929528",
+     "retrieved_utc": "2026-12-24T17:09:07+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "121 PNB shares of Rs.2 each for every 1000 United Bank shares of Rs.10 each",
+     "url": "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+     "page": "1",
+     "quote": "121 equity shares of Rs. 2/- each of PNB for every 1000 equity shares of Rs. 10/- each of United",
+     "sha256": "f49bee578bbfa019ae0c8673c6e3f02e49bdb8c655321e5894eb46a91d929528",
+     "retrieved_utc": "2026-12-24T17:09:07+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "United Bank of India",
+    "symbol": "UNITEDBNK",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=UNITEDBNK&from_date=01-01-2012&to_date=31-12-2024",
+    "page": "1",
+    "quote": "trading in Equity Shares of United Bank of India shall be suspended w.e.f. March 23, 2020 (i.e. closing hours of trading on March 20, 2020)",
+    "sha256": "4245fc3978d12bd85df118691a1bd6c24543d38f0916923a78ed76b08c2e0680",
+    "retrieved_utc": "2026-12-24T17:39:23+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "United Bank of India / Punjab National Bank",
+    "symbol": "UNITEDBNK/PNB",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/PNB_05032020171417_Intimation_of_Record_Date_and_Scheme_05032020.PDF",
+    "page": "1",
+    "quote": "Share Exchange Ratio pursuant to Scheme of Amalgamation of",
+    "sha256": "f49bee578bbfa019ae0c8673c6e3f02e49bdb8c655321e5894eb46a91d929528",
+    "retrieved_utc": "2026-12-24T17:09:07+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-UTTAMSTL",
+  "company": "Uttam Galva Steels Limited",
+  "symbol": "UTTAMSTL",
+  "differences": [
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.com/corporate/20220521UGSLQRofRPCMQ4_21052022132031.pdf",
+     "page": "1",
+     "quote": "Paid up Equity Share Capital (of Rs 10/-each)",
+     "sha256": "820b70fc942ace29a38ba53707cb6d52a3d25573f22f36d9a5dafb6779437058",
+     "retrieved_utc": "2026-12-25T05:41:47+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.com/corporate/20220521UGSLQRofRPCMQ4_21052022132031.pdf",
+     "page": "1",
+     "quote": "Paid up Equity Share Capital (of Rs 10/-each)",
+     "sha256": "820b70fc942ace29a38ba53707cb6d52a3d25573f22f36d9a5dafb6779437058",
+     "retrieved_utc": "2026-12-25T05:41:47+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "cash_per_share",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": 0,
+     "url": "https://nsearchives.nseindia.com/corporate/UTTAMSTL_15102022140824_20221015UGSLSEAnnouncementResolutionPlanAnnx.pdf",
+     "page": "3",
+     "quote": "existing share capital of the Corporate Debtor without any payment to",
+     "sha256": "e2dbdd4f5064faa4add00af57febef420301e4012b82e10629959afc80096e2e",
+     "retrieved_utc": "2026-12-25T05:41:05+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "terms_dated",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "2022-10-14",
+     "document": "NCLT order approving resolution plan",
+     "url": "https://nsearchives.nseindia.com/corporate/UTTAMSTL_15102022140824_20221015UGSLSEAnnouncementResolutionPlanAnnx.pdf",
+     "page": "22",
+     "quote": "permanently discharged for ‘nil’ consideration (Capital Reduction).",
+     "sha256": "e2dbdd4f5064faa4add00af57febef420301e4012b82e10629959afc80096e2e",
+     "retrieved_utc": "2026-12-25T05:41:05+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "the whole existing paid-up share capital is cancelled for nil consideration",
+     "url": "https://nsearchives.nseindia.com/corporate/UTTAMSTL_15102022140824_20221015UGSLSEAnnouncementResolutionPlanAnnx.pdf",
+     "page": "22",
+     "quote": "36. The existing paid up share capital of the Corporate Debtor, whether",
+     "sha256": "e2dbdd4f5064faa4add00af57febef420301e4012b82e10629959afc80096e2e",
+     "retrieved_utc": "2026-12-25T05:41:05+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-VARUNSHIP",
+  "company": "Varun Shipping Company Limited",
+  "symbol": "VARUNSHIP",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "merger",
+     "url": "https://nsearchives.nseindia.in/corporate/VarunShipping_NCCM_13122012.zip",
+     "page": "VarunShipping_NCCM_13122012.pdf#11",
+     "quote": "Consolidation of Shipping Business through amalgamation of VGIL, VSCL and TSIL with VRL",
+     "sha256": "688559e62d74d4f6eddb41305220e27f60b1cd396fd33ae43f92dcdafdb8996b",
+     "retrieved_utc": "2026-12-24T17:11:50+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "merger",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=VARUNSHIP&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "on account of Composite Scheme of Arrangement and Amalgamation.",
+     "sha256": "b83f200f44271b9a28b9421b249c838cd74ec1a16495104021ee1747064d90d3",
+     "retrieved_utc": "2026-12-24T17:39:43+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "other"
+   },
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2012-03-31",
+     "url": "https://nsearchives.nseindia.com/corporate/VARUNSHIPPING_bmoutcome_02042012.zip",
+     "page": "VARUNSHIPPING_bmoutcome_02042012.pdf#1",
+     "quote": "considered and approved the proposed rearrangement",
+     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
+     "retrieved_utc": "2026-12-25T05:43:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2012-03-31",
+     "url": "https://nsearchives.nseindia.com/corporate/VARUNSHIPPING_bmoutcome_02042012.zip",
+     "page": "VARUNSHIPPING_bmoutcome_02042012.pdf#1",
+     "quote": "March 31st, 2012",
+     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
+     "retrieved_utc": "2026-12-25T05:43:59+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2012-12-14"
+   },
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "swap",
+     "url": "https://nsearchives.nseindia.com/corporate/VARUNSHIPPING_bmoutcome_02042012.zip",
+     "page": "VARUNSHIPPING_bmoutcome_02042012.pdf#2",
+     "quote": "shares of Re.1 each of Varun LPG Infrastructure Company will be issued to",
+     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
+     "retrieved_utc": "2026-12-25T05:43:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "swap",
+     "url": "https://nsearchives.nseindia.in/corporate/VarunShipping_NCCM_13122012.zip",
+     "page": "VarunShipping_NCCM_13122012.pdf#14",
+     "quote": "“Four [4] equity shares of Re.1 each of VRL will be issued and allotted to each shareholder holding One [1] equity",
+     "sha256": "688559e62d74d4f6eddb41305220e27f60b1cd396fd33ae43f92dcdafdb8996b",
+     "retrieved_utc": "2026-12-24T17:11:50+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "continues"
+   },
+   {
+    "field": "trading_resumed",
+    "reading_A": {
+     "value": "no",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=VARUNSHIP&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "trading in Equity Shares of Varun Shipping Company Limited shall be suspended w.e.f. July 30, 2015 (i.e. closing hours of trading on July 29, 2015)",
+     "sha256": "b83f200f44271b9a28b9421b249c838cd74ec1a16495104021ee1747064d90d3",
+     "retrieved_utc": "2026-12-24T17:39:37+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "no",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=VARUNSHIP&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "shall be suspended w.e.f. July 30, 2015 (i.e. closing hours of trading on July 29, 2015)",
+     "sha256": "b83f200f44271b9a28b9421b249c838cd74ec1a16495104021ee1747064d90d3",
+     "retrieved_utc": "2026-12-24T17:39:43+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "acquirer",
+    "reading_A": {
+     "value": "Varun Resources Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/Varun_RD.zip",
+     "page": "Varun_RD/Varunshipping_RD.pdf#1",
+     "quote": "Varun Resources Limited",
+     "sha256": "ef9c1903bb765cbb823e59991a9d9f5bcf091b1c91406808e43a1aa4fedcee5e",
+     "retrieved_utc": "2026-12-24T17:11:53+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Varun Resources Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/Varun_RD.zip",
+     "page": "Varun_RD/Varunshipping_RD.pdf#1",
+     "quote": "by Varun Resources Limited and Varun Global Limited, as per the Scheme.",
+     "sha256": "ef9c1903bb765cbb823e59991a9d9f5bcf091b1c91406808e43a1aa4fedcee5e",
+     "retrieved_utc": "2026-12-24T17:11:53+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Varun Resources Limited; Varun Global Limited"
+   },
+   {
+    "field": "swap_new_shares",
+    "reading_A": {
+     "value": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/VARUNSHIPPING_bmoutcome_02042012.zip",
+     "page": "VARUNSHIPPING_bmoutcome_02042012.pdf#2",
+     "quote": "On merger of VSCL into Varun LPG Infrastructure Company: Four [4] equity",
+     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
+     "retrieved_utc": "2026-12-25T05:43:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 4,
+     "url": "https://nsearchives.nseindia.in/corporate/VarunShipping_NCCM_13122012.zip",
+     "page": "VarunShipping_NCCM_13122012.pdf#14",
+     "quote": "“Four [4] equity shares of Re.1 each of VRL will be issued and allotted to each shareholder holding One [1] equity",
+     "sha256": "688559e62d74d4f6eddb41305220e27f60b1cd396fd33ae43f92dcdafdb8996b",
+     "retrieved_utc": "2026-12-24T17:11:50+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "swap_old_shares",
+    "reading_A": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.com/corporate/VARUNSHIPPING_bmoutcome_02042012.zip",
+     "page": "VARUNSHIPPING_bmoutcome_02042012.pdf#2",
+     "quote": "each shareholder holding One [1] equity share of Rs.10 each in VSCL",
+     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
+     "retrieved_utc": "2026-12-25T05:43:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/VarunShipping_NCCM_13122012.zip",
+     "page": "VarunShipping_NCCM_13122012.pdf#14",
+     "quote": "“Four [4] equity shares of Re.1 each of VRL will be issued and allotted to each shareholder holding One [1] equity",
+     "sha256": "688559e62d74d4f6eddb41305220e27f60b1cd396fd33ae43f92dcdafdb8996b",
+     "retrieved_utc": "2026-12-24T17:11:50+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "ratios stated per equity share of Rs.10 of VSCL; new shares of Re.1 each",
+     "url": "https://nsearchives.nseindia.com/corporate/VARUNSHIPPING_bmoutcome_02042012.zip",
+     "page": "VARUNSHIPPING_bmoutcome_02042012.pdf#2",
+     "quote": "each shareholder holding One [1] equity share of Rs.10 each in VSCL",
+     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
+     "retrieved_utc": "2026-12-25T05:43:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Re 1 face value shares of VRL and VGL for each Rs 10 VSCL share",
+     "url": "https://nsearchives.nseindia.in/corporate/VarunShipping_NCCM_13122012.zip",
+     "page": "VarunShipping_NCCM_13122012.pdf#10",
+     "quote": "for every One [1] equity share of Rs.10/- each fully paid-up held",
+     "sha256": "688559e62d74d4f6eddb41305220e27f60b1cd396fd33ae43f92dcdafdb8996b",
+     "retrieved_utc": "2026-12-24T17:11:50+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-VIDEOIND",
+  "company": "Videocon Industries Limited",
+  "symbol": "VIDEOIND",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2021-06-15",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML48608.pdf",
+     "page": "1",
+     "quote": "Date: June 15, 2021",
+     "sha256": "82f75fdf1ca05c3996f92c23bfd8850b82251d218ca89ae52264c6869a282e0c",
+     "retrieved_utc": "2026-12-25T05:48:53+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-06-15",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML48608.pdf",
+     "page": "1",
+     "quote": "Date: June 15, 2021",
+     "sha256": "82f75fdf1ca05c3996f92c23bfd8850b82251d218ca89ae52264c6869a282e0c",
+     "retrieved_utc": "2026-12-25T05:48:53+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2021-06-08"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2021-06-16",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML48608.pdf",
+     "page": "1",
+     "quote": "will be suspended from trading w.e.f. June 16, 2021 (i.e. closing hours of trading on June 15,",
+     "sha256": "82f75fdf1ca05c3996f92c23bfd8850b82251d218ca89ae52264c6869a282e0c",
+     "retrieved_utc": "2026-12-25T05:48:53+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-06-16",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML48608.pdf",
+     "page": "1",
+     "quote": "This Circular shall be effective from June 16, 2021.",
+     "sha256": "82f75fdf1ca05c3996f92c23bfd8850b82251d218ca89ae52264c6869a282e0c",
+     "retrieved_utc": "2026-12-25T05:48:53+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "last_trade_date",
+    "reading_A": {
+     "value": "2021-06-15",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML48608.pdf",
+     "page": "1",
+     "quote": "(i.e. closing hours of trading on June 15,",
+     "sha256": "82f75fdf1ca05c3996f92c23bfd8850b82251d218ca89ae52264c6869a282e0c",
+     "retrieved_utc": "2026-12-25T05:48:53+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-06-15",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML48608.pdf",
+     "page": "1",
+     "quote": "will be suspended from trading w.e.f. June 16, 2021 (i.e. closing hours of trading on June 15,",
+     "sha256": "82f75fdf1ca05c3996f92c23bfd8850b82251d218ca89ae52264c6869a282e0c",
+     "retrieved_utc": "2026-12-25T05:48:53+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "record_date",
+    "reading_A": {
+     "value": "2021-06-18",
+     "url": "https://nsearchives.nseindia.in/corporate/VIDEOIND_15062021194518_VILRecordDateIntimation.pdf",
+     "page": "2",
+     "quote": "for the purpose of delisting of its equity shares from BSE Limited and National Stock",
+     "sha256": "5c5dde59d26f3879c3d325fb310eb09fca2ab79161cf660ecc697d7837d3285e",
+     "retrieved_utc": "2026-12-24T17:11:46+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "not applicable"
+    },
+    "reading_C": "2021-06-18"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-VIJAYABANK",
+  "company": "Vijaya Bank",
+  "symbol": "VIJAYABANK",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-09-18",
+     "url": "https://nsearchives.nseindia.in/corporate/jyotsna_1892018184831_NSE_195.pdf",
+     "page": "1",
+     "quote": "may consider amalgamation of the three Banks.",
+     "sha256": "bf219c2078f86c94cb8fe479ee114c09dea448ce5e36d879d0118507e515caf6",
+     "retrieved_utc": "2026-12-24T17:12:17+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-09-18",
+     "url": "https://nsearchives.nseindia.in/corporate/jyotsna_1892018184831_NSE_195.pdf",
+     "page": "1",
+     "quote": "18.09.2018",
+     "sha256": "bf219c2078f86c94cb8fe479ee114c09dea448ce5e36d879d0118507e515caf6",
+     "retrieved_utc": "2026-12-24T17:12:17+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-09-26"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "402 Bank of Baroda shares of Rs.2 face value for every 1000 Vijaya Bank shares of Rs.10 face value",
+     "url": "https://nsearchives.nseindia.com/corporate/VIJAYABANK_02012019162450_swap_123.pdf",
+     "page": "1",
+     "quote": "402 equity shares of Rs. 2/- each of BOB for every 1000 equity shares of",
+     "sha256": "60239aa773690af1696c09521d7f99ec283168dd3b60424d81a37cd1a5ad2347",
+     "retrieved_utc": "2026-12-25T05:35:46+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "402 BOB shares of Rs.2 each for every 1000 Vijaya Bank shares of Rs.10 each",
+     "url": "https://nsearchives.nseindia.com/corporate/VIJAYABANK_02012019162450_swap_123.pdf",
+     "page": "1",
+     "quote": "402 equity shares of Rs. 2/- each of BOB for every 1000 equity shares of",
+     "sha256": "60239aa773690af1696c09521d7f99ec283168dd3b60424d81a37cd1a5ad2347",
+     "retrieved_utc": "2026-12-25T05:35:46+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Vijaya Bank",
+    "symbol": "VIJAYABANK",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=VIJAYABANK&from_date=01-01-2012&to_date=31-12-2024",
+    "page": "1",
+    "quote": "trading in Equity Shares of Vijaya Bank shall be suspended w.e.f. March 08, 2019 (i.e. closing hours of trading on March 07, 2019)",
+    "sha256": "b131b16d892dee7528263e64cb1113053c45fc429de57a0db37d3fc68cea103c",
+    "retrieved_utc": "2026-12-24T17:39:56+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Vijaya Bank / Bank of Baroda",
+    "symbol": "VIJAYABANK/BANKBARODA",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/listcontract3_2022019174427_BOBAmal_211.pdf",
+    "page": "1",
+    "quote": "Amalgamation of Vijaya Bank and Dena Bank with Bank of Baroda - Intimation of",
+    "sha256": "dfb1b0edd7a7b23a020770a1473263b9c04a76a7df74f50cad1fcf948a8b64e1",
+    "retrieved_utc": "2026-12-24T17:12:42+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-WABCOINDIA",
+  "company": null,
+  "symbol": "WABCOINDIA",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2021-12-10",
+     "url": "https://nsearchives.nseindia.com/corporate/WABCOINDIA_10122021174720_SEOutcome.pdf",
+     "page": "1",
+     "quote": "Changing name of the Company to ZF Commercial Vehicle Control Systems India Limited",
+     "sha256": "572e18f4b8c32f5ed2a80214eb1ce473e88999b53cb5df2d0f6bd00025064391",
+     "retrieved_utc": "2026-12-25T05:39:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-12-10",
+     "url": "https://nsearchives.nseindia.com/corporate/WABCOINDIA_10122021174720_SEOutcome.pdf",
+     "page": "1",
+     "quote": "Changing name of the Company to ZF Commercial Vehicle Control Systems India Limited",
+     "sha256": "572e18f4b8c32f5ed2a80214eb1ce473e88999b53cb5df2d0f6bd00025064391",
+     "retrieved_utc": "2026-12-25T05:39:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2022-03-07"
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-WYETH",
+  "company": "Wyeth Limited",
+  "symbol": "WYETH",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2013-11-23",
+     "url": "https://nsearchives.nseindia.com/corporate/pfizer_11252013082801_.zip",
+     "page": "pfizer.pdf#1",
+     "quote": "23 November, 2013",
+     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
+     "retrieved_utc": "2026-12-25T05:37:54+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2013-11-23",
+     "url": "https://nsearchives.nseindia.com/corporate/pfizer_11252013082801_.zip",
+     "page": "pfizer.pdf#1",
+     "quote": "23 November, 2013",
+     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
+     "retrieved_utc": "2026-12-25T05:37:54+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2013-11-25"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "7 Pfizer shares of Rs.10 face value for every 10 Wyeth shares of Rs.10 face value",
+     "url": "https://nsearchives.nseindia.in/corporate/Note_12022014173202_1.zip",
+     "page": "Note.pdf#3",
+     "quote": "allot 7 equity shares of Rs. 10 each fully paid up in its capital in respect of",
+     "sha256": "7374044326790567ea4aab175089331d5d4de6ae15df4e6c7a21b97551386558",
+     "retrieved_utc": "2026-12-24T17:08:46+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "7 Pfizer shares of Rs 10 each for every 10 Wyeth shares of Rs 10 each; ratio stated on a post-interim-dividend basis",
+     "url": "https://nsearchives.nseindia.com/corporate/pfizer_11252013082801_.zip",
+     "page": "pfizer.pdf#2",
+     "quote": "is on a post-dividend basis.",
+     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
+     "retrieved_utc": "2026-12-25T05:37:54+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Wyeth Limited",
+    "symbol": "WYETH",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=WYETH&from_date=01-01-2012&to_date=31-12-2024",
+    "page": "1",
+    "quote": "trading in equity shares of Wyeth Limited shall be suspended w.e.f. December 10, 2014 (i.e. closing hours of trading on December 9, 2014)",
+    "sha256": "a504f3562963783aac6d401d5534ca8a3456e8c3b80bd6c4227572a60dcff6b4",
+    "retrieved_utc": "2026-12-24T17:40:01+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Wyeth Limited / Pfizer Limited",
+    "symbol": "WYETH/PFIZER",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=WYETH&from_date=01-01-2012&to_date=31-12-2024",
+    "page": "1",
+    "quote": "shall be suspended w.e.f. December 10, 2014 (i.e. closing hours of trading on December 9, 2014)",
+    "sha256": "a504f3562963783aac6d401d5534ca8a3456e8c3b80bd6c4227572a60dcff6b4",
+    "retrieved_utc": "2026-12-24T17:40:01+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-ABIRLANUVO-2016-01-20",
+  "company": "Aditya Birla Nuvo Limited",
+  "symbol": "ABIRLANUVO",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "26 equity shares (Rs.10) of Pantaloons Fashion & Retail Limited (renamed Aditya Birla Fashion and Retail) for every 5 ABNL shares (Rs.10) held; demerger of Madura Undertaking",
+     "url": "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
+     "page": "Aditya_RD.pdf#2",
+     "quote": "26 (twenty six) equity shares of PFRL of the face value of Rs.10/- each credited",
+     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
+     "retrieved_utc": "2026-12-24T17:04:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "26 equity shares of Rs 10 each of Pantaloons Fashion & Retail Limited (since renamed Aditya Birla Fashion and Retail Limited) for every 5 equity shares of Rs 10 each held in ABNL, on demerger of the Madura Undertaking; ABNL shares continue",
+     "url": "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
+     "page": "Aditya_RD.pdf#2",
+     "quote": "ratio of 26 (twenty six) equity shares of PFRL of the face value of Rs.10/- each credited",
+     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
+     "retrieved_utc": "2026-12-24T17:04:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "26 Pantaloons Fashion & Retail shares (Rs.10) for every 5 shares (Rs.10)"
+   },
+   {
+    "field": "entity",
+    "reading_A": {
+     "value": "Aditya Birla Fashion and Retail Limited",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ABIRLANUVO&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "Aditya Birla Fashion and Retail Limited",
+     "sha256": "8a908f343ff7a62a55287d05b52308a3d1c2d5fb79404eeb5475c40131d6dfa6",
+     "retrieved_utc": "2026-12-24T17:13:39+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Aditya Birla Fashion and Retail Limited",
+     "url": "https://nsearchives.nseindia.com/corporate/ABFRL_12022016134505.zip",
+     "page": "ABFRL.pdf#5",
+     "quote": "renamed ABFRL w.e.f. January 12, 2016 and new shares were issued pursuant to the de-merger.",
+     "sha256": "609b2d16c3866c883ed58b1657c2b8e6071023babe06f0ad97032279e7c2a2cd",
+     "retrieved_utc": "2026-12-25T05:52:50+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Pantaloons Fashion & Retail Limited"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "26 PFRL shares of Rs.10 face value for every 5 ABNL shares of Rs.10 face value",
+     "url": "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
+     "page": "Aditya_RD.pdf#2",
+     "quote": "for every 5 (five) equity shares of the face value of Rs.10/- each fully paid",
+     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
+     "retrieved_utc": "2026-12-24T17:04:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "26 PFRL shares of Rs 10 for every 5 ABNL shares of Rs 10",
+     "url": "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
+     "page": "Aditya_RD.pdf#2",
+     "quote": "for every 5 (five) equity shares of the face value of Rs.10/- each fully paid",
+     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
+     "retrieved_utc": "2026-12-24T17:04:29+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Aditya Birla Nuvo Limited",
+    "symbol": "ABIRLANUVO",
+    "type": "demerger",
+    "ex_date": "2016-01-20",
+    "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+    "page": "1",
+    "quote": "Scheme Of Arrangement",
+    "sha256": "8b3e9e251215e187b982be29d93e081d6e47056a4c95dab0fe9a14228d836eb5",
+    "retrieved_utc": "2026-12-24T16:56:41+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Aditya Birla Nuvo / Pantaloons Fashion & Retail",
+    "symbol": "ABIRLANUVO/PFRL",
+    "type": "demerger",
+    "ex_date": "2016-01-20",
+    "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+    "page": "1",
+    "quote": "Scheme Of Arrangement",
+    "sha256": "8b3e9e251215e187b982be29d93e081d6e47056a4c95dab0fe9a14228d836eb5",
+    "retrieved_utc": "2026-12-24T16:56:41+00:00",
+    "quote_verified": true
+   }
+  ]
+ }
+]

@@ -2,42 +2,81 @@
 
 ## Disputed (original fields)
 
-- **announced_date** (7): L2-ABGSHIP, L2-BRFL, L2-GAMMONIND, L2-GEODESIC, L2-GTOFFSHORE, L2-GUJNRECOKE, L2-GUJRATGAS
+- **announced_date** (17): L2-ABGSHIP, L2-COREEDUTEC, L2-COX&KINGS, L2-DRDATSONS, L2-ELDERPHARM, L2-GEODESIC, L2-GTOFFSHORE, L2-GUJNRECOKE, L2-INNOIND, L2-LITL, L2-PSL, L2-REIAGROLTD, L2-SHILPI, L2-SHREEASHTA, L2-SKUMARSYNF, L2-TULIP, L2-UBHOLDINGS
+- **event_type** (17): L2-ABGSHIP, L2-COREEDUTEC, L2-COX&KINGS, L2-DRDATSONS, L2-ELDERPHARM, L2-GEODESIC, L2-GTOFFSHORE, L2-GUJNRECOKE, L2-INNOIND, L2-LITL, L2-PSL, L2-REIAGROLTD, L2-SHILPI, L2-SHREEASHTA, L2-SKUMARSYNF, L2-TULIP, L2-UBHOLDINGS
 - **cash_available_date** (3): L2-ESSAROIL, L2-FKONCO, L2-HEXAWARE
-- **event_type** (2): L2-BRFL, L2-INNOIND
-- **effective_date** (1): L2-ALOKTEXT
-- **shares_available_date** (1): L2-GUJRATGAS
-- **holder_outcome** (1): L2-KSOILS
+- **trading_resumed** (2): L2-SINTEX, L2-UBHOLDINGS
+- **suspended_date** (1): L2-SINTEX
+- **resumed_date** (1): L2-SINTEX
 
 ## Not found (original fields)
 
-- **last_trade_date** (15): L2-ADVANTA, L2-AMTEKAUTO, L2-COFFEEDAY, L2-COREEDUTEC, L2-ELDERPHARM, L2-ERAINFRA, L2-GAMMONIND, L2-INNOIND, L2-IVRCLINFRA, L2-JMTAUTOLTD, L2-JPINFRATEC, L2-KEMROCK, L2-KSK, L2-KWALITY, L2-LITL
-- **suspended_date** (9): L2-ADVANTA, L2-AMTEKAUTO, L2-COREEDUTEC, L2-ELDERPHARM, L2-ERAINFRA, L2-GAMMONIND, L2-INNOIND, L2-KWALITY, L2-LITL
+- **last_trade_date** (26): L2-AMTEKAUTO, L2-BRFL, L2-COFFEEDAY, L2-COREEDUTEC, L2-ELDERPHARM, L2-ERAINFRA, L2-GAMMONIND, L2-GITANJALI, L2-INNOIND, L2-JBFIND, L2-JMTAUTOLTD, L2-JPINFRATEC, L2-KEMROCK, L2-MANPASAND, L2-OPTOCIRCUI, L2-ORBITCORP, L2-RELCAPITAL, L2-ROLTA, L2-SECURKLOUD, L2-SHRENUJ, L2-SINTEX, L2-SREINFRA, L2-SUPREMEINF, L2-TULIP, L2-UBHOLDINGS, L2-UTTAMSTL
+- **effective_date** (7): L2-ALOKTEXT, L2-GITANJALI, L2-MERCATOR, L2-NITINFIRE, L2-PUNJLLOYD, L2-SUJANATOW, L2-VARUNSHIP
+- **cash_available_date** (3): L2-CASTROL, L2-KWALITY, L2-SUPPETRO
 - **cash_per_share** (3): L2-JPINFRATEC, L2-KSK, L2-KWALITY
-- **cash_available_date** (2): L2-CASTROL, L2-KWALITY
-- **effective_date** (1): L2-GITANJALI
+- **shares_available_date** (2): L2-MONSANTO, L2-VARUNSHIP
 - **record_date** (1): L2-KWALITY
 
 ## Not found (fields added in this pass)
 
-- **basis** (31): L2-ABGSHIP, L2-AMTEKAUTO, L2-BRFL, L2-CASTEXTECH, L2-COFFEEDAY, L2-COREEDUTEC, L2-COX&KINGS, L2-DHFL, L2-DRDATSONS, L2-ELDERPHARM, L2-ERAINFRA, L2-FRETAIL, L2-GAMMONIND, L2-GEODESIC, L2-GITANJALI, L2-GTOFFSHORE, L2-GUJNRECOKE, L2-GVKPIL, L2-HDIL, L2-INNOIND, L2-IVRCLINFRA, L2-JBFIND, L2-JMTAUTOLTD, L2-JYOTISTRUC, L2-KEMROCK, L2-KGL, L2-KSK, L2-KSOILS, L2-KWALITY, L2-LAKSHVILAS, L2-LITL
-- **cash_payment_date** (23): L1-LAKSHVILAS-2014-07-25, L2-ABGSHIP, L2-CASTROL, L2-COREEDUTEC, L2-COX&KINGS, L2-DRDATSONS, L2-ELDERPHARM, L2-ERAINFRA, L2-FRETAIL, L2-GAMMONIND, L2-GEODESIC, L2-GITANJALI, L2-GTOFFSHORE, L2-GUJNRECOKE, L2-INNOIND, L2-IVRCLINFRA, L2-JBFIND, L2-KEMROCK, L2-KGL, L2-KSK, L2-KSOILS, L2-KWALITY, L2-LITL
-- **cash_available_date** (20): L2-ABGSHIP, L2-COREEDUTEC, L2-COX&KINGS, L2-DRDATSONS, L2-ELDERPHARM, L2-ERAINFRA, L2-FRETAIL, L2-GAMMONIND, L2-GEODESIC, L2-GITANJALI, L2-GTOFFSHORE, L2-GUJNRECOKE, L2-INNOIND, L2-IVRCLINFRA, L2-JBFIND, L2-KEMROCK, L2-KGL, L2-KSK, L2-KSOILS, L2-LITL
-- **cash_per_share** (16): L2-ABGSHIP, L2-COREEDUTEC, L2-COX&KINGS, L2-DRDATSONS, L2-ELDERPHARM, L2-ERAINFRA, L2-FRETAIL, L2-GAMMONIND, L2-GITANJALI, L2-GTOFFSHORE, L2-GUJNRECOKE, L2-INNOIND, L2-IVRCLINFRA, L2-JBFIND, L2-KGL, L2-LITL
-- **record_date** (8): L1-JSWENERGY-2017-06-30, L1-NFL-2017-09-19, L2-AMTEKAUTO, L2-BRFL, L2-CASTEXTECH, L2-DHFL, L2-JMTAUTOLTD, L2-KSK
-- **terms_dated** (6): L2-COREEDUTEC, L2-COX&KINGS, L2-DRDATSONS, L2-ELDERPHARM, L2-FRETAIL, L2-GAMMONIND
-- **listing_date** (2): L1-LAKSHVILAS-2014-07-25, L1-SINTEX-2016-08-08
-- **dividend_percent** (2): L1-MOIL-2022-02-17, L1-VIPIND-2022-03-08
-- **acquirer_symbol** (1): L2-BRFL
+- **basis** (54): L2-ABGSHIP, L2-AMTEKAUTO, L2-BRFL, L2-CASTEXTECH, L2-COFFEEDAY, L2-COREEDUTEC, L2-COX&KINGS, L2-DHFL, L2-DRDATSONS, L2-ELDERPHARM, L2-ERAINFRA, L2-FRETAIL, L2-GAMMONIND, L2-GEODESIC, L2-GITANJALI, L2-GTOFFSHORE, L2-GUJNRECOKE, L2-GVKPIL, L2-HDIL, L2-INNOIND, L2-IVRCLINFRA, L2-JBFIND, L2-JMTAUTOLTD, L2-JYOTISTRUC, L2-KEMROCK, L2-KGL, L2-KSK, L2-KWALITY, L2-LAKSHVILAS, L2-LITL, L2-MANPASAND, L2-MERCATOR, L2-NITINFIRE, L2-ONELIFECAP, L2-OPTOCIRCUI, L2-ORBITCORP, L2-PSL, L2-RCOM, L2-REIAGROLTD, L2-RELCAPITAL, L2-ROLTA, L2-SECURKLOUD, L2-SHILPI, L2-SHREEASHTA, L2-SHRENUJ, L2-SINTEX, L2-SKUMARSYNF, L2-SREINFRA, L2-SUPREMEINF, L2-TULIP, L2-UBHOLDINGS, L2-UTTAMSTL, L2-VIDEOIND, L2-WABCOINDIA
+- **cash_payment_date** (43): L1-LAKSHVILAS-2014-07-25, L2-ABGSHIP, L2-COREEDUTEC, L2-COX&KINGS, L2-DRDATSONS, L2-ELDERPHARM, L2-ERAINFRA, L2-FRETAIL, L2-GAMMONIND, L2-GEODESIC, L2-GITANJALI, L2-GTOFFSHORE, L2-GUJNRECOKE, L2-INNOIND, L2-IVRCLINFRA, L2-JBFIND, L2-KEMROCK, L2-KGL, L2-KSK, L2-KSOILS, L2-KWALITY, L2-LITL, L2-MANPASAND, L2-MERCATOR, L2-NITINFIRE, L2-ORBITCORP, L2-PSL, L2-REIAGROLTD, L2-SHILPI, L2-SHREEASHTA, L2-SHRENUJ, L2-SKUMARSYNF, L2-SUPPETRO, L2-SYNDIBANK, L2-TATASTLBSL, L2-TULIP, L3-ADANIENT-2015-06-03, L3-ADANIENT-2018-04-05, L3-ARVIND-2015-05-28, L3-BALKRISIND-2015-03-24, L3-CESC-2018-10-30, L3-FRETAIL-2017-11-29, L3-STLTECH-2016-06-15
+- **cash_available_date** (31): L2-ABGSHIP, L2-COREEDUTEC, L2-COX&KINGS, L2-DRDATSONS, L2-ELDERPHARM, L2-ERAINFRA, L2-FRETAIL, L2-GAMMONIND, L2-GEODESIC, L2-GITANJALI, L2-GTOFFSHORE, L2-GUJNRECOKE, L2-INNOIND, L2-IVRCLINFRA, L2-JBFIND, L2-KEMROCK, L2-KGL, L2-KSK, L2-KSOILS, L2-LITL, L2-MANPASAND, L2-MERCATOR, L2-NITINFIRE, L2-ORBITCORP, L2-PSL, L2-REIAGROLTD, L2-SHILPI, L2-SHREEASHTA, L2-SHRENUJ, L2-SKUMARSYNF, L2-TULIP
+- **cash_per_share** (24): L2-ABGSHIP, L2-COREEDUTEC, L2-COX&KINGS, L2-DRDATSONS, L2-ELDERPHARM, L2-ERAINFRA, L2-FRETAIL, L2-GAMMONIND, L2-GITANJALI, L2-GTOFFSHORE, L2-GUJNRECOKE, L2-INNOIND, L2-IVRCLINFRA, L2-JBFIND, L2-KGL, L2-LITL, L2-MERCATOR, L2-NITINFIRE, L2-PSL, L2-REIAGROLTD, L2-SHILPI, L2-SHREEASHTA, L2-SKUMARSYNF, L2-TULIP
+- **record_date** (11): L1-JSWENERGY-2017-06-30, L1-NFL-2017-09-19, L2-AMTEKAUTO, L2-BRFL, L2-CASTEXTECH, L2-DHFL, L2-JMTAUTOLTD, L2-KSK, L2-PUNJLLOYD, L2-RELCAPITAL, L2-UTTAMSTL
+- **terms_dated** (8): L2-COREEDUTEC, L2-COX&KINGS, L2-DRDATSONS, L2-ELDERPHARM, L2-FRETAIL, L2-GAMMONIND, L2-SHILPI, L2-SHREEASHTA
+- **allotment_date** (5): L2-ORCHIDPHAR, L2-RUCHISOYA, L2-SUJANATOW, L2-SUPPETRO, L2-VARUNSHIP
+- **acquirer_symbol** (3): L2-BRFL, L2-UTTAMSTL, L2-VARUNSHIP
+- **listing_date** (2): L2-MONSANTO, L2-VARUNSHIP
 - **suspended_date** (1): L2-JYOTISTRUC
 - **effective_date** (1): L2-KGL
+- **acquirer_face_value** (1): L2-UTTAMSTL
 
 ## Disputed (fields added in this pass)
 
+- **acquirer** (5): L2-AMTEKAUTO, L2-KSK, L2-KWALITY, L2-MANDHANA, L2-ORCHIDPHAR
+- **cash_payment_date** (2): L2-HEXAWARE, L3-WIPRO-2013-04-09
 - **effective_date** (1): L2-BRFL
-- **cash_payment_date** (1): L2-HEXAWARE
 - **record_date** (1): L2-KSOILS
 - **allotment_date** (1): L2-KSOILS
+
+## Found by a hunter only (one reading; audit before use)
+
+- L1-LAKSHVILAS-2014-07-25: listing_date
+- L1-MOIL-2022-02-17: dividend_percent
+- L1-SINTEX-2016-08-08: listing_date
+- L1-VIPIND-2022-03-08: dividend_percent
+- L2-ADVANTA: suspended_date
+- L2-ADVANTA: last_trade_date
+- L2-AMTEKAUTO: suspended_date
+- L2-CASTROL: cash_payment_date
+- L2-COREEDUTEC: suspended_date
+- L2-ELDERPHARM: suspended_date
+- L2-ERAINFRA: suspended_date
+- L2-GAMMONIND: suspended_date
+- L2-INNOIND: suspended_date
+- L2-IVRCLINFRA: last_trade_date
+- L2-KSK: last_trade_date
+- L2-KSOILS: basis
+- L2-KWALITY: suspended_date
+- L2-KWALITY: last_trade_date
+- L2-LITL: suspended_date
+- L2-LITL: last_trade_date
+- L2-MANPASAND: suspended_date
+- L2-MANPASAND: trade_for_trade_end
+- L2-MONNETISPA: shares_available_date
+- L2-MONNETISPA: resumed_date
+- L2-MONNETISPA: listing_date
+- L2-PUNJLLOYD: last_trade_date
+- L2-SHASUNPHAR: suspended_date
+- L2-SHASUNPHAR: last_trade_date
+- L2-SHRENUJ: suspended_date
+- L2-SKUMARSYNF: last_trade_date
+- L2-SUPPETRO: last_trade_date
+- L3-ARVIND-2015-05-28: effective_date
+- L3-ARVIND-2015-05-28: allotment_date
+- L3-IIFL-2019-05-30: allotment_date_2
 
 ## Per case, in the readers' words
 
@@ -111,41 +150,275 @@
 - L2-LAKSHVILAS: nothing paid to equity holders: scheme writes off all paid-up capital; NSE delisting date 2020-12-18 differs from scheme delisting on the appointed date 2020-11-27 // effective_date is the scheme appointed date; NSE delisting was w.e.f. 2020-12-18.
 - L2-LITL: NSE suspension date and last trade date not found (2019 notice says trading already suspended for LODR non-compliance); no distribution to equity holders found // Suspension date not found in any document seen (June 2019 notice only says suspended for non-compliance). No payment to holders documented.
 - L2-MANDHANA: NSE ex-date for the reduction not found; effective date taken from the allotment/extinguishment date in the company's shareholding filing; holders did not receive Formation Textiles shares; the 2016 retail demerger (2 MRVL for 3 MIL, ex 2016-09-22) and the 2021 second reduction (33,14,295 to 33,145) are outside the window but in events; start date of the second suspension not found // No document states an effective date for the reduction; no resumption date after the 2021 suspension looked for beyond the batch announcements (none seen). announced_date taken from the CoC approval letter; ratio first stated 2018-12-06.
+- L2-MANPASAND: old_face_value is from a 2017 document (no later split in NSE export); BSE delisting notice (reported dated 2025-08-01, would be earlier than announced_date) not retrieved from bseindia.com; last trade date not found (suspension circular allowed weekly trade-for-trade after 15 days for six months); holder_outcome continues means holders keep shares unless they sell to promoters at the fair value; the 2020 NSE notice was only a proposal. // holder_outcome: promoters must buy at fair value 35.77 and holders may retain; no document shows an exit offer made or paid. last_trade_date, cash dates not found. BSE's own delisting notice (date) not located; NSE circular 2025-08-04 used for announced_date; 2020-08-27 NSE notice only proposed delisting. Bonus 1:1 (ex 2017-09-27) is outside the window. NCLAT outcome after 2025-02-27 not traced.
+- L2-MAXINDIA: Holders also received Advaita (renamed Max India Limited) shares 1:5 by demerger; swap fields hold only the Max Healthcare merger ratio. The demerger share_events ex_date is the record date 2020-06-15 as no ex-date is in the NSE export. Advaita allotment/listing dates not collected. // Holders also got a second security: 1 share of Advaita Allied Health (to be renamed Max India Limited) per 5 shares; swap fields give the merger leg only. Advaita listing date and symbol not traced. Fractional entitlements sold for cash via trustee.
+- L2-MERCATOR: No delisting order or dissolution found. The 2023 Resolution Plan approval filing concerns the subsidiary Mercator Petroleum Limited, not this company. // No delisting notice found; as at 2026-12-16 the NSE list shows it suspended under Liquidation, so no effective_date. No distribution to shareholders documented. Company letter reporting the liquidation order is dated 2023-03-08.
+- L2-MINDTREE: acquirer was renamed LTIMindtree Limited (allotment letter of 25 Nov 2022) and its NSE symbol later changed (NSE export now lists it as LTM); values give the name and symbol at the scheme; fractional entitlements were sold for cash (amount not collected). // Acquirer renamed LTIMindtree Limited (symbol later LTIM) by the allotment letter dated 2022-11-25.
+- L2-MONNETISPA: resumed_date not found: CML38909 admits shares of AIONJSW (the merger allotment only) to dealings from 2018-09-19, but no document found states the date trading in the reduced/consolidated shares resumed (CML38800-38942 checked). Later event outside this case: JSW Ispat amalgamated into JSW Steel (record date 10 Aug 2023), ratio not collected. Milloret Steel merger into the company also took effect 31 Aug 2018. // Date trading resumed / consolidated shares listed (resumed_date, listing_date, shares_available_date) not found; the annual report only shows symbol AIONJSW after recommencement. Symbol changed MONNETISPA to AIONJSW to JSWISPL; later merged into JSW Steel (suspended 2023-08-10). event_type could also be read as capital_reduction. effective_date is the date the company reports the actions completed.
+- L2-MONSANTO: allotment_date 2019-10-04 is read from the image of the Financial Express notice (page 2, garbled text layer, so the quote cannot be machine-verified); the BCSL annual report 2019-20 p46 shows promoter allotment dated November 22, 2019 (disputed). Listing/dealing date of the new shares not found (BSE listing approval 2019-11-14 only; the notice says trading approval was still to be applied for). // allotment_date 2019-10-04 read from the page image of the 2019-11-16 newspaper notice (garbled text layer, quote cannot be machine-verified). The notice says trading approval was still to be applied for: shares_available_date and listing_date not found (BSE in-principle listing approval 2019-11-14).
+- L2-NITINFIRE: No document cancels or exchanges public shares (application pending per Sep 2026 results); face value quote is from an OCR-like text layer of the Mar 2025 results. The liquidator filed for liquidation in Jul 2019 (270 days expired); announced_date uses the first intimation of the order. // Sold as going concern; application to cancel existing shares and issue fresh ones pending at 2026-09-30, so holder outcome undetermined. No delisting; effective_date not found. The liquidation order text gives the CIRP admission as 22.10.2019, which conflicts with the 2018-10-22 filing (apparent typo). Company letter forwarding the order dated 2022-01-24.
+- L2-ONELIFECAP: No NSE suspension found for this symbol (suspension list, circulars searched by cache and WebSearch, announcements); series on the retrieval date is BE. SEBI interim (Oct 2024) and final (Mar 2025) orders restrain noticees from dealing; they are not a suspension of the shares. // No suspension, delisting or revocation found in NSE announcements 2012-2026 or the SOP suspension list; series BE (trade-for-trade) on retrieval. Scheme merging wholly owned subsidiaries (2018-2019) does not change holders' shares.
+- L2-OPTOCIRCUI: last_trade_date is the NSE suspension list column "last day of trading" (Excel serial 44704 = 2022-05-23, end of weekly trade-for-trade); no revocation document found. // CIRP commencement date 16/11/2022 read only from a newspaper image (FinancialExpress attachment, garbled text layer, not quotable); CIRP still running in 2026. No delisting, revocation or holder terms.
+- L2-ORBITCORP: BSE delisting notice (earlier than the NSE one) not retrieved; old_face_value from a 2014 warrant announcement; announced_date uses the NSE announcement of the delisting decision (the May 2018 notice was only a proposal). // Fair value 30.09 is the BSE-published value for the promoter exit; no exit offer or payment documented. Fair-value footnote says it is as per BSE's notice.
+- L2-ORCHIDPHAR: No date stated for credit/allotment of consolidated shares to existing holders; ex-date of reduction not in NSE corporate actions. The 03-2020 new issue to creditors/Dhanuka is not a holder event. Record date 2019-07-27 was the one carried out (restated March/April 2020). // No per-share swap ratio stated, only share totals (408164 for 88964327); record date 2019-07-27 precedes effective date 2020-03-31; allotment/credit date to old holders not found (temporary ISIN credit mentioned in circular, undated); reduction could also be labelled capital_reduction; new symbol ORCHPHARMA, series BZ.
+- L2-ORIENTBANK: Payment date and per-share value of fractional-entitlement cash not found. 3455734 PNB shares held in abeyance were listed later (2020-06-02). PNB preferential issues (2019) and QIP (2020) are not share_events. // Fractional entitlements paid in cash (amount not stated); 3455734 abeyance shares listed 2020-06-02 separately.
+- L2-POLARIS: cash_payment_date is the last payment date for reverse book building bids; residual holders were paid monthly from the exit window (2018-08-01 to 2019-07-31). Indicative offer price in the 15-01-2018 letter was not treated as terms. Company letter of 26-10-2017 announcing the board meeting on the proposal was not retrieved. // Company letter of 2017-10-26 referred to in the 2017-10-31 outcome not found in the NSE announcement list; 2017-05-09 clarification calls media delisting reports speculative. Cash: tendered bids paid by 2018-02-14; residual holders exit window 2018-08-01..2019-07-31 with monthly payments from 10 working days after 2018-08-15.
+- L2-PSL: Both a liquidation order (2020-09-11) and a compulsory delisting notice (label recorded) exist. NSE notice states no fair value or holder payment; it says the company is delisted pursuant to liquidation (page read from image; text layer lacks it). // Both liquidation (NCLT order 2020-09-11) and compulsory delisting labels apply; the NSE public notice (image in PSL_20042023182600_FPN.pdf) is titled compulsory delisting and says 'Company Delisted pursuant to Liquidation' (not in PDF text layer). Face value from the results for the quarter ended 30 June 2020 (dated 14 Sept 2020). No cash/exit price stated in documents seen.
+- L2-PUNJLLOYD: Both liquidation (NSE suspension list sheet 'Liquidation'; label recorded) and a later going-concern acquisition with capital cancellation (2026) exist. No document states a separate effective date of extinguishment; 2026-03-24 is the date the new paid-up capital took effect. Last trading day not stated. Exchange approvals pending; relisting of new shares not found. EPC demerger scheme awaits approvals. // Liquidation (2022) and acquisition plan in liquidation (2026, could be labelled insolvency_resolution) both documented. Existing shares extinguished for nil consideration; no date stated on which the extinguishment took effect (NCLT orders 2026-02-12 and 2026-02-17), no record date; company stays listed and trading still suspended. Last trade date not stated. trading_resumed=no rests on the NSE 16 Dec 2026 suspension list, 'Liquidation' sheet: the quoted 44841 is the Date of Suspension cell (Excel serial) in the PUNJLLOYD row.
+- L2-RANBAXY: Fractional entitlements were sold by a nominee and proceeds distributed (amount/date not found). Sun Pharma scheme ex-dates not found. 2016 buyback not a share event. // Appointed date 2014-04-01; effective date taken as 2015-03-24 filing/consummation. Fractional entitlements sold by a nominee trustee and cash distributed (amount/date not stated). Press release of 2014 states ratio without face values.
+- L2-RCOM: No NSE suspension or delisting found; company listed (series BE) on retrieval date and in CIRP. 2017 wireless/tower demerger schemes were not implemented (withdrawal filed 14-10-2017). // EQUITY_L shows series BE; no suspension announcement found in the NSE list and RCOM not in the 2026-12-16 NSE suspension list; CIRP continuing.
+- L2-REIAGROLTD: Both a liquidation and an NSE delisting exist (API row and 22-05-2018 notice speak of delisting/compulsory delisting; final notice heads it 'delisted due to liquidation', label recorded). No fair value or holder payment stated. // Notice separates this company as delisted due to liquidation (not under compulsory delisting); both labels could be argued. No cash/exit value stated.
+- L2-RELCAPITAL: No record date or date of actual extinguishment stated. The exchange notice says 'remain to be suspended' from 2024-03-01, so an earlier suspension start / last trading day may exist and was not found. NSE delisting notice is headed 'Voluntary Delisting' pursuant to the resolution plan. Completed extinguishment of the old shares is not documented (documents say proposed to be cancelled). // Equity to be extinguished for NIL consideration (liquidation value nil). Circular says trading 'shall remain' suspended from 2024-03-01, so an earlier start date may exist; last trade date and record date for cancellation not found.
+- L2-ROLTA: Extinguishment happens on the 'Transfer Date' under the plan; that date was not found. Last trading day not stated. Completed extinguishment of the old shares is not documented (documents say proposed to be cancelled). // Existing shares cancelled without any payment on the 'Transfer Date' (date not stated; after delisting). Last trade date not stated (suspended before market hours 2025-12-17).
+- L2-RUCHISOYA: The reduction is dated 2019-12-17 and the 2019-12-19 letter also calls all changes effective from 2019-12-18 (Closing Date). No allotment date for the consolidated shares found. Symbol RUCHI on relisting, later PATANJALI. Fractional entitlements go to a trust for sale. Label could also be read as capital_reduction. Resolution applicants (not acquirers of holders' shares): consortium of Patanjali Ayurved Limited, Divya Yog Mandir Trust, Patanjali Parivahan Private Limited and Patanjali Gramudyog Nyas. // allotment date of the consolidated shares not stated; relisting is under symbol RUCHI (RUCHISOYA ceased), later PATANJALI from 2022-07-13; fractional entitlements go to a trust for sale, no amount stated; effective_date is the reduction date, the plan closing date is 2019-12-18; NSE suspension notice and CML43307 describe this as capital reduction (and consolidation)
+- L2-SBBJ: Fractional entitlements are paid in cash under the Order; no per-share amount stated. NSE suspension date 2017-03-16 (w.e.f.) while the Order and company letter say trading ceases on the record date 2017-03-17. // fractional entitlements are paid in cash, no amount stated; the GoI order says trading ceases on the record date (17 Mar 2017) while NSE suspended from 16 Mar 2017; the 2016-05-17 letter only reports exploratory approval to negotiate (in events), so announced_date is the 2016-08-18 scheme approval
+- L2-SBT: Fractional entitlements are paid in cash under the Order; no per-share amount stated. NSE suspension date 2017-03-16 (w.e.f.) while the Order and company letter say trading ceases on the record date 2017-03-17. On the SBT record date letter the '22' is visible on the page image but missing from the OCR text, so that quote starts after it. // fractional entitlements are paid in cash, no amount stated; the GoI order says trading ceases on the record date (17 Mar 2017) while NSE suspended from 16 Mar 2017; the 2016-05-17 letter only reports exploratory approval to negotiate (in events), so announced_date is the 2016-08-18 scheme approval
+- L2-SECURKLOUD: last_trade_date not stated. No document about the Aug/Sep 2017 sample gap was found; the only suspension found is 2019-11-04 to 2020-09-07. // last trade date before suspension not stated; the SOP circular allows trade-for-trade on the first trading day of each week 15 days after suspension, no document seen says whether that happened; start of suspension on 2019-11-04 rests on the conditional October 2019 circular plus the later revocation circular
+- L2-SHASUNPHAR: suspended_date and last_trade_date: no NSE suspension circular or announcement found. Acquirer was renamed Strides Shasun Limited by the allotment letter of 2015-11-20 (later Strides Pharma Science Limited). Fractional entitlements go to a nominee for sale under the Scheme; no per-share cash stated. // NSE suspension date and last trade date of SHASUNPHAR not found; acquirer renamed to Strides Shasun Limited by 2015-11-20; fractional entitlements are consolidated and sold under the scheme, no amount or date stated
+- L2-SHILPI: Label: NSE notice is a compulsory delisting notice and places SHILPI under 'Companies Delisted due to Liquidation' (NCLT liquidation order 2019-05-01); recorded compulsory_delisting. No exit price or distribution found. Face value from an August 2016 filing. // labels: exchange notice marks SHILPI as delisted due to liquidation, proposal notice says compulsory delisting; announced_date is the NCLT order date, the company letter disclosing it is dated 2019-05-02; no payment to holders documented
+- L2-SHREEASHTA: Label: NSE delisting notice places the company under 'Companies delisted due to liquidation' (provisional liquidator order 2013-09-12); recorded compulsory_delisting. No exit price or distribution found. Face value from the March 2013 results filing. // labels: exchange notice says delisted due to liquidation (proposal notice says compulsory delisting); announced_date is the NSE suspension notice announcing the provisional liquidator; the delisting proposal is 2018-02-02; no payment to holders documented
+- L2-SHRENUJ: suspended_date and last_trade_date: no suspension notice found. 15.22 is the fair value per share published by BSE (promoters' exit obligation), not a paid amount. Face value from the December 2015 results filing. The earlier BSE public notice that published 15.22 was not located, so terms_dated may not be the earliest date. // suspension date and last trade date not stated in any document seen; cash is an exit obligation of the promoters at BSE fair value, no payment documented; BSE public notice that is the source of the 15.22 fair value not searched (it could give an earlier terms date); no suspension circular searched; January 2018 disclosures not opened
+- L2-SHRIRAMCIT: effective_date: no document found printing 'effective date'; taken from the 2022-11-19 letter saying INC-28 was filed, plus the 2022-11-16 letter that the scheme is effective on filing. Acquirer renamed Shriram Finance Limited (SHRIRAMFIN) from 2022-11-30. Allotment includes fractional entitlements. // effective date inferred from the scheme rule that it is effective on filing with RoC (INC-28 filed 2022-11-19), no letter says 'effective on'; acquirer renamed Shriram Finance Limited (SHRIRAMFIN) on 2022-11-30; fractional entitlements are consolidated and sold via a trust, no amount stated; shares to other holders unaffected; no SRTRANSFIN/SHRIRAMFIN announcement of Nov 2022 to Jan 2023 seen stating an effective date
+- L2-SINTEX: suspended_date comes from the Excel serial 44970 in NSE's suspension list (Sintex row); no Feb 2023 suspension circular found. last_trade_date not stated. Plan pays equity holders nothing (liquidation value NIL). Exchange notice says delisted pursuant to NCLT order; recorded insolvency_resolution. Resolution applicants (not acquirers of holders' shares): Reliance Industries Limited and Assets Care & Reconstruction Enterprise Limited (ACRE-114 Trust). // no record date for the capital reduction and no last trade date seen; suspension of 2023-02-13 only in the NSE suspension list (date is Excel serial 44970), no circular found; documents state nil value for equity shareholders; NSE delisted list types it 'Voluntary Delisting'; resumed_date is the revocation of the first suspension, trading_resumed refers to the final one
+- L2-SKUMARSYNF: no exit price/fair value (liquidation list); last_trade_date not stated; event_type: NSE delisted-companies sheet labels it 'Delisting - Liquidation' // Labels: NSE notice says compulsory delisting and lists the company among 'Companies Delisted due to Liquidation'. announced_date is the 2018 proposed-delisting notice; final decision notice 2021-02-03. No fair value/exit price stated (liquidation). last_trade_date not found.
+- L2-SREINFRA: no payment to equity holders (liquidation value NIL); last_trade_date not stated; NSE delisting circular number not located (announcement used); acquirer is the successful resolution applicant (no consideration to equity holders); announced_date taken as announcement of NCLT approval (CIRP began 2021-10-08, CoC approval 2023-02); CoC approval 2023-02-15 is stated in the 2023-08-10 filing (scan page, text layer unreadable, no quotable event) // Plan states no payment to equity holders (liquidation value NIL), so cash fields are not applicable rather than 0. acquirer is the successful resolution applicant; no shares are swapped and no acquirer symbol applies. CIRP admission 2021-10-08 and CoC voting in early 2023 precede the plan approval used for announced_date. last_trade_date not found.
+- L2-SUJANATOW: symbol changed SUJANATOW to SUJANATWR on recommencement (same company); event_type label: consolidation with temporary suspension; ex-date not stated (suspension from 2013-08-07); fractional proceeds amount/date not found // Same company continues under new symbol SUJANATWR; event_type 'other' (consolidation with symbol change). swap fields hold the consolidation ratio, no other company involved. Company legal name appears as 'Sujana Towers Limited' and 'Sujana Tower Limited'. Allotment date of consolidated shares not found. Later history of SUJANATWR not examined.
+- L2-SUPPETRO: Rs 6 payment date not found (annual report says amount transferred to escrow); last_trade_date not stated; ex-date for reduction taken as suspension/record date 2022-04-08; scheme effective date (RoC filing) not found; new symbol SPLPETRO, new ISIN INE663A01025 // Date the Rs.6 was actually paid not found (annual report says it was paid, no date). effective_date taken as record date; new shares traded from 2022-05-24, ROC approval 2022-04-19. New NSE symbol SPLPETRO. AR says suspended w.e.f. April 8, 2022; last_trade_date not stated. NCLT/company filings refer to an 'Effective Date' without giving it.
+- L2-SUPREMEINF: last_trade_date not stated; after suspension, Z-category weekly trade-for-trade was allowed per SOP, so trading_resumed refers to the revocation; symbol still in current EQUITY_L.csv // Temporary compliance suspension, not a cessation. last_trade_date not found.
+- L2-SYNDIBANK: fractional-entitlement cash payment date not found; cash_per_share not applicable (cash only for fractions) // Fractional entitlements paid in cash (amount not stated per share). announced_date OCR reads '30 032019'; page image shows 30.08.2019. shares_available_date is NSE admission of the allotted shares.
+- L2-TATASTLBSL: fractional-entitlement cash payment date not found; symbol renamed BHUSANSTL to TATASTLBSL before the event (name change 2018-11-27; NSE symbol change date not collected); Tata Steel rights issue of early 2018 falls before the window // Fractional entitlements handled through a trust (cash amount per share not stated). Ratio applies to public shareholders of Tata Steel BSL.
+- L2-TECHNO: record date doc says scheme effective from appointed date 2017-04-01 while NSE circular gives effective date 2018-07-24; trading gap 2018-08-08 to 2018-12-04 before successor listed // Acquirer was Simran Wind Project Limited, renamed Techno Electric & Engineering Company Limited under the scheme. Appointed date 2017-04-01; company letter calls scheme effective from appointed date, NSE circular says effective date 2018-07-24. Buybacks (ex 2017-03-02, 2019-01-02) are not share events.
+- L2-TUBEINVEST: event_type label: demerger with capital reduction (no demerger option); old company continues as TIFIN (later CHOLAHLDNG), so listing/shares_available_date refer to the resulting company (own reduced shares resumed 2017-09-25); ex-date taken as suspension date; TIINDIA listing from EQUITY_L.csv // Demerger plus face value reduction and renaming; event_type follows NSE wording (capital reduction); 'demerger' is not in the enum. Old company continued as TI Financial Holdings (symbol TIFIN, later CHOLAHLDNG), trading resumed 2017-09-25 (resumed_date). acquirer/swap fields hold the resulting company (renamed Tube Investments of India, formerly TI Financial Holdings Limited); its symbol and listing date 2017-11-02 are from the current EQUITY_L.
+- L2-TULIP: event_type: documents support both compulsory delisting and liquidation (NSE list: 'Delisting - Liquidation'); winding-up / provisional liquidator order date not collected from an official court document; no exit price/fair value stated; last_trade_date not stated; NSE's 2018-05-18 letter says its own delisting process was kept in abeyance and delisting was under Rule 21(2)(b) following BSE, while announced_date 2018-02-28 is the notice of that earlier process // Label conflict: NSE calls it compulsory delisting; it followed BSE delisting due to liquidation, and the NSE public notice lists Tulip under 'Companies delisted by BSE due to liquidation'. No fair value stated for Tulip. Winding-up/liquidation order and its date not found. last_trade_date not found. announced_date is the NSE letter announcing delisting under Rule 21(2)(b); NSE's earlier proposed-delisting notice dated 2018-02-28 started a process the letter says was kept in abeyance. The attached newspaper notice is dated 2018-05-19.
+- L2-UBHOLDINGS: last_trade_date is the end of weekly BZ trading ('closing hours' of 2018-03-19 per CML37149), not proof of a trade. Suspension circular CML35606 is conditional; CML37149 confirms BZ discontinuation. Labels: May 2018 notice says proposed compulsory delisting, final notice says delisted due to liquidation (exchange label used). // DISPUTE POINT: the NSE final notice is a delisting w.e.f. 2018-09-11 under 'Companies delisted due to liquidation' (recorded liquidation); suspension cause was Regulation 33 non-compliance. trading_resumed=yes means only weekly trade-for-trade after the 2017-09-08 suspension until 2018-03-19; last_trade_date rests on the circular's 'closing hours of trading on March 19, 2018'. Appeal against winding up was pending in May 2017; outcome not searched.
+- L2-UJJIVAN: The 2021 board ratio 115:10 was replaced by 116:10 (2022-10-14). Fractional entitlements: consolidated, sold by trustee and net proceeds distributed; no per-share cash or payment date stated. last_trade_date is from the circular's 'closing hours' wording, not proof of a trade. // Ratio was 115:10 in the 30.10.2021 scheme and revised to 116:10 (14.10.2022, sanctioned); terms_dated is the 2021 date. Appointed date 2023-04-01. Scheme extinguishes UFSL's holding in the Bank.
+- L2-UNITEDBNK: Announcement by government was 2019-08-30 (cited in the 2019-08-31 letter); no official release dated 08-30 obtained. Fractional entitlements paid in cash (bank credit or warrants); no per-share amount or payment date. last_trade_date from 'closing hours' wording. // Oriental Bank of Commerce is a second transferor in the same scheme. PNB trading-approval letter says 266,96,07,593 shares listed vs 267,30,63,327 allotted.
+- L2-UTTAMSTL: NSE delisted-companies file labels the delisting 'Voluntary Delisting' while the NSE notices say it is pursuant to the IBC resolution plan (notice label used). No record date for the capital reduction found. No last trade date stated. CIRP admission was disclosed 2020-10-02. 'acquirer' is the resolution applicant, which takes 100% of the company; existing holders receive nothing. // last_trade_date not stated (NSE wording seen gives only 'suspended w.e.f. October 17, 2022'). No record date seen. announced_date is the plan approval; CIRP admission was 2020-10-01.
+- L2-VARUNSHIP: CONFLICT: 2012 board outcome and meeting notice say 4 VRL shares for 1 VSCL share (share count in the 2015 annexure, 60,00,31,092 VRL v 15,00,07,773, agrees), but the 2015 annexure table text says 1 VRL against 4 VSCL. No effective date stated (RoC filing 2014-12-08; record date letter mentions RoC intimation of April 2015). No allotment or listing of VRL/VGL shares found; no amalgamation record date found. IBBI lists VARUN RESOURCES LIMITED in CIRP/liquidation. // No document states the scheme's Effective Date. HC sanction orders are dated 2014-05-09 and 2014-09-24, filed with ROC 2014-12-08; the 21.07.2015 record date letter speaks of ROC having taken on record the form giving effect to HC orders of 25 and 28 April 2015. Results to 31.03.2015 say the company's name has been struck off the ROC records. Annexure to that letter words the VRL ratio as 1 per 4, contrary to the scheme (4 per 1) and its own share totals. Allotment/listing of VRL and VGL shares not found.
+- L2-VIDEOIND: Company remains listed and suspended: the delisting under the 2021 plan (record date 2021-06-18) did not take effect after NCLAT stay and set-aside. The NSE suspension list of 16.12.2026 shows 'Date of Suspension' 2022-01-05 (serial 44566) in its Liquidation-sheet row while its reason text says suspended w.e.f. 2021-06-16; no liquidation order was found. // DISPUTE POINT: the 2021 resolution plan (delisting with nil payment, record date 2021-06-18) was stayed, set aside 2022-01-05 and the Supreme Court upheld that on 2026-11-16; no delisting or liquidation order seen and CIRP continues, so event_type recorded as suspension and record_date not applicable. The NSE list of 16.12.2026 shows a suspension-date cell of 2022-01-05 against the circular's 2021-06-16; the circular date is used.
+- L2-VIJAYABANK: Fractional entitlements paid in cash (bank credit or warrants); no per-share amount or payment date. Government announcement was 2018-09-17 per the bank's 2018-09-18 letter. last_trade_date from 'closing hours' wording. // Dena Bank is a second transferor in the same scheme. Earliest announcement taken as 2018-09-18 company letter (17 Sep 2018 Government announcement itself not fetched). last_trade_date rests on the exchange wording 'closing hours of trading on March 07, 2019'.
+- L2-WABCOINDIA: 'company' was not given in the batch; NSE documents identify WABCOINDIA as WABCO India Limited. Two dates: corporate name change 2022-03-07, exchange name/symbol change 2022-04-01 (recorded). // Legal name changed 2022-03-07; exchange name/symbol change 2022-04-01 (effective_date uses the latter).
+- L2-WYETH: Fractional entitlements are rounded off to the nearest integer (no cash). The Scheme note in terms_documents has no printed date (filed 2014-12-02). last_trade_date from 'closing hours' wording. // Interim dividends (Wyeth Rs 145, Pfizer Rs 360 per share, record date 2013-12-06) were declared with the scheme and are not merger consideration; the swap ratio is stated post-dividend. Appointed date 2013-04-01. A 20 Nov 2013 board-meeting intimation is referred to but was not seen.
+- L3-ABIRLANUVO-2016-01-20: Name of resulting company changed from Pantaloons Fashion & Retail to Aditya Birla Fashion and Retail in January 2016 (between effective date and record date). NRE shareholders' shares were kept in abeyance (FIPB/DIPP) and offered on NRO basis (ABFRL letter 2016-06-09). // Legal name of the resulting company was Pantaloons Fashion & Retail Limited at scheme approval, renamed 2016-01-12. PFRL board approved a rights issue on 2014-07-18; no ex date in NSE export. ABNL-Grasim composite scheme announced Aug 2016 (no ex date inside window).
+- L3-ADANIENT-2015-06-03: Listing date 2015-07-31 is for Adani Transmission only; admission dates of the new Adani Ports and Adani Power shares not found. Fractional sale proceeds were payable but no payment date found. Reductions have no ex-date. // listing_date is ATL only; no listing/trading date for the new APSEZ and APL shares in the documents read
+- L3-ADANIENT-2018-04-05: Effective date is the one the FY2018-19 annual report states (= appointed date); no separate RoC filing date found. No payment date for fractional proceeds. // effective_date is stated as "effective from its appointed date" (no separate ROC filing date seen); cost note says allotment on 8 April 2018 (a Sunday)
+- L3-ADANIENT-2018-09-06: Adani Gas sub-division and cancellation were scheme steps before listing and have no ex-date. // AGL sub-division (before listing) has no ex-date; effective_date is stated as "effective from its appointed date"
+- L3-ARVIND-2015-05-28: Allotment date not stated (AIL annual report gives only 25824307 shares allotted). Effective date stated as appointed date 2015-04-01; RoC filing was 2015-05-14. No payment date for fractional proceeds. // allotment_date not stated; effective_date is the scheme note/AR "effective from 1 April 2015" (appointed date), ROC filing was 14 May 2015; HC order date differs between the two annual reports
+- L3-BALKRISIND-2015-03-24: No payment date for fractional proceeds. The NPML cancellation and BPML amalgamation have no ex-date. // NPML symbol not stated; the 16 March 2015 overview prints no date (filing date used); terms_dated taken from the 30 January 2014 fairness report enclosed in the 4 July 2014 notice
+- L3-BSOFT-2019-01-24: The cost apportionment letter's example says allotted January 25, 2019 (record date); annual report states allotment 2019-01-29, used. Merger leg (22:9) went to Birlasoft (India) holders only. // Birlasoft (India) holders also got 22 KPIT shares per 9 (merger leg, unlisted transferor, not the KPIT holder leg); allotment date conflict: annual report says 29 January 2019, cost apportionment letter p3 says allotment on January 25, 2019 (record date)
+- L3-CENTURYPLY-2013-07-18: Effective date is the RoC filing date. OCR reads the allotment date as '2274 July' and the High Court order date as '178 May'; the page images read 22nd July, 2013 and 17th May, 2013.
+- L3-CESC-2018-10-30: Effective date: synopsis says 2018-10-12; board outcome also says effective from appointed date 2017-10-01. Parts III (Haldia Energy generation demerger), IX and XII section 1 deferred to WBERC approval. CESC Ventures annual report's 2,65,11,409 shares allotted 2018-11-14 confirm the same allotment date. No fractional cash payment date. // Part III (Haldia Energy, 5 per 10) and CESC face-value reduction/consolidation await WBERC approval per documents; company-level entity field lists RP-SG Retail, second resulting company in entity_2
+- L3-CGPOWER-2016-03-15: The effective date stated (2016-01-01) is one day after the RoC filing on 2015-12-31.
+- L3-FRETAIL-2017-11-29: Date the fractional sale proceeds were paid not found. Other FRL schemes in the window (shares issued by FRL, July 2017; HyperCity retail undertaking, effective 2018) have no ex-date.
+- L3-GAYAPROJ-2018-01-30: Date of the resulting company's Rs 10 to Rs 2 sub-division not found // cash_payment_date not applicable (share demerger). Ratio stated on Rs 10 in 2016 and on Rs 2 from 2018.
+- L3-GRASIM-2017-07-19: Third share_event is the amalgamation of Aditya Birla Nuvo into Grasim (record date 2017-07-06, new Grasim shares to ABNL holders), no ex-date for Grasim // Merger of ABNL into Grasim (record date 2017-07-06, 15:10) has no Grasim ex-date. Grasim also issued shares to Aditya Birla Chemicals holders (record date 2016-01-15; its letter is dated "January 4, 2015" but states the 2016 dates). The 11 Aug 2016 ratio is on pre-split Rs.10 shares.
+- L3-IIFL-2017-10-17: cash_payment_date not applicable (fractional entitlement distribution aside). 5paisa rights 1:1 (ex 2019-05-28) is after the window.
+- L3-IIFL-2019-05-30: 2018-01-31 terms quote was transcribed from the page image (rotated scan, OCR unreadable) so it will not verify. Merger of India Infoline Finance into IIFL Holdings (135 per 100) took effect 2020-03-30, no ex-date or allotment date collected. Securities listing: company letter says NSE notice for IIFL Securities was awaited. // Two resulting companies (entity_2 added). The 2018 ratio pages are rotated scans with unreadable OCR, read from images. ISL/IWML pre-scheme capital cancellation is cited from the scheme provision. cash_payment_date not applicable.
+- L3-JINDALSAW-2016-08-25: Allotted share count differs between documents (2,57,03,731 in the company certificate, 2,57,03,706 in the JITF annual report); ratio unaffected. CCD conversions of Jindal Saw in 2015-16 not listed as share events. // JITF's pre-scheme 2,50,000 shares were cancelled (no ex-date). CCD holders also received CCDs (not a share event). Synopsis entry's date is inferred from the filing, not printed on that page. cash_payment_date not applicable.
+- L3-JSL-2015-11-19: The 2014-12-29 board letter is printed with the year typo 2104; dated by the exchange filing. Later merger of JSHL back into JSL is outside the window. // Scheme also provides slump sales to Jindal United Steel and Jindal Coke with later effectiveness (no holder entitlement). cash_payment_date not applicable.
+- L3-MARICO-2013-11-01: The 2013-11-01 corporate action also carried a first interim dividend (record date first announced as 2013-11-06, then revised); dividend amount and payment date not collected as it is not part of the scheme fields. // Listing: annual report says 30 June 2014, press release is dated 1 July 2014 ('today announced their listing'). cash_payment_date is the interim dividend's announced date, not a scheme cash term.
+- L3-MASTEK-2015-06-12: cash_payment_date not applicable.
+- L3-MFSL-2016-01-27: Two resulting companies: allotment_date/listing_date are for Max India; _2 fields are MaxVIL. MFSL had announced a further amalgamation proposal (Max Life) in 2016; not part of this event. cash_payment_date not applicable. Max_synopsis (also states 1:1 and 1:5) has no printed date, so it is not in terms_documents.
+- L3-RELCAPITAL-2017-09-05: RHFL rights allotment (to Reliance Capital only, 2017-09-04) preceded listing. // The IDMPL demerger into RHFL (effective 2017-04-21) and RHFL's rights issue to RCap (allotted 2017-09-04) have no exchange ex-date. cash_payment_date not applicable.
+- L3-SINTEX-2017-05-25: Holder ratio 1:1 is stated as two legs of 1:2 in the NSE circular and record-date note. SPTL allotted shares on FCCB and warrant conversions in 2017-18 (not share_events). Later insolvency history of the company not searched. // Allotment intimation states 554941700 shares allotted; NSE listing circular lists 554934850. FCCB conversions (not share events) changed Sintex share count during 2017. Ratio is stated as two 1-for-2 legs, recorded as 1 for 1.
+- L3-STAR-2018-04-06: Fractional entitlements were consolidated and sold; Solara reported on 2018-09-20 that net sale proceeds had been distributed (payment date itself not stated). Solara later proposed amalgamation of its subsidiary Strides Chemicals (board 2018-09-28), no ex-date. // listing_date is the date trading was announced to commence. Effective date is as fixed by the board in the record date intimation.
+- L3-STLTECH-2016-06-15: SPTL equity is unlisted and the RPS were never listed (application withdrawn), so listing_date does not apply. Actual payment date of the exit-option consideration (Rs 112.30) not found. Other non-resident (excl. FII) holders got equity only, compulsorily sold to promoters. // No exact cash payment date: election notice gives only an indicative schedule (5th week of September 2016 for preference exit). Equity of Sterlite Power was never listed; preference share listing was withdrawn. Amalgamation of wholly owned Elitecore (effective 2016-05-20) issued no STL shares.
+- L3-SUNDARMFIN-2018-02-01: Record date was fixed 'subject to regulatory confirmations'. SFHL (called Sundaram Finance Investments Limited in the 2017 board filing) had its Rs 10 shares sub-divided into Rs 5 under the scheme before listing (no ex-date). NCLT order date on the pages reads 12 January 2018, with 'Dated this 17/18 January 2018' signature lines also in the file. // Effective date rests on the company's statement that the date the certified order was received (18 January 2018) is deemed the Effective Date. The resulting company's Rs 10 to Rs 5 sub-division was made under the scheme before listing; no ex-date.
+- L3-VIYASH-2018-04-06: Fractional entitlements were consolidated and sold; Solara reported on 2018-09-20 that net sale proceeds had been distributed (payment date itself not stated). Company traded as SEQUENT, now Viyash Scientific (NSE corporate actions listed under VIYASH). // listing_date is the date trading was announced to commence. Effective date is as fixed by the board in the record date intimation.
+- L3-WELCORP-2014-02-18: Welspun Enterprises' 50,000 pre-scheme shares were cancelled on 2014-01-24 while unlisted (no ex-date). Its board approved amalgamation with Welspun Projects on 2014-11-04 (effective 2015-05-11, after the window). The 30 May 2013 board filing and 3 June 2013 release (page images viewed) state no ratio. // terms_dated is the earliest document found with the ratio; the September 2013 court-convened meeting notice was not located. The scheme also cancelled the 50,000 Welspun Enterprises shares held by Welspun Corp (24 January 2014).
+- L3-WIPRO-2013-04-09: Exact allotment date of Wipro Enterprises shares not found: its 2012-13 annual report says only May 2013; the election notice gives an indicative schedule (allotment 13 May 2013). Wipro Enterprises equity and preference shares are unlisted. Non-resident holders and ADR custodian get no preference option. // Resulting company was formerly Azim Premji Custodial Services (scheme documents). cash_payment_date applies only to holders of the preference option (default is exchange into Wipro shares); no date document for fractional sale proceeds.
 
 ## Share events with no ex-date or no delivery date (cannot be placed against terms_dated)
 
 - L2-AMTEKAUTO | Amtek Auto Limited | reduction | not found | 2020-07-10 | 2021-09-27
-- L2-ANDHRABANK | Union Bank of India | scheme | not found | 2020-03-05 | 2020-04-16
 - L2-BRFL | Bombay Rayon Fashions Limited | reduction | not found | 2026-09-08 | None
 - L2-CASTEXTECH | Castex Technologies Limited | reduction | not found | 2020-12-17 | 2021-12-07
-- L2-CASTROL | Castrol India Limited | reduction | not found | 2013-04-26 | 2014-03-14
-- L2-CASTROL | Castrol India Limited | reduction | not found | 2013-04-26 | 2014-03-14
-- L2-CMC | CMC Limited / Tata Consultancy Services Limited | scheme | not found | 2014-10-16 | 2015-10-09
 - L2-CMC | Tata Consultancy Services Limited | scheme | not found | 2014-10-16 | 2015-10-09
-- L2-CORPBANK | Corporation Bank / Union Bank of India (Andhra Bank also amalgamating) | scheme | not found | 2020-03-05 | 2020-04-16
 - L2-CORPBANK | Union Bank of India | scheme | not found | 2020-03-05 | 2020-04-16
 - L2-DALMIABHA | Odisha Cement Limited | reduction | not found | 2016-11-05 | 2019-01-22
-- L2-DALMIABHA | Odisha Cement Limited / OCL India Limited | scheme | not found | 2016-11-05 | 2019-01-22
-- L2-DALMIABHA | Dalmia Bharat Limited / Odisha Cement Limited | scheme | not found | 2016-11-05 | 2019-01-22
-- L2-DALMIABHA | Dalmia Bharat Limited / Odisha Cement Limited | scheme | not found | 2016-11-05 | 2019-01-22
 - L2-DALMIABHA | Odisha Cement Limited (merger of OCL India Limited) | scheme | not found | 2016-11-05 | 2019-01-22
-- L2-DENABANK | Dena Bank / Bank of Baroda (Vijaya Bank also amalgamating) | scheme | not found | 2019-01-02 | 2019-04-08
 - L2-DENABANK | Bank of Baroda | scheme | not found | 2019-01-02 | 2019-04-08
 - L2-DHFL | Dewan Housing Finance Corporation Limited | reduction | not found | 2021-06-08 | 2021-09-29
-- L2-DHFL | Dewan Housing Finance Corporation Limited / Piramal Capital & Housing Finance Limited | scheme | not found | 2021-06-08 | 2021-09-29
 - L2-DHFL | Piramal Capital & Housing Finance Limited | scheme | not found | 2021-06-08 | 2021-09-29
-- L2-DISHMAN | Dishman Pharmaceuticals and Chemicals Limited | scheme | not found | 2016-02-24 | 2017-09-21
-- L2-EQUITAS | Equitas Holdings Limited / Equitas Small Finance Bank Limited | scheme | not found | 2022-03-21 | 2023-03-10
-- L2-FUTUREVENT | Future Ventures India Limited | demerger | not found | 2013-02-01 | 2013-10-01
-- L2-FUTUREVENT | Future Ventures India Limited | reduction | not found | 2013-02-01 | 2013-10-01
 - L2-FUTUREVENT | Future Lifestyle Fashions Limited | split | not found | 2013-02-01 | 2013-10-01
-- L2-GDL | Gateway Distriparks Limited / Gateway Rail Freight Limited | scheme | not found | 2020-09-28 | 2022-03-22
-- L2-GEOMETRIC | Geometric Limited | demerger | not found | 2016-04-01 | 2017-04-12
-- L2-GRUH | Gruh Finance Limited / Bandhan Bank Limited | scheme | not found | 2019-01-07 | 2019-10-30
-- L2-GSKCONS | GlaxoSmithKline Consumer Healthcare Limited / Hindustan Unilever Limited | scheme | not found | 2018-12-03 | 2020-04-29
-- L2-GUJRATGAS | Gujarat Gas Company Limited / GSPC Distribution Networks Limited | scheme | not found | 2014-04-21 | 2015-09-15
-- L2-GUJRATGAS | Gujarat Gas Limited (formerly GSPC Distribution Networks Limited) | reduction | not found | 2014-04-21 | 2015-09-15
-- L2-JSLHISAR | Jindal Stainless Limited | reduction | not found | 2020-12-29 | 2023-04-11
 - L2-JSWISPAT | JSW Ispat Steel Limited | scheme | not found | 2012-09-01 | 2013-07-02
 - L2-JSWISPAT | JSW Steel Limited | scheme | not found | 2012-09-01 | 2013-07-02
-- L2-MANDHANA | Mandhana Industries Limited | reduction | not found | 2018-12-06 | 2019-06-04
+- L2-MONNETISPA | Monnet Ispat and Energy Limited | scheme | not found | 2018-07-26 | 2018-09-12
+- L2-ORCHIDPHAR | Orchid Pharma Limited | scheme | not found | 2019-07-05 | 2020-11-02
+- L2-ORIENTBANK | Punjab National Bank | scheme | not found | 2020-03-05 | 2020-04-15
+- L2-ORIENTBANK | Oriental Bank of Commerce / Punjab National Bank | scheme | not found | 2020-03-05 | 2020-04-15
+- L2-RANBAXY | Ranbaxy Laboratories Limited | scheme | not found | 2014-04-06 | 2015-04-17
+- L2-RANBAXY | Sun Pharmaceutical Industries Limited | scheme | not found | 2014-04-06 | 2015-04-17
+- L2-RANBAXY | Ranbaxy / Sun Pharma | scheme | not found | 2014-04-06 | 2015-04-17
+- L2-TUBEINVEST | Tube Investments of India Limited (demerged, now TI Financial Holdings) | demerger | not found | 2016-11-03 | 2017-11-02
+- L2-TUBEINVEST | TI Financial Holdings Limited | reduction | not found | 2016-11-03 | 2017-11-02
+- L2-UJJIVAN | Ujjivan Financial Services / Ujjivan Small Finance Bank | scheme | not found | 2021-10-30 | 2024-05-29
+- L2-UNITEDBNK | United Bank of India / Punjab National Bank | scheme | not found | 2020-03-05 | 2020-04-15
+- L2-UTTAMSTL | Uttam Galva Steels Limited | reduction | not found | 2022-10-14 | 2022-12-08
+- L2-VIJAYABANK | Vijaya Bank / Bank of Baroda | scheme | not found | 2019-01-02 | 2019-04-08
+- L2-WYETH | Wyeth Limited / Pfizer Limited | scheme | not found | 2013-11-23 | 2015-01-12
+- L3-ADANIENT-2018-04-05 | Adani Green Energy Limited | reduction | not found | 2017-10-07 | 2018-06-18
+- L3-ADANIENT-2018-09-06 | Adani Gas Limited | split | not found | 2018-01-18 | 2018-11-05
+- L3-ARVIND-2015-05-28 | Arvind Infrastructure Limited | reduction | not found | 2014-07-30 | 2015-08-26
+- L3-BALKRISIND-2015-03-24 | Nirvikara Paper Mills Limited | reduction | not found | 2014-01-30 | 2015-07-28
+- L3-CENTURYPLY-2013-07-18 | Star Ferro and Cement Limited | reduction | not found | 2012-05-09 | 2013-10-24
+- L3-CESC-2018-10-30 | Spencer's Retail Limited, CESC Ventures Limited (formerly RP-SG Retail, RP-SG BPS) | reduction | not found | 2017-05-18 | 2019-01-25
+- L3-CESC-2018-10-30 | RP-SG Retail Limited and RP-SG Business Process Services Limited | reduction | not found | 2017-05-18 | 2019-01-25
+- L3-FRETAIL-2017-11-29 | Praxis Home Retail Limited | split | not found | 2017-04-20 | 2018-01-31
+- L3-IIFL-2017-10-17 | 5paisa Capital Limited | reduction | not found | 2016-09-30 | 2017-11-16
+- L3-IIFL-2019-05-30 | IIFL Securities Limited | reduction | not found | 2018-01-31 | 2019-09-20
+- L3-JINDALSAW-2016-08-25 | JITF Infralogistics Limited | reduction | not found | 2015-11-10 | 2017-02-27
+- L3-MARICO-2013-11-01 | Marico Kaya Enterprises Limited | reduction | not found | 2013-01-07 | 2014-06-30
+- L3-MFSL-2016-01-27 | Max Ventures and Industries Limited | reduction | not found | 2015-01-27 | 2016-07-14
+- L3-MFSL-2016-01-27 | Max India Limited | reduction | not found | 2015-01-27 | 2016-07-14
+
+## Audit: errors and weak items (verdict on the value as it stood at audit time)
+
+- error: L2-ALOKTEXT effective_date: DISPUTED is wrong: the two readings do not conflict. No cached document states when the reduction took effect (3 Feb 2020 is only the record date 'for the purpose of effecting' it), so 'not found' is the supported value; no override (no page to quote).
+- error: L2-COFFEEDAY announced_date: NSE circular CML43195 dated January 10, 2020 already announces the suspension from 3 Feb 2020; 30-Jan record is later.
+- error: L2-DISHMAN announced_date: Company letter is printed 24 February 2016 (page image checked); 25-Feb is only the NSE broadcast time, and announced_date is the date printed on the document.
+- error: L2-ELDERPHARM announced_date: Listed readings are one notice twice (NSE broadcast 18-May-2018, printed May 19), so no real conflict; earliest dated official record of the decision is 18-May-2018. No separate liquidator filing found for Elder. The 28-Feb-2018 proposal notice is not treated as the announcement.
+- error: L2-GAMMONIND announced_date: NSE circular CML61943 dated May 08, 2024 already notifies the delisting decision; the 09-May record is later. A 2018-11-01 proposed-delisting notice is earlier still and was not treated as the announcement.
+- error: L2-GITANJALI announced_date: Attachment has no letter dated 13-Feb (broadcast date only); p12 is the liquidator's Form B Public Announcement dated 10/02/2024. The NCLT order (p1-11, pronounced 07.02.2024) is treated as the event, not the announcement; a referee may prefer 07 Feb.
+- error: L2-POLARIS announced_date: Value is a later step: the company's 31-10-2017 letter (sources/ce888984ad1dacd8.zip p.1) already announces the voluntary delisting proposal and cites its own letter of 26-10-2017 (that letter not read).
+- error: L2-POLARIS cash_available_date: 2018-08-01 is the exit window opening (and delisting date), not when cash was available: same letter p.12 has the first Monthly Payment Cycle commencing within 10 working days from 15-08-2018. No exact date stated, so no override; no definition of the field in tools/.
+- error: L2-PUNJLLOYD effective_date: DISPUTED not supported: readings are a date vs 'not found'. 24-03-2026 dates the new capital; NCLT order p.35 says extinguish 'immediately upon acquisition' with no date (Transfer Date 10-03-2026 is in a separate letter; joining them is inference). Should likely be 'not found'; no override.
+- error: L2-SINTEX resumed_date: Readings do not conflict in the documents: suspended 22-03-2022, revoked 12-12-2022, suspended 13-02-2023 are sequential. Needs a convention on which episode; no override.
+- error: L2-SINTEX suspended_date: Readings do not conflict (both 2023-02-13; row 20 SINTEX col D checked). The 22-03-2022 suspension is an earlier episode, not a conflict. Needs a convention; no override.
+- error: L2-SINTEX trading_resumed: Readings do not conflict (both 'no'). Resumption of 12-12-2022 is an earlier episode. Needs a convention; no override.
+- error: L2-SUJANATOW effective_date: DISPUTED not borne out: both readings are the same 2013-09-11 from circular CML24364, which dates re-admission (shares_available_date), not effect of the consolidation; no document seen states an effective date (record date 2013-08-10, suspension from 2013-08-07 are not one), so value should be 'not found'; no override written
+- weak: L2-ABGSHIP announced_date: DISPUTED stands (event_type is disputed), but both listed readings (2020-02-07 final, 2019-11-26 proposal) are delisting-side; the liquidation-side date 2019-04-30 is only in why.
+- weak: L2-ABGSHIP event_type: DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict.
+- weak: L2-ALBK announced_date: Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board in-principle approval 16.09.2019 confirmed; 31.08.2019 filings by both banks only report the Government's 'may consider'.
+- weak: L2-ALOKTEXT announced_date: Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Page 34 of the attached NCLT order states face value Rs.10 to Re.1.
+- weak: L2-AMTEKAUTO announced_date: Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. An earlier filing of 13 Feb 2020 (442967a3ef6bada2) announces CoC approval of the same plan.
+- weak: L2-BHARATFIN announced_date: Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board-approved merger scheme, 14 Oct 2017.
+- weak: L2-BRFL announced_date: Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Letter reports NCLT liquidation approval.
+- weak: L2-BRFL trading_resumed: Raw spreadsheet cells; checked: row 37 of 'SOP Suspended' is BRFL (suspended 44704, last trade 44907).
+- weak: L2-CASTEXTECH announced_date: Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. An earlier 17 Mar 2020 intimation (CoC approval of the plan) is referred to in this letter.
+- weak: L2-CASTEXTECH old_face_value: Quote fragment 'Value of Rs.2' alone does not show it; page image reads 'Paid-up equity share capital (Face Value of Rs.2 each)'.
+- weak: L2-CMC listing_date: Quote is only an effective date; annexure p4 lists TCS shares issued under the amalgamation (allotted 05-Oct-2015).
+- weak: L2-COREEDUTEC announced_date: DISPUTED stands (liquidator filing 09-Jan-2018 vs delisting side), but the listed quote '09-Jan-2018' alone shows nothing.
+- weak: L2-DALMIABHA announced_date: Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board approved the scheme on 5 Nov 2016.
+- weak: L2-DENABANK announced_date: Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board decided to recommend the amalgamation, 24.09.2018.
+- weak: L2-DHFL effective_date: Raw cell serial; checked: row 387 is DHFL, column E 'Delisted Date' = 44468.
+- weak: L2-DRDATSONS announced_date: The two listed readings are one final notice (printed 15-Jun, broadcast 18-Jun-2018), not a conflict; DISPUTED holds only on the liquidation side (7 May 2015 filing announcing the provisional liquidator).
+- weak: L2-DRDATSONS event_type: DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict.
+- weak: L2-ELDERPHARM event_type: DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict.
+- weak: L2-EQUITAS shares_available_date: Quote is only an effective date; annexure p3 lists Equitas Small Finance Bank shares allotted under the Scheme.
+- weak: L2-ERAINFRA announced_date: Value rests on the NSE record of 26-Jul-2018; the attached notice is printed July 27, 2018. An earlier proposed-delisting notice also exists (NSE list: initial public notice).
+- weak: L2-ERAINFRA holder_outcome: Quote shows public holding reduced and consolidated under the 2024 plan, not an outcome of the 2018 delisting.
+- weak: L2-ESSAROIL cash_available_date: Conflict is real (post offer PA: payment last date 2016-01-05 vs exit window from 2016-02-17) but the two listed readings are identical.
+- weak: L2-FKONCO basis: Quote shows face value Re 1 only, not the cash amount (Rs 135 is elsewhere in the same PA).
+- weak: L2-FKONCO cash_available_date: Conflict is real (post offer PA: 7 Nov 2013 vs exit window from 10 Jan 2014) but the two listed readings are identical.
+- weak: L2-FRETAIL trading_resumed: Raw spreadsheet cells; checked: 'Liquidation' sheet row 21 is FRETAIL, 45506.
+- weak: L2-FUTUREVENT announced_date: Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Letter printed November 9, 2012 approves the schemes.
+- weak: L2-GEODESIC announced_date: Readings are proposal notice (02-Feb-2018) vs final notice (16-Aug-2018), not contradictory documents; DISPUTED rests on the disputed event_type (provisional liquidator filing 16-May-2014).
+- weak: L2-GEODESIC event_type: DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict.
+- weak: L2-GRUH announced_date: Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board approved amalgamation with Bandhan Bank.
+- weak: L2-GTOFFSHORE announced_date: Readings are proposal notice vs final delisting notice, not contradictory documents; DISPUTED rests on the disputed event_type.
+- weak: L2-GTOFFSHORE event_type: DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict.
+- weak: L2-GUJNRECOKE announced_date: Readings are proposal notice vs final delisting notice, not contradictory documents; DISPUTED rests on the disputed event_type.
+- weak: L2-GUJNRECOKE event_type: DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict.
+- weak: L2-GVKPIL old_face_value: Current-snapshot EQUITY_L.csv, not a document of the relevant date.
+- weak: L2-HDIL old_face_value: Figure confirmed on the page image, but the filing is for quarter ended June 2025; relevance to the case date is not shown.
+- weak: L2-HEXAWARE announced_date: Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board consented to the delisting proposal.
+- weak: L2-INNOIND announced_date: Conflict real (liquidation intimation 2017-12-14 vs delisting) but delisting reading 2018-02-28 is only a PROPOSED delisting notice; delisting decision notice is printed 15-06-2018 (broadcast 18-06-2018).
+- weak: L2-IVRCLINFRA effective_date: Suspension date (3 Sep 2019) of a company in liquidation; quote does not state a change to the shares took effect. Unlike 8/58/90, where suspension is itself the event.
+- weak: L2-JPINFRATEC acquirer: Cited quote spells 'Suraksha Reality'; 'Suraksha Realty Limited' is spelt so in sources/760d8ad74522816b.pdf (08-03-2023) and p.33 results filing.
+- weak: L2-JPINFRATEC cash_available_date: Document gives a range, 17 to 19 Oct 2024; 17 is only the first day.
+- weak: L2-JSLHISAR terms_dated: Ratio in quote; date 29-12-2020 is on the same page but not in the quote.
+- weak: L2-KEMROCK announced_date: Quote is a bare timestamp; same JSON record (18-05-2018) is the delisting decision; attached notice is printed 19-05-2018.
+- weak: L2-KSOILS announced_date: Quote is a bare timestamp; same JSON record (27-04-2018) is the delisting decision; attached notice is printed 28-04-2018.
+- weak: L2-LITL announced_date: Both readings are the same 2018-08-29 liquidation letter; the delisting side (NSE final notice of 19-09-2019) is not shown.
+- weak: L2-LITL event_type: Both readings say liquidation; the competing delisting side is not shown (same NSE notice delists under Regulation 22(6)).
+- weak: L2-ORBITCORP announced_date: Company is in BSE notice Annexure I (sources/7e19d1e6266a6a04.pdf p.4); quote shows neither company nor 02-07-2018.
+- weak: L2-ORCHIDPHAR acquirer_face_value: 'not applicable' is not shown by the quote, which only describes Orchid's own share reduction.
+- weak: L2-ORIENTBANK announced_date: Quote lacks the date (05.09.2019 on page). PNB disclosed the GoI advice to consider the merger on 31.08.2019 (sources/e6ff995886000039.pdf); 05.09 is the first board decision.
+- weak: L2-PSL announced_date: Both readings are the same 2023-04-20 notice; liquidation side (company letter 14-09-2020, sources/ad3e4d8dbceb2245.pdf, order 11-09-2020) is real but not shown.
+- weak: L2-PSL event_type: Both readings say compulsory_delisting; liquidation side (order 11-09-2020, sources/ad3e4d8dbceb2245.pdf p.1) is real but not shown.
+- weak: L2-REIAGROLTD announced_date: Readings are order date (24-08) and letter date (29-08) of one document; the delisting side (2018 NSE notice) is not shown.
+- weak: L2-REIAGROLTD event_type: Both readings say liquidation; the delisting side is not shown (the same NSE notice has a separate 'compulsorily delisted' section and lists REI under liquidation).
+- weak: L2-RUCHISOYA announced_date: Quote lacks the date of the company letter (26-07-2019).
+- weak: L2-SBBJ announced_date: Quote lacks the date (18.08.2016 is on the page).
+- weak: L2-SBT announced_date: Quote lacks the date (18 August 2016 is on the page).
+- weak: L2-SHASUNPHAR trading_resumed: Quote is about cancellation of shares, not about trading resuming.
+- weak: L2-SHILPI announced_date: Conflict depends on event_type, but the delisting reading (26-11-2019) is only a proposed-delisting notice; final notice is Feb 2020.
+- weak: L2-SHREEASHTA announced_date: 2014-06-12 reading is a suspension notice (provisional liquidator) with a bare date quote; 2018-02-02 is only a proposed delisting.
+- weak: L2-SHRENUJ announced_date: Company is in BSE notice Annexure I (sources/7e19d1e6266a6a04.pdf p.5); quote shows neither company nor 02-07-2018.
+- weak: L2-SHRIRAMCIT effective_date: Quote is only an MCA challan date. Scheme effective on filing with RoC (NCLT order); STFC and SCUF both intimated INC-28 filing on 19-11-2022, but the quote alone does not show effectiveness.
+- weak: L2-SKUMARSYNF announced_date: Both readings are the 02-02-2018 proposal notice; no conflict shown, liquidation-side and final delisting (2021) dates missing.
+- weak: L2-SKUMARSYNF event_type: Both readings say compulsory_delisting; the liquidation side is not quoted.
+- weak: L2-SKUMARSYNF last_trade_date: Quote is cut before the date; the page continues 'May 21, 2015'.
+- weak: L2-SUPPETRO announced_date: date on page, not in quote
+- weak: L2-SUPPETRO effective_date: 2022-04-08 is a record date 'for the purpose of giving effect'; no document seen states it as the effective date (INC-28 filed 2022-03-29, RoC approval 2022-04-19)
+- weak: L2-SUPPETRO holder_outcome: quote shows the Rs 6 cash; shares kept (face value Rs 10 to Rs 4) only in the rest of the passage, not in quote
+- weak: L2-SYNDIBANK announced_date: date on page, not in quote
+- weak: L2-SYNDIBANK terms_dated: date on page, not in quote
+- weak: L2-TECHNO acquirer_symbol: quote 'Symbol TECHNOE' does not name the company or show it is the acquirer (CML39548 pdf#1-2 does)
+- weak: L2-TECHNO trading_resumed: quote shows the suspension only; non-resumption not in quote
+- weak: L2-TULIP event_type: both listed readings are identical; the real conflict is in the same letter's body (delisted by BSE 'due to liquidation'), not quoted
+- weak: L2-UBHOLDINGS announced_date: both listed readings are the 2017-02-08 winding-up letter; the competing date (NSE 7th initial public notice, proposed compulsory delisting, 2018-05-22, names UBHL) is not listed
+- weak: L2-UBHOLDINGS event_type: both listed readings are 'liquidation', so no conflict is shown; final notice itself puts UBHL under section II 'delisted due to liquidation'; the only compulsory-delisting support seen is the 2018-05-22 initial notice, not quoted
+- weak: L2-UBHOLDINGS trading_resumed: 'no' quote is a note to section I (compulsory delisting) but UBHL is in section II; CML35606 is the proper source; no/yes turns on whether weekly trade-for-trade counts, not on a document conflict
+- weak: L2-UNITEDBNK announced_date: date on page, not in quote
+- weak: L2-VARUNSHIP acquirer: quote says 'VRL' only, not the legal name Varun Resources Limited
+- weak: L2-VARUNSHIP announced_date: quote is only the letter date; merger of VSCL is stated in the body (pdf#1-2), not in quote
+- weak: L2-VARUNSHIP holder_outcome: quote says VSCL ceases to exist, not that holders get shares (pdf#14 'Four [4] equity shares' does)
+- weak: L2-VARUNSHIP trading_resumed: quote shows the suspension only; non-resumption not in quote
+- weak: L2-VIDEOIND announced_date: date on page, not in quote
+- weak: L2-VIJAYABANK announced_date: date on page, not in quote
+- weak: L2-WABCOINDIA announced_date: date on page, not in quote
+- weak: L2-WYETH announced_date: quote is only the letter date; amalgamation approval is in the body, not in quote
+- weak: L3-ADANIENT-2015-06-03 what_holder_got: retention not in quote
+- weak: L3-ADANIENT-2018-04-05 effective_date: appointed date: AR says 'became effective from its appointed date of 1st April, 2018'; no separate effective date found
+- weak: L3-ADANIENT-2018-04-05 what_holder_got: retention not in quote
+- weak: L3-ADANIENT-2018-09-06 effective_date: appointed date: AR says 'effective from its appointed date of 28th August, 2018'; no separate effective date found
+- weak: L3-ADANIENT-2018-09-06 terms_dated: date on page, not in quote (18 January 2018 is on pdf#1)
+- weak: L3-ADANIENT-2018-09-06 what_holder_got: retention not in quote
+- weak: L3-ARVIND-2015-05-28 what_holder_got: retention not in quote
+- weak: L3-BALKRISIND-2015-03-24 what_holder_got: retention not in quote
+- weak: L3-BSOFT-2019-01-24 what_holder_got: retention not in quote
+- weak: L3-CENTURYPLY-2013-07-18 what_holder_got: retention not in quote
+- weak: L3-CESC-2018-10-30 what_holder_got: retention not in quote
+- weak: L3-CGPOWER-2016-03-15 what_holder_got: retention not in quote
+- weak: L3-FRETAIL-2017-11-29 what_holder_got: retention not in quote
+- weak: L3-GAYAPROJ-2018-01-30 what_holder_got: retention not in quote
+- weak: L3-GRASIM-2017-07-19 what_holder_got: retention not in quote
+- weak: L3-IIFL-2017-10-17 what_holder_got: retention not in quote
+- weak: L3-IIFL-2019-05-30 what_holder_got: retention not in quote
+- weak: L3-JINDALSAW-2016-08-25 what_holder_got: retention not in quote
+- weak: L3-JSL-2015-11-19 what_holder_got: retention not in quote
+- weak: L3-MARICO-2013-11-01 what_holder_got: retention not in quote; fractions-for-cash and interim dividend also not in quote
+- weak: L3-MFSL-2016-01-27 what_holder_got: quote says 'Resulting Company 1/2', names Max India / MVIL and retention not in quote
+- weak: L3-RELCAPITAL-2017-09-05 what_holder_got: retention not in quote
+- weak: L3-SINTEX-2017-05-25 what_holder_got: two demerger legs and retention not in quote
+- weak: L3-STAR-2018-04-06 what_holder_got: retention not in quote
+- weak: L3-STLTECH-2016-06-15 preference_alternative: quote lacks the per-5-shares ratio and the Rs 112.30 exit (same page pdf#3)
+- weak: L3-STLTECH-2016-06-15 what_holder_got: quote gives the equity leg only; preference leg, retention and non-resident rule (pdf#25-26, confirmed) not in quote
+- weak: L3-SUNDARMFIN-2018-02-01 what_holder_got: retention not in quote
+- weak: L3-VIYASH-2018-04-06 what_holder_got: retention not in quote
+- weak: L3-WELCORP-2014-02-18 what_holder_got: retention not in quote
+- weak: L3-WIPRO-2013-04-09 default_option: quote stops before the 1.65 ratio (same page, image checked)
+- weak: L3-WIPRO-2013-04-09 preference_alternative: quote says 'Resulting Company'; resident-only limit and Wipro Enterprises name not in quote (same page)
+- weak: L3-WIPRO-2013-04-09 what_holder_got: quote gives the equity leg only; preference, exchange, default, custodian and retention not in quote
+
+## Changes with no quote to reopen (not audited)
+
+- L2-BRFL | last_trade_date | not found
+- L2-COFFEEDAY | holder_outcome | none_documented
+- L2-GITANJALI | last_trade_date | not found
+- L2-GVKPIL | holder_outcome | none_documented
+- L2-HDIL | holder_outcome | none_documented
+- L2-JBFIND | holder_outcome | none_documented
+- L2-JBFIND | last_trade_date | not found
+- L2-JYOTISTRUC | holder_outcome | none_documented
+- L2-ONELIFECAP | holder_outcome | none_documented
+- L2-OPTOCIRCUI | holder_outcome | none_documented
+- L2-OPTOCIRCUI | last_trade_date | not found
+- L2-ORBITCORP | last_trade_date | not found
+- L2-RCOM | holder_outcome | none_documented
+- L2-SECURKLOUD | holder_outcome | none_documented
+- L2-SUJANATOW | acquirer_face_value | not applicable
+- L2-SUPREMEINF | holder_outcome | none_documented
+- L2-WABCOINDIA | holder_outcome | none_documented

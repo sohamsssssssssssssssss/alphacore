@@ -1,0 +1,741 @@
+[
+ {
+  "id": "L2-SKUMARSYNF",
+  "company": "S. Kumars Nationwide Limited",
+  "symbol": "SKUMARSYNF",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "compulsory_delisting",
+     "url": "https://nsearchives.nseindia.in/corporate/SKUMARSYNF_03022021210103_delisting_eng.pdf",
+     "page": "1",
+     "quote": "it has been decided to delist (withdraw the admission to dealings in) the equity shares of the companies w.e.f February",
+     "sha256": "b19872f85124b688e6f64da81dae0212fb9d09024a9b5f5746146f6022aecd72",
+     "retrieved_utc": "2026-12-24T17:10:21+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "compulsory_delisting",
+     "url": "https://nsearchives.nseindia.in/corporate/SKUMARSYNF_03022021210103_delisting_eng.pdf",
+     "page": "1",
+     "quote": "Public Notice for compulsory delisting of equity shares of companies in terms of Regulation 22 (6)",
+     "sha256": "b19872f85124b688e6f64da81dae0212fb9d09024a9b5f5746146f6022aecd72",
+     "retrieved_utc": "2026-12-24T17:10:21+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "liquidation"
+   },
+   {
+    "field": "suspended_date",
+    "reading_A": {
+     "value": "2015-05-22",
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Kumars%20Nationwide%20Limited.pdf",
+     "page": "1",
+     "quote": "in the equity shares of the Company were suspended w.e.f. May 22, 2015 in",
+     "sha256": "f401d47fdaef38c47e7f2568804f6949b0839b0a7e1a53b7d68bc2d0ed11d1b2",
+     "retrieved_utc": "2026-12-24T19:20:21+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2015-05-22",
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Kumars%20Nationwide%20Limited.pdf",
+     "page": "1",
+     "quote": "suspended w.e.f. May 22, 2015 in",
+     "sha256": "f401d47fdaef38c47e7f2568804f6949b0839b0a7e1a53b7d68bc2d0ed11d1b2",
+     "retrieved_utc": "2026-12-24T19:20:21+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SREINFRA",
+  "company": "SREI Infrastructure Finance Limited",
+  "symbol": "SREINFRA",
+  "differences": [
+   {
+    "field": "event_type",
+    "reading_A": {
+     "value": "insolvency_resolution",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SREINFRA&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "Members of the Exchange are hereby informed about the delisting in securities of SREI Infrastructure Finance Limited pursuant to the Resolution Plan approved by the Hon'ble National Company Law Tribunal",
+     "sha256": "a3a8b283d0d11b0e50839bc70d4fa59888987cd70752c33e148c2c58f5f11436",
+     "retrieved_utc": "2026-12-24T17:38:10+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "insolvency_resolution",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SREINFRA&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "delisting in securities of SREI Infrastructure Finance Limited pursuant to the Resolution Plan approved by the Hon'ble National Company Law Tribunal",
+     "sha256": "a3a8b283d0d11b0e50839bc70d4fa59888987cd70752c33e148c2c58f5f11436",
+     "retrieved_utc": "2026-12-24T17:38:18+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "no_cessation"
+   },
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "cancelled",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SREINFRA&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "Trading in the equity shares of SREI Infrastructure Finance Limited shall stand suspended w.e.f August 14, 2023, pursuant to intimation received from the Company that as per the Resolution Plan the existing shares of the Company shall stand cancelled.",
+     "sha256": "a3a8b283d0d11b0e50839bc70d4fa59888987cd70752c33e148c2c58f5f11436",
+     "retrieved_utc": "2026-12-24T17:38:10+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "cancelled",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SREINFRA&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "as per the Resolution Plan the existing shares of the Company shall stand cancelled.",
+     "sha256": "a3a8b283d0d11b0e50839bc70d4fa59888987cd70752c33e148c2c58f5f11436",
+     "retrieved_utc": "2026-12-24T17:38:18+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "continues"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SUJANATOW",
+  "company": null,
+  "symbol": "SUJANATOW",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2013-06-03",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SUJANATOW&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "approved the proposal of consolidation of 79,00,00,000 equity shares of the nominal value of Re. 1/- each in the authorised share capital of the Company, into 7,90,00,000 equity shares of Rs. 10/- each.",
+     "sha256": "1f5f3c91991780323e56723264ee97b3113af6030456663a10d168c3b3289f26",
+     "retrieved_utc": "2026-12-24T17:38:22+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2013-06-03",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SUJANATOW&from_date=01-01-2012&to_date=31-12-2024",
+     "page": "1",
+     "quote": "meeting held on June 03, 2013, approved the proposal of consolidation of 79,00,00,000 equity shares of the nominal value of Re. 1/- each in the authorised share capital of the Company, into 7,90,00,000 equity shares of Rs. 10/- each.",
+     "sha256": "1f5f3c91991780323e56723264ee97b3113af6030456663a10d168c3b3289f26",
+     "retrieved_utc": "2026-12-24T17:38:22+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2013-09-11",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML24364.pdf",
+     "page": "1",
+     "quote": "Stock Exchange (Capital Market segment) with effect from September 11, 2013",
+     "sha256": "d771350894b64d295c88c9939331dad1d890b879026b3e8c26d84020523b54b4",
+     "retrieved_utc": "2026-12-24T17:00:31+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2013-09-11",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML24364.pdf",
+     "page": "1",
+     "quote": "This circular shall be effective from September 11, 2013.",
+     "sha256": "d771350894b64d295c88c9939331dad1d890b879026b3e8c26d84020523b54b4",
+     "retrieved_utc": "2026-12-24T17:00:31+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "acquirer_face_value",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not applicable"
+    },
+    "reading_C": 10
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "10 existing equity shares of Re.1 face value fully paid into 1 share of Rs.10; fractions sold by trustee and proceeds distributed",
+     "url": "https://nsearchives.nseindia.in/corporate/sujanatowersltd_27062013.zip",
+     "page": "sujanatowersltd_27062013.PDF#2",
+     "quote": "consolidalion of 10 (Ten) Equity Shares oi Re. 1/",
+     "sha256": "9087b321b390c350ff19d5b8e722e624801dd821053ef0758c44758144a153b7",
+     "retrieved_utc": "2026-12-25T05:31:01+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "10 equity shares of Re.1 each consolidated into 1 equity share of Rs.10",
+     "url": "https://nsearchives.nseindia.in/corporate/sujanatowersltd_27062013.zip",
+     "page": "sujanatowersltd_27062013.PDF#2",
+     "quote": "BESOLVED FURTHER THAT upon consolidalion of 10 (Ten) Equity Shares oi Re. 1/- (Rupee One only) oach into",
+     "sha256": "9087b321b390c350ff19d5b8e722e624801dd821053ef0758c44758144a153b7",
+     "retrieved_utc": "2026-12-25T05:31:01+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SUPPETRO",
+  "company": "Supreme Petrochem Limited",
+  "symbol": "SUPPETRO",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2021-02-23",
+     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_23022021165239_BM_NOTICE_12032021_BSE_NSE.pdf",
+     "page": "1",
+     "quote": "to consider reduction in share capital of the Company by way of reducing the nominal value/face value",
+     "sha256": "ac8784379ba0e616f8d786a29bac4d1dfb0c801fcc7d0ddaafa42a11e8b68566",
+     "retrieved_utc": "2026-12-25T05:54:32+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-02-23",
+     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_23022021165239_BM_NOTICE_12032021_BSE_NSE.pdf",
+     "page": "1",
+     "quote": "February 23, 2021",
+     "sha256": "ac8784379ba0e616f8d786a29bac4d1dfb0c801fcc7d0ddaafa42a11e8b68566",
+     "retrieved_utc": "2026-12-25T05:54:32+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2022-04-08",
+     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_29032022214645_NCLT_ORDER_29032022_BSE_NSE.pdf",
+     "page": "1",
+     "quote": "April, 2022 for the purpose of giving effect to the Scheme of Reduction of Equity Share Capital of the",
+     "sha256": "1740d15cb07ab07d340e34775f028ea939338865f6cc8de42dbdd4df8cbadd64",
+     "retrieved_utc": "2026-12-25T05:33:38+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2022-04-08",
+     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_29032022214645_NCLT_ORDER_29032022_BSE_NSE.pdf",
+     "page": "1",
+     "quote": "This is to inform you that the Record Date has been fixed at the close of business hours on Friday, 8th \nApril, 2022 for the purpose of giving effect to the Scheme",
+     "sha256": "1740d15cb07ab07d340e34775f028ea939338865f6cc8de42dbdd4df8cbadd64",
+     "retrieved_utc": "2026-12-25T05:33:38+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "holder_outcome",
+    "reading_A": {
+     "value": "shares_and_cash",
+     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_04042022174004_SHARE_CAPITAL_RECORD_DATE_BSE_NSE.pdf",
+     "page": "1",
+     "quote": "refund of Rs. 6/- per share",
+     "sha256": "ce4f06107c9c20bf998d8ed7b1c3e9802ced284c58dae997ca2302327c80985c",
+     "retrieved_utc": "2026-12-24T17:10:39+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "shares_and_cash",
+     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_29032022214645_NCLT_ORDER_29032022_BSE_NSE.pdf",
+     "page": "2",
+     "quote": "by returning to \nall the Shareholders as on the Record Date an amount of Rs. 6/- (Rupees Six Only) per equity \nshare",
+     "sha256": "1740d15cb07ab07d340e34775f028ea939338865f6cc8de42dbdd4df8cbadd64",
+     "retrieved_utc": "2026-12-25T05:33:38+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "continues"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Rs 6 per equity share returned out of face value Rs 10 per share held on record date; face value becomes Rs 4 (share count unchanged, 9,40,20,671)",
+     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_04042022174004_SHARE_CAPITAL_RECORD_DATE_BSE_NSE.pdf",
+     "page": "1",
+     "quote": "out of the existing face value of Rs. 10/- per equity share and thereafter the face value of the equity shares of Company will stand at Rs. 4/- per equity share",
+     "sha256": "ce4f06107c9c20bf998d8ed7b1c3e9802ced284c58dae997ca2302327c80985c",
+     "retrieved_utc": "2026-12-24T17:10:39+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Rs.6 per equity share of face value Rs.10, reduced to Rs.4; 9,40,20,671 shares unchanged",
+     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_29032022214645_NCLT_ORDER_29032022_BSE_NSE.pdf",
+     "page": "2",
+     "quote": "by returning to \nall the Shareholders as on the Record Date an amount of Rs. 6/- (Rupees Six Only) per equity \nshare",
+     "sha256": "1740d15cb07ab07d340e34775f028ea939338865f6cc8de42dbdd4df8cbadd64",
+     "retrieved_utc": "2026-12-25T05:33:38+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Supreme Petrochem Limited",
+    "symbol": "SUPPETRO",
+    "type": "reduction",
+    "ex_date": "2022-04-08",
+    "url": "https://www.bseindia.com/bseplus/AnnualReport/500405/73522500405.pdf",
+    "page": "22",
+    "quote": "was suspended from trading on the portals of BSE and NSE w.e.f. April 8, 2022",
+    "sha256": "737cdd7c09065e19e2d30930e7fe40b81dcd5a186cb1d04c35697fd6c28ad532",
+    "retrieved_utc": "2026-12-24T17:13:10+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Supreme Petrochem Limited",
+    "symbol": "SUPPETRO",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_29032022214645_NCLT_ORDER_29032022_BSE_NSE.pdf",
+    "page": "1",
+    "quote": "This is to inform you that the Record Date has been fixed at the close of business hours on Friday, 8th \nApril, 2022 for the purpose of giving effect to the Scheme",
+    "sha256": "1740d15cb07ab07d340e34775f028ea939338865f6cc8de42dbdd4df8cbadd64",
+    "retrieved_utc": "2026-12-25T05:33:38+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-SUPREMEINF",
+  "company": "Supreme Infrastructure India Limited",
+  "symbol": "SUPREMEINF",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2020-12-16",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML46677.pdf",
+     "page": "1",
+     "quote": "December 16, 2020",
+     "sha256": "9aef9957a0de447d07996148b5589d796105042753aef1776618dba7e1f793a3",
+     "retrieved_utc": "2026-12-24T17:02:18+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2020-12-16",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML46677.pdf",
+     "page": "1",
+     "quote": "December 16, 2020",
+     "sha256": "9aef9957a0de447d07996148b5589d796105042753aef1776618dba7e1f793a3",
+     "retrieved_utc": "2026-12-24T17:02:18+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2021-01-18",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML46677.pdf",
+     "page": "1",
+     "quote": "trading in securities of below named companies will be suspended w.e.f. January 18, 2021",
+     "sha256": "9aef9957a0de447d07996148b5589d796105042753aef1776618dba7e1f793a3",
+     "retrieved_utc": "2026-12-24T17:02:18+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2021-01-18",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML46677.pdf",
+     "page": "1",
+     "quote": "the trading in securities of below named companies will be suspended w.e.f. January \n18, 2021.",
+     "sha256": "9aef9957a0de447d07996148b5589d796105042753aef1776618dba7e1f793a3",
+     "retrieved_utc": "2026-12-24T17:02:18+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_face_value",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML50081.pdf",
+     "page": "1",
+     "quote": "Face value (in Rs.) 10",
+     "sha256": "8f361849b0d1d4e0164310524039ad27a30f62edaff6b2ae2cd017f36f4b89dc",
+     "retrieved_utc": "2026-12-24T17:02:24+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML50081.pdf",
+     "page": "1",
+     "quote": "Face value (in Rs.) 10",
+     "sha256": "8f361849b0d1d4e0164310524039ad27a30f62edaff6b2ae2cd017f36f4b89dc",
+     "retrieved_utc": "2026-12-24T17:02:24+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L2-SYNDIBANK",
+  "company": "Syndicate Bank",
+  "symbol": "SYNDIBANK",
+  "differences": [
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "158 Canara shares of Rs 10 for every 1000 Syndicate Bank shares of Rs 10; fractions paid in cash",
+     "url": "https://nsearchives.nseindia.in/corporate/CANBK_05032020180828_amalgamation.pdf",
+     "page": "1",
+     "quote": "158 equity shares of Rs. 10/ - each of Canara Bank for every 1000 equity shares of Rs.10/ - each of Syndicate Bank.",
+     "sha256": "80454b8b4fce0a2dd7660d376233dff0d8df037d9d8d0fcd64f95b7328d6e151",
+     "retrieved_utc": "2026-12-24T17:05:01+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "158 Canara Bank shares of Rs.10 per 1000 Syndicate Bank shares of Rs.10",
+     "url": "https://nsearchives.nseindia.in/corporate/SYNDIBANK_05032020181522_intimation.pdf",
+     "page": "1",
+     "quote": "Equity Share Exchange Ratio of 158 equity shares of Rs. 10/ - each of Canara Bank for every 1000 equity shares of Rs.10/ - each of Syndicate Bank.",
+     "sha256": "1e60430790ae31cbe4299d666e05966818ed43ac8179763723750a07c612beb6",
+     "retrieved_utc": "2026-12-25T05:36:26+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Syndicate Bank / Canara Bank",
+    "symbol": "SYNDIBANK/CANBK",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SYNDIBANK&from_date=01-01-2019&to_date=31-12-2020",
+    "page": "1",
+    "quote": "fixed Record Date as March 23, 2020 for the purpose of issuing and allotting Equity shares of Canara bank",
+    "sha256": "b5a129d9d36d8fe0e005e0feab4ef40042f227b9c28e4ae0fd188933b5444b7e",
+    "retrieved_utc": "2026-12-25T05:36:14+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-TATASTLBSL",
+  "company": "Tata Steel Bsl Limited",
+  "symbol": "TATASTLBSL",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2019-04-25",
+     "url": "https://nsearchives.nseindia.in/corporate/TATASTLBSL_25042019192959_Reg30Amalgamation25April2019_865.pdf",
+     "page": "1",
+     "quote": "April 25, 2019",
+     "sha256": "d6535297bf7c0238d3272cb90cd469084554531eaeb2e33aea4bf3d2c01ce7b9",
+     "retrieved_utc": "2026-12-25T05:38:53+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2019-04-25",
+     "url": "https://nsearchives.nseindia.in/corporate/TATASTLBSL_25042019192959_Reg30Amalgamation25April2019_865.pdf",
+     "page": "1",
+     "quote": "April 25, 2019",
+     "sha256": "d6535297bf7c0238d3272cb90cd469084554531eaeb2e33aea4bf3d2c01ce7b9",
+     "retrieved_utc": "2026-12-25T05:38:53+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 Tata Steel share of Rs 10 for every 15 TSBSL shares of Rs 2 (public shareholders); fractions to a trust",
+     "url": "https://nsearchives.nseindia.in/corporate/TATASTLBSL_25042019192959_Reg30Amalgamation25April2019_865.pdf",
+     "page": "7",
+     "quote": "issue and allot 1 fully paid up equity share of INR 10/- each of the Transferee Company for every 15 fully paid up equity shares of INR 2/- each",
+     "sha256": "d6535297bf7c0238d3272cb90cd469084554531eaeb2e33aea4bf3d2c01ce7b9",
+     "retrieved_utc": "2026-12-25T05:38:53+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 Tata Steel share of Rs.10 for every 15 Tata Steel BSL shares of Rs.2 (public shareholders)",
+     "url": "https://nsearchives.nseindia.in/corporate/TATASTLBSL_02112021215543_TSBSL_Reg42_IntimationofRecordDatevr.pdf",
+     "page": "1",
+     "quote": "1 (one) fully paid-up equity share of ₹10/- (Rupees Ten) each of \nTata Steel Limited, for every 15 (fifteen) equity shares of the face value of ₹2/- (Rupees Two) each",
+     "sha256": "95507e6a7e600a2f3a8e6e26bd1d53538d1684cba29a0d7e4cb12630c66a1dd5",
+     "retrieved_utc": "2026-12-24T17:11:25+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Tata Steel BSL Limited",
+    "symbol": "TATASTLBSL",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/TATASTLBSL_02112021215543_TSBSL_Reg42_IntimationofRecordDatevr.pdf",
+    "page": "1",
+    "quote": "Approved Tuesday, November 16, 2021 as the Record Date",
+    "sha256": "95507e6a7e600a2f3a8e6e26bd1d53538d1684cba29a0d7e4cb12630c66a1dd5",
+    "retrieved_utc": "2026-12-24T17:11:25+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-TECHNO",
+  "company": "Techno Electric & Engineering Company Limited",
+  "symbol": "TECHNO",
+  "differences": [
+   {
+    "field": "acquirer",
+    "reading_A": {
+     "value": "Simran Wind Project Limited",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TECHNO&from_date=01-01-2016&to_date=31-12-2019",
+     "page": "1",
+     "quote": "shall be suspended w.e.f. August 08, 2018 (i.e. closing hours of trading on August 07, 2018) on account of Scheme of Amalgamation of Techno Electric & Engineering Company Limited with Simran Wind Project Limited.",
+     "sha256": "14eede061c693688edb077d9d38cc5b8fef726a2f095c52fd3ee0a66c2554634",
+     "retrieved_utc": "2026-12-25T05:39:45+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Techno Electric & Engineering Company Limited",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML39548.zip",
+     "page": "CML39548.pdf#3",
+     "quote": "the name of the \nTransferee Company shall be changed to \"Techno Electric & Engineering Company \nLimited\".",
+     "sha256": "4c87dd10edbad9a8bd12774fe76a8f62ddb0f7b80e35a7fb288bc0867838925a",
+     "retrieved_utc": "2026-12-24T17:01:14+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "TECHNOE"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 Rs.2 share of Simran Wind (renamed Techno Electric & Engineering Company Limited) for every 1 Rs.2 share held",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML39548.zip",
+     "page": "CML39548.pdf#3",
+     "quote": "1 (One) New Equity Share of Rs.2/- each in the Transferee Company credited as fully paid up for every 1 (One) Equity Share of Rs.2/-",
+     "sha256": "4c87dd10edbad9a8bd12774fe76a8f62ddb0f7b80e35a7fb288bc0867838925a",
+     "retrieved_utc": "2026-12-24T17:01:14+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 new share of Rs.2 for every 1 share of Rs.2; 11,26,82,400 shares",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML39548.zip",
+     "page": "CML39548.pdf#3",
+     "quote": "1 (One) New Equity Share of Rs.2/- each in \nthe Transferee Company credited as fully paid up for every 1 (One) Equity Share of Rs.2/-\neach",
+     "sha256": "4c87dd10edbad9a8bd12774fe76a8f62ddb0f7b80e35a7fb288bc0867838925a",
+     "retrieved_utc": "2026-12-24T17:01:14+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Techno Electric & Engineering Company Limited",
+    "symbol": "TECHNO",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TECHNO&from_date=01-01-2016&to_date=31-12-2019",
+    "page": "1",
+    "quote": "fixed August 09, 2018 as the Record Date",
+    "sha256": "14eede061c693688edb077d9d38cc5b8fef726a2f095c52fd3ee0a66c2554634",
+    "retrieved_utc": "2026-12-25T05:39:45+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-TUBEINVEST",
+  "company": "Tube Investments of India Limited",
+  "symbol": "TUBEINVEST",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2016-11-03",
+     "url": "https://nsearchives.nseindia.in/corporate/DemergerintimationtoBSENSE_03112016163955_417.zip",
+     "page": "DemergerintimationtoBSENSE.pdf#1",
+     "quote": "3rd November, 2016",
+     "sha256": "b8c34854951d266e9b42179fb1f0cd96df0986bbbb908bc58255a3e741153b81",
+     "retrieved_utc": "2026-12-25T05:45:40+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2016-11-03",
+     "url": "https://nsearchives.nseindia.in/corporate/DemergerintimationtoBSENSE_03112016163955_417.zip",
+     "page": "DemergerintimationtoBSENSE.pdf#1",
+     "quote": "3rd November, 2016",
+     "sha256": "b8c34854951d266e9b42179fb1f0cd96df0986bbbb908bc58255a3e741153b81",
+     "retrieved_utc": "2026-12-25T05:45:40+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "per 1 share of Rs.2 held: the share is reduced to Re.1 and 1 share of Re.1 of the resulting company is issued",
+     "url": "https://nsearchives.nseindia.in/corporate/TUBEINVEST_14082017092547.zip",
+     "page": "TUBEINVEST.pdf#1",
+     "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company",
+     "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
+     "retrieved_utc": "2026-12-24T17:11:35+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Per 1 share of Rs.2: 1 share of Re.1 in the demerged company (renamed TI Financial Holdings) plus 1 share of Re.1 in the resulting company",
+     "url": "https://nsearchives.nseindia.in/corporate/TUBEINVEST_14082017092547.zip",
+     "page": "TUBEINVEST.pdf#1",
+     "quote": "a) 1 (One) fully paid equity share of the Company of face value of Re.1/-; and\nb) 1 (One) fully paid up equity share of Re.1/- of the Resulting Company,",
+     "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
+     "retrieved_utc": "2026-12-24T17:11:35+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Tube Investments of India Limited (old; now Cholamandalam Financial Holdings)",
+    "symbol": "TUBEINVEST",
+    "type": "demerger",
+    "ex_date": "2017-08-24",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TUBEINVEST&from_date=01-01-2016&to_date=31-12-2018",
+    "page": "1",
+    "quote": "shall be suspended w.e.f. August 24, 2017 (i.e. closing hours of trading on August 23, 2017) on account of Reduction of Share Capital (as integral part of Scheme of Arrangement of Demerger).",
+    "sha256": "8684d2c4bc02eb2d66a325f8e10b38a5750bbcf882476f058302f5098a56eb71",
+    "retrieved_utc": "2026-12-25T05:41:32+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Tube Investments of India Limited (old)",
+    "symbol": "TUBEINVEST",
+    "type": "reduction",
+    "ex_date": "2017-08-24",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TUBEINVEST&from_date=01-01-2016&to_date=31-12-2018",
+    "page": "1",
+    "quote": "shall be suspended w.e.f. August 24, 2017 (i.e. closing hours of trading on August 23, 2017) on account of Reduction of Share Capital (as integral part of Scheme of Arrangement of Demerger).",
+    "sha256": "8684d2c4bc02eb2d66a325f8e10b38a5750bbcf882476f058302f5098a56eb71",
+    "retrieved_utc": "2026-12-25T05:41:32+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Tube Investments of India Limited (demerged, now TI Financial Holdings)",
+    "symbol": "TUBEINVEST",
+    "type": "demerger",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/DemergerintimationtoBSENSE_03112016163955_417.zip",
+    "page": "DemergerintimationtoBSENSE.pdf#1",
+    "quote": "will be demerged, on a going concern basis into",
+    "sha256": "b8c34854951d266e9b42179fb1f0cd96df0986bbbb908bc58255a3e741153b81",
+    "retrieved_utc": "2026-12-25T05:45:40+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "TI Financial Holdings Limited",
+    "symbol": "TIFIN",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/content/circulars/CML35867.pdf",
+    "page": "2",
+    "quote": "the paid-up share capital of the company is reduced from",
+    "sha256": "89a90dcb51f48ea1bec44601f68b98487ac8953abbcc3d91259bc14d757bfc01",
+    "retrieved_utc": "2026-12-24T16:58:05+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L2-TULIP",
+  "company": "Tulip Telecom Limited",
+  "symbol": "TULIP",
+  "differences": [
+   {
+    "field": "announced_date",
+    "reading_A": {
+     "value": "2018-02-28",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TULIP&from_date=01-01-2013&to_date=20-12-2026",
+     "page": "1",
+     "quote": "Exchange on February 28, 2018 has issued public notice in the newspaper for  proposed compulsory delisting",
+     "sha256": "4bfcc5b5a01e224460b75a9187e683d53b94ec01f7bc1110cf5f78afa1cf1c6a",
+     "retrieved_utc": "2026-12-24T17:39:06+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-05-18",
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Tulip%20Telecom%20Limited.pdf",
+     "page": "1",
+     "quote": "May 18, 2018",
+     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
+     "retrieved_utc": "2026-12-25T05:48:28+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "2018-02-28"
+   },
+   {
+    "field": "suspended_date",
+    "reading_A": {
+     "value": "2014-09-09",
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Tulip%20Telecom%20Limited.pdf",
+     "page": "1",
+     "quote": "The trading in the equity shares of the Company was suspended w.e.f. September 09, 2014",
+     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
+     "retrieved_utc": "2026-12-25T05:48:28+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2014-09-09",
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Tulip%20Telecom%20Limited.pdf",
+     "page": "1",
+     "quote": "was suspended w.e.f. September 09, 2014",
+     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
+     "retrieved_utc": "2026-12-25T05:48:28+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "not found"
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ }
+]

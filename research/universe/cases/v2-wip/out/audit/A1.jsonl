@@ -1,0 +1,93 @@
+{"id": "L1-LAKSHVILAS-2014-07-25", "field": "dividend_share_basis", "result": "ok", "note": ""}
+{"id": "L1-NFL-2017-09-19", "field": "dividend_type", "result": "ok", "note": ""}
+{"id": "L1-SINTEX-2016-08-08", "field": "dividend_share_basis", "result": "ok", "note": ""}
+{"id": "L2-ABGSHIP", "field": "announced_date", "result": "weak", "note": "DISPUTED stands (event_type is disputed), but both listed readings (2020-02-07 final, 2019-11-26 proposal) are delisting-side; the liquidation-side date 2019-04-30 is only in why."}
+{"id": "L2-ABGSHIP", "field": "event_type", "result": "weak", "note": "DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict."}
+{"id": "L2-ABIRLANUVO", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-ADVANTA", "field": "holder_outcome", "result": "ok", "note": ""}
+{"id": "L2-ADVANTA", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-ADVANTA", "field": "suspended_date", "result": "ok", "note": ""}
+{"id": "L2-ADVANTA", "field": "trading_resumed", "result": "ok", "note": ""}
+{"id": "L2-ALBK", "field": "announced_date", "result": "weak", "note": "Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board in-principle approval 16.09.2019 confirmed; 31.08.2019 filings by both banks only report the Government's 'may consider'."}
+{"id": "L2-ALOKTEXT", "field": "announced_date", "result": "weak", "note": "Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Page 34 of the attached NCLT order states face value Rs.10 to Re.1."}
+{"id": "L2-ALOKTEXT", "field": "effective_date", "result": "error", "note": "DISPUTED is wrong: the two readings do not conflict. No cached document states when the reduction took effect (3 Feb 2020 is only the record date 'for the purpose of effecting' it), so 'not found' is the supported value; no override (no page to quote)."}
+{"id": "L2-AMTEKAUTO", "field": "announced_date", "result": "weak", "note": "Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. An earlier filing of 13 Feb 2020 (442967a3ef6bada2) announces CoC approval of the same plan."}
+{"id": "L2-AMTEKAUTO", "field": "suspended_date", "result": "ok", "note": "Quote is conditional ('will be suspended'); CML49231 confirms it remained suspended."}
+{"id": "L2-ANDHRABANK", "field": "announced_date", "result": "ok", "note": "Page image checked; Union Bank (acquirer) board."}
+{"id": "L2-BHARATFIN", "field": "announced_date", "result": "weak", "note": "Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board-approved merger scheme, 14 Oct 2017."}
+{"id": "L2-BRFL", "field": "announced_date", "result": "weak", "note": "Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Letter reports NCLT liquidation approval."}
+{"id": "L2-BRFL", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-BRFL", "field": "holder_outcome", "result": "ok", "note": ""}
+{"id": "L2-BRFL", "field": "trading_resumed", "result": "weak", "note": "Raw spreadsheet cells; checked: row 37 of 'SOP Suspended' is BRFL (suspended 44704, last trade 44907)."}
+{"id": "L2-CAIRN", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-CAIRN", "field": "record_date", "result": "ok", "note": ""}
+{"id": "L2-CAPF", "field": "acquirer", "result": "ok", "note": ""}
+{"id": "L2-CAPF", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-CASTEXTECH", "field": "announced_date", "result": "weak", "note": "Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. An earlier 17 Mar 2020 intimation (CoC approval of the plan) is referred to in this letter."}
+{"id": "L2-CASTEXTECH", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-CASTEXTECH", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-CASTEXTECH", "field": "old_face_value", "result": "weak", "note": "Quote fragment 'Value of Rs.2' alone does not show it; page image reads 'Paid-up equity share capital (Face Value of Rs.2 each)'."}
+{"id": "L2-CASTROL", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-CMC", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L2-CMC", "field": "listing_date", "result": "weak", "note": "Quote is only an effective date; annexure p4 lists TCS shares issued under the amalgamation (allotted 05-Oct-2015)."}
+{"id": "L2-CMC", "field": "swap_new_shares", "result": "ok", "note": ""}
+{"id": "L2-COFFEEDAY", "field": "announced_date", "result": "error", "note": "NSE circular CML43195 dated January 10, 2020 already announces the suspension from 3 Feb 2020; 30-Jan record is later."}
+{"id": "L2-COFFEEDAY", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-COREEDUTEC", "field": "announced_date", "result": "weak", "note": "DISPUTED stands (liquidator filing 09-Jan-2018 vs delisting side), but the listed quote '09-Jan-2018' alone shows nothing."}
+{"id": "L2-COREEDUTEC", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-COREEDUTEC", "field": "suspended_date", "result": "ok", "note": "CML32466 confirms the suspension took effect."}
+{"id": "L2-CORPBANK", "field": "announced_date", "result": "ok", "note": "Page image checked; Union Bank (acquirer) board."}
+{"id": "L2-CORPBANK", "field": "record_date", "result": "ok", "note": ""}
+{"id": "L2-COX&KINGS", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-COX&KINGS", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-COX&KINGS", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-COX&KINGS", "field": "suspended_date", "result": "ok", "note": ""}
+{"id": "L2-DALMIABHA", "field": "announced_date", "result": "weak", "note": "Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board approved the scheme on 5 Nov 2016."}
+{"id": "L2-DALMIABHA", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L2-DENABANK", "field": "announced_date", "result": "weak", "note": "Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board decided to recommend the amalgamation, 24.09.2018."}
+{"id": "L2-DHFL", "field": "effective_date", "result": "weak", "note": "Raw cell serial; checked: row 387 is DHFL, column E 'Delisted Date' = 44468."}
+{"id": "L2-DHFL", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-DHFL", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-DISHMAN", "field": "announced_date", "result": "error", "note": "Company letter is printed 24 February 2016 (page image checked); 25-Feb is only the NSE broadcast time, and announced_date is the date printed on the document."}
+{"id": "L2-DRDATSONS", "field": "announced_date", "result": "weak", "note": "The two listed readings are one final notice (printed 15-Jun, broadcast 18-Jun-2018), not a conflict; DISPUTED holds only on the liquidation side (7 May 2015 filing announcing the provisional liquidator)."}
+{"id": "L2-DRDATSONS", "field": "event_type", "result": "weak", "note": "DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict."}
+{"id": "L2-ELDERPHARM", "field": "announced_date", "result": "error", "note": "Listed readings are one notice twice (NSE broadcast 18-May-2018, printed May 19), so no real conflict; earliest dated official record of the decision is 18-May-2018. No separate liquidator filing found for Elder. The 28-Feb-2018 proposal notice is not treated as the announcement."}
+{"id": "L2-ELDERPHARM", "field": "event_type", "result": "weak", "note": "DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict."}
+{"id": "L2-ELDERPHARM", "field": "suspended_date", "result": "ok", "note": "CML33082 confirms it took effect."}
+{"id": "L2-EQUITAS", "field": "shares_available_date", "result": "weak", "note": "Quote is only an effective date; annexure p3 lists Equitas Small Finance Bank shares allotted under the Scheme."}
+{"id": "L2-ERAINFRA", "field": "announced_date", "result": "weak", "note": "Value rests on the NSE record of 26-Jul-2018; the attached notice is printed July 27, 2018. An earlier proposed-delisting notice also exists (NSE list: initial public notice)."}
+{"id": "L2-ERAINFRA", "field": "holder_outcome", "result": "weak", "note": "Quote shows public holding reduced and consolidated under the 2024 plan, not an outcome of the 2018 delisting."}
+{"id": "L2-ERAINFRA", "field": "suspended_date", "result": "ok", "note": "CML33082 confirms it took effect."}
+{"id": "L2-ESSAROIL", "field": "cash_available_date", "result": "weak", "note": "Conflict is real (post offer PA: payment last date 2016-01-05 vs exit window from 2016-02-17) but the two listed readings are identical."}
+{"id": "L2-FKONCO", "field": "basis", "result": "weak", "note": "Quote shows face value Re 1 only, not the cash amount (Rs 135 is elsewhere in the same PA)."}
+{"id": "L2-FKONCO", "field": "cash_available_date", "result": "weak", "note": "Conflict is real (post offer PA: 7 Nov 2013 vs exit window from 10 Jan 2014) but the two listed readings are identical."}
+{"id": "L2-FRETAIL", "field": "holder_outcome", "result": "ok", "note": ""}
+{"id": "L2-FRETAIL", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-FRETAIL", "field": "trading_resumed", "result": "weak", "note": "Raw spreadsheet cells; checked: 'Liquidation' sheet row 21 is FRETAIL, 45506."}
+{"id": "L2-FUTUREVENT", "field": "announced_date", "result": "weak", "note": "Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Letter printed November 9, 2012 approves the schemes."}
+{"id": "L2-FUTUREVENT", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L2-FUTUREVENT", "field": "resumed_date", "result": "ok", "note": ""}
+{"id": "L2-FUTUREVENT", "field": "trading_resumed", "result": "ok", "note": ""}
+{"id": "L2-GAMMONIND", "field": "announced_date", "result": "error", "note": "NSE circular CML61943 dated May 08, 2024 already notifies the delisting decision; the 09-May record is later. A 2018-11-01 proposed-delisting notice is earlier still and was not treated as the announcement."}
+{"id": "L2-GAMMONIND", "field": "suspended_date", "result": "ok", "note": "2017-18 and 2018-19 annual reports confirm suspension from 23 Feb 2018."}
+{"id": "L2-GAMMONIND", "field": "trading_resumed", "result": "ok", "note": ""}
+{"id": "L2-GDL", "field": "effective_date", "result": "ok", "note": "Text says 'Effective Date'."}
+{"id": "L2-GEODESIC", "field": "announced_date", "result": "weak", "note": "Readings are proposal notice (02-Feb-2018) vs final notice (16-Aug-2018), not contradictory documents; DISPUTED rests on the disputed event_type (provisional liquidator filing 16-May-2014)."}
+{"id": "L2-GEODESIC", "field": "event_type", "result": "weak", "note": "DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict."}
+{"id": "L2-GEOMETRIC", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-GITANJALI", "field": "announced_date", "result": "error", "note": "Attachment has no letter dated 13-Feb (broadcast date only); p12 is the liquidator's Form B Public Announcement dated 10/02/2024. The NCLT order (p1-11, pronounced 07.02.2024) is treated as the event, not the announcement; a referee may prefer 07 Feb."}
+{"id": "L2-GITANJALI", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-GITANJALI", "field": "suspended_date", "result": "ok", "note": ""}
+{"id": "L2-GRUH", "field": "announced_date", "result": "weak", "note": "Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board approved amalgamation with Bandhan Bank."}
+{"id": "L2-GRUH", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L2-GTOFFSHORE", "field": "announced_date", "result": "weak", "note": "Readings are proposal notice vs final delisting notice, not contradictory documents; DISPUTED rests on the disputed event_type."}
+{"id": "L2-GTOFFSHORE", "field": "event_type", "result": "weak", "note": "DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict."}
+{"id": "L2-GUJNRECOKE", "field": "announced_date", "result": "weak", "note": "Readings are proposal notice vs final delisting notice, not contradictory documents; DISPUTED rests on the disputed event_type."}
+{"id": "L2-GUJNRECOKE", "field": "event_type", "result": "weak", "note": "DISPUTED stands (delisting vs liquidation labels, NSE list says 'Delisting - Liquidation'), but the two listed readings carry the same value and do not show the conflict."}
+{"id": "L2-GUJNRECOKE", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-GUJNRECOKE", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-GUJRATGAS", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-GVKPIL", "field": "old_face_value", "result": "weak", "note": "Current-snapshot EQUITY_L.csv, not a document of the relevant date."}
+{"id": "L2-HDIL", "field": "old_face_value", "result": "weak", "note": "Figure confirmed on the page image, but the filing is for quarter ended June 2025; relevance to the case date is not shown."}
+{"id": "L2-HEXAWARE", "field": "announced_date", "result": "weak", "note": "Quote is only a date/timestamp or meeting line and does not show what was announced; the document does. Board consented to the delisting proposal."}
+{"id": "L2-HEXAWARE", "field": "cash_available_date", "result": "ok", "note": "Page image para 2.6 reads 'Wednesday, September 30, 2020'; 29 Sep is the earlier proposed date."}

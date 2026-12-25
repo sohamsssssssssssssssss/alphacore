@@ -1,0 +1,111 @@
+{"id": "L2-INGVYSYABK", "field": "acquirer_symbol", "result": "ok", "note": ""}
+{"id": "L2-INNOIND", "field": "announced_date", "result": "weak", "note": "Conflict real (liquidation intimation 2017-12-14 vs delisting) but delisting reading 2018-02-28 is only a PROPOSED delisting notice; delisting decision notice is printed 15-06-2018 (broadcast 18-06-2018)."}
+{"id": "L2-INNOIND", "field": "event_type", "result": "ok", "note": "Page image: INNOIND is no. 20 under 'Companies delisted due to liquidation' (notice dated 15-06-2018)."}
+{"id": "L2-INNOIND", "field": "suspended_date", "result": "ok", "note": "INNOIND in the circular's table; CML32466 confirms the suspension ran."}
+{"id": "L2-INOXLEISUR", "field": "holder_outcome", "result": "ok", "note": ""}
+{"id": "L2-IVRCLINFRA", "field": "effective_date", "result": "weak", "note": "Suspension date (3 Sep 2019) of a company in liquidation; quote does not state a change to the shares took effect. Unlike 8/58/90, where suspension is itself the event."}
+{"id": "L2-IVRCLINFRA", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-JBFIND", "field": "effective_date", "result": "ok", "note": "Conditional circular; NSE SOP suspension list shows JBFIND suspended 2023-03-13."}
+{"id": "L2-JMTAUTOLTD", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-JMTAUTOLTD", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-JPINFRATEC", "field": "acquirer", "result": "weak", "note": "Cited quote spells 'Suraksha Reality'; 'Suraksha Realty Limited' is spelt so in sources/760d8ad74522816b.pdf (08-03-2023) and p.33 results filing."}
+{"id": "L2-JPINFRATEC", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-JPINFRATEC", "field": "cash_available_date", "result": "weak", "note": "Document gives a range, 17 to 19 Oct 2024; 17 is only the first day."}
+{"id": "L2-JPINFRATEC", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-JSLHISAR", "field": "acquirer_face_value", "result": "ok", "note": ""}
+{"id": "L2-JSLHISAR", "field": "terms_dated", "result": "weak", "note": "Ratio in quote; date 29-12-2020 is on the same page but not in the quote."}
+{"id": "L2-JYOTISTRUC", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-KEMROCK", "field": "announced_date", "result": "weak", "note": "Quote is a bare timestamp; same JSON record (18-05-2018) is the delisting decision; attached notice is printed 19-05-2018."}
+{"id": "L2-KEMROCK", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-KEMROCK", "field": "suspended_date", "result": "ok", "note": "Conditional circular; CML34326 confirms suspension took effect."}
+{"id": "L2-KGL", "field": "announced_date", "result": "ok", "note": "Order PDF image dated 25 January 2021."}
+{"id": "L2-KGL", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-KGL", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-KSK", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-KSK", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-KSK", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-KSOILS", "field": "announced_date", "result": "weak", "note": "Quote is a bare timestamp; same JSON record (27-04-2018) is the delisting decision; attached notice is printed 28-04-2018."}
+{"id": "L2-KSOILS", "field": "holder_outcome", "result": "ok", "note": ""}
+{"id": "L2-KWALITY", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-KWALITY", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-KWALITY", "field": "suspended_date", "result": "ok", "note": ""}
+{"id": "L2-LITL", "field": "announced_date", "result": "weak", "note": "Both readings are the same 2018-08-29 liquidation letter; the delisting side (NSE final notice of 19-09-2019) is not shown."}
+{"id": "L2-LITL", "field": "event_type", "result": "weak", "note": "Both readings say liquidation; the competing delisting side is not shown (same NSE notice delists under Regulation 22(6))."}
+{"id": "L2-LITL", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-LITL", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-LITL", "field": "suspended_date", "result": "ok", "note": ""}
+{"id": "L2-MANDHANA", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L2-MANDHANA", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-MANDHANA", "field": "resumed_date", "result": "ok", "note": ""}
+{"id": "L2-MANDHANA", "field": "shares_available_date", "result": "ok", "note": ""}
+{"id": "L2-MANDHANA", "field": "suspended_date", "result": "ok", "note": ""}
+{"id": "L2-MANDHANA", "field": "trading_resumed", "result": "ok", "note": ""}
+{"id": "L2-MANPASAND", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-MANPASAND", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-MANPASAND", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-MANPASAND", "field": "suspended_date", "result": "ok", "note": ""}
+{"id": "L2-MERCATOR", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-MERCATOR", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-MINDTREE", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L2-MONNETISPA", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L2-MONNETISPA", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-MONNETISPA", "field": "resumed_date", "result": "ok", "note": ""}
+{"id": "L2-MONSANTO", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-NITINFIRE", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-NITINFIRE", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-ONELIFECAP", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-OPTOCIRCUI", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-OPTOCIRCUI", "field": "effective_date", "result": "ok", "note": "CML50260 confirms company already suspended (under CML49887)."}
+{"id": "L2-OPTOCIRCUI", "field": "trading_resumed", "result": "ok", "note": ""}
+{"id": "L2-ORBITCORP", "field": "announced_date", "result": "weak", "note": "Company is in BSE notice Annexure I (sources/7e19d1e6266a6a04.pdf p.4); quote shows neither company nor 02-07-2018."}
+{"id": "L2-ORBITCORP", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-ORBITCORP", "field": "suspended_date", "result": "ok", "note": "ORBITCORP named in CML35203; CML36826 confirms."}
+{"id": "L2-ORCHIDPHAR", "field": "acquirer_face_value", "result": "weak", "note": "'not applicable' is not shown by the quote, which only describes Orchid's own share reduction."}
+{"id": "L2-ORCHIDPHAR", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-ORCHIDPHAR", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L2-ORCHIDPHAR", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-ORIENTBANK", "field": "acquirer", "result": "ok", "note": ""}
+{"id": "L2-ORIENTBANK", "field": "announced_date", "result": "weak", "note": "Quote lacks the date (05.09.2019 on page). PNB disclosed the GoI advice to consider the merger on 31.08.2019 (sources/e6ff995886000039.pdf); 05.09 is the first board decision."}
+{"id": "L2-POLARIS", "field": "announced_date", "result": "error", "note": "Value is a later step: the company's 31-10-2017 letter (sources/ce888984ad1dacd8.zip p.1) already announces the voluntary delisting proposal and cites its own letter of 26-10-2017 (that letter not read)."}
+{"id": "L2-POLARIS", "field": "cash_available_date", "result": "error", "note": "2018-08-01 is the exit window opening (and delisting date), not when cash was available: same letter p.12 has the first Monthly Payment Cycle commencing within 10 working days from 15-08-2018. No exact date stated, so no override; no definition of the field in tools/."}
+{"id": "L2-PSL", "field": "announced_date", "result": "weak", "note": "Both readings are the same 2023-04-20 notice; liquidation side (company letter 14-09-2020, sources/ad3e4d8dbceb2245.pdf, order 11-09-2020) is real but not shown."}
+{"id": "L2-PSL", "field": "event_type", "result": "weak", "note": "Both readings say compulsory_delisting; liquidation side (order 11-09-2020, sources/ad3e4d8dbceb2245.pdf p.1) is real but not shown."}
+{"id": "L2-PSL", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-PUNJLLOYD", "field": "effective_date", "result": "error", "note": "DISPUTED not supported: readings are a date vs 'not found'. 24-03-2026 dates the new capital; NCLT order p.35 says extinguish 'immediately upon acquisition' with no date (Transfer Date 10-03-2026 is in a separate letter; joining them is inference). Should likely be 'not found'; no override."}
+{"id": "L2-PUNJLLOYD", "field": "holder_outcome", "result": "ok", "note": ""}
+{"id": "L2-PUNJLLOYD", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-PUNJLLOYD", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-RANBAXY", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-RCOM", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-REIAGROLTD", "field": "announced_date", "result": "weak", "note": "Readings are order date (24-08) and letter date (29-08) of one document; the delisting side (2018 NSE notice) is not shown."}
+{"id": "L2-REIAGROLTD", "field": "event_type", "result": "weak", "note": "Both readings say liquidation; the delisting side is not shown (the same NSE notice has a separate 'compulsorily delisted' section and lists REI under liquidation)."}
+{"id": "L2-RELCAPITAL", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-ROLTA", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-ROLTA", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-RUCHISOYA", "field": "announced_date", "result": "weak", "note": "Quote lacks the date of the company letter (26-07-2019)."}
+{"id": "L2-RUCHISOYA", "field": "effective_date", "result": "ok", "note": ""}
+{"id": "L2-SBBJ", "field": "announced_date", "result": "weak", "note": "Quote lacks the date (18.08.2016 is on the page)."}
+{"id": "L2-SBT", "field": "announced_date", "result": "weak", "note": "Quote lacks the date (18 August 2016 is on the page)."}
+{"id": "L2-SECURKLOUD", "field": "announced_date", "result": "ok", "note": ""}
+{"id": "L2-SECURKLOUD", "field": "effective_date", "result": "ok", "note": "8KMILES listed; CML42555 cancellation does not include it; CML45513 revocation confirms."}
+{"id": "L2-SECURKLOUD", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-SHASUNPHAR", "field": "last_trade_date", "result": "ok", "note": ""}
+{"id": "L2-SHASUNPHAR", "field": "suspended_date", "result": "ok", "note": ""}
+{"id": "L2-SHASUNPHAR", "field": "trading_resumed", "result": "weak", "note": "Quote is about cancellation of shares, not about trading resuming."}
+{"id": "L2-SHILPI", "field": "announced_date", "result": "weak", "note": "Conflict depends on event_type, but the delisting reading (26-11-2019) is only a proposed-delisting notice; final notice is Feb 2020."}
+{"id": "L2-SHILPI", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-SHREEASHTA", "field": "announced_date", "result": "weak", "note": "2014-06-12 reading is a suspension notice (provisional liquidator) with a bare date quote; 2018-02-02 is only a proposed delisting."}
+{"id": "L2-SHREEASHTA", "field": "event_type", "result": "ok", "note": ""}
+{"id": "L2-SHRENUJ", "field": "announced_date", "result": "weak", "note": "Company is in BSE notice Annexure I (sources/7e19d1e6266a6a04.pdf p.5); quote shows neither company nor 02-07-2018."}
+{"id": "L2-SHRENUJ", "field": "old_face_value", "result": "ok", "note": ""}
+{"id": "L2-SHRENUJ", "field": "suspended_date", "result": "ok", "note": "Shrenuj named in circular; CML36020 confirms."}
+{"id": "L2-SHRIRAMCIT", "field": "acquirer", "result": "ok", "note": ""}
+{"id": "L2-SHRIRAMCIT", "field": "acquirer_symbol", "result": "ok", "note": ""}
+{"id": "L2-SHRIRAMCIT", "field": "effective_date", "result": "weak", "note": "Quote is only an MCA challan date. Scheme effective on filing with RoC (NCLT order); STFC and SCUF both intimated INC-28 filing on 19-11-2022, but the quote alone does not show effectiveness."}
+{"id": "L2-SINTEX", "field": "resumed_date", "result": "error", "note": "Readings do not conflict in the documents: suspended 22-03-2022, revoked 12-12-2022, suspended 13-02-2023 are sequential. Needs a convention on which episode; no override."}
+{"id": "L2-SINTEX", "field": "suspended_date", "result": "error", "note": "Readings do not conflict (both 2023-02-13; row 20 SINTEX col D checked). The 22-03-2022 suspension is an earlier episode, not a conflict. Needs a convention; no override."}
+{"id": "L2-SINTEX", "field": "trading_resumed", "result": "error", "note": "Readings do not conflict (both 'no'). Resumption of 12-12-2022 is an earlier episode. Needs a convention; no override."}
+{"id": "L2-SKUMARSYNF", "field": "announced_date", "result": "weak", "note": "Both readings are the 02-02-2018 proposal notice; no conflict shown, liquidation-side and final delisting (2021) dates missing."}
+{"id": "L2-SKUMARSYNF", "field": "event_type", "result": "weak", "note": "Both readings say compulsory_delisting; the liquidation side is not quoted."}
+{"id": "L2-SKUMARSYNF", "field": "last_trade_date", "result": "weak", "note": "Quote is cut before the date; the page continues 'May 21, 2015'."}
+{"id": "L2-SKUMARSYNF", "field": "suspended_date", "result": "ok", "note": ""}

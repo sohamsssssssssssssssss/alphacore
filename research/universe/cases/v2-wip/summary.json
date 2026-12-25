@@ -1,33 +1,24 @@
 {
- "cases": 70,
- "batches_skipped": [
-  "B08",
-  "B09",
-  "B10",
-  "B11",
-  "B12",
-  "B13",
-  "B14",
-  "B15"
- ],
+ "cases": 147,
+ "batches_skipped": [],
  "before": {
-  "CONFIRMED": 18,
-  "NOT FOUND": 26,
-  "RESOLVED": 10,
-  "DISPUTED": 16
+  "CONFIRMED": 35,
+  "NOT FOUND": 51,
+  "RESOLVED": 27,
+  "DISPUTED": 34
  },
  "after": {
-  "CONFIRMED": 26,
-  "RESOLVED": 16,
-  "DISPUTED": 13,
-  "NOT FOUND": 15
+  "CONFIRMED": 67,
+  "RESOLVED": 28,
+  "DISPUTED": 21,
+  "NOT FOUND": 31
  },
  "terms_dated": {
-  "found": 44,
-  "not applicable": 20,
-  "not found": 6
+  "found": 100,
+  "not applicable": 39,
+  "not found": 8
  },
- "changes": 97,
+ "changes": 290,
  "events_between": [
   [
    "L1-LAKSHVILAS-2014-07-25",
@@ -35,7 +26,7 @@
    "rights",
    "2014-07-25",
    "2014-05-14",
-   "2014-09-02"
+   "2014-09-05"
   ],
   [
    "L1-SINTEX-2016-08-08",
@@ -68,7 +59,744 @@
    "2024-06-21",
    "2021-07-12",
    "2025-02-21"
+  ],
+  [
+   "L2-MONNETISPA",
+   "Monnet Ispat and Energy Limited",
+   "reduction",
+   "2018-08-29",
+   "2018-07-26",
+   "2018-09-12"
+  ],
+  [
+   "L3-ABIRLANUVO-2016-01-20",
+   "Aditya Birla Nuvo Limited",
+   "demerger",
+   "2016-01-20",
+   "2015-05-03",
+   "2016-02-04"
+  ],
+  [
+   "L3-ABIRLANUVO-2016-01-20",
+   "Aditya Birla Nuvo / Pantaloons Fashion & Retail",
+   "demerger",
+   "2016-01-20",
+   "2015-05-03",
+   "2016-02-04"
+  ],
+  [
+   "L3-ADANIENT-2015-06-03",
+   "Adani Enterprises Limited",
+   "demerger",
+   "2015-06-03",
+   "2015-01-30",
+   "2015-07-31"
+  ],
+  [
+   "L3-ADANIENT-2018-04-05",
+   "Adani Enterprises Limited",
+   "demerger",
+   "2018-04-05",
+   "2017-10-07",
+   "2018-06-18"
+  ],
+  [
+   "L3-ADANIENT-2018-09-06",
+   "Adani Enterprises Limited",
+   "demerger",
+   "2018-04-05",
+   "2018-01-18",
+   "2018-11-05"
+  ],
+  [
+   "L3-ADANIENT-2018-09-06",
+   "Adani Enterprises Limited",
+   "demerger",
+   "2018-09-06",
+   "2018-01-18",
+   "2018-11-05"
+  ],
+  [
+   "L3-ARVIND-2015-05-28",
+   "Arvind Limited",
+   "demerger",
+   "2015-05-28",
+   "2014-07-30",
+   "2015-08-26"
+  ],
+  [
+   "L3-BALKRISIND-2015-03-24",
+   "Balkrishna Industries Limited",
+   "demerger",
+   "2015-03-24",
+   "2014-01-30",
+   "2015-07-28"
+  ],
+  [
+   "L3-BSOFT-2019-01-24",
+   "Birlasoft Limited (formerly KPIT Technologies)",
+   "demerger",
+   "2019-01-24",
+   "2018-01-29",
+   "2019-04-22"
+  ],
+  [
+   "L3-BSOFT-2019-01-24",
+   "KPIT Technologies Limited (now Birlasoft)",
+   "scheme",
+   "2019-01-24",
+   "2018-01-29",
+   "2019-04-22"
+  ],
+  [
+   "L3-CENTURYPLY-2013-07-18",
+   "Century Plyboards (India) Limited",
+   "demerger",
+   "2013-07-18",
+   "2012-05-09",
+   "2013-10-24"
+  ],
+  [
+   "L3-CESC-2018-10-30",
+   "CESC Limited",
+   "demerger",
+   "2018-10-30",
+   "2017-05-18",
+   "2019-01-25"
+  ],
+  [
+   "L3-CGPOWER-2016-03-15",
+   "CG Power and Industrial Solutions Limited (Crompton Greaves)",
+   "demerger",
+   "2016-03-15",
+   "2015-03-03",
+   "2016-05-13"
+  ],
+  [
+   "L3-CGPOWER-2016-03-15",
+   "Crompton Greaves Limited",
+   "demerger",
+   "2016-03-15",
+   "2015-03-03",
+   "2016-05-13"
+  ],
+  [
+   "L3-FRETAIL-2017-11-29",
+   "Future Retail Limited",
+   "demerger",
+   "2017-11-29",
+   "2017-04-20",
+   "2018-01-31"
+  ],
+  [
+   "L3-GAYAPROJ-2018-01-30",
+   "Gayatri Projects Limited",
+   "split",
+   "2017-02-10",
+   "2016-07-16",
+   "2018-06-28"
+  ],
+  [
+   "L3-GAYAPROJ-2018-01-30",
+   "Gayatri Projects Limited",
+   "demerger",
+   "2018-01-30",
+   "2016-07-16",
+   "2018-06-28"
+  ],
+  [
+   "L3-GRASIM-2017-07-19",
+   "Grasim Industries Limited",
+   "split",
+   "2016-10-06",
+   "2016-08-11",
+   "2017-09-01"
+  ],
+  [
+   "L3-GRASIM-2017-07-19",
+   "Grasim Industries Limited",
+   "demerger",
+   "2017-07-19",
+   "2016-08-11",
+   "2017-09-01"
+  ],
+  [
+   "L3-IIFL-2017-10-17",
+   "IIFL Holdings Limited",
+   "demerger",
+   "2017-10-17",
+   "2016-09-30",
+   "2017-11-16"
+  ],
+  [
+   "L3-IIFL-2019-05-30",
+   "IIFL Finance Limited",
+   "demerger",
+   "2019-05-30",
+   "2018-01-31",
+   "2019-09-20"
+  ],
+  [
+   "L3-JINDALSAW-2016-08-25",
+   "Jindal Saw Limited",
+   "demerger",
+   "2016-08-25",
+   "2015-11-10",
+   "2017-02-27"
+  ],
+  [
+   "L3-JSL-2015-11-19",
+   "Jindal Stainless Limited",
+   "demerger",
+   "2015-11-19",
+   "2014-12-29",
+   "2016-01-28"
+  ],
+  [
+   "L3-MARICO-2013-11-01",
+   "Marico Limited",
+   "demerger",
+   "2013-11-01",
+   "2013-01-07",
+   "2014-06-30"
+  ],
+  [
+   "L3-MASTEK-2015-06-12",
+   "Mastek Limited",
+   "demerger",
+   "2015-06-12",
+   "2014-09-15",
+   "2015-08-19"
+  ],
+  [
+   "L3-MFSL-2016-01-27",
+   "Max Financial Services Limited",
+   "demerger",
+   "2016-01-27",
+   "2015-01-27",
+   "2016-07-14"
+  ],
+  [
+   "L3-RELCAPITAL-2017-09-05",
+   "Reliance Capital Limited",
+   "demerger",
+   "2017-09-05",
+   "2016-09-13",
+   "2017-09-22"
+  ],
+  [
+   "L3-SINTEX-2017-05-25",
+   "Sintex Industries Limited",
+   "demerger",
+   "2017-05-25",
+   "2016-09-29",
+   "2017-08-08"
+  ],
+  [
+   "L3-STAR-2018-04-06",
+   "Strides Pharma Science Limited (then Strides Shasun Limited)",
+   "demerger",
+   "2018-04-06",
+   "2017-03-20",
+   "2018-06-27"
+  ],
+  [
+   "L3-STLTECH-2016-06-15",
+   "Sterlite Technologies Limited",
+   "demerger",
+   "2016-06-15",
+   "2015-05-18",
+   "2016-08-22"
+  ],
+  [
+   "L3-SUNDARMFIN-2018-02-01",
+   "Sundaram Finance Limited",
+   "demerger",
+   "2018-02-01",
+   "2017-02-17",
+   "2018-03-26"
+  ],
+  [
+   "L3-VIYASH-2018-04-06",
+   "Viyash Scientific Limited (then SeQuent Scientific Limited)",
+   "demerger",
+   "2018-04-06",
+   "2017-03-20",
+   "2018-06-27"
+  ],
+  [
+   "L3-WELCORP-2014-02-18",
+   "Welspun Corp Limited",
+   "demerger",
+   "2014-02-18",
+   "2014-02-10",
+   "2014-07-11"
+  ],
+  [
+   "L3-WIPRO-2013-04-09",
+   "Wipro Limited",
+   "demerger",
+   "2013-04-09",
+   "2012-11-01",
+   "2013-05-12"
   ]
  ],
- "events_unplaceable": 35
+ "placed_between": [
+  [
+   "L2-ANDHRABANK",
+   "Union Bank of India",
+   "scheme",
+   "2020-04-01",
+   "allotment date"
+  ],
+  [
+   "L2-CASTROL",
+   "Castrol India Limited",
+   "reduction",
+   "2014-03-03",
+   "record date"
+  ],
+  [
+   "L2-CMC",
+   "CMC Limited / Tata Consultancy Services Limited",
+   "scheme",
+   "2015-10-01",
+   "record date"
+  ],
+  [
+   "L2-CORPBANK",
+   "Corporation Bank / Union Bank of India (Andhra Bank also amalgamating)",
+   "scheme",
+   "2020-03-23",
+   "record date"
+  ],
+  [
+   "L2-DALMIABHA",
+   "Dalmia Bharat Limited / Odisha Cement Limited",
+   "scheme",
+   "2018-11-30",
+   "record date"
+  ],
+  [
+   "L2-DALMIABHA",
+   "Odisha Cement Limited / OCL India Limited",
+   "scheme",
+   "2018-10-26",
+   "record date"
+  ],
+  [
+   "L2-DENABANK",
+   "Dena Bank / Bank of Baroda (Vijaya Bank also amalgamating)",
+   "scheme",
+   "2019-03-11",
+   "record date"
+  ],
+  [
+   "L2-DISHMAN",
+   "Dishman Pharmaceuticals and Chemicals Limited",
+   "scheme",
+   "2017-05-31",
+   "record date"
+  ],
+  [
+   "L2-EQUITAS",
+   "Equitas Holdings Limited / Equitas Small Finance Bank Limited",
+   "scheme",
+   "2023-02-03",
+   "record date"
+  ],
+  [
+   "L2-FUTUREVENT",
+   "Future Ventures India Limited",
+   "demerger",
+   "2013-06-24",
+   "record date"
+  ],
+  [
+   "L2-FUTUREVENT",
+   "Future Ventures India Limited",
+   "reduction",
+   "2013-06-24",
+   "record date"
+  ],
+  [
+   "L2-GDL",
+   "Gateway Distriparks Limited / Gateway Rail Freight Limited",
+   "scheme",
+   "2022-01-06",
+   "record date"
+  ],
+  [
+   "L2-GEOMETRIC",
+   "Geometric Limited",
+   "demerger",
+   "2017-03-15",
+   "record date"
+  ],
+  [
+   "L2-GRUH",
+   "Gruh Finance Limited / Bandhan Bank Limited",
+   "scheme",
+   "2019-10-17",
+   "record date"
+  ],
+  [
+   "L2-GSKCONS",
+   "GlaxoSmithKline Consumer Healthcare Limited / Hindustan Unilever Limited",
+   "scheme",
+   "2020-04-17",
+   "record date"
+  ],
+  [
+   "L2-GUJRATGAS",
+   "Gujarat Gas Company Limited / GSPC Distribution Networks Limited",
+   "scheme",
+   "2015-05-28",
+   "record date"
+  ],
+  [
+   "L2-GUJRATGAS",
+   "Gujarat Gas Limited (formerly GSPC Distribution Networks Limited)",
+   "reduction",
+   "2015-05-14",
+   "effective date"
+  ],
+  [
+   "L2-JSLHISAR",
+   "Jindal Stainless Limited",
+   "reduction",
+   "2023-03-16",
+   "effective date"
+  ],
+  [
+   "L2-JSWISPAT",
+   "JSW Ispat Steel Limited / JSW Steel Limited",
+   "scheme",
+   "2013-06-12",
+   "record date"
+  ],
+  [
+   "L2-MANDHANA",
+   "Mandhana Industries Limited",
+   "reduction",
+   "2019-02-15",
+   "record date"
+  ],
+  [
+   "L2-MAXINDIA",
+   "Max India Limited",
+   "demerger",
+   "2020-06-15",
+   "record date"
+  ],
+  [
+   "L2-MAXINDIA",
+   "Max Healthcare Institute Limited",
+   "scheme",
+   "2020-06-01",
+   "effective date"
+  ],
+  [
+   "L2-MINDTREE",
+   "Mindtree Limited",
+   "scheme",
+   "2022-11-14",
+   "effective date"
+  ],
+  [
+   "L2-MONSANTO",
+   "Monsanto India Limited",
+   "scheme",
+   "2019-09-16",
+   "effective date"
+  ],
+  [
+   "L2-ORCHIDPHAR",
+   "Orchid Pharma Limited",
+   "reduction",
+   "2019-07-27",
+   "record date"
+  ],
+  [
+   "L2-ORIENTBANK",
+   "Oriental Bank of Commerce",
+   "scheme",
+   "2020-03-25",
+   "record date"
+  ],
+  [
+   "L2-RANBAXY",
+   "Ranbaxy Laboratories Limited / Sun Pharmaceutical Industries Limited",
+   "scheme",
+   "2015-03-24",
+   "effective date"
+  ],
+  [
+   "L2-RUCHISOYA",
+   "Ruchi Soya Industries Limited",
+   "reduction",
+   "2019-11-16",
+   "record date"
+  ],
+  [
+   "L2-RUCHISOYA",
+   "Ruchi Soya Industries Limited",
+   "consolidation",
+   "2019-11-16",
+   "record date"
+  ],
+  [
+   "L2-RUCHISOYA",
+   "Ruchi Soya Industries Limited",
+   "scheme",
+   "2019-12-18",
+   "effective date"
+  ],
+  [
+   "L2-SUPPETRO",
+   "Supreme Petrochem Limited",
+   "reduction",
+   "2022-04-08",
+   "record date"
+  ],
+  [
+   "L2-SYNDIBANK",
+   "Syndicate Bank / Canara Bank",
+   "scheme",
+   "2020-03-23",
+   "record date"
+  ],
+  [
+   "L2-TATASTLBSL",
+   "Tata Steel BSL Limited",
+   "scheme",
+   "2021-11-16",
+   "record date"
+  ],
+  [
+   "L2-TECHNO",
+   "Techno Electric & Engineering Company Limited",
+   "scheme",
+   "2018-08-09",
+   "record date"
+  ],
+  [
+   "L2-TUBEINVEST",
+   "Tube Investments of India Limited (old; now Cholamandalam Financial Holdings)",
+   "demerger",
+   "2017-08-28",
+   "record date"
+  ],
+  [
+   "L2-TUBEINVEST",
+   "Tube Investments of India Limited (old)",
+   "reduction",
+   "2017-08-28",
+   "record date"
+  ],
+  [
+   "L2-UJJIVAN",
+   "Ujjivan Financial Services Limited / Ujjivan Small Finance Bank Limited",
+   "scheme",
+   "2024-05-03",
+   "record date"
+  ],
+  [
+   "L2-UJJIVAN",
+   "Ujjivan Small Finance Bank Limited",
+   "reduction",
+   "2024-05-06",
+   "effective date"
+  ],
+  [
+   "L2-UNITEDBNK",
+   "United Bank of India",
+   "scheme",
+   "2020-03-25",
+   "record date"
+  ],
+  [
+   "L2-VIJAYABANK",
+   "Vijaya Bank",
+   "scheme",
+   "2019-03-11",
+   "record date"
+  ],
+  [
+   "L2-WYETH",
+   "Wyeth Limited",
+   "scheme",
+   "2014-12-11",
+   "record date"
+  ],
+  [
+   "L3-ADANIENT-2018-09-06",
+   "Adani Gas Limited",
+   "reduction",
+   "2018-09-09",
+   "effective date"
+  ],
+  [
+   "L3-ARVIND-2015-05-28",
+   "Arvind Infrastructure Limited",
+   "scheme",
+   "2015-05-29",
+   "record date"
+  ],
+  [
+   "L3-BALKRISIND-2015-03-24",
+   "Nirvikara Paper Mills Limited",
+   "scheme",
+   "2015-03-25",
+   "record date"
+  ],
+  [
+   "L3-BALKRISIND-2015-03-24",
+   "Balkrishna Industries Limited",
+   "scheme",
+   "2015-02-10",
+   "effective date"
+  ],
+  [
+   "L3-BSOFT-2019-01-24",
+   "Birlasoft Limited (formerly KPIT Technologies)",
+   "scheme",
+   "2019-01-15",
+   "effective date"
+  ],
+  [
+   "L3-CENTURYPLY-2013-07-18",
+   "Star Ferro and Cement Limited",
+   "scheme",
+   "2013-07-19",
+   "record date"
+  ],
+  [
+   "L3-CESC-2018-10-30",
+   "Spencer's Retail Limited (formerly RP-SG Retail Limited)",
+   "reduction",
+   "2018-11-14",
+   "effective date"
+  ],
+  [
+   "L3-CESC-2018-10-30",
+   "CESC Ventures Limited (formerly RP-SG Business Process Services Limited)",
+   "reduction",
+   "2018-11-14",
+   "effective date"
+  ],
+  [
+   "L3-CGPOWER-2016-03-15",
+   "Crompton Greaves Consumer Electricals Limited",
+   "reduction",
+   "2016-03-22",
+   "effective date"
+  ],
+  [
+   "L3-CGPOWER-2016-03-15",
+   "Crompton Greaves Limited",
+   "scheme",
+   "2015-03-25",
+   "effective date"
+  ],
+  [
+   "L3-FRETAIL-2017-11-29",
+   "Praxis Home Retail Limited",
+   "reduction",
+   "2017-11-20",
+   "effective date"
+  ],
+  [
+   "L3-GAYAPROJ-2018-01-30",
+   "Gayatri Highways Limited",
+   "split",
+   "2017-12-12",
+   "effective date"
+  ],
+  [
+   "L3-GRASIM-2017-07-19",
+   "Grasim Industries Limited",
+   "scheme",
+   "2017-07-06",
+   "record date"
+  ],
+  [
+   "L3-IIFL-2019-05-30",
+   "IIFL Wealth Management Limited",
+   "reduction",
+   "2019-06-06",
+   "effective date"
+  ],
+  [
+   "L3-JSL-2015-11-19",
+   "Jindal Stainless (Hisar) Limited",
+   "reduction",
+   "2015-11-25",
+   "effective date"
+  ],
+  [
+   "L3-MASTEK-2015-06-12",
+   "Majesco Limited",
+   "reduction",
+   "2015-06-01",
+   "effective date"
+  ],
+  [
+   "L3-RELCAPITAL-2017-09-05",
+   "Reliance Home Finance Limited",
+   "rights",
+   "2017-09-04",
+   "allotment date"
+  ],
+  [
+   "L3-RELCAPITAL-2017-09-05",
+   "Reliance Home Finance Limited",
+   "scheme",
+   "2017-04-21",
+   "effective date"
+  ],
+  [
+   "L3-SINTEX-2017-05-25",
+   "Sintex Plastics Technology Limited",
+   "split",
+   "2017-05-12",
+   "effective date"
+  ],
+  [
+   "L3-SINTEX-2017-05-25",
+   "Sintex Plastics Technology Limited",
+   "reduction",
+   "2017-05-12",
+   "effective date"
+  ],
+  [
+   "L3-STLTECH-2016-06-15",
+   "Sterlite Power Transmission Limited",
+   "split",
+   "2015-07-07",
+   "effective date"
+  ],
+  [
+   "L3-STLTECH-2016-06-15",
+   "Sterlite Power Transmission Limited",
+   "reduction",
+   "2016-05-23",
+   "effective date"
+  ],
+  [
+   "L3-STLTECH-2016-06-15",
+   "Sterlite Technologies Limited",
+   "scheme",
+   "2016-05-20",
+   "effective date"
+  ],
+  [
+   "L3-SUNDARMFIN-2018-02-01",
+   "Sundaram Finance Holdings Limited",
+   "split",
+   "2018-01-18",
+   "effective date"
+  ]
+ ],
+ "events_unplaceable": 41
 }

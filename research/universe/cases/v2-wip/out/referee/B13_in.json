@@ -1,0 +1,1024 @@
+[
+ {
+  "id": "L3-ADANIENT-2015-06-03",
+  "company": "Adani Enterprises Limited",
+  "symbol": "ADANIENT",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Kept AEL shares and received shares in Adani Ports and SEZ, Adani Power and Adani Transmission (demerger of port, power and transmission undertakings)",
+     "url": "https://nsearchives.nseindia.in/corporate/Adani_media_01302015145301_1.zip",
+     "page": "Adani_media.pdf#1",
+     "quote": "unanimously approved the scheme of demerger of the diversified businesses of",
+     "sha256": "89450381d7c26688f8162c2bd255ebac28c085481a8cbc7cf2c304632fc8c9ba",
+     "retrieved_utc": "2026-12-25T05:38:01+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "For 10,000 AEL shares: 14,123 APSEZ shares and 18,596 APL shares; for every 1 AEL share: 1 ATL share; AEL shares retained",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_9341_ADANIENT_2015_2016_16082016131013.zip",
+     "page": "AR_2015_2016.pdf#27",
+     "quote": "- 14,123 equity shares in APSEZ for every 10,000 equity shares held by the equity shareholder in AEL; - 18,596 equity shares in APL for every 10,000 equity shares held by the equity shareholder in AEL; and - 1 equity share in ATL for every 1 equity share held by the equity shareholder in AEL.",
+     "sha256": "d3e570a6dc745838c522e9e1d310d1a161b7eee321302c9f754997a6d6c6fb6f",
+     "retrieved_utc": "2026-12-25T05:36:21+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Three legs: 14,123 APSEZ shares per 10,000 AEL; 18,596 Adani Power shares per 10,000 AEL; 1 Adani Transmission share per 1 AEL. AEL shares retained."
+   },
+   {
+    "field": "entity",
+    "reading_A": {
+     "value": "Adani Ports and Special Economic Zone Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "page": "AEL.pdf#1",
+     "quote": "Adani Ports and Special Economic Zone",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-24T17:04:10+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Adani Ports and Special Economic Zone Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "page": "AEL.pdf#1",
+     "quote": "Adani Ports and Special Economic Zone",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-24T17:04:10+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Adani Ports and SEZ; Adani Power; Adani Transmission"
+   },
+   {
+    "field": "new_shares",
+    "reading_A": {
+     "value": 14123,
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "page": "AEL.pdf#2",
+     "quote": "14,123 (fourteen thousand one hundred twenty three) equity shares in APSEZ of Rs.2/- each credited as fully paid-up for every 10,000",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-24T17:04:10+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 14123,
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "page": "AEL.pdf#2",
+     "quote": "14,123 (fourteen thousand one hundred twenty three) equity shares in",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-24T17:04:10+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_shares",
+    "reading_A": {
+     "value": 10000,
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "page": "AEL.pdf#2",
+     "quote": "14,123 (fourteen thousand one hundred twenty three) equity shares in APSEZ of Rs.2/- each credited as fully paid-up for every 10,000",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-24T17:04:10+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10000,
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "page": "AEL.pdf#2",
+     "quote": "APSEZ of Rs.2/- each credited as fully paid-up for every 10,000 (ten",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-24T17:04:10+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2015-05-22",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_9339_ADANITRANS_2015_2016_16082016131220.zip",
+     "page": "AR_2015_2016.pdf#122",
+     "quote": "The Scheme came into effect on 22nd May, 2015 upon filing certified copies of the orders",
+     "sha256": "337f029978cf8728a057114ad2f6bc542596e8e8ab8bbcaaa3380c8464df8b3d",
+     "retrieved_utc": "2026-12-25T05:36:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2015-05-22",
+     "url": "https://nsearchives.nseindia.in/corporate/NSE_05292015124401_1.zip",
+     "page": "NSE.pdf#1",
+     "quote": "the effective date of scheme is 22™ May,\n2015,",
+     "sha256": "508d76fc9481b4babd0833378161410dabdcb6bd93a3e22b5b545f33b743b49e",
+     "retrieved_utc": "2026-12-25T05:33:52+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "entity_2",
+    "reading_A": {
+     "value": "Adani Power Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "page": "AEL.pdf#1",
+     "quote": "Adani Power Limited (APL)",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-24T17:04:10+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Adani Power Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "page": "AEL.pdf#1",
+     "quote": "Adani Power Limited (APL)",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-24T17:04:10+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Adani Power Limited (APL)"
+   },
+   {
+    "field": "entity_3",
+    "reading_A": {
+     "value": "Adani Transmission Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/Adani_media_01302015145301_1.zip",
+     "page": "Adani_media.pdf#1",
+     "quote": "Adani Transmissions Limited (“ATL”), a wholly owned subsidiary of AEL",
+     "sha256": "89450381d7c26688f8162c2bd255ebac28c085481a8cbc7cf2c304632fc8c9ba",
+     "retrieved_utc": "2026-12-25T05:38:01+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Adani Transmission Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "page": "AEL.pdf#1",
+     "quote": "Adani Transmission\nLimited (ATL)",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-24T17:04:10+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Adani Transmission Limited (ATL)"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Ratios per 10,000 (APSEZ, APL) or 1 (ATL) AEL equity shares of Re.1 each; new shares APSEZ Rs.2, APL Rs.10, ATL Rs.10 face value",
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "page": "AEL.pdf#2",
+     "quote": "18,596 (eighteen thousand five hundred ninety six) equity shares in APL of Rs.10/- each credited as fully paid-up for every 10,000 (ten thousand)",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-24T17:04:10+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "APSEZ shares of Rs.2, APL and ATL shares of Rs.10, per AEL equity shares of Re.1 each",
+     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
+     "page": "AEL.pdf#2",
+     "quote": "for every 10,000 (ten\nthousand) equity shares of Re.1/- each fully paid-up",
+     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
+     "retrieved_utc": "2026-12-24T17:04:10+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-ADANIENT-2018-04-05",
+  "company": "Adani Enterprises Limited",
+  "symbol": "ADANIENT",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Kept AEL shares and received Adani Green Energy shares (demerger of renewable power undertaking); fractions sold by a trustee and proceeds paid",
+     "url": "https://nsearchives.nseindia.in/corporate/Doc_044.zip",
+     "page": "Ann - 1_Record Date Intimation.pdf#1",
+     "quote": "will be entitled for allotment of",
+     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
+     "retrieved_utc": "2026-12-24T17:05:36+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "761 Adani Green Energy shares (Rs 10) for every 1000 Adani Enterprises shares (Re 1); AEL shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/Doc_044.zip",
+     "page": "Ann - 1_Record Date Intimation.pdf#1",
+     "quote": "equity shares of Re. 1/- (Rupee One Only) each held by such shareholder in",
+     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
+     "retrieved_utc": "2026-12-24T17:05:36+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "761 Adani Green Energy shares (Rs.10) for every 1000 AEL shares (Re.1)"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2018-04-01",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_14897_ADANIENT_2018_2019_15072019194810_15072019200011.zip",
+     "page": "AR_14897_ADANIENT_2018_2019_15072019194810.pdf#155",
+     "quote": "became effective from its appointed date of 1st April, 2018",
+     "sha256": "2ec9d9ebeed6386c0968a1ed78658b27544259efbefa50ad6ce1410801172437",
+     "retrieved_utc": "2026-12-25T05:36:57+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-04-01",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_14897_ADANIENT_2018_2019_15072019194810_15072019200011.zip",
+     "page": "AR_14897_ADANIENT_2018_2019_15072019194810.pdf#155",
+     "quote": "became effective from its appointed date of 1st April, 2018",
+     "sha256": "2ec9d9ebeed6386c0968a1ed78658b27544259efbefa50ad6ce1410801172437",
+     "retrieved_utc": "2026-12-25T05:36:57+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "761 AGEL shares of Rs.10 each for every 1000 AEL equity shares of Re.1 each",
+     "url": "https://nsearchives.nseindia.in/corporate/Doc_044.zip",
+     "page": "Ann - 1_Record Date Intimation.pdf#1",
+     "quote": "equity shares of Re. 1/- (Rupee One Only) each held by such shareholder in",
+     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
+     "retrieved_utc": "2026-12-24T17:05:36+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "AGEL shares of Rs 10 per AEL equity shares of Re 1 each",
+     "url": "https://nsearchives.nseindia.in/corporate/Doc_044.zip",
+     "page": "Ann - 1_Record Date Intimation.pdf#1",
+     "quote": "for every 1000 (One Thousand)\nequity shares of Re. 1/- (Rupee One Only)",
+     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
+     "retrieved_utc": "2026-12-24T17:05:36+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-ADANIENT-2018-09-06",
+  "company": "Adani Enterprises Limited",
+  "symbol": "ADANIENT",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Kept AEL shares and received 1 Adani Gas share per AEL share (demerger of gas sourcing and distribution business)",
+     "url": "https://nsearchives.nseindia.in/corporate/cdharod_29082018132836_intimation_107.zip",
+     "page": "intimation.pdf#1",
+     "quote": "will be entitled",
+     "sha256": "20bde39e31b20274d980cf10e47608bd7603ebd115a6d3eeed0c299d5e7ba9b9",
+     "retrieved_utc": "2026-12-24T17:12:08+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 Adani Gas share (Re 1) for every 1 Adani Enterprises share (Re 1); AEL shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/cdharod_29082018132836_intimation_107.zip",
+     "page": "intimation.pdf#1",
+     "quote": "fully paid-up for every 1 (One) equity share of Re. 1/- (Rupee One Only) each",
+     "sha256": "20bde39e31b20274d980cf10e47608bd7603ebd115a6d3eeed0c299d5e7ba9b9",
+     "retrieved_utc": "2026-12-24T17:12:08+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Adani Gas share (Re.1) for every 1 AEL share"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2018-08-28",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_14897_ADANIENT_2018_2019_15072019194810_15072019200011.zip",
+     "page": "AR_14897_ADANIENT_2018_2019_15072019194810.pdf#155",
+     "quote": "has become effective from its appointed date of 28th August, 2018",
+     "sha256": "2ec9d9ebeed6386c0968a1ed78658b27544259efbefa50ad6ce1410801172437",
+     "retrieved_utc": "2026-12-25T05:36:57+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2018-08-28",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_14897_ADANIENT_2018_2019_15072019194810_15072019200011.zip",
+     "page": "AR_14897_ADANIENT_2018_2019_15072019194810.pdf#155",
+     "quote": "has become effective from its appointed date of 28th August, 2018",
+     "sha256": "2ec9d9ebeed6386c0968a1ed78658b27544259efbefa50ad6ce1410801172437",
+     "retrieved_utc": "2026-12-25T05:36:57+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 AGL share of Re.1 (after AGL sub-division from Rs.10 to Re.1) for every 1 AEL equity share of Re.1; no fraction entitlement",
+     "url": "https://nsearchives.nseindia.in/corporate/cdharod_29082018132836_intimation_107.zip",
+     "page": "Detailed Note on Scheme.pdf#6",
+     "quote": "face value per equity share of the Resulting Company shall be sub-divivded from Rs. 10/- to Re. 1/-",
+     "sha256": "20bde39e31b20274d980cf10e47608bd7603ebd115a6d3eeed0c299d5e7ba9b9",
+     "retrieved_utc": "2026-12-24T17:12:08+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "AGL shares of Re 1 per AEL equity shares of Re 1 each",
+     "url": "https://nsearchives.nseindia.in/corporate/cdharod_29082018132836_intimation_107.zip",
+     "page": "intimation.pdf#1",
+     "quote": "for every 1 (One) equity share of Re. 1/- (Rupee One Only) each",
+     "sha256": "20bde39e31b20274d980cf10e47608bd7603ebd115a6d3eeed0c299d5e7ba9b9",
+     "retrieved_utc": "2026-12-24T17:12:08+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Adani Gas Limited",
+    "symbol": "ADANIGAS",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/cdharod_29082018132836_intimation_107.zip",
+    "page": "Detailed Note on Scheme.pdf#1",
+    "quote": "cancellation of the equity shares issued by AGL to AEL",
+    "sha256": "20bde39e31b20274d980cf10e47608bd7603ebd115a6d3eeed0c299d5e7ba9b9",
+    "retrieved_utc": "2026-12-24T17:12:08+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-ARVIND-2015-05-28",
+  "company": "Arvind Limited",
+  "symbol": "ARVIND",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Kept Arvind shares and received 1 Arvind Infrastructure share per 10 Arvind shares (demerger of real estate undertaking)",
+     "url": "https://nsearchives.nseindia.in/corporate/Arvind_Scheme_05192015181901_1.zip",
+     "page": "Arvind_Scheme.pdf#1",
+     "quote": "Real Estate Undertaking",
+     "sha256": "236908c8b897c4cf1b9b15c5ccc8faca01a7372060794b77cbb742d628510bb2",
+     "retrieved_utc": "2026-12-25T05:42:47+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 Arvind Infrastructure share (Rs 10) for every 10 Arvind shares (Rs 10); Arvind shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/Letter28052015NSE_05282015194601_1.zip",
+     "page": "Letter28052015NSE.pdf#1",
+     "quote": "will receive 1 (one) equity share of Arvind Infrastructure Limited for every 10 (ten) equity",
+     "sha256": "74b5c089a9a03a2679a989864854ee45fcd0dea80c5ddc8002d1a63c2b00c23b",
+     "retrieved_utc": "2026-12-25T05:43:23+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Arvind Infrastructure share (Rs.10) for every 10 shares (Rs.10)"
+   },
+   {
+    "field": "effective_date",
+    "reading_A": {
+     "value": "2015-04-01",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_9233_ARVIND_2015_2016_05082016152805.zip",
+     "page": "AR_2015_2016.pdf#98",
+     "quote": "become effective fromthe appointed date 1 st April 2015",
+     "sha256": "043707eb45b20b7849b944968c978bbbaebbd163319b5fa74371136c7a558c6a",
+     "retrieved_utc": "2026-12-25T05:46:06+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "2015-04-01",
+     "url": "https://nsearchives.nseindia.in/corporate/Arvind_Scheme_05192015181901_1.zip",
+     "page": "Arvind_Scheme.pdf#1",
+     "quote": "Effective date of the Scheme is 1st April 2015",
+     "sha256": "236908c8b897c4cf1b9b15c5ccc8faca01a7372060794b77cbb742d628510bb2",
+     "retrieved_utc": "2026-12-25T05:42:47+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 Arvind Infrastructure share of Rs.10 for every 10 Arvind equity shares of Rs.10",
+     "url": "https://nsearchives.nseindia.in/corporate/arvind_30JUN2014_07302014150302_.zip",
+     "page": "arvind_30JUN2014.pdf#1",
+     "quote": "Rs.10/- each held on the Record Date in the Company.",
+     "sha256": "060ffb8eb59b98671987d89c3412fb0e91e11d96dda7b7a1ec0fd04b30861f7f",
+     "retrieved_utc": "2026-12-25T05:44:42+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Rs 10 face value on both: 1 Arvind Infrastructure share of Rs 10 per 10 Arvind shares of Rs 10",
+     "url": "https://nsearchives.nseindia.in/corporate/arvind_30JUN2014_07302014150302_.zip",
+     "page": "arvind_30JUN2014.pdf#1",
+     "quote": "Rs.10/- each held on the Record Date in the Company.",
+     "sha256": "060ffb8eb59b98671987d89c3412fb0e91e11d96dda7b7a1ec0fd04b30861f7f",
+     "retrieved_utc": "2026-12-25T05:44:42+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Arvind Infrastructure Limited",
+    "symbol": "ARVINFRA",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/annual_reports/AR_9233_ARVIND_2015_2016_05082016152805.zip",
+    "page": "AR_2015_2016.pdf#98",
+    "quote": "The existing shares of AIL held by the Company and its",
+    "sha256": "043707eb45b20b7849b944968c978bbbaebbd163319b5fa74371136c7a558c6a",
+    "retrieved_utc": "2026-12-25T05:46:06+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Arvind Infrastructure Limited",
+    "symbol": "ARVINFRA",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/arvind_30JUN2014_07302014150302_.zip",
+    "page": "arvind_30JUN2014.pdf#1",
+    "quote": "Reduction and Restructuring of share capital",
+    "sha256": "060ffb8eb59b98671987d89c3412fb0e91e11d96dda7b7a1ec0fd04b30861f7f",
+    "retrieved_utc": "2026-12-25T05:44:42+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-BALKRISIND-2015-03-24",
+  "company": "Balkrishna Industries Limited",
+  "symbol": "BALKRISIND",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Kept Balkrishna Industries shares and received 1 Nirvikara Paper Mills share per 9 BIL shares (demerger of paper board business)",
+     "url": "https://nsearchives.nseindia.in/corporate/Balkrishna_16032015_03162015171302_1.zip",
+     "page": "Balkrishna_16032015.pdf#2",
+     "quote": "NPML shall allot to each",
+     "sha256": "2a399bf8f43542dcf66f58a002682610b1d13036673806541bb2acb894e06065",
+     "retrieved_utc": "2026-12-24T17:04:53+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 Nirvikara Paper Mills share (Rs 10) for every 9 Balkrishna Industries shares (Rs 2); BIL shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/Notice_04102015170401_1.zip",
+     "page": "Notice.pdf#1",
+     "quote": "every nine fully paid equity shares held in BIL to those shareholders of BIL",
+     "sha256": "dd7351988706d7a061249b597b695a627d8bc7df5503de25cdad30793a914d5c",
+     "retrieved_utc": "2026-12-24T17:08:49+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Nirvikara Paper Mills share (Rs.10) for every 9 shares held"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 NPML share of Rs.10 for every 9 BIL equity shares of Rs.2",
+     "url": "https://nsearchives.nseindia.in/corporate/Balkrishna_16032015_03162015171302_1.zip",
+     "page": "Balkrishna_16032015.pdf#2",
+     "quote": "for every Nine fully paid equity share of Rs. 2 each held by",
+     "sha256": "2a399bf8f43542dcf66f58a002682610b1d13036673806541bb2acb894e06065",
+     "retrieved_utc": "2026-12-24T17:04:53+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "NPML shares of Rs 10 per BIL equity shares of Rs 2 each",
+     "url": "https://nsearchives.nseindia.in/corporate/Balkrishna_16032015_03162015171302_1.zip",
+     "page": "Balkrishna_16032015.pdf#2",
+     "quote": "for every Nine fully paid equity share of Rs. 2 each",
+     "sha256": "2a399bf8f43542dcf66f58a002682610b1d13036673806541bb2acb894e06065",
+     "retrieved_utc": "2026-12-24T17:04:53+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Nirvikara Paper Mills Limited",
+    "symbol": "BALKRISHNA",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/Notice_08052014182802_2.zip",
+    "page": "Notice.pdf#29",
+    "quote": "existing shareholding of BIL in NPML will be cancelled",
+    "sha256": "775ef2c395a3480e3c0cc62e0dc40fc45d788dc7f72478b7ce9936abc416e5b6",
+    "retrieved_utc": "2026-12-25T05:47:00+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Balkrishna Industries Limited",
+    "symbol": "BALKRISIND",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/Notice_08052014182802_2.zip",
+    "page": "Notice.pdf#29",
+    "quote": "Amalgamation of wholly owned subsidiary BPML into the parent company BIL",
+    "sha256": "775ef2c395a3480e3c0cc62e0dc40fc45d788dc7f72478b7ce9936abc416e5b6",
+    "retrieved_utc": "2026-12-25T05:47:00+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Nirvikara Paper Mills Limited",
+    "symbol": "not found",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/Balkrishna_16032015_03162015171302_1.zip",
+    "page": "Balkrishna_16032015.pdf#1",
+    "quote": "Shareholding of BIL in",
+    "sha256": "2a399bf8f43542dcf66f58a002682610b1d13036673806541bb2acb894e06065",
+    "retrieved_utc": "2026-12-24T17:04:53+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-BSOFT-2019-01-24",
+  "company": "BIRLASOFT LIMITED",
+  "symbol": "BSOFT",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Kept KPIT Technologies (renamed Birlasoft) shares and received 1 KPIT Engineering (renamed KPIT Technologies) share per share held (demerger of engineering business)",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_16012019162652_KPIT_RD_170.zip",
+     "page": "KPIT.pdf#2",
+     "quote": "in the ratio 1:1.",
+     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
+     "retrieved_utc": "2026-12-24T17:12:26+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 KPIT Engineering share (Rs 10) for every 1 KPIT Technologies share (Rs 2); original share continues (company renamed Birlasoft Limited)",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_15082_KPITTECH_2018_2019_01082019160155_01082019180002.zip",
+     "page": "AR_15082_KPITTECH_2018_2019_01082019160155.pdf#38",
+     "quote": "in the ratio \nof 1:1 pursuant to the said Order.",
+     "sha256": "9cc062e25b041d9e68ad0a786653175dcb4ae5ce52d9a91b50acf1c2127cc6cb",
+     "retrieved_utc": "2026-12-25T05:53:11+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 KPIT Engineering share for every 1 share held (ratio 1:1)"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 KPIT Engineering share (Rs.10 face value) for every 1 KPIT Technologies share (Rs.2 face value) held on record date",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_16012019162652_KPIT_RD_170.zip",
+     "page": "KPIT.pdf#2",
+     "quote": "divided into 19,74,98,742 equity shares of INR 2 each fully paid up.",
+     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
+     "retrieved_utc": "2026-12-24T17:12:26+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "KPIT Engineering shares of Rs 10 each, 1:1 on KPIT Technologies shares (FV Rs 2) held on the record date (post merger of Birlasoft (India))",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_15082_KPITTECH_2018_2019_01082019160155_01082019180002.zip",
+     "page": "AR_15082_KPITTECH_2018_2019_01082019160155.pdf#11",
+     "quote": "equity \nshares of ` 10/- each in the ratio of 1:1",
+     "sha256": "9cc062e25b041d9e68ad0a786653175dcb4ae5ce52d9a91b50acf1c2127cc6cb",
+     "retrieved_utc": "2026-12-25T05:53:11+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Birlasoft Limited (formerly KPIT Technologies)",
+    "symbol": "BSOFT",
+    "type": "demerger",
+    "ex_date": "2019-01-24",
+    "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2019&to_date=31-12-2019&csv=true",
+    "page": "1",
+    "quote": "Composite Scheme Of Arrangement",
+    "sha256": "6b6a9bbc360e09ed44c0412f5a4a221c64bca3eb11ade6f73951aa8cebdfeb16",
+    "retrieved_utc": "2026-12-24T16:56:53+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Birlasoft Limited (formerly KPIT Technologies)",
+    "symbol": "BSOFT",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/KPIT_18012019175236_outcome_201.pdf",
+    "page": "1",
+    "quote": "in the ratio of 22",
+    "sha256": "0270328683e9a0ef5b7cb45264b58ff3c7d581f7a671dbb8a27f25b5a574363a",
+    "retrieved_utc": "2026-12-25T05:51:25+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "KPIT Technologies Limited (now Birlasoft)",
+    "symbol": "BSOFT",
+    "type": "scheme",
+    "ex_date": "2019-01-24",
+    "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2019&to_date=31-12-2019&csv=true",
+    "page": "1",
+    "quote": "Composite Scheme Of Arrangement",
+    "sha256": "6b6a9bbc360e09ed44c0412f5a4a221c64bca3eb11ade6f73951aa8cebdfeb16",
+    "retrieved_utc": "2026-12-24T16:56:53+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-CENTURYPLY-2013-07-18",
+  "company": "Century Plyboards (India) Limited",
+  "symbol": "CENTURYPLY",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Kept Century Plyboards shares and received 1 Star Ferro and Cement share per share held (demerger of ferro alloys and cement division)",
+     "url": "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
+     "page": "Scan0011.JPG#1",
+     "quote": "the shareholders of CPIL, 1 (One) Equity Share of Re.1/- each in SFCL, credited as fully paid",
+     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
+     "retrieved_utc": "2026-12-24T17:08:56+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 Star Ferro and Cement share (Re 1) for every 1 Century Plyboards share (Re 1); Century share retained",
+     "url": "https://nsearchives.nseindia.in/corporate/Intimation_of_Allotment-22_07222013173202_1.zip",
+     "page": "Intimation_of_Allotment-22.7.13.pdf#1",
+     "quote": "I(one) fully paid up equity share of Re.]/- each held in Century Plyboards (India) Ltd.",
+     "sha256": "0c0337dfa3cdeb22715a2299c747023bc6f0c932a6df883e6011c701229e6ca2",
+     "retrieved_utc": "2026-12-25T05:54:38+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Star Ferro and Cement share (Re.1) for every 1 share held"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 SFCL equity share of Re.1 for every 1 CPIL equity share of Re.1",
+     "url": "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
+     "page": "Scan0011.JPG#1",
+     "quote": "up for every 1 (One) Equity Share of Re.1/- each held by them in CPIL.",
+     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
+     "retrieved_utc": "2026-12-24T17:08:56+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 SFCL share of Re 1 per CPIL share of Re 1",
+     "url": "https://nsearchives.nseindia.in/corporate/Century_OBM_09052012.zip",
+     "page": "Century_OBM_09052012.pdf#1",
+     "quote": "Re.i/- each fully paid-up held by them in the capital of CPIL",
+     "sha256": "4d31b6b136e4e2ee7456ee6f43aeec54de7f65b5d82b43bf981c067f0931182b",
+     "retrieved_utc": "2026-12-25T05:54:20+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Star Ferro and Cement Limited",
+    "symbol": "SFCL",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
+    "page": "Scan0012.JPG#1",
+    "quote": "All existing shares held by CPIL and its nominees in SFCL, i.e. 5,00,000 Equity Shares of Re.1/-",
+    "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
+    "retrieved_utc": "2026-12-24T17:08:56+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Star Ferro and Cement Limited",
+    "symbol": "SFCL",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
+    "page": "Scan0012.JPG#1",
+    "quote": "shall stand cancelled, without any further act or deed",
+    "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
+    "retrieved_utc": "2026-12-24T17:08:56+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-CESC-2018-10-30",
+  "company": "CESC Limited",
+  "symbol": "CESC",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Kept CESC shares and received shares of RP-SG Retail (6 per 10) and RP-SG Business Process Services (2 per 10); generation demerger (Haldia Energy) not made effective",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+     "page": "Record Date intimation.pdf#2",
+     "quote": "Every shareholder of the Company on the Record Date shall be issued and allotted 6 (six) fully",
+     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+     "retrieved_utc": "2026-12-24T17:12:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "For every 10 CESC shares: 6 RP-SG Retail (later Spencer's Retail) shares of Rs 5 and 2 RP-SG Business Process Services (later CESC Ventures) shares of Rs 10; CESC shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+     "page": "Record Date intimation.pdf#2",
+     "quote": "paid up equity shares of INR 5 each of RP-SG Retail Limited for every 10 equity shares held by",
+     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+     "retrieved_utc": "2026-12-24T17:12:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Two legs per 10 CESC shares: 6 RP-SG Retail shares (Rs.5) and 2 RP-SG Business Process Services shares (Rs.10)"
+   },
+   {
+    "field": "entity",
+    "reading_A": {
+     "value": "RP-SG Retail Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+     "page": "Synopsis- 1.pdf#3",
+     "quote": "equity shares of INR 5 each of RP-SG Retail Limited",
+     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+     "retrieved_utc": "2026-12-24T17:12:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "RP-SG Retail Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+     "page": "Record Date intimation.pdf#2",
+     "quote": "RP-SG Retail Limited",
+     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+     "retrieved_utc": "2026-12-24T17:12:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "RP-SG Retail Limited; RP-SG Business Process Services Limited"
+   },
+   {
+    "field": "new_shares",
+    "reading_A": {
+     "value": 6,
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+     "page": "Synopsis- 1.pdf#3",
+     "quote": "(six) fully paid up equity shares of INR 5 each of RP-SG Retail Limited for every 10",
+     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+     "retrieved_utc": "2026-12-24T17:12:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 6,
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+     "page": "Record Date intimation.pdf#2",
+     "quote": "Every shareholder of the Company on the Record Date shall be issued and allotted 6 (six) fully",
+     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+     "retrieved_utc": "2026-12-24T17:12:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "old_shares",
+    "reading_A": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+     "page": "Synopsis- 1.pdf#3",
+     "quote": "paid up equity shares of INR 5 each of RP-SG Retail Limited for every 10 equity shares held by",
+     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+     "retrieved_utc": "2026-12-24T17:12:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 10,
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+     "page": "Record Date intimation.pdf#2",
+     "quote": "of RP-SG Retail Limited for every 10 equity shares held by",
+     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+     "retrieved_utc": "2026-12-24T17:12:29+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "6 RP-SG Retail shares of Rs.5 and 2 RP-SG BPS shares of Rs.10 for every 10 CESC equity shares",
+     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+     "page": "Record Date intimation.pdf#2",
+     "quote": "paid up equity shares of INR 5 each of RP-SG Retail Limited for every 10 equity shares held by",
+     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+     "retrieved_utc": "2026-12-24T17:12:29+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "6 RP-SG Retail shares of Rs 5 and 2 RP-SG BPS shares of Rs 10 per 10 CESC shares held on record date; CESC face value INR 10, its reduction/consolidation (Part XII) not yet effective at that time",
+     "url": "https://nsearchives.nseindia.in/corporate/IntimationSOA2_18052017140309_951.zip",
+     "page": "IntimationSOA2.pdf#2",
+     "quote": "reduction of the face value of the equity share of the Company from INR 10 per share to INR 5",
+     "sha256": "f3d541ffa6e9bf1b33b001cee623f7cb92f10de20bb0031ef890d1649a96a27c",
+     "retrieved_utc": "2026-12-25T05:57:57+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Spencer's Retail Limited, CESC Ventures Limited (formerly RP-SG Retail, RP-SG BPS)",
+    "symbol": "SPENCERS, RPSGVENT",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+    "page": "Synopsis- 1.pdf#2",
+    "quote": "PART X deals with the reduction and cancellation of the existing equity share",
+    "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+    "retrieved_utc": "2026-12-24T17:12:29+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "CESC Limited",
+    "symbol": "CESC",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/IntimationSOA2_18052017140309_951.zip",
+    "page": "IntimationSOA2.pdf#2",
+    "quote": "reduction of the face value of the equity share of the Company from INR 10 per share to INR 5 per share and subsequent consolidation of two equity shares of the Company of INR 5 each into one equity share of INR 10 each.",
+    "sha256": "f3d541ffa6e9bf1b33b001cee623f7cb92f10de20bb0031ef890d1649a96a27c",
+    "retrieved_utc": "2026-12-25T05:57:57+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "RP-SG Retail Limited and RP-SG Business Process Services Limited",
+    "symbol": "SPENCERS, CESCVENT",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/listcontract1_19102018130256_CESC_RD_202.zip",
+    "page": "Synopsis- 1.pdf#2",
+    "quote": "PART X deals with the reduction and cancellation of the existing equity share",
+    "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
+    "retrieved_utc": "2026-12-24T17:12:29+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-CGPOWER-2016-03-15",
+  "company": "CG Power and Industrial Solutions Limited",
+  "symbol": "CGPOWER",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Kept Crompton Greaves shares and received 1 Crompton Greaves Consumer Electricals share per share held (demerger of consumer products business)",
+     "url": "https://nsearchives.nseindia.in/corporate/CROMPGREAV_22032016161940_786.zip",
+     "page": "CROMPGREAV.pdf#1",
+     "quote": "1 (one) fully paid up equity share of the face value of Rs. 2/- each of CGCEL for every 1 (one) share of Rs. 2/- each fully paid held",
+     "sha256": "c14887d2e6d6f776d844fd388b499cd5a243f30025238c7bf0a5a948eab0d07b",
+     "retrieved_utc": "2026-12-25T06:01:00+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 Crompton Greaves Consumer Electricals share (Rs 2) for every 1 Crompton Greaves share (Rs 2); CG share retained",
+     "url": "https://nsearchives.nseindia.in/annual_reports/AR_9389_CROMPTON_2015_2016_25082016123645.zip",
+     "page": "AR_2015_2016.pdf#8",
+     "quote": "ratio of 1 equity share(s) of the face value of ` 2/- (Rupees Two) each credited as fully paid-up for every 1 equity share(s)",
+     "sha256": "22fd7f35143e6284f7905d6b54326d8672277aa7dd4e2627e95172c84e6060a7",
+     "retrieved_utc": "2026-12-25T06:01:07+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Crompton Greaves Consumer Electricals shares 1:1"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 CGCEL share of Rs.2 for every 1 Crompton Greaves share of Rs.2",
+     "url": "https://nsearchives.nseindia.in/corporate/CROMPGREAV_22032016161940_786.zip",
+     "page": "CROMPGREAV.pdf#1",
+     "quote": "1 (one) fully paid up equity share of the face value of Rs. 2/- each of CGCEL for every 1 (one) share of Rs. 2/- each fully paid held",
+     "sha256": "c14887d2e6d6f776d844fd388b499cd5a243f30025238c7bf0a5a948eab0d07b",
+     "retrieved_utc": "2026-12-25T06:01:00+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 CGCEL share of Rs 2 per 1 CG share of Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/CROMPGREAV_22032016161940_786.zip",
+     "page": "CROMPGREAV.pdf#1",
+     "quote": "for every 1 (one) share of Rs. 2/- each fully paid held by such member in CGL.",
+     "sha256": "c14887d2e6d6f776d844fd388b499cd5a243f30025238c7bf0a5a948eab0d07b",
+     "retrieved_utc": "2026-12-25T06:01:00+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "CG Power and Industrial Solutions Limited (Crompton Greaves)",
+    "symbol": "CGPOWER",
+    "type": "demerger",
+    "ex_date": "2016-03-15",
+    "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+    "page": "1",
+    "quote": "Scheme Of Arrangement",
+    "sha256": "8b3e9e251215e187b982be29d93e081d6e47056a4c95dab0fe9a14228d836eb5",
+    "retrieved_utc": "2026-12-24T16:56:41+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Crompton Greaves Limited",
+    "symbol": "CGPOWER",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/CROMPGREAVE_03252015184001_1.zip",
+    "page": "CROMPGREAVE.pdf#1",
+    "quote": "sanctioned the Scheme of Amalgamation of CG Energy Management Limited",
+    "sha256": "30ae2558f87b1cbf98b4c2a36b1f64218c769340f81f97960e70d4e4c5c371b8",
+    "retrieved_utc": "2026-12-25T06:09:24+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Crompton Greaves Limited",
+    "symbol": "CROMPGREAV",
+    "type": "demerger",
+    "ex_date": "2016-03-15",
+    "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+    "page": "1",
+    "quote": "Scheme Of Arrangement",
+    "sha256": "8b3e9e251215e187b982be29d93e081d6e47056a4c95dab0fe9a14228d836eb5",
+    "retrieved_utc": "2026-12-24T16:56:41+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Crompton Greaves Limited",
+    "symbol": "CROMPGREAV",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/CROMPGREAVE_03252015184001_1.zip",
+    "page": "CROMPGREAVE.pdf#1",
+    "quote": "the Scheme of Amalgamation of CG Energy Management Limited",
+    "sha256": "30ae2558f87b1cbf98b4c2a36b1f64218c769340f81f97960e70d4e4c5c371b8",
+    "retrieved_utc": "2026-12-25T06:09:24+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-FRETAIL-2017-11-29",
+  "company": "Future Retail Limited",
+  "symbol": "FRETAIL",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Kept Future Retail shares and received 1 Praxis Home Retail share per 20 FRL shares (demerger of home retail business); fractions sold and proceeds distributed",
+     "url": "https://nsearchives.nseindia.in/corporate/Record_Date_Praxis_Demerger_21112017185641_124.zip",
+     "page": "Record_Date_Praxis_Demerger.pdf#1",
+     "quote": "fully paid Equity Shares of Rs. 2/- (Rupees Two) each held in FRL on the Record Date as mentioned",
+     "sha256": "bc8a8f21e7991d1b0d460b36af8e5382ff066d8d208eeabfa08887d211f99cd8",
+     "retrieved_utc": "2026-12-24T17:10:03+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 Praxis Home Retail share (Rs 5) for every 20 Future Retail shares (Rs 2); FRL shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/Record_Date_Praxis_Demerger_21112017185641_124.zip",
+     "page": "Record_Date_Praxis_Demerger.pdf#1",
+     "quote": "fully paid Equity Shares of Rs. 2/- (Rupees Two) each held in FRL on the Record Date",
+     "sha256": "bc8a8f21e7991d1b0d460b36af8e5382ff066d8d208eeabfa08887d211f99cd8",
+     "retrieved_utc": "2026-12-24T17:10:03+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Praxis Home Retail share (Rs.5) for every 20 shares (Rs.2)"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 PHRL share of Rs.5 for every 20 FRL equity shares of Rs.2",
+     "url": "https://nsearchives.nseindia.in/corporate/FRL_Outcome_BM_Demerger_20042017_20042017130941_815.zip",
+     "page": "FRL_Outcome_BM_Demerger_20042017.pdf#1",
+     "quote": "for every 20 (Twenty) fully paid up equity share of Rs. 2/- each of FRL.",
+     "sha256": "906feb74da91f91a3e0e4a9238b4860ee6996404f419e276bb00c2ca5b291d52",
+     "retrieved_utc": "2026-12-25T06:03:02+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "PHRL shares of Rs 5 per FRL equity shares of Rs 2 each",
+     "url": "https://nsearchives.nseindia.in/corporate/Record_Date_Praxis_Demerger_21112017185641_124.zip",
+     "page": "Record_Date_Praxis_Demerger.pdf#1",
+     "quote": "fully paid Equity Shares of Rs. 2/- (Rupees Two) each held in FRL",
+     "sha256": "bc8a8f21e7991d1b0d460b36af8e5382ff066d8d208eeabfa08887d211f99cd8",
+     "retrieved_utc": "2026-12-24T17:10:03+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Praxis Home Retail Limited",
+    "symbol": "PRAXIS",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/annual_reports/AR_13474_PRAXIS_2017_2018_19092018160112.zip",
+    "page": "AR_2017_2018.pdf#29",
+    "quote": "stood cancelled and reduced without any further act or deed",
+    "sha256": "f602adc54ae1fd0b6a1d9bf934cc03e9cbfba9943c7ae5b5929f3401b636fb4a",
+    "retrieved_utc": "2026-12-25T06:02:40+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Future Retail Limited (old, later Future Enterprises; composite scheme with Bharti Retail)",
+    "symbol": "FEL",
+    "type": "demerger",
+    "ex_date": "2016-05-11",
+    "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2016&to_date=31-12-2016&csv=true",
+    "page": "1",
+    "quote": "Scheme Of Arrangement",
+    "sha256": "8b3e9e251215e187b982be29d93e081d6e47056a4c95dab0fe9a14228d836eb5",
+    "retrieved_utc": "2026-12-24T16:56:41+00:00",
+    "quote_verified": true
+   }
+  ]
+ }
+]

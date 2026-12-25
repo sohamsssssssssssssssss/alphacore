@@ -1,0 +1,642 @@
+[
+ {
+  "id": "L3-SINTEX-2017-05-25",
+  "company": "Sintex Industries Limited",
+  "symbol": "SINTEX",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "1 equity share of Re 1 of Sintex Plastics Technology Limited for every 1 equity share of Re 1 held in Sintex Industries Limited (two demerger legs of 1 for every 2 each)",
+     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
+     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
+     "quote": "1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One) equity",
+     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
+     "retrieved_utc": "2026-12-25T06:15:57+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "shares of Sintex Plastics Technology Limited (1 equity share of Re 1 for every 1 Sintex Industries share); Sintex Industries shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
+     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
+     "quote": "have been issued and\nallotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One)\nequity share of INR 1/- each",
+     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
+     "retrieved_utc": "2026-12-25T06:15:57+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Sintex Plastics Technology shares (Re.1): 1 per 2 held for the Custom Moulding Undertaking plus 1 per 2 for the Prefab Undertaking, 2 per 2 in total"
+   },
+   {
+    "field": "new_shares",
+    "reading_A": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
+     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
+     "quote": "1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One) equity",
+     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
+     "retrieved_utc": "2026-12-25T06:15:57+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
+     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
+     "quote": "have been issued and\nallotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One)\nequity share of INR 1/- each",
+     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
+     "retrieved_utc": "2026-12-25T06:15:57+00:00",
+     "quote_verified": true
+    },
+    "reading_C": 2
+   },
+   {
+    "field": "old_shares",
+    "reading_A": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
+     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
+     "quote": "1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One) equity",
+     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
+     "retrieved_utc": "2026-12-25T06:15:57+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": 1,
+     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
+     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
+     "quote": "have been issued and\nallotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One)\nequity share of INR 1/- each",
+     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
+     "retrieved_utc": "2026-12-25T06:15:57+00:00",
+     "quote_verified": true
+    },
+    "reading_C": 2
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Equity shares of face value Re 1 of both companies (1 new Re 1 share per 1 Re 1 share held on the record date)",
+     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
+     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
+     "quote": "The Shareholders of the Company as on the record date i.e. May 26, 2017, have been issued and allotted",
+     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
+     "retrieved_utc": "2026-12-25T06:15:57+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Sintex Plastics shares of Re 1 face value against Sintex Industries shares of Re 1 face value held on the record date (1 for every 2 for each of two demergers, i.e. 1 for 1 in total)",
+     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
+     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
+     "quote": "have been issued and\nallotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One)\nequity share of INR 1/- each",
+     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
+     "retrieved_utc": "2026-12-25T06:15:57+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Sintex Plastics Technology Limited",
+    "symbol": "SPTL",
+    "type": "reduction",
+    "ex_date": "2017-05-12",
+    "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
+    "page": "SE_Intimation_SPTL_Allotment.pdf#1",
+    "quote": "held by the Company in Sintex Plastics Technology Limited stands cancelled",
+    "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
+    "retrieved_utc": "2026-12-25T06:15:57+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-STAR-2018-04-06",
+  "company": "Strides Pharma Science Limited",
+  "symbol": "STAR",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "1 equity share of Rs 10 of Solara Active Pharma Sciences Limited for every 6 equity shares of Strides Shasun Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/RD_27032018171755.zip",
+     "page": "Annexure 1_Strides Shasun_Record Date Intimation.pdf#1",
+     "quote": "1 (one) equity share of Rs. 10/- each of Solara for every 6 (six) equity shares of Rs. 10/- held by the shareholder in Strides",
+     "sha256": "5816e7a37429d72232db897118602e5ec70e97c7b26605dfe6f46f6eaf278a46",
+     "retrieved_utc": "2026-12-24T17:09:26+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "shares of Solara Active Pharma Sciences Limited (1 of Rs 10 for every 6 Strides Shasun Limited shares of Rs 10); Strides Shasun Limited shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/StridesShasunOutcomeofBoardMeetingMar202017_20032017163425_135.zip",
+     "page": "StridesShasunOutcomeofBoardMeetingMar202017.pdf#2",
+     "quote": "Every shareholder of Strides will get 1 (one) equity share of Rs. 10/- each of SSL for every 6\n(six) equity shares of Rs.10/- each held by them in Strides",
+     "sha256": "e664eb131dab61d0e8f6c52d6fb91c75df2d8d0950dec64f16b285c8d7655d8f",
+     "retrieved_utc": "2026-12-25T06:17:44+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Solara Active Pharma share (Rs.10) for every 6 Strides shares (Rs.10)"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Entitlement stated per equity share of the face value named: Solara shares of Rs 10; Strides shares of Rs 10; SeQuent shares of Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/StridesShasunOutcomeofBoardMeetingMar202017_20032017163425_135.zip",
+     "page": "StridesShasunOutcomeofBoardMeetingMar202017.pdf#2",
+     "quote": "Every shareholder of Strides will get 1 (one) equity share of Rs. 10/- each of SSL for every 6 (six) equity shares of Rs.10/- each held by them in Strides",
+     "sha256": "e664eb131dab61d0e8f6c52d6fb91c75df2d8d0950dec64f16b285c8d7655d8f",
+     "retrieved_utc": "2026-12-25T06:17:44+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 Solara share of Rs 10 for every 6 Strides Shasun Limited shares of Rs 10 each held on the record date",
+     "url": "https://nsearchives.nseindia.in/corporate/StridesShasunOutcomeofBoardMeetingMar202017_20032017163425_135.zip",
+     "page": "StridesShasunOutcomeofBoardMeetingMar202017.pdf#2",
+     "quote": "Every shareholder of Strides will get 1 (one) equity share of Rs. 10/- each of SSL for every 6\n(six) equity shares of Rs.10/- each held by them in Strides",
+     "sha256": "e664eb131dab61d0e8f6c52d6fb91c75df2d8d0950dec64f16b285c8d7655d8f",
+     "retrieved_utc": "2026-12-25T06:17:44+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-STLTECH-2016-06-15",
+  "company": "Sterlite Technologies Limited",
+  "symbol": "STLTECH",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "For every 5 STL equity shares of Rs 2: 1 equity share of Rs 2 of Sterlite Power Transmission Limited (default, unlisted), or by election 1 redeemable preference share of Rs 2 (premium Rs 110.30) of the same company",
+     "url": "https://nsearchives.nseindia.in/corporate/ElectionNoticeandIntimationLetterasperSchemeofArrangement_27062016184501_816.zip",
+     "page": "ElectionNoticeandIntimationLetterasperSchemeofArrangement.pdf#3",
+     "quote": "1 (one) fully paid Equity Share of Rs 2 (Rupees two) each of Sterlite Power Transmission Limited for every 5",
+     "sha256": "c9b5571d9407328ec2c4a7f2eac9ba3e9113e43293deb9da4ea05a3c57bef28b",
+     "retrieved_utc": "2026-12-25T10:41:12+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "at the holder's election, for every 5 Sterlite Technologies shares: 1 unlisted equity share of Sterlite Power Transmission Limited (default) or 1 redeemable preference share (with optional exit at Rs 112.30); Sterlite Technologies shares retained. Non-residents (other than FIIs) received equity shares subject to compulsory purchase at Rs 112.30",
+     "url": "https://nsearchives.nseindia.in/corporate/ElectionNoticeandIntimationLetterasperSchemeofArrangement_27062016184501_816.zip",
+     "page": "ElectionNoticeandIntimationLetterasperSchemeofArrangement.pdf#3",
+     "quote": "1 (one) fully paid Equity Share of Rs 2 (Rupees two) each of Sterlite Power Transmission Limited for every 5",
+     "sha256": "c9b5571d9407328ec2c4a7f2eac9ba3e9113e43293deb9da4ea05a3c57bef28b",
+     "retrieved_utc": "2026-12-25T10:41:12+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Per 5 shares (Rs.2): residents choose 1 SPTL equity share or 1 redeemable preference share (Rs.2 at Rs.110.30 premium, with voluntary exit option); non-residents other than FIIs get 1 SPTL equity share. SPTL equity is unlisted. Listed shares retained."
+   },
+   {
+    "field": "preference_alternative",
+    "reading_A": {
+     "value": "1 redeemable preference share of Rs 2 at a premium of Rs 110.30 in SPTL for every 5 STL shares (8% dividend, redeemable after 18 months at a redemption premium of Rs 123.55), with an exit option to sell it to promoters at Rs 112.30",
+     "url": "https://nsearchives.nseindia.in/corporate/ElectionNoticeandIntimationLetterasperSchemeofArrangement_27062016184501_816.zip",
+     "page": "ElectionNoticeandIntimationLetterasperSchemeofArrangement.pdf#3",
+     "quote": "fully paid‐up redeemable preference share of Rs 2 (Rupees two) each at a premium of Rs 110.30",
+     "sha256": "c9b5571d9407328ec2c4a7f2eac9ba3e9113e43293deb9da4ea05a3c57bef28b",
+     "retrieved_utc": "2026-12-25T10:41:12+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 redeemable preference share of Rs 2 (premium Rs 110.30) of Sterlite Power Transmission for every 5 equity shares; holder may exit by selling it to the promoters' purchaser at Rs 112.30",
+     "url": "https://nsearchives.nseindia.in/corporate/ElectionNoticeandIntimationLetterasperSchemeofArrangement_27062016184501_816.zip",
+     "page": "ElectionNoticeandIntimationLetterasperSchemeofArrangement.pdf#3",
+     "quote": "1 (one) fully paid‐up redeemable preference share of Rs 2 (Rupees two) each at a premium of Rs 110.30",
+     "sha256": "c9b5571d9407328ec2c4a7f2eac9ba3e9113e43293deb9da4ea05a3c57bef28b",
+     "retrieved_utc": "2026-12-25T10:41:12+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 redeemable preference share of Rs 2 at premium Rs 110.30 per 5 shares"
+   },
+   {
+    "field": "default_option",
+    "reading_A": {
+     "value": "SPTL equity shares as per the share entitlement ratio",
+     "url": "https://nsearchives.nseindia.in/corporate/ElectionNoticeandIntimationLetterasperSchemeofArrangement_27062016184501_816.zip",
+     "page": "ElectionNoticeandIntimationLetterasperSchemeofArrangement.pdf#7",
+     "quote": "Default Option means the issuance and allotment of Resulting Company Equity Shares as per the",
+     "sha256": "c9b5571d9407328ec2c4a7f2eac9ba3e9113e43293deb9da4ea05a3c57bef28b",
+     "retrieved_utc": "2026-12-25T10:41:12+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "equity shares of Sterlite Power Transmission Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/ElectionNoticeandIntimationLetterasperSchemeofArrangement_27062016184501_816.zip",
+     "page": "ElectionNoticeandIntimationLetterasperSchemeofArrangement.pdf#7",
+     "quote": "Default Option means the issuance and allotment of Resulting Company Equity Shares as per the",
+     "sha256": "c9b5571d9407328ec2c4a7f2eac9ba3e9113e43293deb9da4ea05a3c57bef28b",
+     "retrieved_utc": "2026-12-25T10:41:12+00:00",
+     "quote_verified": true
+    },
+    "reading_C": null
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Per equity share of face value Rs 2 of Sterlite Technologies held on the record date; new SPTL securities of face value Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/ElectionNoticeandIntimationLetterasperSchemeofArrangement_27062016184501_816.zip",
+     "page": "ElectionNoticeandIntimationLetterasperSchemeofArrangement.pdf#3",
+     "quote": "(five) fully paid up equity shares of Rs 2 (Rupees two) each of Sterlite Technologies Limited held by the Eligible",
+     "sha256": "c9b5571d9407328ec2c4a7f2eac9ba3e9113e43293deb9da4ea05a3c57bef28b",
+     "retrieved_utc": "2026-12-25T10:41:12+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "per 5 fully paid equity shares of Rs 2 each of Sterlite Technologies held on the record date; new securities of Rs 2 face value",
+     "url": "https://nsearchives.nseindia.in/corporate/ElectionNoticeandIntimationLetterasperSchemeofArrangement_27062016184501_816.zip",
+     "page": "ElectionNoticeandIntimationLetterasperSchemeofArrangement.pdf#3",
+     "quote": "1 (one) fully paid Equity Share of Rs 2 (Rupees two) each of Sterlite Power Transmission Limited for every 5",
+     "sha256": "c9b5571d9407328ec2c4a7f2eac9ba3e9113e43293deb9da4ea05a3c57bef28b",
+     "retrieved_utc": "2026-12-25T10:41:12+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Sterlite Technologies Limited",
+    "symbol": "STLTECH",
+    "type": "scheme",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.in/corporate/NewsreleaseSchemeofArrangements_24052016082817_397.zip",
+    "page": "NewsreleaseSchemeofArrangements.pdf#1",
+    "quote": "Accordingly the Effective Date of the Scheme is May 20, 2016.",
+    "sha256": "ee0c8588e54ca8016d5290030040dd57e9a8003a1ccfe14986baca7254414777",
+    "retrieved_utc": "2026-12-24T17:08:41+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Sterlite Power Transmission Limited",
+    "symbol": "SPTL",
+    "type": "split",
+    "ex_date": "not found",
+    "url": "https://www.bseindia.com/corporates/download/391649/Sterlite%20Power%20Transmission%20Limited%20-%20Draft%20Red%20Herring%20Prospectus_20210819125625.pdf",
+    "page": "p92",
+    "quote": "our Company sub-divided each of its equity shares of the face value ₹ 10 each into 5 equity shares",
+    "sha256": "913c1288bc69e0f4d09eae19a6ee91b55a41bd2410aac6dd9ecfe7e95e1ffeeb",
+    "retrieved_utc": "2026-12-25T10:44:49+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Sterlite Power Transmission Limited",
+    "symbol": "SPTL",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://www.bseindia.com/corporates/download/391649/Sterlite%20Power%20Transmission%20Limited%20-%20Draft%20Red%20Herring%20Prospectus_20210819125625.pdf",
+    "page": "p92",
+    "quote": "250,000 Equity Shares of ₹ 2 each, held by Sterlite Technologies",
+    "sha256": "913c1288bc69e0f4d09eae19a6ee91b55a41bd2410aac6dd9ecfe7e95e1ffeeb",
+    "retrieved_utc": "2026-12-25T10:44:49+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Sterlite Power Transmission Limited",
+    "symbol": "unlisted",
+    "type": "split",
+    "ex_date": "2015-07-07",
+    "url": "https://www.bseindia.com/corporates/download/391649/Sterlite%20Power%20Transmission%20Limited%20-%20Draft%20Red%20Herring%20Prospectus_20210819125625.pdf",
+    "page": "page 92",
+    "quote": "our Company sub-divided each of its equity shares of the face value ₹ 10 each into 5 equity shares",
+    "sha256": "913c1288bc69e0f4d09eae19a6ee91b55a41bd2410aac6dd9ecfe7e95e1ffeeb",
+    "retrieved_utc": "2026-12-25T10:44:49+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Sterlite Power Transmission Limited",
+    "symbol": "unlisted",
+    "type": "reduction",
+    "ex_date": "2016-05-23",
+    "url": "https://www.bseindia.com/corporates/download/391649/Sterlite%20Power%20Transmission%20Limited%20-%20Draft%20Red%20Herring%20Prospectus_20210819125625.pdf",
+    "page": "page 92",
+    "quote": "250,000 Equity Shares of ₹ 2 each, held by Sterlite Technologies",
+    "sha256": "913c1288bc69e0f4d09eae19a6ee91b55a41bd2410aac6dd9ecfe7e95e1ffeeb",
+    "retrieved_utc": "2026-12-25T10:44:49+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-SUNDARMFIN-2018-02-01",
+  "company": "Sundaram Finance Limited",
+  "symbol": "SUNDARMFIN",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "1 equity share of Rs 5 of Sundaram Finance Holdings Limited for every 1 equity share of Rs 10 of Sundaram Finance Limited held (SFL shares retained)",
+     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
+     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
+     "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid up in the capital of SFHL, for",
+     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
+     "retrieved_utc": "2026-12-24T17:08:28+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "shares of Sundaram Finance Holdings Limited (1 of Rs 5 for every 1 Sundaram Finance share of Rs 10); Sundaram Finance shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/Docs_23012018185827.zip",
+     "page": "Annexure II.pdf#3",
+     "quote": "is 1 (One) equity share of\nRs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share",
+     "sha256": "ee1d123fdffadcb0c27b8b4eb16fde8166e889701bd99b22b0ba08d2d93c9dd9",
+     "retrieved_utc": "2026-12-24T17:05:45+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Sundaram Finance Holdings share (Rs.5) for every 1 share held"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 SFHL share of Rs 5 per 1 SFL share of Rs 10 held on the record date",
+     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
+     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
+     "quote": "every 1 (One) fully paid up equity share of Rs.10/- each held by them in SFL as on the Record Date",
+     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
+     "retrieved_utc": "2026-12-24T17:08:28+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 Sundaram Finance Holdings share of Rs 5 for every 1 Sundaram Finance share of Rs 10 held on the record date",
+     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSCHEMEINTIMATION170217_17022017142514_530.zip",
+     "page": "NEAPSSCHEMEINTIMATION170217.pdf#2",
+     "quote": "(One) equity share of %5/- each, credited as fully paid in the capital of SFIL, for\nevery 1 (One) fully paid-up equity share of %10/- each",
+     "sha256": "34ebc678e07fb1626a4c9cc10f50e9db6ef99159a285f8dd5fe2888233ac4aca",
+     "retrieved_utc": "2026-12-25T10:49:22+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-VIYASH-2018-04-06",
+  "company": "Viyash Scientific Limited",
+  "symbol": "VIYASH",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "1 equity share of Rs 10 of Solara Active Pharma Sciences Limited for every 25 equity shares of SeQuent Scientific Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/RD_Seq_27032018172344.zip",
+     "page": "Annexure 1 BSENSERECORDDATEINTIMATION.pdf#1",
+     "quote": "1 (one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of INR 2/- held by the Shareholder in the Company",
+     "sha256": "dd83454a8b4edcb7819190bb3fe051cc87953d55fbd40ee239bb713b3ff784d7",
+     "retrieved_utc": "2026-12-24T17:09:41+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "shares of Solara Active Pharma Sciences Limited (1 of Rs 10 for every 25 SeQuent Scientific Limited shares of Rs 2); SeQuent Scientific Limited shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/OutcomeBM20032017_20032017165240_156.zip",
+     "page": "OutcomeBM20032017.pdf#2",
+     "quote": "Every shareholder of the Company will get 1 (one) equity shares of INR 10/- each of\nSSL for every 25 (Twenty Five) equity shares of INR 2/- each held by them in the\nCompany",
+     "sha256": "382c5923e2bf4864e2d9acd1a61f987a9994f5759ee59bce883d221efa5988f9",
+     "retrieved_utc": "2026-12-25T06:18:40+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Solara Active Pharma share (Rs.10) for every 25 SeQuent shares (Rs.2)"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Entitlement stated per equity share of the face value named: Solara shares of Rs 10; Strides shares of Rs 10; SeQuent shares of Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/OutcomeBM20032017_20032017165240_156.zip",
+     "page": "OutcomeBM20032017.pdf#2",
+     "quote": "Every shareholder of the Company will get 1 (one) equity shares of INR 10/- each of SSL for every 25 (Twenty Five) equity shares of INR 2/-",
+     "sha256": "382c5923e2bf4864e2d9acd1a61f987a9994f5759ee59bce883d221efa5988f9",
+     "retrieved_utc": "2026-12-25T06:18:40+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 Solara share of Rs 10 for every 25 SeQuent Scientific Limited shares of Rs 2 each held on the record date",
+     "url": "https://nsearchives.nseindia.in/corporate/OutcomeBM20032017_20032017165240_156.zip",
+     "page": "OutcomeBM20032017.pdf#2",
+     "quote": "Every shareholder of the Company will get 1 (one) equity shares of INR 10/- each of\nSSL for every 25 (Twenty Five) equity shares of INR 2/- each held by them in the\nCompany",
+     "sha256": "382c5923e2bf4864e2d9acd1a61f987a9994f5759ee59bce883d221efa5988f9",
+     "retrieved_utc": "2026-12-25T06:18:40+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ },
+ {
+  "id": "L3-WELCORP-2014-02-18",
+  "company": "Welspun Corp Limited",
+  "symbol": "WELCORP",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "1 equity share of Rs 10 of Welspun Enterprises Limited for every 20 equity shares of Rs 5 of Welspun Corp Limited held (Welspun Corp shares retained)",
+     "url": "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/scheme_WELSPUN_IM.pdf",
+     "page": "1",
+     "quote": "(One ) equity share of the Company was issued for every 20 (twenty) equity shares of Rs.5 each",
+     "sha256": "2670bc3d7884fea5ec1b996623d7d7ed3429967ad24650bc0883d4de7bd48f60",
+     "retrieved_utc": "2026-12-25T10:54:06+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "shares of Welspun Enterprises Limited (1 of Rs 10 for every 20 Welspun Corp shares of Rs 5); Welspun Corp shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/WELCORP_12022014_12022014103613.zip",
+     "page": "NoticeofRecordDate20.02.2014.pdf#2",
+     "quote": "1 (One) Equity Share of Rs 10/- each fully paid up of the\nResulting Company for every 20 Equity Shares of Rs. 5/-",
+     "sha256": "f8b4e919ff0146fd54d5ae4f0449f2bef293cd29bd238a9c466413c288b4cb83",
+     "retrieved_utc": "2026-12-24T17:11:56+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Welspun Enterprises share (Rs.10) for every 20 shares (Rs.5)"
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "1 Welspun Enterprises share of Rs 10 for every 20 Welspun Corp shares of Rs 5 held on the record date",
+     "url": "https://nsearchives.nseindia.in/corporate/WELCORP_12022014_12022014103613.zip",
+     "page": "NoticeofRecordDate20.02.2014.pdf#2",
+     "quote": "Resulting Company for every 20 Equity Shares of Rs. 5/-",
+     "sha256": "f8b4e919ff0146fd54d5ae4f0449f2bef293cd29bd238a9c466413c288b4cb83",
+     "retrieved_utc": "2026-12-24T17:11:56+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 Welspun Enterprises share of Rs 10 for every 20 Welspun Corp shares of Rs 5 each held on the record date",
+     "url": "https://nsearchives.nseindia.in/corporate/WELCORP_12022014_12022014103613.zip",
+     "page": "NoticeofRecordDate20.02.2014.pdf#2",
+     "quote": "1 (One) Equity Share of Rs 10/- each fully paid up of the\nResulting Company for every 20 Equity Shares of Rs. 5/-",
+     "sha256": "f8b4e919ff0146fd54d5ae4f0449f2bef293cd29bd238a9c466413c288b4cb83",
+     "retrieved_utc": "2026-12-24T17:11:56+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": [
+   {
+    "company": "Welspun Enterprises Limited",
+    "symbol": "WELENTRP",
+    "type": "reduction",
+    "ex_date": "not found",
+    "url": "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/scheme_WELSPUN_IM.pdf",
+    "page": "17",
+    "quote": "Reduction of share capital pursuant",
+    "sha256": "2670bc3d7884fea5ec1b996623d7d7ed3429967ad24650bc0883d4de7bd48f60",
+    "retrieved_utc": "2026-12-25T10:54:06+00:00",
+    "quote_verified": true
+   },
+   {
+    "company": "Welspun Enterprises Limited",
+    "symbol": "WELENTRP",
+    "type": "reduction",
+    "ex_date": "2014-01-24",
+    "url": "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/scheme_WELSPUN_IM.pdf",
+    "page": "page 17",
+    "quote": "Reduction of share capital pursuant",
+    "sha256": "2670bc3d7884fea5ec1b996623d7d7ed3429967ad24650bc0883d4de7bd48f60",
+    "retrieved_utc": "2026-12-25T10:54:06+00:00",
+    "quote_verified": true
+   }
+  ]
+ },
+ {
+  "id": "L3-WIPRO-2013-04-09",
+  "company": "Wipro Limited",
+  "symbol": "WIPRO",
+  "differences": [
+   {
+    "field": "what_holder_got",
+    "reading_A": {
+     "value": "Wipro shares retained, plus for every 5 Wipro shares of Rs 2 (resident holders, at their option): 1 Wipro Enterprises equity share of Rs 10, or 1 7% redeemable preference share of Rs 50 of Wipro Enterprises; or exchange of the Wipro Enterprises entitlement for promoter-held Wipro shares (1 per 1.65), which is the default",
+     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
+     "page": "Wipro_Synopsis.pdf#1",
+     "quote": "(i) 1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited",
+     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
+     "retrieved_utc": "2026-12-24T17:11:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "per 5 Wipro shares, at the holder's option: 1 Wipro Enterprises equity share (Rs 10, unlisted), or 1 7% redeemable preference share (Rs 50, residents), or an exchange into Wipro shares held by the promoters (1 per 1.65 resulting shares; default). Original Wipro shares retained",
+     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
+     "page": "Wipro_Synopsis.pdf#1",
+     "quote": "1 Wipro Limited Equity Share from the Promoter & Promoter Group of Wipro Limited\nfor every 1.65 Resulting Company equity shares",
+     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
+     "retrieved_utc": "2026-12-24T17:11:59+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Option per 5 WIPRO shares (Rs.2): 1 unlisted resulting-company share (Rs.10), or (residents) 1 7% redeemable preference share (Rs.50), or exchange into WIPRO shares from promoters at 1 per 1.65 resulting shares; default is the exchange. WIPRO shares retained."
+   },
+   {
+    "field": "entity",
+    "reading_A": {
+     "value": "Wipro Enterprises Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/Wipro_PR_01112012.zip",
+     "page": "Wipro Final Nov1 2012.docx.pdf#2",
+     "quote": "(i) receive one equity share with face value of Rs.10 in Wipro Enterprises Limited for every",
+     "sha256": "4627f5670f05eb9d248a4e9a0fd435d2dfcab34d63e6f368c90e95a24df0b2bb",
+     "retrieved_utc": "2026-12-25T10:57:55+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "Wipro Enterprises Limited",
+     "url": "https://nsearchives.nseindia.in/corporate/zash_Wipro_Reg29_05152013190801_1.zip",
+     "page": "zash_Wipro_Reg29.pdf#3",
+     "quote": "erstwhile Azim Premji Custodial",
+     "sha256": "8c3c0a2c3c509b102a71d6aad502bdf8ba9f95c040440cc0dcca4de4ef254780",
+     "retrieved_utc": "2026-12-25T11:02:12+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "Azim Premji Custodial Services (to be renamed Wipro Enterprises), unlisted"
+   },
+   {
+    "field": "preference_alternative",
+    "reading_A": {
+     "value": "1 7% redeemable preference share of face value Rs 50 of Wipro Enterprises for every 5 Wipro shares (resident shareholders only; maturity 12 months, redemption value Rs 235.20)",
+     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
+     "page": "Wipro_Synopsis.pdf#1",
+     "quote": "(ii) 1 Resulting Company 7 per cent Redeemable Preference Share of face value of Rs.50",
+     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
+     "retrieved_utc": "2026-12-24T17:11:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "1 7% redeemable preference share of face value Rs 50 for every 5 Wipro shares (resident shareholders); 12-month maturity, redeemed at Rs 235.20",
+     "url": "https://nsearchives.nseindia.in/corporate/Wipro_PR_01112012.zip",
+     "page": "Wipro Final Nov1 2012.docx.pdf#2",
+     "quote": "receive one 7% Redeemable Preference Share in Wipro Enterprises Limited, with face \nvalue of Rs.50, for every five equity shares of Wipro Limited",
+     "sha256": "4627f5670f05eb9d248a4e9a0fd435d2dfcab34d63e6f368c90e95a24df0b2bb",
+     "retrieved_utc": "2026-12-25T10:57:55+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 7% redeemable preference share of face value Rs 50 per 5 shares"
+   },
+   {
+    "field": "default_option",
+    "reading_A": {
+     "value": "Share Exchange: 1 Wipro Limited equity share from the promoters for every 1.65 Resulting Company equity shares otherwise receivable",
+     "url": "https://nsearchives.nseindia.in/corporate/Intimation_online_availability_of_election_notice_and_form_of_acceptance_04222013122402_1.zip",
+     "page": "Intimation_online_availability_of_election_notice_and_form_of_acceptance.pdf#4",
+     "quote": "options under this Election and Exchange Notice and the Form of Acceptance shall automatically result in the",
+     "sha256": "db83f7afe2fff3f8104c981ef6e3b02061d978d742ee53fe594a45d738de5f79",
+     "retrieved_utc": "2026-12-25T10:57:33+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "exchange offer: Wipro Limited equity shares from the promoters, 1 for every 1.65 resulting company shares",
+     "url": "https://nsearchives.nseindia.in/corporate/Intimation_online_availability_of_election_notice_and_form_of_acceptance_04222013122402_1.zip",
+     "page": "Intimation_online_availability_of_election_notice_and_form_of_acceptance.pdf#4",
+     "quote": "options under this Election and Exchange Notice and the Form of Acceptance shall automatically result in the",
+     "sha256": "db83f7afe2fff3f8104c981ef6e3b02061d978d742ee53fe594a45d738de5f79",
+     "retrieved_utc": "2026-12-25T10:57:33+00:00",
+     "quote_verified": true
+    },
+    "reading_C": "1 Wipro share (from promoters) for every 1.65 Resulting Company equity shares, i.e. per 8.25 Wipro shares held"
+   },
+   {
+    "field": "allotment_date",
+    "reading_A": {
+     "value": "not found"
+    },
+    "reading_B": {
+     "value": "2013-05-12",
+     "url": "https://wiproenterprises.com/wp-content/uploads/2020/09/Annual-Report-2014.pdf",
+     "page": "page 24",
+     "quote": "These shares have been issued by the Company on May 12, 2013",
+     "sha256": "c3a79458bff70f7566a811d231c30674bcad9533ba8ad0e8bdb186821c15631d",
+     "retrieved_utc": "2026-12-25T11:12:08+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "cash_payment_date",
+    "reading_A": {
+     "value": "not applicable"
+    },
+    "reading_B": {
+     "value": "2014-05-12",
+     "url": "https://wiproenterprises.com/wp-content/uploads/2020/09/AGM-Notice-2014.pdf",
+     "page": "page 3",
+     "quote": "The maturity proceeds have been paid to the \nrespective eligible 7% redeemable preference shareholders \non May 12, 2014",
+     "sha256": "485574fd70d446c9bf497a61c0dd7e270890a17259c152b8ddce5e4451561e3d",
+     "retrieved_utc": "2026-12-25T11:12:10+00:00",
+     "quote_verified": true
+    }
+   },
+   {
+    "field": "basis",
+    "reading_A": {
+     "value": "Per Wipro equity share of face value Rs 2 held on the record date; Wipro Enterprises equity share Rs 10, preference share Rs 50; exchange Wipro shares of Rs 2",
+     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
+     "page": "Wipro_Synopsis.pdf#1",
+     "quote": "Equity Share of face value of Rs.2 each that such shareholder holds on the Record Date;",
+     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
+     "retrieved_utc": "2026-12-24T17:11:59+00:00",
+     "quote_verified": true
+    },
+    "reading_B": {
+     "value": "per 5 Wipro equity shares of Rs 2 each held on the record date: 1 resulting company equity share of Rs 10 or 1 preference share of Rs 50; exchange 1 Wipro share of Rs 2 per 1.65 resulting shares",
+     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
+     "page": "Wipro_Synopsis.pdf#1",
+     "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited\nEquity Share of face value of Rs.2 each that such shareholder holds on the Record Date",
+     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
+     "retrieved_utc": "2026-12-24T17:11:59+00:00",
+     "quote_verified": true
+    }
+   }
+  ],
+  "share_events_listed_by_only_one": []
+ }
+]

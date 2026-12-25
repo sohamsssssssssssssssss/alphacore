@@ -1,5 +1,5 @@
 # Case documents: rules for every agent
-ROOT = /Users/soham/alphacore-wt/case-docs. Work and write only inside ROOT. Never touch ~/alphacore-wt/pit-archive, ~/Downloads/alphacore, any git worktree; no git, no tests, no runner.
+ROOT = ~/alphacore-wt/case-docs. Work and write only inside ROOT. Never touch ~/alphacore-wt/pit-archive, ~/Downloads/alphacore, any git worktree; no git, no tests, no runner.
 
 ## Blinding
 Read only: this file, your own batch file in batches/, tools/, sources/, and your own output file. NEVER open input/, batches/lead_urls.json, another agent's out/ files, PROGRESS.md, the AlphaCore GitHub repo, or any memory/claude-mem search. You must form your values from the documents alone.
@@ -52,3 +52,10 @@ An empty ca.py result means "none in the NSE export", not "none": for unlisted, 
 - A BSE page that returns only a JavaScript shell is no data; direct BSE file links work.
 - Helper scripts and temporary files go in tmp/<your batch>/ inside ROOT, never in a shared scratchpad or anywhere outside ROOT.
 - Some zips hold a JPG/PNG notice: doc.py OCRs it (label "name.jpg#1"). To look at it: unzip that file into tmp/<batch>/ and Read it.
+- announced_date = date printed on the earliest official document announcing the event named in event_type (not a later procedural step).
+- shares_available_date = date the new shares were admitted to dealings (a depository credit date goes in `missing`).
+- event_type: if official documents support both a delisting and a liquidation/insolvency label and none ranks them, record the label of the exchange notice, put both in `events` and say so in `missing`; a referee marks it DISPUTED.
+
+## Conventions added before the consistency pass
+- last_trade_date: the last trading day before the suspension/delisting took effect, only when a document states it ("closing hours of trading on X" counts). Never derived from suspended_date. If a weekly trade-for-trade window followed, its last day goes in a separate field trade_for_trade_end.
+- holder_outcome: "continues" only if a document says holders keep their shares; if no document says what holders got, "none_documented".

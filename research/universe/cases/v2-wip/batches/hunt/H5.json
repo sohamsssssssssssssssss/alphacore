@@ -1,0 +1,302 @@
+[
+ {
+  "id": "L2-SHRENUJ",
+  "company": "Shrenuj & Company Limited",
+  "symbol": "SHRENUJ",
+  "not_found": [
+   "suspended_date",
+   "last_trade_date",
+   "cash_available_date",
+   "cash_payment_date",
+   "basis"
+  ],
+  "readers_notes": [
+   "suspended_date and last_trade_date: no suspension notice found. 15.22 is the fair value per share published by BSE (promoters' exit obligation), not a paid amount. Face value from the December 2015 results filing. The earlier BSE public notice that published 15.22 was not located, so terms_dated may not be the earliest date.",
+   "suspension date and last trade date not stated in any document seen; cash is an exit obligation of the promoters at BSE fair value, no payment documented; BSE public notice that is the source of the 15.22 fair value not searched (it could give an earlier terms date); no suspension circular searched; January 2018 disclosures not opened"
+  ],
+  "places_already_searched": [
+   "31-Dec-2015 results filing",
+   "NSE Suspension_List xlsx (no SHRENUJ row)",
+   "NSE announcements SHRENUJ 2012-2024",
+   "NSE announcements SHRENUJ 2012-2026",
+   "NSE delisted-companies list",
+   "NSE delisting public notices",
+   "NSE suspension list",
+   "WebSearch for NSE suspension circular",
+   "ca.py",
+   "ca.py SHRENUJ",
+   "initial and final public notices"
+  ]
+ },
+ {
+  "id": "L2-SINTEX",
+  "company": "Sintex Industries Limited",
+  "symbol": "SINTEX",
+  "not_found": [
+   "last_trade_date"
+  ],
+  "readers_notes": [
+   "suspended_date comes from the Excel serial 44970 in NSE's suspension list (Sintex row); no Feb 2023 suspension circular found. last_trade_date not stated. Plan pays equity holders nothing (liquidation value NIL). Exchange notice says delisted pursuant to NCLT order; recorded insolvency_resolution. Resolution applicants (not acquirers of holders' shares): Reliance Industries Limited and Assets Care & Reconstruction Enterprise Limited (ACRE-114 Trust).",
+   "no record date for the capital reduction and no last trade date seen; suspension of 2023-02-13 only in the NSE suspension list (date is Excel serial 44970), no circular found; documents state nil value for equity shareholders; NSE delisted list types it 'Voluntary Delisting'; resumed_date is the revocation of the first suspension, trading_resumed refers to the final one"
+  ],
+  "places_already_searched": [
+   "10-02-2023 and 14-02-2023 plan disclosures, 17-02-2023 newspaper notice",
+   "31-12-2022 results",
+   "CML51690, CML54777, CML35533",
+   "NSE CML54777, CML35533",
+   "NSE Suspension_List xlsx",
+   "NSE announcements SINTEX",
+   "NSE announcements SINTEX 2012-2024 and 02-03/2023",
+   "NSE suspension and delisted lists",
+   "WebSearch for Feb 2023 suspension circular",
+   "WebSearch for February 2023 suspension circular",
+   "ca.py",
+   "ca.py SINTEX",
+   "company filings 2023-02-14, 2023-02-17"
+  ]
+ },
+ {
+  "id": "L2-SKUMARSYNF",
+  "company": "S. Kumars Nationwide Limited",
+  "symbol": "SKUMARSYNF",
+  "not_found": [
+   "last_trade_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "no exit price/fair value (liquidation list); last_trade_date not stated; event_type: NSE delisted-companies sheet labels it 'Delisting - Liquidation'",
+   "Labels: NSE notice says compulsory delisting and lists the company among 'Companies Delisted due to Liquidation'. announced_date is the 2018 proposed-delisting notice; final decision notice 2021-02-03. No fair value/exit price stated (liquidation). last_trade_date not found."
+  ],
+  "places_already_searched": [
+   "2018 NSE initial public notice",
+   "MCA official liquidator letter",
+   "NSE announcements SKUMARSYNF 2012-2024",
+   "NSE announcements SKUMARSYNF 2012-2026",
+   "NSE delisted list xlsx",
+   "NSE delisting committee order",
+   "NSE public notice 2021-02-03",
+   "ca.py",
+   "listed documents",
+   "page images of the OCR notices and letters checked",
+   "tools/ca.py SKUMARSYNF"
+  ]
+ },
+ {
+  "id": "L2-SREINFRA",
+  "company": "SREI Infrastructure Finance Limited",
+  "symbol": "SREINFRA",
+  "not_found": [
+   "last_trade_date"
+  ],
+  "readers_notes": [
+   "no payment to equity holders (liquidation value NIL); last_trade_date not stated; NSE delisting circular number not located (announcement used); acquirer is the successful resolution applicant (no consideration to equity holders); announced_date taken as announcement of NCLT approval (CIRP began 2021-10-08, CoC approval 2023-02); CoC approval 2023-02-15 is stated in the 2023-08-10 filing (scan page, text layer unreadable, no quotable event)",
+   "Plan states no payment to equity holders (liquidation value NIL), so cash fields are not applicable rather than 0. acquirer is the successful resolution applicant; no shares are swapped and no acquirer symbol applies. CIRP admission 2021-10-08 and CoC voting in early 2023 precede the plan approval used for announced_date. last_trade_date not found."
+  ],
+  "places_already_searched": [
+   "NSE announcements SREINFRA",
+   "NSE announcements SREINFRA 2012-2026",
+   "ca.py",
+   "company record date notice",
+   "company site resolution plan disclosure 2023-08-12",
+   "corrigendum 14-08-2023 (clerical only)",
+   "listed documents",
+   "record date intimation 22-09-2023",
+   "results for 30-09-2023",
+   "tools/ca.py SREINFRA"
+  ]
+ },
+ {
+  "id": "L2-SUJANATOW",
+  "company": null,
+  "symbol": "SUJANATOW",
+  "not_found": [
+   "allotment_date"
+  ],
+  "readers_notes": [
+   "symbol changed SUJANATOW to SUJANATWR on recommencement (same company); event_type label: consolidation with temporary suspension; ex-date not stated (suspension from 2013-08-07); fractional proceeds amount/date not found",
+   "Same company continues under new symbol SUJANATWR; event_type 'other' (consolidation with symbol change). swap fields hold the consolidation ratio, no other company involved. Company legal name appears as 'Sujana Towers Limited' and 'Sujana Tower Limited'. Allotment date of consolidated shares not found. Later history of SUJANATWR not examined."
+  ],
+  "places_already_searched": [
+   "NSE announcements SUJANATOW 2012-2024",
+   "NSE announcements SUJANATWR Aug 2013 - Sep 2014 (empty)",
+   "NSE circular CML24364",
+   "ca.py SUJANATOW/SUJANATWR/NTL",
+   "listed documents",
+   "postal ballot notice zip",
+   "tools/ca.py"
+  ]
+ },
+ {
+  "id": "L2-SUPPETRO",
+  "company": "Supreme Petrochem Limited",
+  "symbol": "SUPPETRO",
+  "not_found": [
+   "last_trade_date",
+   "cash_available_date",
+   "allotment_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "Rs 6 payment date not found (annual report says amount transferred to escrow); last_trade_date not stated; ex-date for reduction taken as suspension/record date 2022-04-08; scheme effective date (RoC filing) not found; new symbol SPLPETRO, new ISIN INE663A01025",
+   "Date the Rs.6 was actually paid not found (annual report says it was paid, no date). effective_date taken as record date; new shares traded from 2022-05-24, ROC approval 2022-04-19. New NSE symbol SPLPETRO. AR says suspended w.e.f. April 8, 2022; last_trade_date not stated. NCLT/company filings refer to an 'Effective Date' without giving it."
+  ],
+  "places_already_searched": [
+   "BSE annual report FY22",
+   "NCLT order advertisement 23-04-2022",
+   "NSE announcements SUPPETRO and SPLPETRO",
+   "NSE announcements SUPPETRO/SPLPETRO 2021-2024",
+   "NSE circular CML52352",
+   "annual report 2021-22",
+   "ca.py",
+   "company page supremepetrochem.com/reduction_share-capital.htm (404); NCLT order copy grep for Effective Date (no definition found in text layer/OCR)",
+   "company website notice",
+   "listed documents",
+   "tools/ca.py"
+  ]
+ },
+ {
+  "id": "L2-SUPREMEINF",
+  "company": "Supreme Infrastructure India Limited",
+  "symbol": "SUPREMEINF",
+  "not_found": [
+   "last_trade_date"
+  ],
+  "readers_notes": [
+   "last_trade_date not stated; after suspension, Z-category weekly trade-for-trade was allowed per SOP, so trading_resumed refers to the revocation; symbol still in current EQUITY_L.csv",
+   "Temporary compliance suspension, not a cessation. last_trade_date not found."
+  ],
+  "places_already_searched": [
+   "EQUITY_L.csv",
+   "NSE announcements SUPREMEINF 2012-2026",
+   "NSE circulars CML46677, CML50081",
+   "ca.py",
+   "listed documents",
+   "tools/ca.py"
+  ]
+ },
+ {
+  "id": "L2-SYNDIBANK",
+  "company": "Syndicate Bank",
+  "symbol": "SYNDIBANK",
+  "not_found": [
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "fractional-entitlement cash payment date not found; cash_per_share not applicable (cash only for fractions)",
+   "Fractional entitlements paid in cash (amount not stated per share). announced_date OCR reads '30 032019'; page image shows 30.08.2019. shares_available_date is NSE admission of the allotted shares."
+  ],
+  "places_already_searched": [
+   "Gazette scheme in Canara intimation",
+   "NSE announcements CANBK 2020",
+   "NSE announcements SYNDIBANK",
+   "NSE announcements SYNDIBANK 2019-2020",
+   "NSE circular CML44106",
+   "ca.py",
+   "listed documents",
+   "tools/ca.py SYNDIBANK CANBK"
+  ]
+ },
+ {
+  "id": "L2-TATASTLBSL",
+  "company": "Tata Steel Bsl Limited",
+  "symbol": "TATASTLBSL",
+  "not_found": [
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "fractional-entitlement cash payment date not found; symbol renamed BHUSANSTL to TATASTLBSL before the event (name change 2018-11-27; NSE symbol change date not collected); Tata Steel rights issue of early 2018 falls before the window",
+   "Fractional entitlements handled through a trust (cash amount per share not stated). Ratio applies to public shareholders of Tata Steel BSL."
+  ],
+  "places_already_searched": [
+   "NSE announcements TATASTEEL 2021-2022",
+   "NSE announcements TATASTLBSL 2012-2024",
+   "NSE announcements TATASTLBSL 2019-2021",
+   "NSE circular CML50465",
+   "ca.py",
+   "listed documents",
+   "tools/ca.py"
+  ]
+ },
+ {
+  "id": "L2-TULIP",
+  "company": "Tulip Telecom Limited",
+  "symbol": "TULIP",
+  "not_found": [
+   "last_trade_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "event_type: documents support both compulsory delisting and liquidation (NSE list: 'Delisting - Liquidation'); winding-up / provisional liquidator order date not collected from an official court document; no exit price/fair value stated; last_trade_date not stated; NSE's 2018-05-18 letter says its own delisting process was kept in abeyance and delisting was under Rule 21(2)(b) following BSE, while announced_date 2018-02-28 is the notice of that earlier process",
+   "Label conflict: NSE calls it compulsory delisting; it followed BSE delisting due to liquidation, and the NSE public notice lists Tulip under 'Companies delisted by BSE due to liquidation'. No fair value stated for Tulip. Winding-up/liquidation order and its date not found. last_trade_date not found. announced_date is the NSE letter announcing delisting under Rule 21(2)(b); NSE's earlier proposed-delisting notice dated 2018-02-28 started a process the letter says was kept in abeyance. The attached newspaper notice is dated 2018-05-19."
+  ],
+  "places_already_searched": [
+   "Delhi HC web search",
+   "NSE announcements TULIP 2009-2026",
+   "NSE delisted list xlsx",
+   "NSE delisting letter 2018-05-18",
+   "NSE public notices 2018-02-28 and 2018-05-19",
+   "ca.py",
+   "listed documents",
+   "tools/ca.py TULIP"
+  ]
+ },
+ {
+  "id": "L2-UTTAMSTL",
+  "company": "Uttam Galva Steels Limited",
+  "symbol": "UTTAMSTL",
+  "not_found": [
+   "last_trade_date",
+   "acquirer_face_value",
+   "record_date",
+   "acquirer_symbol",
+   "basis"
+  ],
+  "readers_notes": [
+   "NSE delisted-companies file labels the delisting 'Voluntary Delisting' while the NSE notices say it is pursuant to the IBC resolution plan (notice label used). No record date for the capital reduction found. No last trade date stated. CIRP admission was disclosed 2020-10-02. 'acquirer' is the resolution applicant, which takes 100% of the company; existing holders receive nothing.",
+   "last_trade_date not stated (NSE wording seen gives only 'suspended w.e.f. October 17, 2022'). No record date seen. announced_date is the plan approval; CIRP admission was 2020-10-01."
+  ],
+  "places_already_searched": [
+   "NSE announcements UTTAMSTL",
+   "NSE announcements UTTAMSTL 2012-2024 and 07-11-2022..2023-12-31",
+   "NSE delisted companies xlsx",
+   "ca.py",
+   "company letters 02.10.2020, 14.10.2022, 15.10.2022 (with NCLT order), 10.11.2022",
+   "results filed 21.05.2022",
+   "web search for an NSE suspension circular of October 2022 (not found)"
+  ]
+ },
+ {
+  "id": "L2-VARUNSHIP",
+  "company": "Varun Shipping Company Limited",
+  "symbol": "VARUNSHIP",
+  "not_found": [
+   "effective_date",
+   "shares_available_date",
+   "allotment_date",
+   "listing_date",
+   "acquirer_symbol"
+  ],
+  "readers_notes": [
+   "CONFLICT: 2012 board outcome and meeting notice say 4 VRL shares for 1 VSCL share (share count in the 2015 annexure, 60,00,31,092 VRL v 15,00,07,773, agrees), but the 2015 annexure table text says 1 VRL against 4 VSCL. No effective date stated (RoC filing 2014-12-08; record date letter mentions RoC intimation of April 2015). No allotment or listing of VRL/VGL shares found; no amalgamation record date found. IBBI lists VARUN RESOURCES LIMITED in CIRP/liquidation.",
+   "No document states the scheme's Effective Date. HC sanction orders are dated 2014-05-09 and 2014-09-24, filed with ROC 2014-12-08; the 21.07.2015 record date letter speaks of ROC having taken on record the form giving effect to HC orders of 25 and 28 April 2015. Results to 31.03.2015 say the company's name has been struck off the ROC records. Annexure to that letter words the VRL ratio as 1 per 4, contrary to the scheme (4 per 1) and its own share totals. Allotment/listing of VRL and VGL shares not found."
+  ],
+  "places_already_searched": [
+   "BSE corporate announcement of 22.07.2015 for scrip 500465 (record date only)",
+   "BSE notice 20150727-19 (JavaScript shell, no data)",
+   "IBBI order pages for Varun Resources",
+   "NSE announcements VARUNSHIP 2012-2026",
+   "NSE delisted companies and suspension lists",
+   "WebSearch",
+   "ca.py",
+   "ca.py VARUNSHIP",
+   "company board outcome 31.03.2012",
+   "court convened meeting notice Dec 2012",
+   "letters 20.05.2015, 23.06.2015, record date 21.07.2015",
+   "results to 31.03.2015"
+  ]
+ }
+]

@@ -1,0 +1,12 @@
+{"id": "L1-MOIL-2022-02-17", "searched": ["MOIL annual reports 2021-22 and 2022-23"], "still_not_found": []}
+{"id": "L1-VIPIND-2022-03-08", "searched": ["VIP annual reports 2021-22 and 2022-23"], "still_not_found": []}
+{"id": "L2-ADVANTA", "searched": ["NSE circulars API 20-07..05-08-2016", "CML32880", "ADVANTA announcements Jul-Sep 2016"], "still_not_found": []}
+{"id": "L1-SINTEX-2016-08-08", "searched": ["NSE circulars API Sep-Oct 2016", "CML33291"], "still_not_found": []}
+{"id": "L1-LAKSHVILAS-2014-07-25", "searched": ["NSE circulars API Sep 2014", "CML27521", "annual reports 2014-15 and 2015-16"], "still_not_found": ["cash_payment_date"]}
+{"id": "L2-CASTROL", "searched": ["CASTROLIND annual reports 2014 and 2015", "WebSearch of castrol/BSE/NSE for the payment date"], "still_not_found": ["cash_available_date"]}
+{"id": "L1-JSWENERGY-2017-06-30", "searched": ["JSW Energy annual reports 2016-17 and 2017-18"], "still_not_found": ["record_date"]}
+{"id": "L1-NFL-2017-09-19", "searched": ["NFL annual report 2017-18"], "still_not_found": ["record_date"]}
+{"id": "L2-AMTEKAUTO", "searched": ["NSE circulars API 2017-2026 by subject", "CML49231, CML38635, CML38832, CML49655", "NCLT order 13-Jul-2020, filings 10-Jul-2020 and 13-Feb-2020 (grep face value/paid-up/record date/reduction/suspension)", "NSE show-cause delisting notice Jun-2019"], "still_not_found": ["last_trade_date", "record_date", "basis"]}
+{"id": "L2-ABGSHIP", "searched": ["NSE circulars API 2017-2026 by subject", "CML40947"], "still_not_found": ["cash_per_share", "cash_available_date", "cash_payment_date"]}
+{"id": "L2-BRFL", "searched": ["NSE circulars API 2017-2026 by subject", "NCLT order 8-Sep-2026 (NSE filing), grep for record date/face value", "OISL announcements 2024-2026, corporate actions, annual-reports list"], "still_not_found": ["record_date", "acquirer_symbol", "basis"]}
+{"id": "L2-CASTEXTECH", "searched": ["NSE circulars API 2017-2026 by subject", "CML48999, CML50451", "company NCLT order and delisting filings 2020-2021 (grep face value/paid-up/record date/reduction)"], "still_not_found": ["record_date", "basis"]}

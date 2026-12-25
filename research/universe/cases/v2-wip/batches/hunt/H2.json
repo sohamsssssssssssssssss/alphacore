@@ -1,0 +1,322 @@
+[
+ {
+  "id": "L2-COFFEEDAY",
+  "company": "Coffee Day Enterprises Limited",
+  "symbol": "COFFEEDAY",
+  "not_found": [
+   "last_trade_date"
+  ],
+  "readers_notes": [
+   "last trade date not found; revocation disclosure is itself dated 17 April 2020 although it cites a 16 April 2021 letter",
+   "Last trade date not stated in any official document found (NSE suspension circular not located). Revocation letter is dated '17th April, 2020' but refers to 16 April 2021 (typo in source). NCLT/NCLAT outcome after Aug 2024 not followed."
+  ],
+  "places_already_searched": [
+   "COFFEEDAY NSE announcements",
+   "NSE announcements COFFEEDAY",
+   "NSE corporate actions",
+   "NSE public notice of 2020-11-11",
+   "WebSearch NSE circulars for 2020 suspension",
+   "ca.py",
+   "company revocation disclosure",
+   "listed documents",
+   "results for Jun-2019 and Mar-2020"
+  ]
+ },
+ {
+  "id": "L2-COREEDUTEC",
+  "company": "CORE Education & Technologies Limited",
+  "symbol": "COREEDUTEC",
+  "not_found": [
+   "suspended_date",
+   "last_trade_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date",
+   "terms_dated",
+   "basis"
+  ],
+  "readers_notes": [
+   "suspension date and last trade date not found; no exit/fair value per share found in the delisting notice",
+   "Suspension date and last trade date not found (the Feb 2018 notice only says trading was already suspended). No holder payout documented."
+  ],
+  "places_already_searched": [
+   "CETL_15092017173741.zip and 110826_CORE_04102016153908.zip (no suspension text)",
+   "COREEDUTEC NSE announcements",
+   "NSE announcements COREEDUTEC",
+   "NSE compulsory delisting public notices (Feb and Jun 2018)",
+   "NSE corporate actions",
+   "NSE delisted companies file",
+   "NSE delisted-companies file",
+   "Official Liquidator letter",
+   "WebSearch NSE circulars",
+   "WebSearch for suspension circular (none naming the company)",
+   "ca.py",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-COX&KINGS",
+  "company": "Cox & Kings Limited",
+  "symbol": "COX&KINGS",
+  "not_found": [
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date",
+   "terms_dated",
+   "basis"
+  ],
+  "readers_notes": [
+   "no exit/fair value per share found in the delisting order or public notice",
+   "No holder payout documented. The CIRP admission (2019) preceded liquidation; any earlier suspension before 2022-02-11 not found."
+  ],
+  "places_already_searched": [
+   "COX&KINGS NSE announcements",
+   "FY2021 results",
+   "NSE announcements COX&KINGS",
+   "NSE circulars CML51284, CML55718",
+   "NSE corporate actions",
+   "NSE delisting committee order",
+   "NSE public notice",
+   "ca.py",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-DHFL",
+  "company": "Dewan Housing Finance Corporation Limited",
+  "symbol": "DHFL",
+  "not_found": [
+   "record_date",
+   "basis"
+  ],
+  "readers_notes": [
+   "delisting date rests on the NSE delisted-companies file (Excel serial 44468 = 2021-09-29) and a same-dated announcement; no NSE delisting circular or equity record date found",
+   "Acquirer PCHFL is unlisted; holders received nothing. Its listed parent PEL had a demerger ex 2022-08-30 (not part of this case). NSE calls the delisting 'Voluntary'; it is under the resolution plan. Delisting date is Excel serial 44468 (= 2021-09-29) in row 387 of the NSE delisted file; company name there is a shared-string index."
+  ],
+  "places_already_searched": [
+   "BSE notice 20210929-52 (JavaScript page, no data)",
+   "DHFL NSE announcements",
+   "DHFL resolution plan disclosures",
+   "NSE announcements DHFL",
+   "NSE corporate actions",
+   "NSE delisted companies file",
+   "NSE delisted-companies file",
+   "NSE suspension circular CML48571",
+   "PEL reverse merger letter",
+   "WebSearch",
+   "ca.py DHFL|PEL",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-DRDATSONS",
+  "company": "Dr. Datson's Labs Limited",
+  "symbol": "DRDATSONS",
+  "not_found": [
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date",
+   "terms_dated",
+   "basis"
+  ],
+  "readers_notes": [
+   "no document states any payment to shareholders; final winding-up order not found",
+   "NSE notice is a delisting \"due to liquidation\"; no liquidator distribution to shareholders found, and no final winding-up order seen (provisional liquidator only). announced_date is the NSE delisting announcement; the provisional liquidator was disclosed 2015-05-07."
+  ],
+  "places_already_searched": [
+   "DRDATSONS announcements 2013-2026",
+   "NSE announcements DRDATSONS 2013-2026",
+   "NSE corporate actions",
+   "NSE delisted companies file",
+   "NSE public notices",
+   "batch documents",
+   "ca.py DRDATSONS, AANJANEYA"
+  ]
+ },
+ {
+  "id": "L2-ELDERPHARM",
+  "company": "Elder Pharmaceuticals Limited",
+  "symbol": "ELDERPHARM",
+  "not_found": [
+   "suspended_date",
+   "last_trade_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date",
+   "terms_dated",
+   "basis"
+  ],
+  "readers_notes": [
+   "suspension date, last trade date, face value in a document, liquidation order not found",
+   "No NSE suspension date or last trade date found; no winding-up/liquidation order or distribution seen."
+  ],
+  "places_already_searched": [
+   "ELDERPHARM announcements 2013-2026",
+   "NSE announcements ELDERPHARM 2013-2026 (old financial-result and takeover attachments returned 404)",
+   "NSE public notice and delisted file",
+   "NSE suspension list 16.12.2026",
+   "WebSearch for SEBI/court documents",
+   "batch documents",
+   "ca.py ELDERPHARM",
+   "financial results zips for face value",
+   "one WebSearch on nseindia/bseindia",
+   "second company-specific WebSearch for suspension circular"
+  ]
+ },
+ {
+  "id": "L2-ERAINFRA",
+  "company": "Era Infra Engineering Limited",
+  "symbol": "ERAINFRA",
+  "not_found": [
+   "suspended_date",
+   "last_trade_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "delisting withdrawn w.e.f. 2025-12-04; cash is a published fair value, no payment documented; suspension date, last trade date, CIRP outcome not found",
+   "Delisting was withdrawn w.e.f. 2025-12-04 (now suspended). The 2018 notice states \"Fair Value Rs. 2.00\" per BSE: a valuation for promoter exit, not a documented payment, so not entered as cash. Original suspension date and last trade date not found. IMPORTANT: a resolution plan (NCLT 2024-06-11) later reduced public holdings from 11,35,78,660 shares of Rs 2 to 2,00,000 shares of Rs 10, so insolvency_resolution is the other possible event_type; ex/record date of that reduction not found. holder_outcome \"continues\" refers to this."
+  ],
+  "places_already_searched": [
+   "ERAINFRA Annual Report 2024-25",
+   "ERAINFRA announcements 2013-2026",
+   "NSE announcements ERAINFRA 2013-2026",
+   "NSE corporate actions",
+   "NSE public notices, delisted file, suspension list",
+   "NSE suspension list 16.12.2026",
+   "batch documents",
+   "ca.py ERAINFRA",
+   "one WebSearch on nseindia/bseindia",
+   "second company-specific WebSearch for suspension circular"
+  ]
+ },
+ {
+  "id": "L2-FRETAIL",
+  "company": "Future Retail Limited",
+  "symbol": "FRETAIL",
+  "not_found": [
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date",
+   "terms_dated",
+   "basis"
+  ],
+  "readers_notes": [
+   "last trade date not found; no liquidation payment to equity holders documented; suspension date is an Excel serial (45506 = 2024-08-02) in NSE's list",
+   "No liquidator distribution to equity holders found. Praxis demerger (ex 2017-11-29) is outside the window. Shares are suspended, not delisted, in the documents seen; effective_date is the suspension date, so \"suspension\" is the alternative event_type."
+  ],
+  "places_already_searched": [
+   "FRETAIL announcements 2013-2026",
+   "NSE announcements FRETAIL 2022-2026",
+   "NSE circular CML63189",
+   "NSE corporate actions",
+   "NSE suspension list 16.12.2026",
+   "batch documents",
+   "ca.py FRETAIL, PRAXIS, FEL"
+  ]
+ },
+ {
+  "id": "L2-GAMMONIND",
+  "company": "Gammon India Limited",
+  "symbol": "GAMMONIND",
+  "not_found": [
+   "suspended_date",
+   "last_trade_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date",
+   "terms_dated",
+   "basis"
+  ],
+  "readers_notes": [
+   "delisting reversed by SAT (status Suspended from 2026-02-25); suspension date and last trade date not found; NSE delisted file gives exit price NIL, no fair value or payment documented",
+   "Delisting withdrawn w.e.f. 2026-02-25 (now Suspended), so \"suspension\" is the other possible event_type. The suspension predates Nov 2018; its date and the last trade date were not found."
+  ],
+  "places_already_searched": [
+   "GAMMONIND announcements 2013-2026",
+   "Gammon 2026 AGM filing on BSE",
+   "NSE announcements GAMMONIND 2013-2026",
+   "NSE circular CML38635 (Gammon not listed)",
+   "NSE corporate actions",
+   "NSE delisted file, suspension list, public notices",
+   "NSE suspension list 16.12.2026",
+   "batch documents",
+   "ca.py GAMMONIND",
+   "one WebSearch on nseindia/bseindia",
+   "second WebSearch for suspension circular"
+  ]
+ },
+ {
+  "id": "L2-GEODESIC",
+  "company": "Geodesic Limited",
+  "symbol": "GEODESIC",
+  "not_found": [
+   "cash_available_date",
+   "cash_payment_date",
+   "basis"
+  ],
+  "readers_notes": [
+   "NSE delisted file labels it \"Delisting - Liquidation\" while the public notice lists it as compulsorily delisted; no document of exit payment at the fair value; winding-up order not opened. Notice is dated 17 Aug, NSE announcement 16 Aug 2018.",
+   "Fair value Rs 16.95 is the valuer's figure; promoters must give exit, no document of any exit payment. Unrelated: AGM notice of 2013 proposed dividend Rs 2 per share (not listed as case terms). No revocation of the 2013 suspension seen. NSE delisted list types it 'Delisting - Liquidation' (alternative event_type liquidation); the public notice places it under compulsorily delisted."
+  ],
+  "places_already_searched": [
+   "Geodesic AGM notice 2013",
+   "NSE 17-08-2018 public notice",
+   "NSE announcements GEODESIC",
+   "NSE announcements GEODESIC 2013-2026",
+   "NSE delisted companies file",
+   "SEBI documents (web search)",
+   "ca.py GEODESIC",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-GITANJALI",
+  "company": "Gitanjali Gems Limited",
+  "symbol": "GITANJALI",
+  "not_found": [
+   "effective_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "No final delisting order found and not in the NSE delisted file, so effective date not found. Suspension list gives last day of trading 1 Apr 2019 (trade-for-trade after suspension). trading_resumed \"no\" means the suspension was never revoked, although limited BZ trading was allowed. announced_date is the liquidation announcement (no final delisting).",
+   "No delisting of the shares found (only the 2019 proposed compulsory delisting); NSE suspension continues. Liquidation order date in events, not effective_date. last_trade_date is from the SOP list column 'last day of trading' (serial 43556); it reflects weekly trade-for-trade (BZ) dealing after the 2018-09-10 suspension; trading_resumed=no means the suspension was never revoked."
+  ],
+  "places_already_searched": [
+   "NCLT liquidation order",
+   "NSE announcements GITANJALI",
+   "NSE announcements GITANJALI 2013-2026",
+   "NSE circulars CML38635, CML60926",
+   "NSE delisted companies file",
+   "NSE suspension lists",
+   "ca.py GITANJALI",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-GTOFFSHORE",
+  "company": "GOL Offshore Limited",
+  "symbol": "GTOFFSHORE",
+  "not_found": [
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "No final winding-up order seen; no document of any payment to shareholders; public notice dated 15 Jun 2018, NSE announcement 18 Jun.",
+   "No cash or swap terms; delisted due to liquidation. 2016 lender allotment under SDR (not a listed share_event type)."
+  ],
+  "places_already_searched": [
+   "NSE 15-06-2018 public notice",
+   "NSE announcements GTOFFSHORE",
+   "NSE delisted companies file",
+   "ca.py GTOFFSHORE",
+   "company filings 2016-2017",
+   "delisted list xlsx",
+   "listed documents"
+  ]
+ }
+]

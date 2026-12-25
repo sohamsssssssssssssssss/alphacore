@@ -1,0 +1,318 @@
+[
+ {
+  "id": "L2-GUJNRECOKE",
+  "company": "Gujarat NRE Coke Limited",
+  "symbol": "GUJNRECOKE",
+  "not_found": [
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "Last trade date not stated (suspension w.e.f. 12 Feb 2018); no payment to shareholders documented. A s.230 scheme was not passed (company letter 24 Aug 2020). DVR shares (GUJNREDVR) delisted the same day. announced_date is the delisting announcement; liquidation dates are in events.",
+   "Also a DVR class (GUJNREDVR) delisted the same day. Alternative event_type compulsory_delisting: notice reads 'Compulsorily Delisted Due to Liquidation'; NSE list types it 'Delisting - Liquidation'."
+  ],
+  "places_already_searched": [
+   "NSE announcements GUJNRECOKE",
+   "NSE circular CML36879",
+   "NSE delisted companies file",
+   "NSE delisting committee order",
+   "NSE public notice 24-09-2021",
+   "ca.py GUJNRECOKE",
+   "listed documents",
+   "web search for the NSE suspension circular of Jan-Feb 2018 (not found)"
+  ]
+ },
+ {
+  "id": "L2-INNOIND",
+  "company": "Innoventive Industries Limited",
+  "symbol": "INNOIND",
+  "not_found": [
+   "suspended_date",
+   "last_trade_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "suspension and last trading date not found; no exit price or payout stated. Face value quote read from a rotated scan (fails text verification). NSE initial public notice zip (28 Feb 2018) returned 404",
+   "Suspension date and last trade date: no NSE suspension notice found. NSE delisted file says 'Delisting - Liquidation' (compulsory_delisting is the alternative reading). No exit price or payment to holders stated. Results filing subject says year ended 31 March 2014 (cover letter dated 30 May 2013 is a typo)."
+  ],
+  "places_already_searched": [
+   "NSE announcements INNOIND",
+   "NSE announcements INNOIND 2013-2026",
+   "NSE corporate actions",
+   "NSE delisted companies file",
+   "NSE delisted file",
+   "NSE delisting public notice 15 Jun 2018",
+   "NSE final delisting notice",
+   "NSE suspension SOP workbook",
+   "NSE suspension workbooks",
+   "WebSearch for NSE suspension circular naming INNOIND (none found)",
+   "ca.py INNOIND 2012-2026 (no rows)",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-IVRCLINFRA",
+  "company": "IVRCL Limited",
+  "symbol": "IVRCLINFRA",
+  "not_found": [
+   "last_trade_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "last trading date not stated; no completed delisting found (not in NSE delisted file); no payout document. announced_date is the company's liquidation-order intimation, no suspension circular found; face value from FY2023-24 accounts",
+   "No delisting date found (not in NSE delisted file; only the proposed compulsory delisting notice of 27 Aug 2020), so effective_date not found; last trade date not stated in any document read."
+  ],
+  "places_already_searched": [
+   "NSE SOP suspension workbook",
+   "NSE announcements IVRCLINFRA",
+   "NSE announcements IVRCLINFRA 2012-2026",
+   "NSE corporate actions",
+   "NSE delisted companies file",
+   "NSE delisted file",
+   "NSE suspension SOP workbook",
+   "WebSearch for NSE suspension circular (not found; a BSE notice of 23 Aug 2019 surfaced in search only, not read)",
+   "annual report FY2023-24 (BSE)",
+   "ca.py IVRCLINFRA 2012-2026 (no rows)",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-JBFIND",
+  "company": "JBF Industries Limited",
+  "symbol": "JBFIND",
+  "not_found": [
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "no payout or delisting document; CIRP outcome not found (plans received 2024). last_trade_date and trading_resumed rest on the NSE SOP workbook's 'last day of trading' column (raw serial numbers)",
+   "Last day of trading (2023-10-03) is later than the suspension date because of weekly trade-for-trade trading after suspension. 2018 scheme of compromise is a proposal; no sanction found or searched. trading_resumed 'no' rests on JBFIND still being in the SOP Suspended sheet of 16.12.2026; CML55555 allowed limited weekly trade-for-trade trading for six months after suspension."
+  ],
+  "places_already_searched": [
+   "2018 scheme of compromise",
+   "NSE SOP suspension workbook",
+   "NSE announcements JBFIND 2012-2026",
+   "NSE announcements JBFIND 2018-2026",
+   "NSE circular CML55555",
+   "NSE corporate actions",
+   "NSE corporate actions JBFIND",
+   "NSE delisted companies file",
+   "NSE suspension SOP workbook",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-JMTAUTOLTD",
+  "company": "JMT Auto Limited",
+  "symbol": "JMTAUTOLTD",
+  "not_found": [
+   "last_trade_date",
+   "record_date"
+  ],
+  "readers_notes": [
+   "last trading date and record date not stated; company disclosure says delisted from the NCLT order (2023-08-21) while NSE gives 2023-12-18; acquirer symbol not quoted from a document",
+   "last trade date not found. NSE delisted file labels it 'Voluntary Delisting' but the filings show delisting and cancellation under an insolvency resolution plan. The plan's extinguishment is stated as a capital reduction with no price. effective_date is the NSE delisting date; the company filing says shares are cancelled and delisted with effect from the NCLT order of 21 Aug 2023. CML50260 announced a possible SOP suspension from 13 Dec 2021; no confirmation found."
+  ],
+  "places_already_searched": [
+   "FY2022-23 audited accounts",
+   "NSE announcements JMTAUTOLTD",
+   "NSE announcements JMTAUTOLTD 2012-2026",
+   "NSE corporate actions",
+   "NSE delisted companies file",
+   "NSE delisted file",
+   "NSE suspension list",
+   "NSE suspension workbooks",
+   "ca.py RKFORGE 2012-2026",
+   "delisting and resolution plan disclosures",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-JPINFRATEC",
+  "company": "Jaypee Infratech Limited",
+  "symbol": "JPINFRATEC",
+  "not_found": [
+   "last_trade_date",
+   "cash_per_share"
+  ],
+  "readers_notes": [
+   "per-share exit amount and last trading date not found; payment was made over 17-19 October 2024 (first day given as the date); record date 2024-06-21 was not changed by the 20 June clarification",
+   "No per-share exit price printed. Payment made between 17 and 19 Oct 2024 (first day recorded). Last trade date not found. The 07.03.2023 letter spells 'Suraksha Reality Limited'."
+  ],
+  "places_already_searched": [
+   "12 Jul 2021 disclosure",
+   "8 and 20 June 2024 filings",
+   "FY2023-24 results",
+   "NCLT approval disclosures 7-8 March 2023",
+   "NSE announcements JPINFRATEC 2012-2026",
+   "NSE announcements JPINFRATEC to 2026",
+   "NSE corporate actions",
+   "NSE suspension workbook",
+   "listed documents"
+  ]
+ },
+ {
+  "id": "L2-JYOTISTRUC",
+  "company": "Jyoti Structures Limited",
+  "symbol": "JYOTISTRUC",
+  "not_found": [
+   "suspended_date"
+  ],
+  "readers_notes": [
+   "no NSE suspension of the equity shares found (only warrants and NCDs suspended in 2012); this is absence of a document, not a statement of no suspension",
+   "No NSE suspension notice found for JYOTISTRUC; absent from the NSE suspension and delisted lists and still in EQUITY_L. A short suspension cannot be ruled out from these."
+  ],
+  "places_already_searched": [
+   "EQUITY_L.csv",
+   "NSE SOP suspension list",
+   "NSE SOP suspension list 16.12.2026",
+   "NSE announcements 2013-2026",
+   "NSE announcements JYOTISTRUC 2012-2024",
+   "NSE circulars CML56673, CML61551, CML66648",
+   "NSE delisted list",
+   "NSE suspension list 11.12.2026",
+   "batch documents",
+   "cached NSE circulars",
+   "web search of nseindia/bseindia for suspension circular"
+  ]
+ },
+ {
+  "id": "L2-KEMROCK",
+  "company": "Kemrock Industries and Exports Limited",
+  "symbol": "KEMROCK",
+  "not_found": [
+   "last_trade_date",
+   "cash_available_date",
+   "cash_payment_date",
+   "basis"
+  ],
+  "readers_notes": [
+   "suspension date and last trade date not found; the Rs 10 is a stated fair value for a promoter exit, no offer or payment found",
+   "last_trade_date not stated (weekly BZ trading ended w.e.f. close of 2017-03-20; actual last trade day not given). The fair value of Rs 10 is an exit obligation of promoters; no exit actually provided is documented."
+  ],
+  "places_already_searched": [
+   "NSE SOP suspension list",
+   "NSE announcements",
+   "NSE announcements KEMROCK 2012-2026",
+   "NSE circulars CML33002, CML34326",
+   "NSE delisted list",
+   "batch documents",
+   "tools/ca.py KEMROCK",
+   "web search of nseindia/bseindia/sebi for the suspension circular"
+  ]
+ },
+ {
+  "id": "L2-KGL",
+  "company": "Karuturi Global Limited",
+  "symbol": "KGL",
+  "not_found": [
+   "effective_date",
+   "cash_per_share",
+   "cash_available_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "no delisting found (NSE still shows suspended); no payment to equity holders documented; last trade date and effective date not found",
+   "No delisting date found; no payment to equity holders documented. announced_date taken from the CoC liquidation vote intimation; the liquidation order is dated 2021-01-25."
+  ],
+  "places_already_searched": [
+   "IBBI order page",
+   "IBBI order page for CIN L01122KA1994PLC016834",
+   "NSE SOP suspension list",
+   "NSE announcements",
+   "NSE announcements KGL 2013-2026",
+   "NSE circular CML47886",
+   "NSE circular CML61734",
+   "NSE delisted list",
+   "NSE suspension list",
+   "batch documents",
+   "tools/ca.py KGL"
+  ]
+ },
+ {
+  "id": "L2-KSK",
+  "company": "KSK Energy Ventures Limited",
+  "symbol": "KSK",
+  "not_found": [
+   "last_trade_date",
+   "cash_per_share",
+   "cash_available_date",
+   "record_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "no liquidation distribution to equity holders found (document says they become claimants under s.53); NSE delisting circular not found, NSE still listed it as suspended in April 2024; last trade date not found; conflict on what holders get: company letter says they become claimants from liquidation proceeds under s.53, while the enclosed NCLT application sought extinguishment 'without any consideration' (p11), the order pages list cancellation of all existing shares (p19) and the sale certificate says liabilities to shareholders stand at NIL (p24)",
+   "suspended_date is from the NSE suspension list spreadsheet (Excel serial 44214), no suspension circular found; last_trade_date not found. Company letter says holders become claimants from liquidation proceeds; the NCLT order says shares extinguished without consideration."
+  ],
+  "places_already_searched": [
+   "NSE SOP suspension list",
+   "NSE announcements",
+   "NSE announcements KSK 2012-2024",
+   "NSE circular CML61734",
+   "NSE delisted list",
+   "NSE suspension list",
+   "batch documents",
+   "tools/ca.py KSK",
+   "web search for NSE circular"
+  ]
+ },
+ {
+  "id": "L2-KSOILS",
+  "company": "K S Oils Limited",
+  "symbol": "KSOILS",
+  "not_found": [
+   "cash_available_date",
+   "cash_payment_date",
+   "basis"
+  ],
+  "readers_notes": [
+   "delisting was withdrawn w.e.f. 2025-05-05 and the company was restructured in 2025 (1 for 50 reduction); no exit payment found; the record date letter also calls May 30, 2025 the Record Date; holder_outcome refers to the 2018 delisting only: the 2025 letter says public holders keep 1 share per 50 (promoters' shares cancelled without payment); liquidation order itself not found (IBBI lists an extension, 2021, and a liquidator appointment, 2025)",
+   "The 2018 delisting was withdrawn w.e.f. 2025-05-05, then capital reduced (public holders keep 1 of 50, promoters nil). holder_outcome 'continues' reflects the later reversal; no cash paid. No resumption of trading found. record/allotment dates belong to the 2025 reduction. Fair value 'Zero' recorded as 0."
+  ],
+  "places_already_searched": [
+   "IBBI order page",
+   "NSE SOP suspension list",
+   "NSE announcements",
+   "NSE announcements KSOILS 2013-2026",
+   "NSE corporate actions",
+   "NSE delisted list",
+   "NSE suspension and delisted lists",
+   "batch documents",
+   "tools/ca.py KSOILS"
+  ]
+ },
+ {
+  "id": "L2-KWALITY",
+  "company": "kwality limited",
+  "symbol": "KWALITY",
+  "not_found": [
+   "suspended_date",
+   "last_trade_date",
+   "cash_per_share",
+   "cash_available_date",
+   "record_date",
+   "cash_payment_date"
+  ],
+  "readers_notes": [
+   "shareholder consideration is 'the amount to be received under Section 53, if any': no amount or payment found; NSE suspension date and last trade date not found; NSE list calls it voluntary delisting; NCLT order says delisted from the order date (2021-12-21), NSE delisting date is 2022-02-28",
+   "No NSE suspension circular found, so suspended_date and last_trade_date are not found. Shareholder consideration under s.53 'if any'; no amount stated."
+  ],
+  "places_already_searched": [
+   "NSE SOP suspension list",
+   "NSE announcements",
+   "NSE announcements KWALITY 2012-2026",
+   "NSE delisted list",
+   "NSE suspension lists",
+   "batch documents",
+   "tools/ca.py KWALITY",
+   "web search for NSE suspension circular",
+   "web search of nseindia/bseindia for the suspension circular"
+  ]
+ }
+]
