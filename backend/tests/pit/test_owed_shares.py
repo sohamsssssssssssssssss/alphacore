@@ -7,6 +7,7 @@ from experiments.pit import simulator
 from experiments.pit.aborts import Reason
 from experiments.pit.actions import Action, Kind
 from experiments.pit.inputs import Cessation
+from tests.pit import test_fuzz
 from tests.pit.market_helpers import S, market
 from tests.pit.test_amendment_4 import cash_reduction
 from tests.pit.test_holding_rules import E0, E1, E2, FREE, T, absent, build, note
@@ -93,3 +94,29 @@ def test_phase_one_checks_an_own_reduction_booked_at_the_mark_that_resumes_later
     reduction = replace(cash_reduction(), effective=S[T - 1], share_date=S[T - 1], cash_date=S[T - 1],
                         basis_confirmed="")
     refused(build(price, [split], [note(T), reduction]), Reason.MISSING_TERMS, "AAA")
+
+
+def test_the_mark_lists_the_same_problems_in_either_name_order():
+    """Fuzz seed 2172, shrunk: an own reduction, then another name swaps into the company before the mark."""
+    base = dict(wk=0, wkc=0, mult=1.0, terms=None, conf=False, dup=0, doc=True, lag=0, dsh=0, dca=0)
+    events = [dict(base, k="ownred", n="N02", i=353, wk=1, keeps=False, r=0.5, cf=0.4, gap=5),
+              dict(base, k="swap", n="N04", i=357, acq="N02", cf=0.0)]
+    m = test_fuzz.build({"seed": 2172, "conserve": True, "names": ["N02", "N04", "N05", "N06"], "events": events,
+                         "base": dict({f"N0{i}": 100.0 for i in range(7)}, N03=200.0), "noise": {}, "stops": []})
+
+    def listed(market, role):
+        return {(p.reason, role.get(p.symbol, p.symbol), p.on)
+                for p in simulator.walk(simulator.Data(market), test_fuzz.FREE).problems}
+    swapped = {"N02": "Z02", "N04": "A04"}
+    assert listed(m, {}) == listed(renamed(m, swapped), {new: old for old, new in swapped.items()})
+
+
+def renamed(m, names):
+    new = lambda s: names.get(s, s)
+    return replace(
+        m, rows={new(s): {d: replace(x, symbol=new(s)) for d, x in v.items()} for s, v in m.rows.items()},
+        actions={new(s): [replace(a, symbol=new(s)) for a in v] for s, v in m.actions.items()},
+        members={d: frozenset(map(new, v)) for d, v in m.members.items()},
+        cessations={new(s): [replace(c, security=new(s), acquirer=c.acquirer and new(c.acquirer)) for c in v]
+                    for s, v in m.cessations.items()},
+        scheme_dates={new(s): v for s, v in m.scheme_dates.items()})

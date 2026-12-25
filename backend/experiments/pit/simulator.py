@@ -814,6 +814,7 @@ def walk(data, config, sensitivity=False):
     conflicts(mark)
     todo, queued = sorted(held), set(held)
     owed, converted = owing(), set()
+    own = []  # checked after the loop: a delivery from any name, whatever its sort order, counts
     while todo or any(x[0] <= mark for x in shares_due):  # evidence that only the terminal mark consults
         for item in [*shares_due]:  # delivered by the mark: held there, with its own consideration
             due, acquirer, record, source = item
@@ -848,7 +849,7 @@ def walk(data, config, sensitivity=False):
                 owed.add(booked.acquirer)
             if problem := data.unordered(booked, s) or data.after_record(booked, s, mark):
                 problems.append(problem)
-            bought(booked, s)
+            own.append((booked, s))
         if record is not None and record.kind == "swap" and (record.acquirer != s
                                                              or data.closed_from(s, record.effective)):
             claimed(record)
@@ -856,8 +857,9 @@ def walk(data, config, sensitivity=False):
             if got:
                 confirmed(record, s, got[0], mark)
             not_credited(s, record)
-            bought(record, s)
             shares_due.append((record.share_date, record.acquirer, record, s))
+    for record, s in own:
+        bought(record, s)
     if not sensitivity:
         problems.extend(data.moved_while_owed(owed, converted, plan[-1][1], mark))
     for _, acquirer, record, source in shares_due:  # own new shares still undelivered: perhaps a later close
