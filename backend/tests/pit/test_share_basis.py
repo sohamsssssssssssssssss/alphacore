@@ -1,4 +1,5 @@
 """Amendment 9 §9: documented terms are used only if their share basis is that of the effective date."""
+from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -173,6 +174,16 @@ def test_where_an_event_can_be_to_doubt_undated_terms(day, doubted):
     m = swap(events=[Action("ACQ", Kind.BONUS, day, "c", a=1, b=1)], changed=10**6, ratio=1.0)
     record = m.cessations["AAA"][1]
     assert (simulator.Data(m, events={}).off_basis(record, "AAA") is not None) is doubted
+
+
+def test_an_undated_own_reduction_is_not_an_event_against_its_own_terms():
+    m = own(AFTER_CASH)
+    m.actions["AAA"] = []  # no share event but the record itself
+    m = replace(m, rows={**m.rows, "AAA": {d: replace(r, open=120, high=120, low=120, close=120) if d > S[X] else r
+                                           for d, r in m.rows["AAA"].items()}})
+    record = m.cessations["AAA"][1]
+    assert simulator.Data(m).off_basis(record, "AAA") is None  # as the ledger states it
+    flat_equity(run(m))                                        # and as the claim it is booked as
 
 
 # ---------- the ledger reader and phase 1 ----------
