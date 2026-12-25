@@ -167,6 +167,14 @@ def test_terms_dated_after_a_split_between_the_shares_and_the_cash_are_doubted()
     refused(own(BETWEEN, dated=BETWEEN))
 
 
+@pytest.mark.parametrize("day, doubted", [(S[X], True), (S[0], True), (date(S[0].year - 1, 1, 2), False)],
+                         ids=["on-the-effective-session", "first-day-of-the-data", "before-the-data"])
+def test_where_an_event_can_be_to_doubt_undated_terms(day, doubted):
+    m = swap(events=[Action("ACQ", Kind.BONUS, day, "c", a=1, b=1)], changed=10**6, ratio=1.0)
+    record = m.cessations["AAA"][1]
+    assert (simulator.Data(m, events={}).off_basis(record, "AAA") is not None) is doubted
+
+
 # ---------- the ledger reader and phase 1 ----------
 
 def rows(tmp_path, repo, **record):
