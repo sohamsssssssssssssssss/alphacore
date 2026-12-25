@@ -17,9 +17,10 @@ from collections import Counter
 from dataclasses import replace
 from datetime import timedelta
 
-from experiments.pit import simulator
+from experiments.pit import actions as ac
+from experiments.pit import loader, simulator
 from experiments.pit.actions import Action
-from experiments.pit.aborts import PitAbort
+from experiments.pit.aborts import PitAbort, Problem, Reason
 from experiments.pit.inputs import Cessation, Config, Market
 from experiments.pit.reader import Kind
 
@@ -197,7 +198,24 @@ def build(spec):
                 before = max(d for d in m.rows[e["n"]] if d < back[0])
                 if not 0.7 < m.rows[e["n"]][back[0]].open / m.rows[e["n"]][before].close < 1.4:
                     reviews[e["n"], back[0]] = "no_missing_action"
-    return replace(m, reviews=reviews)
+    return as_loaded(replace(m, reviews=reviews))
+
+
+def as_loaded(m):
+    """
+    The loader's routing of scheme rows (A5 §1), which these markets bypass: only a name that keeps trading has
+    `if_trading`; otherwise a record within 60 days governs and the row is not read, or the row stays a plain event.
+    """
+    actions = {}
+    for n, acts in m.actions.items():
+        actions[n] = []
+        for a in acts:
+            if a.if_trading and not ac.keeps_trading(m.rows[n], m.sessions, a.ex_date):
+                if loader._beside_consideration(m.cessations.get(n, []), a.ex_date):
+                    continue
+                a = replace(a, if_trading=False)
+            actions[n].append(a)
+    return replace(m, actions=actions)
 
 
 # ---------------------------------------------------------------- generator
@@ -208,6 +226,8 @@ def value_unsafe(spec):
     for e in evs:
         if e["k"] == "cancel":
             bad.append(e)
+        if e["k"] == "scheme" and not any(traded(spec, e["n"], j) for j in range(e["i"] + 1, e["i"] + 6)):
+            bad.append(e)  # not read as a value factor (A5 §1), so it may not move a price
         if e["k"] == "swap":
             who, i = e["acq"], e["i"]
             first = next((j for j in range(i, len(S)) if traded(spec, who, j)), LAST)
@@ -358,6 +378,11 @@ def walk(m):
         return x.problems
     scope = set(w.held) | {c.acquirer for s in w.held for c in m.cessations.get(s, []) if c.acquirer in m.rows}
     out = list(w.problems)
+    for s in sorted(scope):  # the loader's abort for a scheme row its ex-date open may not price
+        for d in m.scheme_dates.get(s, ()):
+            if (any(a.ex_date == d and a.kind is Kind.DEMERGER and not a.if_trading for a in m.actions.get(s, []))
+                    and loader._stops_after_ex_date(m.rows[s], m.sessions, d)):
+                out.append(Problem(Reason.NO_OPEN_WITHIN_5, "scheme row without a later trade or a record", s, d))
     for s in sorted(scope):
         spans = w.held.get(s, [])
         out += simulator.security_events(m, s, held=lambda day, spans=spans: any(a < day <= b for a, b in spans)).problems
