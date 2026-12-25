@@ -158,13 +158,14 @@ class Data:
     def effective_on_execution(self, s, day):
         """
         Amendment 8: the Problem if s, held into the execution at `day`, has a factor there that only later
-        trades decide, else None. A date that is not a session takes effect on the first one after it.
+        trades decide: a date on or before `day`, no trade after it yet, and its 5 sessions not all passed.
         """
         i = self.index[day]
-        if not any(bisect_left(self.m.sessions, d) == i for d in undecided(self.m, s)):
+        if not any(0 <= i - bisect_left(self.m.sessions, d) < 5 and not _keeps(self.m, s, d, day)
+                   for d in undecided(self.m, s)):
             return None
-        return Problem(Reason.EFFECTIVE_ON_EXECUTION, "held into an execution on the effective date: whether its "
-                       "factor applies is known only from later trades", s, day)
+        return Problem(Reason.EFFECTIVE_ON_EXECUTION, "held into an execution before trading decides whether a "
+                       "factor on or before it applies", s, day)
 
     def confirmed_late(self, s, previous, day):
         """
