@@ -146,7 +146,7 @@ def build(spec):
             t = i                                            # session whose share basis the document uses
             if not e["conf"]:
                 # an undated document could have been written at any time: `asof` says when this one was
-                t = later if later is not None else {"eff": i, "share": dsh, "cash": dca, "end": LAST}[e["asof"]]
+                t = later if later is not None else {"eff": i, "share": dsh, "cash": dca, "end": LAST}[e.get("asof", "share")]
             per = sc(n, i) / sc(n, t)                        # effective-basis shares per basis-t share
             kw = dict(effective=day, terms_dated=None if later is None else S[later],
                       basis_confirmed=f"conf{k}" if e["conf"] else "")
