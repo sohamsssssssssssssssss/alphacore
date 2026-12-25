@@ -2,9 +2,9 @@
 
 Written 2026-12-24 (IST). Per the owner, the raw #17 price files had already been downloaded when this was written; no price, factor, signal, return or IR had been computed from them; neither runner phase had been run on them. No result file for #17 is in the repository.
 
-**Decision.** If, in either arm, a name is held by the basket or benchmark into an execution on the effective date of a cash reduction or of a scheme row, and later trades would be needed to decide whether its factor applies, the run aborts (`EFFECTIVE_ON_EXECUTION`). Phase 1 detects and lists it. No later session is read to decide it. The same applies wherever `holder_asof()` still read past the execution date, except the terminal mark, which Amendment 6 allows.
+**Decision** (widened 2026-12-25 (IST), before the code that applies it, after a fuzz run found a case the first wording missed, in the same state of the data as above). At an execution, every factor of a held name must be decided. If, in either arm, a cash reduction or a scheme row took effect on or before the execution, the name has no valid observation after its date up to that execution, and the 5 sessions of Amendment 5 §1 have not all passed, the run aborts (`EFFECTIVE_ON_EXECUTION`). Phase 1 detects and lists it. A date that takes effect on the execution day itself is part of this. If the 5 sessions have passed without a trade, the factor is decided: it does not apply. No later session is read to decide it. The same applies wherever `holder_asof()` still read past the execution date, except the terminal mark, which Amendment 6 allows.
 
-**Reading.** "On the effective date" is the first session on or after it; "held into" includes shares delivered at that open; the name trading that day does not matter. A name bought at that execution is not held into it.
+**Reading.** A date takes effect on the first session on or after it. The 5 sessions are the 5 after that one, and they have all passed once the execution is on the fifth or later. "Held into" includes shares delivered at that open. A trade on the effective session itself decides nothing. A name bought at that execution is not held into it.
 
 ## Second decision: factors on a claim's acquirer
 
