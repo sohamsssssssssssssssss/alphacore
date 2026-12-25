@@ -167,18 +167,6 @@ class Data:
         return Problem(Reason.EFFECTIVE_ON_EXECUTION, "held into an execution before trading decides whether a "
                        "factor on or before it applies", s, day)
 
-    def confirmed_late(self, s, previous, day):
-        """
-        The holding multiplier of a scheme factor dated on or before the execution at `previous` that only a
-        trade since then confirmed. The name was dark at `previous`, so these shares have not been traded since.
-        """
-        before, now = self.holder_asof(s, previous), self.holder_asof(s, day)
-        if not any(a.if_trading and self.session(a.ex_date) < previous and _keeps(self.m, s, a.ex_date, now)  # bought on it: already ex
-                   and not _keeps(self.m, s, a.ex_date, before) for a in self.m.actions.get(s, [])):
-            return 1.0
-        return (holding_after(1.0, self.events_at(s, now), date.min, previous)
-                / holding_after(1.0, self.events_at(s, before), date.min, previous))
-
     def observed(self, s, day):
         row = self.m.rows[s].get(day)
         return bool(row) and valid_observation(row)
@@ -915,7 +903,7 @@ class _Book:
             self.executions.add(day)
         if previous is not None:
             self.holdings = {s: data.shares_after(s, q, previous, day, data.holder_asof(s, day))
-                             * data.confirmed_late(s, previous, day) for s, q in self.holdings.items()}
+                             for s, q in self.holdings.items()}
         owed = {c["record"].acquirer for c in self.claims if c["record"] is not None}
         converted = set()
         for claim in [c for c in self.claims if c["due"] <= day]:
