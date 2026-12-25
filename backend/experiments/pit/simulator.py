@@ -722,8 +722,8 @@ def walk(data, config, sensitivity=False):
                 problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "trades after its consideration took effect",
                                         s, day))
 
-    def owing():  # acquirers of others' claims whose shares are not yet delivered
-        return {acquirer for _, acquirer, _, source in shares_due if acquirer != source}
+    def owing():  # companies whose shares are due from a claim and not yet delivered, their own included
+        return {acquirer for _, acquirer, _, _ in shares_due}
 
     def on_effective_date(day):  # A8: listed, not raised
         problems.extend(p for s in sorted(held) if (p := data.effective_on_execution(s, day)))
@@ -914,8 +914,7 @@ class _Book:
         if previous is not None:
             self.holdings = {s: data.shares_after(s, q, previous, day, data.holder_asof(s, day))
                              * data.confirmed_late(s, previous, day) for s, q in self.holdings.items()}
-        owed = {c["record"].acquirer for c in self.claims
-                if c["record"] is not None and c["from"] != c["record"].acquirer}
+        owed = {c["record"].acquirer for c in self.claims if c["record"] is not None}
         converted = set()
         for claim in [c for c in self.claims if c["due"] <= day]:
             self._settle(claim, day)

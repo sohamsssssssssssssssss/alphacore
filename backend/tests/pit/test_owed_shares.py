@@ -120,3 +120,61 @@ def renamed(m, names):
         cessations={new(s): [replace(c, security=new(s), acquirer=c.acquirer and new(c.acquirer)) for c in v]
                     for s, v in m.cessations.items()},
         scheme_dates={new(s): v for s, v in m.scheme_dates.items()})
+
+
+def test_own_shares_still_due_when_a_later_record_takes_effect():
+    price = lambda i: None if E1 - 2 <= i < E1 + 4 or i >= E2 - 3 else 100
+    own = replace(cash_reduction(), effective=S[E1 - 3], share_date=S[E2 + 5], cash_date=S[E2 + 5])
+    cancel = Cessation("AAA", "cancelled", "order", effective=S[E2 - 3])
+    refused(build(price, cessations=[note(E1 - 3), own, cancel]), HELD, "AAA")
+
+
+def test_a_claim_booked_in_an_earlier_interval_is_still_due():
+    m = chain("N01", "N00", E1 - 8, E2 + 5, E2 - 3, E2 + 1, "cash")
+    m.members.update({r: v - {"N00"} for r, v in m.members.items()})
+    refused(m, HELD, "N00")
+
+
+def into_a_company_with_a_record(x, share, effective, dark, record_of_old=None):
+    """N01 swaps into N00, which is not otherwise held and has a cash record dated `effective`."""
+    m = chain("N01", "N00", x, share, effective, effective + 1, "cash")
+    m.members.update({r: v - {"N00"} for r, v in m.members.items()})
+    old = chain("N01", "N00", x, share, effective, effective + 1, "cash")
+    m.rows["N00"] = {d: r for d, r in old.rows["CCC"].items() if d < S[dark]}
+    m.rows["N00"] = {d: replace(r, symbol="N00", isin="ISIN-N00") for d, r in m.rows["N00"].items()}
+    return m
+
+
+@pytest.mark.parametrize("x, share, effective, dark", [
+    (E1 - 8, E1 - 5, E0 - 3, E1 - 4),   # converted at an execution, the record long in effect
+    (T - 8, T - 5, E2 - 3, T - 4),      # converted at the mark, the record long in effect
+    (T - 8, T - 5, T + 3, T - 4)],      # applied by the terminal valuation, effective after the mark
+    ids=["execution", "mark", "after-the-mark"])
+def test_a_company_converted_while_owed_whatever_the_record_date(x, share, effective, dark):
+    refused(into_a_company_with_a_record(x, share, effective, dark), HELD, "N00")
+
+
+def test_a_swap_applied_by_the_terminal_valuation_owes_its_acquirer():
+    m = chain("N01", "N00", T + 3, T + 6, T - 6, T - 5, "cash")
+    m.members.update({r: v - {"N00"} for r, v in m.members.items()})
+    m.rows["N01"] = {d: r for d, r in m.rows["CCC"].items() if d < S[T - 4]}
+    m.rows["N01"] = {d: replace(r, symbol="N01", isin="ISIN-N01") for d, r in m.rows["N01"].items()}
+    m.rows["N00"] = {d: replace(r, symbol="N00", isin="ISIN-N00") for d, r in m.rows["CCC"].items()}
+    refused(m, HELD, "N00")
+
+
+def test_the_interval_is_open_at_its_start_and_closed_at_its_end():
+    d = simulator.Data(chain("N01", "N00", E1 - 8, E1 - 5, E1 - 3, E1 + 1, "cash"))
+    moved = lambda after, day, converted=(): [p.symbol for p in d.moved_while_owed({"N00"}, set(converted), after, day)]
+    assert moved(S[E1 - 3], S[E1]) == []                 # effective at the start: the interval before
+    assert moved(S[E1 - 6], S[E1 - 3]) == ["N00"]        # effective at the end: this one
+    assert moved(S[E1], S[E2], converted={"N00"}) == ["N00"]  # converted now, whatever the record's date
+    d.m.cessations["N00"] = [Cessation("N00", "reduction", "order", effective=S[E1 - 3])]  # no consideration
+    assert moved(S[E1 - 6], S[E1]) == ["N00"]
+
+
+@pytest.mark.parametrize("event, listed", [(E1 - 2, True), (E1 - 1, False)], ids=["on-the-cash-date", "after-it"])
+def test_undated_cash_terms_look_through_the_cash_date(event, listed):
+    record = Cessation("AAA", "cash", "order", effective=S[E1 - 6], cash_per_share=100.0, cash_date=S[E1 - 2])
+    d = simulator.Data(build(absent(E1 - 6), [Action("AAA", Kind.BONUS, S[event], "c", a=1, b=1)], [record]))
+    assert (d.off_basis(record, "AAA") is not None) is listed
