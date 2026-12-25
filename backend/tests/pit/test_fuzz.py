@@ -33,9 +33,6 @@ E1, E2, E3 = (S.index(ENDS[i]) + 1 for i in RANKS)
 MARK = S.index(ENDS[16]) + 1
 ENDS_15 = S.index(ENDS[15])
 LAST = len(S) - 1
-# An undated, unconfirmed document states its terms on the effective-date basis. True would let it
-# state the share-date basis instead (the shape the protocol cannot tell apart).
-UNDATED_MAY_BE_LATER = True
 
 RECORDS = ("swap", "cash", "ownred", "cancel")          # ledger records; at most one per name
 SHARE = ("split", "bonus", "red", "ownred")             # change a share count
@@ -148,10 +145,8 @@ def build(spec):
             later = None if e["terms"] is None else max(0, min(i + e["terms"], LAST))
             t = i                                            # session whose share basis the document uses
             if not e["conf"]:
-                if later is not None:
-                    t = later
-                elif UNDATED_MAY_BE_LATER:
-                    t = dsh
+                # an undated document could have been written at any time: `asof` says when this one was
+                t = later if later is not None else {"eff": i, "share": dsh, "cash": dca, "end": LAST}[e["asof"]]
             per = sc(n, i) / sc(n, t)                        # effective-basis shares per basis-t share
             kw = dict(effective=day, terms_dated=None if later is None else S[later],
                       basis_confirmed=f"conf{k}" if e["conf"] else "")
@@ -167,7 +162,8 @@ def build(spec):
                                 cash_date=_date(dca, e["wkc"]) if cash else None, **kw)
             else:                                            # own capital reduction
                 cash = e["cf"] * theo[n][i - 1]              # per share before the reduction
-                per = sc(n, i - 1) / sc(n, min(t, i - 1))
+                then = sc(n, t) / _count(e) if t >= i else sc(n, t)  # old shares, so without the reduction itself
+                per = sc(n, i - 1) / then
                 rec = Cessation(n, "reduction", src, ratio=e["r"] * e["mult"], cash_per_share=cash * per,
                                 cash_date=_date(dca, e["wkc"]) if cash else None,
                                 share_date=_date(dsh, e["wkc"]), **kw)
@@ -283,8 +279,15 @@ def generate(seed):
         involved = [e.get("acq", e["n"]) for e in spec["events"]]
         if involved and rng.random() < 0.55:
             n = rng.choice(involved)
-        if follow and rng.random() < 0.6:                   # next event hits the acquirer around delivery
-            n, i, wk = follow[0], follow[1] + rng.choice((-2, -1, 0, 0, 1, 2, 4, 7)), 0
+        aimed = bool(follow) and rng.random() < 0.6         # next event: between, at and after share and cash dates
+        if aimed:
+            who, at, dsh, dca = follow
+            n, wk = rng.choice(who), 0
+            i = at + rng.choice((dsh, dca, (dsh + dca) // 2, max(dsh, dca))) + rng.choice((-2, -1, 0, 0, 1, 2, 4, 7))
+            if rng.random() < 0.12:
+                i = rng.randrange(MARK, LAST + 1)           # long after
+            if rng.random() < 0.6:
+                kind = rng.choice(("split", "bonus"))
         follow = None
         e = {"k": kind, "n": n, "i": i, "wk": wk}
         if kind == "split":
@@ -304,7 +307,8 @@ def generate(seed):
                      terms=None if rng.random() < 0.6 else rng.choice((-25, -10, -3, -1, 0, 2, 8, 20)),
                      conf=rng.random() < 0.3, dup=rng.choice((0,) * 9 + (-3, -20)),
                      doc=not defect(0.03), lag=rng.choice((0, 0, 1, 1, 2, 4, 12)),
-                     dsh=rng.choice((0, 1, 2, 3, 6, 15, 30)), dca=rng.choice((0, 1, 5, 20, 40)))
+                     dsh=rng.choice((0, 1, 2, 3, 6, 15, 30)), dca=rng.choice((0, 1, 5, 20, 40)),
+                     asof=rng.choice(("eff", "share", "cash", "end")))
             if kind == "swap":
                 others = [x for x in names if x != n]
                 pool = [x for x in others if x not in records] or others
@@ -317,10 +321,11 @@ def generate(seed):
                          gap=rng.choice((5, 6, 8, 12, 25)))
                 e["dsh"] = min(e["dsh"], e["gap"])
         # keep the market mostly free of self-contradiction
-        if not E1 - 10 <= i <= MARK + 12:
+        if not E1 - 10 <= i <= (LAST if aimed else MARK + 12):
             continue
         rec = records.get(n)
-        if rec and rec["k"] in ("swap", "cash", "cancel") and i >= rec["i"] and not defect(0.03):
+        gone_split = aimed and kind in ("split", "bonus")    # a replaced company can still have a later split
+        if rec and rec["k"] in ("swap", "cash", "cancel") and i >= rec["i"] and not gone_split and not defect(0.03):
             continue
         if kind in ("swap", "cash", "cancel") and any(x["n"] == n and x["i"] >= i for x in spec["events"]) and not defect(0.03):
             continue
@@ -335,11 +340,12 @@ def generate(seed):
         if ends_early and len(stopped | {n}) > 3 and not defect(0.02):
             continue
         spec["events"].append(e)
-        days.append(i)
+        if i <= MARK + 12:
+            days.append(i)
         if kind in RECORDS:
             records[n] = e
-        if kind == "swap":
-            follow = e["acq"], i + e["dsh"]
+        if kind in ("swap", "cash", "ownred"):
+            follow = ((e["acq"], e["acq"], n) if kind == "swap" else (n,)), i, e["dsh"], e["dca"]
         if ends_early:
             stopped.add(n)
     for _ in range(rng.choice((0, 0, 0, 1, 1, 2))):
@@ -556,7 +562,7 @@ def _smaller(spec):
     for n in spec["names"]:
         if spec["base"][n] != 100.0:
             yield with_(base={**spec["base"], n: 100.0})
-    simple = dict(wk=0, wkc=0, dup=0, mult=1.0, lag=0, dca=0, dsh=0, cf=0.0, terms=None, conf=False, doc=True, docd=False)
+    simple = dict(wk=0, wkc=0, dup=0, mult=1.0, asof="eff", lag=0, dca=0, dsh=0, cf=0.0, terms=None, conf=False, doc=True, docd=False)
     for j, e in enumerate(evs):
         for key, value in simple.items():
             if key in e and e[key] != value:
