@@ -700,7 +700,7 @@ class Data:
                 for d in sorted(self.m.part_events.get((part.isin, part.series), ())):  # A11, 15
                     on = self.session(d)
                     if record.basis_confirmed.strip():  # for the date the record takes effect, not for later events
-                        doubt = start < on <= settled
+                        doubt = start <= on <= settled
                     else:
                         doubt = any(d >= self.m.sessions[0] if x is None else min(x, start) <= on <= max(x, settled)
                                     for x in since)

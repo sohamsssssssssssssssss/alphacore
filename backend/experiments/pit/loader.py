@@ -587,7 +587,12 @@ def _load(root, universe_path, window):
                                             [name for d, name in symbols[security].items() if d <= c.effective][-1],
                                             c.effective))
             else:
-                acquirer = resolve(c.acquirer, on, "acquirer")
+                # the symbol of a swap that moved may have changed hands since the legal date: no rule says which counts
+                named = {lookup(c.acquirer, day) for day in (c.legal, on) if day} - {None}
+                if len(named) > 1:
+                    problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "the acquirer's symbol names another company on "
+                                            "the swap session than on the legal date", [*symbols[security].values()][-1], on))
+                acquirer = min(named) if named else resolve(c.acquirer, on, "acquirer")
             cessations[security][i] = replace(cessations[security][i], acquirer=acquirer)
     cessations = placed()  # an unlisted acquirer's first close is known only now
 

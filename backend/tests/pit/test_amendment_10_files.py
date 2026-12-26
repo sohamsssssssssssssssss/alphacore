@@ -501,13 +501,14 @@ def test_the_acquirer_is_renamed_before_a_moved_swap_session(tmp_path):
     data = {**closes(), "ACQN": {d: 50.0 for d in DAYS}}
     data["N05"] = {d: v for d, v in data["N05"].items() if d < STOP}
     record = {k: v for k, v in swap(acquirer="ACQ").items() if not k.startswith("listing")}
-    root = write_archive(tmp_path / "a", data, changes=f"x,ACQ,ACQN,{renamed:%d-%b-%Y}\n", terms={"cessations": [
+    root = write_archive(tmp_path / "a", data, isins={"ACQN": "INEQ1"},
+                         changes=f"x,ACQ,ACQN,{renamed:%d-%b-%Y}\n", terms={"cessations": [
         record, {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}]})
     for day in (d for d in DAYS if d < renamed):
         rewrite(root / "bhavcopy" / name(day), day, "ACQN,", "ACQ,")
     rehash(root)
     got = loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)
-    assert next(c for c in got.cessations["INEN05"] if c.kind == "swap").acquirer == "INEACQN" and gate(got) == set()
+    assert next(c for c in got.cessations["INEN05"] if c.kind == "swap").acquirer == "INEQ1" and gate(got) == set()
 
 
 def test_an_acquirer_whose_first_close_comes_a_few_sessions_after_it_lists(tmp_path):
