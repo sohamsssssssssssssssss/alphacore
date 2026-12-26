@@ -657,7 +657,9 @@ class Data:
         (A10 §4, A11 12-15). Each aborts unless all of it is counted before the terminal mark.
         """
         start = self.session(record.effective)
-        since, out = record.terms_dated, []
+        out = []
+        # documents of the same terms are judged together, whatever their order (A9 §10)
+        since = {c.terms_dated for c in self.m.cessations.get(s, []) if c.kind == record.kind}
 
         def fail(reason, detail, on=None):
             raise stop(reason, f"{name}: {detail}", s, on or record.effective)
@@ -689,13 +691,16 @@ class Data:
                     on = self.session(d)
                     if record.basis_confirmed.strip():  # for the date the record takes effect, not for later events
                         doubt = start < on <= settled
-                    elif since is None:
-                        doubt = d >= self.m.sessions[0]
                     else:
-                        doubt = min(since, start) <= on <= max(since, settled)
+                        doubt = any(d >= self.m.sessions[0] if x is None else min(x, start) <= on <= max(x, settled)
+                                    for x in since)
                     if doubt:
                         fail(Reason.MISSING_TERMS, f"its share count may change on {d} and no source confirms the "
                              "basis of the units")
+                known = {p.ex_date for p in part.payments}
+                if any(start <= self.session(d) <= settled and d not in known
+                       for d in self.m.part_dividends.get((part.isin, part.series), ())):  # A11, 13: every one counts
+                    fail(Reason.MISSING_TERMS, "the official file has a dividend whose payment is not recorded")
             if counted[0][0] < start:
                 fail(Reason.CONFLICTING_EVIDENCE, "paid before the record takes effect")
             if counted[-1][0] >= self.m.terminal:
@@ -1011,7 +1016,12 @@ def walk(data, config, sensitivity=False):
             booked = attempt(data.consideration, s, mark, spent, bool(resumed))
         if booked is not None:
             converted.add(s)
-            kept[s] = mark
+            try:
+                valued = data.acquirer_close(booked, s)[0] if booked.kind == "swap" else booked.effective
+            except PitAbort:  # raised below, if the rules need the close
+                valued = date.max
+            if max(valued, booked.effective) <= mark:  # else it is still frozen there (A11, 17)
+                kept[s] = mark
             if booked.kind == "swap" and booked.acquirer != s:
                 owed.add(booked.acquirer)
             if problem := data.unordered(booked, s) or data.after_record(booked, s, mark):
@@ -1088,7 +1098,10 @@ class _Book:
 
     def _add_parts(self, record, s, shares, day):
         settled = self.data.settle(record, s)
-        self.parts += [{"security": s, "part": name, "counted": counted} for name, counted in settled]
+        first = self.data.acquirer_close(record, s)[0] if waits(self.data.m, record) else date.min
+        first = first if first <= self.data.m.sessions[-1] else date.min  # it never lists: only the dates of the parts
+        self.parts += [{"security": s, "part": name, "counted": [(max(on, first), *x) for on, *x in counted]}
+                       for name, counted in settled]  # nothing counts before F (A11, 8)
         self.due += [(on, shares * amount) for _, counted in settled for on, _, amount in counted]
         self._count_parts(day)
 

@@ -739,7 +739,7 @@ def check(spec, stats=None):
             for e in spec["events"]:
                 if e.get("parts") and e["n"] in {x["security"] for x in result.parts}:
                     # nothing counts before the first close of an acquirer that lists later (A11, 8)
-                    f = spec["late"][e["acq"]] if "listing" in e else 0
+                    f = spec["late"][e["acq"]] if e.get("listing", 0) > e["i"] else 0
                     want[e["n"]] = [by_day((S[max(e["i"] + d, f if f <= LAST else 0)], g) for d, g in settled(p).items())
                                     for p in e["parts"]]
             got = {}
