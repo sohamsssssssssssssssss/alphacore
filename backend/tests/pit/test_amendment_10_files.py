@@ -10,7 +10,7 @@ from experiments.pit import loader, report, runner
 from experiments.pit.aborts import PitAbort, Reason
 from experiments.pit.inputs import Config, OpenCase
 
-from .archive_helpers import DAYS, NAMES, WINDOW, bhavcopy, closes, universe_file, write_archive
+from .archive_helpers import DAYS, FILLER, MONTHS, NAMES, WINDOW, bhavcopy, closes, universe_file, write_archive
 from .test_runner import checked, declare, repo, run, yahoo  # noqa: F401 (fixtures)
 
 I = {d: i for i, d in enumerate(DAYS)}
@@ -316,25 +316,146 @@ def test_a_confirmed_typed_split_between_listing_and_first_close(tmp_path):
     assert gate(load(tmp_path / "b", [swap()], first, actions=[split])) == {Reason.MISSING_TERMS}
 
 
-def test_an_acquirer_that_takes_the_old_symbol(tmp_path):
-    """N05 the new company lists as N05. An action before the old one stopped is the old company's."""
+def same_symbol(tmp_path, rows=(), record=None, **terms):
+    """The new company lists as N05 too, under another ISIN, and a sourced link says the ISIN does not continue."""
     data = {**closes()}
     data["N05"] = {d: (v if d < STOP else 120.0) for d, v in data["N05"].items() if d < STOP or d >= LISTED}
-    pay = {"symbol": "N05", "kind": "dividend", "ex_date": iso(DAYS[I[STOP] - 9]), "source": "x", "amount": 1.0}
-    gap = {**pay, "ex_date": iso(DAYS[I[LISTED] - 4])}
-    root = write_archive(tmp_path / "a", data, terms={"actions": [pay, gap], "cessations": [
-        swap(acquirer="N05"), {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}]})
+    root = write_archive(tmp_path / "a", data, export_rows=rows, terms={
+        "isin_links": [{"old": "INEN05", "new": "INENEW", "kind": "scheme", "continuing": False, "source": "x"}],
+        "cessations": [record or swap(acquirer="N05"),
+                       {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}], **terms})
     for day in (d for d in DAYS if d >= LISTED):
         rewrite(root / "bhavcopy" / name(day), day, "INEN05,", "INENEW,")
     rehash(root)
+    return loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)
+
+
+def pay(day):
+    return {"symbol": "N05", "kind": "dividend", "ex_date": iso(day), "source": "x", "amount": 1.0}
+
+
+def test_an_acquirer_that_takes_the_old_symbol(tmp_path):
+    """An action up to the swap session is the old company's; between it and the listing nobody can say."""
+    got = same_symbol(tmp_path, actions=[pay(DAYS[I[STOP] - 9])])
+    assert next(c for c in got.cessations["INEN05"] if c.kind == "swap").acquirer == "INENEW"
+    assert [a.ex_date for a in got.actions["INEN05"]] == [DAYS[I[STOP] - 9]] and "INENEW" not in got.actions
+    assert Reason.UNMATCHED_ACTION_ROW not in {p.reason for p in got.problems}
+
+
+def test_rows_of_the_old_company_after_its_last_trade(tmp_path):
+    # legal date and swap session coincide here: last trade the session before STOP, swap five sessions later
+    late = swap(acquirer="N05", effective=iso(DAYS[I[STOP] + 5]), share_date=iso(DAYS[I[STOP] + 5]))
+    row = lambda day: [("N05", "Dividend - Rs 20 Per Share", day)]
+    got = same_symbol(tmp_path, row(DAYS[I[STOP] + 2]), late)
+    assert [a.amount for a in got.actions["INEN05"]] == [20.0] and not got.actions.get("INENEW")
+    (tmp_path / "b").mkdir()
+    got = same_symbol(tmp_path / "b", row(DAYS[I[STOP] + 7]), late)
+    assert Reason.UNMATCHED_ACTION_ROW in gate(got)
+
+
+def test_an_open_case_on_the_old_company_after_the_new_one_took_its_symbol(tmp_path):
+    got = same_symbol(tmp_path, open_cases=[{**CASE, "security": "N05", "from": iso(DAYS[I[LISTED] + 20])}])
+    assert set(got.open_cases) == {"INEN05", "INENEW"} and Reason.OPEN_CASE in gate(got)
+
+
+def test_the_symbol_conflict_is_found_for_a_renamed_company(tmp_path):
+    data = {**closes(), "NEWCO": {d: 50.0 for d in DAYS}}
+    old = {d: v for d, v in data.pop("N05").items() if d < STOP}
+    change = DAYS[I[RANK[0]] - 9]
+    data["AOLD"], data["N05"] = ({d: v for d, v in old.items() if (d < change) is early} for early in (True, False))
+    root = write_archive(tmp_path / "a", data, isins={"AOLD": "INEN05"}, changes=f"x,AOLD,N05,{change:%d-%b-%Y}\n",
+                         lists={m: [n if n != "N05" or m > (2013, 3) else "AOLD" for n in NAMES] + FILLER for m in MONTHS},
+                         terms={"cessations": [swap()]})
     got = loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)
-    record = next(c for c in got.cessations["INEN05"] if c.kind == "swap")
-    if "INENEW" in got.rows:  # two companies, not one with a new ISIN
-        assert record.acquirer == "INENEW"
-        assert [a.ex_date for a in got.actions["INEN05"]] == [DAYS[I[STOP] - 9]]
-        assert [a.ex_date for a in got.actions["INENEW"]] == [DAYS[I[LISTED] - 4]]
-    else:
-        assert record.acquirer != "INEN05"
+    assert Reason.CONFLICTING_EVIDENCE in gate(got)
+
+
+@pytest.mark.parametrize("record, row", [("NEWCO", "NEWER"), ("NEWER", "NEWCO"), ("NEWCO", "NEWCO")])
+def test_an_acquirer_renamed_after_it_listed(tmp_path, record, row):
+    moved = DAYS[I[LISTED] + 8]
+    series = {"NEWCO": {d: 120.0 for d in DAYS if LISTED <= d < moved}, "NEWER": {d: 120.0 for d in DAYS if d >= moved}}
+    base = {**closes(), **series}
+    base["N05"] = {d: v for d, v in base["N05"].items() if d < STOP}
+    root = write_archive(tmp_path / "a", base, isins={"NEWER": "INENEWCO"}, changes=f"x,NEWCO,NEWER,{moved:%d-%b-%Y}\n",
+                         export_rows=[(row, SPLIT_ROW, DAYS[I[LISTED] - 4])], terms={"cessations": [swap(acquirer=record)]})
+    assert gate(loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)) == {Reason.MISSING_TERMS}
+
+
+def test_a_no_effect_record_names_its_source(tmp_path):
+    rows = [("N07", "Dividend - Rs 5 Per Share", STOP), ("N07", "Interim Dividend - Rs 1 Per Share", STOP)]
+    idle = {"symbol": "N07", "kind": "no_effect", "ex_date": iso(STOP), "row": rows[0][1], "source": " "}
+    assert Reason.UNDOCUMENTED_EVENT in gate(load(tmp_path, rows=rows, actions=[idle]))
+
+
+def test_a_listing_date_before_the_swap_session_is_only_information(tmp_path):
+    day = DAYS[I[LEGAL] + 5]
+    got = load(tmp_path, [swap(listing_date=iso(day), suspended=iso(LEGAL))],
+               {"NEWCO": {d: 120.0 for d in DAYS if d >= day}, "N05": {d: v for d, v in closes()["N05"].items() if d < STOP}})
+    assert next(c for c in got.cessations["INEN05"] if c.kind == "swap").share_date == STOP
+    assert Reason.CONFLICTING_EVIDENCE not in {p.reason for p in got.problems}
+
+
+def test_an_acquirer_that_lists_while_the_old_shares_are_suspended(tmp_path):
+    stop = DAYS[I[STOP] + 9]  # suspended on STOP, the swap takes effect later, the acquirer lists in between
+    day = DAYS[I[STOP] + 4]
+    record = swap(effective=iso(stop), suspended=iso(STOP), share_date=iso(stop), listing_date=iso(day))
+    got = load(tmp_path, [record], {"NEWCO": {d: 120.0 for d in DAYS if d >= day}})
+    assert not {p.reason for p in got.problems} & {Reason.CONFLICTING_EVIDENCE, Reason.UNMATCHED_ACTION_ROW}
+
+
+def test_an_acquirer_that_was_to_take_the_old_symbol_but_never_trades(tmp_path):
+    record = swap(acquirer="N05")
+    got = load(tmp_path, [record], {"NEWCO": {}})
+    assert next(c for c in got.cessations["INEN05"] if c.kind == "swap").acquirer != "INEN05"
+    assert Reason.NO_ACQUIRER_CLOSE in gate(got)
+
+
+def test_parts_belong_to_a_swap_or_cash_record(tmp_path):
+    record = {"security": "N05", "kind": "reduction", "source": "s", "effective": iso(LEGAL), "ratio": 0.5, "parts": PARTS[:1]}
+    with pytest.raises(PitAbort) as exc:
+        load(tmp_path, [record])
+    assert exc.value.problems[0].reason is Reason.SCHEMA
+
+
+def second_rows(tmp_path, *rows, series=None, records=None, symbol="PREFCO", **terms):
+    root, universe = archive(tmp_path, records, series=series or {"PREFCO": {d: 9.0 for d in DAYS if d >= PREF}}, **terms)
+    path = root / "actions" / "nse.csv"
+    path.write_text(path.read_text() + "".join(
+        f'"{symbol}","P Ltd.","{s}","{p}","10","{d:%d-%b-%Y}","-","-","-"\n' for s, p, d in rows))
+    rehash(root)
+    return loader.load(root, universe, WINDOW)
+
+
+def test_dividends_of_the_second_security_in_the_official_file(tmp_path):
+    unpaid = DAYS[I[PREF] - 1]
+    got = second_rows(tmp_path, ("P1", "Dividend - Rs 2 Per Share", unpaid))
+    assert got.part_dividends == {("INEPREF", "P1"): {unpaid}} and Reason.MISSING_TERMS in gate(got)
+    known = second_rows(tmp_path / "b", ("P1", "Dividend - Rs 0.5 Per Share", PAID))  # PARTS has its payment
+    assert gate(known) == set()
+    # typed for the second security: a dividend is no share event, and a no-effect record takes the row away
+    typed = {"symbol": "PREFCO", "kind": "dividend", "ex_date": iso(unpaid), "source": "x", "amount": 2.0}
+    got = second_rows(tmp_path / "c", actions=[typed])
+    assert got.part_events == {("INEPREF", "P1"): set()} and got.part_dividends == {("INEPREF", "P1"): {unpaid}}
+    idle = {"symbol": "PREFCO", "kind": "no_effect", "ex_date": iso(unpaid), "source": "x", "row": "Dividend - Rs 2 Per Share"}
+    got = second_rows(tmp_path / "d", ("P1", "Dividend - Rs 2 Per Share", unpaid), actions=[idle])
+    assert got.part_dividends == {("INEPREF", "P1"): set()} and gate(got) == set()
+
+
+def test_rows_of_a_second_security_that_never_trades(tmp_path):
+    """Nothing links its ISIN to a symbol; NSE lists such a series under a symbol of the companies in the record."""
+    redeemed = {**PARTS[1], "payments": [{"type": "redemption", "amount": 9.0, "paid": iso(PAID), "source": "s"}]}
+    for k, symbol in enumerate(("N05", "NEWCO")):
+        got = second_rows(tmp_path / str(k), ("P1", SPLIT_ROW, DAYS[I[PAID] - 5]), series={"PREFCO": {}}, symbol=symbol,
+                          records=[swap(parts=[redeemed])])
+        assert got.part_events == {("INEPREF", "P1"): {DAYS[I[PAID] - 5]}} and gate(got) == {Reason.MISSING_TERMS}
+
+
+def test_a_capital_reduction_record_of_the_second_security(tmp_path):
+    part = {**PARTS[1], "isin": "INEN10", "series": "EQ", "payments": []}
+    day = DAYS[I[LEGAL] - 9]
+    got = load(tmp_path, [swap(parts=[part]), {"security": "N10", "kind": "reduction", "source": "s", "ratio": 0.5,
+                                               "effective": iso(day)}])
+    assert got.part_events == {("INEN10", "EQ"): {day}}
 
 
 def test_an_export_row_under_a_reused_symbol_is_not_guessed(tmp_path):
@@ -348,7 +469,7 @@ def test_open_cases_under_a_reused_symbol(tmp_path):
     assert set(early.open_cases) == {"INEOLD", "INENEWCO"}  # either may be meant
     (tmp_path / "b").mkdir()
     late = reused(tmp_path / "b", open_cases=[{**case, "from": iso(DAYS[I[LISTED] + 9])}])
-    assert set(late.open_cases) == {"INENEWCO"}
+    assert set(late.open_cases) == {"INEOLD", "INENEWCO"}  # its author may have looked the symbol up today
     (tmp_path / "c").mkdir()
     assert set(reused(tmp_path / "c", open_cases=[{**case, "from": None}]).open_cases) == {"INEOLD", "INENEWCO"}
 
@@ -404,6 +525,8 @@ def test_a_second_security_under_the_symbol_of_a_loaded_company(tmp_path):
     got = loader.load(root, universe, WINDOW)
     assert got.rows["INENEWCO"][PREF].close == 120.0 and got.part_closes["INEPREF", "P1"][PREF] == 9.0
     assert gate(got) == set()
+    got = second_rows(tmp_path / "b", ("EQ", SPLIT_ROW, DAYS[I[PREF] + 3]), symbol="N05")
+    assert got.part_events == {("INEPREF", "P1"): set()}  # a row of the company's ordinary shares, not of this one
 
 
 def test_weekend_and_empty_closes_of_a_second_security_do_not_count(tmp_path):

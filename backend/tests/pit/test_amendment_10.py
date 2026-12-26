@@ -781,3 +781,63 @@ def test_an_unlisted_acquirer_is_in_scope_from_the_terms_to_its_first_close():
     assert {(a, b) for _, a, b in claims} == {(DOC, S[E3 + 6])}
     never = waiting(E3 + 3, first=E3 + 5, share=S[STOP], terms_dated=None)
     assert {a for _, a, _ in simulator.walk(simulator.Data(never), SIDES["benchmark"][0]).claims} == {S[0]}
+
+
+# ---------------------------------------------------------------- found by the second review and the mutants
+
+def test_a_dividend_of_the_second_security_in_the_official_file_needs_its_payment(side):
+    def of(day, *payments):
+        m = with_parts(security(0.5, payments), closes=[(E2 + 3, 40.0)])
+        return replace(m, part_dividends={("INEPREF", "P1"): {S[day]}})
+
+    for day in (STOP, E2 + 1, E2 + 3):
+        assert reasons(of(day)) == {Reason.MISSING_TERMS}
+    for day in (STOP - 1, E2 + 4):   # before the swap session, and after the first close, it is not ours
+        assert returns(of(day), side) == near(0, 0.2 * side[1], 0)
+    paid = of(E2 + 1, dividend(5.0, E2 + 1, E2 + 2))
+    assert returns(paid, side) == near(0, 0.225 * side[1], 0)
+
+
+def test_the_edges_of_the_doubt_about_a_second_security(side):
+    def of(day, closes, payments=(), **kw):
+        m = with_parts(security(0.5, payments), closes=closes)
+        m = replace(m, cessations={"A": [replace(c, **kw) for c in m.cessations["A"]]})
+        return replace(m, part_events={("INEPREF", "P1"): {S[day]}})
+
+    sure, close = dict(basis_confirmed="c"), [(E2 + 3, 40.0)]
+    assert returns(of(STOP, close, **sure), side) == near(0, 0.2 * side[1], 0)   # confirmed for this very session
+    assert reasons(of(E2 + 3, close, **sure)) == {Reason.MISSING_TERMS}
+    # redeemed first: what happens before a later first close is not ours
+    assert returns(of(E3, [(E3 + 2, 40.0)], [redeemed(40.0, E2 + 3)]), side) == near(0, 0.2 * side[1], 0)
+
+
+def test_two_listing_dates_disagree():
+    m = waiting(E3)
+    a = m.cessations["A"][0]
+    assert Reason.CONFLICTING_EVIDENCE in reasons(replace(m, cessations={"A": [a, replace(a, listing_date=S[E3 - 1])]}))
+
+
+def test_the_short_window_ends_on_the_63rd_session():
+    for first, ok in ((302 - 61, True), (302 - 62, False)):   # 62 and 63 sessions by the rank date, three without a trade
+        new = lambda i: 130.0 if i >= first and not first + 5 <= i < first + 8 else None
+        m = world(flat(until=first - 4), {"NEW": new}, [swap(S[first - 4], 1.0, S[first + 2], "NEW",
+                                                             listing_date=S[first], listing_source="l")])
+        if ok:
+            assert simulator.Data(m).adv("NEW", S[302], S[303], True)
+        else:
+            with pytest.raises(PitAbort):
+                simulator.Data(m).adv("NEW", S[302], S[303], True)
+
+
+def test_the_scope_of_an_acquirer():
+    claims = lambda m: [(a, b) for _, a, b in simulator.walk(simulator.Data(m), SIDES["benchmark"][0]).claims]
+    assert {a for a, _ in claims(past(E1 + 4))} == {DOC}
+    # first close after the mark, never delivered: to the close after that one, which may value the shares
+    assert claims(waiting(MARK + 3, share=S[MARK + 9]))[-1][1] == S[MARK + 4]
+
+
+def test_a_demerger_of_the_acquirer_priced_after_the_first_close():
+    # NEW first closes on E3+3 without an open; a demerger of that day is priced at the next open
+    m = waiting(E3 + 3, actions={"NEW": [Action("NEW", Kind.DEMERGER, S[E3 + 3], "x")]}, basis_confirmed="c")
+    m.rows["NEW"][S[E3 + 3]] = replace(m.rows["NEW"][S[E3 + 3]], open=0.0)
+    assert Reason.SAME_DAY_ORDER in reasons(m) or Reason.NO_VALID_OPEN in reasons(m)
