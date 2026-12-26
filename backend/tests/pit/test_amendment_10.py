@@ -904,3 +904,46 @@ def test_a_notice_on_a_closed_day_and_an_acquirer_event_on_its_session():
         return world(flat(until=monday), {"ACQ": flat(50.0)}, [swap(S[E1 + 4], 2.0), *map(suspended, notices)], actions=pays)
     assert reasons(of(sunday)) == {Reason.SAME_DAY_ORDER}
     assert not reasons(of(S[monday])) and not reasons(of(sunday, S[monday]))
+
+
+# ---------------------------------------------------------------- found by the fourth review
+
+def test_a_part_of_a_swap_into_the_company_s_own_shares_at_the_mark(side):
+    # nothing closes from the effective date on: the new shares are worth 0 and the paid 30 counts (A11 8, 14)
+    at = E3 + 5
+    own = swap(S[at], 1.0, S[at], "A", parts=(cash_part(30.0, S[at + 3]),))
+    m = world(flat(until=at), {}, [own])
+    assert returns(m, side) == near(0, 0, -0.7 * side[1])
+    assert simulator.simulate(m, side[0]).parts == [{"security": "A", "part": "cash", "counted": [(S[at + 3], "cash", 30.0)]}]
+
+
+@pytest.mark.parametrize("first", [MARK, MARK + 3])
+def test_a_part_paid_before_the_mark_beside_a_first_close_that_is_not(first):
+    # not counted before the close of F (A11 8), and so not settled by the mark (A10 4)
+    m = waiting(first, parts=(cash_part(30.0, S[E2 + 1]),))
+    assert reasons(m) == {Reason.MISSING_TERMS}
+
+
+def test_an_open_case_on_the_company_whose_shares_are_a_part():
+    m = with_parts(security(0.5), closes=[(E2 + 3, 40.0)])
+    m = replace(m, part_company={("INEPREF", "P1"): "PREF"}, rows={**m.rows, "PREF": {}})
+    assert opened(with_case(S[E2 + 3], m, "PREF")) and not opened(with_case(S[E2 + 4], m, "PREF"))
+
+
+def test_a_record_that_takes_effect_on_the_mark_is_converted_there():
+    m = world(flat(until=MARK), {}, [Cessation("A", "cash", "offer", effective=S[MARK], cash_per_share=100.0,
+                                               cash_date=S[MARK], terms_dated=DOC)])
+    assert opened(with_case(S[MARK], m)) and not opened(with_case(S[MARK + 1], m))
+
+
+def test_two_listing_dates_for_an_acquirer_that_had_traded():
+    a = swap(S[STOP], 1.0, listing_date=S[E3], listing_source="l")
+    m = world(flat(until=STOP), {"ACQ": flat(100.0)}, [a, replace(a, source="o", listing_date=S[E3 + 1])])
+    assert reasons(m) == {Reason.CONFLICTING_EVIDENCE}
+
+
+def test_an_acquirer_event_on_the_share_date_after_a_notice_on_a_closed_day():
+    monday, sunday = sunday_before(W)
+    pays = {"ACQ": [Action("ACQ", Kind.DIVIDEND, S[monday + 3], "x", amount=1.0)]}
+    m = world(flat(until=monday), {"ACQ": flat(50.0)}, [swap(S[E1 + 4], 2.0, S[monday + 3]), suspended(sunday)], actions=pays)
+    assert not reasons(m)

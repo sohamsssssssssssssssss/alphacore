@@ -640,3 +640,49 @@ def test_a_redemption_in_the_official_file_needs_its_payment(tmp_path):
                                           ("Part Redemption Rs 4 Per Share", True)]):
         got = second_rows(tmp_path / str(k), ("P1", purpose, DAYS[I[PREF] - 3]), records=[swap(parts=[paid])])
         assert got.part_events == {("INEPREF", "P1"): {DAYS[I[PREF] - 3]} if event else set()}
+
+
+# ---------------------------------------------------------------- found by the fourth review
+
+@pytest.mark.parametrize("kind", ["no_effect_scheme", "dividend"])
+def test_a_typed_record_of_a_second_security_names_its_source(tmp_path, kind):
+    day, row = DAYS[I[PREF] - 3], "Dividend - Rs 2 Per Share"
+    record = {"symbol": "PREFCO", "kind": kind, "ex_date": iso(day), "source": " ", "row": row}
+    if kind == "dividend":
+        record["amount"] = 0.5
+    part = {**PARTS[1], "payments": [{**PARTS[1]["payments"][0], "ex_date": iso(day)}]}
+    got = second_rows(tmp_path, ("P1", row, day), records=[swap(parts=[part])], actions=[record])
+    assert gate(got) == {Reason.MISSING_TERMS}
+
+
+def test_a_reduction_record_of_an_unlisted_acquirer_whose_symbol_had_another_holder(tmp_path):
+    record = {"security": "NEWCO", "kind": "reduction", "source": "s", "ratio": 0.9, "effective": iso(DAYS[I[LISTED] - 9])}
+    assert Reason.UNMATCHED_ACTION_ROW in gate(reused(tmp_path, [swap(), record]))
+    got = load(tmp_path / "b", [swap(), record])  # nobody else had the symbol: it is the acquirer's
+    assert gate(got) == {Reason.MISSING_TERMS}
+
+
+def test_an_open_case_on_the_issuer_of_a_second_security(tmp_path):
+    part = {**PARTS[1], "series": "EQ", "payments": []}
+    got = load(tmp_path, [swap(parts=[part])], codes={"NONE": "EQ"}, isins={"PREFCO": "INEPREF"},
+               open_cases=[{**CASE, "security": "PREFCO", "from": iso(DAYS[I[PREF] - 5])}])
+    assert gate(got) == {Reason.OPEN_CASE}
+
+
+def test_a_typed_record_of_a_loaded_company_replaces_the_row_of_its_shares_as_a_part(tmp_path):
+    part = {**PARTS[1], "isin": "INEN10", "series": "EQ", "payments": []}
+    day, row = DAYS[I[LEGAL] - 9], "Dividend - Rs 2 Per Share"
+    idle = {"symbol": "N10", "kind": "no_effect_scheme", "ex_date": iso(day), "source": "x", "row": row}
+    got = load(tmp_path, [swap(parts=[part])], rows=[("N10", row, day)], actions=[idle])
+    assert got.part_dividends == {("INEN10", "EQ"): {}}
+    got = load(tmp_path / "b", [swap(parts=[{**PARTS[1], "isin": "INEN10X"}])], rows=[("N10", row, day)],
+               series={"N10": closes()["N10"], "N10X": {}})
+    assert got.part_dividends == {("INEN10X", "P1"): {}}
+
+
+def test_a_row_of_the_ordinary_shares_under_the_symbol_both_use(tmp_path):
+    root, universe = archive(tmp_path, rows=[("N05", "Dividend - Rs 2 Per Share", DAYS[I[LEGAL] - 9])])
+    for d in (d for d in DAYS if d >= PREF):
+        rewrite(root / "bhavcopy" / name(d), d, "PREFCO,", "N05,")
+    rehash(root)
+    assert loader.load(root, universe, WINDOW).part_dividends == {("INEPREF", "P1"): {}}
