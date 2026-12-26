@@ -1,12 +1,13 @@
 """
-Fuzz test of the #17 simulator, written from the protocol and Amendments 1-9 only.
+Fuzz test of the #17 simulator, written from the protocol and Amendments 1-11 only.
 
 One seed = one market. A seed makes a *spec* (which names, which events, on which session, which
 documents); build() derives every price, ratio, cash amount and row from it, so dropping an event
 while shrinking never leaves terms that lie. Even seeds are the value family: no price noise, every
 event conserves value, so every return must be 0 (P4). Odd seeds also get noise and defects.
 
-    python -m tests.pit.test_fuzz START COUNT     # batch, one process
+    python -m tests.pit.test_fuzz START COUNT     # batch, one process, Amendment 10 records on every market
+    python -m tests.pit.test_fuzz old START COUNT # the same markets without them
     python -m tests.pit.test_fuzz shrink SEED     # shrink one seed and print it
 """
 import copy
@@ -21,8 +22,10 @@ from experiments.pit import actions as ac
 from experiments.pit import loader, simulator
 from experiments.pit.actions import Action
 from experiments.pit.aborts import PitAbort, Problem, Reason
-from experiments.pit.inputs import Cessation, Config, Market
+from experiments.pit.inputs import Cessation, Config, Market, OpenCase, Part, Payment
 from experiments.pit.reader import Kind
+
+import pytest
 
 from .market_helpers import S, market, month_ends
 
@@ -68,7 +71,7 @@ def _date(i, wk):
 
 def gaps(spec):
     """(name, first missing session, last missing session or None=never, documented)."""
-    out = list(spec["stops"])
+    out = list(spec["stops"]) + [(n, 0, first - 1, False) for n, first in spec.get("late", {}).items() if n in spec["names"]]
     for e in spec["events"]:
         if e["k"] in ("swap", "cash", "cancel"):
             last = e["i"] - max(e["lag"], 1 if _date(e["i"], e["wk"]) != S[e["i"]] else 0)
@@ -80,6 +83,33 @@ def gaps(spec):
 
 def traded(spec, name, i):
     return not any(n == name and a <= i and (b is None or i <= b) for n, a, b, _ in gaps(spec))
+
+
+def settled(p):
+    """What the rules count of part p, as {offset from the swap session: fraction}: worked out from the spec alone."""
+    if p["t"] == "cash":
+        return {p["d"]: p["g"]}
+    out, traded_first = {}, p["close"] is not None and (p["red"] is None or p["close"] < p["red"])
+    out[p["close"] if traded_first else p["red"]] = p["g"]
+    for g, ex, paid in p["div"]:
+        if ex <= p["close"] if traded_first else paid <= p["red"]:
+            out[paid] = out.get(paid, 0.0) + g
+    return out
+
+
+def _part(p, k, at, unit):
+    """(Part, {(isin, series): closes}); unit: rupees per old share, in the document's basis, that a fraction of 1 is."""
+    day = lambda d: S[max(0, min(at + d, LAST))]
+    if p["t"] == "cash":
+        return Part("cash", "p", amount=p["g"] * unit, paid=day(p["d"])), {}
+    key = f"INESEC{k}", "P1"
+    pays = [Payment("dividend", g * unit / 0.5, day(paid), "p", ex_date=day(ex)) for g, ex, paid in p["div"]]
+    if p["red"] is not None:  # the price side is worth something else when the redemption is what counts
+        pays.append(Payment("redemption", p["g"] * unit / 0.5, day(p["red"]), "p"))
+    closes = {} if p["close"] is None else {day(p["close"]): p["g"] * unit / 0.5, day(p["close"] + 1): 7.0 * unit}
+    if p.get("before"):
+        closes[day(-p["before"])] = 3.0 * unit
+    return Part("security", "p", units=0.5, isin=key[0], series=key[1], payments=tuple(pays)), {key: closes}
 
 
 def build(spec):
@@ -120,6 +150,7 @@ def build(spec):
 
     fns = {n: price_fn(n) for n in names}
     actions, cess, schemes, reviews = {n: [] for n in names}, {n: [] for n in names}, {}, {}
+    part_closes = {}
     for k, e in enumerate(evs):
         n, i, kind = e["n"], e["i"], e["k"]
         day, src = _date(i, e["wk"]), f"src{k}"
@@ -148,16 +179,29 @@ def build(spec):
                 # an undated document could have been written at any time: `asof` says when this one was
                 t = later if later is not None else {"eff": i, "share": dsh, "cash": dca, "end": LAST}[e.get("asof", "share")]
             per = sc(n, i) / sc(n, t)                        # effective-basis shares per basis-t share
+            old_unit, parts = theo[n][i] * per, []               # a part is stated per old share, like the cash
+            on_top = sum(sum(settled(p).values()) for p in e.get("parts", ()))
+            for j, p in enumerate(e.get("parts", ())):
+                part, closes = _part(p, f"{k}-{j}", i, old_unit)
+                parts.append(part)
+                part_closes.update(closes)
+            if "legal" in e:
+                day = S[e["legal"]]
             kw = dict(effective=day, terms_dated=None if later is None else S[later],
                       basis_confirmed=f"conf{k}" if e["conf"] else "")
             if kind == "cash":
-                rec = Cessation(n, "cash", src, cash_per_share=theo[n][i] * per * e["mult"],
+                rec = Cessation(n, "cash", src, cash_per_share=theo[n][i] * per * e["mult"] * (1 - on_top), parts=tuple(parts),
                                 cash_date=_date(dca, e["wkc"]), **kw)
             elif kind == "swap":
                 b = e["acq"]
-                ratio = (1 - e["cf"]) * theo[n][i] / theo[b][i]
+                f = min(spec["late"][b], LAST) if "listing" in e else i  # the session whose acquirer basis values the claim
+                tb = f if e["conf"] else t
+                if "listing" in e:
+                    gone = max(0, e["listing"] - LAST)            # it lists after the data ends
+                    kw.update(listing_date=S[min(e["listing"], LAST)] + timedelta(gone), listing_source="l")
+                ratio = (1 - e["cf"] - on_top) * theo[n][i] / theo[b][f]
                 cash = e["cf"] * theo[n][i]
-                rec = Cessation(n, "swap", src, acquirer=b, ratio=ratio * e["mult"] * per / (sc(b, i) / sc(b, t)),
+                rec = Cessation(n, "swap", src, acquirer=b, ratio=ratio * e["mult"] * per / (sc(b, f) / sc(b, tb)), parts=tuple(parts),
                                 share_date=_date(dsh, e["wkc"]), cash_per_share=cash * per,
                                 cash_date=_date(dca, e["wkc"]) if cash else None, **kw)
             else:                                            # own capital reduction
@@ -184,7 +228,7 @@ def build(spec):
         if doc and a <= LAST:
             cess[n].append(Cessation(n, "suspension", f"sus-{n}-{a}", effective=S[max(a, 0)]))
     m = market(fns, RANKS, actions={n: v for n, v in actions.items() if v},
-               cessations={n: v for n, v in cess.items() if v}, scheme_dates=schemes)
+               cessations={n: v for n, v in cess.items() if v}, scheme_dates=schemes, part_closes=part_closes)
     # A reduction booked as a claim puts no factor on the history, so its resumption can look like a
     # missing action; that date alone gets the "official files checked, no action found" record.
     for e in evs:
@@ -199,9 +243,10 @@ def build(spec):
 
 def as_loaded(m):
     """
-    The loader's routing of scheme rows (A5 §1), which these markets bypass: only a name that keeps trading has
+    The loader's dating of swaps (A10 §1 and §2) and its routing of scheme rows (A5 §1), which these markets bypass: only a name that keeps trading has
     `if_trading`; otherwise a record within 60 days governs and the row is not read, or the row stays a plain event.
     """
+    m = simulator.placed(m)
     actions = {}
     for n, acts in m.actions.items():
         actions[n] = []
@@ -374,7 +419,123 @@ def generate(seed):
     return spec
 
 
+def generate10(seed):
+    """generate(seed) with Amendment 10 records laid over it, from a stream of its own."""
+    spec, rng = generate(seed), random.Random(seed * 7919 + 10)
+    conserve, late = spec["conserve"], {}
+    odd = lambda p: rng.random() < p * (1 if conserve else 2)
+    records = [e for e in spec["events"] if e["k"] in ("swap", "cash")]
+    if len(records) < 2 and rng.random() < 0.8:
+        busy = {x for e in spec["events"] for x in (e["n"], e.get("acq"))} | {s[0] for s in spec["stops"]}
+        free = [n for n in spec["names"] if n not in busy]
+        if len(free) > 1 and len(busy) < 4:
+            kind = rng.choice(("swap", "swap", "swap", "cash"))
+            e = {"k": kind, "n": free[0], "i": rng.choice((E1, E2, E3)) + rng.choice((-6, -2, -1, 0, 1, 3, 8)), "wk": 0,
+                 "wkc": 0, "mult": 1.0, "terms": rng.choice((None, -40, -3)), "conf": rng.random() < 0.4, "dup": 0,
+                 "doc": True, "lag": 1, "dsh": rng.choice((0, 2, 9, 30)), "dca": rng.choice((0, 5, 20)), "asof": "eff"}
+            if kind == "swap":
+                e.update(acq=free[1], cf=rng.choice((0.0, 0.0, 0.2)))
+            spec["events"].append(e)
+            records.append(e)
+    for k, e in enumerate(records):
+        i = e["i"]
+        if e["k"] == "cash" and rng.random() < 0.4:
+            e["dca"] = -rng.choice((1, 4, 30))              # an offer paid before the delisting (A10 §3)
+        if e["k"] == "swap" and rng.random() < 0.5:         # trades past the legal date (A10 §1)
+            e.update(legal=i - rng.choice((2, 3, 5, 8, 15, 30, 60)), wk=0, lag=1, doc=not odd(0.03))
+            if rng.random() < 0.3:
+                e["dsh"] = -rng.choice((1, 4, 12))
+            if odd(0.05):
+                e["lag"] = rng.choice((0, 3, 12))
+        if e["k"] == "swap" and rng.random() < 0.45:        # the acquirer lists later (A10 §2)
+            x, first = f"X{k}", min(i + rng.choice((1, 2, 5, 9, 17, 24, 40, 55, 80)), LAST + 3)
+            e.update(acq=x, listing=first - rng.choice((0, 0, 0, 1, 5, 6 if odd(0.1) else 2)))
+            spec["names"].append(x)
+            late[x] = first
+            spec["base"][x] = float(rng.choice((50, 130, 300)))
+            if not conserve:
+                spec["noise"][x] = [(first + rng.randrange(1, 12), rng.uniform(0.9, 1.1))]
+            if rng.random() < 0.35:
+                j = min(i + rng.choice((0, 2, first - i, first - i + 1, first - i + 6, 45)), LAST)
+                spec["events"].append({"k": "split", "n": x, "i": j, "wk": 0, "num": 2})
+        if rng.random() < 0.6:                              # later cash and second securities (A10 §4)
+            parts = []
+            for _ in range(rng.choice((1, 1, 2, 3))):
+                when = lambda: rng.choice((0, 1, 2, 4, 9, 14, 22, 23, 30, 44)) if i < E3 else rng.choice((0, 1, 2, 4, 9))
+                g = rng.choice((0.05, 0.1, 0.2))
+                if rng.random() < 0.45:
+                    parts.append({"t": "cash", "g": g, "d": -1 if odd(0.03) else when()})
+                    continue
+                c, r = when(), when()
+                which = rng.random()
+                c, r = (c, None) if which < 0.4 else (None, r) if which < 0.7 else (c, r)
+                ends = [x for x in (c, r) if x is not None]
+                div = []
+                for _ in range(rng.choice((0, 0, 1, 2))):
+                    ex = max(0, rng.choice(ends) + rng.choice((-9, -3, -1, 0, 1)))
+                    div.append((rng.choice((0.01, 0.03)) + 0.001 * len(div), ex, ex + rng.choice((0, 1, 3, 12))))
+                parts.append({"t": "sec", "g": g, "close": c, "red": r, "div": div, "before": rng.choice((0, 0, 0, 7))})
+            e["parts"] = parts
+    spec["late"] = late
+    if rng.random() < 0.3:
+        spec["cases"] = [(rng.choice(spec["names"]), rng.choice((None, rng.randrange(E1 - 60, LAST), rng.choice(
+            (E1, E2, E3, MARK)) + rng.choice((-1, 0, 1))))) for _ in range(rng.choice((1, 1, 2)))]
+    if conserve:
+        while value_unsafe(spec):
+            spec["events"].remove(value_unsafe(spec)[0])
+    return spec
+
+
 # ---------------------------------------------------------------- properties
+
+BASKET = Config(min_eligible=4, top_divisor=2)               # with the real costs
+
+
+def case_oracle(spec, m, result):
+    """
+    {name: must an open case on it abort} for the names the spec settles alone: a name that was converted, and a
+    name no record or claim touches, which is held or listed (every name is on every list) from the results.
+    """
+    touched = {x for n, v in m.cessations.items() for c in v for x in (n, c.acquirer)}
+    out = {}
+    for name, at in spec["cases"]:
+        since = m.sessions[0] if at is None else S[at]
+        if name in touched or name not in m.rows:
+            gone = any(c.kind in ("swap", "cash", "cancelled") for c in m.cessations.get(name, []))
+            held = [r for r in result.rebalances if name in r.holdings]
+            if gone and held and since <= m.terminal and name not in result.rebalances[-1].holdings and all(
+                    c.effective <= m.terminal for c in m.cessations[name] if c.kind != "suspension"):
+                out[name] = out.get(name, False) or any(
+                    c.effective > held[0].day for c in m.cessations[name] if c.kind != "suspension")
+            continue
+        days = [r.day for r in result.rebalances] + [m.terminal]
+        held = any(name in r.holdings and b >= since for r, b in zip(result.rebalances, days[1:]))
+        held |= name in result.rebalances[-1].holdings and S[MARK] not in m.rows[name]  # frozen at the mark
+        listed = False
+        for rank in m.members:
+            window = S[S.index(rank) - 252:S.index(rank) + 1]
+            rows = [m.rows[name].get(d) for d in window]
+            listed |= rank >= since and all(rows) and sum(r.close * r.qty for r in rows[-63:]) / 63 >= 1e7
+        out[name] = out.get(name, False) or held or listed
+    return out
+
+
+def rewritten(m, t, seed):
+    """The same documents, every price after session t moved by one factor per security."""
+    rng, day = random.Random(seed), S[t]
+    rows = {}
+    for n, by_day in m.rows.items():
+        x, first = rng.uniform(0.85, 1.15), True
+        rows[n] = {}
+        for d, r in by_day.items():
+            if d > day:
+                r = replace(r, open=r.open * x, close=r.close * x, prevclose=r.prevclose * (1 if first else x))
+                first = False
+            rows[n][d] = r
+    closes = {k: {d: v * (1.7 if d > day else 1) for d, v in c.items()} for k, c in m.part_closes.items()}
+    return replace(m, rows=rows, part_closes=closes)
+
+
 
 def walk(m):
     """Phase 1 as the runner assembles it: the walk, and the action checks and 40% review of the names in scope."""
@@ -423,6 +584,8 @@ def rename(m):
             replace(c, security=new[n], acquirer=new.get(c.acquirer, c.acquirer)) for c in v]),
         reviews=pair(m.reviews),
         scheme_dates=keyed(m.scheme_dates),
+        part_closes=m.part_closes,
+        open_cases=keyed(m.open_cases),
     ), new
 
 
@@ -449,6 +612,7 @@ def cut(m, t):
         cessations={n: [c for c in v if c.effective <= day] for n, v in m.cessations.items()},
         reviews={(n, d): v for (n, d), v in m.reviews.items() if d <= day},
         scheme_dates={n: {d for d in v if d <= day} for n, v in m.scheme_dates.items()},
+        part_closes={k: {d: p for d, p in v.items() if d <= day} for k, v in m.part_closes.items()},
     )
 
 
@@ -470,6 +634,11 @@ def same_books(a, b):
         x.day == y.day and close(x.equity, y.equity) and close(x.claims, y.claims)
         and x.holdings.keys() == y.holdings.keys()
         and all(close(q, y.holdings[n]) for n, q in x.holdings.items()) for x, y in zip(a, b))
+
+
+def money(p):
+    """A gate that needs rupees, so that only phase 2 can meet it. A trade step that raises equity is a fault."""
+    return p.reason in (Reason.LOCKED_ABOVE_TARGET, Reason.INVESTED_GATE) and "raised equity" not in p.detail
 
 
 def check(spec, stats=None):
@@ -532,7 +701,68 @@ def check(spec, stats=None):
                 if not same_books(before, r.rebalances):
                     a, b = ([(str(x.day), x.equity, x.holdings) for x in v] for v in (before, r.rebalances))
                     fails.append(("P3", f"cut at {S[t]}: full {a} vs cut {b}"))
-            if spec["conserve"]:
+                stage = f"rewritten after {t}"
+                other = rewritten(m, t, spec["seed"])
+                stats["P7"] += 1
+                try:  # walk problems of the new prices apart, no trade up to t may move
+                    r = simulator.simulate(other, FREE)
+                except PitAbort:
+                    continue
+                before = [x for x in result.rebalances if x.day <= S[t]]
+                if not same_books(before, r.rebalances[:len(before)]):
+                    fails.append(("P7", f"rewritten after {S[t]}: an earlier trade changes"))
+            stage = "basket"
+            try:
+                simulator.simulate(m, BASKET)
+            except PitAbort as x:  # two gates need money, so only phase 2 can meet them
+                if [p for p in x.problems if not money(p)]:
+                    fails.append(("P2", f"walk passed, basket aborts: {sorted(keys(x.problems))}"))
+            stage = "last close"
+            for config in (FREE, BASKET):
+                if not simulator.walk(simulator.Data(m), config, sensitivity=True).problems:
+                    stats["P9"] += 1
+                    try:
+                        simulator.simulate(m, config, last_close_exit=True)
+                    except PitAbort as x:
+                        if [p for p in x.problems if not money(p)]:
+                            fails.append(("P9", f"walk passed, last close aborts: {sorted(keys(x.problems))}"))
+            stage = "parts"
+            want = {}
+            for e in spec["events"]:
+                if e.get("parts") and e["n"] in {x["security"] for x in result.parts}:
+                    want[e["n"]] = [{S[e["i"] + d]: g for d, g in settled(p).items()} for p in e["parts"]]
+            got = {}
+            for x in result.parts:
+                per_day = {}
+                for d, _, amount in x["counted"]:
+                    per_day[d] = per_day.get(d, 0.0) + amount
+                got.setdefault(x["security"], []).append(per_day)
+            for n, parts in got.items():
+                stats["parts"] += len(parts)
+                unit = [a / w for p, q in zip(parts, want[n]) for a, w in zip(p.values(), (q.get(d, 0) or -1 for d in p))]
+                if [set(p) for p in parts] != [set(q) for q in want[n]] or not all(close(u, unit[0]) for u in unit):
+                    fails.append(("P6", f"{n}: counted {parts}, wanted {want[n]}"))
+            stats["waited"] += len(result.waited)
+            stats["past"] += sum(bool(c.legal) for x in m.cessations.values() for c in x)
+            if spec.get("cases"):
+                stage, stats["P8"] = "open cases", stats["P8"] + 1
+                cases = {}
+                for n, at in spec["cases"]:
+                    if n in m.rows:
+                        cases.setdefault(n, []).append(OpenCase("e", "m", None if at is None else S[at], "s"))
+                got = {p.symbol for p in walk(replace(m, open_cases=cases)) if p.reason is Reason.OPEN_CASE}
+                for n, must in case_oracle(spec, m, result).items():
+                    stats["P8 names"] += 1
+                    if must != (n in got):
+                        fails.append(("P8", f"open case on {n}: {'no ' if must else ''}abort"))
+            # an acquirer that lists after the data ends leaves shares worth 0 at the mark, as the rules say
+            never_lists = any(first > LAST for first in spec.get("late", {}).values())
+            if spec["conserve"] and (never_lists or any(e.get("parts") for e in spec["events"])):
+                stats["P4"] += 1  # a part is worth 0 until it is counted, then exactly what is missing
+                worth = [r.equity / FREE.budget for r in result.rebalances] + [result.terminal_equity / FREE.budget]
+                if (abs(worth[-1] - 1) > 1e-9 and not never_lists) or max(worth) > 1 + 1e-9:
+                    fails.append(("P4", f"equity over the start {[round(x, 6) for x in worth]}"))
+            elif spec["conserve"]:
                 stats["P4"] += 1
                 if any(abs(x) > 1e-9 for x in result.returns):
                     fails.append(("P4", f"returns {[round(x, 6) for x in result.returns]}"))
@@ -567,6 +797,11 @@ def _smaller(spec):
         for key, value in simple.items():
             if key in e and e[key] != value:
                 yield with_(events=evs[:j] + [{**e, key: value}] + evs[j + 1:])
+        for key in ("legal", "parts"):
+            if key in e:
+                yield with_(events=evs[:j] + [{k: v for k, v in e.items() if k != key}] + evs[j + 1:])
+        for q in range(len(e.get("parts", ()))) if len(e.get("parts", ())) > 1 else ():
+            yield with_(events=evs[:j] + [{**e, "parts": e["parts"][:q] + e["parts"][q + 1:]}] + evs[j + 1:])
         if e.get("dsh", 0) > 1:
             yield with_(events=evs[:j] + [{**e, "dsh": e["dsh"] // 2}] + evs[j + 1:])
 
@@ -597,38 +832,43 @@ def script(spec):
     return "\n".join(lines)
 
 
-def run(seeds):
+def run(seeds, make=generate10):
     stats, fails = Counter(), []
     for seed in seeds:
         stats["run"] += 1
-        spec = generate(seed)
+        spec = make(seed)
         for prop, detail in check(spec, stats):
             fails.append((seed, prop, detail))
     return stats, fails
 
 
-def test_fuzz():
-    stats, fails = run(range(200))
+@pytest.mark.parametrize("make", [generate, generate10])
+def test_fuzz(make):
+    stats, fails = run(range(200), make)
     assert stats["passed_2plus"] >= 40, stats
     if fails:
         seed, prop, _ = fails[0]
-        small = shrink(generate(seed), prop)
+        small = shrink(make(seed), prop)
         raise AssertionError(f"{len(fails)} failures {[(s, p) for s, p, _ in fails]}\n"
                              f"seed {seed} {prop}: {[d for p, d in check(small) if p == prop]}\n{script(small)}")
 
 
 def main(argv):
     if argv[0] == "shrink":
-        spec = generate(int(argv[1]))
+        spec = generate10(int(argv[1]))
         for prop in sorted({p for p, _ in check(spec)}):
             small = shrink(spec, prop)
             print(f"# {prop}: {[d for p, d in check(small) if p == prop]}\n{script(small)}\n")
         return
-    start, count = int(argv[0]), int(argv[1])
-    stats, fails = run(range(start, start + count))
+    make = generate if argv[0] == "old" else generate10
+    start, count = map(int, argv[-2:])
+    stats, fails = run(range(start, start + count), make)
     print(f"markets run {stats['run']}; passed phase 1 {stats['passed']}; "
           f"of those with 2+ ledger events {stats['passed_2plus']}")
-    print(f"checked: P1/P5 {stats['run']}, P2 {stats['passed']}, P3 {stats['P3']} cuts, P4 {stats['P4']}")
+    print(f"checked: P1/P5 {stats['run']}, P2 {stats['passed']}, P3 {stats['P3']} cuts, P4 {stats['P4']}, "
+          f"P7 {stats['P7']} rewrites, P8 {stats['P8']} ({stats['P8 names']} names), P9 {stats['P9']} last-close runs")
+    print(f"in passed markets: swaps past the legal date {stats['past']}, waiting claims {stats['waited']}, "
+          f"parts {stats['parts']}")
     print("phase 1 reasons:", {k[7:]: v for k, v in stats.most_common() if k.startswith("reason:")})
     print(f"failures {len(fails)}: {dict(Counter(p for _, p, _ in fails))}")
     for prop in sorted({p for _, p, _ in fails}):
