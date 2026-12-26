@@ -241,7 +241,7 @@ class Loaded:
     dropped_dates: list     # weekdays that are not sessions, with listed-name and close counts
     scheme_dates: dict      # security -> {ex_date} of its scheme rows, kept or not (A8)
     part_closes: dict       # (isin, series) -> {session: valid close} of second securities (A10 §4)
-    part_dividends: dict    # (isin, series) -> {ex-date of a dividend in the official files}
+    part_dividends: dict    # (isin, series) -> {ex-date: [rupees or None] of the dividends in the official files}
     part_events: dict       # (isin, series) -> {date its share count may change} (A11, 15)
     open_cases: dict        # security -> [OpenCase] (A10 §6)
 
@@ -479,7 +479,17 @@ def _load(root, universe_path, window):
                 replaced.setdefault(r["acquirer"], {})[old] = max([date.fromisoformat(on), *rows.get(old, ())])
             listing[r["acquirer"]] = max(last, listing.get(r["acquirer"], last))
 
-    part_events, part_dividends, part_idle = ({k: set() for k in seconds} for _ in range(3))
+    part_events, part_dividends = {k: set() for k in seconds}, {k: {} for k in seconds}
+    part_quoted = set()  # (symbol, date, PURPOSE) of rows of second securities that a typed record replaces
+    for names in part_symbols.values():
+        known = 0
+        while len(names) > known:  # the export uses later symbols too
+            known = len(names)
+            names |= {c.new for c in changes if c.old in names} | {c.old for c in changes if c.new in names}
+
+    def of_second(key, symbol):
+        """May a row of the series of a second security under `symbol` be about it? If it never trades, any may."""
+        return symbol in part_symbols[key] if key in part_symbols else key[1] not in SERIES
     typed, actions = {}, {}  # typed: (security, date) -> typed records
     with in_file("terms/actions.jsonl"):
         for raw in term_actions:
@@ -488,15 +498,21 @@ def _load(root, universe_path, window):
             if record.kind is ac.Kind.NO_EFFECT and not (record.source or "").strip():  # A11, 18
                 problems.append(Problem(Reason.UNDOCUMENTED_EVENT, "no-effect record without a source", record.symbol, on))
             security = meant(record.symbol, on)[0]
-            second = [k for k, names in part_symbols.items() if record.symbol in names]
+            quoted = [r for r in second_rows if (r["symbol"], r["ex_date"], r["purpose"]) == (record.symbol, on, record.row)]
+            second = [k for k in sorted(seconds) if any(of_second(k, r["symbol"]) and r["series"] == k[1] for r in quoted)
+                      or record.symbol in part_symbols.get(k, ())]
+            own_row = any((r["symbol"], r["ex_date"], r["purpose"]) == (record.symbol, on, record.row) for r in export)
+            if second and (security is None or quoted and not own_row):  # no company of ours (A11, 15)
+                part_quoted.add((record.symbol, on, record.row))
+                for k in second:
+                    if record.kind is ac.Kind.DIVIDEND:
+                        part_dividends[k].setdefault(on, []).append(record.amount)
+                    elif record.kind is not ac.Kind.NO_EFFECT:
+                        part_events[k].add(on)
+                continue
             if len(meant(record.symbol, on)) > 1:  # another company had the symbol: which one is meant?
                 problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, "typed action before the listing of an acquirer "
                                         "whose symbol had another holder", record.symbol, on))
-                continue
-            if security is None and second:  # a second security that is no company of ours (A11, 15)
-                where = {ac.Kind.DIVIDEND: part_dividends, ac.Kind.NO_EFFECT: part_idle}.get(record.kind, part_events)
-                for k in second:
-                    where[k].add(on)
                 continue
             security = security or resolve(record.symbol, on, "typed action")
             if security is not None:
@@ -668,33 +684,30 @@ def _load(root, universe_path, window):
         # read_zip holds the month, so a date after the rank date has no session in between
         if (rank - lists[ym].as_of).days > 5 and lists[ym].as_of != APRIL_2013_LIST:
             raise _abort(Reason.LIST_SCHEMA, f"list dated {lists[ym].as_of}, more than 5 days before {rank}")
-    owners = {}  # a second security in a series of its own is under a symbol of the companies in the record
-    for company, records in cessations.items():
-        for c in records:
-            for p in c.parts:
-                owners.setdefault((p.isin, p.series), set()).update(
-                    name for x in (company, c.acquirer) if x for name in (x, *symbols.get(x, {}).values()))
-    for key in seconds:  # every date on which the share count of a second security changes, or may (A11, 15)
-        names, company = part_symbols.get(key, set()), chains.security_of.get(key[0])
-        if key[1] not in SERIES:
-            names = names | owners.get(key, set())
+    for key in sorted(seconds):  # its dividends, and every date its share count changes or may change (A11, 13 and 15)
+        company = chains.security_of.get(key[0])
         dates, dividends = part_events[key], part_dividends[key]
-        dividends |= {a.ex_date for a in actions.get(company, ()) if a.ex_date and a.kind is ac.Kind.DIVIDEND}
-        idle = part_idle[key] | {a.ex_date for a in actions.get(company, ()) if a.kind is ac.Kind.NO_EFFECT}
-        dates |= {a.ex_date for a in actions.get(company, ())
-                  if a.ex_date and a.kind not in (ac.Kind.DIVIDEND, ac.Kind.NO_EFFECT)}
+        typed_here = [t for (who, _), found in typed.items() if who == company for t in found]
+        quoted = part_quoted | {(t.symbol, t.ex_date, t.row) for t in typed_here}
+        dates |= {t.ex_date for t in typed_here if t.kind not in (ac.Kind.DIVIDEND, ac.Kind.NO_EFFECT)}
         dates |= {c.effective for c in cessations.get(company, ()) if c.kind == "reduction"}
-        for r in second_rows + export:
-            if r["symbol"] in names and r["series"] == key[1]:
-                readings = reader.read_purpose(r["purpose"])
-                kinds = {x.kind for x in readings or ()}
-                if ac.Kind.DIVIDEND in kinds:
-                    dividends.add(r["ex_date"])
-                if kinds - {ac.Kind.DIVIDEND} or readings is None and "redemption" not in r["purpose"].lower():
-                    dates.add(r["ex_date"])
-        logged += [r for r in second_rows if r["series"] == key[1] and r["symbol"] not in names]
-        dates -= idle
-        dividends -= idle
+        for t in typed_here:
+            if t.kind is ac.Kind.DIVIDEND:
+                dividends.setdefault(t.ex_date, []).append(t.amount)
+        for r in {(r["symbol"], r["ex_date"], r["purpose"]): r for r in second_rows + export
+                  if r["series"] == key[1] and of_second(key, r["symbol"])}.values():
+            if (r["symbol"], r["ex_date"], r["purpose"]) in quoted:
+                continue
+            readings, words = reader.read_purpose(r["purpose"]), r["purpose"].lower()
+            for x in readings or ():
+                if x.kind is ac.Kind.DIVIDEND:
+                    dividends.setdefault(r["ex_date"], []).append(x.amount)
+            # its own redemption is a payment; interest is a payment the rules do not name
+            harmless = re.fullmatch(r"redemption( of [a-z ]*shares?)?", words) if readings is None else (
+                {x.kind for x in readings} <= {ac.Kind.DIVIDEND, ac.Kind.NO_EFFECT} and "interest" not in words)
+            if not harmless:
+                dates.add(r["ex_date"])
+    logged += [r for r in second_rows if not any(r["series"] == k[1] and of_second(k, r["symbol"]) for k in seconds)]
 
     open_cases = {}
     for c in cases:

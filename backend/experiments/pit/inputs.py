@@ -93,7 +93,7 @@ class Market:
     scheme_dates: dict = field(default_factory=dict)  # id -> {ex_date} of its scheme rows, kept or not (A8)
     part_closes: dict = field(default_factory=dict)   # (isin, series) -> {session: valid close} of second securities
     part_events: dict = field(default_factory=dict)   # (isin, series) -> {date its share count may change}
-    part_dividends: dict = field(default_factory=dict)  # (isin, series) -> {ex-date in the official files}
+    part_dividends: dict = field(default_factory=dict)  # (isin, series) -> {ex-date: [amount or None]}, official
     open_cases: dict = field(default_factory=dict)    # id -> [OpenCase]
 
 

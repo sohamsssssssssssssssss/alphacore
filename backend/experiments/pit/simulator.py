@@ -697,10 +697,12 @@ class Data:
                     if doubt:
                         fail(Reason.MISSING_TERMS, f"its share count may change on {d} and no source confirms the "
                              "basis of the units")
-                known = {p.ex_date for p in part.payments}
-                if any(start <= self.session(d) <= settled and d not in known
-                       for d in self.m.part_dividends.get((part.isin, part.series), ())):  # A11, 13: every one counts
-                    fail(Reason.MISSING_TERMS, "the official file has a dividend whose payment is not recorded")
+                for d, official in self.m.part_dividends.get((part.isin, part.series), {}).items():
+                    paid = [p.amount for p in part.payments if p.ex_date == d]
+                    if start <= self.session(d) <= settled and (len(official) > len(paid) or any(
+                            x is not None and not any(math.isclose(x, y) for y in paid) for x in official)):
+                        fail(Reason.MISSING_TERMS, f"a dividend in the official file, ex {d}, is not among the "
+                             "payments")  # A11, 13: every one counts
             if counted[0][0] < start:
                 fail(Reason.CONFLICTING_EVIDENCE, "paid before the record takes effect")
             if counted[-1][0] >= self.m.terminal:
@@ -1020,7 +1022,7 @@ def walk(data, config, sensitivity=False):
                 valued = data.acquirer_close(booked, s)[0] if booked.kind == "swap" else booked.effective
             except PitAbort:  # raised below, if the rules need the close
                 valued = date.max
-            if max(valued, booked.effective) <= mark:  # else it is still frozen there (A11, 17)
+            if valued <= mark:  # else it is still frozen there (A11, 17)
                 kept[s] = mark
             if booked.kind == "swap" and booked.acquirer != s:
                 owed.add(booked.acquirer)

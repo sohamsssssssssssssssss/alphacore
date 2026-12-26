@@ -366,9 +366,10 @@ def test_the_symbol_conflict_is_found_for_a_renamed_company(tmp_path):
     data["AOLD"], data["N05"] = ({d: v for d, v in old.items() if (d < change) is early} for early in (True, False))
     root = write_archive(tmp_path / "a", data, isins={"AOLD": "INEN05"}, changes=f"x,AOLD,N05,{change:%d-%b-%Y}\n",
                          lists={m: [n if n != "N05" or m > (2013, 3) else "AOLD" for n in NAMES] + FILLER for m in MONTHS},
-                         terms={"cessations": [swap()]})
+                         terms={"cessations": [
+                             swap(), {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}]})
     got = loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)
-    assert Reason.CONFLICTING_EVIDENCE in gate(got)
+    assert gate(got) == {Reason.CONFLICTING_EVIDENCE}
 
 
 @pytest.mark.parametrize("record, row", [("NEWCO", "NEWER"), ("NEWER", "NEWCO"), ("NEWCO", "NEWCO")])
@@ -609,3 +610,23 @@ def test_a_typed_record_that_quotes_a_row_of_the_second_security_is_not_the_comp
     rehash(root)
     got = loader.load(root, universe, WINDOW)
     assert not got.actions.get("INEN05") and got.part_events == {("INEPREF", "P1"): {day}}
+
+
+def test_typed_records_of_a_second_security_that_is_a_loaded_company(tmp_path):
+    part = {**PARTS[1], "isin": "INEN10", "series": "EQ", "payments": []}
+    day = DAYS[I[LEGAL] - 9]
+    typed = [{"symbol": "N10", "kind": "split", "ex_date": iso(day), "source": "x", "old_shares": 1, "new_shares": 2},
+             {"symbol": "N10", "kind": "dividend", "ex_date": iso(DAYS[I[day] + 1]), "source": "x", "amount": 2.0}]
+    got = load(tmp_path, [swap(parts=[part])], actions=typed)
+    assert got.part_events == {("INEN10", "EQ"): {day}} and got.part_dividends == {("INEN10", "EQ"): {DAYS[I[day] + 1]: [2.0]}}
+    assert len(got.actions["INEN10"]) == 2  # and they stay the company's own
+
+
+def test_a_row_of_the_series_under_another_symbol_is_logged(tmp_path):
+    got = second_rows(tmp_path, ("P1", SPLIT_ROW, DAYS[I[PREF] - 3]), symbol="OTHER")
+    assert [r["symbol"] for r in got.logged_rows if r["series"] == "P1"] == ["OTHER"] and gate(got) == set()
+
+
+def test_an_open_case_on_an_acquirer_that_never_trades(tmp_path):
+    got = load(tmp_path, [swap(listing_date="2014-06-02")], {"NEWCO": {}}, open_cases=[{**CASE, "security": "NEWCO"}])
+    assert set(got.open_cases) == {"NEWCO"} and gate(got) == {Reason.OPEN_CASE}
