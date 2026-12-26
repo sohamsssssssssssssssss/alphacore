@@ -1009,3 +1009,4 @@ def test_only_one_of_two_records_gives_the_listing_date_of_their_acquirer():
 
     assert reasons(both(E3 + 1)) == {Reason.CONFLICTING_EVIDENCE}
     assert Reason.CONFLICTING_EVIDENCE not in reasons(both(E3 + 4))
+    assert Reason.CONFLICTING_EVIDENCE not in reasons(both(E3))  # not before it: an ordinary swap

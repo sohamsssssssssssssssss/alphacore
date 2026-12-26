@@ -761,3 +761,14 @@ def test_an_unsourced_typed_dividend_of_a_part_with_no_row(tmp_path):
     part = {**PARTS[1], "payments": [{**PARTS[1]["payments"][0], "ex_date": iso(day), "paid": iso(day)}]}
     got = second_rows(tmp_path, records=[swap(parts=[part])], actions=[record])
     assert gate(got) == {Reason.MISSING_TERMS}
+
+
+def test_isin_links_that_say_nothing_about_a_ratio_or_units(tmp_path):
+    on = DAYS[I[LISTED] - 9]
+    split = {"old": "INEOLD", "new": "INENEWCO", "effective": iso(on), "kind": "split", "source": "x"}
+    for k, change in enumerate(({"continuing": False}, {"source": ""}, {"new": "INEN10"})):
+        got = load(tmp_path / str(k), [swap()], isin_links=[{**split, **change}])
+        assert got.scheme_dates == {} and Reason.MISSING_TERMS not in gate(got)
+    for k, pair in enumerate((("INEPREF", "INEPNEW"), ("INEPOLD", "INEPREF"))):
+        got = second_rows(tmp_path / f"p{k}", isin_links=[{**split, "old": pair[0], "new": pair[1]}])
+        assert got.part_events == {("INEPREF", "P1"): {on}}
