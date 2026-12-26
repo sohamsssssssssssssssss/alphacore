@@ -807,7 +807,8 @@ def test_the_edges_of_the_doubt_about_a_second_security(side):
         return replace(m, part_events={("INEPREF", "P1"): {S[day]}})
 
     sure, close = dict(basis_confirmed="c"), [(E2 + 3, 40.0)]
-    assert returns(of(STOP, close, **sure), side) == near(0, 0.2 * side[1], 0)   # confirmed for this very session
+    assert reasons(of(STOP, close, **sure)) == {Reason.MISSING_TERMS}   # their order is not known, as for a ratio (A9 7)
+    assert returns(of(STOP - 1, close, **sure), side) == near(0, 0.2 * side[1], 0)
     assert reasons(of(E2 + 3, close, **sure)) == {Reason.MISSING_TERMS}
     # redeemed first: what happens before a later first close is not ours
     assert returns(of(E3, [(E3 + 2, 40.0)], [redeemed(40.0, E2 + 3)]), side) == near(0, 0.2 * side[1], 0)

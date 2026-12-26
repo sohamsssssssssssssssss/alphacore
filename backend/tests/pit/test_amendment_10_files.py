@@ -482,7 +482,7 @@ def test_open_cases_under_a_reused_symbol(tmp_path):
     assert set(reused(tmp_path / "c", open_cases=[{**case, "from": None}]).open_cases) == {"INEOLD", "INENEWCO"}
 
 
-def test_the_acquirer_of_a_moved_swap_is_who_has_the_symbol_on_the_swap_session(tmp_path):
+def test_the_acquirer_s_symbol_changes_hands_before_a_moved_swap_session(tmp_path):
     # NEWCO changes hands on LISTED; N05 trades to the session before it. The record also says when it was suspended.
     record = {k: v for k, v in swap(suspended=iso(LEGAL)).items() if not k.startswith("listing")}
     data = {**closes(), "NEWCO": {d: 50.0 if d < LISTED else 120.0 for d in DAYS}}
@@ -493,7 +493,21 @@ def test_the_acquirer_of_a_moved_swap_is_who_has_the_symbol_on_the_swap_session(
         rewrite(root / "bhavcopy" / name(day), day)
     rehash(root)
     got = loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)
-    assert next(c for c in got.cessations["INEN05"] if c.kind == "swap").acquirer == "INENEWCO"
+    assert Reason.CONFLICTING_EVIDENCE in gate(got)  # no rule says which of the two dates names it
+
+
+def test_the_acquirer_is_renamed_before_a_moved_swap_session(tmp_path):
+    renamed = DAYS[I[LEGAL] + 5]
+    data = {**closes(), "ACQN": {d: 50.0 for d in DAYS}}
+    data["N05"] = {d: v for d, v in data["N05"].items() if d < STOP}
+    record = {k: v for k, v in swap(acquirer="ACQ").items() if not k.startswith("listing")}
+    root = write_archive(tmp_path / "a", data, changes=f"x,ACQ,ACQN,{renamed:%d-%b-%Y}\n", terms={"cessations": [
+        record, {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}]})
+    for day in (d for d in DAYS if d < renamed):
+        rewrite(root / "bhavcopy" / name(day), day, "ACQN,", "ACQ,")
+    rehash(root)
+    got = loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)
+    assert next(c for c in got.cessations["INEN05"] if c.kind == "swap").acquirer == "INEACQN" and gate(got) == set()
 
 
 def test_an_acquirer_whose_first_close_comes_a_few_sessions_after_it_lists(tmp_path):
