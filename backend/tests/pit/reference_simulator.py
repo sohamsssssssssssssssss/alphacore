@@ -619,6 +619,11 @@ class Portfolio:
             sec = self.run.security(name)
             own = record.kind == "reduction" and record.cash_per_share and record.ratio
             record = self.as_swap(name, record)
+            if not own and record.kind in ("cash", "swap"):     # A9 §7: the ratio's side of the event is not said
+                whose = {name, record.acquirer} if record.kind == "swap" else {name}
+                if any(a.ex_date == record.effective and a.kind not in (Kind.DIVIDEND, Kind.NO_EFFECT)
+                       for s in whose for a in self.run.market.actions.get(s, [])):
+                    raise ReferenceAbort(f"{name}: a share event on the effective date of its {record.kind}")
             if own and mark and not self.closes_from(name, record.effective):
                 continue                                    # A6 answer 8: frozen_terminal counts the cash
             after = self.valuation_close(name, record.effective)[0] if own else None
@@ -670,15 +675,33 @@ class Portfolio:
         last = sec.last_observed(day)
         return sec.rows[last].close * sec.f_between(last, day)
 
+    def undecided(self, day):
+        """A8: a held name's scheme row or cash reduction that trading has not yet decided at this open."""
+        market, sessions = self.run.market, self.run.sessions
+        for name in sorted(self.positions):
+            rows = self.run.security(name).rows
+            dates = [r.effective for r in market.cessations.get(name, [])
+                     if r.kind == "reduction" and r.cash_per_share and r.effective]
+            dates += list(market.scheme_dates.get(name, ()))
+            dates += [a.ex_date for a in market.actions.get(name, []) if a.if_trading]
+            for dated in dates:
+                after = [d for d in sessions if d >= dated]
+                since = [d for d in after[1:] if d <= day]
+                if after and after[0] <= day and len(since) < 5 and not any(observed(rows.get(d)) for d in since):
+                    # the builder lists it and goes on, so it comes before a later book gate
+                    self.run.listed = self.run.listed or f"{name}: factor undecided at an execution"
+
     def rebalance(self, i, day, targets):
         run = self.run
         self.month_checks(day)
         sensitivity = run.last_close_exit
+        self.undecided(day)
         if not sensitivity:                     # the sensitivity exits at first freeze, so none ever applies
             self.apply_considerations(day)
         for name in self.positions:
             self.advance(name, day)
         self.release_claims(day)
+        self.undecided(day)  # shares delivered at this open
 
         claims = sum(c["value"] for c in self.claims)
         lines = {}
@@ -799,6 +822,7 @@ class Run:
         self.market, self.config, self.last_close_exit = market, config, last_close_exit
         self.sessions = list(market.sessions)
         self.cache = {}
+        self.listed = None
 
     def security(self, name):
         if name not in self.cache:
@@ -830,6 +854,17 @@ class Run:
         return out
 
     def run(self):
+        try:
+            results = self._run()
+        except ReferenceAbort as why:  # too few eligible names stops the listing walk itself
+            if self.listed and "eligible at" not in str(why):
+                raise ReferenceAbort(self.listed) from why
+            raise
+        if self.listed:
+            raise ReferenceAbort(self.listed)
+        return results
+
+    def _run(self):
         self.check_scope()
         basket = Portfolio(self, self.config.budget)
         benchmark = Portfolio(self, self.config.budget)

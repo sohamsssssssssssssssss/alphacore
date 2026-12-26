@@ -35,6 +35,7 @@ POST_HOC = ("Post hoc robustness check, not new out-of-sample evidence. The forw
 FALSIFIED = "12-1 momentum candidate status does not survive point-in-time universe."
 NOT_ESTABLISHED = ("Fails the prespecified confidence criterion; does not establish absence of momentum or how much "
                    "of #14 was survivorship bias.")
+WHOLLY_NEGATIVE = "The whole interval is below zero: adverse evidence, stronger than a failure to clear zero."
 
 
 def autocorrelation(values, lags=range(1, 13)):
@@ -108,7 +109,8 @@ def yahoo_rows(path, expected):
 def verdict(statistics):
     if statistics["ci_lower"] > 0:  # decided on the unrounded endpoint
         return "Candidate (post hoc robustness)", [POST_HOC]
-    return "No evidence of an edge", [POST_HOC, FALSIFIED, NOT_ESTABLISHED]
+    worse = [WHOLLY_NEGATIVE] if statistics.get("ci_upper", 0) < 0 else []
+    return "No evidence of an edge", [POST_HOC, FALSIFIED, NOT_ESTABLISHED, *worse]
 
 
 def assemble(arms, aborted, sensitivity, yahoo, record, prepared):

@@ -72,6 +72,7 @@ class Action:
     with_cash: bool = False            # a capital reduction with cash on a name that keeps trading
     parts: tuple = ()                  # the payments a summed dividend holds, for A3 §11
     listed_twice: tuple = ()           # amounts two rows list and that count once (A5 §19)
+    if_trading: bool = False           # a scheme row on a name that keeps trading: known only once it has
 
 
 def _validate(x):
@@ -442,7 +443,7 @@ def _terms(r):
     """What a record says happens, without where or when it was said."""
     out = replace(r, symbol="", source="", ex_date=None, announcement=None, announced=None, established_by=None,
                   basis=None, order=None, revises=None, separate_evidence=None, spos_circular=None, row=None,
-                  from_text=False, parts=(), listed_twice=())
+                  from_text=False, parts=(), listed_twice=(), if_trading=False)
     if r.kind in (Kind.SPLIT, Kind.REDUCTION) and r.old_shares and r.new_shares:
         return replace(out, old_shares=round(r.old_shares / r.new_shares, 9), new_shares=1)
     if r.kind in (Kind.BONUS, Kind.RIGHTS) and r.a and r.b:

@@ -1,4 +1,5 @@
 """Two-phase runner on a synthetic archive: phase 1 prints no performance, phase 2 refuses unless clean."""
+import hashlib
 import json
 import subprocess
 import sys
@@ -43,7 +44,19 @@ def checked(archive, repo, tmp_path):
     root, universe = archive
     record = tmp_path / "check.json"
     got = runner.check(root, universe, record, repo=repo, window=WINDOW)
+    declare(repo, record)
     return root, universe, record, repo, got
+
+
+def declare(repo, record):
+    """Merge a run declaration for this sealed record, with the attempts log, as Amendment 9 §4 does."""
+    folder = repo / "research" / "momentum" / "pit"
+    folder.mkdir(parents=True, exist_ok=True)
+    sha = hashlib.sha256(record.read_bytes()).hexdigest() if record.exists() else "0" * 64
+    (folder / "RUN_DECLARATION.md").write_text(f"- sealed_sha256: {sha}\n")
+    git(repo, "add", "research")
+    git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "declare", "--allow-empty")
+    git(repo, "push", "-q", "origin", "HEAD:main")
 
 
 def run(checked, out, **kw):
@@ -78,8 +91,10 @@ def test_run_writes_result_for_both_arms(checked, tmp_path):
     assert result["arms"]["frozen_list"]["statistics"]["n"] == 5
     assert result["ir_difference_frozen_minus_point_in_time"] is not None
     assert result["sensitivity"]["label"] == "hindsight-dependent"
-    assert result["membership_overlap"][0] == {"rank_date": "2013-04-30", "point_in_time": 500,
-                                               "frozen_list": 55, "both": 55} or result["membership_overlap"]
+    # by hand: 60 of the 500 listed symbols ever trade; the frozen file has 55 of them plus NEWCO, which never does
+    assert result["membership_overlap"] == [
+        {"rank_date": d, "point_in_time": 60, "frozen_list": 55, "both": 55}
+        for d in ("2013-04-30", "2013-05-31", "2013-06-28", "2013-07-31", "2013-08-30")]
     assert len(result["arms"]["point_in_time"]["statistics"]["autocorrelation"]) == 12
     primary = result["arms"]["point_in_time"]
     assert primary["start_skips"] == [] and primary["basket"]["adv_fallbacks"] == []
@@ -109,6 +124,8 @@ def test_run_writes_result_for_both_arms(checked, tmp_path):
 def test_phase_two_refusals(checked, tmp_path, why, break_it):
     root, _, record, repo, _ = checked
     break_it(root, record, repo)
+    if why in ("input hashes differ", "code commit differs"):
+        declare(repo, record)  # so that the later check is the one that refuses
     with pytest.raises(runner.Refused, match=why):
         run(checked, tmp_path / "out")
     assert not (tmp_path / "out").exists()
@@ -159,7 +176,7 @@ def test_export_row_without_terms_is_never_silently_dropped(tmp_path, repo):
     assert got["status"] == "fail" and [p["reason"] for p in got["problems"]] == ["MISSING_TERMS"]
     terms = {"actions": [{"symbol": "N00", "kind": "dividend", "amount": 0.1, "component": "interim", "ex_date": "2013-06-03", "source": "c"}]}
     root = write_archive(tmp_path / "b", export_rows=[("N00", "Interim Dividend", date(2013, 6, 3))], terms=terms)
-    got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
+    got = runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "d.json", repo=repo, window=WINDOW)
     assert got["status"] == "pass"
 
 
@@ -221,7 +238,7 @@ def test_bad_typed_records_abort(tmp_path, repo):
             ({"actions": [{"symbol": "GHOST", "kind": "dividend", "ex_date": "2013-06-03", "amount": 1,
                            "source": "c"}]}, "UNMATCHED_ACTION_ROW")]):
         root = write_archive(tmp_path / f"t{n}", terms=terms)
-        got = runner.check(root, universe, tmp_path / "c.json", repo=repo, window=WINDOW)
+        got = runner.check(root, universe, tmp_path / f"c{n}.json", repo=repo, window=WINDOW)
         assert got["status"] == "fail" and reason in {p["reason"] for p in got["problems"]}, (reason, got["problems"])
 
 
@@ -255,6 +272,7 @@ def event(kind, effective, **kw):
 
 
 def phase_one(tmp_path, repo, **kw):
+    tmp_path.mkdir(exist_ok=True)
     root = write_archive(tmp_path / "a", **kw)
     return runner.check(root, universe_file(tmp_path, NAMES), tmp_path / "c.json", repo=repo, window=WINDOW)
 

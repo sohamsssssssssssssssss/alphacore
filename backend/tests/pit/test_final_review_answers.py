@@ -30,7 +30,7 @@ def reduction(at, ratio=0.8, cash=10, cash_at=None, share_at=None):
 
 # ---------- 1: a claim is booked from what is known at the execution ----------
 
-X = E1 - 3
+X = E1 - 5  # its five sessions have passed by E1 (A8)
 
 
 def after_reduction(back):
@@ -43,7 +43,7 @@ def cash_cut(back):
 
 
 def test_a_trade_after_the_execution_changes_nothing_at_it():
-    never, later = run(cash_cut(E1 + 12), COSTLY), run(cash_cut(E1 + 1), COSTLY)  # +1 is within the 5 sessions
+    never, later = run(cash_cut(E1 + 12), COSTLY), run(cash_cut(E1 + 1), COSTLY)
     assert later.rebalances[:2] == never.rebalances[:2]
 
 
@@ -162,7 +162,8 @@ def test_a_review_without_its_source_does_not_clear_the_gap(tmp_path, broken):
 
 
 def test_a_sourced_review_clears_the_gap(tmp_path):
-    assert not any(r.startswith("MISSING_ACTION") for r in gap_reasons(tmp_path, {**REVIEW, **SOURCE}))
+    got = phase_one(tmp_path, series=gapped(), terms={"reviews": [{**REVIEW, **SOURCE}]})
+    assert got["status"] == "pass", got["problems"]
 
 
 # ---------- 6: selling resumed shares before 63 sessions exist ----------

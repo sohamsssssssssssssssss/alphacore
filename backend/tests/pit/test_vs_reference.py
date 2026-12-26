@@ -19,7 +19,7 @@ BASKET, BENCHMARK = Config(min_eligible=5, top_divisor=3), Config(min_eligible=5
 RUNS = [("basket", BASKET, False), ("benchmark", BENCHMARK, False),
         ("sensitivity basket", BASKET, True), ("sensitivity benchmark", BENCHMARK, True)]
 ABORTS = (PitAbort, reference.ReferenceAbort)  # ReferenceUnsure is never agreement: it fails the test
-REFERENCE_REASON = {"99.5%": Reason.LOCKED_ABOVE_TARGET, "invested fraction": Reason.INVESTED_GATE,
+REFERENCE_REASON = {"a share event on the effective date": Reason.SAME_DAY_ORDER, "99.5%": Reason.LOCKED_ABOVE_TARGET, "undecided at an execution": Reason.EFFECTIVE_ON_EXECUTION, "invested fraction": Reason.INVESTED_GATE,
                     "without documented": Reason.CARRY_UNDOCUMENTED, "without a source": Reason.CARRY_UNDOCUMENTED,
                     "eligible at": Reason.TOO_FEW_ELIGIBLE}
 
@@ -92,7 +92,9 @@ def compare(seed, variant=None):
                   for _, config, close in mode]
         built, said = reasons(mine, theirs)
         if built or said:
-            if not (built and said and said <= built):
+            # the builder lists A8 over the whole run before any book gate; the reference, in order, may meet the gate first
+            later = built == {Reason.EFFECTIVE_ON_EXECUTION} and said <= {Reason.LOCKED_ABOVE_TARGET, Reason.INVESTED_GATE}
+            if not (built and said and (said <= built or later)):
                 out.append((mode[0][0], "aborts differ", sorted(map(str, built)), sorted(map(str, said))))
             stopped[mode[0][0]] = built
             continue
@@ -135,6 +137,6 @@ def test_variant_markets_agree(variant, mode, reason):
     counts, stops = sweep(range(60), variant)
     assert stops[mode, reason.value] >= 5, stops
     if variant == "no_source":
-        assert stops["sensitivity basket"] == 0, stops
+        assert stops["sensitivity basket"] == stops["sensitivity basket", "EFFECTIVE_ON_EXECUTION"], stops  # A8 only
     if variant == "all_no_open":
         assert 60 - stops["basket"] >= 3, stops  # carried below 99.5% completes numerically

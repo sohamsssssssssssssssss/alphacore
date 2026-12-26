@@ -28,6 +28,8 @@ class Cessation:
     label: str = ""                 # merger, liquidation, voluntary delisting, ...
     announced: date | None = None
     suspended: date | None = None
+    terms_dated: date | None = None  # the date of the document that states the terms
+    basis_confirmed: str = ""        # source confirming the terms are on the effective-date share basis
 
 
 @dataclass(frozen=True)
@@ -52,6 +54,7 @@ class Market:
     weekend: dict = field(default_factory=dict)     # id -> {weekend date: Row}
     reviews: dict = field(default_factory=dict)     # (id, day) -> "no_missing_action" | "action_missing"
     confirmed: dict = field(default_factory=dict)   # id -> {(ex_date, review flag)} (A5 §6)
+    scheme_dates: dict = field(default_factory=dict)  # id -> {ex_date} of its scheme rows, kept or not (A8)
 
 
 @dataclass(frozen=True)

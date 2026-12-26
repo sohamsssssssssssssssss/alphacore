@@ -158,9 +158,9 @@ def test_a_covered_distribution_keeps_its_documented_share_basis():
 
 
 def test_a_claim_is_booked_at_an_execution_before_the_name_trades_again():  # Amendment 6, answer 1
-    # ex-date the session before an execution, then dark at that execution and back two sessions later
-    record = replace(cash_reduction(), effective=S[E1 - 1])
-    result = run(build(absent(E1, E1 + 2), cessations=[note(E1), record]))
+    # five sessions without a trade before the execution (A8), back two sessions after it
+    record = replace(cash_reduction(), effective=S[E1 - 5])
+    result = run(build(absent(E1 - 4, E1 + 2), cessations=[note(E1 - 4), record]))
     first, second, _ = result.rebalances
     assert second.claims == pytest.approx(first.holdings["AAA"] * (0.5 * 100 + 10)) and "AAA" not in second.holdings
 
