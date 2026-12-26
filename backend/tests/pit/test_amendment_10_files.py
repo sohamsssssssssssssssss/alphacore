@@ -2,6 +2,7 @@
 import hashlib
 import json
 import zipfile
+from datetime import timedelta
 
 import pytest
 
@@ -9,7 +10,7 @@ from experiments.pit import loader, report, runner
 from experiments.pit.aborts import PitAbort, Reason
 from experiments.pit.inputs import Config, OpenCase
 
-from .archive_helpers import DAYS, NAMES, WINDOW, closes, universe_file, write_archive
+from .archive_helpers import DAYS, NAMES, WINDOW, bhavcopy, closes, universe_file, write_archive
 from .test_runner import checked, declare, repo, run, yahoo  # noqa: F401 (fixtures)
 
 I = {d: i for i, d in enumerate(DAYS)}
@@ -36,7 +37,7 @@ PARTS = [{"type": "cash", "amount": 2.0, "paid": iso(PAID), "source": "letter"},
              {"type": "dividend", "amount": 0.5, "paid": iso(PAID), "ex_date": iso(PAID), "source": "letter"}]}]
 
 
-def archive(tmp, cessations=None, series=None, universe=(), **terms):
+def archive(tmp, cessations=None, series=None, universe=(), rows=(), codes=None, isins=None, **terms):
     base = closes()
     base["N05"] = {d: v for d, v in base["N05"].items() if d < STOP}
     base["NEWCO"] = {d: 120.0 for d in DAYS if d >= LISTED}
@@ -45,12 +46,13 @@ def archive(tmp, cessations=None, series=None, universe=(), **terms):
     if cessations is None:
         cessations = [swap(parts=PARTS)]
     cessations = [*cessations, {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}]
-    root = write_archive(tmp / "a", base, terms={"cessations": cessations, **terms}, codes={"PREFCO": "P1"},
-                         isins={"PREFCO": "INEPREF"})
+    root = write_archive(tmp / "a", base, terms={"cessations": cessations, **terms}, export_rows=rows,
+                         codes=codes or {"PREFCO": "P1"}, isins=isins or {"PREFCO": "INEPREF"})
     return root, universe_file(tmp, NAMES[:55] + list(universe))
 
 
 def load(tmp, *args, **kw):
+    tmp.mkdir(exist_ok=True)
     return loader.load(*archive(tmp, *args, **kw), WINDOW)
 
 
@@ -96,27 +98,34 @@ def test_an_acquirer_action_dated_before_the_listing_reaches_the_acquirer(tmp_pa
     assert {p.reason for p in prepared(got).gate()[0]} == {Reason.MISSING_TERMS}
 
 
-def test_a_listing_date_does_not_move_the_share_date_of_an_acquirer_that_had_traded(tmp_path):
+def test_a_symbol_that_traded_before_the_swap_cannot_be_the_new_company(tmp_path):
+    """The listing date says the acquirer is new, the files that its symbol is not: which company is meant is not known."""
     got = load(tmp_path, [swap()], {"NEWCO": {d: 120.0 for d in DAYS}})
-    assert next(c for c in got.cessations[security(got, "N05")] if c.kind == "swap").share_date == STOP
+    assert Reason.CONFLICTING_EVIDENCE in {p.reason for p in prepared(got).gate()[0]}
+    got = load(tmp_path / "b", [swap(listing_date="2014-06-02")], {"NEWCO": {d: 70.0 for d in DAYS}})
+    assert Reason.CONFLICTING_EVIDENCE in {p.reason for p in prepared(got).gate()[0]}
 
 
-def reused(tmp_path, **terms):
+def reused(tmp_path, records=None, rows=(), **terms):
     """Another company, INEOLD, trades as NEWCO until the acquirer lists under that symbol. No symbol change says so."""
     data = {**closes(), "NEWCO": {d: 50.0 if d < LISTED else 120.0 for d in DAYS}}
     data["N05"] = {d: v for d, v in data["N05"].items() if d < STOP}
-    root = write_archive(tmp_path / "a", data, terms={"cessations": [
-        swap(), {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}], **terms})
+    root = write_archive(tmp_path / "a", data, export_rows=rows, terms={"cessations": [
+        *(records or [swap()]), {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}], **terms})
     for day in (d for d in DAYS if d < LISTED):
-        path = root / "bhavcopy" / f"cm{day:%d}{day:%b}{day:%Y}bhav.csv.zip".replace(f"{day:%b}", f"{day:%b}".upper())
+        path = root / "bhavcopy" / name(day)
         rewrite(path, day)
     rehash(root)
     return loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)
 
 
-def rewrite(path, day):
+def name(day):
+    return f"cm{day:%d%b%Y}".upper().replace("CM", "cm") + "bhav.csv.zip"
+
+
+def rewrite(path, day, old="INENEWCO", new="INEOLD"):
     with zipfile.ZipFile(path) as z:
-        text = z.read(z.namelist()[0]).decode().replace("INENEWCO", "INEOLD")
+        text = z.read(z.namelist()[0]).decode().replace(old, new)
     with zipfile.ZipFile(path, "w") as z:
         z.writestr("cm.csv", text)
 
@@ -151,7 +160,7 @@ def test_an_action_before_the_listing_under_a_reused_symbol_is_not_guessed(tmp_p
     {"parts": [{**PARTS[1], "payments": [{"type": "redemption", "amount": 1, "paid": iso(PAID), "source": "s",
                                           "ex_date": iso(PAID)}]}]},
     {"parts": [{**PARTS[1], "payments": PARTS[1]["payments"] * 2}]},
-    {"kind": "reduction", "parts": PARTS[:1]}, {"kind": "reduction"}, {"listing_source": ""}, {"listing_date": None},
+    {"kind": "reduction", "parts": PARTS[:1]}, {"kind": "reduction"}, {"parts": [{**PARTS[1], "units": 0}]}, {"listing_source": ""}, {"listing_date": None},
     {"legal": iso(LEGAL)},
 ])
 def test_an_ill_formed_part_or_listing_is_a_schema_error(tmp_path, change):
@@ -217,7 +226,7 @@ def test_an_early_open_case_on_a_name_that_is_only_ranked_aborts(tmp_path):
     # dated long before any rebalance window; N07 has no opening price at any rebalance, so it is never held
     root, universe = archive(tmp_path, open_cases=[{**CASE, "from": iso(DAYS[0])}])
     for day in EXEC:
-        path = root / "bhavcopy" / f"cm{day:%d}{day:%b}{day:%Y}bhav.csv.zip".replace(f"{day:%b}", f"{day:%b}".upper())
+        path = root / "bhavcopy" / name(day)
         with zipfile.ZipFile(path) as z:
             lines = z.read(z.namelist()[0]).decode().splitlines()
         lines = [",".join([*x.split(",")[:2], "0", *x.split(",")[3:]]) if x.startswith("N07,") else x for x in lines]
@@ -272,3 +281,155 @@ def test_the_run_lists_waiting_claims_and_parts_and_the_check_does_not(tmp_path,
     parts = text.split("## Later cash and second securities")[1].split("\n## ")[0]
     assert "security INEPREF P1" in parts and f"{iso(PAID)} dividend 1.5" in parts  # 3 units x 0.5
     assert f"{iso(PREF)} first close 27" in parts and f"{iso(PAID)} cash 2" in parts
+
+
+# ---------------------------------------------------------------- found by the first review and the mutants
+
+SPLIT_ROW = "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share"
+
+
+def gate(loaded):
+    return {p.reason for p in prepared(loaded).gate()[0]}
+
+
+@pytest.mark.parametrize("ahead", [9, 3, 0, -1])
+def test_an_export_row_of_the_acquirer_before_its_first_close_is_read(tmp_path, ahead):
+    # it first closes two sessions after the listing date; the row falls before, on and after that date
+    first = {"NEWCO": {d: 120.0 for d in DAYS if d >= DAYS[I[LISTED] + 2]}}
+    got = load(tmp_path, series=first, rows=[("NEWCO", SPLIT_ROW, DAYS[I[LISTED] - ahead])])
+    assert gate(got) == {Reason.MISSING_TERMS}
+    confirmed = [swap(basis_confirmed="letter")]
+    got = load(tmp_path / "b", confirmed, first, rows=[("NEWCO", SPLIT_ROW, DAYS[I[LISTED] - ahead])])
+    assert gate(got) == set()
+
+
+def test_an_unreadable_row_of_the_acquirer_since_the_terms_is_in_scope(tmp_path):
+    got = load(tmp_path, rows=[("NEWCO", "Fv Chng Frm 10 To 5 As Per Orders", DAYS[I[LEGAL] - 20])])
+    assert Reason.UNREADABLE_PURPOSE in gate(got)
+
+
+def test_a_confirmed_typed_split_between_listing_and_first_close(tmp_path):
+    split = {"symbol": "NEWCO", "kind": "split", "ex_date": iso(DAYS[I[LISTED] + 1]), "source": "x", "old_shares": 1,
+             "new_shares": 2}
+    first = {"NEWCO": {d: 120.0 for d in DAYS if d >= DAYS[I[LISTED] + 3]}}
+    assert gate(load(tmp_path, [swap(basis_confirmed="c")], first, actions=[split])) == set()
+    assert gate(load(tmp_path / "b", [swap()], first, actions=[split])) == {Reason.MISSING_TERMS}
+
+
+def test_an_acquirer_that_takes_the_old_symbol(tmp_path):
+    """N05 the new company lists as N05. An action before the old one stopped is the old company's."""
+    data = {**closes()}
+    data["N05"] = {d: (v if d < STOP else 120.0) for d, v in data["N05"].items() if d < STOP or d >= LISTED}
+    pay = {"symbol": "N05", "kind": "dividend", "ex_date": iso(DAYS[I[STOP] - 9]), "source": "x", "amount": 1.0}
+    gap = {**pay, "ex_date": iso(DAYS[I[LISTED] - 4])}
+    root = write_archive(tmp_path / "a", data, terms={"actions": [pay, gap], "cessations": [
+        swap(acquirer="N05"), {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}]})
+    for day in (d for d in DAYS if d >= LISTED):
+        rewrite(root / "bhavcopy" / name(day), day, "INEN05,", "INENEW,")
+    rehash(root)
+    got = loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)
+    record = next(c for c in got.cessations["INEN05"] if c.kind == "swap")
+    if "INENEW" in got.rows:  # two companies, not one with a new ISIN
+        assert record.acquirer == "INENEW"
+        assert [a.ex_date for a in got.actions["INEN05"]] == [DAYS[I[STOP] - 9]]
+        assert [a.ex_date for a in got.actions["INENEW"]] == [DAYS[I[LISTED] - 4]]
+    else:
+        assert record.acquirer != "INEN05"
+
+
+def test_an_export_row_under_a_reused_symbol_is_not_guessed(tmp_path):
+    got = reused(tmp_path, rows=[("NEWCO", SPLIT_ROW, DAYS[I[LISTED] - 9])])
+    assert Reason.UNMATCHED_ACTION_ROW in {p.reason for p in got.problems}
+
+
+def test_open_cases_under_a_reused_symbol(tmp_path):
+    case = {**CASE, "security": "NEWCO"}
+    early = reused(tmp_path, open_cases=[{**case, "from": iso(DAYS[I[LISTED] - 9])}])
+    assert set(early.open_cases) == {"INEOLD", "INENEWCO"}  # either may be meant
+    (tmp_path / "b").mkdir()
+    late = reused(tmp_path / "b", open_cases=[{**case, "from": iso(DAYS[I[LISTED] + 9])}])
+    assert set(late.open_cases) == {"INENEWCO"}
+    (tmp_path / "c").mkdir()
+    assert set(reused(tmp_path / "c", open_cases=[{**case, "from": None}]).open_cases) == {"INEOLD", "INENEWCO"}
+
+
+def test_the_acquirer_of_a_moved_swap_is_who_has_the_symbol_on_the_swap_session(tmp_path):
+    # NEWCO changes hands on LISTED; N05 trades to the session before it. The record also says when it was suspended.
+    record = {k: v for k, v in swap(suspended=iso(LEGAL)).items() if not k.startswith("listing")}
+    data = {**closes(), "NEWCO": {d: 50.0 if d < LISTED else 120.0 for d in DAYS}}
+    data["N05"] = {d: v for d, v in data["N05"].items() if d < LISTED}
+    root = write_archive(tmp_path / "a", data, terms={"cessations": [
+        record, {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(LISTED)}]})
+    for day in (d for d in DAYS if d < LISTED):
+        rewrite(root / "bhavcopy" / name(day), day)
+    rehash(root)
+    got = loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)
+    assert next(c for c in got.cessations["INEN05"] if c.kind == "swap").acquirer == "INENEWCO"
+
+
+def test_an_acquirer_whose_first_close_comes_a_few_sessions_after_it_lists(tmp_path):
+    got = load(tmp_path, [swap()], {"NEWCO": {d: 120.0 for d in DAYS if d >= DAYS[I[LISTED] + 3]}})
+    assert next(c for c in got.cessations["INEN05"] if c.kind == "swap").acquirer == "INENEWCO"
+
+
+@pytest.mark.parametrize("how", ["export", "typed", "its own series"])
+def test_a_share_event_of_the_second_security_is_found(tmp_path, how):
+    day = DAYS[I[STOP] - 2]
+    equity = dict(codes={"NONE": "EQ"}, isins={"PREFCO": "INEPREF"},
+                  series={"PREFCO": {d: 9.0 for d in DAYS}})
+    eq = [swap(parts=[{**PARTS[1], "series": "EQ", "payments": []}])]
+    if how == "export":
+        got = load(tmp_path, eq, rows=[("PREFCO", "Bonus 1:1", day)], **equity)
+    elif how == "typed":
+        got = load(tmp_path, [swap(parts=PARTS)], series={"PREFCO": {d: 9.0 for d in DAYS}}, actions=[
+            {"symbol": "PREFCO", "kind": "split", "ex_date": iso(day), "source": "x", "old_shares": 1, "new_shares": 2}])
+    else:
+        root, universe = archive(tmp_path, series={"PREFCO": {d: 9.0 for d in DAYS}})
+        path = root / "actions" / "nse.csv"
+        path.write_text(path.read_text() + f'"PREFCO","P Ltd.","P1","{SPLIT_ROW}","10","{day:%d-%b-%Y}","-","-","-"\n'
+                        f'"PREFCO","P Ltd.","P1","Dividend - Rs 2 Per Share","10","{DAYS[I[STOP] - 1]:%d-%b-%Y}","-","-","-"\n'
+                        f'"PREFCO","P Ltd.","P1","Redemption","10","{DAYS[I[STOP] - 1]:%d-%b-%Y}","-","-","-"\n')
+        rehash(root)
+        got = loader.load(root, universe, WINDOW)
+    assert list(got.part_events.values()) == [{day}]
+    assert Reason.MISSING_TERMS in gate(got)
+
+
+def test_a_second_security_under_the_symbol_of_a_loaded_company(tmp_path):
+    root, universe = archive(tmp_path)
+    for day in DAYS:
+        if day >= PREF:
+            rewrite(root / "bhavcopy" / name(day), day, "PREFCO,", "NEWCO,")
+    rehash(root)
+    got = loader.load(root, universe, WINDOW)
+    assert got.rows["INENEWCO"][PREF].close == 120.0 and got.part_closes["INEPREF", "P1"][PREF] == 9.0
+    assert gate(got) == set()
+
+
+def test_weekend_and_empty_closes_of_a_second_security_do_not_count(tmp_path):
+    data = {"PREFCO": {d: 0.0 if d == PREF else 9.0 for d in DAYS if d >= PREF}}
+    root, universe = archive(tmp_path, series=data)
+    saturday = next(d for d in DAYS if d > EXEC[3] and d.weekday() == 4) + timedelta(1)
+    plain = bhavcopy(saturday, {"N01": {saturday: 100.0}, "PREFCO": {saturday: 5.0}}, (), {"PREFCO": "INEPREF"}, {"PREFCO": "P1"})
+    (root / "bhavcopy" / name(saturday)).write_bytes(plain)
+    manifest = json.loads((root / "MANIFEST.json").read_text())
+    manifest["files"].append({"path": f"bhavcopy/{name(saturday)}", "sha256": ""})
+    (root / "MANIFEST.json").write_text(json.dumps(manifest))
+    rehash(root)
+    assert min(loader.load(root, universe, WINDOW).part_closes["INEPREF", "P1"]) == DAYS[I[PREF] + 1]
+
+
+def test_an_open_case_is_found_by_symbol_where_the_company_rows_have_a_hole(tmp_path):
+    got = load(tmp_path, open_cases=[CASE])
+    del got.rows["INEN07"][DAYS[I[RANK[-1]] - 3]]  # the raw checks of A2 look at the symbol's rows, not the company's
+    for rank in RANK:
+        got.members["point_in_time"][rank] = got.members["point_in_time"][rank] - {"INEN07"}
+        got.members["frozen_list"][rank] = got.members["frozen_list"][rank] - {"INEN07"}
+    found = prepared(got)
+    assert Reason.OPEN_CASE in {p.reason for p in found.gate()[0]}
+    assert [r[0] for r in found.cases()] == ["N07"]
+
+
+def test_the_words_of_an_open_case_stay_in_their_cell(tmp_path):
+    got = load(tmp_path, open_cases=[{**CASE, "missing": "the date | or\nthe ratio"}])
+    assert [r[4] for r in prepared(got).cases()] == ["the date / or the ratio"]

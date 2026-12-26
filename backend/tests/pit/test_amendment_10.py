@@ -635,3 +635,150 @@ def test_both_lists_abort_alike():
     m = with_case(S[E1 + 3])
     other = replace(m, members={d: v - {"A"} for d, v in m.members.items()})
     assert opened(m) and not opened(other)
+
+
+# ---------------------------------------------------------------- found by the first review and the mutants
+
+def sunday_before(i):
+    """The first Monday session from i on, and the Sunday before it."""
+    i = next(k for k in range(i, i + 6) if S[k].weekday() == 0)
+    return i, S[i] - timedelta(1)
+
+
+def test_an_event_of_the_second_security_puts_its_units_in_doubt(side):
+    def of(day, **kw):
+        m = with_parts(security(0.5), closes=[(E2 + 3, 40.0)], **kw)
+        return replace(m, part_events={("INEPREF", "P1"): {S[day]}})
+
+    for day in (STOP - 4, STOP, E2 + 1, E2 + 3):   # from the terms document to the first close
+        assert reasons(of(day)) == {Reason.MISSING_TERMS}
+    assert returns(of(E2 + 4), side) == near(0, 0.2 * side[1], 0)           # after it nothing is held
+    assert returns(of(200 - 9), side) == near(0, 0.2 * side[1], 0)          # before the document
+    confirmed = lambda m: replace(m, cessations={"A": [replace(c, basis_confirmed="c") for c in m.cessations["A"]]})
+    assert returns(confirmed(of(STOP - 4)), side) == near(0, 0.2 * side[1], 0)
+    assert reasons(confirmed(of(E2 + 1))) == {Reason.MISSING_TERMS}         # confirmed for the swap session only
+    undated = lambda m: replace(m, cessations={"A": [replace(c, terms_dated=None) for c in m.cessations["A"]]})
+    assert reasons(undated(of(200 - 9))) == {Reason.MISSING_TERMS}
+    late = lambda m: replace(m, cessations={"A": [replace(c, terms_dated=S[E3]) for c in m.cessations["A"]]})
+    assert reasons(late(of(E2 + 9))) == {Reason.MISSING_TERMS}
+
+
+def test_a_split_on_the_first_close_with_terms_dated_later():
+    split = {"NEW": [Action("NEW", Kind.SPLIT, S[E3 + 3], "x", **SPLIT)]}
+    late = dict(terms_dated=S[E3 + 5])
+    assert reasons(waiting(E3 + 3, actions=split, **late)) == {Reason.MISSING_TERMS}
+
+
+def test_two_legal_dates_disagree():
+    m = world(flat(until=W), {"ACQ": flat(50.0)}, [swap(S[E1 + 4], 2.0), swap(S[E1 + 9], 2.0), suspended(S[W])])
+    assert reasons(m) == {Reason.CONFLICTING_EVIDENCE}
+
+
+def test_an_acquirer_that_is_not_in_the_data_at_all():
+    m = waiting(E3)
+    del m.rows["NEW"]
+    assert Reason.NO_ACQUIRER_CLOSE in reasons(m)
+
+
+def test_an_open_case_after_the_mark_on_a_company_converted_just_before_it():
+    m = world(flat(until=E3 + 5), {"ACQ": flat(100.0)}, [swap(S[E3 + 5])])
+    assert opened(with_case(S[MARK], m)) and not opened(with_case(S[MARK + 1], m))
+
+
+def test_a_payment_while_an_ordinary_swap_still_waits_for_its_first_close_aborts(side):
+    # ACQ first closes two sessions after the rebalance: A is still carried there at its old close, which holds the
+    # value of the payment. A11 8 decides that for an unlisted acquirer only, so here the owner has to.
+    new = flat(50.0, start=E2 + 2)
+    def paid(day):
+        return world(flat(until=E2 - 2), {"ACQ": new}, [swap(S[E2 - 2], 2.0, parts=(cash_part(30.0, S[day]),))])
+    assert reasons(paid(E2 - 1)) == {Reason.MISSING_TERMS}
+    assert returns(paid(E2), side) == near(0, 0.3 * side[1], 0)
+
+
+def test_a_claim_that_waits_at_no_rebalance_has_no_measured_share(side):
+    m = waiting(STOP + 3)
+    assert returns(m, side) == near(0.3 * side[1], 0, 0)
+    assert simulator.simulate(m, side[0]).waited[0]["largest_share"] is None
+
+
+def test_the_largest_share_is_the_largest_not_the_last():
+    # the four others halve before E2 and are back before E3. Equity E2: 0.005 + w + 4 w / 2; A is w of it there.
+    dip = steps((0, 100.0), (E2 - 2, 60.0), (E2 + 5, 100.0))
+    m = waiting(E3 + 3)
+    m = world(flat(until=STOP), {"NEW": flat(130.0, start=E3 + 3), **{f"F{k}": dip for k in range(1, 5)}},
+              [c for c in m.cessations["A"]])
+    m = replace(m, members={d: frozenset(["A", "F1", "F2", "F3", "F4"]) for d in m.members})
+    w = 0.995 / 5
+    got = simulator.simulate(m, SIDES["benchmark"][0]).waited[0]["largest_share"]
+    assert got == pytest.approx(w / (0.005 + w + 4 * w * 0.6))
+
+
+def test_the_short_window_ends_with_63_sessions_even_if_some_have_no_trade():
+    # F = E2 + 3 - 70: 70 sessions exist by the rank date but only 50 have a trade: the ordinary rule applies, and fails
+    first = 302 - 70
+    new = lambda i: 130.0 if i >= first and not first + 5 <= i < first + 25 else None
+    m = world(flat(until=first - 4), {"NEW": new}, [swap(S[first - 4], 1.0, S[first + 2], "NEW", listing_date=S[first],
+                                                         listing_source="l")])
+    with pytest.raises(PitAbort) as exc:
+        simulator.Data(m).adv("NEW", S[302], S[303], True)
+    assert exc.value.problems[0].reason is Reason.NO_ADV
+
+
+def test_dates_on_closed_days_before_the_acquirer_lists():
+    monday, sunday = sunday_before(STOP)
+    a = {"A": flat(until=monday)}
+    # effective on Saturday, listed on Sunday: both take effect on Monday, so the acquirer is not waited for
+    m = world(a["A"], {"NEW": flat(100.0, start=monday + 2)}, [swap(sunday - timedelta(1), 1.0, S[monday], "NEW",
+              listing_date=sunday, listing_source="l")])
+    assert m.cessations["A"][0].share_date == S[monday]
+    assert simulator.simulate(m, SIDES["benchmark"][0]).waited == []
+
+
+def test_the_swap_session_of_a_notice_dated_on_a_closed_day(side):
+    monday, sunday = sunday_before(W)
+    m = world(flat(until=monday), {"ACQ": steps((0, 50.0), (monday, 60.0))},
+              [swap(S[E1 + 4], 2.0, S[E1 + 5], cash_per_share=1.0, cash_date=S[E1 + 5]), suspended(sunday),
+               suspended(S[monday])])
+    c = m.cessations["A"][0]
+    assert (c.legal, c.effective, c.share_date, c.cash_date) == (S[E1 + 4], S[monday], S[monday], S[monday])
+    assert returns(m, side) == near(0, 0.21 * side[1], 0)
+
+
+def test_a_notice_on_the_legal_date_does_not_count_beside_a_later_one(side):
+    assert returns(past(E1 + 4, notices=[E1 + 4, W]), side) == near(0, 0.2 * side[1], 0)
+
+
+def test_new_shares_first_closed_on_the_last_session_are_usable_after_the_data():
+    m = waiting(LAST, share=S[STOP])
+    assert m.cessations["A"][0].share_date == S[LAST] + timedelta(1)
+
+
+def test_an_open_case_from_a_closed_day_is_shown_on_the_next_session():
+    monday, sunday = sunday_before(E1 + 3)
+    assert {p.on for p in fuzz.walk(with_case(sunday)) if p.reason is Reason.OPEN_CASE} == {S[monday]}
+
+
+def test_an_open_case_on_an_acquirer_whose_shares_never_arrive():
+    owed = world(flat(until=STOP), {"ACQ": flat(100.0)}, [swap(S[STOP], 1.0, S[MARK + 5])])
+    assert opened(with_case(S[E3 + 2], owed, who="ACQ"))
+
+
+def test_an_acquirer_action_on_a_closed_day_beside_the_first_close():
+    monday, sunday = sunday_before(E3 + 2)
+    pays = {"NEW": [Action("NEW", Kind.DIVIDEND, sunday, "x", amount=1.0)]}
+    ok = dict(basis_confirmed="c")
+    assert Reason.SAME_DAY_ORDER in reasons(waiting(monday, actions=pays, **ok))
+    # beside the swap's effective session it is long before F, and says nothing about the claim
+    stop, sunday = sunday_before(STOP)
+    pays = {"NEW": [Action("NEW", Kind.DIVIDEND, sunday, "x", amount=1.0)]}
+    m = world(flat(until=stop), {"NEW": flat(130.0, start=E3 + 3)},
+              [swap(S[stop], 1.0, S[stop], "NEW", listing_date=S[E3 + 3], listing_source="l", **ok)], actions=pays)
+    assert Reason.SAME_DAY_ORDER not in reasons(m)
+
+
+def test_an_unlisted_acquirer_is_in_scope_from_the_terms_to_its_first_close():
+    m = waiting(E3 + 3, first=E3 + 5, share=S[STOP])
+    claims = simulator.walk(simulator.Data(m), SIDES["benchmark"][0]).claims
+    assert {(a, b) for _, a, b in claims} == {(DOC, S[E3 + 6])}
+    never = waiting(E3 + 3, first=E3 + 5, share=S[STOP], terms_dated=None)
+    assert {a for _, a, _ in simulator.walk(simulator.Data(never), SIDES["benchmark"][0]).claims} == {S[0]}
