@@ -665,8 +665,8 @@ class Data:
         """
         start = self.session(record.effective)
         out = []
-        # nothing counts before the close of F (A11, 8); an acquirer that never lists leaves the parts their own dates
-        late = waits(self.m, record) and self.m.terminal <= self.acquirer_close(record, s)[0] <= self.m.sessions[-1]
+        # nothing counts before the close of F, but if the shares end at 0 documented cash still does (A11, 8)
+        close = self.acquirer_close(record, s)[0] if waits(self.m, record) else date.min
         # documents of the same terms are judged together, whatever their order (A9 §10)
         since = {c.terms_dated for c in self.m.cessations.get(s, []) if c.kind == record.kind}
 
@@ -714,7 +714,8 @@ class Data:
                              "payments")  # A11, 13: every one counts
             if counted[0][0] < start:
                 fail(Reason.CONFLICTING_EVIDENCE, "paid before the record takes effect")
-            if counted[-1][0] >= self.m.terminal or late:
+            if max(counted[-1][0], close) >= self.m.terminal and not (
+                    part.type == "cash" and close > self.m.sessions[-1] and counted[-1][0] < self.m.terminal):
                 fail(Reason.MISSING_TERMS, "not settled by the terminal mark")
             out.append((name, counted))
         return out
