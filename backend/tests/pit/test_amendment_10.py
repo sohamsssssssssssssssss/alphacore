@@ -886,7 +886,9 @@ def test_the_scope_of_an_acquirer_goes_back_to_the_oldest_document():
 def test_two_companies_give_one_acquirer_different_listing_dates():
     def both(day):
         f = replace(swap(S[STOP], 1.0, S[STOP + 9], "NEW", listing_date=S[day], listing_source="l"), security="F1")
-        m = waiting(E3, first=E3 + 2)
+        m = world(flat(until=STOP), {"NEW": flat(130.0, start=E3 + 2), "F5": flat(), "F6": flat()},
+                  waiting(E3).cessations["A"])
+        m = replace(m, members={d: v | {"F5", "F6"} for d, v in m.members.items()})  # four are left when two stop
         rows = {**m.rows, "F1": {d: r for d, r in m.rows["F1"].items() if d < S[STOP]}}
         return simulator.placed(replace(m, rows=rows, cessations={**m.cessations, "F1": [f]}))
 

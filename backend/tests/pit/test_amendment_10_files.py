@@ -520,7 +520,8 @@ def test_a_share_event_of_the_second_security_is_found(tmp_path, how):
                         f'"PREFCO","P Ltd.","P1","Redemption","10","{DAYS[I[STOP] - 1]:%d-%b-%Y}","-","-","-"\n')
         rehash(root)
         got = loader.load(root, universe, WINDOW)
-    assert list(got.part_events.values()) == [{day}]
+    # in its own series there is also a redemption the record does not have
+    assert list(got.part_events.values()) == [{day} | ({DAYS[I[STOP] - 1]} if how == "its own series" else set())]
     assert Reason.MISSING_TERMS in gate(got)
 
 

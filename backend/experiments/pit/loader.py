@@ -684,6 +684,7 @@ def _load(root, universe_path, window):
         # read_zip holds the month, so a date after the rank date has no session in between
         if (rank - lists[ym].as_of).days > 5 and lists[ym].as_of != APRIL_2013_LIST:
             raise _abort(Reason.LIST_SCHEMA, f"list dated {lists[ym].as_of}, more than 5 days before {rank}")
+    redeemed = {(p.isin, p.series) for found in parts for p in found if any(x.type == "redemption" for x in p.payments)}
     for key in sorted(seconds):  # its dividends, and every date its share count changes or may change (A11, 13 and 15)
         company = chains.security_of.get(key[0])
         dates, dividends = part_events[key], part_dividends[key]
@@ -702,8 +703,8 @@ def _load(root, universe_path, window):
             for x in readings or ():
                 if x.kind is ac.Kind.DIVIDEND:
                     dividends.setdefault(r["ex_date"], []).append(x.amount)
-            # its own redemption is a payment; interest is a payment the rules do not name
-            harmless = re.fullmatch(r"redemption( of [a-z ]*shares?)?", words) if readings is None else (
+            # its own redemption is a payment, if the record has it; interest is a payment the rules do not name
+            harmless = key in redeemed and re.fullmatch(r"redemption( of [a-z ]*shares?)?", words) if readings is None else (
                 {x.kind for x in readings} <= {ac.Kind.DIVIDEND, ac.Kind.NO_EFFECT} and "interest" not in words)
             if not harmless:
                 dates.add(r["ex_date"])

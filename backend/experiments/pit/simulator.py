@@ -444,6 +444,9 @@ class Data:
         sessions, on = self.m.sessions, record.effective
         if waits(self.m, record):
             on = self.session(record.listing_date)
+            if any(c.acquirer == record.acquirer and c.listing_date != record.listing_date and waits(self.m, c)
+                   for records in self.m.cessations.values() for c in records):
+                raise stop(Reason.CONFLICTING_EVIDENCE, "records give the acquirer different listing dates", s, on)
             before = [d for d in _observed(self.m, record.acquirer, record.effective, on) if d < on]
             if before:
                 raise stop(Reason.CONFLICTING_EVIDENCE, "acquirer trades before its documented listing date", s, before[0])
@@ -487,6 +490,10 @@ class Data:
         """
         if problem := self.off_basis(record, s) or self.inside_delayed_open(record, s):
             return problem
+        # a swap session known only from notices dated on a closed day (A10 §1) is ordered like a closed-day date
+        notices = [on for c in self.m.cessations.get(s, []) if c.kind == "suspension"
+                   and (on := c.effective or c.suspended) and self.session(on) == record.effective]
+        loose = bool(record.legal) and not any(on in self.index for on in notices)
         own, pairs = record.acquirer == s, []  # (the record's date, whose action, closed-day rule, ordinary rule)
         if record.kind == "swap":
             pairs.append((record.share_date, record.acquirer, True, False))
@@ -498,7 +505,7 @@ class Data:
             for d, counts, scheme in self._dated(who):
                 if self.session(d) != self.session(day) or (own and d == record.effective):
                     continue
-                if (closed and not (d in self.index and day in self.index)) or (
+                if (closed and (loose and day == record.effective or not (d in self.index and day in self.index))) or (
                         ordinary and counts and not (scheme and who == s)):  # its own row is the record's (A5 §1)
                     return Problem(Reason.SAME_DAY_ORDER, f"claim from {s}: the action dated {d} and the record's "
                                    f"date {day} take effect on one session", who, d)  # CASES shows the action's date
@@ -853,8 +860,9 @@ def walk(data, config, sensitivity=False):
                 later = sessions[bisect_right(sessions, valued):]
                 end = max(end, next((d for d in later if data.observed(acquirer, d)), end))
         start = record.effective
-        if record.legal or record.listing_date:  # what the basis of the terms rests on (A9 §9, A10 §§1-2)
-            start = min(start, record.terms_dated or sessions[0])
+        if record.legal or record.listing_date or record.parts:  # what the basis of the terms rests on (A9 §§9-10)
+            start = min(start, *(c.terms_dated or sessions[0] for c in data.m.cessations[record.security]
+                                 if c.kind == record.kind))
         claims.append((record.acquirer, start, end))
 
     def confirmed(record, s, through, day):
