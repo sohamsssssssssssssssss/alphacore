@@ -1,0 +1,286 @@
+"""research/universe/cases/build_terms.py on made-up cases, read back through the real loader."""
+import csv
+import io
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from experiments.pit.inputs import Market
+from experiments.pit.loader import load
+from experiments.pit.simulator import Data
+
+from .archive_helpers import NAMES, WINDOW, closes, universe_file, write_archive
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "research/universe/cases"))
+import build_terms as bt  # noqa: E402
+
+SHA = "a" * 64
+
+
+def f(value, doc="d"):
+    out = {"value": value}
+    if value not in ("not found", "not applicable", "DISPUTED"):
+        out.update(url=f"https://example.invalid/{doc}", sha256=SHA)
+    return out
+
+
+def case(n, list_=2, open_=None, suspensions=None, purpose=None, ex_date=None, **facts):
+    name = NAMES[n]
+    c = {"id": f"L{list_}-{name}", "list": list_, "symbol": name, "facts": {k: f(v, k) for k, v in facts.items()}}
+    for key, value in (("open", open_), ("suspensions", suspensions), ("purpose", purpose), ("ex_date", ex_date)):
+        if value:
+            c[key] = value
+    return c
+
+
+def swap(n, **over):
+    facts = dict(event_type="merger", holder_outcome="swap", suspended_date="2013-05-02", effective_date="2013-05-06",
+                 swap_new_shares=3, swap_old_shares=2, acquirer_symbol=NAMES[50], shares_available_date="2013-05-20",
+                 terms_dated="2013-01-10", cash_per_share="not applicable", cash_available_date="not applicable")
+    facts.update(over)
+    return case(n, **facts)
+
+
+def cash(n, **over):
+    facts = dict(event_type="voluntary_delisting", holder_outcome="cash", suspended_date="2013-05-02",
+                 effective_date="2013-05-06", cash_per_share=120, cash_available_date="2013-05-20",
+                 terms_dated="2013-01-10")
+    facts.update(over)
+    return case(n, **facts)
+
+
+def records(files, name):
+    return [json.loads(line) for line in files[f"{name}.jsonl"].decode().splitlines()]
+
+
+def run(cases):
+    files, rows, status = bt.build(cases, b"{}")
+    return files, {r[0]: r[2] for r in rows}, status
+
+
+def loaded(tmp_path, files, export_rows=(), series=None):
+    terms = {n: records(files, n) for n in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations")}
+    root = write_archive(tmp_path / "a", series=series, export_rows=export_rows, terms=terms)
+    return load(root, universe_file(tmp_path, []), WINDOW)
+
+
+def of_terms(got):
+    """Problems other than the helper's filler names, which are listed and never trade."""
+    return [p for p in got.problems if not p.symbol.startswith("Z")]
+
+
+def data(got):
+    return Data(Market(got.sessions, got.rows, got.actions, {}, got.terminal, cessations=got.cessations))
+
+
+def security(got, symbol):
+    return next(s for s in got.cessations if got.symbol(s) == symbol)
+
+
+def test_each_kind_loads_and_is_complete_for_the_simulator(tmp_path):
+    cases = [
+        swap(1),
+        cash(2),
+        case(3, event_type="insolvency_resolution", holder_outcome="cancelled", suspended_date="2013-05-02",
+             effective_date="2013-05-06", cash_per_share=0),
+        case(4, event_type="insolvency_resolution", holder_outcome="continues", suspended_date="2013-05-02",
+             effective_date="2013-05-06", swap_new_shares=1, swap_old_shares=10,
+             acquirer_symbol="not applicable"),
+        case(5, event_type="suspension", holder_outcome="none_documented", suspended_date="2013-05-02"),
+    ]
+    files, reasons, status = run(cases)
+    assert not reasons and set(status.values()) == {"record"}
+    got = loaded(tmp_path, files)
+    assert not of_terms(got)
+    kinds = {got.symbol(s): sorted(r.kind for r in v) for s, v in got.cessations.items()}
+    assert kinds == {NAMES[1]: ["suspension", "swap"], NAMES[2]: ["cash", "suspension"],
+                     NAMES[3]: ["cancelled", "suspension"], NAMES[4]: ["reduction", "suspension"],
+                     NAMES[5]: ["suspension"]}
+    d, day = data(got), date(2013, 6, 3)
+    got_swap = d.consideration(security(got, NAMES[1]), day)
+    assert (got_swap.ratio, got_swap.share_date, got_swap.terms_dated) == (1.5, date(2013, 5, 20), date(2013, 1, 10))
+    assert got.symbol(got_swap.acquirer) == NAMES[50] and got_swap.basis_confirmed == ""
+    got_cash = d.consideration(security(got, NAMES[2]), day)
+    assert (got_cash.cash_per_share, got_cash.cash_date) == (120, date(2013, 5, 20))
+    assert d.consideration(security(got, NAMES[3]), day).kind == "cancelled"
+    assert d.consideration(security(got, NAMES[4]), day) is None  # a reduction without cash is an action
+    assert d.consideration(security(got, NAMES[5]), day) is None
+
+
+def test_every_record_names_its_document_and_sha256():
+    files, _, _ = run([swap(1), cash(2)])
+    for r in records(files, "cessations"):
+        assert "https://example.invalid/" in r["source"] and f"sha256 {SHA}" in r["source"]
+
+
+def test_a_swap_with_cash(tmp_path):
+    files, reasons, _ = run([swap(1, cash_per_share=7.5, cash_available_date="2013-05-21")])
+    assert not reasons
+    got = loaded(tmp_path, files)
+    record = data(got).consideration(security(got, NAMES[1]), date(2013, 6, 3))
+    assert (record.cash_per_share, record.cash_date, record.ratio) == (7.5, date(2013, 5, 21), 1.5)
+
+
+def test_two_suspensions_of_one_company():
+    episodes = [{"suspended_date": f("2013-04-02"), "resumed_date": f("2013-04-10")},
+                {"suspended_date": f("2013-05-02")}]
+    files, _, _ = run([case(5, suspensions=episodes, event_type="suspension", holder_outcome="none_documented",
+                            suspended_date="DISPUTED")])
+    assert [(r["kind"], r["effective"]) for r in records(files, "cessations")] == [
+        ("suspension", "2013-04-02"), ("suspension", "2013-05-02")]
+
+
+def test_a_case_missing_a_needed_field_gets_no_record_at_all():
+    bad = [swap(1, shares_available_date="not found"), swap(2, swap_new_shares="not found"),
+           swap(3, terms_dated="not found"), swap(4, effective_date="not found"),
+           swap(5, cash_per_share="not found"), swap(6, cash_per_share=7.5, cash_available_date="not found"),
+           cash(7, cash_per_share="not found"), cash(8, cash_available_date="DISPUTED"),
+           cash(9, cash_per_share=0), swap(10, acquirer_symbol="not found"),
+           case(11, event_type="suspension", holder_outcome="none_documented", suspended_date="not found"),
+           swap(12, open_="several resulting companies")]
+    files, reasons, status = run(bad)
+    assert files["cessations.jsonl"] == b"" and set(status.values()) == {"open"}
+    assert set(reasons) == {c["id"] for c in bad}
+    assert reasons[bad[0]["id"]] == "shares_available_date: not found"
+    assert reasons[bad[-1]["id"]] == "several resulting companies"
+
+
+def test_a_disputed_field_no_record_needs_does_not_block():
+    files, reasons, _ = run([case(3, event_type="DISPUTED", holder_outcome="none_documented",
+                                  suspended_date="2013-05-02", announced_date="DISPUTED",
+                                  cash_per_share="not found", effective_date="not found")])
+    assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]
+
+
+def test_an_amount_stated_as_zero_is_written_as_zero():
+    files, _, _ = run([case(3, event_type="insolvency_resolution", holder_outcome="cancelled",
+                            suspended_date="2013-05-02", effective_date="2013-05-06", cash_per_share=0)])
+    assert next(r for r in records(files, "cessations") if r["kind"] == "cancelled")["cash_per_share"] == 0
+
+
+def test_no_cessation_and_schemes_of_a_trading_name_need_nothing():
+    files, reasons, status = run([
+        case(1, event_type="no_cessation", holder_outcome="none_documented", suspended_date="not applicable"),
+        case(2, list_=3, purpose="Scheme Of Arrangement", ex_date="2013-05-06", new_shares=1, old_shares=1),
+        case(3, list_=1, purpose="Interim Dividend - Rs 3 Per Share", ex_date="2013-05-06", event_type="dividend",
+             dividend_type="interim", dividend_per_share=3, ex_date_=None)])
+    assert not reasons and set(status.values()) == {"none"}
+    assert files["actions.jsonl"] == files["cessations.jsonl"] == b""
+
+
+def dividend(n, purpose, documented=None, **over):
+    facts = dict(event_type="dividend", dividend_type="final", dividend_per_share=0.85)
+    facts.update(over)
+    out = case(n, list_=1, purpose=purpose, ex_date="2013-05-06", **facts)
+    if documented:
+        out["facts"]["ex_date"] = f(documented)
+    return out
+
+
+def test_an_unclear_row_gets_typed_records_that_replace_it(tmp_path):
+    rows = [(NAMES[1], "Annual General Meeting- Re 0.85 Per Share", date(2013, 5, 6)),
+            (NAMES[2], "Dividend Re1/- Per Share + Rights Issue 5:6", date(2013, 5, 6))]
+    cases = [dividend(1, rows[0][1]),
+             dividend(2, rows[1][1], event_type="dividend+rights", dividend_type="unstated", dividend_per_share=1,
+                      rights_new=5, rights_held=6, rights_issue_price=50)]
+    files, reasons, _ = run(cases)
+    assert not reasons
+    got = loaded(tmp_path, files, export_rows=rows)
+    assert not of_terms(got)
+    by = {records_[0].symbol: sorted((a.kind.value, a.amount, a.component, a.a, a.issue_price) for a in records_)
+          for records_ in got.actions.values()}
+    assert by == {NAMES[1]: [("dividend", 0.85, "final", None, None)],
+                  NAMES[2]: [("dividend", 1, "", None, None), ("rights", None, "", 5, 50)]}
+
+
+def test_documents_that_give_another_ex_date_or_no_dividend_leave_the_row_open():
+    files, reasons, _ = run([dividend(1, "Interim Divdend", documented="2013-05-13"),
+                             dividend(2, "Interim Dividend", event_type="none_declared",
+                                      dividend_per_share="not found")])
+    assert files["actions.jsonl"] == b"" and len(reasons) == 2
+
+
+def test_the_same_input_gives_the_same_bytes_whatever_the_order():
+    cases = [swap(1), cash(2), swap(3, terms_dated="not found")]
+    first, second = bt.build(cases, b'{"x": 1}'), bt.build(cases[::-1], b'{"x": 1}')
+    assert first[0] == second[0] and first[1] == second[1]
+    assert first[0]["holidays.json"] == b'{"x": 1}'
+    assert all(first[0][f"{n}.jsonl"] == b"" for n in ("notices", "isin_links", "reviews", "confirmations"))
+
+
+def test_the_command_writes_the_files_and_the_list(tmp_path):
+    (tmp_path / "cases.json").write_text(json.dumps([swap(1), swap(2, terms_dated="not found")]))
+    (tmp_path / "holidays.json").write_bytes(b"{}")
+    out = tmp_path / "out"
+    bt.main(["--cases", str(tmp_path / "cases.json"), "--holidays", str(tmp_path / "holidays.json"),
+             "--out", str(out)])
+    listed = list(csv.reader(io.StringIO((out / "not_converted.csv").read_text())))
+    assert listed == [["id", "symbol", "reason"], [f"L2-{NAMES[2]}", NAMES[2], "terms_dated: not found"]]
+    assert sorted(p.name for p in out.iterdir()) == sorted(
+        [f"{n}.jsonl" for n in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations")]
+        + ["holidays.json", "not_converted.csv"])
+
+
+@pytest.mark.parametrize("extra", [dict(additional_cash_per_share=75.48), dict(entity_2="Second Co"),
+                                   dict(suspended_date="not found"), dict(suspended_date="DISPUTED")])
+def test_a_swap_the_loader_would_only_half_hold_gets_nothing(extra):
+    files, reasons, _ = run([swap(1, **extra)])
+    assert files["cessations.jsonl"] == b"" and reasons
+
+
+def test_a_capital_reduction_with_no_record_and_no_export_row_is_open():
+    facts = dict(event_type="capital_reduction", holder_outcome="continues", suspended_date="2013-05-02")
+    files, reasons, _ = run([case(4, **facts)])
+    assert files["cessations.jsonl"] == b"" and reasons
+    covered = case(4, **facts)
+    covered["export_row"] = "Capital Reduction Rs 10 To Rs 3.30 / Consolidation Rs 3.30 To Rs.10"
+    files, reasons, _ = run([covered])
+    assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]
+
+
+def test_an_acquirer_that_lists_long_after_the_effective_date_is_written_and_stops_the_loader(tmp_path):
+    """The rules abort here (A4 §8b): the converter writes what the documents say and works around nothing."""
+    series = closes()
+    series[NAMES[50]] = {d: v for d, v in series[NAMES[50]].items() if d > date(2013, 7, 1)}
+    files, reasons, _ = run([swap(1)])
+    assert not reasons
+    got = loaded(tmp_path, files, series=series)
+    assert [(p.reason.value, p.symbol) for p in of_terms(got) if p.symbol == NAMES[50]][:1] == [
+        ("UNMATCHED_ACTION_ROW", NAMES[50])]
+
+
+def test_a_cancellation_after_the_window_counts_for_nothing_so_only_the_suspension_is_written():
+    """A4 §10. The date held for these is often the delisting date, so no cancellation record is written."""
+    late = case(5, holder_outcome="cancelled", effective_date="2023-12-18", suspended_date="2023-08-22",
+                cash_per_share=0)
+    files, reasons, _ = run([late])
+    assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]
+
+
+def test_weekly_trading_after_a_suspension_needs_the_date_of_the_later_stop():
+    """The loader ends a suspension once the shares trade again, so the second stop needs its own record."""
+    facts = dict(holder_outcome="none_documented", suspended_date="2013-05-02", trade_for_trade_end="2013-09-30")
+    files, reasons, _ = run([case(6, **facts)])
+    assert files["cessations.jsonl"] == b"" and reasons
+    both = case(6, **facts)
+    both["suspensions"] = [{"suspended_date": both["facts"]["suspended_date"]},
+                           {"suspended_date": {**both["facts"]["suspended_date"], "value": "2013-10-01"}}]
+    files, reasons, _ = run([both])
+    assert not reasons
+    assert [r["effective"] for r in records(files, "cessations")] == ["2013-05-02", "2013-10-01"]
+
+
+def test_an_undated_cancellation_under_a_plan_approved_after_the_window_writes_only_the_suspension():
+    facts = dict(holder_outcome="cancelled", effective_date="not found", suspended_date="2022-10-07")
+    assert run([case(7, **facts)])[1]
+    files, reasons, _ = run([case(7, plan_approved_date="2026-02-12", **facts)])
+    assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]
+
+
+def test_a_later_stop_after_the_window_needs_no_date():
+    late = case(8, holder_outcome="none_documented", suspended_date="2023-03-13", trade_for_trade_end="2023-10-03")
+    files, reasons, _ = run([late])
+    assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]

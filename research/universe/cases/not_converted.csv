@@ -1,0 +1,29 @@
+id,symbol,reason
+L1-GRINFRA-2022-11-17,GRINFRA,event_type: none_declared
+L1-MOIL-2022-02-17,MOIL,"the documents give ex-date 2022-02-24, the export row 2022-02-17"
+L2-ADVANTA,ADVANTA,merger also issues 3 UPL preference shares per share to equity holders; a swap record holds only the acquirer's shares and cash
+L2-ALOKTEXT,ALOKTEXT,capital reduction with no dated ratio and no export row that states it
+L2-AMTEKAUTO,AMTEKAUTO,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-BRFL,BRFL,traded weekly after the suspension; no document gives the date of the later stop
+L2-CAIRN,CAIRN,merger also issues redeemable preference shares to equity holders; a swap record holds only the acquirer's shares and cash
+L2-CASTEXTECH,CASTEXTECH,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-CASTROL,CASTROL,cash_available_date: not found
+L2-DHFL,DHFL,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-ESSAROIL,ESSAROIL,additional_cash_per_share is documented and no record can hold it
+L2-FKONCO,FKONCO,cash_available_date: DISPUTED
+L2-FUTUREVENT,FUTUREVENT,capital reduction with no dated ratio and no export row that states it
+L2-GEOMETRIC,GEOMETRIC,merger also issues 3D PLM preference or equity shares to equity holders; a swap record holds only the acquirer's shares and cash
+L2-GITANJALI,GITANJALI,traded weekly after the suspension; no document gives the date of the later stop
+L2-HEXAWARE,HEXAWARE,cash_available_date: DISPUTED
+L2-JPINFRATEC,JPINFRATEC,cash_per_share: not found
+L2-KWALITY,KWALITY,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-MAXINDIA,MAXINDIA,merger also issues 1 Advaita share per 5 shares to equity holders; a swap record holds only the acquirer's shares and cash
+L2-MONSANTO,MONSANTO,shares_available_date: not found
+L2-OPTOCIRCUI,OPTOCIRCUI,traded weekly after the suspension; no document gives the date of the later stop
+L2-POLARIS,POLARIS,cash_available_date: DISPUTED
+L2-SINTEX,SINTEX,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-SUJANATOW,SUJANATOW,effective_date: not found
+L2-SUPPETRO,SUPPETRO,cash_available_date: not found
+L2-TUBEINVEST,TUBEINVEST,capital reduction with no dated ratio and no export row that states it
+L2-UTTAMSTL,UTTAMSTL,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-VARUNSHIP,VARUNSHIP,effective_date: not found
