@@ -348,6 +348,7 @@ def test_rows_of_the_old_company_after_its_last_trade(tmp_path):
     row = lambda day: [("N05", "Dividend - Rs 20 Per Share", day)]
     got = same_symbol(tmp_path, row(DAYS[I[STOP] + 2]), late)
     assert [a.amount for a in got.actions["INEN05"]] == [20.0] and not got.actions.get("INENEW")
+    assert Reason.UNMATCHED_ACTION_ROW not in {p.reason for p in got.problems}
     (tmp_path / "b").mkdir()
     got = same_symbol(tmp_path / "b", row(DAYS[I[STOP] + 7]), late)
     assert Reason.UNMATCHED_ACTION_ROW in gate(got)
@@ -431,25 +432,29 @@ def second_rows(tmp_path, *rows, series=None, records=None, symbol="PREFCO", **t
 def test_dividends_of_the_second_security_in_the_official_file(tmp_path):
     unpaid = DAYS[I[PREF] - 1]
     got = second_rows(tmp_path, ("P1", "Dividend - Rs 2 Per Share", unpaid))
-    assert got.part_dividends == {("INEPREF", "P1"): {unpaid}} and Reason.MISSING_TERMS in gate(got)
+    assert got.part_dividends == {("INEPREF", "P1"): {unpaid: [2.0]}} and Reason.MISSING_TERMS in gate(got)
     known = second_rows(tmp_path / "b", ("P1", "Dividend - Rs 0.5 Per Share", PAID))  # PARTS has its payment
     assert gate(known) == set()
     # typed for the second security: a dividend is no share event, and a no-effect record takes the row away
     typed = {"symbol": "PREFCO", "kind": "dividend", "ex_date": iso(unpaid), "source": "x", "amount": 2.0}
     got = second_rows(tmp_path / "c", actions=[typed])
-    assert got.part_events == {("INEPREF", "P1"): set()} and got.part_dividends == {("INEPREF", "P1"): {unpaid}}
+    assert got.part_events == {("INEPREF", "P1"): set()} and got.part_dividends == {("INEPREF", "P1"): {unpaid: [2.0]}}
     idle = {"symbol": "PREFCO", "kind": "no_effect_scheme", "ex_date": iso(unpaid), "source": "x", "row": "Dividend - Rs 2 Per Share"}
     got = second_rows(tmp_path / "d", ("P1", "Dividend - Rs 2 Per Share", unpaid), actions=[idle])
-    assert got.part_dividends == {("INEPREF", "P1"): set()} and gate(got) == set()
+    assert got.part_dividends == {("INEPREF", "P1"): {}} and gate(got) == set()
 
 
 def test_rows_of_a_second_security_that_never_trades(tmp_path):
-    """Nothing links its ISIN to a symbol; NSE lists such a series under a symbol of the companies in the record."""
+    """Nothing links its ISIN to a symbol, so any row of its series may be meant until a typed record quotes it."""
     redeemed = {**PARTS[1], "payments": [{"type": "redemption", "amount": 9.0, "paid": iso(PAID), "source": "s"}]}
-    for k, symbol in enumerate(("N05", "NEWCO")):
+    for k, symbol in enumerate(("N05", "NEWCO", "OTHER")):
         got = second_rows(tmp_path / str(k), ("P1", SPLIT_ROW, DAYS[I[PAID] - 5]), series={"PREFCO": {}}, symbol=symbol,
                           records=[swap(parts=[redeemed])])
         assert got.part_events == {("INEPREF", "P1"): {DAYS[I[PAID] - 5]}} and gate(got) == {Reason.MISSING_TERMS}
+    idle = {"symbol": "OTHER", "kind": "no_effect_scheme", "ex_date": iso(DAYS[I[PAID] - 5]), "source": "x", "row": SPLIT_ROW}
+    got = second_rows(tmp_path / "idle", ("P1", SPLIT_ROW, DAYS[I[PAID] - 5]), series={"PREFCO": {}}, symbol="OTHER",
+                      records=[swap(parts=[redeemed])], actions=[idle])
+    assert gate(got) == set()
 
 
 def test_a_capital_reduction_record_of_the_second_security(tmp_path):
@@ -558,3 +563,49 @@ def test_an_open_case_is_found_by_symbol_where_the_company_rows_have_a_hole(tmp_
 def test_the_words_of_an_open_case_stay_in_their_cell(tmp_path):
     got = load(tmp_path, open_cases=[{**CASE, "missing": "the date | or\nthe ratio"}])
     assert [r[4] for r in prepared(got).cases()] == ["the date / or the ratio"]
+
+
+# ---------------------------------------------------------------- found by the third review
+
+@pytest.mark.parametrize("purpose, event", [
+    ("Redemption", False), ("Redemption Of Preference Shares", False), ("Annual General Meeting", False),
+    ("Redemption And Final Dividend - Rs 2", True), ("Redemption / Face Value Split From Rs 10 To Rs 5", True),
+    ("Interest Payment", True), ("Fv Chng Frm 10 To 5", True), ("Bonus 1:1", True)])
+def test_what_a_row_of_a_second_security_says(tmp_path, purpose, event):
+    day = DAYS[I[PREF] - 3]
+    got = second_rows(tmp_path, ("P1", purpose, day))
+    assert got.part_events == {("INEPREF", "P1"): {day} if event else set()}
+    assert gate(got) == ({Reason.MISSING_TERMS} if event else set())
+
+
+def test_a_typed_record_clears_only_the_row_it_quotes(tmp_path):
+    day, rows = DAYS[I[PREF] - 3], ("Dividend - Rs 2 Per Share", SPLIT_ROW, "Special Dividend - Rs 3 Per Share")
+    idle = {"symbol": "PREFCO", "kind": "no_effect_scheme", "ex_date": iso(day), "source": "x", "row": rows[0]}
+    got = second_rows(tmp_path, *[("P1", p, day) for p in rows], actions=[idle])
+    assert got.part_events == {("INEPREF", "P1"): {day}} and got.part_dividends == {("INEPREF", "P1"): {day: [3.0]}}
+
+
+def test_a_row_under_a_later_symbol_of_the_second_security(tmp_path):
+    day = DAYS[I[PREF] - 3]
+    root, universe = archive(tmp_path)
+    (root / "symbolchange.csv").write_text(f"NAME,OLD,NEW,DATE\nx,PREFCO,PREFNEW,{DAYS[-1] + timedelta(90):%d-%b-%Y}\n")
+    path = root / "actions" / "nse.csv"
+    path.write_text(path.read_text() + f'"PREFNEW","P Ltd.","P1","{SPLIT_ROW}","10","{day:%d-%b-%Y}","-","-","-"\n')
+    rehash(root)
+    assert gate(loader.load(root, universe, WINDOW)) == {Reason.MISSING_TERMS}
+
+
+def test_a_typed_record_that_quotes_a_row_of_the_second_security_is_not_the_company_s(tmp_path):
+    # both trade as N05; the record quotes the P1 row
+    root, universe = archive(tmp_path)
+    day = DAYS[I[PREF] - 3]
+    for d in (d for d in DAYS if d >= PREF):
+        rewrite(root / "bhavcopy" / name(d), d, "PREFCO,", "N05,")
+    path = root / "actions" / "nse.csv"
+    path.write_text(path.read_text() + f'"N05","P Ltd.","P1","{SPLIT_ROW}","10","{day:%d-%b-%Y}","-","-","-"\n')
+    record = {"symbol": "N05", "kind": "split", "ex_date": iso(day), "source": "x", "old_shares": 1, "new_shares": 2,
+              "row": SPLIT_ROW}
+    (root / "terms" / "actions.jsonl").write_text(json.dumps(record) + "\n")
+    rehash(root)
+    got = loader.load(root, universe, WINDOW)
+    assert not got.actions.get("INEN05") and got.part_events == {("INEPREF", "P1"): {day}}

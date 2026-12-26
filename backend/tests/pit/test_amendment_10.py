@@ -788,14 +788,19 @@ def test_an_unlisted_acquirer_is_in_scope_from_the_terms_to_its_first_close():
 def test_a_dividend_of_the_second_security_in_the_official_file_needs_its_payment(side):
     def of(day, *payments):
         m = with_parts(security(0.5, payments), closes=[(E2 + 3, 40.0)])
-        return replace(m, part_dividends={("INEPREF", "P1"): {S[day]}})
+        return replace(m, part_dividends={("INEPREF", "P1"): {S[day]: official}})
 
+    official = [5.0]
     for day in (STOP, E2 + 1, E2 + 3):
         assert reasons(of(day)) == {Reason.MISSING_TERMS}
     for day in (STOP - 1, E2 + 4):   # before the swap session, and after the first close, it is not ours
         assert returns(of(day), side) == near(0, 0.2 * side[1], 0)
-    paid = of(E2 + 1, dividend(5.0, E2 + 1, E2 + 2))
-    assert returns(paid, side) == near(0, 0.225 * side[1], 0)
+    paid = lambda: of(E2 + 1, dividend(5.0, E2 + 1, E2 + 2))
+    assert returns(paid(), side) == near(0, 0.225 * side[1], 0)
+    official = [None]                # stated as a percentage: the document decides
+    assert returns(paid(), side) == near(0, 0.225 * side[1], 0)
+    for official in ([5.0, 3.0], [5.0, None], [4.0]):   # one more on that date, or another amount
+        assert reasons(paid()) == {Reason.MISSING_TERMS}
 
 
 def test_the_edges_of_the_doubt_about_a_second_security(side):
