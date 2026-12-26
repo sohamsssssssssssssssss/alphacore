@@ -55,6 +55,7 @@ class Reason(str, Enum):
     UNREADABLE_PURPOSE = "UNREADABLE_PURPOSE"
     REVIEW_UNCONFIRMED = "REVIEW_UNCONFIRMED"
     EFFECTIVE_ON_EXECUTION = "EFFECTIVE_ON_EXECUTION"
+    OPEN_CASE = "OPEN_CASE"
 
 
 @dataclass(frozen=True)
@@ -66,6 +67,7 @@ class Problem:
     # what CASES may add (Amendment 9 §1): archive paths, and where a program error was raised
     paths: tuple = field(default=(), compare=False)
     where: str | None = field(default=None, compare=False)
+    case: tuple = field(default=(), compare=False)  # (event, missing fact) of an open case (Amendment 10 §6)
 
 
 def raised_at(exc):

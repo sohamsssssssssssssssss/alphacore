@@ -26,8 +26,8 @@ class Row:
     isin: str
 
 
-def parse_bhavcopy(data, day):
-    """EQ/BE/BZ rows of one zipped bhavcopy. Any schema fault stops the run."""
+def parse_bhavcopy(data, day, also=frozenset()):
+    """EQ/BE/BZ rows, and those of the (isin, series) in `also`, of one zipped bhavcopy. Any schema fault stops the run."""
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             (name,) = z.namelist()
@@ -41,7 +41,7 @@ def parse_bhavcopy(data, day):
             f = dict(zip(HEADER, cells))
             if f["TIMESTAMP"].upper() != stamp:
                 raise ValueError(f"row dated {f['TIMESTAMP']}")
-            if f["SERIES"] not in SERIES:
+            if f["SERIES"] not in SERIES and (f["ISIN"], f["SERIES"]) not in also:
                 continue
             numbers = [float(f[k]) for k in ("OPEN", "CLOSE", "PREVCLOSE", "TOTTRDQTY")]
             if not all(0 <= x < float("inf") for x in numbers) or not f["SYMBOL"] or not f["ISIN"]:

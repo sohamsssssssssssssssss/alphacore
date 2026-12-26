@@ -56,6 +56,7 @@ TABLE = {
     Reason.REVIEW_UNCONFIRMED: ("Terms read from text need a second source.", SOURCE + "the terms."),
     Reason.EFFECTIVE_ON_EXECUTION: ("Whether a factor or a record dated here applies cannot be decided from the "
                                     "documents.", SOURCE + "whether it applies on that date."),
+    Reason.OPEN_CASE: ("A fact about an event is in no official document found.", SOURCE + "the missing fact."),
 }
 
 def crashed(where):
@@ -98,12 +99,18 @@ def rows(market, symbol, data, walk):
         shown = [x for x in p.paths if not x.startswith(ONE_ARM)]
         # a bad file and a fault in the program look alike to the loader, so both are said
         event = "; ".join([f"file: {', '.join(shown)}"] * bool(shown) + [p.where] * bool(p.where)) or event
-        found.add((name or "-", on.isoformat() if on else "-", event, *TABLE[p.reason]))
+        sentence, document = TABLE[p.reason]
+        if p.case:  # the words of the input file (Amendment 10 §6), kept inside one table cell
+            event, document = (" ".join(x.replace("|", "/").split()) for x in p.case)
+        found.add((name or "-", on.isoformat() if on else "-", event, sentence, document))
 
     for p in data:
         s = next((s for s in market.rows if p.on and symbol(s, p.on) == p.symbol), None)
         add(p, p.symbol, p.on, _records(market, s) if s is not None else [])
     for p in walk:
+        if p.case:  # dated by its own `from`
+            add(p, symbol(p.symbol, p.on), p.on, [])
+            continue
         records = _records(market, p.symbol)
         on = max((day for day, _ in records if p.on and day <= p.on), default=None)
         add(p, symbol(p.symbol, on or p.on) if p.symbol else None, on, records)

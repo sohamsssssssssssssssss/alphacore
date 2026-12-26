@@ -97,7 +97,7 @@ class Prepared:
         for arm in ARMS:
             market = Market(loaded.sessions, loaded.rows, loaded.actions, loaded.members[arm], loaded.terminal,
                             loaded.cessations, loaded.weekend, loaded.reviews, loaded.confirmed,
-                            loaded.scheme_dates)
+                            loaded.scheme_dates, loaded.part_closes, loaded.open_cases)
             self.data[arm] = simulator.Data(market, self.events)
             try:
                 self.walks[arm] = simulator.walk(self.data[arm], config)
@@ -116,6 +116,9 @@ class Prepared:
             self.priors += got.priors
             self.flagged += [(loaded.symbol(security, d), d.isoformat()) for d in got.flagged]
         self.scope = self._scope(held)
+        found = self._open_cases()  # like the walk's: decided by the list, never filtered by scope
+        self.walk_raw += found
+        self.walk_problems += [self._named(p) for p in found]
         primary = self.arm_aborts.get("point_in_time")
         if primary:
             self.problems += primary
@@ -125,7 +128,8 @@ class Prepared:
         """Problems raised against a security id are re-labelled with its symbol on that date."""
         if problem.symbol not in self.loaded.symbols:
             return problem
-        return Problem(problem.reason, problem.detail, self.loaded.symbol(problem.symbol, problem.on), problem.on)
+        return Problem(problem.reason, problem.detail, self.loaded.symbol(problem.symbol, problem.on), problem.on,
+                       case=problem.case)
 
     def _scope(self, held):
         d, scope = self.loaded, Scope(self.loaded.changes, self.loaded.sessions)
@@ -154,6 +158,17 @@ class Prepared:
             for security, start, end in walk.claims:
                 scope.add({d.symbol(security, start)}, start, end)
         return scope
+
+    def _open_cases(self):
+        """The open cases of names on a list that pass the raw checks as A2 runs them, by symbol (A11, 17)."""
+        d, ranks = self.loaded, {}
+        for arm in ARMS:
+            for rank, names in d.listed[arm].items():
+                for key, security in names.items():
+                    if security in d.open_cases and key in d.raw and passes_raw_checks(d.raw[key], d.sessions, rank):
+                        ranks[security] = max(rank, ranks.get(security, rank))
+        market = Market(d.sessions, {}, {}, {}, d.terminal, open_cases=d.open_cases)
+        return simulator.open_cases(market, {}, ranks)
 
     def gate(self):
         """(aborting, listed)."""

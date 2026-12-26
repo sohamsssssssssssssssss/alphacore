@@ -528,7 +528,8 @@ def moved_ex_dates(records):
                 dropped.add(id(old))
     kept = [r for r in records if id(r) not in dropped]
     for a, b in combinations(sorted(kept, key=lambda r: r.ex_date), 2):
-        if (_near(a, b) and not (a.from_text and b.from_text)  # A5 §15: two export rows are two events
+        if (_near(a, b) and a.kind is not Kind.NO_EFFECT  # A11, 18
+                and not (a.from_text and b.from_text)  # A5 §15: two export rows are two events
                 and not (a.separate_evidence or b.separate_evidence)):
             clashes.append((a, b, "no revision and no evidence of two events"))
     kept = []

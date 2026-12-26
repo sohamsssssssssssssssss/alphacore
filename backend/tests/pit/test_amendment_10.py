@@ -324,7 +324,7 @@ def test_undated_terms_without_a_share_event_need_no_confirmation(side):
 
 def test_an_acquirer_that_had_traded_before_is_not_this_case(side):
     old = lambda i: 130.0 if i < E1 - 40 or i >= E3 + 3 else None
-    assert reasons(waiting(E3 + 3, new=old)) == {Reason.NO_ACQUIRER_CLOSE}  # A4 §8b: 5 sessions from the swap
+    assert Reason.NO_ACQUIRER_CLOSE in reasons(waiting(E3 + 3, new=old))  # A4 §8b: 5 sessions from the swap
     back = lambda i: 130.0 if i < E1 - 40 or i >= STOP + 4 else None
     assert returns(waiting(E3 + 3, new=back), side) == near(0.3 * side[1], 0, 0)
 

@@ -64,7 +64,7 @@ def write_archive(root, series=None, days=DAYS, lists=None, export_rows=(), term
     files = {}
     for day in days:
         files[f"bhavcopy/cm{day:%d%b%Y}bhav.csv.zip".replace(day.strftime("%b"), day.strftime("%b").upper())] = (
-            bhavcopy(day, series, no_open, isins, codes))
+            bhavcopy(day, series, no_open, isins, *([codes] if codes else [])))
     for y, m in MONTHS:
         last = max(d for d in days if (d.year, d.month) == (y, m))
         dated = (list_days or {}).get((y, m), last)

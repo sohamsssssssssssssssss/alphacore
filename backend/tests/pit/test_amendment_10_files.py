@@ -1,6 +1,7 @@
 """Amendments 10 and 11 from the files up: loader, CASES, the console and RESULT.md, on a synthetic archive."""
+import hashlib
 import json
-from datetime import timedelta
+import zipfile
 
 import pytest
 
@@ -95,13 +96,48 @@ def test_an_acquirer_action_dated_before_the_listing_reaches_the_acquirer(tmp_pa
     assert {p.reason for p in prepared(got).gate()[0]} == {Reason.MISSING_TERMS}
 
 
-def test_the_symbol_of_an_unlisted_acquirer_had_another_holder(tmp_path):
-    # another company traded as NEWCO before; the record means the one that lists on LISTED
-    series = {"NEWCO": {d: 50.0 for d in DAYS if d < DAYS[100]}}
-    root, universe = archive(tmp_path, series=series)
-    assert loader.load(root, universe, WINDOW)  # one ISIN here, so the acquirer had simply traded before
-    got = loader.load(root, universe, WINDOW)
-    assert Reason.NO_ACQUIRER_CLOSE in {p.reason for p in prepared(got).gate()[0]}
+def test_a_listing_date_does_not_move_the_share_date_of_an_acquirer_that_had_traded(tmp_path):
+    got = load(tmp_path, [swap()], {"NEWCO": {d: 120.0 for d in DAYS}})
+    assert next(c for c in got.cessations[security(got, "N05")] if c.kind == "swap").share_date == STOP
+
+
+def reused(tmp_path, **terms):
+    """Another company, INEOLD, trades as NEWCO until the acquirer lists under that symbol. No symbol change says so."""
+    data = {**closes(), "NEWCO": {d: 50.0 if d < LISTED else 120.0 for d in DAYS}}
+    data["N05"] = {d: v for d, v in data["N05"].items() if d < STOP}
+    root = write_archive(tmp_path / "a", data, terms={"cessations": [
+        swap(), {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}], **terms})
+    for day in (d for d in DAYS if d < LISTED):
+        path = root / "bhavcopy" / f"cm{day:%d}{day:%b}{day:%Y}bhav.csv.zip".replace(f"{day:%b}", f"{day:%b}".upper())
+        rewrite(path, day)
+    rehash(root)
+    return loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)
+
+
+def rewrite(path, day):
+    with zipfile.ZipFile(path) as z:
+        text = z.read(z.namelist()[0]).decode().replace("INENEWCO", "INEOLD")
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("cm.csv", text)
+
+
+def rehash(root):
+    manifest = json.loads((root / "MANIFEST.json").read_text())
+    for entry in manifest["files"]:
+        entry["sha256"] = hashlib.sha256((root / entry["path"]).read_bytes()).hexdigest()
+    (root / "MANIFEST.json").write_text(json.dumps(manifest))
+
+
+def test_the_acquirer_is_who_holds_the_symbol_once_listed(tmp_path):
+    got = reused(tmp_path)
+    record = next(c for c in got.cessations["INEN05"] if c.kind == "swap")
+    assert record.acquirer == "INENEWCO" and record.share_date == DAYS[I[LISTED] + 1]
+
+
+def test_an_action_before_the_listing_under_a_reused_symbol_is_not_guessed(tmp_path):
+    split = {"symbol": "NEWCO", "kind": "split", "ex_date": iso(DAYS[I[LISTED] - 9]), "source": "x", "old_shares": 1,
+             "new_shares": 2}
+    assert Reason.UNMATCHED_ACTION_ROW in {p.reason for p in reused(tmp_path, actions=[split]).problems}
 
 
 @pytest.mark.parametrize("change", [
@@ -116,6 +152,7 @@ def test_the_symbol_of_an_unlisted_acquirer_had_another_holder(tmp_path):
                                           "ex_date": iso(PAID)}]}]},
     {"parts": [{**PARTS[1], "payments": PARTS[1]["payments"] * 2}]},
     {"kind": "reduction", "parts": PARTS[:1]}, {"kind": "reduction"}, {"listing_source": ""}, {"listing_date": None},
+    {"legal": iso(LEGAL)},
 ])
 def test_an_ill_formed_part_or_listing_is_a_schema_error(tmp_path, change):
     with pytest.raises(PitAbort) as exc:
@@ -174,6 +211,24 @@ def test_an_open_case_reaches_the_company_and_aborts(tmp_path):
     # CASES shows the company, the date, the event and the missing fact
     assert [(r[0], r[1], r[2], r[4]) for r in rows] == [
         ("N07", iso(EXEC[1]), "demerger", "the official ex-date"), ("N08", iso(DAYS[0]), "demerger", "the official ex-date")]
+
+
+def test_an_early_open_case_on_a_name_that_is_only_ranked_aborts(tmp_path):
+    # dated long before any rebalance window; N07 has no opening price at any rebalance, so it is never held
+    root, universe = archive(tmp_path, open_cases=[{**CASE, "from": iso(DAYS[0])}])
+    for day in EXEC:
+        path = root / "bhavcopy" / f"cm{day:%d}{day:%b}{day:%Y}bhav.csv.zip".replace(f"{day:%b}", f"{day:%b}".upper())
+        with zipfile.ZipFile(path) as z:
+            lines = z.read(z.namelist()[0]).decode().splitlines()
+        lines = [",".join([*x.split(",")[:2], "0", *x.split(",")[3:]]) if x.startswith("N07,") else x for x in lines]
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr("cm.csv", "\n".join(lines) + "\n")
+    rehash(root)
+    found = prepared(loader.load(root, universe, WINDOW))
+    for walk in found.walks.values():  # leave only what the runner finds by symbol
+        assert "INEN07" not in walk.held
+    found.scope.intervals = {}
+    assert Reason.OPEN_CASE in {p.reason for p in found.gate()[0]}
 
 
 def test_an_open_case_outside_the_scope_is_listed_nowhere_as_an_abort(tmp_path):
