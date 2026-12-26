@@ -8603,6 +8603,27 @@
     "sha256": "dfe4aa1f12058bfb481d18e88be351aa930c7f1e12a864301fd0e513d7a45e52",
     "retrieved_utc": "2026-12-24T17:27:28+00:00",
     "file": "sources/dfe4aa1f12058bfb.zip"
+   },
+   "acquirer_face_value_change": {
+    "value": "Rs 10 to Rs 2; share count unchanged, no payment",
+    "decided_by": "2026-12-26: one search, one reading",
+    "date_basis": "30 October 2018 is inferred (first step of the scheme, whose implementation date it is); no document states a date for the reduction itself",
+    "readings": [
+     {
+      "value": "clause 13.3.1, page 20",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2018/1515408965411.pdf",
+      "sha256": "371a07285a06768fda87d57e4b5139b479a7ec9a2feaf297f0d6667df47d8ffc",
+      "retrieved_utc": "2026-12-26T11:24:16+00:00",
+      "file": "sources/371a07285a06768f.pdf"
+     },
+     {
+      "value": "implementation date",
+      "url": "https://nsearchives.nseindia.in/corporate/listcontract1_3110201892234_SEintimationScheme_013.pdf",
+      "sha256": "f826a8116cfc248e6ca2c5531d4f11ad10c0ca2d4ac2279d5449a257ddfbc371",
+      "retrieved_utc": "2026-12-24T17:12:36+00:00",
+      "file": "sources/f826a8116cfc248e.pdf"
+     }
+    ]
    }
   },
   "terms_documents": [
@@ -26949,6 +26970,15 @@
     "sha256": "11354ab264b06b469287ca880ccab6edb6bca278a22c9c612b6b01857e420ab2",
     "retrieved_utc": "2026-12-25T05:40:48+00:00",
     "file": "sources/11354ab264b06b46.pdf"
+   },
+   "plan_approved_date": {
+    "value": "2026-02-12",
+    "url": "https://nsearchives.nseindia.in/corporate/PUNJLLOYD_01062026214640_LetterOutcome.pdf",
+    "sha256": "11354ab264b06b469287ca880ccab6edb6bca278a22c9c612b6b01857e420ab2",
+    "retrieved_utc": "2026-12-25T05:40:48+00:00",
+    "file": "sources/11354ab264b06b46.pdf",
+    "decided_by": "2026-12-26: NCLT order approving the plan",
+    "quote": "approved by the Hon'ble NCLT vide its order dated February 12, 2026"
    }
   },
   "terms_documents": [],

@@ -67,11 +67,13 @@ def cessations(case):
     if not case.get("suspensions") and value(case, "suspended_date") in ("not found", "DISPUTED"):
         need(case, "suspended_date")
     # trading again ends a suspension for the loader, so weekly trading needs the later stop as well
-    if value(case, "trade_for_trade_end") not in ABSENT and not case.get("suspensions"):
+    weekly = value(case, "trade_for_trade_end")
+    if weekly not in ABSENT and weekly <= "2023-03-31" and not case.get("suspensions"):
         raise Open("traded weekly after the suspension; no document gives the date of the later stop")
     # A4 s10: nothing effective after 31 March 2023 counts, and the date held is often the delisting date
-    if (outcome == "cancelled" and value(case, "effective_date") not in ABSENT
-            and value(case, "effective_date") > "2023-03-31"):
+    # a plan cannot cancel before it is approved
+    dated = [d for d in (value(case, "effective_date"), value(case, "plan_approved_date")) if d not in ABSENT]
+    if outcome == "cancelled" and dated and max(dated) > "2023-03-31":
         return out
     if outcome in ("swap", "cash", "shares_and_cash"):
         cash = {}

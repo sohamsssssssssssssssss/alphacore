@@ -271,3 +271,16 @@ def test_weekly_trading_after_a_suspension_needs_the_date_of_the_later_stop():
     files, reasons, _ = run([both])
     assert not reasons
     assert [r["effective"] for r in records(files, "cessations")] == ["2013-05-02", "2013-10-01"]
+
+
+def test_an_undated_cancellation_under_a_plan_approved_after_the_window_writes_only_the_suspension():
+    facts = dict(holder_outcome="cancelled", effective_date="not found", suspended_date="2022-10-07")
+    assert run([case(7, **facts)])[1]
+    files, reasons, _ = run([case(7, plan_approved_date="2026-02-12", **facts)])
+    assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]
+
+
+def test_a_later_stop_after_the_window_needs_no_date():
+    late = case(8, holder_outcome="none_documented", suspended_date="2023-03-13", trade_for_trade_end="2023-10-03")
+    files, reasons, _ = run([late])
+    assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]

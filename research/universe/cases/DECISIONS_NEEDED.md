@@ -50,7 +50,7 @@ Prepared 26 December 2026. No prices were read and nothing was run. Nothing here
 
 **Companies.** ADVANTA (3 UPL preference shares), CAIRN (4 redeemable preference shares), GEOMETRIC (3D PLM preference or equity shares), MAXINDIA (1 Advaita share for 5).
 
-**Recommendation.** (a) unless the run stops on one of them; then (c) for that name. **Against:** (b) would let the test run and misstates only the second security; leaving them open can stop the whole test.
+**Recommendation.** (a) for all four, fixed before the blind check and not revisited once it shows which names matter. **Against:** (b) would let the test run and misstates only the second security; leaving them open can stop the whole test.
 
 ## 5. Cash paid by a capital reduction, with no usable date
 
@@ -72,9 +72,9 @@ Prepared 26 December 2026. No prices were read and nothing was run. Nothing here
 
 **Options.** (a) Leave open (the run aborts if the name is in scope). (b) Search again only for names the phase 1 check lists. (c) Use the record, suspension or listing date.
 
-**Companies.** BRFL (effective date disputed; later stop), GITANJALI (later stop), JBFIND (later stop), MONSANTO (share date), OPTOCIRCUI (later stop), PUNJLLOYD (date of the cancellation), SUJANATOW (effective date of a 1:10 consolidation), VARUNSHIP (effective).
+**Companies.** BRFL (effective date disputed; later stop), GITANJALI (later stop), MONSANTO (share date), OPTOCIRCUI (later stop), SUJANATOW (effective date of a 1:10 consolidation), VARUNSHIP (effective).
 
-**"Later stop".** These traded weekly after their suspension. The loader treats a suspension as over once the shares trade, so the final stop needs its own dated record. The exchange's sheet gives only a "last day of trading"; the next session is an inference. For the other 11 such companies a notice states the date and both records are written.
+**"Later stop".** These traded weekly after their suspension. The loader treats a suspension as over once the shares trade, so the final stop needs its own dated record. The exchange's sheet gives only a "last day of trading"; the next session is an inference. For 11 other such companies a notice states the date and both records are written. JBFIND's later stop falls after 31 March 2023, so it does not count.
 
 **Recommendation.** (b). **Against:** phase 1 then tells whoever searches which names matter. (c) is a nearby date and is not proposed.
 
@@ -112,7 +112,7 @@ Prepared 26 December 2026. No prices were read and nothing was run. Nothing here
 
 **Companies.** ABIRLANUVO (Grasim split dated 6 October 2016, same day as the terms document), DISHMAN (1:1 bonus, May 2016).
 
-A second, smaller form: INOXLEISUR and MINDTREE have several documents with the same ratio and no share event between them. The converter and the hand-written check picked different ones; no result depends on it.
+A second, smaller form: INOXLEISUR and MINDTREE have several documents with the same ratio and no share event between them. The converter and the hand-written check picked different ones. The exchange export shows no share event of either side between those dates.
 
 **Recommendation.** (c) only if a document says in words that the ratio is on the post-event shares; otherwise (a), and accept the abort. **Against:** the ratios are evidently final, and (a) may stop the test over them.
 
@@ -128,9 +128,21 @@ A second, smaller form: INOXLEISUR and MINDTREE have several documents with the 
 
 **Recommendation.** (a). The plan was approved on 7 March 2023, inside the window, so (b) could be wrong, and (c) is a number no document states. **Against:** the amount is a small fraction of a rupee, so (c) could not move a result by much and (a) can stop the run.
 
+## Settled by the rules, but likely to stop the run: swaps that traded on after the effective date
+
+**Rule.** Amendment 7: a sourced swap record "on a name that keeps trading aborts the run if the name is in scope"; keeping trading is "any valid observation after the effective date and no later than the terminal mark."
+
+**What the documents show.** For these swaps, effective inside the window, the stated last trading day is later than the effective date. No prices were read.
+
+With a record: ABIRLANUVO, CAPF, DALMIABHA, DISHMAN, GDL, GSKCONS, GUJRATGAS, INGVYSYABK, JSWISPAT, RANBAXY, TATASTLBSL, TECHNO, WYETH.
+
+Open, and the same would apply: ADVANTA, CAIRN, GEOMETRIC, MAXINDIA, MONSANTO.
+
+This is the registered rule, so nothing is proposed. It is here because it covers many of the mergers: if the run or the blind check reaches one of them, the run stops. Which of them are in scope was not looked at.
+
 ## For information: acquirers not yet listed on the effective date
 
-The loader looks for the acquirer on the effective date, and Amendment 4 decision 8(b) allows "its first valid close within the next 5 sessions, else abort". A swap into shares that listed later than that will stop the run if the name is in scope. Which swaps these are was not checked, because it needs listing data this work did not open. No change is proposed.
+The loader looks for the acquirer on the effective date, and Amendment 4 decision 8(b) allows "its first valid close within the next 5 sessions, else abort". The documents show DCAL (DISHMAN) listing on 21 September 2017 for an effective date of 17 March 2017. They also give share-listing dates well after the effective date for DALBHARAT (DALMIABHA), GATEWAY (GDL), GUJGASLTD (GUJRATGAS), MAXHEALTH (MAXINDIA) and TECHNOE (TECHNO), without saying whether the acquirer's shares already traded. No change is proposed.
 
 ## Settled by the rules, not asked
 
@@ -141,7 +153,8 @@ The loader looks for the acquirer on the effective date, and Amendment 4 decisio
 | Shares of a demerged company received by a holder who keeps the old shares | A5 §1 |
 | Dividend and rights on one day | A5 §17 |
 | Two export rows with different dates both count (BEL) | A5 §15 |
-| A cancellation effective after 31 March 2023 does not count: only the suspension is written (JMTAUTOLTD, RELCAPITAL, ROLTA, SREINFRA) | A4 decision 10 |
+| A cancellation under a plan approved after 31 March 2023 does not count: only the suspension is written (JMTAUTOLTD, PUNJLLOYD, RELCAPITAL, ROLTA, SREINFRA) | A4 decision 10 |
+| A later stop after 31 March 2023 needs no date (JBFIND) | A4 decision 10 |
 
 ## Disputed or missing fields: which change a record
 
@@ -150,5 +163,5 @@ The loader looks for the acquirer on the effective date, and Amendment 4 decisio
 | `announced_date`, `event_type`, `last_trade_date`, `record_date`, `allotment_date`, `basis`, `acquirer` (name), `trading_resumed`, `listing_date` | No. The loader does not read them (`announced` is optional, and A9 §9 says it "is not used" for the share basis) |
 | `cash_per_share`, `cash_available_date` | Only where a payment is documented or claimed. Liquidation and delisting cases with none get a suspension record only |
 | `terms_dated` (COREEDUTEC, COX&KINGS, DRDATSONS, ELDERPHARM, FRETAIL, GAMMONIND, SHILPI, SHREEASHTA) | No. These have no terms to date |
-| `effective_date` | No for KGL, MERCATOR, NITINFIRE (suspension only). Yes for category 6 |
+| `effective_date` | No for KGL, MERCATOR, NITINFIRE (suspension only). Yes for category 6. No for PUNJLLOYD (plan approved February 2026) |
 | `shares_available_date`, `swap_new_shares`, `acquirer_symbol` | Yes (categories 6 and 8) |
