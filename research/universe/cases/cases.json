@@ -20506,7 +20506,7 @@
    "May2013"
   ],
   "excluded_49": false,
-  "status": "RESOLVED",
+  "status": "DISPUTED",
   "facts": {
    "event_type": {
     "value": "compulsory_delisting",
@@ -20520,15 +20520,21 @@
     "file": "sources/bd9c1d1a316480ce.zip"
    },
    "announced_date": {
-    "value": "2018-04-27",
-    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KSOILS&from_date=01-01-2013&to_date=20-12-2026",
-    "page": "1",
-    "quote": "\"an_dt\":\"27-Apr-2018 20:26:00\"",
-    "why": "NSE's broadcast of the delisting decision (earliest official announcement read); the earlier date was a notice of PROPOSED delisting. The attached Final Public Notice is printed April 28, 2018.",
-    "decided_by": "3_consistency_A1",
-    "sha256": "d23c35c191082aa15eed52feb1304b7d958ad803db7fb48901efb04ea4b5f776",
-    "retrieved_utc": "2026-12-24T17:23:21+00:00",
-    "file": "sources/d23c35c191082aa1.json"
+    "value": "DISPUTED",
+    "decided_by": "2026-12-26: two readers, several events in one list",
+    "readings": [
+     {
+      "value": "2018-04-27",
+      "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KSOILS&from_date=01-01-2013&to_date=20-12-2026",
+      "page": "1",
+      "quote": "\"an_dt\":\"27-Apr-2018 20:26:00\"",
+      "why": "NSE's broadcast of the delisting decision (earliest official announcement read); the earlier date was a notice of PROPOSED delisting. The attached Final Public Notice is printed April 28, 2018.",
+      "decided_by": "3_consistency_A1",
+      "sha256": "d23c35c191082aa15eed52feb1304b7d958ad803db7fb48901efb04ea4b5f776",
+      "retrieved_utc": "2026-12-24T17:23:21+00:00",
+      "file": "sources/d23c35c191082aa1.json"
+     }
+    ]
    },
    "effective_date": {
     "value": "2018-05-22",
@@ -20858,6 +20864,7 @@
   "share_events": [],
   "disputed_fields": [
    "allotment_date",
+   "announced_date",
    "record_date"
   ],
   "missing_fields": [
