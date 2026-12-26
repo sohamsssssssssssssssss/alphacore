@@ -729,9 +729,9 @@ def test_a_percentage_dividend_of_a_part_uses_the_face_value_of_its_row(tmp_path
 def test_a_split_known_only_from_an_isin_link(tmp_path):
     link = lambda old, new, day: [{"old": old, "new": new, "effective": iso(day), "kind": "split", "source": "x"}]
     waits = DAYS[I[LISTED] - 9]
-    assert Reason.MISSING_TERMS in gate(load(tmp_path / "a", [swap()], isin_links=link("INEOLD", "INENEW", waits)))
+    assert Reason.MISSING_TERMS in gate(load(tmp_path / "a", [swap()], isin_links=link("INEOLD", "INENEWCO", waits)))
     known = swap(basis_confirmed="letter", terms_dated=iso(DAYS[I[LEGAL] - 5]))
-    assert Reason.MISSING_TERMS not in gate(load(tmp_path / "b", [known], isin_links=link("INEOLD", "INENEW", waits)))
+    assert Reason.MISSING_TERMS not in gate(load(tmp_path / "b", [known], isin_links=link("INEOLD", "INENEWCO", waits)))
     before = DAYS[I[PREF] - 3]
     got = second_rows(tmp_path / "c", isin_links=link("INEPOLD", "INEPREF", before))
     assert got.part_events == {("INEPREF", "P1"): {before}} and gate(got) == {Reason.MISSING_TERMS}
@@ -742,7 +742,7 @@ def test_the_issuer_of_a_part_by_symbol_or_by_isin(tmp_path):
     for d in (d for d in DAYS if d >= PREF):
         rewrite(root / "bhavcopy" / name(d), d, "PREFCO,", "NEWCO,")
     rehash(root)
-    assert loader.load(root, universe, WINDOW).part_issuers == {("INEPREF", "P1"): {"INENEW"}}
+    assert loader.load(root, universe, WINDOW).part_issuers == {("INEPREF", "P1"): {"INENEWCO"}}
     part = {**PARTS[1], "isin": "INE123A04018", "payments": []}
     got = load(tmp_path / "b", [swap(parts=[part])], isins={"NEWCO": "INE123A01014"})
     assert got.part_issuers == {("INE123A04018", "P1"): {"INE123A01014"}}

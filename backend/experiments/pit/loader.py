@@ -148,6 +148,8 @@ def read_parts(raw):
             out.append(Part(**known, payments=tuple(payments)))
         else:
             raise _abort(Reason.SCHEMA, f"part is neither cash nor a security with payments: {r}")
+        if (out[-1].isin, out[-1].series) != (out[-1].isin.strip(), out[-1].series.strip()):  # it would match no row
+            raise _abort(Reason.SCHEMA, f"part with a space in its ISIN or series: {r}")
         if kind == "security" and not out[-1].units:
             raise _abort(Reason.SCHEMA, f"part of no units: {r}")
         once = [replace(x, source="") for x in out[-1].payments]
@@ -244,6 +246,7 @@ class Loaded:
     part_dividends: dict    # (isin, series) -> {ex-date: [rupees or None] of the dividends in the official files}
     part_events: dict       # (isin, series) -> {date its share count may change} (A11, 15)
     part_company: dict      # (isin, series) -> the security with that ISIN, if it is loaded
+    part_issuers: dict      # (isin, series) -> {security of a company that may have issued it}
     open_cases: dict        # security -> [OpenCase] (A10 §6)
 
     def symbol(self, security, on=None):
@@ -492,6 +495,9 @@ def _load(root, universe_path, window):
         """May a row of the series of a second security under `symbol` be about it? If it never trades, any may."""
         return symbol in part_symbols[key] if key in part_symbols else key[1] not in SERIES
 
+    def same_series(a, b):  # EQ, BE and BZ are one name (A2 §2)
+        return a == b or (a in SERIES and b in SERIES)
+
     typed, actions = {}, {}  # typed: (security, date) -> typed records
     with in_file("terms/actions.jsonl"):
         for raw in term_actions:
@@ -506,8 +512,7 @@ def _load(root, universe_path, window):
             own_row = any((r["symbol"], r["ex_date"], r["purpose"]) == (record.symbol, on, record.row) for r in export)
             if second and (security is None or quoted and not own_row):  # no company of ours (A11, 15)
                 sourced = bool((record.source or "").strip())
-                if sourced:
-                    part_quoted.add((record.symbol, on, record.row))
+                part_quoted.add((record.symbol, on, record.row))
                 for k in second:
                     if not sourced:
                         part_events[k].add(on)
@@ -586,6 +591,9 @@ def _load(root, universe_path, window):
             cessations[security][i] = replace(cessations[security][i], acquirer=acquirer)
     cessations = placed()  # an unlisted acquirer's first close is known only now
 
+    waiting = {c.acquirer for found in cessations.values() for c in found if c.listing_date}
+    split_links = [(chains.security_of.get(k.new), k.effective) for k in links
+                   if k.source and k.continuing and k.kind in idn.CAPITAL_EVENTS]
     frozen_list = ml.MonthlyList(FROZEN_AS_OF, frozen)
     last = max(listing.values(), default=date.min)
     early = [(r, meant(r["symbol"], r["ex_date"])) for r in export if r["ex_date"] <= last]
@@ -606,6 +614,9 @@ def _load(root, universe_path, window):
             exported.setdefault((r["security"], r["ex_date"]), {}).setdefault(r["purpose"], r)
     overrides, to_cessation, face_values, no_amount = [], [], [], []
     scheme_dates = {}
+    for s, on in split_links:  # no price before the first close would show it (A10 §2)
+        if s in waiting:
+            scheme_dates.setdefault(s, set()).add(on)
     times = ac.occurrences(mapped)
     for (security, ex_date), purposes in sorted(exported.items()):
         symbol = min(r["symbol"] for r in purposes.values())
@@ -695,10 +706,10 @@ def _load(root, universe_path, window):
         # read_zip holds the month, so a date after the rank date has no session in between
         if (rank - lists[ym].as_of).days > 5 and lists[ym].as_of != APRIL_2013_LIST:
             raise _abort(Reason.LIST_SCHEMA, f"list dated {lists[ym].as_of}, more than 5 days before {rank}")
-    redeemed = {(p.isin, p.series) for found in parts for p in found if any(x.type == "redemption" for x in p.payments)}
+    redeemed = {(p.isin, p.series): x.paid for found in parts for p in found for x in p.payments if x.type == "redemption"}
     for key in sorted(seconds):  # its dividends, and every date its share count changes or may change (A11, 13 and 15)
         company = chains.security_of.get(key[0])
-        dates, dividends = part_events[key], part_dividends[key]
+        dates, dividends, repaid = part_events[key], part_dividends[key], set()
         typed_here = [t for (who, _), found in typed.items() if who == company for t in found]
         quoted = part_quoted | {(t.symbol, t.ex_date, t.row) for t in typed_here}
         dates |= {t.ex_date for t in typed_here if t.kind not in (ac.Kind.DIVIDEND, ac.Kind.NO_EFFECT)}
@@ -707,21 +718,31 @@ def _load(root, universe_path, window):
             if t.kind is ac.Kind.DIVIDEND:
                 dividends.setdefault(t.ex_date, []).append(t.amount)
         for r in {(r["symbol"], r["ex_date"], r["purpose"]): r for r in second_rows + export
-                  if r["series"] == key[1] and of_second(key, r["symbol"])}.values():
+                  if same_series(r["series"], key[1]) and of_second(key, r["symbol"])}.values():
             if (r["symbol"], r["ex_date"], r["purpose"]) in quoted:
                 continue
             readings, words = reader.read_purpose(r["purpose"]), r["purpose"].lower()
             for x in readings or ():
                 if x.kind is ac.Kind.DIVIDEND:
-                    dividends.setdefault(r["ex_date"], []).append(x.amount)
-            # its own redemption is a payment, if the record has it; interest is a payment the rules do not name
-            harmless = key in redeemed and re.fullmatch(r"redemption( of [a-z ]*shares?)?", words) if readings is None else (
+                    amount = x.amount
+                    if amount is None and x.percent is not None and re.fullmatch(r"\d+(\.\d+)?", r["face_value"]):
+                        amount = x.percent / 100 * float(r["face_value"])
+                    dividends.setdefault(r["ex_date"], []).append(amount)
+            if readings is None and re.fullmatch(r"redemption( of (?!.*\bpart)[a-z ]*shares?)?", words):
+                repaid.add(r["ex_date"])
+                continue
+            harmless = readings is not None and (  # interest is a payment the rules do not name
                 {x.kind for x in readings} <= {ac.Kind.DIVIDEND, ac.Kind.NO_EFFECT} and "interest" not in words)
             if not harmless:
                 dates.add(r["ex_date"])
+        if len(repaid) > 1 or any(d > redeemed.get(key, date.min) for d in repaid):  # not the one the record has
+            dates |= repaid
+        dates |= {k.effective for k in links if k.source and k.kind in idn.CAPITAL_EVENTS and key[0] in (k.old, k.new)}
     logged += [r for r in second_rows if not any(r["series"] == k[1] and of_second(k, r["symbol"]) for k in seconds)]
 
     part_company = {k: chains.security_of[k[0]] for k in seconds if k[0] in chains.security_of}
+    part_issuers = {k: {s for isin, s in chains.security_of.items() if isin[:7] == k[0][:7]}  # an ISIN starts with it
+                    | {s for symbol in part_symbols.get(k, ()) for s in lookup.holders(symbol)} for k in seconds}
     open_cases = {}
     for c in cases:
         # everyone the symbol can mean, on that date or since, so that no case is lost
@@ -771,7 +792,7 @@ def _load(root, universe_path, window):
     out = Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
                   raw, listed, symbols, changes, problems, logged, logs, not_traded,
                   digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount, unmatched, dropped_dates,
-                  scheme_dates, part_closes, part_dividends, part_events, part_company, open_cases)
+                  scheme_dates, part_closes, part_dividends, part_events, part_company, part_issuers, open_cases)
     out.exclusions = sorted(out.symbol(s) for s in excluded if s in rows)
     return out
 

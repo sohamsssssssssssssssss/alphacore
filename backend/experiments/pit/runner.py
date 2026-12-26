@@ -97,7 +97,8 @@ class Prepared:
         for arm in ARMS:
             market = Market(loaded.sessions, loaded.rows, loaded.actions, loaded.members[arm], loaded.terminal,
                             loaded.cessations, loaded.weekend, loaded.reviews, loaded.confirmed,
-                            loaded.scheme_dates, loaded.part_closes, loaded.part_events, loaded.part_dividends, loaded.part_company, loaded.open_cases)
+                            loaded.scheme_dates, loaded.part_closes, loaded.part_events, loaded.part_dividends, loaded.part_company,
+                            loaded.part_issuers, loaded.open_cases)
             self.data[arm] = simulator.Data(market, self.events)
             try:
                 self.walks[arm] = simulator.walk(self.data[arm], config)

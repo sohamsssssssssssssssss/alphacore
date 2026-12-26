@@ -442,11 +442,12 @@ class Data:
         acquirer not yet listed they count from the listing date (A10 §2); listed after the data ends, it is worth 0.
         """
         sessions, on = self.m.sessions, record.effective
+        given = {self.session(c.listing_date) for records in self.m.cessations.values() for c in records
+                 if c.acquirer == record.acquirer and waits(self.m, c)}
+        if any(on < x for x in given - {record.listing_date and self.session(record.listing_date)}):
+            raise stop(Reason.CONFLICTING_EVIDENCE, "records do not agree on when the acquirer lists", s, on)
         if waits(self.m, record):
             on = self.session(record.listing_date)
-            if any(c.acquirer == record.acquirer and c.listing_date != record.listing_date and waits(self.m, c)
-                   for records in self.m.cessations.values() for c in records):
-                raise stop(Reason.CONFLICTING_EVIDENCE, "records give the acquirer different listing dates", s, on)
             before = [d for d in _observed(self.m, record.acquirer, record.effective, on) if d < on]
             if before:
                 raise stop(Reason.CONFLICTING_EVIDENCE, "acquirer trades before its documented listing date", s, before[0])
@@ -708,8 +709,16 @@ class Data:
                              "basis of the units")
                 for d, official in self.m.part_dividends.get((part.isin, part.series), {}).items():
                     paid = [p.amount for p in part.payments if p.ex_date == d]
-                    if start <= self.session(d) <= settled and (len(official) > len(paid) or any(
-                            x is not None and not any(math.isclose(x, y) for y in paid) for x in official)):
+                    for x in sorted(x for x in official if x is not None):  # each needs a payment of its own
+                        if (match := next((y for y in paid if math.isclose(x, y)), None)) is not None:
+                            paid.remove(match)
+                        else:
+                            paid = []
+                            break
+                    else:
+                        if len(paid) >= official.count(None):
+                            continue
+                    if start <= self.session(d) <= settled:
                         fail(Reason.MISSING_TERMS, f"a dividend in the official file, ex {d}, is not among the "
                              "payments")  # A11, 13: every one counts
             if counted[0][0] < start:
@@ -837,7 +846,9 @@ def walk(data, config, sensitivity=False):
         parts = [p for p in record.parts if p.type == "security"]
         found = attempt(data.settle, record, s) or []
         for p, (_, counted) in zip(parts, [x for x in found if x[0] != "cash"]):
-            if company := data.m.part_company.get((p.isin, p.series)):
+            if company := data.m.part_company.get((p.isin, p.series)):  # its own data can put the units in doubt
+                claims.append((company, terms_from(record), counted[-1][0]))
+            for company in data.m.part_issuers.get((p.isin, p.series), ()):
                 kept[company] = max(kept.get(company, date.min), counted[-1][0])
 
     def starts(s):
@@ -858,6 +869,10 @@ def walk(data, config, sensitivity=False):
         except PitAbort:
             return False
 
+    def terms_from(record):  # what the basis of the terms rests on, whatever the order of the documents (A9 §§9-10)
+        return min(record.effective, *(c.terms_dated or sessions[0] for c in data.m.cessations[record.security]
+                                       if c.kind == record.kind))
+
     def claimed(record):  # in scope from the effective date to delivery or the mark, the valuing close included
         mark, acquirer = data.m.terminal, record.acquirer
         end = min(record.share_date or mark, mark)
@@ -870,9 +885,8 @@ def walk(data, config, sensitivity=False):
                 later = sessions[bisect_right(sessions, valued):]
                 end = max(end, next((d for d in later if data.observed(acquirer, d)), end))
         start = record.effective
-        if record.legal or record.listing_date or record.parts:  # what the basis of the terms rests on (A9 §§9-10)
-            start = min(start, *(c.terms_dated or sessions[0] for c in data.m.cessations[record.security]
-                                 if c.kind == record.kind))
+        if record.legal or record.listing_date or record.parts:
+            start = terms_from(record)
         claims.append((record.acquirer, start, end))
 
     def confirmed(record, s, through, day):
