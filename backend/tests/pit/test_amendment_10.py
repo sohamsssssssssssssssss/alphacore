@@ -7,7 +7,7 @@ Benchmark: n = 5. Basket: the first two of five equal signals by symbol, A and F
 equity is still 1 and A's weight is w again, whether it was traded or carried.
 """
 from dataclasses import replace
-from datetime import timedelta
+from datetime import date, timedelta
 
 import pytest
 
@@ -949,10 +949,11 @@ def test_an_acquirer_event_on_the_share_date_after_a_notice_on_a_closed_day():
 def test_a_second_security_beside_shares_that_end_at_0():
     # A11 8 lets documented cash count then, and does not name a second security: a gap aborts
     after = date(2023, 4, 3)
-    m = waiting(MARK + 3, listing_date=after)
+    m = waiting(MARK + 3)
+    late = replace(m.cessations["A"][0], listing_date=after)
     m = replace(m, rows={**m.rows, "NEW": {}})
     def of(*parts):
-        c = replace(m.cessations["A"][0], parts=parts)
+        c = replace(late, parts=parts)
         return replace(m, cessations={"A": [c]}, part_closes={("INEPREF", "P1"): {S[E3 + 2]: 40.0}})
     assert not reasons(of(cash_part(30.0, S[E3 + 2])))
     assert reasons(of(security(0.5))) == {Reason.MISSING_TERMS}
