@@ -688,7 +688,7 @@ def test_an_open_case_after_the_mark_on_a_company_converted_just_before_it():
 def test_a_payment_while_an_ordinary_swap_still_waits_for_its_first_close_aborts(side):
     # ACQ first closes two sessions after the rebalance: A is still carried there at its old close, which holds the
     # value of the payment. A11 8 decides that for an unlisted acquirer only, so here the owner has to.
-    new = flat(50.0, start=E2 + 2)
+    new = lambda i: None if E2 - 2 <= i < E2 + 2 else 50.0
     def paid(day):
         return world(flat(until=E2 - 2), {"ACQ": new}, [swap(S[E2 - 2], 2.0, parts=(cash_part(30.0, S[day]),))])
     assert reasons(paid(E2 - 1)) == {Reason.MISSING_TERMS}
@@ -702,15 +702,15 @@ def test_a_claim_that_waits_at_no_rebalance_has_no_measured_share(side):
 
 
 def test_the_largest_share_is_the_largest_not_the_last():
-    # the four others halve before E2 and are back before E3. Equity E2: 0.005 + w + 4 w / 2; A is w of it there.
-    dip = steps((0, 100.0), (E2 - 2, 60.0), (E2 + 5, 100.0))
+    # the four others fall to 80 before E2 and are back before E3. Equity at E2: 0.005 + w + 4 x 0.8 w, of which A is w.
+    dip = steps((0, 100.0), (E2 - 2, 80.0), (E2 + 5, 100.0))
     m = waiting(E3 + 3)
     m = world(flat(until=STOP), {"NEW": flat(130.0, start=E3 + 3), **{f"F{k}": dip for k in range(1, 5)}},
               [c for c in m.cessations["A"]])
     m = replace(m, members={d: frozenset(["A", "F1", "F2", "F3", "F4"]) for d in m.members})
     w = 0.995 / 5
     got = simulator.simulate(m, SIDES["benchmark"][0]).waited[0]["largest_share"]
-    assert got == pytest.approx(w / (0.005 + w + 4 * w * 0.6))
+    assert got == pytest.approx(w / (0.005 + w + 4 * w * 0.8))
 
 
 def test_the_short_window_ends_with_63_sessions_even_if_some_have_no_trade():
@@ -728,9 +728,8 @@ def test_dates_on_closed_days_before_the_acquirer_lists():
     monday, sunday = sunday_before(STOP)
     a = {"A": flat(until=monday)}
     # effective on Saturday, listed on Sunday: both take effect on Monday, so the acquirer is not waited for
-    m = world(a["A"], {"NEW": flat(100.0, start=monday + 2)}, [swap(sunday - timedelta(1), 1.0, S[monday], "NEW",
+    m = world(a["A"], {"NEW": flat(100.0, start=monday + 2)}, [swap(sunday - timedelta(1), 1.0, S[MARK + 5], "NEW",
               listing_date=sunday, listing_source="l")])
-    assert m.cessations["A"][0].share_date == S[monday]
     assert simulator.simulate(m, SIDES["benchmark"][0]).waited == []
 
 

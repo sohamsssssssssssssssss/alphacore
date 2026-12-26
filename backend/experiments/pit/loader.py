@@ -241,6 +241,7 @@ class Loaded:
     dropped_dates: list     # weekdays that are not sessions, with listed-name and close counts
     scheme_dates: dict      # security -> {ex_date} of its scheme rows, kept or not (A8)
     part_closes: dict       # (isin, series) -> {session: valid close} of second securities (A10 §4)
+    part_events: dict       # (isin, series) -> {date its share count may change} (A11, 15)
     open_cases: dict        # security -> [OpenCase] (A10 §6)
 
     def symbol(self, security, on=None):
@@ -359,7 +360,7 @@ def _load(root, universe_path, window):
     while len(wanted) > known:  # names connected through symbolchange.csv, however long the chain
         known = len(wanted)
         wanted |= {c.new for c in changes if c.old in wanted} | {c.old for c in changes if c.new in wanted}
-    linked = {isin for k in links for isin in (k.old, k.new)}
+    linked = {isin for k in links for isin in (k.old, k.new)} | {isin for isin, _ in seconds}
 
     by_day, weekend_rows, closes, part_closes = {}, {}, {}, {}
     for path in archive.names("bhavcopy/"):
@@ -394,6 +395,7 @@ def _load(root, universe_path, window):
                      for day in (window.start + timedelta(n) for n in range((window.end - window.start).days + 1))
                      if day.weekday() < 5 and day not in by_day]
     del closes
+    part_symbols = {k: {r.symbol for r in v.values()} for k, v in part_closes.items()}
     part_closes = {k: {d: r.close for d, r in v.items() if valid_observation(r)} for k, v in part_closes.items()}
 
     def observations():
@@ -425,7 +427,9 @@ def _load(root, universe_path, window):
             retrieved = archive.entries[path].get("retrieved")
             export += [{**r, "source": f"{path} sha256 {archive.hashes[path]} row {r['row']}",
                         "retrieved": retrieved and date.fromisoformat(retrieved), "file": path}
-                       for r in ac.read_action_export(data.decode("utf-8-sig"))]
+                       for r in ac.read_action_export(data.decode("utf-8-sig"), {series for _, series in seconds})]
+    second_rows = [r for r in export if r["series"] not in SERIES]
+    export = [r for r in export if r["series"] in SERIES]
     history = ac.RowHistory(export, changes, lookup.key)  # every row, including those after the price window
     spans = [(date.fromisoformat(archive.entries[p]["from"]), date.fromisoformat(archive.entries[p]["to"]))
              for p in archive.names("actions/")]
@@ -444,33 +448,49 @@ def _load(root, universe_path, window):
         raise _abort(Reason.MISSING_FILE, "no terminal-mark session after the last holding month")
     terminal = later_month[0]
 
-    listing = {}  # symbol of an acquirer not yet listed when the record is dated -> its documented listing date
+    listing, replaced = {}, {}  # symbol of an acquirer yet to list -> last day its F may fall on, the old companies
 
     def as_listed(symbol):
         """The security that trades as `symbol` once listed (A10 §2), or its symbol if it never does in the data."""
-        i = bisect_left(sessions, listing[symbol])
-        return lookup(symbol, sessions[min(i + 5, len(sessions) - 1)]) or symbol
+        found = lookup(symbol, listing[symbol])
+        return symbol if found is None or found in replaced[symbol] else found
+
+    def meant(symbol, on):
+        """The securities a document may mean by `symbol` on `on`: until an acquirer lists, it may be the one meant."""
+        found = lookup(symbol, on)
+        if on > listing.get(symbol, date.min):
+            return [found]
+        new = as_listed(symbol)
+        if found in (None, new) or found in replaced[symbol] and not any(d >= on for d in rows[found]):
+            return [new]
+        return [found] if found in replaced[symbol] else [found, new]
 
     for r in cessation_records:
-        if r.get("listing_date") and r.get("acquirer"):
+        if r.get("listing_date") and r.get("acquirer") and (on := r.get("effective") or r.get("suspended")):
             with in_file("terms/cessations.jsonl"):
-                on = date.fromisoformat(r["listing_date"])
-            listing[r["acquirer"]] = max(on, listing.get(r["acquirer"], on))
+                i = bisect_left(sessions, date.fromisoformat(r["listing_date"]))
+                last = sessions[min(i + 5, len(sessions) - 1)]
+                replaced.setdefault(r["acquirer"], set()).add(lookup(r["security"], date.fromisoformat(on)))
+            listing[r["acquirer"]] = max(last, listing.get(r["acquirer"], last))
 
+    part_events = {}
     typed, actions = {}, {}  # typed: (security, date) -> typed records
     with in_file("terms/actions.jsonl"):
         for raw in term_actions:
             record = _record(ac.Action, raw, kind=ac.Kind(raw["kind"]))
             on = record.ex_date or window.start
-            security = lookup(record.symbol, on)
-            if on < listing.get(record.symbol, date.min) and security in (None, as_listed(record.symbol)):
-                security = as_listed(record.symbol)
-            elif on < listing.get(record.symbol, date.min):  # another company had the symbol: which one is meant?
+            security = meant(record.symbol, on)[0]
+            second = [k for k, names in part_symbols.items() if record.symbol in names]
+            if len(meant(record.symbol, on)) > 1:  # another company had the symbol: which one is meant?
                 problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, "typed action before the listing of an acquirer "
                                         "whose symbol had another holder", record.symbol, on))
                 continue
-            else:
-                security = resolve(record.symbol, on, "typed action")
+            if security is None and second:  # a second security that is no company of ours (A11, 15)
+                for k in second:
+                    if record.kind not in (ac.Kind.DIVIDEND, ac.Kind.NO_EFFECT):
+                        part_events.setdefault(k, set()).add(on)
+                continue
+            security = security or resolve(record.symbol, on, "typed action")
             if security is not None:
                 actions.setdefault(security, []).append(record)
                 # an unevidenced revision must not remove the old record unseen (A3 §11)
@@ -519,13 +539,28 @@ def _load(root, universe_path, window):
             if not c.acquirer:
                 continue
             on = min(c.effective if c.legal else c.suspended or c.effective, window.end)
-            acquirer = (as_listed(c.acquirer) if c.listing_date and c.listing_date > on
-                        else resolve(c.acquirer, on, "acquirer"))
+            if c.listing_date and c.listing_date > on:
+                acquirer = as_listed(c.acquirer)
+                if any(d <= c.effective for d in rows.get(acquirer, ())):  # it traded, so it is not the one that lists
+                    problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "another company, or the acquirer before its "
+                                            "documented first listing, traded under the acquirer's symbol",
+                                            next(iter(symbols[security].values())), c.effective))
+            else:
+                acquirer = resolve(c.acquirer, on, "acquirer")
             cessations[security][i] = replace(cessations[security][i], acquirer=acquirer)
     cessations = placed()  # an unlisted acquirer's first close is known only now
 
     frozen_list = ml.MonthlyList(FROZEN_AS_OF, frozen)
-    mapped, found, logged = ac.map_action_rows(export, lookup, [*lists.values(), frozen_list], changes)
+    early = [(r, meant(r["symbol"], r["ex_date"])) for r in export if r["ex_date"] <= listing.get(r["symbol"], date.min)]
+    for r, found in early:
+        if len(found) > 1:
+            problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, "row before the listing of an acquirer whose symbol "
+                                    f"had another holder: {r['purpose']}", r["symbol"], r["ex_date"]))
+    early = [{**r, "security": found[0]} for r, found in early if len(found) == 1]
+    taken = {(r["file"], r["row"]) for r in early}
+    mapped, found, logged = ac.map_action_rows([r for r in export if (r["file"], r["row"]) not in taken], lookup,
+                                               [*lists.values(), frozen_list], changes)
+    mapped += early
     problems += found
     exported = {}  # (security, ex-date) -> {distinct PURPOSE: its first row}
     for r in mapped:
@@ -622,9 +657,26 @@ def _load(root, universe_path, window):
         # read_zip holds the month, so a date after the rank date has no session in between
         if (rank - lists[ym].as_of).days > 5 and lists[ym].as_of != APRIL_2013_LIST:
             raise _abort(Reason.LIST_SCHEMA, f"list dated {lists[ym].as_of}, more than 5 days before {rank}")
+    for key in seconds:  # every date on which the share count of a second security changes, or may (A11, 15)
+        names, company = part_symbols.get(key, set()), chains.security_of.get(key[0])
+        dates = part_events.setdefault(key, set())
+        dates |= {a.ex_date for a in actions.get(company, ())
+                  if a.ex_date and a.kind not in (ac.Kind.DIVIDEND, ac.Kind.NO_EFFECT)}
+        dates |= {c.effective for c in cessations.get(company, ()) if c.kind == "reduction"} | scheme_dates.get(company, set())
+        dates |= {p.on for p in problems if p.symbol in names and p.on}
+        for r in second_rows + export:
+            if r["symbol"] in names and r["series"] == key[1]:
+                readings = reader.read_purpose(r["purpose"])
+                paid = "redemption" in r["purpose"].lower() if readings is None else all(
+                    x.kind is ac.Kind.DIVIDEND for x in readings)
+                if not paid:
+                    dates.add(r["ex_date"])
+
     open_cases = {}
     for c in cases:
         found = {lookup(c["security"], c["from"])} if c["from"] else {None}
+        if c["from"] and c["from"] <= listing.get(c["security"], date.min):
+            found |= {as_listed(c["security"])}
         if found == {None}:  # no date, or none by then: everyone the symbol can mean, so that no case is lost
             found = {lookup(c["security"], sessions[-1])} | lookup.holders(c["security"])
         if found == {None}:
@@ -670,7 +722,7 @@ def _load(root, universe_path, window):
     out = Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
                   raw, listed, symbols, changes, problems, logged, logs, not_traded,
                   digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount, unmatched, dropped_dates,
-                  scheme_dates, part_closes, open_cases)
+                  scheme_dates, part_closes, part_events, open_cases)
     out.exclusions = sorted(out.symbol(s) for s in excluded if s in rows)
     return out
 

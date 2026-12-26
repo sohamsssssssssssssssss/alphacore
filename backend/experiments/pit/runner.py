@@ -97,7 +97,7 @@ class Prepared:
         for arm in ARMS:
             market = Market(loaded.sessions, loaded.rows, loaded.actions, loaded.members[arm], loaded.terminal,
                             loaded.cessations, loaded.weekend, loaded.reviews, loaded.confirmed,
-                            loaded.scheme_dates, loaded.part_closes, loaded.open_cases)
+                            loaded.scheme_dates, loaded.part_closes, loaded.part_events, loaded.open_cases)
             self.data[arm] = simulator.Data(market, self.events)
             try:
                 self.walks[arm] = simulator.walk(self.data[arm], config)
@@ -128,8 +128,7 @@ class Prepared:
         """Problems raised against a security id are re-labelled with its symbol on that date."""
         if problem.symbol not in self.loaded.symbols:
             return problem
-        return Problem(problem.reason, problem.detail, self.loaded.symbol(problem.symbol, problem.on), problem.on,
-                       case=problem.case)
+        return Problem(problem.reason, problem.detail, self.loaded.symbol(problem.symbol, problem.on), problem.on)
 
     def _scope(self, held):
         d, scope = self.loaded, Scope(self.loaded.changes, self.loaded.sessions)

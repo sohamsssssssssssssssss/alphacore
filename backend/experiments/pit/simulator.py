@@ -244,7 +244,7 @@ class Data:
                        "factor on or before it applies", s, day)
 
     def observed(self, s, day):
-        row = self.m.rows[s].get(day)
+        row = self.m.rows.get(s, {}).get(day)
         return bool(row) and valid_observation(row)
 
     def tradeable(self, s, day):
@@ -275,8 +275,10 @@ class Data:
         rows = {d: r for d, r in self.m.rows[s].items() if d >= start}
         asof = self.holder_asof(s, day) if held else day
         got = impact_adv(rows, self.m.sessions, self.events_at(s, asof), rank, day, held=held)
-        if got is None and held and start > date.min and s not in self.eligible(rank)[0]:  # a sale (answer 6)
-            sessions = self.m.sessions
+        sessions = self.m.sessions
+        # since a listing, only while fewer than 63 sessions exist, traded or not (A11, 7)
+        young = start != self.listed.get(s) or bisect_right(sessions, rank) - bisect_left(sessions, start) < ADV_SESSIONS
+        if got is None and held and start > date.min and young and s not in self.eligible(rank)[0]:  # a sale (answer 6)
             since = [d for d in sessions[bisect_left(sessions, start):bisect_right(sessions, rank)]
                      if self.observed(s, d)]
             if 1 <= len(since) < ADV_SESSIONS:
@@ -292,10 +294,10 @@ class Data:
     def history_start(self, s, day):
         """
         The effective date of the last cash reduction s has resumed from by `day`; nothing earlier is used
-        (A6). For a company that listed while a swap waited for it, its first close (A11, 7). Eligibility needs no cut: the 5 sessions without trading already break any window across it.
+        (A6). For a company that listed while a swap waited for it, its first close (A11, 7). Eligibility
+        needs no cut: the 5 sessions without trading already break any window across it.
         """
         start = self.listed.get(s, date.min)
-        start = start if start <= day else date.min
         for c in self.m.cessations.get(s, []):
             if (c.kind == "reduction" and c.cash_per_share and c.effective and c.effective > start
                     and not trading_cash_reduction(self.m, s, c, day)
@@ -405,7 +407,7 @@ class Data:
         record = (next((c for c in due if c.basis_confirmed.strip()), None)
                   or next((c for c in due if self.off_basis(c, s)),
                           due[0]))
-        terms = {(c.kind, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date, _extra(c)) for c in due}
+        terms = {(c.kind, c.cash_per_share, c.cash_date, c.ratio, c.acquirer, c.share_date) for c in due}
         if len(terms) > 1:
             raise stop(Reason.CONFLICTING_EVIDENCE, "two different considerations", s, day)
         own = record.kind == "reduction"
@@ -584,7 +586,7 @@ class Data:
                     doubt = d >= self.m.sessions[0] and not (own and on == effective)
                 else:
                     doubt = (since <= on < effective or effective < on <= since  # the latter: dated after both
-                             or waited and since <= on == effective)
+                             or waited and on == effective)
                 if not counts or not doubt:
                     continue
                 if (scheme and who == s and abs((d - record.effective).days) <= ac.MOVED_DAYS
@@ -655,7 +657,7 @@ class Data:
         (A10 §4, A11 12-15). Each aborts unless all of it is counted before the terminal mark.
         """
         start = self.session(record.effective)
-        out = []
+        since, out = record.terms_dated, []
 
         def fail(reason, detail, on=None):
             raise stop(reason, f"{name}: {detail}", s, on or record.effective)
@@ -676,20 +678,40 @@ class Data:
                     fail(Reason.SAME_DAY_ORDER, "first close and redemption on one session", first)
                 if first and (not back or first < back):
                     counted = [(first, "first close", part.units * closes[first])]
-                    counts = [(on, p) for on, p in pays if p.type == "dividend" and self.session(p.ex_date) <= first]
+                    counts = [(on, p) for on, p in pays if p.type == "dividend" and p.ex_date <= first]
                 elif len(redeemed) == 1:
                     counted, counts = [], [(on, p) for on, p in pays if on <= back]
                 else:
                     fail(Reason.MISSING_TERMS, "no single settlement is documented")
                 counted = sorted([*counted, *((on, p.type, part.units * p.amount) for on, p in counts)])
-                if any(on < start for on, _ in pays):
-                    fail(Reason.CONFLICTING_EVIDENCE, "paid before the record takes effect")
+                settled = first if first and not (back and back < first) else back
+                for d in sorted(self.m.part_events.get((part.isin, part.series), ())):  # A11, 15
+                    on = self.session(d)
+                    if record.basis_confirmed.strip():  # for the date the record takes effect, not for later events
+                        doubt = start < on <= settled
+                    elif since is None:
+                        doubt = d >= self.m.sessions[0]
+                    else:
+                        doubt = min(since, start) <= on <= max(since, settled)
+                    if doubt:
+                        fail(Reason.MISSING_TERMS, f"its share count may change on {d} and no source confirms the "
+                             "basis of the units")
             if counted[0][0] < start:
                 fail(Reason.CONFLICTING_EVIDENCE, "paid before the record takes effect")
             if counted[-1][0] >= self.m.terminal:
                 fail(Reason.MISSING_TERMS, "not settled by the terminal mark")
             out.append((name, counted))
         return out
+
+    def paid_while_carried(self, record, s, day):
+        """
+        The Problem if a part is counted before `day`, an execution at which s is still carried at its old close,
+        which holds the value of the part. Amendment 11, 8 decides this for an acquirer not yet listed only.
+        """
+        if waits(self.m, record) or not any(on < day for _, counted in self.settle(record, s) for on, _, _ in counted):
+            return None
+        return Problem(Reason.MISSING_TERMS, "a part is paid while the shares are still carried at an execution: the "
+                       "rules do not say when it counts", s, record.effective)
 
     def new_shares_at_mark(self, record, s):
         """Value per old share of a claim not booked by the mark: effective after it, or with no close at all."""
@@ -728,7 +750,7 @@ class Data:
 
 def _extra(c):
     """The Amendment 10 terms of a record, without their sources."""
-    return c.listing_date, tuple(replace(p, source="", payments=tuple(replace(x, source="") for x in p.payments))
+    return c.legal, c.listing_date, tuple(replace(p, source="", payments=tuple(replace(x, source="") for x in p.payments))
                                  for p in c.parts)
 
 
@@ -823,7 +845,10 @@ def walk(data, config, sensitivity=False):
             if record.share_date and record.share_date > mark:  # undelivered: a later close may value it (A6, 8)
                 later = sessions[bisect_right(sessions, valued):]
                 end = max(end, next((d for d in later if data.observed(acquirer, d)), end))
-        claims.append((record.acquirer, record.effective, end))
+        start = record.effective
+        if record.legal or record.listing_date:  # what the basis of the terms rests on (A9 §9, A10 §§1-2)
+            start = min(start, record.terms_dated or sessions[0])
+        claims.append((record.acquirer, start, end))
 
     def confirmed(record, s, through, day):
         if problem := data.unconfirmed(record, s, through, data.holder_asof(record.acquirer, day)):
@@ -891,10 +916,13 @@ def walk(data, config, sensitivity=False):
                     got = attempt(data.acquirer_close, record, s)
                     if got and got[0] >= day:  # not known at this open: still carried (A4 §8a, A5 §3)
                         pending.add(s)
+                        if problem := attempt(data.paid_while_carried, record, s, day):
+                            problems.append(problem)
                         continue
                     if got:
                         confirmed(record, s, got[0], day)
-                    shares_due.append((record.share_date, record.acquirer, record, s))
+                    if record.acquirer in data.m.rows:  # one with no row at all has aborted above
+                        shares_due.append((record.share_date, record.acquirer, record, s))
                     not_credited(s, record)
                     bought(record, s)
                 attempt(data.settle, record, s)
@@ -983,6 +1011,7 @@ def walk(data, config, sensitivity=False):
             booked = attempt(data.consideration, s, mark, spent, bool(resumed))
         if booked is not None:
             converted.add(s)
+            kept[s] = mark
             if booked.kind == "swap" and booked.acquirer != s:
                 owed.add(booked.acquirer)
             if problem := data.unordered(booked, s) or data.after_record(booked, s, mark):
@@ -997,7 +1026,8 @@ def walk(data, config, sensitivity=False):
             if got:
                 confirmed(record, s, got[0], mark)
             not_credited(s, record)
-            shares_due.append((record.share_date, record.acquirer, record, s))
+            if record.acquirer in data.m.rows:
+                shares_due.append((record.share_date, record.acquirer, record, s))
     for record, s in own:
         bought(record, s)
     if not sensitivity:
@@ -1054,7 +1084,7 @@ class _Book:
         self.entered = {}  # security -> the last execution (or the mark) that added shares of it
         self.due = []  # (session, rupees) of parts of converted holdings, not yet counted (A10 §4)
         self.parts = []  # the same parts, per old share, for the report
-        self.waited = {}  # security -> (record, largest share of equity) of a claim that waits for a listing (A10 §2)
+        self.waited = {}  # security -> (record, largest share of equity at a rebalance or None) while it waits (A10 §2)
 
     def _add_parts(self, record, s, shares, day):
         settled = self.data.settle(record, s)
@@ -1072,9 +1102,8 @@ class _Book:
         for s, (record, largest) in sorted(self.waited.items()):
             first = self.data.session(record.effective)
             last = min(self.data.acquirer_close(record, s)[0], mark)
-            if first <= mark:
-                out.append({"security": s, "first": first, "last": last, "sessions": index[last] - index[first] + 1,
-                            "largest_share": largest})
+            out.append({"security": s, "first": first, "last": last, "sessions": index[last] - index[first] + 1,
+                        "largest_share": largest})
         return out
 
     def advance(self, day, consider, mark=False):
@@ -1106,7 +1135,7 @@ class _Book:
                 if record.kind == "swap" and record.acquirer != s:
                     owed.add(record.acquirer)
                 if waits(data.m, record):
-                    self.waited.setdefault(s, (record, 0.0))
+                    self.waited.setdefault(s, (record, None))
                 if record.kind == "swap" and not mark and data.acquirer_close(record, s)[0] >= day:
                     continue  # the close that values it comes after this open: still carried (A4 §8a)
                 if mark and record.acquirer == s and not data.closed_from(s, record.effective):
@@ -1218,7 +1247,7 @@ class _Book:
             raise stop(Reason.INVESTED_GATE, f"a trade step raised equity at {day}", on=day)
         for s, (record, largest) in self.waited.items():
             if s in value and s in self.holdings:
-                self.waited[s] = record, max(largest, self.holdings[s] * value[s] / equity)
+                self.waited[s] = record, max(largest or 0.0, self.holdings[s] * value[s] / equity)
         invested = (equity - self.cash) / equity
         if not GATE_INVESTED[0] <= invested <= GATE_INVESTED[1]:
             raise stop(Reason.INVESTED_GATE, f"invested fraction {invested!r} at {day}", on=day)
@@ -1256,7 +1285,6 @@ class _Book:
                 if problem := (data.unordered(record, s) or data.after_record(record, s, day)
                                or data.bought_on_date(record, s, self.executions, self.entered)):
                     raise PitAbort([problem])
-                data.settle(record, s)  # effective after the mark, so any part is unsettled there and aborts
                 if record.kind != "cancelled":  # it counts even if the proceeds arrive later (A4 §10)
                     value = record.cash_per_share
                     if record.kind == "swap":

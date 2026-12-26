@@ -241,6 +241,7 @@ def render(result):
               + "; ".join(f"{r['kind']}: {r['source']}" for r in c["records"]) + " |"
               for arm, cases in result["case_ledger"].items() for c in cases]
     lines += ["", "## Claims on companies not yet listed", "",
+              "The largest share is measured at the rebalances at which the claim waited.", "",
               "| Arm | Security | First session | Last session | Sessions | Largest share of equity, basket | benchmark |",
               "|---|---|---|---|---|---|---|"]
     for arm, got in result["arms"].items():
@@ -248,7 +249,8 @@ def render(result):
                  for x in got[side]["waiting_claims"]}
         for side in ("basket", "benchmark"):
             for x in got[side]["waiting_claims"]:
-                found[x["security"], x["first"], x["last"], x["sessions"]][side] = f"{x['largest_share']:.6f}"
+                found[x["security"], x["first"], x["last"], x["sessions"]][side] = (
+                    "at no rebalance" if x["largest_share"] is None else f"{x['largest_share']:.6f}")
         lines += [f"| {arm} | {s} | {a} | {b} | {n} | {shares.get('basket', 'not held')} | {shares.get('benchmark', 'not held')} |"
                   for (s, a, b, n), shares in sorted(found.items())]
     lines += ["", "## Later cash and second securities", "", "Amounts are rupees per old share.", "",
@@ -257,7 +259,7 @@ def render(result):
         found = {}
         for side in ("basket", "benchmark"):
             for x in got[side]["parts"]:
-                how = ", ".join(f"{on} {what} {amount:g}" for on, what, amount in x["counted"])
+                how = ", ".join(f"{on} {what} {amount:.10g}" for on, what, amount in x["counted"])
                 found.setdefault((x["security"], x["part"], how), []).append(side)
         lines += [f"| {arm} | {' | '.join(k)} | {' and '.join(sides)} |" for k, sides in sorted(found.items())]
     lines += ["", "## Contributions (12 x mean monthly net return)", "",
