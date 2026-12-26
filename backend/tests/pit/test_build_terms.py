@@ -252,12 +252,22 @@ def test_an_acquirer_that_lists_long_after_the_effective_date_is_written_and_sto
         ("UNMATCHED_ACTION_ROW", NAMES[50])]
 
 
-def test_a_missing_amount_cannot_matter_after_the_window_so_the_suspension_is_still_written():
-    """A4 §10: consideration counts only if effective on or before 31 March 2023."""
-    late = case(5, holder_outcome="cash", effective_date="2025-02-21", suspended_date="2023-03-08",
-                cash_per_share="not found")
+def test_a_cancellation_after_the_window_counts_for_nothing_so_only_the_suspension_is_written():
+    """A4 §10. The date held for these is often the delisting date, so no cancellation record is written."""
+    late = case(5, holder_outcome="cancelled", effective_date="2023-12-18", suspended_date="2023-08-22",
+                cash_per_share=0)
     files, reasons, _ = run([late])
     assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]
-    inside = case(5, holder_outcome="cash", effective_date="2023-03-31", suspended_date="2023-03-08",
-                  cash_per_share="not found")
-    assert run([inside])[1]
+
+
+def test_weekly_trading_after_a_suspension_needs_the_date_of_the_later_stop():
+    """The loader ends a suspension once the shares trade again, so the second stop needs its own record."""
+    facts = dict(holder_outcome="none_documented", suspended_date="2013-05-02", trade_for_trade_end="2013-09-30")
+    files, reasons, _ = run([case(6, **facts)])
+    assert files["cessations.jsonl"] == b"" and reasons
+    both = case(6, **facts)
+    both["suspensions"] = [{"suspended_date": both["facts"]["suspended_date"]},
+                           {"suspended_date": {**both["facts"]["suspended_date"], "value": "2013-10-01"}}]
+    files, reasons, _ = run([both])
+    assert not reasons
+    assert [r["effective"] for r in records(files, "cessations")] == ["2013-05-02", "2013-10-01"]

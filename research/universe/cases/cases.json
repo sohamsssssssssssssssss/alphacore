@@ -7372,6 +7372,34 @@
    }
   ],
   "share_events": [],
+  "suspensions": [
+   {
+    "suspended_date": {
+     "value": "2020-02-03",
+     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=COFFEEDAY&from_date=01-01-2012&to_date=20-12-2026",
+     "page": "1",
+     "quote": "will be suspended with effect from February 03, 2020 on account of non-compliance",
+     "sha256": "d547a6abf0ff0a43b17462bdbf8912753bf6ae666b23ee8333df40e7620b8781",
+     "retrieved_utc": "2026-12-24T17:16:06+00:00",
+     "quote_verified": true,
+     "decided_by": "finder = checker",
+     "file": "sources/d547a6abf0ff0a43.json"
+    }
+   },
+   {
+    "suspended_date": {
+     "value": "2020-08-25",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML45289.pdf",
+     "page": "1",
+     "quote": "will \nbe discontinued w.e.f. August 25, 2020 (i.e. closing hour of trading on August 24, 2020).",
+     "why": "The NSE circular ends the weekly trade-for-trade dealing that followed the suspension; this is the window end, not the pre-suspension day.",
+     "decided_by": "2026-12-26: stated date of the later stop",
+     "sha256": "1cc2ff03ef141f641d631a20a7946fb089446a4e893dfda6deb6d1dba773ab41",
+     "retrieved_utc": "2026-12-25T10:42:40+00:00",
+     "file": "sources/1cc2ff03ef141f64.pdf"
+    }
+   }
+  ],
   "disputed_fields": [],
   "missing_fields": [
    "basis",
@@ -7617,6 +7645,35 @@
    }
   ],
   "share_events": [],
+  "suspensions": [
+   {
+    "suspended_date": {
+     "value": "2015-11-27",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML31082.pdf",
+     "page": "1",
+     "quote": "will be suspended w.e.f 27-Nov-2015",
+     "why": "NSE circular CML31082 naming COREEDUTEC (conditional on non-compliance; CML32466 confirms it took effect), found via the NSE circulars list, which was not searched before.",
+     "decided_by": "2_hunters_H2",
+     "single_reading": true,
+     "sha256": "b09896e188e6806829eed6bd9281da2a826f0e1836e6b45fdb19fc3a393c5ee6",
+     "retrieved_utc": "2026-12-25T11:03:37+00:00",
+     "file": "sources/b09896e188e68068.pdf"
+    }
+   },
+   {
+    "suspended_date": {
+     "value": "2016-06-14",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML32466.pdf",
+     "page": "1",
+     "quote": "discontinued w.e.f. June 14, 2016 (i.e. w.e.f. closing hours of trading on June 13, 2016).",
+     "why": "The NSE circular ends the weekly trade-for-trade dealing that followed the suspension; this is the window end, not the pre-suspension day.",
+     "decided_by": "2026-12-26: stated date of the later stop",
+     "sha256": "b4d002d217a7a252b7d7ddc9314d40994c76cb6c79ee9715a5ca7abecc8121b7",
+     "retrieved_utc": "2026-12-25T11:05:46+00:00",
+     "file": "sources/b4d002d217a7a252.pdf"
+    }
+   }
+  ],
   "disputed_fields": [
    "announced_date",
    "event_type"
@@ -10346,6 +10403,35 @@
    }
   ],
   "share_events": [],
+  "suspensions": [
+   {
+    "suspended_date": {
+     "value": "2016-02-25",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML31672.pdf",
+     "page": "1",
+     "quote": "Trading in the Equity Shares of the companies would be suspended w.e.f. February 25, 2016",
+     "why": "NSE circular CML31672 names both Elder Pharmaceuticals and Era Infra (conditional on non-compliance; CML33082 confirms it took effect), found via the NSE circulars list.",
+     "decided_by": "2_hunters_H2",
+     "single_reading": true,
+     "sha256": "8b1824f8822e2b92b275adf64e6dd7e00b3331ac44ad7a98ed7c45d00cc20e2b",
+     "retrieved_utc": "2026-12-25T10:44:25+00:00",
+     "file": "sources/8b1824f8822e2b92.pdf"
+    }
+   },
+   {
+    "suspended_date": {
+     "value": "2016-09-14",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML33082.pdf",
+     "page": "1",
+     "quote": "discontinued w.e.f September 14, 2016 (i.e. w.e.f. closing hours of trading on September 12, \n2016).",
+     "why": "The NSE circular ends the weekly trade-for-trade dealing that followed the suspension; this is the window end, not the pre-suspension day.",
+     "decided_by": "2026-12-26: stated date of the later stop",
+     "sha256": "c5bb55b7683c70bdf35ded615beae28452978949680065029a8ae9f0d8801872",
+     "retrieved_utc": "2026-12-25T11:06:31+00:00",
+     "file": "sources/c5bb55b7683c70bd.pdf"
+    }
+   }
+  ],
   "disputed_fields": [
    "announced_date",
    "event_type"
@@ -10974,6 +11060,35 @@
    }
   ],
   "share_events": [],
+  "suspensions": [
+   {
+    "suspended_date": {
+     "value": "2016-02-25",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML31672.pdf",
+     "page": "1",
+     "quote": "Trading in the Equity Shares of the companies would be suspended w.e.f. February 25, 2016",
+     "why": "NSE circular CML31672 names both Elder Pharmaceuticals and Era Infra (conditional on non-compliance; CML33082 confirms it took effect), found via the NSE circulars list.",
+     "decided_by": "2_hunters_H2",
+     "single_reading": true,
+     "sha256": "8b1824f8822e2b92b275adf64e6dd7e00b3331ac44ad7a98ed7c45d00cc20e2b",
+     "retrieved_utc": "2026-12-25T10:44:25+00:00",
+     "file": "sources/8b1824f8822e2b92.pdf"
+    }
+   },
+   {
+    "suspended_date": {
+     "value": "2016-09-14",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML33082.pdf",
+     "page": "1",
+     "quote": "discontinued w.e.f September 14, 2016 (i.e. w.e.f. closing hours of trading on September 12, \n2016).",
+     "why": "The NSE circular ends the weekly trade-for-trade dealing that followed the suspension; this is the window end, not the pre-suspension day.",
+     "decided_by": "2026-12-26: stated date of the later stop",
+     "sha256": "c5bb55b7683c70bdf35ded615beae28452978949680065029a8ae9f0d8801872",
+     "retrieved_utc": "2026-12-25T11:06:31+00:00",
+     "file": "sources/c5bb55b7683c70bd.pdf"
+    }
+   }
+  ],
   "disputed_fields": [],
   "missing_fields": [
    "basis",
@@ -17086,6 +17201,35 @@
    }
   ],
   "share_events": [],
+  "suspensions": [
+   {
+    "suspended_date": {
+     "value": "2015-11-27",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML31082.pdf",
+     "page": "1",
+     "quote": "will be suspended w.e.f 27-Nov-2015 on account of non-compliance",
+     "why": "NSE SOP circular CML31082 lists INNOIND (the company is named only in the table); CML32466 continues it and says the six-month weekly BZ period ran; missed because earlier search looked for a company-named notice.",
+     "decided_by": "2_hunters_H3",
+     "single_reading": true,
+     "sha256": "b09896e188e6806829eed6bd9281da2a826f0e1836e6b45fdb19fc3a393c5ee6",
+     "retrieved_utc": "2026-12-25T11:03:37+00:00",
+     "file": "sources/b09896e188e68068.pdf"
+    }
+   },
+   {
+    "suspended_date": {
+     "value": "2016-06-14",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML32466.pdf",
+     "page": "1",
+     "quote": "discontinued w.e.f. June 14, 2016 (i.e. w.e.f. closing hours of trading on June 13, 2016).",
+     "why": "The NSE circular ends the weekly trade-for-trade dealing that followed the suspension; this is the window end, not the pre-suspension day.",
+     "decided_by": "2026-12-26: stated date of the later stop",
+     "sha256": "b4d002d217a7a252b7d7ddc9314d40994c76cb6c79ee9715a5ca7abecc8121b7",
+     "retrieved_utc": "2026-12-25T11:05:46+00:00",
+     "file": "sources/b4d002d217a7a252.pdf"
+    }
+   }
+  ],
   "disputed_fields": [
    "announced_date",
    "event_type"
@@ -19765,6 +19909,34 @@
    }
   ],
   "share_events": [],
+  "suspensions": [
+   {
+    "suspended_date": {
+     "value": "2016-09-08",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML33002.pdf",
+     "page": "1",
+     "quote": "Exports Limited will be suspended w.e.f September 08, 2016 on account of non-compliance",
+     "why": "The circular announces suspension w.e.f. that date (conditional on non-compliance); NSE's 28 Feb 2018 public notice lists Kemrock among companies whose trading has been suspended, so 'not found' is wrong.",
+     "decided_by": "referee",
+     "sha256": "be1116a00db34791df877cef625ff208e6db02aeba8808da2fd83cd479c1467c",
+     "retrieved_utc": "2026-12-24T19:12:07+00:00",
+     "file": "sources/be1116a00db34791.pdf"
+    }
+   },
+   {
+    "suspended_date": {
+     "value": "2017-03-21",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML34326.pdf",
+     "page": "1",
+     "quote": "will be discontinued w.e.f. \nMarch 21, 2017 (i.e. w.e.f. closing hours of trading on March 20, 2017).",
+     "why": "The NSE circular ends the weekly trade-for-trade dealing that followed the suspension; this is the window end, not the pre-suspension day.",
+     "decided_by": "2026-12-26: stated date of the later stop",
+     "sha256": "d13b749b07dcd5e000a3e540b589456316353363a09a6961d83e27734c4f3882",
+     "retrieved_utc": "2026-12-24T19:12:10+00:00",
+     "file": "sources/d13b749b07dcd5e0.pdf"
+    }
+   }
+  ],
   "disputed_fields": [],
   "missing_fields": [
    "basis",
@@ -22367,6 +22539,36 @@
    }
   ],
   "share_events": [],
+  "suspensions": [
+   {
+    "suspended_date": {
+     "value": "2019-12-12",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML42864.pdf",
+     "page": "1",
+     "quote": "trading in securities of the said company will be suspended w.e.f. December 12, 2019.",
+     "why": "The 04 Nov 2019 suspension in CML42373 was cancelled by CML42555 (31 Oct 2019); CML42864 is the suspension that took effect.",
+     "decided_by": "2_hunters_H6",
+     "single_reading": true,
+     "sha256": "690ec8dbd28d0ea224a494037075c1b40783b09a1f7442a2562c7cd92a576b32",
+     "retrieved_utc": "2026-12-25T11:50:59+00:00",
+     "file": "sources/690ec8dbd28d0ea2.pdf"
+    }
+   },
+   {
+    "suspended_date": {
+     "value": "2020-06-30",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML44671.pdf",
+     "page": "1",
+     "quote": "w.e.f. June 30, 2020 (i.e. closing hour of trading on June 29, 2020).",
+     "why": "NSE circular discontinuing the weekly trade-for-trade window was not among the circulars read before.",
+     "decided_by": "2026-12-26: stated date of the later stop",
+     "single_reading": true,
+     "sha256": "cc27b8a3303022fe37c635e4d7cd32645a2876717c64fc1ffe8a0b351e622d75",
+     "retrieved_utc": "2026-12-25T11:46:00+00:00",
+     "file": "sources/cc27b8a3303022fe.pdf"
+    }
+   }
+  ],
   "disputed_fields": [],
   "missing_fields": [
    "basis",
@@ -25052,6 +25254,34 @@
    }
   ],
   "share_events": [],
+  "suspensions": [
+   {
+    "suspended_date": {
+     "value": "2017-07-19",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML35203.pdf",
+     "page": "1",
+     "quote": "would be suspended w.e.f. July 19, 2017",
+     "why": "CML36826 refers back to this suspension; its 6 February 2018 date is only when weekly trade-for-trade dealing was discontinued.",
+     "decided_by": "referee",
+     "sha256": "16bbf964c6882c6674c1ca56a8c4c2cce2294cc9ea83691fbc498c2ccc71e72a",
+     "retrieved_utc": "2026-12-25T05:54:44+00:00",
+     "file": "sources/16bbf964c6882c66.pdf"
+    }
+   },
+   {
+    "suspended_date": {
+     "value": "2018-02-06",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML36826.pdf",
+     "page": "1",
+     "quote": "w.e.f. February 06, 2018 (i.e. w.e.f. closing hours of trading on February 05, 2018)",
+     "why": "The NSE circular ends the weekly trade-for-trade dealing that followed the suspension; this is the window end, not the pre-suspension day.",
+     "decided_by": "2026-12-26: stated date of the later stop",
+     "sha256": "c2844f6a565374e4c97d54b12e9d45192f287c2e23ca562801b34412218161f6",
+     "retrieved_utc": "2026-12-24T17:01:10+00:00",
+     "file": "sources/c2844f6a565374e4.pdf"
+    }
+   }
+  ],
   "disputed_fields": [],
   "missing_fields": [
    "basis",
@@ -30922,6 +31152,35 @@
    }
   ],
   "share_events": [],
+  "suspensions": [
+   {
+    "suspended_date": {
+     "value": "2017-03-27",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML34317.pdf",
+     "page": "1",
+     "quote": "suspended w.e.f. March 27, 2017 on account of non-compliance",
+     "why": "NSE SOP circular (stated as conditional on non-compliance; CML36020 of 2017-10-05 confirms the suspension followed, with BZ weekly trading until 2017-10-16).",
+     "decided_by": "2_hunters_H5",
+     "single_reading": true,
+     "sha256": "53d041739e2466bc6219079e6b7c10f85b06c269d0c7f61600b0782d98ea9ce3",
+     "retrieved_utc": "2026-12-25T11:09:29+00:00",
+     "file": "sources/53d041739e2466bc.pdf"
+    }
+   },
+   {
+    "suspended_date": {
+     "value": "2017-10-17",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML36020.pdf",
+     "page": "1",
+     "quote": "October 17, 2017 (i.e. w.e.f. closing hours of trading on October 16, 2017).",
+     "why": "The NSE circular ends the weekly trade-for-trade dealing that followed the suspension; this is the window end, not the pre-suspension day.",
+     "decided_by": "2026-12-26: stated date of the later stop",
+     "sha256": "aa8120a18c8eaa1ea4e68d9078286ca5175efdbb3c85cb0f723cd9246e4e130c",
+     "retrieved_utc": "2026-12-25T11:12:35+00:00",
+     "file": "sources/aa8120a18c8eaa1e.pdf"
+    }
+   }
+  ],
   "disputed_fields": [],
   "missing_fields": [
    "basis",
@@ -35225,6 +35484,34 @@
    }
   ],
   "share_events": [],
+  "suspensions": [
+   {
+    "suspended_date": {
+     "value": "2014-09-09",
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Tulip%20Telecom%20Limited.pdf",
+     "page": "1",
+     "quote": "The trading in the equity shares of the Company was suspended w.e.f. September 09, 2014",
+     "why": "The NSE delisting letter states the suspension date; A and B agree.",
+     "decided_by": "referee",
+     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
+     "retrieved_utc": "2026-12-25T05:48:28+00:00",
+     "file": "sources/5f6f1370c3095d64.pdf"
+    }
+   },
+   {
+    "suspended_date": {
+     "value": "2015-03-31",
+     "url": "https://nsearchives.nseindia.in/content/circulars/CML29223.pdf",
+     "page": "1",
+     "quote": "discontinued w.e.f March 31, 2015 (i.e. w.e.f. closing hours of trading on \nMarch 30, 2015).",
+     "why": "The NSE circular ends the weekly trade-for-trade dealing that followed the suspension; this is the window end, not the pre-suspension day.",
+     "decided_by": "2026-12-26: stated date of the later stop",
+     "sha256": "b46257d5ab842f97e3edd43208f35ba444ac83a3dedbf4f75f1763761d6f39d2",
+     "retrieved_utc": "2026-12-25T11:01:50+00:00",
+     "file": "sources/b46257d5ab842f97.pdf"
+    }
+   }
+  ],
   "disputed_fields": [
    "announced_date",
    "event_type"
@@ -35579,6 +35866,34 @@
    }
   ],
   "share_events": [],
+  "suspensions": [
+   {
+    "suspended_date": {
+     "value": "2017-09-08",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML35606.pdf",
+     "page": "1",
+     "quote": "will be \nsuspended w.e.f. September 08, 2017 on account of non-compliance with Financial results",
+     "why": "Both readings quote the same NSE circular and agree.",
+     "decided_by": "referee",
+     "sha256": "1e250383b89c32212ab702d34b88a4b55e5964c0e75d1fc7b9de5b031e5e9856",
+     "retrieved_utc": "2026-12-25T05:29:11+00:00",
+     "file": "sources/1e250383b89c3221.pdf"
+    }
+   },
+   {
+    "suspended_date": {
+     "value": "2018-03-20",
+     "url": "https://nsearchives.nseindia.com/content/circulars/CML37149.pdf",
+     "page": "1",
+     "quote": "March 20, 2018 (i.e. w.e.f. closing hours of trading on March 19, 2018)",
+     "why": "The NSE circular ends the weekly trade-for-trade dealing that followed the suspension; this is the window end, not the pre-suspension day.",
+     "decided_by": "2026-12-26: stated date of the later stop",
+     "sha256": "bef696d065d96734304efebf098f2f690b461c029cbde6e055b5a2f8ca0d7ab9",
+     "retrieved_utc": "2026-12-25T05:29:23+00:00",
+     "file": "sources/bef696d065d96734.pdf"
+    }
+   }
+  ],
   "disputed_fields": [
    "announced_date",
    "event_type",
