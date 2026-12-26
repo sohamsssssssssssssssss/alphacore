@@ -869,3 +869,36 @@ def test_a_part_is_listed_when_it_was_counted(side):
     assert simulator.simulate(m, side[0]).parts[0]["counted"] == [(S[E3 + 3], "cash", 30.0)]
     m = waiting(S[LAST] + timedelta(40), new=lambda i: None, parts=(cash_part(30.0, S[E1 + 9]),))
     assert simulator.simulate(m, side[0]).parts[0]["counted"] == [(S[E1 + 9], "cash", 30.0)]
+
+
+# ---------------------------------------------------------------- found by the third review
+
+def test_the_scope_of_an_acquirer_goes_back_to_the_oldest_document():
+    m = waiting(E3 + 3, terms_dated=S[E1 + 2])
+    late = m.cessations["A"][0]
+    for both in ([late, replace(late, source="o", terms_dated=DOC)], [replace(late, source="o", terms_dated=DOC), late]):
+        got = simulator.walk(simulator.Data(replace(m, cessations={"A": both})), SIDES["benchmark"][0]).claims
+        assert {a for _, a, _ in got} == {DOC}
+    parts = with_parts(cash_part(30.0, S[E2 + 3]))
+    assert {a for _, a, _ in simulator.walk(simulator.Data(parts), SIDES["benchmark"][0]).claims} == {DOC}
+
+
+def test_two_companies_give_one_acquirer_different_listing_dates():
+    def both(day):
+        f = replace(swap(S[STOP], 1.0, S[STOP + 9], "NEW", listing_date=S[day], listing_source="l"), security="F1")
+        m = waiting(E3, first=E3 + 2)
+        rows = {**m.rows, "F1": {d: r for d, r in m.rows["F1"].items() if d < S[STOP]}}
+        return simulator.placed(replace(m, rows=rows, cessations={**m.cessations, "F1": [f]}))
+
+    assert not reasons(both(E3))
+    assert reasons(both(E3 + 1)) == {Reason.CONFLICTING_EVIDENCE}
+
+
+def test_a_notice_on_a_closed_day_and_an_acquirer_event_on_its_session():
+    # A9 7: a date on a closed day and an event on the next session cannot be ordered
+    monday, sunday = sunday_before(W)
+    pays = {"ACQ": [Action("ACQ", Kind.DIVIDEND, S[monday], "x", amount=1.0)]}
+    def of(*notices):
+        return world(flat(until=monday), {"ACQ": flat(50.0)}, [swap(S[E1 + 4], 2.0), *map(suspended, notices)], actions=pays)
+    assert reasons(of(sunday)) == {Reason.SAME_DAY_ORDER}
+    assert not reasons(of(S[monday])) and not reasons(of(sunday, S[monday]))

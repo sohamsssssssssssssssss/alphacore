@@ -569,7 +569,7 @@ def test_the_words_of_an_open_case_stay_in_their_cell(tmp_path):
 # ---------------------------------------------------------------- found by the third review
 
 @pytest.mark.parametrize("purpose, event", [
-    ("Redemption", False), ("Redemption Of Preference Shares", False), ("Annual General Meeting", False),
+    ("Redemption", True), ("Annual General Meeting", False),
     ("Redemption And Final Dividend - Rs 2", True), ("Redemption / Face Value Split From Rs 10 To Rs 5", True),
     ("Interest Payment", True), ("Fv Chng Frm 10 To 5", True), ("Bonus 1:1", True)])
 def test_what_a_row_of_a_second_security_says(tmp_path, purpose, event):
@@ -630,3 +630,12 @@ def test_a_row_of_the_series_under_another_symbol_is_logged(tmp_path):
 def test_an_open_case_on_an_acquirer_that_never_trades(tmp_path):
     got = load(tmp_path, [swap(listing_date="2014-06-02")], {"NEWCO": {}}, open_cases=[{**CASE, "security": "NEWCO"}])
     assert set(got.open_cases) == {"NEWCO"} and gate(got) == {Reason.OPEN_CASE}
+
+
+def test_a_redemption_in_the_official_file_needs_its_payment(tmp_path):
+    day = DAYS[I[PREF] + 9]
+    paid = {**PARTS[1], "payments": [*PARTS[1]["payments"], {"type": "redemption", "amount": 9.0, "paid": iso(day), "source": "s"}]}
+    for k, (purpose, event) in enumerate([("Redemption", False), ("Redemption Of Preference Shares", False),
+                                          ("Part Redemption Rs 4 Per Share", True)]):
+        got = second_rows(tmp_path / str(k), ("P1", purpose, DAYS[I[PREF] - 3]), records=[swap(parts=[paid])])
+        assert got.part_events == {("INEPREF", "P1"): {DAYS[I[PREF] - 3]} if event else set()}
