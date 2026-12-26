@@ -60,7 +60,18 @@ def cessations(case):
     if event in ("no_cessation", "rename"):
         return []
     symbol, out = case["symbol"], suspensions(case)
+    # legs a cessation record has no field for: writing the rest would look complete
+    for name in ("entity_2", "additional_cash_per_share"):
+        if value(case, name) not in ABSENT:
+            raise Open(f"{name} is documented and no record can hold it")
+    if not case.get("suspensions") and value(case, "suspended_date") in ("not found", "DISPUTED"):
+        need(case, "suspended_date")
     if outcome in ("swap", "cash", "shares_and_cash"):
+        # A4 s10: consideration counts only if effective by 31 March 2023, so a gap after that changes nothing
+        late = value(case, "effective_date") not in ABSENT and value(case, "effective_date") > "2023-03-31"
+        if late and out and any(value(case, n) in ("not found", "DISPUTED") for n in
+                                ("cash_per_share", "cash_available_date", "shares_available_date")):
+            return out
         cash = {}
         if outcome != "swap" or value(case, "cash_per_share") != "not applicable":
             cash = {"cash_per_share": need(case, "cash_per_share"), "cash_date": need(case, "cash_available_date")}
@@ -88,8 +99,12 @@ def cessations(case):
             out.append(record(case, ["effective_date", "swap_new_shares", "swap_old_shares"],
                               security=symbol, kind="reduction", effective=need(case, "effective_date"),
                               ratio=need(case, "swap_new_shares") / need(case, "swap_old_shares")))
-        if not suspensions(case):
+        if not out:
             need(case, "suspended_date")
+        # a face value or share count the documents change must reach the loader by a record or an export row
+        if (event == "capital_reduction" and not case.get("export_row")
+                and not any(r["kind"] == "reduction" for r in out)):
+            raise Open("capital reduction with no dated ratio and no export row that states it")
     else:
         raise Open(f"holder_outcome: {outcome or 'not found'}")
     return out

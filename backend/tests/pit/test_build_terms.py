@@ -6,11 +6,13 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 from experiments.pit.inputs import Market
 from experiments.pit.loader import load
 from experiments.pit.simulator import Data
 
-from .archive_helpers import NAMES, WINDOW, universe_file, write_archive
+from .archive_helpers import NAMES, WINDOW, closes, universe_file, write_archive
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "research/universe/cases"))
 import build_terms as bt  # noqa: E402
@@ -59,9 +61,9 @@ def run(cases):
     return files, {r[0]: r[2] for r in rows}, status
 
 
-def loaded(tmp_path, files, export_rows=()):
+def loaded(tmp_path, files, export_rows=(), series=None):
     terms = {n: records(files, n) for n in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations")}
-    root = write_archive(tmp_path / "a", export_rows=export_rows, terms=terms)
+    root = write_archive(tmp_path / "a", series=series, export_rows=export_rows, terms=terms)
     return load(root, universe_file(tmp_path, []), WINDOW)
 
 
@@ -220,3 +222,42 @@ def test_the_command_writes_the_files_and_the_list(tmp_path):
     assert sorted(p.name for p in out.iterdir()) == sorted(
         [f"{n}.jsonl" for n in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations")]
         + ["holidays.json", "not_converted.csv"])
+
+
+@pytest.mark.parametrize("extra", [dict(additional_cash_per_share=75.48), dict(entity_2="Second Co"),
+                                   dict(suspended_date="not found"), dict(suspended_date="DISPUTED")])
+def test_a_swap_the_loader_would_only_half_hold_gets_nothing(extra):
+    files, reasons, _ = run([swap(1, **extra)])
+    assert files["cessations.jsonl"] == b"" and reasons
+
+
+def test_a_capital_reduction_with_no_record_and_no_export_row_is_open():
+    facts = dict(event_type="capital_reduction", holder_outcome="continues", suspended_date="2013-05-02")
+    files, reasons, _ = run([case(4, **facts)])
+    assert files["cessations.jsonl"] == b"" and reasons
+    covered = case(4, **facts)
+    covered["export_row"] = "Capital Reduction Rs 10 To Rs 3.30 / Consolidation Rs 3.30 To Rs.10"
+    files, reasons, _ = run([covered])
+    assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]
+
+
+def test_an_acquirer_that_lists_long_after_the_effective_date_is_written_and_stops_the_loader(tmp_path):
+    """The rules abort here (A4 §8b): the converter writes what the documents say and works around nothing."""
+    series = closes()
+    series[NAMES[50]] = {d: v for d, v in series[NAMES[50]].items() if d > date(2013, 7, 1)}
+    files, reasons, _ = run([swap(1)])
+    assert not reasons
+    got = loaded(tmp_path, files, series=series)
+    assert [(p.reason.value, p.symbol) for p in of_terms(got) if p.symbol == NAMES[50]][:1] == [
+        ("UNMATCHED_ACTION_ROW", NAMES[50])]
+
+
+def test_a_missing_amount_cannot_matter_after_the_window_so_the_suspension_is_still_written():
+    """A4 §10: consideration counts only if effective on or before 31 March 2023."""
+    late = case(5, holder_outcome="cash", effective_date="2025-02-21", suspended_date="2023-03-08",
+                cash_per_share="not found")
+    files, reasons, _ = run([late])
+    assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]
+    inside = case(5, holder_outcome="cash", effective_date="2023-03-31", suspended_date="2023-03-08",
+                  cash_per_share="not found")
+    assert run([inside])[1]
