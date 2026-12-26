@@ -957,3 +957,55 @@ def test_a_second_security_beside_shares_that_end_at_0():
         return replace(m, cessations={"A": [c]}, part_closes={("INEPREF", "P1"): {S[E3 + 2]: 40.0}})
     assert not reasons(of(cash_part(30.0, S[E3 + 2])))
     assert reasons(of(security(0.5))) == {Reason.MISSING_TERMS}
+
+
+# ---------------------------------------------------------------- found by the fifth review
+
+def test_each_official_dividend_needs_a_payment_of_its_own():
+    day = E2 + 1
+    def of(official, *amounts):
+        m = with_parts(security(0.5, [dividend(x, day, day + 1) for x in amounts]), closes=[(E2 + 3, 40.0)])
+        return reasons(replace(m, part_dividends={("INEPREF", "P1"): {S[day]: official}}))
+    assert of([2.0, 2.0], 2.0, 4.0) == of([2.0, 2.0, None], 2.0, 2.5) == {Reason.MISSING_TERMS}
+    assert not of([2.0, 4.0], 4.0, 2.0) and not of([None, 4.0], 4.0, 2.0) and not of([2.0], 2.0, 4.0)
+
+
+def test_the_company_whose_shares_are_a_part_is_in_scope_up_to_the_first_close():
+    m = with_parts(security(0.5), closes=[(E2 + 3, 40.0)])
+    m = replace(m, part_company={("INEPREF", "P1"): "PREF"}, rows={**m.rows, "PREF": {}})
+    assert ("PREF", DOC, S[E2 + 3]) in simulator.walk(simulator.Data(m), SIDES["benchmark"][0]).claims
+
+
+def test_an_open_case_on_the_issuer_of_a_part():
+    m = with_parts(security(0.5), closes=[(E2 + 3, 40.0)])
+    m = replace(m, part_issuers={("INEPREF", "P1"): {"PREF"}}, rows={**m.rows, "PREF": {}})
+    assert opened(with_case(S[E2 + 3], m, "PREF")) and not opened(with_case(S[E2 + 4], m, "PREF"))
+
+
+def test_later_cash_paid_on_or_after_the_mark_beside_shares_that_end_at_0():
+    m = waiting(MARK + 3)
+    late = replace(m.cessations["A"][0], listing_date=date(2023, 4, 3))
+    m = replace(m, rows={**m.rows, "NEW": {}})
+    for on in (MARK, MARK + 1):
+        c = replace(late, parts=(cash_part(30.0, S[on]),))
+        assert reasons(replace(m, cessations={"A": [c]})) == {Reason.MISSING_TERMS}
+
+
+def test_an_issuer_is_held_until_the_last_payment_of_its_parts():
+    m = with_parts(security(0.5, [dividend(2.0, E2 + 2, E2 + 6)]), security(1.0, isin="INEQ"), closes=[(E2 + 3, 40.0)])
+    m = replace(m, part_closes={**m.part_closes, ("INEQ", "P1"): {S[E2 + 1]: 5.0}}, rows={**m.rows, "PREF": {}},
+                part_issuers={("INEPREF", "P1"): {"PREF"}, ("INEQ", "P1"): {"PREF"}})
+    assert opened(with_case(S[E2 + 6], m, "PREF")) and not opened(with_case(S[E2 + 7], m, "PREF"))
+
+
+def test_only_one_of_two_records_gives_the_listing_date_of_their_acquirer():
+    def both(day):
+        f = replace(swap(S[day], 1.0, S[day], "NEW"), security="F1")
+        m = world(flat(until=STOP), {"NEW": flat(130.0, start=E3 + 2), "F5": flat(), "F6": flat()},
+                  waiting(E3 + 2).cessations["A"])
+        m = replace(m, members={d: v | {"F5", "F6"} for d, v in m.members.items()})
+        rows = {**m.rows, "F1": {d: r for d, r in m.rows["F1"].items() if d < S[day]}}
+        return simulator.placed(replace(m, rows=rows, cessations={**m.cessations, "F1": [f]}))
+
+    assert reasons(both(E3 + 1)) == {Reason.CONFLICTING_EVIDENCE}
+    assert Reason.CONFLICTING_EVIDENCE not in reasons(both(E3 + 4))

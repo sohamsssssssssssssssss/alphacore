@@ -686,3 +686,78 @@ def test_a_row_of_the_ordinary_shares_under_the_symbol_both_use(tmp_path):
         rewrite(root / "bhavcopy" / name(d), d, "PREFCO,", "N05,")
     rehash(root)
     assert loader.load(root, universe, WINDOW).part_dividends == {("INEPREF", "P1"): {}}
+
+
+# ---------------------------------------------------------------- found by the fifth review
+
+@pytest.mark.parametrize("named, exported", [("BE", "EQ"), ("EQ", "BE"), ("EQ", "BZ")])
+def test_rows_of_a_part_in_another_of_the_ordinary_series(tmp_path, named, exported):
+    part, day = {**PARTS[1], "series": named, "payments": []}, DAYS[I[PREF] - 3]
+    for k, purpose in enumerate(("Dividend - Rs 2 Per Share", SPLIT_ROW)):
+        got = second_rows(tmp_path / str(k), (exported, purpose, day), records=[swap(parts=[part])],
+                          codes={"PREFCO": named}, isins={"PREFCO": "INEPREF"})
+        assert Reason.MISSING_TERMS in gate(got)
+    got = second_rows(tmp_path / "p", ("P1", SPLIT_ROW, day), records=[swap(parts=[part])], codes={"PREFCO": named},
+                      isins={"PREFCO": "INEPREF"})
+    assert got.part_events == {("INEPREF", named): set()}
+
+
+def test_official_redemption_rows_are_matched_to_the_recorded_one(tmp_path):
+    first, paid = DAYS[I[PREF] - 9], DAYS[I[PREF] - 3]
+    record = swap(parts=[{**PARTS[1], "payments": [{"type": "redemption", "amount": 9.0, "paid": iso(paid), "source": "s"}]}])
+    def of(name, *rows):
+        return gate(second_rows(tmp_path / name, *[("P1", p, d) for p, d in rows], records=[record], series={"PREFCO": {}}))
+    assert of("one", ("Redemption", first)) == of("same", ("Redemption", paid)) == set()
+    assert of("two", ("Redemption", first), ("Redemption Of Preference Shares", paid)) == {Reason.MISSING_TERMS}
+    assert of("part", ("Redemption Of Part Preference Shares", first)) == {Reason.MISSING_TERMS}
+    assert of("partial", ("Redemption Of Partial Preference Shares", first)) == {Reason.MISSING_TERMS}
+
+
+def test_a_redemption_row_after_the_recorded_payment(tmp_path):
+    day = DAYS[I[PREF] - 9]
+    record = swap(parts=[{**PARTS[1], "payments": [{"type": "redemption", "amount": 9.0, "paid": iso(day), "source": "s"}]}])
+    got = second_rows(tmp_path, ("P1", "Redemption", DAYS[I[day] + 1]), records=[record], series={"PREFCO": {}})
+    assert got.part_events == {("INEPREF", "P1"): {DAYS[I[day] + 1]}}
+
+
+def test_a_percentage_dividend_of_a_part_uses_the_face_value_of_its_row(tmp_path):
+    day = DAYS[I[PREF] - 3]
+    got = second_rows(tmp_path, ("P1", "Dividend - 20%", day))  # the helper writes a face value of 10
+    assert got.part_dividends == {("INEPREF", "P1"): {day: [2.0]}}
+
+
+def test_a_split_known_only_from_an_isin_link(tmp_path):
+    link = lambda old, new, day: [{"old": old, "new": new, "effective": iso(day), "kind": "split", "source": "x"}]
+    waits = DAYS[I[LISTED] - 9]
+    assert Reason.MISSING_TERMS in gate(load(tmp_path / "a", [swap()], isin_links=link("INEOLD", "INENEW", waits)))
+    known = swap(basis_confirmed="letter", terms_dated=iso(DAYS[I[LEGAL] - 5]))
+    assert Reason.MISSING_TERMS not in gate(load(tmp_path / "b", [known], isin_links=link("INEOLD", "INENEW", waits)))
+    before = DAYS[I[PREF] - 3]
+    got = second_rows(tmp_path / "c", isin_links=link("INEPOLD", "INEPREF", before))
+    assert got.part_events == {("INEPREF", "P1"): {before}} and gate(got) == {Reason.MISSING_TERMS}
+
+
+def test_the_issuer_of_a_part_by_symbol_or_by_isin(tmp_path):
+    root, universe = archive(tmp_path)
+    for d in (d for d in DAYS if d >= PREF):
+        rewrite(root / "bhavcopy" / name(d), d, "PREFCO,", "NEWCO,")
+    rehash(root)
+    assert loader.load(root, universe, WINDOW).part_issuers == {("INEPREF", "P1"): {"INENEW"}}
+    part = {**PARTS[1], "isin": "INE123A04018", "payments": []}
+    got = load(tmp_path / "b", [swap(parts=[part])], isins={"NEWCO": "INE123A01014"})
+    assert got.part_issuers == {("INE123A04018", "P1"): {"INE123A01014"}}
+
+
+@pytest.mark.parametrize("field", ["isin", "series"])
+def test_a_part_with_a_space_in_its_isin_or_series(tmp_path, field):
+    with pytest.raises(PitAbort) as stop:
+        load(tmp_path, [swap(parts=[{**PARTS[1], field: PARTS[1][field] + " "}])])
+    assert {p.reason for p in stop.value.problems} == {Reason.SCHEMA}
+
+
+def test_an_unsourced_typed_dividend_of_a_part_with_no_row(tmp_path):
+    day = DAYS[I[PREF] - 3]
+    record = {"symbol": "PREFCO", "kind": "dividend", "ex_date": iso(day), "source": " ", "amount": 0.5}
+    part = {**PARTS[1], "payments": [{**PARTS[1]["payments"][0], "ex_date": iso(day), "paid": iso(day)}]}
+    got = second_rows(tmp_path, records=[swap(parts=[part])], actions=[record])
+    assert gate(got) == {Reason.MISSING_TERMS}
