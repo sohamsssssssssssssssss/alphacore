@@ -944,3 +944,15 @@ def test_an_acquirer_event_on_the_share_date_after_a_notice_on_a_closed_day():
     pays = {"ACQ": [Action("ACQ", Kind.DIVIDEND, S[monday + 3], "x", amount=1.0)]}
     m = world(flat(until=monday), {"ACQ": flat(50.0)}, [swap(S[E1 + 4], 2.0, S[monday + 3]), suspended(sunday)], actions=pays)
     assert not reasons(m)
+
+
+def test_a_second_security_beside_shares_that_end_at_0():
+    # A11 8 lets documented cash count then, and does not name a second security: a gap aborts
+    after = date(2023, 4, 3)
+    m = waiting(MARK + 3, listing_date=after)
+    m = replace(m, rows={**m.rows, "NEW": {}})
+    def of(*parts):
+        c = replace(m.cessations["A"][0], parts=parts)
+        return replace(m, cessations={"A": [c]}, part_closes={("INEPREF", "P1"): {S[E3 + 2]: 40.0}})
+    assert not reasons(of(cash_part(30.0, S[E3 + 2])))
+    assert reasons(of(security(0.5))) == {Reason.MISSING_TERMS}
