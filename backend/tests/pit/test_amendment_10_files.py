@@ -650,7 +650,7 @@ def test_a_typed_record_of_a_second_security_names_its_source(tmp_path, kind):
     record = {"symbol": "PREFCO", "kind": kind, "ex_date": iso(day), "source": " ", "row": row}
     if kind == "dividend":
         record["amount"] = 0.5
-    part = {**PARTS[1], "payments": [{**PARTS[1]["payments"][0], "ex_date": iso(day)}]}
+    part = {**PARTS[1], "payments": [{**PARTS[1]["payments"][0], "ex_date": iso(day), "paid": iso(day)}]}
     got = second_rows(tmp_path, ("P1", row, day), records=[swap(parts=[part])], actions=[record])
     assert gate(got) == {Reason.MISSING_TERMS}
 

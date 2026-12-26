@@ -243,6 +243,7 @@ class Loaded:
     part_closes: dict       # (isin, series) -> {session: valid close} of second securities (A10 §4)
     part_dividends: dict    # (isin, series) -> {ex-date: [rupees or None] of the dividends in the official files}
     part_events: dict       # (isin, series) -> {date its share count may change} (A11, 15)
+    part_company: dict      # (isin, series) -> the security with that ISIN, if it is loaded
     open_cases: dict        # security -> [OpenCase] (A10 §6)
 
     def symbol(self, security, on=None):
@@ -490,6 +491,7 @@ def _load(root, universe_path, window):
     def of_second(key, symbol):
         """May a row of the series of a second security under `symbol` be about it? If it never trades, any may."""
         return symbol in part_symbols[key] if key in part_symbols else key[1] not in SERIES
+
     typed, actions = {}, {}  # typed: (security, date) -> typed records
     with in_file("terms/actions.jsonl"):
         for raw in term_actions:
@@ -503,9 +505,13 @@ def _load(root, universe_path, window):
                       or record.symbol in part_symbols.get(k, ())]
             own_row = any((r["symbol"], r["ex_date"], r["purpose"]) == (record.symbol, on, record.row) for r in export)
             if second and (security is None or quoted and not own_row):  # no company of ours (A11, 15)
-                part_quoted.add((record.symbol, on, record.row))
+                sourced = bool((record.source or "").strip())
+                if sourced:
+                    part_quoted.add((record.symbol, on, record.row))
                 for k in second:
-                    if record.kind is ac.Kind.DIVIDEND:
+                    if not sourced:
+                        part_events[k].add(on)
+                    elif record.kind is ac.Kind.DIVIDEND:
                         part_dividends[k].setdefault(on, []).append(record.amount)
                     elif record.kind is not ac.Kind.NO_EFFECT:
                         part_events[k].add(on)
@@ -547,7 +553,12 @@ def _load(root, universe_path, window):
                                         raw.get("security")))
                 continue
             on = date.fromisoformat(on)
-            security = resolve(raw["security"], min(on, window.end), "cessation record")
+            who = meant(raw["security"], min(on, window.end)) if raw["kind"] == "reduction" else [None]
+            if len(who) > 1:  # of the acquirer before it lists, or of another holder of its symbol?
+                problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, "reduction before the listing of an acquirer whose "
+                                        "symbol had another holder", raw["security"], on))
+                continue
+            security = who[0] or resolve(raw["security"], min(on, window.end), "cessation record")
             if security is not None:
                 cessations.setdefault(security, []).append(
                     _record(Cessation, raw, security=security, parts=further, legal=None))
@@ -710,6 +721,7 @@ def _load(root, universe_path, window):
                 dates.add(r["ex_date"])
     logged += [r for r in second_rows if not any(r["series"] == k[1] and of_second(k, r["symbol"]) for k in seconds)]
 
+    part_company = {k: chains.security_of[k[0]] for k in seconds if k[0] in chains.security_of}
     open_cases = {}
     for c in cases:
         # everyone the symbol can mean, on that date or since, so that no case is lost
@@ -759,7 +771,7 @@ def _load(root, universe_path, window):
     out = Loaded(sessions, rows, weekend, actions, cessations, reviews, members, terminal,
                   raw, listed, symbols, changes, problems, logged, logs, not_traded,
                   digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount, unmatched, dropped_dates,
-                  scheme_dates, part_closes, part_dividends, part_events, open_cases)
+                  scheme_dates, part_closes, part_dividends, part_events, part_company, open_cases)
     out.exclusions = sorted(out.symbol(s) for s in excluded if s in rows)
     return out
 

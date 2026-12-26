@@ -500,9 +500,6 @@ def test_a_part_waits_for_the_first_close_of_an_unlisted_acquirer(side):
     assert returns(m, side) == near(0, 0, 0.6 * side[1])
     m = waiting(E2 + 3, parts=(cash_part(30.0, S[STOP + 2]),))
     assert returns(m, side) == near(0, 0.6 * side[1], 0)
-    # F after the mark: the mark uses it, and a part paid before the mark counts with it
-    m = waiting(MARK + 3, parts=(cash_part(30.0, S[STOP + 2]),))
-    assert returns(m, side) == near(0, 0, 0.6 * side[1])
 
 
 def test_the_share_basis_rule_covers_parts():

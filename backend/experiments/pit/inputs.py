@@ -94,6 +94,7 @@ class Market:
     part_closes: dict = field(default_factory=dict)   # (isin, series) -> {session: valid close} of second securities
     part_events: dict = field(default_factory=dict)   # (isin, series) -> {date its share count may change}
     part_dividends: dict = field(default_factory=dict)  # (isin, series) -> {ex-date: [amount or None]}, official
+    part_company: dict = field(default_factory=dict)  # (isin, series) -> id of the company, if it is one of rows
     open_cases: dict = field(default_factory=dict)    # id -> [OpenCase]
 
 

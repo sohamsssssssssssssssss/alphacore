@@ -665,6 +665,8 @@ class Data:
         """
         start = self.session(record.effective)
         out = []
+        # nothing counts before the close of F (A11, 8); an acquirer that never lists leaves the parts their own dates
+        late = waits(self.m, record) and self.m.terminal <= self.acquirer_close(record, s)[0] <= self.m.sessions[-1]
         # documents of the same terms are judged together, whatever their order (A9 §10)
         since = {c.terms_dated for c in self.m.cessations.get(s, []) if c.kind == record.kind}
 
@@ -712,7 +714,7 @@ class Data:
                              "payments")  # A11, 13: every one counts
             if counted[0][0] < start:
                 fail(Reason.CONFLICTING_EVIDENCE, "paid before the record takes effect")
-            if counted[-1][0] >= self.m.terminal:
+            if counted[-1][0] >= self.m.terminal or late:
                 fail(Reason.MISSING_TERMS, "not settled by the terminal mark")
             out.append((name, counted))
         return out
@@ -830,6 +832,13 @@ def walk(data, config, sensitivity=False):
             problems.extend(exc.problems)
             return None
 
+    def settled(record, s):  # until a second security is settled, it is a claim on the shares of its company (A11, 17)
+        parts = [p for p in record.parts if p.type == "security"]
+        found = attempt(data.settle, record, s) or []
+        for p, (_, counted) in zip(parts, [x for x in found if x[0] != "cash"]):
+            if company := data.m.part_company.get((p.isin, p.series)):
+                kept[company] = max(kept.get(company, date.min), counted[-1][0])
+
     def starts(s):
         return [d for c in data.m.cessations.get(s, []) if (d := c.suspended or c.effective)]
 
@@ -940,7 +949,7 @@ def walk(data, config, sensitivity=False):
                         shares_due.append((record.share_date, record.acquirer, record, s))
                     not_credited(s, record)
                     bought(record, s)
-                attempt(data.settle, record, s)
+                settled(record, s)
                 converted.add(s)
                 kept[s] = data.m.terminal
                 held.remove(s)
@@ -1038,7 +1047,7 @@ def walk(data, config, sensitivity=False):
                 problems.append(problem)
             own.append((booked, s))
         if record is not None:
-            attempt(data.settle, record, s)
+            settled(record, s)
         if record is not None and record.kind == "swap" and (record.acquirer != s
                                                              or data.closed_from(s, record.effective)):
             claimed(record)
@@ -1106,12 +1115,17 @@ class _Book:
         self.parts = []  # the same parts, per old share, for the report
         self.waited = {}  # security -> (record, largest share of equity at a rebalance or None) while it waits (A10 §2)
 
-    def _add_parts(self, record, s, shares, day):
+    def _settle_parts(self, record, s):
+        """The parts of a record as data.settle gives them, listed for the report."""
         settled = self.data.settle(record, s)
         first = self.data.acquirer_close(record, s)[0] if waits(self.data.m, record) else date.min
         first = first if first <= self.data.m.sessions[-1] else date.min  # it never lists: only the dates of the parts
         self.parts += [{"security": s, "part": name, "counted": [(max(on, first), *x) for on, *x in counted]}
                        for name, counted in settled]  # nothing counts before F (A11, 8)
+        return settled
+
+    def _add_parts(self, record, s, shares, day):
+        settled = self._settle_parts(record, s)
         self.due += [(on, shares * amount) for _, counted in settled for on, _, amount in counted]
         self._count_parts(day)
 
@@ -1309,7 +1323,8 @@ class _Book:
                                or data.bought_on_date(record, s, self.executions, self.entered)):
                     raise PitAbort([problem])
                 if record.kind != "cancelled":  # it counts even if the proceeds arrive later (A4 §10)
-                    value = record.cash_per_share
+                    value = record.cash_per_share + sum(
+                        amount for _, counted in self._settle_parts(record, s) for _, _, amount in counted)
                     if record.kind == "swap":
                         value += (data.new_shares_at_mark(record, s) if record.acquirer == s
                                   else data.swap_value(record, s, end))
