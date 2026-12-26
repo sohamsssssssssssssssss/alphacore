@@ -321,7 +321,7 @@ def same_symbol(tmp_path, rows=(), record=None, **terms):
     data = {**closes()}
     data["N05"] = {d: (v if d < STOP else 120.0) for d, v in data["N05"].items() if d < STOP or d >= LISTED}
     root = write_archive(tmp_path / "a", data, export_rows=rows, terms={
-        "isin_links": [{"old": "INEN05", "new": "INENEW", "kind": "scheme", "continuing": False, "source": "x"}],
+        "isin_links": [{"old": "INEN05", "new": "INENEW", "effective": iso(LISTED), "kind": "scheme", "continuing": False, "source": "x"}],
         "cessations": [record or swap(acquirer="N05"),
                        {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}], **terms})
     for day in (d for d in DAYS if d >= LISTED):
@@ -377,13 +377,15 @@ def test_an_acquirer_renamed_after_it_listed(tmp_path, record, row):
     base = {**closes(), **series}
     base["N05"] = {d: v for d, v in base["N05"].items() if d < STOP}
     root = write_archive(tmp_path / "a", base, isins={"NEWER": "INENEWCO"}, changes=f"x,NEWCO,NEWER,{moved:%d-%b-%Y}\n",
-                         export_rows=[(row, SPLIT_ROW, DAYS[I[LISTED] - 4])], terms={"cessations": [swap(acquirer=record)]})
+                         export_rows=[(row, SPLIT_ROW, DAYS[I[LISTED] - 4])], terms={"cessations": [
+                             swap(acquirer=record),
+                             {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}]})
     assert gate(loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)) == {Reason.MISSING_TERMS}
 
 
 def test_a_no_effect_record_names_its_source(tmp_path):
     rows = [("N07", "Dividend - Rs 5 Per Share", STOP), ("N07", "Interim Dividend - Rs 1 Per Share", STOP)]
-    idle = {"symbol": "N07", "kind": "no_effect", "ex_date": iso(STOP), "row": rows[0][1], "source": " "}
+    idle = {"symbol": "N07", "kind": "no_effect_scheme", "ex_date": iso(STOP), "row": rows[0][1], "source": " "}
     assert Reason.UNDOCUMENTED_EVENT in gate(load(tmp_path, rows=rows, actions=[idle]))
 
 
@@ -436,7 +438,7 @@ def test_dividends_of_the_second_security_in_the_official_file(tmp_path):
     typed = {"symbol": "PREFCO", "kind": "dividend", "ex_date": iso(unpaid), "source": "x", "amount": 2.0}
     got = second_rows(tmp_path / "c", actions=[typed])
     assert got.part_events == {("INEPREF", "P1"): set()} and got.part_dividends == {("INEPREF", "P1"): {unpaid}}
-    idle = {"symbol": "PREFCO", "kind": "no_effect", "ex_date": iso(unpaid), "source": "x", "row": "Dividend - Rs 2 Per Share"}
+    idle = {"symbol": "PREFCO", "kind": "no_effect_scheme", "ex_date": iso(unpaid), "source": "x", "row": "Dividend - Rs 2 Per Share"}
     got = second_rows(tmp_path / "d", ("P1", "Dividend - Rs 2 Per Share", unpaid), actions=[idle])
     assert got.part_dividends == {("INEPREF", "P1"): set()} and gate(got) == set()
 

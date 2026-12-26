@@ -97,6 +97,13 @@ def settled(p):
     return out
 
 
+def by_day(pairs):
+    out = {}
+    for d, g in pairs:
+        out[d] = out.get(d, 0.0) + g
+    return out
+
+
 def _part(p, k, at, unit):
     """(Part, {(isin, series): closes}); unit: rupees per old share, in the document's basis, that a fraction of 1 is."""
     day = lambda d: S[max(0, min(at + d, LAST))]
@@ -243,7 +250,8 @@ def build(spec):
 
 def as_loaded(m):
     """
-    The loader's dating of swaps (A10 §1 and §2) and its routing of scheme rows (A5 §1), which these markets bypass: only a name that keeps trading has
+    The loader's dating of swaps (A10 §1 and §2) and its routing of scheme rows (A5 §1), which these markets
+    bypass: only a name that keeps trading has
     `if_trading`; otherwise a record within 60 days governs and the row is not read, or the row stays a plain event.
     """
     m = simulator.placed(m)
@@ -730,7 +738,10 @@ def check(spec, stats=None):
             want = {}
             for e in spec["events"]:
                 if e.get("parts") and e["n"] in {x["security"] for x in result.parts}:
-                    want[e["n"]] = [{S[e["i"] + d]: g for d, g in settled(p).items()} for p in e["parts"]]
+                    # nothing counts before the first close of an acquirer that lists later (A11, 8)
+                    f = spec["late"][e["acq"]] if "listing" in e else 0
+                    want[e["n"]] = [by_day((S[max(e["i"] + d, f if f <= LAST else 0)], g) for d, g in settled(p).items())
+                                    for p in e["parts"]]
             got = {}
             for x in result.parts:
                 per_day = {}

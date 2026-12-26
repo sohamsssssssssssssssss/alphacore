@@ -836,8 +836,31 @@ def test_the_scope_of_an_acquirer():
     assert claims(waiting(MARK + 3, share=S[MARK + 9]))[-1][1] == S[MARK + 4]
 
 
-def test_a_demerger_of_the_acquirer_priced_after_the_first_close():
-    # NEW first closes on E3+3 without an open; a demerger of that day is priced at the next open
-    m = waiting(E3 + 3, actions={"NEW": [Action("NEW", Kind.DEMERGER, S[E3 + 3], "x")]}, basis_confirmed="c")
-    m.rows["NEW"][S[E3 + 3]] = replace(m.rows["NEW"][S[E3 + 3]], open=0.0)
-    assert Reason.SAME_DAY_ORDER in reasons(m) or Reason.NO_VALID_OPEN in reasons(m)
+def test_two_documents_of_one_record_are_judged_together():
+    # same terms, one written before the second security's split and one after it: in doubt, whatever their order
+    m = replace(with_parts(security(0.5), closes=[(E2 + 3, 40.0)]), part_events={("INEPREF", "P1"): {S[STOP - 9]}})
+    early = m.cessations["A"][0]
+    late = replace(early, source="other", terms_dated=S[STOP - 4])
+    for both in ([early, late], [late, early]):
+        assert reasons(replace(m, cessations={"A": both})) == {Reason.MISSING_TERMS}
+    sure = replace(late, basis_confirmed="c")
+    assert not reasons(replace(m, cessations={"A": [early, sure]}))
+
+
+@pytest.mark.parametrize("kind", ["cash", "swap", "waiting"])
+def test_a_name_frozen_at_the_mark_whose_record_or_value_comes_later(kind):
+    at = MARK + 8
+    cash = Cessation("A", "cash", "offer", effective=S[at], cash_per_share=100.0, cash_date=S[at], terms_dated=DOC)
+    stopped = suspended(S[MARK - 3])
+    m = {"cash": lambda: world(flat(until=MARK - 3), {}, [cash, stopped]),
+         "swap": lambda: world(flat(until=MARK - 3), {"ACQ": flat(100.0)}, [swap(S[at]), stopped]),
+         "waiting": lambda: waiting(at, share=S[at])}[kind]()
+    assert opened(with_case(S[MARK + 3], m))
+
+
+def test_a_part_is_listed_when_it_was_counted(side):
+    # paid before NEW first closes: counted with that close (A11 8). If NEW never closes in the data, on its own date.
+    m = waiting(E3 + 3, parts=(cash_part(30.0, S[E1 + 9]),))
+    assert simulator.simulate(m, side[0]).parts[0]["counted"] == [(S[E3 + 3], "cash", 30.0)]
+    m = waiting(S[LAST] + timedelta(40), new=lambda i: None, parts=(cash_part(30.0, S[E1 + 9]),))
+    assert simulator.simulate(m, side[0]).parts[0]["counted"] == [(S[E1 + 9], "cash", 30.0)]
