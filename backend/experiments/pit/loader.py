@@ -531,6 +531,9 @@ def _load(root, universe_path, window):
         among = lookup.holders(symbol)
         if "isin" in raw or not among:
             if (security := chains.security_of.get(raw.get("isin"))) in among:
+                if on and len(among) > 1 and sessions[0] <= on < min(rows.get(security, ()), default=on):
+                    doubt(Reason.UNMATCHED_SYMBOL, f"{what} states the ISIN of a company that first trades later", symbol, on)
+                    return None
                 return security
             problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, f"{what} matches no security", symbol, on))
             return None
