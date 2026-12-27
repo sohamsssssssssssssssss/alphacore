@@ -606,3 +606,13 @@ def test_open_export_dates():
                                                  (3, None, {}), (1, day, {"open_from": "2013-05-01"})])]
     rows = records(run(cases)[0], "open_cases")
     assert {r["security"]: r["from"] for r in rows} == dict(zip(NAMES, [day, day, None, None, "2013-05-01"]))
+
+
+def test_json_rounding_cannot_make_a_result_exact(tmp_path):
+    c = cash(1, cash_per_share="not found")
+    c["computed"] = [dict(field="cash_per_share", op="divide", result=0.1, inputs=[f(1), f(10)])]
+    path = tmp_path / "cases.json"
+    path.write_text(json.dumps([c]).replace("0.1", "0.100000000000000001"))
+    with pytest.raises(ValueError, match="precision"):
+        bt.main(["--cases", str(path), "--out", str(tmp_path / "out")])
+    assert not (tmp_path / "out").exists()

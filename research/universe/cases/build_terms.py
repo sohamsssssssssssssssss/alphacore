@@ -13,6 +13,7 @@ import operator
 import re
 import sys
 from datetime import date
+from decimal import Decimal
 from fractions import Fraction
 from math import isfinite
 from pathlib import Path
@@ -441,13 +442,20 @@ def build(cases, holidays):
     return files, sorted(refused), status
 
 
+def parse_amount(text):
+    amount = float(text)
+    if Decimal(text) != Decimal(str(amount)):
+        raise ValueError(f"loss of precision parsing {text}")
+    return amount
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=Path, default=HERE / "cases.json")
     parser.add_argument("--holidays", type=Path, default=HERE.parent / "holidays" / "holidays.json")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    files, refused, status = build(json.loads(args.cases.read_text()), args.holidays.read_bytes())
+    files, refused, status = build(json.loads(args.cases.read_text(), parse_float=parse_amount), args.holidays.read_bytes())
     out = args.out.expanduser()
     out.mkdir(parents=True, exist_ok=True)
     text = io.StringIO()
