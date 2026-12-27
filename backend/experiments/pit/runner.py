@@ -20,7 +20,7 @@ import subprocess
 import traceback
 import warnings
 from dataclasses import asdict
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from . import actions as ac
@@ -169,7 +169,7 @@ class Prepared:
             for symbol, day in todo:  # and the symbols it takes later: a document may use those
                 scope.undated.add(symbol)
                 for c in d.changes:
-                    step = c.new, c.effective - timedelta(days=1)  # the next change can have the same date
+                    step = c.new, date.min  # the next change can have any date in the file
                     if c.old == symbol and c.effective > day and step not in todo:
                         todo.append(step)
 
