@@ -463,8 +463,13 @@ def _load(root, universe_path, window):
 
     def takers(symbol, after=date.min):
         """Who had, just before, the name of each company that takes `symbol` after `after`: files use later symbols."""
-        return {lookup(c.old, c.effective - timedelta(days=1)) for c in changes
-                if c.new == symbol and c.effective > after} - {None}
+        out, todo = set(), [(symbol, after)]
+        for name, since in todo:  # every step is asked: changes of one date hide the earlier holder from `lookup`
+            for c in changes:
+                if c.new == name and c.effective > since and (c.old, date.min) not in todo:
+                    out.add(lookup(c.old, c.effective - timedelta(days=1)))
+                    todo.append((c.old, date.min))
+        return out - {None}
 
     def meant(symbol, on):
         """The securities a document may mean by `symbol` on `on`: until an acquirer lists, it may be the one meant."""

@@ -20,7 +20,7 @@ import subprocess
 import traceback
 import warnings
 from dataclasses import asdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import actions as ac
@@ -157,7 +157,7 @@ class Prepared:
                         scope.add({untagged(key)}, d.sessions[max(0, i - 252)],
                                   d.sessions[min(i + 1, len(d.sessions) - 1)])
 
-        new = {c.acquirer for found in d.cessations.values() for c in found if c.listing_date}
+        new = {c.acquirer for found in d.cessations.values() for c in found if c.listing_date} | {*d.part_company.values()}
 
         def owned(security, start, end):  # it may have taken its symbol from another company after `start`
             first = {}
@@ -165,8 +165,13 @@ class Prepared:
                 first.setdefault(symbol, day)
             for symbol, day in first.items():
                 scope.add({symbol}, start, end, day)
-                if security in new:
-                    scope.undated.add(symbol)
+            todo = list(first.items()) if security in new else []
+            for symbol, day in todo:  # and the symbols it takes later: a document may use those
+                scope.undated.add(symbol)
+                for c in d.changes:
+                    step = c.new, c.effective - timedelta(days=1)  # the next change can have the same date
+                    if c.old == symbol and c.effective > day and step not in todo:
+                        todo.append(step)
 
         for security, spans in held.items():
             for start, end in spans:
