@@ -810,3 +810,74 @@ def test_the_acquirer_s_symbol_passes_to_a_renamed_company_before_a_moved_swap_s
     assert gate(got["ACQ"]) == {Reason.CONFLICTING_EVIDENCE}
     assert next(c for c in got["ACQN"].cessations["INEN05"] if c.kind == "swap").acquirer == "INEP1"
     assert gate(got["ACQN"]) == set()
+
+
+# ---------------------------------------------------------------- found by the final review: one symbol, two companies
+
+def shared(tmp_path, changes, renames=(), *args, rows=(), isins=None, **kw):
+    """load() with symbolchange.csv rows [(old, new, date)] and files that use `old` for `new` before that date."""
+    root, universe = archive(tmp_path, *args, isins=isins, rows=rows, **kw)
+    (root / "symbolchange.csv").write_text("NAME,OLD,NEW,DATE\n" + "".join(
+        f"x,{a},{b},{d:%d-%b-%Y}\n" for a, b, d in changes))
+    for a, b, until in renames:
+        for day in (d for d in DAYS if d < until):
+            rewrite(root / "bhavcopy" / name(day), day, f"\n{b},", f"\n{a},")
+    rehash(root)
+    return loader.load(root, universe, WINDOW)
+
+
+LATER = DAYS[-1] + timedelta(400)
+
+
+def test_a_row_under_the_acquirer_s_symbol_that_a_listed_company_takes_later(tmp_path):
+    # the export shows N10's dividend under NEWCO, the symbol N10 has at the retrieval date
+    changes = [("NEWCO", "NEWQ", LATER), ("N10", "NEWCO", LATER + timedelta(30))]
+    row = [("NEWCO", "Dividend - Rs 8 Per Share", DAYS[I[LISTED] - 6])]
+    assert Reason.UNMATCHED_ACTION_ROW in gate(shared(tmp_path / "a", changes, rows=row, cessations=[swap()]))
+    assert gate(shared(tmp_path / "b", changes[:1], rows=row, cessations=[swap()])) == set()
+
+
+@pytest.mark.parametrize("where", [-6, 0, 3])
+def test_a_problem_of_an_acquirer_whose_symbol_another_company_gave_up(tmp_path, where):
+    given_up, row = DAYS[I[LEGAL] - 15], [("NEWCO", "Fv Chng Frm 10 To 5 As Per Orders", DAYS[I[LISTED] + where])]
+    kw = dict(cessations=[swap()], series={"XN": {d: 80.0 for d in DAYS}}, isins={"XN": "INEX1"})
+    changes = [("NEWCO", "XN", given_up)]
+    assert Reason.UNREADABLE_PURPOSE in gate(shared(tmp_path / "a", changes, [("NEWCO", "XN", given_up)], rows=row, **kw))
+    assert gate(shared(tmp_path / "b", changes, [("NEWCO", "XN", given_up)], **kw)) == set()
+
+
+def test_an_open_case_under_a_symbol_the_company_takes_after_the_data(tmp_path):
+    case = {**CASE, "security": "GONE", "from": iso(DAYS[I[LEGAL]])}
+    gone = {"GONE": {d: 50.0 for d in DAYS[:60]}}
+    got = shared(tmp_path / "a", [("N10", "GONE", LATER)], series=gone, open_cases=[case])
+    assert set(got.open_cases) == {"INEGONE", "INEN10"} and Reason.OPEN_CASE in gate(got)
+    twice = [("N10", "MID", LATER), ("MID", "GONE", LATER + timedelta(30))]
+    assert "INEN10" in shared(tmp_path / "b", twice, series=gone, open_cases=[case]).open_cases
+    assert set(shared(tmp_path / "c", [], series=gone, open_cases=[case]).open_cases) == {"INEGONE"}
+
+
+@pytest.mark.parametrize("stops", [(), (0, 3)])
+def test_a_swap_without_one_suspension_record_under_a_symbol_with_an_earlier_holder(tmp_path, stops):
+    first, second = DAYS[13], DAYS[120]
+    notices = [{"security": "N05", "kind": "suspension", "source": "n", "effective": iso(DAYS[I[STOP] + k])} for k in stops]
+    kw = dict(series={"BN": {d: 80.0 for d in DAYS}}, isins={"N05": "INEA1", "BN": "INEB1"})
+    changes = [("N05", "BN", first), ("AOLD", "N05", second)]
+    record = {k: v for k, v in swap(acquirer="N10").items() if not k.startswith("listing")}
+    got = shared(tmp_path, changes, [("AOLD", "N05", second), ("N05", "BN", first)], cessations=[record, *notices], **kw)
+    assert Reason.CONFLICTING_EVIDENCE in gate(got)
+
+
+def test_a_typed_record_under_a_symbol_of_a_company_and_its_second_security(tmp_path):
+    root, universe = archive(tmp_path)
+    for d in (d for d in DAYS if d >= PREF):  # the preference shares trade as N10
+        rewrite(root / "bhavcopy" / name(d), d, "PREFCO,", "N10,")
+    def of(day, **kw):
+        record = {"symbol": "N10", "kind": "dividend", "ex_date": iso(day), "source": "x", "amount": 3.0, **kw}
+        (root / "terms" / "actions.jsonl").write_text(json.dumps(record) + "\n")
+        rehash(root)
+        return loader.load(root, universe, WINDOW)
+    assert Reason.UNMATCHED_SYMBOL in gate(of(DAYS[I[PREF] + 1]))
+    path = root / "actions" / "nse.csv"
+    row, day = "Dividend - Rs 3 Per Share", DAYS[I[PREF] + 1]
+    path.write_text(path.read_text() + f'"N10","N10 Ltd.","EQ","{row}","10","{day:%d-%b-%Y}","-","-","-"\n')
+    assert Reason.UNMATCHED_SYMBOL not in gate(of(day, row=row))  # it quotes the row of the ordinary shares
