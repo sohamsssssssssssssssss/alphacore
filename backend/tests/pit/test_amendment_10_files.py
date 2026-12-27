@@ -972,9 +972,10 @@ def test_an_undated_problem_of_the_company_of_a_second_security(tmp_path):
     assert gate(shared(tmp_path / "b", ren, ren, cessations=[part], **kw)) == set()
 
 
-def test_an_undated_problem_under_the_acquirer_s_later_symbol(tmp_path):
+@pytest.mark.parametrize("then", [0, 30, -30])  # the second change on the same date, later, or dated before the first
+def test_an_undated_problem_under_the_acquirer_s_later_symbol(tmp_path, then):
     ren, bad = [("NEWQ", "WN", DAYS[20])], {"security": "NEWQ", "kind": "reduction", "source": "s", "effective": iso(DAYS[I[LISTED] + 3])}
-    changes = [*ren, ("NEWCO", "NEWM", LATER), ("NEWM", "NEWQ", LATER)]
+    changes = [*ren, ("NEWCO", "NEWM", LATER), ("NEWM", "NEWQ", LATER + timedelta(then))]
     kw = dict(series={"WN": {d: 80.0 for d in DAYS}}, isins={"WN": "INEW1"})
     assert Reason.MISSING_TERMS in gate(shared(tmp_path / "a", changes, ren, cessations=[swap(), bad], **kw))
     assert gate(shared(tmp_path / "b", changes, ren, cessations=[swap()], **kw)) == set()
