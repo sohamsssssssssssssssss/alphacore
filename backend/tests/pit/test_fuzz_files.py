@@ -44,6 +44,7 @@ class Company:
         self.name, self.first, self.end, self.listed = f"Company {k:02d} Ltd.", first, len(DAYS), listed
         self.later, self.via, self.shown = None, None, {}  # symbols after the data ends; symbol its rows are shown under
         self.face = 10.0                                    # today's face value once all is made: the export's column
+        self.taken = False                                  # is the acquirer of a swap
         self.shrunk = False                                 # had a capital reduction with cash, and resumed
         self.moves, self.counts, self.bz, self.halt = [], [], len(DAYS), range(0)  # (session, price factor), (session, share factor)
 
@@ -270,10 +271,11 @@ class World:
                 share = i + rng.choice((-6, -1, 0, 1, 8, 25))
                 if rng.random() < 0.35:                # the acquirer splits around the swap
                     j = i + rng.choice((-3, 0, 1, 3, 12))
-                    if not y.moves:
+                    if not y.moves and not y.taken:    # the terms of an earlier swap are written already
                         y.moves.append((j, 0.5)), y.counts.append((j, 2.0))
                         self.add("row", [y, j, "Face Value Split From Rs 10 To Rs 5", j], "company")
                         y.face = 5.0
+            y.taken = True
             basis = self.confirmed(record, c.count(i) / c.count(t), y.count(f) / y.count(t))
             if y.count(i) != y.count(i - 1):
                 self.expected.add("SAME_DAY_ORDER")
@@ -353,6 +355,9 @@ class World:
     def nameless(self):
         """Is there a row under a symbol of several companies whose own company is on no list? No name can settle it."""
         known = {c for c in self.companies if c.listed and any(c.first <= r < c.end + 15 for r in RANKS)}
+        # an old list that shows a company just gone under a symbol its successor has: the name then fits both
+        known -= {c for c in self.companies for x in self.companies for r in RANKS
+                  if x is not c and c.symbols[-1][1] == x.symbols[0][1] and x.first <= r and c.end <= r < c.end + 15}
         return any(d[0] == "row" and d[1][0] not in known and "General Meeting" not in d[1][2]
                    and len(self.owners(d[1][0].shown.get(d[1][2]))) > 1 for d in self.docs)
 
@@ -369,6 +374,11 @@ class World:
         found = [(d[1][0], DAYS[d[1][1]], x) for d in self.docs if d[0] == "row" and d[1][3] is not None
                  for x in re.findall(r"Bonus \d:\d|Split|Dividend - Rs [\d.]+", d[1][2])]
         return any(a[0] is b[0] and a[2] == b[2] and 0 < (b[1] - a[1]).days <= 60 for a in found for b in found)
+
+    def misnamed(self):
+        """Was a row given the name of another holder of its symbol? By the rules it is that company's: nobody could tell."""
+        return any(d[0] == "row" and len(d[1]) > 4 and d[1][4] in {
+            c.name for c in self.owners(d[1][0].shown.get(d[1][2])) if c is not d[1][0]} for d in self.docs)
 
     def files(self):
         rng, out = random.Random(self.seed + 1), {}
@@ -480,7 +490,7 @@ def check(seed):
             except PitAbort as x:
                 return "ran", set(), f"phase 2 aborts: {[(p.reason.value, p.symbol, p.detail) for p in x.problems]}"
             want, have = wealth(world, loaded, got), got.terminal_equity / config.budget
-            if abs(want - have) > 1e-7:
+            if abs(want - have) > 1e-7 and not world.misnamed():
                 return "ran", set(), f"{arm}: worth {have:.6f}, right is {want:.6f}, returns {[round(x, 5) for x in got.returns]}"
     return "ran", {"loss"} if world.losses else set(), None
 

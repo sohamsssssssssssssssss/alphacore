@@ -217,7 +217,7 @@ def build(spec):
                                 cash_date=_date(dca, e["wkc"]), **kw)
             elif kind == "swap":
                 b = e["acq"]
-                f = min(spec["late"][b], LAST) if "listing" in e else i  # the session whose acquirer basis values the claim
+                f = min(spec["late"][b], LAST) if e.get("listing", 0) > i else i  # the session whose acquirer basis values the claim
                 tb = f if e["conf"] else t
                 if "listing" in e:
                     gone = max(0, e["listing"] - LAST)            # it lists after the data ends

@@ -345,3 +345,11 @@ def test_a_merger_between_the_reduction_and_the_cancellation_aborts(first, secon
         assert reasons(m)
         with pytest.raises(PitAbort):
             simulator.simulate(m, SIDES["benchmark"][0])
+
+
+@pytest.mark.parametrize("gone", [E3, MARK])
+def test_a_resumed_name_that_trades_on_the_day_of_its_cancellation_is_listed_by_phase_1(gone):
+    start = gone - 14
+    price = lambda i: 100.0 if i <= start else 70.0 if start + 8 <= i <= gone else None
+    m = world(price, {}, [reduction(start), cancelled(gone), suspended(S[start + 1])])
+    both_abort(m, Reason.CONFLICTING_EVIDENCE)
