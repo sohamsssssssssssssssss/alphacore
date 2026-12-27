@@ -12,13 +12,13 @@ Signal, top fifth, weights, costs, statistics, pass bar and predictions are unch
 
 ## Swaps
 
-1. **Dates before the effective session** (A11 5, now for every swap). Shares and cash are usable from the later of their documented date and the effective session. Only acquirer events after that session apply to the claim.
-2. **An unreadable acquirer row** dated from the terms document to the valuing close aborts if the case is in scope. With an undated document, that is from the start of the data (A9 §9).
+1. **Dates before the effective session** (A11 5, now for every swap). Shares and cash are usable from the later of their documented date and the effective session. Only acquirer events after that session apply to the claim. This includes a capital reduction with cash, which A4 §9 values as a swap.
+2. **An unreadable acquirer row** dated from the terms document to the valuing close aborts if the case is in scope. The scope runs on to delivery as before, and to the date of the document if that is later. With an undated document it is the whole data window (A9 §§9 and 10).
 3. **The acquirer** is the company that has the symbol on the effective session.
 7. **Substitute close** (A4 §8b). The 5 sessions are the 5 after the effective session, also when the date is on a closed day.
-9. **Effective on the session of the terminal mark.** The claim is worth the acquirer's close on that session (A2 §1, terminal rule 1), not its open.
+9. **Valued on the session of the terminal mark.** If the close that values a swap falls on that session, the claim is worth that close, not the open (A2 §1, terminal rule 1). This covers a swap effective on it and a substitute close on it (A4 §8b, A5 §3).
 10. **A swap into the company's own shares.** OPEN (question 3).
-12. **An acquirer split between the effective session and the valuing close** multiplies the claimed shares (A4 §8b reading), also when the acquirer had no earlier close. A split known only from an ISIN change puts the ratio in doubt and aborts (`MISSING_TERMS`).
+12. **An acquirer split between the effective session and the valuing close** multiplies the claimed shares (A4 §8b reading), also when the acquirer had no earlier close. A split known only from an ISIN change puts the ratio in doubt and aborts (`MISSING_TERMS`). OPEN (question 7): when a split counts as known only from the ISIN change, and the same gap on a held name.
 
 ## Which company
 
@@ -34,7 +34,7 @@ Signal, top fifth, weights, costs, statistics, pass bar and predictions are unch
 
 ## Action rows
 
-6. **A row with ex-date "-"** is always logged. If its text can change a holding or a price, or cannot be read, it aborts if the company is in scope at any time. **A new ISIN that trades only in series BZ** is an ISIN change like any other.
+6. **A row with ex-date "-"** is always logged. If its text can change a holding or a price, or cannot be read, it aborts if the company is in scope at any time. OPEN (question 6): whose row it is, and what clears it. **A new ISIN that trades only in series BZ** is an ISIN change like any other.
 8. **A no-effect record on a compound row** names the part it covers. The other parts still count. A record that names none aborts. OPEN (question 4): other typed records that quote a compound row.
 
 ## Cancellations
