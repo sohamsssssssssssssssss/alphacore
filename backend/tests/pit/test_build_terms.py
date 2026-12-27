@@ -195,6 +195,10 @@ def test_an_unclear_row_gets_typed_records_that_replace_it(tmp_path):
                   NAMES[2]: [("rights", None, "", 5, 50)]}
 
 
+def test_currency_punctuation_is_not_a_compound_row():
+    assert not bt.compound_row("Dividend Re1/- Per Share")
+
+
 def test_compound_rows_wait_for_amendment_12(tmp_path):
     reason = "compound row, waits for Amendment 12"
     cases = [
@@ -203,6 +207,7 @@ def test_compound_rows_wait_for_amendment_12(tmp_path):
                  dividend_per_share=1, rights_new=5, rights_held=6, rights_issue_price=50),
         dividend(3, "Dividend - Re 0.70/- Per Share/ Right 26:151", event_type="dividend+rights"),
         dividend(4, "Dividend / Bonus terms pending"),
+        dividend(6, "Annual General Meeting/ Dividend - Re 0.0 Per Share"),
         dividend(5, "Interim Dividend"),
     ]
     cases[-1]["no_effect"] = [dict(row_ex_date=c["ex_date"], row_purpose=c["purpose"],

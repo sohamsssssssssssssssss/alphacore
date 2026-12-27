@@ -9,6 +9,7 @@ import argparse
 import csv
 import io
 import json
+import re
 import sys
 from datetime import date
 from fractions import Fraction
@@ -344,6 +345,12 @@ def carries(reading, facts):
     return reading.kind.value != "rights" or reading.issue_price is not None
 
 
+def compound_row(purpose):
+    # The reader can discard a meeting or return no readings for an unclear second clause.
+    return len(read_purpose(purpose) or []) > 1 or bool(
+        re.search(r"/(?!-)|[+&]|\b(?:and|plus)\b", purpose, re.I))
+
+
 def actions(case):
     """Typed records for an unclear action row, or none when the row reads correctly by itself."""
     if case.get("no_effect"):
@@ -390,6 +397,10 @@ def build(cases, holidays):
         try:
             validate(case)
             case = computed(case)
+            if case["list"] == 1 and (
+                    "+" in str(value(case, "event_type")) or compound_row(case["purpose"])
+                    or any(compound_row(r.get("row_purpose", "")) for r in case.get("no_effect", []))):
+                raise Open("compound row, waits for Amendment 12")
             if case.get("open"):
                 raise Open(case["open"])
             name, found = "cessations", []

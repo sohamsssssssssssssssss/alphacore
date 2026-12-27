@@ -88,6 +88,7 @@ a populated fact stops the build before writing files. Discard any stale output 
 For swaps, the converter accepts a later first listing from the NSE equity list or an explicit
 “first listing” quote. A further admission of shares cannot establish a first listing.
 
+Until Amendment 12, compound export rows stay open, including meeting and dividend pairs.
 No extra record is needed for an export row that already states its terms (A5 §4),
 a continuing scheme handled by the export (A5 §1), a rename or no cessation (A2 §1),
 or an event entirely beyond the cutoff (A4 §10).
