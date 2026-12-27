@@ -10,6 +10,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from experiments.pit import identity as idn
 from experiments.pit import loader, runner, simulator
 from experiments.pit.aborts import PitAbort, Reason
 from experiments.pit.inputs import Config
@@ -191,6 +192,24 @@ def test_a_typed_record_with_an_isin_settles_the_row_it_quotes(tmp_path):
     assert Reason.UNMATCHED_SYMBOL in handed_on(tmp_path / "b", row, actions=[dividend(row=DIV, isin="INEB")]).reasons
 
 
+@pytest.mark.parametrize("terms, reason", [
+    (dict(actions=[dividend(symbol="QQ", isin="INEN20", kind="no_effect_scheme", row=DIV, source="")]), Reason.UNDOCUMENTED_EVENT),
+    (dict(confirmations=[{"symbol": "QQ", "isin": "INEN20", "ex_date": iso(EX), "flag": "dividend_over_20pct"}]), Reason.MISSING_TERMS),
+    (dict(cessations=[{"security": "QQ", "isin": "INEN20", "kind": "reduction", "source": "s", "effective": iso(EX)}]), Reason.MISSING_TERMS),
+    (dict(cessations=[{"security": "QQ", "isin": "INEN20", "kind": "cancelled", "source": "", "effective": iso(EX)}]), Reason.MISSING_TERMS)])
+def test_a_faulty_record_under_a_reused_symbol_aborts_for_the_company_it_is_about(tmp_path, terms, reason):
+    # QQ was another company's on that date, which is on no list; the record is about N20, which becomes QQ and then QZ after the data
+    got = go(tmp_path, {"AN": flat()}, changes=changed(("QQ", "AN", A_LEAVES), ("N20", "QQ", AFTER), ("QQ", "QZ", AFTER + timedelta(30))),
+             renames=[("\nAN,", "\nQQ,", lambda d: d < A_LEAVES)], **terms)
+    assert reason in got.reasons
+
+
+def test_two_successors_are_a_problem_of_the_company_they_follow():
+    links = [idn.IsinLink("INEB", new, DAYS[9], "face_value", "s") for new in ("INEX", "INEY")]
+    found = idn.build_chains([(DAYS[0], "N10", "INEB")], idn.SymbolChanges([]), links).problems
+    assert [(p.reason, p.security) for p in found] == [(Reason.MULTIPLE_SUCCESSORS, "INEB")]
+
+
 @pytest.mark.parametrize("isin", ["INENOBODY", "INEN07"])
 def test_an_isin_that_never_had_the_symbol_matches_nothing(tmp_path, isin):
     assert Reason.UNMATCHED_ACTION_ROW in handed_on(tmp_path, actions=[dividend(isin=isin)]).reasons
@@ -200,6 +219,18 @@ def test_an_isin_that_never_had_the_symbol_matches_nothing(tmp_path, isin):
 def test_an_ill_formed_isin_is_a_schema_error(tmp_path, isin):
     with pytest.raises(PitAbort) as exc:
         handed_on(tmp_path, actions=[dividend(isin=isin)])
+    assert {p.reason for p in exc.value.problems} == {Reason.SCHEMA}
+
+
+def test_a_stated_isin_that_never_had_the_symbol_takes_no_row(tmp_path):
+    row = [("N10", DIV, EX, "Gamma Ltd.")]
+    got = handed_on(tmp_path, row, names=(), beta=flat(), edit=one_list_only, actions=[dividend(row=DIV, isin="INEN07")])
+    assert not got.loaded.actions.get("INEN07") and got.reasons >= {Reason.UNMATCHED_SYMBOL, Reason.UNMATCHED_ACTION_ROW}
+
+
+def test_an_ill_formed_date_beside_an_isin_is_a_schema_error(tmp_path):
+    with pytest.raises(PitAbort) as exc:
+        handed_on(tmp_path, [("N10", DIV, EX, "Beta Ltd.")], actions=[dividend(row=DIV, isin="INEB", ex_date="soon")])
     assert {p.reason for p in exc.value.problems} == {Reason.SCHEMA}
 
 
@@ -262,6 +293,16 @@ def test_a_company_with_no_known_name_that_traded_that_day_is_not_ruled_out(tmp_
              cessations=[{"security": "N10", "isin": "INEA", "kind": "cancelled", "source": "s", "effective": iso(STOP)}])
     assert "INEA" not in got.loaded.actions or not got.loaded.actions["INEA"]
     assert Reason.UNMATCHED_SYMBOL in {p.reason for p in got.stop + got.listed}
+
+
+def test_a_company_that_takes_a_symbol_after_its_holder_left_it_does_not_follow_the_holder(tmp_path):
+    # N05 becomes R1, then N06 becomes N05: N06 never has R1, so a record under R1 needs no ISIN
+    first, then = at(EXEC[0], -20), at(EXEC[0], -12)
+    got = go(tmp_path, {"N05": until(STOP)}, names={}, changes=changed(("N05", "R1", first), ("N06", "N05", then)), renames=[
+        ("\nN05,", "\nR1,", lambda d: d >= first), ("\nN06,", "\nN05,", lambda d: d >= then)], cessations=[
+        {"security": "R1", "kind": "cash", "source": "s", "effective": iso(STOP), "cash_per_share": 100.0, "cash_date": iso(STOP),
+         "terms_dated": iso(at(STOP, -9))}, suspension(s="R1")])
+    assert set(got.loaded.cessations) == {"INEN05"} and got.returns == FLAT
 
 
 def test_a_symbol_taken_after_the_data_counts_as_held(tmp_path):
@@ -375,6 +416,24 @@ def test_an_undated_row_under_a_reused_symbol_reaches_everyone_it_can_mean(tmp_p
     assert Reason.UNDOCUMENTED_EVENT in got.reasons
 
 
+def test_an_undated_row_beside_a_second_security(tmp_path):
+    part = {"type": "security", "isin": "INEPREF", "series": "P1", "units": 1.0, "source": "p", "payments": []}
+    paid = {"security": "N05", "kind": "cash", "source": "s", "effective": iso(STOP), "cash_per_share": 100.0,
+            "cash_date": iso(STOP), "terms_dated": iso(at(STOP, -9)), "parts": [part]}
+
+    def pref(root):
+        for d in (d for d in DAYS if d >= STOP):
+            path = root / "bhavcopy" / name(d)
+            with zipfile.ZipFile(path) as z:
+                inner = z.namelist()[0]
+                text = z.read(inner).decode()
+            row = next(x for x in text.splitlines() if x.startswith("N07,EQ,"))
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr(inner, text.rstrip("\n") + "\n" + row.replace("N07,EQ", "PREFCO,P1").replace("INEN07", "INEPREF") + "\n")
+    got = handed_on(tmp_path, [("N10", DIV, None, "Beta Ltd.")], beta=flat(), edit=pref, cessations=[paid])
+    assert [p.security for p in got.stop + got.listed if p.reason is Reason.UNDOCUMENTED_EVENT] == ["INEB"]
+
+
 def test_an_undated_compound_row_needs_every_part(tmp_path):
     both = "Dividend - Rs 20 Per Share/ Bonus 1:4"
     row, first = [("N05", both, None)], {**CLEARS, "row": both, "part": DIV}
@@ -401,7 +460,8 @@ NOT_PAID = "no_effect_scheme"
     (quoting(NOT_PAID, part="Dividend - Rs 9 Per Share"), Reason.MISSING_TERMS),
     (quoting(NOT_PAID, part="Dividend"), Reason.MISSING_TERMS),            # "- Rs 8 Per Share" is left
     (quoting(NOT_PAID, part="Bonus 1:"), Reason.MISSING_TERMS),            # not bounded: "4" is left
-    (quoting(NOT_PAID, part="nd - Rs 8 Per Share"), Reason.MISSING_TERMS)])
+    (quoting(NOT_PAID, part="nd - Rs 8 Per Share"), Reason.MISSING_TERMS),
+    (quoting("dividend", amount=8.0, part=BOTH), Reason.MISSING_TERMS), (quoting(NOT_PAID, part=BOTH), Reason.MISSING_TERMS)])
 def test_a_record_that_does_not_name_its_part_aborts(tmp_path, record, reason):
     assert reason in go(tmp_path, {"N05": move(EX, 100.0, 80.0)}, rows=[("N05", BOTH, EX)], actions=[record]).reasons
 
@@ -430,6 +490,9 @@ def test_a_text_that_cannot_be_read(tmp_path):
     assert go(tmp_path / "b", half, rows=[("N05", BAD, EX)], actions=[{**record, "part": BAD}]).returns == FLAT
     more = f"{BAD}/ Something Else"
     got = go(tmp_path / "c", half, rows=[("N05", more, EX)], actions=[{**record, "row": more, "part": BAD}])
+    assert Reason.MISSING_TERMS in got.reasons
+    more = f"{BOTH}/ {BAD}"  # the part alone reads as two events
+    got = go(tmp_path / "d", half, rows=[("N05", more, EX)], actions=[quoting("bonus", more, a=1, b=1, part=BOTH), {**record, "row": more, "part": BAD}])
     assert Reason.MISSING_TERMS in got.reasons
 
 
@@ -476,6 +539,11 @@ def test_the_action_may_be_60_days_from_the_change(tmp_path, k, stops):
 def test_what_explains_an_isin_change(tmp_path, kind, purpose, stops):
     got = relinked(tmp_path, {"N05": move(EX, 100.0, 80.0)}, kind=kind, rows=[("N05", purpose, EX)])
     assert (Reason.MISSING_ACTION in got.reasons) is stops
+
+
+def test_a_link_between_isins_that_are_not_loaded(tmp_path):
+    got = go(tmp_path, isin_links=[link("INEP", "INEQ", EX, "bonus"), link("INER", "INEN07", EX, "bonus")])
+    assert Reason.MISSING_ACTION in got.reasons
 
 
 @pytest.mark.parametrize("value", ["", " ", True, 5])

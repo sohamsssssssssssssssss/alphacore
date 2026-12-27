@@ -146,7 +146,7 @@ def test_the_acquirer_is_who_holds_the_symbol_once_listed(tmp_path):
 def test_an_action_before_the_listing_under_a_reused_symbol_is_not_guessed(tmp_path):
     split = {"symbol": "NEWCO", "kind": "split", "ex_date": iso(DAYS[I[LISTED] - 9]), "source": "x", "old_shares": 1,
              "new_shares": 2}
-    assert Reason.UNMATCHED_ACTION_ROW in {p.reason for p in reused(tmp_path, actions=[split]).problems}
+    assert Reason.UNMATCHED_SYMBOL in {p.reason for p in reused(tmp_path, actions=[split]).problems}
 
 
 @pytest.mark.parametrize("change", [
@@ -322,8 +322,8 @@ def same_symbol(tmp_path, rows=(), record=None, **terms):
     data["N05"] = {d: (v if d < STOP else 120.0) for d, v in data["N05"].items() if d < STOP or d >= LISTED}
     root = write_archive(tmp_path / "a", data, export_rows=rows, terms={
         "isin_links": [{"old": "INEN05", "new": "INENEW", "effective": iso(LISTED), "kind": "scheme", "continuing": False, "source": "x"}],
-        "cessations": [record or swap(acquirer="N05"),
-                       {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}], **terms})
+        "cessations": [{**(record or swap(acquirer="N05")), "isin": "INEN05"},  # both had the symbol (A12, 4)
+                       {"security": "N05", "isin": "INEN05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}], **terms})
     for day in (d for d in DAYS if d >= LISTED):
         rewrite(root / "bhavcopy" / name(day), day, "INEN05,", "INENEW,")
     rehash(root)
@@ -335,23 +335,23 @@ def pay(day):
 
 
 def test_an_acquirer_that_takes_the_old_symbol(tmp_path):
-    """An action up to the swap session is the old company's; between it and the listing nobody can say."""
-    got = same_symbol(tmp_path, actions=[pay(DAYS[I[STOP] - 9])])
+    """Both companies have the symbol: a typed action is the one's whose ISIN it states (A12, 4)."""
+    got = same_symbol(tmp_path, actions=[{**pay(DAYS[I[STOP] - 9]), "isin": "INEN05"}])
     assert next(c for c in got.cessations["INEN05"] if c.kind == "swap").acquirer == "INENEW"
     assert [a.ex_date for a in got.actions["INEN05"]] == [DAYS[I[STOP] - 9]] and "INENEW" not in got.actions
-    assert Reason.UNMATCHED_ACTION_ROW not in {p.reason for p in got.problems}
+    assert "N05" not in {p.symbol for p in got.problems}
 
 
 def test_rows_of_the_old_company_after_its_last_trade(tmp_path):
     # legal date and swap session coincide here: last trade the session before STOP, swap five sessions later
     late = swap(acquirer="N05", effective=iso(DAYS[I[STOP] + 5]), share_date=iso(DAYS[I[STOP] + 5]))
     row = lambda day: [("N05", "Dividend - Rs 20 Per Share", day)]
-    got = same_symbol(tmp_path, row(DAYS[I[STOP] + 2]), late)
+    got = same_symbol(tmp_path, row(DAYS[I[STOP] - 2]), late)
     assert [a.amount for a in got.actions["INEN05"]] == [20.0] and not got.actions.get("INENEW")
-    assert Reason.UNMATCHED_ACTION_ROW not in {p.reason for p in got.problems}
-    (tmp_path / "b").mkdir()
-    got = same_symbol(tmp_path / "b", row(DAYS[I[STOP] + 7]), late)
-    assert Reason.UNMATCHED_ACTION_ROW in gate(got)
+    assert "N05" not in {p.symbol for p in got.problems}
+    for k in (2, 7):  # one name for both, and neither ISIN traded that day (A12, 4)
+        (tmp_path / str(k)).mkdir()
+        assert Reason.UNMATCHED_SYMBOL in gate(same_symbol(tmp_path / str(k), row(DAYS[I[STOP] + k]), late))
 
 
 def test_an_open_case_on_the_old_company_after_the_new_one_took_its_symbol(tmp_path):
@@ -408,8 +408,13 @@ def test_an_acquirer_that_lists_while_the_old_shares_are_suspended(tmp_path):
 
 
 def test_an_acquirer_that_was_to_take_the_old_symbol_but_never_trades(tmp_path):
-    record = swap(acquirer="N05")
-    got = load(tmp_path, [record], {"NEWCO": {}})
+    record = swap(acquirer="N05", isin="INEN05")
+    stop = {"security": "N05", "isin": "INEN05", "kind": "suspension", "source": "n", "effective": iso(STOP)}
+    root, universe = archive(tmp_path, [record, stop], {"NEWCO": {}})
+    path = root / "terms" / "cessations.jsonl"
+    path.write_text("".join(x + "\n" for x in path.read_text().splitlines()[:2]))  # without the helper's own, which states no ISIN
+    rehash(root)
+    got = loader.load(root, universe, WINDOW)
     assert next(c for c in got.cessations["INEN05"] if c.kind == "swap").acquirer != "INEN05"
     assert Reason.NO_ACQUIRER_CLOSE in gate(got)
 
@@ -468,7 +473,7 @@ def test_a_capital_reduction_record_of_the_second_security(tmp_path):
 
 def test_an_export_row_under_a_reused_symbol_is_not_guessed(tmp_path):
     got = reused(tmp_path, rows=[("NEWCO", SPLIT_ROW, DAYS[I[LISTED] - 9])])
-    assert Reason.UNMATCHED_ACTION_ROW in {p.reason for p in got.problems}
+    assert Reason.UNMATCHED_SYMBOL in {p.reason for p in got.problems}
 
 
 def test_open_cases_under_a_reused_symbol(tmp_path):
@@ -672,7 +677,7 @@ def test_a_typed_record_of_a_second_security_names_its_source(tmp_path, kind):
 
 def test_a_reduction_record_of_an_unlisted_acquirer_whose_symbol_had_another_holder(tmp_path):
     record = {"security": "NEWCO", "kind": "reduction", "source": "s", "ratio": 0.9, "effective": iso(DAYS[I[LISTED] - 9])}
-    assert Reason.UNMATCHED_ACTION_ROW in gate(reused(tmp_path, [swap(), record]))
+    assert Reason.UNMATCHED_SYMBOL in gate(reused(tmp_path, [swap(), record]))
     got = load(tmp_path / "b", [swap(), record])  # nobody else had the symbol: it is the acquirer's
     assert gate(got) == {Reason.MISSING_TERMS}
 
@@ -833,7 +838,7 @@ def test_a_row_under_the_acquirer_s_symbol_that_a_listed_company_takes_later(tmp
     # the export shows N10's dividend under NEWCO, the symbol N10 has at the retrieval date
     changes = [("NEWCO", "NEWQ", LATER), ("N10", "NEWCO", LATER + timedelta(30))]
     row = [("NEWCO", "Dividend - Rs 8 Per Share", DAYS[I[LISTED] - 6])]
-    assert Reason.UNMATCHED_ACTION_ROW in gate(shared(tmp_path / "a", changes, rows=row, cessations=[swap()]))
+    assert Reason.UNMATCHED_SYMBOL in gate(shared(tmp_path / "a", changes, rows=row, cessations=[swap()]))
     assert gate(shared(tmp_path / "b", changes[:1], rows=row, cessations=[swap()])) == set()
 
 
@@ -842,7 +847,8 @@ def test_a_problem_of_an_acquirer_whose_symbol_another_company_gave_up(tmp_path,
     given_up, row = DAYS[I[LEGAL] - 15], [("NEWCO", "Fv Chng Frm 10 To 5 As Per Orders", DAYS[I[LISTED] + where])]
     kw = dict(cessations=[swap()], series={"XN": {d: 80.0 for d in DAYS}}, isins={"XN": "INEX1"})
     changes = [("NEWCO", "XN", given_up)]
-    assert Reason.UNREADABLE_PURPOSE in gate(shared(tmp_path / "a", changes, [("NEWCO", "XN", given_up)], rows=row, **kw))
+    # whose row it is comes before what it says: neither company's name is on a list (A12, 4)
+    assert Reason.UNMATCHED_SYMBOL in gate(shared(tmp_path / "a", changes, [("NEWCO", "XN", given_up)], rows=row, **kw))
     assert gate(shared(tmp_path / "b", changes, [("NEWCO", "XN", given_up)], **kw)) == set()
 
 
@@ -864,7 +870,19 @@ def test_a_swap_without_one_suspension_record_under_a_symbol_with_an_earlier_hol
     changes = [("N05", "BN", first), ("AOLD", "N05", second)]
     record = {k: v for k, v in swap(acquirer="N10").items() if not k.startswith("listing")}
     got = shared(tmp_path, changes, [("AOLD", "N05", second), ("N05", "BN", first)], cessations=[record, *notices], **kw)
-    assert Reason.CONFLICTING_EVIDENCE in gate(got)
+    assert Reason.UNMATCHED_SYMBOL in gate(got)  # the records state no ISIN (A12, 4)
+    (tmp_path / "b").mkdir()
+    old = {"isin": "INEA1"}
+    own = {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP), **old}
+    root, universe = archive(tmp_path / "b", [{**record, **old}, own, *({**n, **old} for n in notices)], **kw)
+    path = root / "terms" / "cessations.jsonl"
+    path.write_text("".join(x + "\n" for x in path.read_text().splitlines()[:-1]))
+    (root / "symbolchange.csv").write_text("NAME,OLD,NEW,DATE\n" + "".join(f"x,{a},{b},{d:%d-%b-%Y}\n" for a, b, d in changes))
+    for a, b, until in (("AOLD", "N05", second), ("N05", "BN", first)):
+        for day in (d for d in DAYS if d < until):
+            rewrite(root / "bhavcopy" / name(day), day, f"\n{b},", f"\n{a},")
+    rehash(root)
+    assert Reason.CONFLICTING_EVIDENCE in gate(loader.load(root, universe, WINDOW))
 
 
 def test_a_typed_record_under_a_symbol_of_a_company_and_its_second_security(tmp_path):
@@ -902,11 +920,11 @@ def test_which_companies_a_row_before_the_listing_can_mean(tmp_path):
         return gate(shared(tmp_path / name, changes, rows=[(symbol, "Dividend - Rs 8 Per Share", day)], cessations=[swap()], **kw))
     # N10 takes the acquirer's later name
     later = [("NEWCO", "NEWQ", LATER), ("NEWQ", "NEWZ", LATER + timedelta(9)), ("N10", "NEWQ", LATER + timedelta(30))]
-    assert Reason.UNMATCHED_ACTION_ROW in of("later", later, "NEWQ")
-    # XN had the symbol for a while and gave it up before the row: it is not one of the two
+    assert Reason.UNMATCHED_SYMBOL in of("later", later, "NEWQ")
+    # XN had the symbol for a while and gave it up before the row: the export uses later symbols, so it is one of the two (A12, 4)
     past = [("XM", "NEWCO", DAYS[40]), ("NEWCO", "XN", DAYS[90])]
     renames = [("NEWCO", "XN", DAYS[90]), ("XM", "NEWCO", DAYS[40])]
-    assert of("past", past, renames=renames, series={"XN": {d: 80.0 for d in DAYS}}, isins={"XN": "INEX1"}) == set()
+    assert of("past", past, renames=renames, series={"XN": {d: 80.0 for d in DAYS}}, isins={"XN": "INEX1"}) == {Reason.UNMATCHED_SYMBOL}
 
 
 def test_a_typed_record_older_than_the_second_security_is_the_company_s(tmp_path):
@@ -964,7 +982,7 @@ def test_a_symbol_taken_through_a_chain_of_changes(tmp_path, first, then):
     assert Reason.OPEN_CASE in gate(shared(tmp_path / "a", chain("GONE"), series=gone, open_cases=[case]))
     row = [("NEWCO", "Dividend - Rs 8 Per Share", DAYS[I[LISTED] - 6])]
     changes = [("NEWCO", "NEWQ", LATER), *chain("NEWCO")]
-    assert Reason.UNMATCHED_ACTION_ROW in gate(shared(tmp_path / "b", changes, rows=row, cessations=[swap()]))
+    assert Reason.UNMATCHED_SYMBOL in gate(shared(tmp_path / "b", changes, rows=row, cessations=[swap()]))
 
 
 def test_an_undated_problem_of_the_company_of_a_second_security(tmp_path):

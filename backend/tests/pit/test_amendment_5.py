@@ -227,7 +227,8 @@ def test_the_export_row_is_the_source_with_file_hash_and_row(tmp_path):
     ("Interim Dividend - Rs 2 Per Share", typed("dividend", amount=3, component="interim"), True),
     ("Scheme Of Arrangement", typed("no_effect_scheme", row="Scheme Of Arrangement"), True),
     ("Dividend - Rs 12.50 Per Share Pursuant To Scheme",
-     typed("dividend", amount=12.5, row="Dividend - Rs 12.50 Per Share Pursuant To Scheme"), False),
+     typed("dividend", amount=12.5, row="Dividend - Rs 12.50 Per Share Pursuant To Scheme",
+           part="Dividend - Rs 12.50 Per Share Pursuant To Scheme"), False),  # an unreadable row needs its part (A12, 8)
 ])
 def test_a_typed_record_overrides_the_text_and_both_are_logged(tmp_path, purpose, record, disagrees):
     got = loaded(tmp_path, [purpose], [record])
