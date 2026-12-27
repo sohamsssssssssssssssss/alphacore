@@ -11,8 +11,8 @@ with nothing spoiled it must give the answer, unless a rule named in `expected` 
 import hashlib
 import io
 import json
-import math
 import random
+import re
 import sys
 import tempfile
 import zipfile
@@ -44,7 +44,7 @@ class Company:
         self.name, self.first, self.end, self.listed = f"Company {k:02d} Ltd.", first, len(DAYS), listed
         self.later, self.via, self.shown = None, None, {}  # symbols after the data ends; symbol its rows are shown under
         self.face = 10.0                                    # today's face value once all is made: the export's column
-        self.paid = []                                      # (session, the share of its value a reduction paid out in cash)
+        self.shrunk = False                                 # had a capital reduction with cash, and resumed
         self.moves, self.counts, self.bz, self.halt = [], [], len(DAYS), range(0)  # (session, price factor), (session, share factor)
 
     def at(self, pairs, i):
@@ -171,7 +171,8 @@ class World:
         if any(e in range(i, max(c.halt.stop, i + 6) + 1) for e in [*EXECS, MARK]):
             self.expected.add("EFFECTIVE_ON_EXECUTION")
         p = c.price(i)
-        c.moves.append((i, (1 - cf) / r)), c.counts.append((i, r)), c.paid.append((i, cf))
+        c.shrunk = True
+        c.moves.append((i, (1 - cf) / r)), c.counts.append((i, r))
         self.add("cessations", dict(of=c, on=i, kind="suspension", source="n", effective=iso(i)), "isin", "source")
         self.add("cessations", dict(of=c, on=i, kind="reduction", source="s", effective=iso(i), terms_dated=iso(i - 1), ratio=r,
                                     cash_per_share=cf * p, cash_date=iso(i + self.rng.choice((0, 3, 9))),
@@ -241,9 +242,9 @@ class World:
     def ending(self, c, kind):
         rng = self.rng
         last = max([c.first, c.symbols[-1][0], c.isins[-1][0], *[j for j, _ in c.moves], *c.halt, min(c.bz, len(DAYS) - 99)])
-        if max(last + 3, EXECS[0] + 3) >= MARK - 12 or c.halt and not c.paid or c.later:
+        if max(last + 3, EXECS[0] + 3) >= MARK - 12 or c.halt and not c.shrunk or c.later:
             return
-        if c.paid and kind == "reduce":
+        if c.shrunk and kind == "reduce":
             kind = "cancel"
         i = c.end = self.day(max(last + 3, EXECS[0] + 3))
         t = max(i - 5, c.first)
@@ -363,6 +364,12 @@ class World:
                   for c in self.companies if (0, d["old"]) in c.isins]
         return any(c == who and on >= i for c, i in rows for who, on in later)
 
+    def repeated(self):
+        """Are there two rows of one company with equal bonuses or splits at most 60 days apart? They need evidence (A3 §11)."""
+        found = [(d[1][0], DAYS[d[1][1]], x) for d in self.docs if d[0] == "row" and d[1][3] is not None
+                 for x in re.findall(r"Bonus \d:\d|Split|Dividend - Rs [\d.]+", d[1][2])]
+        return any(a[0] is b[0] and a[2] == b[2] and 0 < (b[1] - a[1]).days <= 60 for a in found for b in found)
+
     def files(self):
         rng, out = random.Random(self.seed + 1), {}
         for i, d in enumerate(DAYS):
@@ -377,6 +384,7 @@ class World:
         for i, (y, m) in zip(RANKS, MONTHS):
             d = DAYS[i]
             on = [(c.at(c.symbols, i), c.name) for c in self.companies if c.listed and c.first <= i and i < c.end + 15]
+            on = list(dict(on).items())  # a company that lists under the symbol of one just gone takes its place
             on += [(z, z) for z in FILLER[len(on):]]
             out[f"lists/indices_data{d:%b%Y}.zip"] = zipped("\n".join(
                 ["Date,Index Name,Symbol,Security Name,Industry,Close Price,Index MCap(Rs. Crores),Weightage(%)"]
@@ -443,8 +451,8 @@ def wealth(world, loaded, result):
         ids = {s for s, rows in loaded.rows.items() if (row := rows.get(DAYS[i - 1])) and row.isin == c.at(c.isins, i - 1)}
         for s in ids:
             if held and s in held[-1].holdings:
-                day = I[held[-1].day]
-                lost += held[-1].holdings[s] * c.price(day) * share * math.prod(1 - cf for j, cf in c.paid if day < j <= i)
+                # the cash of a reduction that kept trading was put back into the shares, so it is lost too (A12, 11)
+                lost += held[-1].holdings[s] * c.price(I[held[-1].day]) * share
     return 1 - lost / CONFIGS[0].budget
 
 
@@ -463,7 +471,7 @@ def check(seed):
             stop = x.problems
     if stop:
         reasons = {p.reason.value for p in stop}
-        needless = not world.spoiled and not world.expected and not world.nameless() and not world.faceless()
+        needless = not world.spoiled and not world.expected and not world.nameless() and not (world.faceless() or world.repeated())
         return "abort", reasons, f"needless abort {[(p.reason.value, p.symbol, str(p.on), p.detail) for p in stop][:4]}" if needless else None
     for arm in runner.ARMS:
         for config in CONFIGS:

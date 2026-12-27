@@ -749,3 +749,15 @@ def test_a_later_row_of_another_company_does_not_date_a_link(tmp_path):
              isin_links=[{**link("INEA", "INEA2", EX, "capital_reduction", count_unchanged="c"), "effective": "2023-03-10"}],
              spans={"actions/nse.csv": {"to": "2024-06-30", "retrieved": "2024-06-30"}})
     assert Reason.MISSING_TERMS in got.reasons, got.loaded.face_values
+
+
+def test_a_record_that_states_a_company_not_yet_trading_aborts(tmp_path):
+    # N05 ends with 10 in cash and is cancelled after the mark; the record of the cash names the company that lists as N05 later
+    late = at(MARK, 9)
+    records = [{"security": "N05", "kind": "reduction", "source": "s", "effective": iso(STOP), "terms_dated": iso(at(STOP, -5)), "ratio": 1.0,
+                "cash_per_share": 10.0, "cash_date": iso(STOP), "share_date": iso(STOP)},
+               {"security": "N05", "isin": "INEN05", "kind": "cancelled", "source": "s", "effective": iso(late)}, suspension(isin="INEN05")]
+    for k, (isin, stops) in enumerate((("INENEW", True), ("INEN05", False))):
+        got = go(tmp_path / str(k), {"N05": {d: 100.0 for d in DAYS if d < STOP or d >= late}}, isin_links=[link("INEN05", "INENEW", late, continuing=False)],
+                 renames=[(",INEN05,", ",INENEW,", lambda d: d >= late)], cessations=[{**records[0], "isin": isin}, *records[1:]])
+        assert (Reason.UNMATCHED_SYMBOL in got.reasons) == stops, (got.stop, got.returns)
