@@ -78,6 +78,22 @@ checked with tla2tools v1.7.4. Rows labelled *earlier run* quote
 
 ## Signal research
 
+### PIT #17 company records
+
+Run `python3 research/universe/cases/build_terms.py --out ~/alphacore-wt/terms-draft-a10`
+to convert company documents offline under [Amendment 10](research/MOMENTUM_12_1_PIT_AMENDMENT_10.md)
+and [Amendment 11](research/MOMENTUM_12_1_PIT_AMENDMENT_11.md). A missing term puts the
+whole case in `open_cases.jsonl` and `not_converted.csv`. A missing or failed quote check on
+a populated fact stops the build before writing files. Discard any stale output after a failure.
+For swaps, the converter accepts a later first listing from the NSE equity list or an explicit
+“first listing” quote. A further admission of shares cannot establish a first listing.
+
+No extra record is needed for an export row that already states its terms (A5 §4),
+a continuing scheme handled by the export (A5 §1), a rename or no cessation (A2 §1),
+or an event entirely beyond the cutoff (A4 §10).
+
+### Signal results
+
 Experiments 3–8 and the exploratory K=12 basket have been rerun on a
 [hash-frozen snapshot](data_snapshots/2026-11/MANIFEST.json). Every Sharpe is
 reported under two conventions, each point paired with a stationary-bootstrap
