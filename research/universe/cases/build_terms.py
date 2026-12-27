@@ -29,7 +29,6 @@ class Open(Exception):
     pass
 
 
-
 CASE_KEYS = set("""company disputed_fields events ex_date excluded_49 export_row facts id list list_symbols
 missing_fields on_lists open purpose share_events status suspensions symbol terms_documents parts computed no_effect""".split())
 FACT_KEYS = set("""value url page quote sha256 retrieved_utc quote_verified decided_by file document date date_basis
@@ -109,13 +108,17 @@ def check_part(item, path, payment=False):
     for k in FORMS[kind]:
         if k in item:
             check_fact(k, item[k], f"{path}.{k}")
+    if not isinstance(item.get("payments", []), list):
+        raise ValueError(f"{path}.payments: expected list")
     for i, child in enumerate(item.get("payments", [])):
         check_part(child, f"{path}.payments[{i}]", True)
 
 
 def validate(c):
     check_keys(c, CASE_KEYS, "case")
-    if c["list"] not in (1, 2, 3):
+    for key in ("id", "symbol"):
+        check_value(key, c.get(key), key)
+    if type(c["list"]) is not int or c["list"] not in (1, 2, 3):
         raise ValueError("list must be 1, 2 or 3")
     if "ex_date" in c:
         check_value("ex_date", c["ex_date"], "ex_date")
@@ -143,6 +146,8 @@ def validate(c):
         raise ValueError("parts need a swap or cash record")
     for i, item in enumerate(c.get("parts", [])):
         check_part(item, f"parts[{i}]")
+    if c.get("no_effect") and c["list"] != 1:
+        raise ValueError("no_effect requires a dividend row")
     for row in c.get("no_effect", []):
         check_keys(row, ("row_ex_date", "row_purpose", "reason", "fact"), "no_effect")
         if "row_ex_date" in row:
@@ -158,6 +163,8 @@ def validate(c):
         seen.add(key)
         if "sum" in calc:
             check_value("sum", calc["sum"], f"computed.{key}.sum")
+        if not isinstance(calc.get("inputs", []), list):
+            raise ValueError(f"computed.{key}.inputs: expected list")
         for i, fact in enumerate(calc.get("inputs", [])):
             check_fact("amount", fact, f"computed.{key}.inputs[{i}]")
 
@@ -231,7 +238,11 @@ def cessations(case):
             read_parts(parts)
         except PitAbort as exc:
             raise ValueError(f"parts: {exc}") from exc
+    for episode in case.get("suspensions", []):
+        need({"facts": episode}, "suspended_date")
     for name in ("entity_2", "additional_cash_per_share"):
+        if name in case["facts"] and value(case, name) != "not applicable":
+            need(case, name)
         if value(case, name) not in ABSENT:
             if name == "entity_2" and not any(p["type"] == "security" for p in parts):
                 raise Open("terms of the second security")
@@ -246,7 +257,10 @@ def cessations(case):
         raise Open("traded weekly after the suspension; no document gives the date of the later stop")
     # A4 s10: nothing effective after 31 March 2023 counts, and the date held is often the delisting date
     # a plan cannot cancel before it is approved
-    dated = [d for d in (value(case, "effective_date"), value(case, "plan_approved_date")) if d not in ABSENT]
+    plan = event == "insolvency_resolution" or bool({"withdrawn_date", "holders_get_nothing"} & case["facts"].keys())
+    when = "withdrawn_date" if plan else "effective_date"
+    cutoff = when if when in case["facts"] else "effective_date"
+    dated = [d for d in (value(case, cutoff), value(case, "plan_approved_date")) if d not in ABSENT]
     if outcome == "cancelled" and dated and max(dated) > "2023-03-31":
         return out
     if event == "voluntary_delisting" and outcome != "cash":
@@ -273,6 +287,8 @@ def cessations(case):
             used.append("acquirer_symbol")
             fields["acquirer"] = need(case, "acquirer_symbol")
             listing = value(case, "listing_date")
+            if "listing_date" in case["facts"] and listing != "not applicable":
+                need(case, "listing_date")
             if listing not in ABSENT and listing > max([effective] + [r["effective"] for r in out]):
                 fact = case["facts"]["listing_date"]
                 # Further admissions of shares of an existing issuer are not first listings.
@@ -285,8 +301,6 @@ def cessations(case):
             fields["basis_confirmed"] = f"{words} ({source(case['facts']['basis_confirmed'])})"
         out.append(record(case, used, **fields))
     elif outcome == "cancelled":
-        plan = event == "insolvency_resolution" or "withdrawn_date" in case["facts"] or "holders_get_nothing" in case["facts"]
-        when = "withdrawn_date" if plan else "effective_date"
         used = [when, "holder_outcome"]
         if plan:
             if need(case, "holders_get_nothing") != "yes" or value(case, "cash_per_share") not in (*ABSENT, 0):
