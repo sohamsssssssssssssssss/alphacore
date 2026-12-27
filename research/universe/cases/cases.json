@@ -34740,8 +34740,9 @@
     "quote": "by an order dated 15/09/2014 passed by this",
     "sha256": "addc0ed8549a5bfcb4111ce2676318eac4f9ac43395d1c5222cdd3cd19317ac7",
     "retrieved_utc": "2026-12-24T19:20:37+00:00",
-    "quote_verified": false,
-    "file": "sources/addc0ed8549a5bfc.zip"
+    "quote_verified": true,
+    "file": "sources/addc0ed8549a5bfc.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-05-22",
@@ -34808,11 +34809,12 @@
     "event": "Company: restructuring scheme filed on 8 April 2015; provisional liquidator appointed",
     "url": "https://nsearchives.nseindia.in/corporate/SKUMAR_01_04272015105602_1.zip",
     "page": "SKUMAR_01.pdf#1",
-    "quote": "Sub: Clarification on Appointment of Provisional Liquidator.",
+    "quote": "The Company is pursuing implementation of the above Scheme for taking it out of the Provisional Liquidation.",
     "sha256": "1c6f6474a18b87ed7c93673be464b02aecd72fc97c43b0b2a453ec07437d424c",
     "retrieved_utc": "2026-12-25T05:57:32+00:00",
-    "quote_verified": false,
-    "file": "sources/1c6f6474a18b87ed.zip"
+    "quote_verified": true,
+    "file": "sources/1c6f6474a18b87ed.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-02-02",
@@ -35087,11 +35089,12 @@
     "event": "company discloses: equity to be delisted, liquidation value NIL, no payment or offer to shareholders",
     "url": "https://www.srei.com/storage/app/media/2023/aug/sifl-filing-of-the-detailed-order-under-regulation-30-of-sebi-lodr2015-12082023.pdf",
     "page": "8",
-    "quote": "The liquidation value of the equity shareholder of SIFL is NIL and hence, they will not be en",
+    "quote": "The liquidation value of the equity shareholder of SIFL is NIL",
     "sha256": "f36e4ff351321008ad32ec62946a02bad8bf13dceec1e2d410f9c6ed8b42bd86",
     "retrieved_utc": "2026-12-25T05:29:32+00:00",
-    "quote_verified": false,
-    "file": "sources/f36e4ff351321008.pdf"
+    "quote_verified": true,
+    "file": "sources/f36e4ff351321008.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2023-08-14",
@@ -35547,13 +35550,14 @@
     "value": "2021-03-12",
     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_12032021191110_REDUCTION_SHARE_CAPITAL_BSE_NSE.pdf",
     "page": "1",
-    "quote": "approved a draft scheme of reduction of share capital",
+    "quote": "March 12, 2021 ... approved a draft scheme of reduction of share capital",
     "why": "Board outcome dated March 12, 2021; 23 February was only notice of a meeting to consider.",
     "decided_by": "3_consistency_A2",
     "sha256": "54967f83afa8f1c8e88ce034c3e4f5a9152bdcb8755ae648c336b1c6b59ef7db",
     "retrieved_utc": "2026-12-25T05:34:04+00:00",
     "file": "sources/54967f83afa8f1c8.pdf",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2022-04-08",
@@ -35626,9 +35630,10 @@
     "quote": "10/- (Rupees Ten Only) per equity share to Rs.4/- (Rupees Four Only) per equity share",
     "sha256": "54967f83afa8f1c8e88ce034c3e4f5a9152bdcb8755ae648c336b1c6b59ef7db",
     "retrieved_utc": "2026-12-25T05:34:04+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/54967f83afa8f1c8.pdf"
+    "file": "sources/54967f83afa8f1c8.pdf",
+    "verified_by": "page image"
    },
    "cash_per_share": {
     "value": 6,
@@ -35637,9 +35642,10 @@
     "quote": "returning the amount of Rs. 6/- (Rupees Six Only) per equity share to all the equity",
     "sha256": "54967f83afa8f1c8e88ce034c3e4f5a9152bdcb8755ae648c336b1c6b59ef7db",
     "retrieved_utc": "2026-12-25T05:34:04+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/54967f83afa8f1c8.pdf"
+    "file": "sources/54967f83afa8f1c8.pdf",
+    "verified_by": "page image"
    },
    "cash_available_date": {
     "value": "not found",
@@ -35726,12 +35732,13 @@
     "document": "Board outcome",
     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_12032021191110_REDUCTION_SHARE_CAPITAL_BSE_NSE.pdf",
     "page": "1",
-    "quote": "returning the amount of Rs. 6/- (Rupees Six Only) per equity share to all the equity",
+    "quote": "March 12, 2021 ... approved a draft scheme of reduction of share capital",
     "sha256": "54967f83afa8f1c8e88ce034c3e4f5a9152bdcb8755ae648c336b1c6b59ef7db",
     "retrieved_utc": "2026-12-25T05:34:04+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/54967f83afa8f1c8.pdf"
+    "file": "sources/54967f83afa8f1c8.pdf",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "Rs 6 per equity share returned out of the existing face value of Rs 10 per share; face value becomes Rs 4",
@@ -35753,11 +35760,12 @@
     "document": "Outcome of board meeting",
     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_12032021191110_REDUCTION_SHARE_CAPITAL_BSE_NSE.pdf",
     "page": "1",
-    "quote": "returning the amount of Rs. 6/- (Rupees Six Only) per equity share to all the equity\nshareholders",
+    "quote": "returning the amount of Rs. 6/- (Rupees Six Only) per equity share to all the equity shareholders of the Company",
     "sha256": "54967f83afa8f1c8e88ce034c3e4f5a9152bdcb8755ae648c336b1c6b59ef7db",
     "retrieved_utc": "2026-12-25T05:34:04+00:00",
-    "quote_verified": false,
-    "file": "sources/54967f83afa8f1c8.pdf"
+    "quote_verified": true,
+    "file": "sources/54967f83afa8f1c8.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2022-03-29",
@@ -35826,11 +35834,12 @@
     "event": "Board approved draft capital reduction scheme",
     "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_12032021191110_REDUCTION_SHARE_CAPITAL_BSE_NSE.pdf",
     "page": "1",
-    "quote": "returning the amount of Rs. 6/- (Rupees Six Only) per equity share to all the equity\nshareholders",
+    "quote": "returning the amount of Rs. 6/- (Rupees Six Only) per equity share to all the equity shareholders of the Company",
     "sha256": "54967f83afa8f1c8e88ce034c3e4f5a9152bdcb8755ae648c336b1c6b59ef7db",
     "retrieved_utc": "2026-12-25T05:34:04+00:00",
-    "quote_verified": false,
-    "file": "sources/54967f83afa8f1c8.pdf"
+    "quote_verified": true,
+    "file": "sources/54967f83afa8f1c8.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2022-03-10",
@@ -36110,33 +36119,36 @@
     "event": "NCLT Mumbai admitted CIRP (operational creditor application)",
     "url": "https://nsearchives.nseindia.in/corporate/SUPREMEINF_04102019205647_IntimationNCLTFinal_250.pdf",
     "page": "1",
-    "quote": "vide order dated 30\" September, 2019 has",
+    "quote": "vide order dated 30th September, 2019",
     "sha256": "01fe84bd7becd36356e0712aabeb445a21bed036f4b0890db02404ba0cd347e7",
     "retrieved_utc": "2026-12-25T05:53:03+00:00",
-    "quote_verified": false,
-    "file": "sources/01fe84bd7becd363.pdf"
+    "quote_verified": true,
+    "file": "sources/01fe84bd7becd363.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2019-10-25",
     "event": "NCLAT order: Committee of Creditors not to function",
     "url": "https://nsearchives.nseindia.in/corporate/SUPREMEINF_27102019003737_INTIMATIONOFCIRPUPDATETOEXCHANGE_079.pdf",
     "page": "1",
-    "quote": "Hon'ble National Company Law Appellate Tribunal, New Delhi on 25'\" October, 2019 accepted",
+    "quote": "National Company Law Appellate Tribunal, New Delhi on 25th October, 2019 accepted",
     "sha256": "370ee6e5cf64d551acd8c3832e35350e056d0cdbdfcf1df8a64196429fac32c1",
     "retrieved_utc": "2026-12-25T05:53:19+00:00",
-    "quote_verified": false,
-    "file": "sources/370ee6e5cf64d551.pdf"
+    "quote_verified": true,
+    "file": "sources/370ee6e5cf64d551.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2019-12-30",
     "event": "NCLT allowed withdrawal of CIRP",
     "url": "https://nsearchives.nseindia.in/corporate/SUPREMEINF_31122019173451_NCLTORDERUPDATETEXchange_064.pdf",
     "page": "1",
-    "quote": "1. Withdrawal of CIRP which was commenced vide the above referred order dated 30\"",
+    "quote": "Withdrawal of CIRP which was commenced vide the above referred order",
     "sha256": "5a8c1fceb81e1bc2df09df208561e733ed486444b9284e892fb9e83afe8137d4",
     "retrieved_utc": "2026-12-25T05:53:46+00:00",
-    "quote_verified": false,
-    "file": "sources/5a8c1fceb81e1bc2.pdf"
+    "quote_verified": true,
+    "file": "sources/5a8c1fceb81e1bc2.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2020-12-16",
@@ -36243,9 +36255,10 @@
     "quote": "It shall come into force on the 1st day of April, 2020.",
     "sha256": "80454b8b4fce0a2dd7660d376233dff0d8df037d9d8d0fcd64f95b7328d6e151",
     "retrieved_utc": "2026-12-24T17:05:01+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/80454b8b4fce0a2d.pdf"
+    "file": "sources/80454b8b4fce0a2d.pdf",
+    "verified_by": "page image"
    },
    "holder_outcome": {
     "value": "swap",
@@ -36906,11 +36919,12 @@
     "document": "Tata Steel allotment intimation",
     "url": "https://nsearchives.nseindia.in/corporate/TATASTEEL_23112021111052_NSEBSE.pdf",
     "page": "1",
-    "quote": "in the share exchange ratio of 1: 15",
+    "quote": "in the share exchange ratio of 1:15",
     "sha256": "04088b477acc93b7cc83b937fa1a1b88820a392f312608ac7aaf5092d8edce6a",
     "retrieved_utc": "2026-12-24T17:11:22+00:00",
-    "quote_verified": false,
-    "file": "sources/04088b477acc93b7.pdf"
+    "quote_verified": true,
+    "file": "sources/04088b477acc93b7.pdf",
+    "verified_by": "page image"
    }
   ],
   "events": [
@@ -37134,9 +37148,10 @@
     "quote": "July 06, 2017",
     "sha256": "74ce649897c1484998e1ab9ec3a95552c538e08c01222b46f3f72a46231ff9db",
     "retrieved_utc": "2026-12-25T05:40:24+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/74ce649897c14849.zip"
+    "file": "sources/74ce649897c14849.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2018-07-24",
@@ -37363,11 +37378,12 @@
     "document": "Board outcome: scheme of amalgamation (11,26,82,400 for 11,26,82,400)",
     "url": "https://nsearchives.nseindia.in/corporate/OutcomeofBMmerger_06072017160945_233.zip",
     "page": "OutcomeofBMmerger.pdf#4",
-    "quote": "shall issue and allot to \nthe shareholders of the Transferor Company, 11,26,82,400 Equity Shares of Rs.2/-\neach, credited as fully paid up in the Transferee Company for every 11,26,82,400 \nEquity Shares of Rs.2/- each held by them in the Transferor Company.",
+    "quote": "11,26,82,400 Equity Shares of Rs.2/- each, credited as fully paid up in the Transferee Company for every 11,26,82,400 Equity Shares of Rs.2/- each held by them in the Transferor Company.",
     "sha256": "74ce649897c1484998e1ab9ec3a95552c538e08c01222b46f3f72a46231ff9db",
     "retrieved_utc": "2026-12-25T05:40:24+00:00",
-    "quote_verified": false,
-    "file": "sources/74ce649897c14849.zip"
+    "quote_verified": true,
+    "file": "sources/74ce649897c14849.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-07-30",
@@ -37401,8 +37417,9 @@
     "quote": "in the ratio of \n1:1 Equity Share of Rs. 2/- each fully paid up for every 1 Equity share",
     "sha256": "08d3d09169300c4b237b263e84cfd6b3f91c97eb37a45f06009ec3bb57c0db7b",
     "retrieved_utc": "2026-12-24T17:09:32+00:00",
-    "quote_verified": false,
-    "file": "sources/08d3d09169300c4b.zip"
+    "quote_verified": true,
+    "file": "sources/08d3d09169300c4b.zip",
+    "verified_by": "page image"
    }
   ],
   "events": [
@@ -37414,8 +37431,9 @@
     "quote": "July 06, 2017",
     "sha256": "74ce649897c1484998e1ab9ec3a95552c538e08c01222b46f3f72a46231ff9db",
     "retrieved_utc": "2026-12-25T05:40:24+00:00",
-    "quote_verified": false,
-    "file": "sources/74ce649897c14849.zip"
+    "quote_verified": true,
+    "file": "sources/74ce649897c14849.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-07-20",
@@ -37564,7 +37582,8 @@
     "sha256": "b8c34854951d266e9b42179fb1f0cd96df0986bbbb908bc58255a3e741153b81",
     "retrieved_utc": "2026-12-25T05:45:40+00:00",
     "file": "sources/b8c34854951d266e.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2017-08-01",
@@ -37573,9 +37592,10 @@
     "quote": "which became effective from 1st August, 2017",
     "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
     "retrieved_utc": "2026-12-24T17:11:35+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/71335f75c50f047b.zip"
+    "file": "sources/71335f75c50f047b.zip",
+    "verified_by": "page image"
    },
    "holder_outcome": {
     "value": "continues",
@@ -37632,9 +37652,10 @@
     "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company",
     "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
     "retrieved_utc": "2026-12-24T17:11:35+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/71335f75c50f047b.zip"
+    "file": "sources/71335f75c50f047b.zip",
+    "verified_by": "page image"
    },
    "cash_per_share": {
     "value": "not applicable",
@@ -37648,45 +37669,49 @@
     "value": "Tube Investments of India Limited",
     "url": "https://nsearchives.nseindia.in/corporate/AlltofSharesTIFHLnTIIon1stSept2017_04092017093658_199.zip",
     "page": "AlltofSharesTIFHLnTIIon1stSept2017.pdf#2",
-    "quote": "the Resulting Company (now known as Tube Investments of India Limited) has also allotted shares",
+    "quote": "the Resulting Company (now known as Tube Investments of India Limited)",
     "sha256": "35d3ca6e340885aa8afa9103dfe975c391e374fff22fd5e6f866dc3954019c42",
     "retrieved_utc": "2026-12-25T05:43:50+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/35d3ca6e340885aa.zip"
+    "file": "sources/35d3ca6e340885aa.zip",
+    "verified_by": "page image"
    },
    "acquirer_face_value": {
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/TUBEINVEST_14082017092547.zip",
     "page": "TUBEINVEST.pdf#1",
-    "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company",
+    "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company ... 1 (One) fully paid equity share of the Company of face value of Re.1/-; and ... 1 (One) fully paid up equity share of Re.1/- of the Resulting Company",
     "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
     "retrieved_utc": "2026-12-24T17:11:35+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/71335f75c50f047b.zip"
+    "file": "sources/71335f75c50f047b.zip",
+    "verified_by": "page image"
    },
    "swap_new_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/DemergerintimationtoBSENSE_03112016163955_417.zip",
     "page": "DemergerintimationtoBSENSE.pdf#1",
-    "quote": "Company will issue 1 (One) fully paid up Equity Share of Re.1 (Rupee One Only) each",
+    "quote": "Company will issue 1 (One) fully paid up Equity Share of Re.1 (Rupee One Only) each of the Resulting Company for every 1 (One) fully paid up equity share of Rs.2 (Rupees Two) each held in the Demerged Company.",
     "sha256": "b8c34854951d266e9b42179fb1f0cd96df0986bbbb908bc58255a3e741153b81",
     "retrieved_utc": "2026-12-25T05:45:40+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b8c34854951d266e.zip"
+    "file": "sources/b8c34854951d266e.zip",
+    "verified_by": "page image"
    },
    "swap_old_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/DemergerintimationtoBSENSE_03112016163955_417.zip",
     "page": "DemergerintimationtoBSENSE.pdf#1",
-    "quote": "Company will issue 1 (One) fully paid up Equity Share of Re.1 (Rupee One Only) each",
+    "quote": "Company will issue 1 (One) fully paid up Equity Share of Re.1 (Rupee One Only) each of the Resulting Company for every 1 (One) fully paid up equity share of Rs.2 (Rupees Two) each held in the Demerged Company.",
     "sha256": "b8c34854951d266e9b42179fb1f0cd96df0986bbbb908bc58255a3e741153b81",
     "retrieved_utc": "2026-12-25T05:45:40+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b8c34854951d266e.zip"
+    "file": "sources/b8c34854951d266e.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2017-08-28",
@@ -37730,9 +37755,10 @@
     "quote": "has on 1st September, 2017 allotted 18,74,90,591 Equity",
     "sha256": "35d3ca6e340885aa8afa9103dfe975c391e374fff22fd5e6f866dc3954019c42",
     "retrieved_utc": "2026-12-25T05:43:50+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/35d3ca6e340885aa.zip"
+    "file": "sources/35d3ca6e340885aa.zip",
+    "verified_by": "page image"
    },
    "listing_date": {
     "value": "2017-11-02",
@@ -37765,24 +37791,26 @@
     "document": "Board outcome",
     "url": "https://nsearchives.nseindia.in/corporate/DemergerintimationtoBSENSE_03112016163955_417.zip",
     "page": "DemergerintimationtoBSENSE.pdf#1",
-    "quote": "Company will issue 1 (One) fully paid up Equity Share of Re.1 (Rupee One Only) each",
+    "quote": "Company will issue 1 (One) fully paid up Equity Share of Re.1 (Rupee One Only) each of the Resulting Company for every 1 (One) fully paid up equity share of Rs.2 (Rupees Two) each held in the Demerged Company.",
     "sha256": "b8c34854951d266e9b42179fb1f0cd96df0986bbbb908bc58255a3e741153b81",
     "retrieved_utc": "2026-12-25T05:45:40+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b8c34854951d266e.zip"
+    "file": "sources/b8c34854951d266e.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "In lieu of every 1 fully paid equity share of Rs.2 held: 1 fully paid equity share of the Company of Re.1 and 1 fully paid equity share of Re.1 of the Resulting Company",
     "url": "https://nsearchives.nseindia.in/corporate/TUBEINVEST_14082017092547.zip",
     "page": "TUBEINVEST.pdf#1",
-    "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company —\n\na) 1 (One) fully paid equity share of the Company of face value of Re.1/-; and\nb) 1 (One) fully paid up equity share of Re.1/- of the Resulting Company,",
+    "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company ... 1 (One) fully paid equity share of the Company of face value of Re.1/-; and ... 1 (One) fully paid up equity share of Re.1/- of the Resulting Company",
     "why": "One passage of the record date letter gives both legs; A and B say the same (the page image was checked).",
     "decided_by": "referee",
     "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
     "retrieved_utc": "2026-12-24T17:11:35+00:00",
     "file": "sources/71335f75c50f047b.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -37791,22 +37819,24 @@
     "document": "Board outcome approving demerger scheme",
     "url": "https://nsearchives.nseindia.in/corporate/DemergerintimationtoBSENSE_03112016163955_417.zip",
     "page": "DemergerintimationtoBSENSE.pdf#1",
-    "quote": "will issue 1 (One) fully paid up Equity Share of Re.1 (Rupee One Only) each\nof the Resulting Company for every 1 (One) fully paid up equity share of Rs.2 (Rupees\nTwo) each held in the Demerged Company.",
+    "quote": "Company will issue 1 (One) fully paid up Equity Share of Re.1 (Rupee One Only) each of the Resulting Company for every 1 (One) fully paid up equity share of Rs.2 (Rupees Two) each held in the Demerged Company.",
     "sha256": "b8c34854951d266e9b42179fb1f0cd96df0986bbbb908bc58255a3e741153b81",
     "retrieved_utc": "2026-12-25T05:45:40+00:00",
-    "quote_verified": false,
-    "file": "sources/b8c34854951d266e.zip"
+    "quote_verified": true,
+    "file": "sources/b8c34854951d266e.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-08-01",
     "document": "Scheme effective intimation",
     "url": "https://nsearchives.nseindia.in/corporate/SchofArrgEffectiveDateIntioBSENSE_01082017195842_542.zip",
     "page": "SchofArrgEffectiveDateIntioBSENSE.pdf#2",
-    "quote": "will be issuing\nand allotting 1 (One) fully paid Equity Share of Re.1/- each for every 1 (One) fully",
+    "quote": "will be issuing and allotting 1 (One) fully paid Equity Share of Re.1/- each for every 1 (One)",
     "sha256": "f34f0fb375f2e7dbcb6ecd6389a06893a18a8d32d948522d5dcf5c78589f57fa",
     "retrieved_utc": "2026-12-24T17:10:58+00:00",
-    "quote_verified": false,
-    "file": "sources/f34f0fb375f2e7db.zip"
+    "quote_verified": true,
+    "file": "sources/f34f0fb375f2e7db.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-08-11",
@@ -37816,8 +37846,9 @@
     "quote": "a) 1 (One) fully paid equity share of the Company of face value of Re.1/-; and\nb) 1 (One) fully paid up equity share of Re.1/- of the Resulting Company,",
     "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
     "retrieved_utc": "2026-12-24T17:11:35+00:00",
-    "quote_verified": false,
-    "file": "sources/71335f75c50f047b.zip"
+    "quote_verified": true,
+    "file": "sources/71335f75c50f047b.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-09-02",
@@ -37827,8 +37858,9 @@
     "quote": "1 (One) equity share of Re.1 (Rupee One) each in lieu of every",
     "sha256": "35d3ca6e340885aa8afa9103dfe975c391e374fff22fd5e6f866dc3954019c42",
     "retrieved_utc": "2026-12-25T05:43:50+00:00",
-    "quote_verified": false,
-    "file": "sources/35d3ca6e340885aa.zip"
+    "quote_verified": true,
+    "file": "sources/35d3ca6e340885aa.zip",
+    "verified_by": "page image"
    }
   ],
   "events": [
@@ -37840,8 +37872,9 @@
     "quote": "3rd November, 2016",
     "sha256": "b8c34854951d266e9b42179fb1f0cd96df0986bbbb908bc58255a3e741153b81",
     "retrieved_utc": "2026-12-25T05:45:40+00:00",
-    "quote_verified": false,
-    "file": "sources/b8c34854951d266e.zip"
+    "quote_verified": true,
+    "file": "sources/b8c34854951d266e.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-07-17",
@@ -37863,8 +37896,9 @@
     "quote": "which became effective from 1st August, 2017",
     "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
     "retrieved_utc": "2026-12-24T17:11:35+00:00",
-    "quote_verified": false,
-    "file": "sources/71335f75c50f047b.zip"
+    "quote_verified": true,
+    "file": "sources/71335f75c50f047b.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-08-24",
@@ -37898,8 +37932,9 @@
     "quote": "on 1st September, 2017 allotted",
     "sha256": "35d3ca6e340885aa8afa9103dfe975c391e374fff22fd5e6f866dc3954019c42",
     "retrieved_utc": "2026-12-25T05:43:50+00:00",
-    "quote_verified": false,
-    "file": "sources/35d3ca6e340885aa.zip"
+    "quote_verified": true,
+    "file": "sources/35d3ca6e340885aa.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-09-25",
@@ -37933,8 +37968,9 @@
     "quote": "vide its Order dated 17th July, 2017",
     "sha256": "f34f0fb375f2e7dbcb6ecd6389a06893a18a8d32d948522d5dcf5c78589f57fa",
     "retrieved_utc": "2026-12-24T17:10:58+00:00",
-    "quote_verified": false,
-    "file": "sources/f34f0fb375f2e7db.zip"
+    "quote_verified": true,
+    "file": "sources/f34f0fb375f2e7db.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-08-01",
@@ -37944,19 +37980,21 @@
     "quote": "has become effective today (1st August, 2017)",
     "sha256": "f34f0fb375f2e7dbcb6ecd6389a06893a18a8d32d948522d5dcf5c78589f57fa",
     "retrieved_utc": "2026-12-24T17:10:58+00:00",
-    "quote_verified": false,
-    "file": "sources/f34f0fb375f2e7db.zip"
+    "quote_verified": true,
+    "file": "sources/f34f0fb375f2e7db.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-08-28",
     "event": "Record date",
     "url": "https://nsearchives.nseindia.in/corporate/AlltofSharesTIFHLnTIIon1stSept2017_04092017093658_199.zip",
     "page": "AlltofSharesTIFHLnTIIon1stSept2017.pdf#1",
-    "quote": "the Record Date of 28\" August, 2017",
+    "quote": "the Record Date of 28th August, 2017",
     "sha256": "35d3ca6e340885aa8afa9103dfe975c391e374fff22fd5e6f866dc3954019c42",
     "retrieved_utc": "2026-12-25T05:43:50+00:00",
-    "quote_verified": false,
-    "file": "sources/35d3ca6e340885aa.zip"
+    "quote_verified": true,
+    "file": "sources/35d3ca6e340885aa.zip",
+    "verified_by": "page image"
    }
   ],
   "share_events": [
@@ -37972,7 +38010,8 @@
     "sha256": "b8c34854951d266e9b42179fb1f0cd96df0986bbbb908bc58255a3e741153b81",
     "retrieved_utc": "2026-12-25T05:45:40+00:00",
     "file": "sources/b8c34854951d266e.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    {
     "company": "TI Financial Holdings Limited",
@@ -38016,13 +38055,14 @@
     "ex_date": "not found",
     "url": "https://nsearchives.nseindia.com/corporate/TUBEINVEST_14082017092547.zip",
     "page": "TUBEINVEST.pdf#1",
-    "quote": "Monday, the 28 August, 2017 as the “Record Date” for determining the\n\nshareholders of the Company who are entitled to receive -\n\nIn lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company —\n\na) 1 (One) fully paid equity share of the Company of face value of Re.1/-",
+    "quote": "Monday, the 28th August, 2017 as the “Record Date”",
     "verdict": "settled",
     "field": "share_event",
     "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
     "retrieved_utc": "2026-12-24T17:11:35+00:00",
     "file": "sources/71335f75c50f047b.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   ],
   "disputed_fields": [],
@@ -38054,8 +38094,9 @@
       "quote": "Sub: Compulsory Delisting of equity shares of Tulip Telecom Ltd.",
       "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
       "retrieved_utc": "2026-12-25T05:48:28+00:00",
-      "quote_verified": false,
-      "file": "sources/5f6f1370c3095d64.pdf"
+      "quote_verified": true,
+      "file": "sources/5f6f1370c3095d64.pdf",
+      "verified_by": "page image"
      },
      {
       "value": "compulsory_delisting",
@@ -38064,8 +38105,9 @@
       "quote": "Sub: Compulsory Delisting of equity shares of Tulip Telecom Ltd.",
       "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
       "retrieved_utc": "2026-12-25T05:48:28+00:00",
-      "quote_verified": false,
-      "file": "sources/5f6f1370c3095d64.pdf"
+      "quote_verified": true,
+      "file": "sources/5f6f1370c3095d64.pdf",
+      "verified_by": "page image"
      }
     ],
     "decided_by": "3_consistency_A2"
@@ -38092,8 +38134,9 @@
       "quote": "May 18, 2018",
       "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
       "retrieved_utc": "2026-12-25T05:48:28+00:00",
-      "quote_verified": false,
-      "file": "sources/5f6f1370c3095d64.pdf"
+      "quote_verified": true,
+      "file": "sources/5f6f1370c3095d64.pdf",
+      "verified_by": "page image"
      }
     ],
     "decided_by": "referee"
@@ -38105,9 +38148,10 @@
     "quote": "shares your Company pursuant to Regulation 21(2) (b) with effect from May 30, 2018.",
     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
     "retrieved_utc": "2026-12-25T05:48:28+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/5f6f1370c3095d64.pdf"
+    "file": "sources/5f6f1370c3095d64.pdf",
+    "verified_by": "page image"
    },
    "holder_outcome": {
     "value": "none_documented",
@@ -38116,9 +38160,10 @@
     "quote": "shares your Company pursuant to Regulation 21(2) (b) with effect from May 30, 2018.",
     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
     "retrieved_utc": "2026-12-25T05:48:28+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/5f6f1370c3095d64.pdf"
+    "file": "sources/5f6f1370c3095d64.pdf",
+    "verified_by": "page image"
    },
    "trading_resumed": {
     "value": "no",
@@ -38127,9 +38172,10 @@
     "quote": "shares your Company pursuant to Regulation 21(2) (b) with effect from May 30, 2018.",
     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
     "retrieved_utc": "2026-12-25T05:48:28+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/5f6f1370c3095d64.pdf"
+    "file": "sources/5f6f1370c3095d64.pdf",
+    "verified_by": "page image"
    },
    "suspended_date": {
     "value": "2014-09-09",
@@ -38141,7 +38187,8 @@
     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
     "retrieved_utc": "2026-12-25T05:48:28+00:00",
     "file": "sources/5f6f1370c3095d64.pdf",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "last_trade_date": {
     "value": "not found",
@@ -38241,8 +38288,9 @@
     "quote": "was suspended w.e.f. September 09, 2014",
     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
     "retrieved_utc": "2026-12-25T05:48:28+00:00",
-    "quote_verified": false,
-    "file": "sources/5f6f1370c3095d64.pdf"
+    "quote_verified": true,
+    "file": "sources/5f6f1370c3095d64.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2018-02-28",
@@ -38252,8 +38300,9 @@
     "quote": "Date: February 28, 2018",
     "sha256": "750eae385fe6064806ba8f66ba2c5f43f552c3ee2d79dd45f4e58dfc90fda5ea",
     "retrieved_utc": "2026-12-25T05:47:25+00:00",
-    "quote_verified": false,
-    "file": "sources/750eae385fe60648.zip"
+    "quote_verified": true,
+    "file": "sources/750eae385fe60648.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-05-11",
@@ -38263,19 +38312,21 @@
     "quote": "have been delisted due to",
     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
     "retrieved_utc": "2026-12-25T05:48:28+00:00",
-    "quote_verified": false,
-    "file": "sources/5f6f1370c3095d64.pdf"
+    "quote_verified": true,
+    "file": "sources/5f6f1370c3095d64.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2018-05-30",
     "event": "NSE delisting (Rule 21(2)(b)); listed under companies delisted by BSE due to liquidation",
     "url": "https://nsearchives.nseindia.in/corporate/12th_Final_Public_Notice_18052018_English_18052018215245.zip",
     "page": "12th_Final_Public_Notice_18052018_English.pdf#1",
-    "quote": "Il. Companies delisted by BSE due to liquidation.",
+    "quote": "II. Companies delisted by BSE due to liquidation.",
     "sha256": "4d7e10e78937c090681339f3367a19243154b350f843cde14908acd611248610",
     "retrieved_utc": "2026-12-25T05:46:36+00:00",
-    "quote_verified": false,
-    "file": "sources/4d7e10e78937c090.zip"
+    "quote_verified": true,
+    "file": "sources/4d7e10e78937c090.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-05-18",
@@ -38285,8 +38336,9 @@
     "quote": "May 18, 2018",
     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
     "retrieved_utc": "2026-12-25T05:48:28+00:00",
-    "quote_verified": false,
-    "file": "sources/5f6f1370c3095d64.pdf"
+    "quote_verified": true,
+    "file": "sources/5f6f1370c3095d64.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2018-05-30",
@@ -38296,8 +38348,9 @@
     "quote": "with effect from May 30, 2018.",
     "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
     "retrieved_utc": "2026-12-25T05:48:28+00:00",
-    "quote_verified": false,
-    "file": "sources/5f6f1370c3095d64.pdf"
+    "quote_verified": true,
+    "file": "sources/5f6f1370c3095d64.pdf",
+    "verified_by": "page image"
    }
   ],
   "share_events": [],
@@ -38313,7 +38366,8 @@
      "sha256": "5f6f1370c3095d641fc70ce9a86191f023cf08525242c335932a9638a987bf51",
      "retrieved_utc": "2026-12-25T05:48:28+00:00",
      "file": "sources/5f6f1370c3095d64.pdf",
-     "quote_verified": false
+     "quote_verified": true,
+     "verified_by": "page image"
     }
    },
    {
@@ -38370,8 +38424,9 @@
       "quote": "Companies delisted due to liquidation.",
       "sha256": "8672812b459401fa6fb91788cb35a6d027c2225e35660fab76800552cfabe9df",
       "retrieved_utc": "2026-12-24T19:22:18+00:00",
-      "quote_verified": false,
-      "file": "sources/8672812b459401fa.zip"
+      "quote_verified": true,
+      "file": "sources/8672812b459401fa.zip",
+      "verified_by": "page image"
      },
      {
       "value": "liquidation",
@@ -38380,8 +38435,9 @@
       "quote": "Companies delisted due to liquidation.",
       "sha256": "8672812b459401fa6fb91788cb35a6d027c2225e35660fab76800552cfabe9df",
       "retrieved_utc": "2026-12-24T19:22:18+00:00",
-      "quote_verified": false,
-      "file": "sources/8672812b459401fa.zip"
+      "quote_verified": true,
+      "file": "sources/8672812b459401fa.zip",
+      "verified_by": "page image"
      }
     ],
     "decided_by": "3_consistency_A2"
@@ -38397,8 +38453,9 @@
       "quote": "has ordered the Company to be wound up and has appointed the",
       "sha256": "9abdd60668d9166dff27919d0140b98564309904527e32994599a371d419cc7c",
       "retrieved_utc": "2026-12-25T05:28:12+00:00",
-      "quote_verified": false,
-      "file": "sources/9abdd60668d9166d.zip"
+      "quote_verified": true,
+      "file": "sources/9abdd60668d9166d.zip",
+      "verified_by": "page image"
      },
      {
       "value": "2017-02-08",
@@ -38407,8 +38464,9 @@
       "quote": "February 8, 2017",
       "sha256": "9abdd60668d9166dff27919d0140b98564309904527e32994599a371d419cc7c",
       "retrieved_utc": "2026-12-25T05:28:12+00:00",
-      "quote_verified": false,
-      "file": "sources/9abdd60668d9166d.zip"
+      "quote_verified": true,
+      "file": "sources/9abdd60668d9166d.zip",
+      "verified_by": "page image"
      }
     ],
     "decided_by": "3_consistency_A2"
@@ -38420,9 +38478,10 @@
     "quote": "delist (withdraw the admission to dealings in) the equity shares of the companies w.e.f. September 11, 2018",
     "sha256": "8672812b459401fa6fb91788cb35a6d027c2225e35660fab76800552cfabe9df",
     "retrieved_utc": "2026-12-24T19:22:18+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/8672812b459401fa.zip"
+    "file": "sources/8672812b459401fa.zip",
+    "verified_by": "page image"
    },
    "holder_outcome": {
     "value": "none_documented",
@@ -38439,8 +38498,9 @@
       "quote": "The above company cease to be listed on the stock exchange with effect from September 11, 2018.",
       "sha256": "8672812b459401fa6fb91788cb35a6d027c2225e35660fab76800552cfabe9df",
       "retrieved_utc": "2026-12-24T19:22:18+00:00",
-      "quote_verified": false,
-      "file": "sources/8672812b459401fa.zip"
+      "quote_verified": true,
+      "file": "sources/8672812b459401fa.zip",
+      "verified_by": "page image"
      },
      {
       "value": "yes",
@@ -38481,9 +38541,10 @@
     "quote": "(face value of Rs.10 each, fully paid up)",
     "sha256": "5e7384259b7a93078946fa53ad06fb640af97d6074028c342d7db4c21ab64d4f",
     "retrieved_utc": "2026-12-25T05:31:03+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/5e7384259b7a9307.zip"
+    "file": "sources/5e7384259b7a9307.zip",
+    "verified_by": "page image"
    },
    "cash_per_share": {
     "value": "not applicable",
@@ -38589,8 +38650,9 @@
     "quote": "has ordered the Company to be wound up and has appointed the",
     "sha256": "9abdd60668d9166dff27919d0140b98564309904527e32994599a371d419cc7c",
     "retrieved_utc": "2026-12-25T05:28:12+00:00",
-    "quote_verified": false,
-    "file": "sources/9abdd60668d9166d.zip"
+    "quote_verified": true,
+    "file": "sources/9abdd60668d9166d.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-04-25",
@@ -38600,8 +38662,9 @@
     "quote": "The Official Liquidator is requested not to precipitate the",
     "sha256": "6b0b42fbcc4c8563eeef9a41a8ffd898f71d64b88f20ef5625900ca995850e3b",
     "retrieved_utc": "2026-12-25T05:28:09+00:00",
-    "quote_verified": false,
-    "file": "sources/6b0b42fbcc4c8563.zip"
+    "quote_verified": true,
+    "file": "sources/6b0b42fbcc4c8563.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-08-17",
@@ -38635,8 +38698,9 @@
     "quote": "The Company was suspended due to liquidation",
     "sha256": "9141bda97988f66080e1f908fcb50e2de0f0ec1b4f32164c41e0c82b69b297f2",
     "retrieved_utc": "2026-12-25T05:28:07+00:00",
-    "quote_verified": false,
-    "file": "sources/9141bda97988f660.zip"
+    "quote_verified": true,
+    "file": "sources/9141bda97988f660.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-08-17",
@@ -38646,8 +38710,9 @@
     "quote": "Companies delisted due to liquidation.",
     "sha256": "8672812b459401fa6fb91788cb35a6d027c2225e35660fab76800552cfabe9df",
     "retrieved_utc": "2026-12-24T19:22:18+00:00",
-    "quote_verified": false,
-    "file": "sources/8672812b459401fa.zip"
+    "quote_verified": true,
+    "file": "sources/8672812b459401fa.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-05-15",
@@ -38657,8 +38722,9 @@
     "quote": "challenging the Order and has filed interlocutory applications inter alia seeking stay of the",
     "sha256": "6b0b42fbcc4c8563eeef9a41a8ffd898f71d64b88f20ef5625900ca995850e3b",
     "retrieved_utc": "2026-12-25T05:28:09+00:00",
-    "quote_verified": false,
-    "file": "sources/6b0b42fbcc4c8563.zip"
+    "quote_verified": true,
+    "file": "sources/6b0b42fbcc4c8563.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-09-08",
@@ -38692,8 +38758,9 @@
     "quote": "Companies delisted due to liquidation.",
     "sha256": "8672812b459401fa6fb91788cb35a6d027c2225e35660fab76800552cfabe9df",
     "retrieved_utc": "2026-12-24T19:22:18+00:00",
-    "quote_verified": false,
-    "file": "sources/8672812b459401fa.zip"
+    "quote_verified": true,
+    "file": "sources/8672812b459401fa.zip",
+    "verified_by": "page image"
    }
   ],
   "share_events": [],
@@ -39508,8 +39575,9 @@
     "quote": "may consider amalgamation of the United Bank of India and Oriental Bank of Commerce into Punjab National",
     "sha256": "0511e455fd117fdd438fe5d7cc1708eaa971d73744ae70ed234a93968382bcb7",
     "retrieved_utc": "2026-12-24T17:11:40+00:00",
-    "quote_verified": false,
-    "file": "sources/0511e455fd117fdd.pdf"
+    "quote_verified": true,
+    "file": "sources/0511e455fd117fdd.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2020-03-04",
@@ -39735,7 +39803,8 @@
     "sha256": "820b70fc942ace29a38ba53707cb6d52a3d25573f22f36d9a5dafb6779437058",
     "retrieved_utc": "2026-12-25T05:41:47+00:00",
     "file": "sources/820b70fc942ace29.pdf",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "cash_per_share": {
     "value": 0,
@@ -39988,7 +40057,8 @@
     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
     "retrieved_utc": "2026-12-25T05:43:59+00:00",
     "file": "sources/7a254fdf49e88a40.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "not found",
@@ -40051,9 +40121,10 @@
     "quote": "equity share of Rs.10 each in VSCL",
     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
     "retrieved_utc": "2026-12-25T05:43:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/7a254fdf49e88a40.zip"
+    "file": "sources/7a254fdf49e88a40.zip",
+    "verified_by": "page image"
    },
    "cash_per_share": {
     "value": "not applicable",
@@ -40146,23 +40217,25 @@
     "value": 1,
     "url": "https://nsearchives.nseindia.com/corporate/VARUNSHIPPING_bmoutcome_02042012.zip",
     "page": "VARUNSHIPPING_bmoutcome_02042012.pdf#1",
-    "quote": "equity share of Re.1 each of Varun Ship Management and Investment Company will be issued to each shareholder holding One",
+    "quote": "One [1] equity share of Re.1 each of Varun Ship Management and Investment Company will be issued to each shareholder holding One [1]",
     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
     "retrieved_utc": "2026-12-25T05:43:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/7a254fdf49e88a40.zip"
+    "file": "sources/7a254fdf49e88a40.zip",
+    "verified_by": "page image"
    },
    "demerger_old_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.com/corporate/VARUNSHIPPING_bmoutcome_02042012.zip",
     "page": "VARUNSHIPPING_bmoutcome_02042012.pdf#1",
-    "quote": "equity share of Re.1 each of Varun Ship Management and Investment Company will be issued to each shareholder holding One",
+    "quote": "One [1] equity share of Re.1 each of Varun Ship Management and Investment Company will be issued to each shareholder holding One [1]",
     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
     "retrieved_utc": "2026-12-25T05:43:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/7a254fdf49e88a40.zip"
+    "file": "sources/7a254fdf49e88a40.zip",
+    "verified_by": "page image"
    },
    "allotment_date": {
     "value": "not found",
@@ -40215,8 +40288,9 @@
     "quote": "Four [4] equity",
     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
     "retrieved_utc": "2026-12-25T05:43:59+00:00",
-    "quote_verified": false,
-    "file": "sources/7a254fdf49e88a40.zip"
+    "quote_verified": true,
+    "file": "sources/7a254fdf49e88a40.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2012-12-07",
@@ -40252,19 +40326,21 @@
     "quote": "considered and approved the",
     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
     "retrieved_utc": "2026-12-25T05:43:59+00:00",
-    "quote_verified": false,
-    "file": "sources/7a254fdf49e88a40.zip"
+    "quote_verified": true,
+    "file": "sources/7a254fdf49e88a40.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2014-05-09",
     "event": "Bombay High Court sanctions scheme (further order 2014-09-24)",
     "url": "https://nsearchives.nseindia.com/corporate/VARUNSHIP_cover2.zip",
     "page": "VARUNSHIP_mar15_results.pdf#3",
-    "quote": "sanctioned and approved by the Honorable High Court of Judicature at Bombay vide its Order dated May 9, 2014",
+    "quote": "High Court of Judicature at Bombay vide its Order dated May 9, 2014",
     "sha256": "65b7372666b768cd8a95c90a14f57c2b96cdf692fc7565ff6469294d592ff9de",
     "retrieved_utc": "2026-12-25T05:45:25+00:00",
-    "quote_verified": false,
-    "file": "sources/65b7372666b768cd.zip"
+    "quote_verified": true,
+    "file": "sources/65b7372666b768cd.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-07-06",
@@ -40274,8 +40350,9 @@
     "quote": "has been struck off the records of",
     "sha256": "65b7372666b768cd8a95c90a14f57c2b96cdf692fc7565ff6469294d592ff9de",
     "retrieved_utc": "2026-12-25T05:45:25+00:00",
-    "quote_verified": false,
-    "file": "sources/65b7372666b768cd.zip"
+    "quote_verified": true,
+    "file": "sources/65b7372666b768cd.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-07-28",
@@ -40309,19 +40386,21 @@
     "quote": "with the Scheme, has been filed with the Registrar of Companies, Mumbai on December 8, 2014.",
     "sha256": "65b7372666b768cd8a95c90a14f57c2b96cdf692fc7565ff6469294d592ff9de",
     "retrieved_utc": "2026-12-25T05:45:25+00:00",
-    "quote_verified": false,
-    "file": "sources/65b7372666b768cd.zip"
+    "quote_verified": true,
+    "file": "sources/65b7372666b768cd.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-03-31",
     "event": "results note: company name struck off ROC records (date of striking off not stated; note in results to 31.03.2015)",
     "url": "https://nsearchives.nseindia.com/corporate/VARUNSHIP_cover2.zip",
     "page": "VARUNSHIP_mar15_results.pdf#3",
-    "quote": "the name of the Company “Varun Shipping Company Limited” has been struck off",
+    "quote": "has been struck off the records of",
     "sha256": "65b7372666b768cd8a95c90a14f57c2b96cdf692fc7565ff6469294d592ff9de",
     "retrieved_utc": "2026-12-25T05:45:25+00:00",
-    "quote_verified": false,
-    "file": "sources/65b7372666b768cd.zip"
+    "quote_verified": true,
+    "file": "sources/65b7372666b768cd.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-07-30",
@@ -40494,13 +40573,14 @@
     "value": "2021-06-18",
     "url": "https://nsearchives.nseindia.in/corporate/VIDEOIND_15062021194518_VILRecordDateIntimation.pdf",
     "page": "2",
-    "quote": "fixing the Record Date as Friday, 18\nth\nJune 2021 for the purpose of delisting of its equity shares",
+    "quote": "fixing the Record Date as Friday, 18th June 2021 for the purpose of delisting of its equity shares",
     "why": "The company fixed this record date for delisting, so \"not applicable\" (B) is wrong; the NCLAT stay of 19 Jul 2021 came afterwards.",
     "decided_by": "referee",
     "sha256": "5c5dde59d26f3879c3d325fb310eb09fca2ab79161cf660ecc697d7837d3285e",
     "retrieved_utc": "2026-12-24T17:11:46+00:00",
     "file": "sources/5c5dde59d26f3879.pdf",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "shares_available_date": {
     "value": "not applicable",
@@ -40707,9 +40787,10 @@
     "quote": "for amalgamation of Vijaya Bank with Bank",
     "sha256": "60239aa773690af1696c09521d7f99ec283168dd3b60424d81a37cd1a5ad2347",
     "retrieved_utc": "2026-12-25T05:35:46+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/60239aa773690af1.pdf"
+    "file": "sources/60239aa773690af1.pdf",
+    "verified_by": "page image"
    },
    "announced_date": {
     "value": "2018-09-24",
@@ -40743,9 +40824,10 @@
     "quote": "402 equity shares of Rs. 2/- each of BOB for every 1000 equity shares of",
     "sha256": "60239aa773690af1696c09521d7f99ec283168dd3b60424d81a37cd1a5ad2347",
     "retrieved_utc": "2026-12-25T05:35:46+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/60239aa773690af1.pdf"
+    "file": "sources/60239aa773690af1.pdf",
+    "verified_by": "page image"
    },
    "trading_resumed": {
     "value": "no",
@@ -40810,9 +40892,10 @@
     "quote": "amalgamation of Vijaya Bank with Bank of Baroda",
     "sha256": "60239aa773690af1696c09521d7f99ec283168dd3b60424d81a37cd1a5ad2347",
     "retrieved_utc": "2026-12-25T05:35:46+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/60239aa773690af1.pdf"
+    "file": "sources/60239aa773690af1.pdf",
+    "verified_by": "page image"
    },
    "acquirer_face_value": {
     "value": 2,
@@ -40833,9 +40916,10 @@
     "quote": "402 equity shares of Rs. 2/- each of BOB for every 1000 equity shares of",
     "sha256": "60239aa773690af1696c09521d7f99ec283168dd3b60424d81a37cd1a5ad2347",
     "retrieved_utc": "2026-12-25T05:35:46+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/60239aa773690af1.pdf"
+    "file": "sources/60239aa773690af1.pdf",
+    "verified_by": "page image"
    },
    "swap_old_shares": {
     "value": 1000,
@@ -40844,9 +40928,10 @@
     "quote": "402 equity shares of Rs. 2/- each of BOB for every 1000 equity shares of",
     "sha256": "60239aa773690af1696c09521d7f99ec283168dd3b60424d81a37cd1a5ad2347",
     "retrieved_utc": "2026-12-25T05:35:46+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/60239aa773690af1.pdf"
+    "file": "sources/60239aa773690af1.pdf",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2019-03-11",
@@ -40917,12 +41002,13 @@
     "document": "Vijaya Bank board outcome",
     "url": "https://nsearchives.nseindia.com/corporate/VIJAYABANK_02012019162450_swap_123.pdf",
     "page": "1",
-    "quote": "402 equity shares of Rs. 2/- each of BOB for every 1000 equity shares of",
+    "quote": "02.01.2019 ... 402 equity shares of Rs. 2/- each of BOB for every 1000 equity shares",
     "sha256": "60239aa773690af1696c09521d7f99ec283168dd3b60424d81a37cd1a5ad2347",
     "retrieved_utc": "2026-12-25T05:35:46+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/60239aa773690af1.pdf"
+    "file": "sources/60239aa773690af1.pdf",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "402 Bank of Baroda equity shares of Rs 2 each for every 1000 Vijaya Bank equity shares of Rs 10 each",
@@ -40947,8 +41033,9 @@
     "quote": "402 equity shares of Rs. 2/- each of BOB for every 1000 equity shares of",
     "sha256": "60239aa773690af1696c09521d7f99ec283168dd3b60424d81a37cd1a5ad2347",
     "retrieved_utc": "2026-12-25T05:35:46+00:00",
-    "quote_verified": false,
-    "file": "sources/60239aa773690af1.pdf"
+    "quote_verified": true,
+    "file": "sources/60239aa773690af1.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2019-02-20",
@@ -40972,8 +41059,9 @@
     "quote": "may consider amalgamation of the three Banks.",
     "sha256": "bf219c2078f86c94cb8fe479ee114c09dea448ce5e36d879d0118507e515caf6",
     "retrieved_utc": "2026-12-24T17:12:17+00:00",
-    "quote_verified": false,
-    "file": "sources/bf219c2078f86c94.pdf"
+    "quote_verified": true,
+    "file": "sources/bf219c2078f86c94.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2019-01-02",
@@ -41031,8 +41119,9 @@
     "quote": "402 equity shares of Rs. 2/- each of BOB for every 1000 equity shares of",
     "sha256": "60239aa773690af1696c09521d7f99ec283168dd3b60424d81a37cd1a5ad2347",
     "retrieved_utc": "2026-12-25T05:35:46+00:00",
-    "quote_verified": false,
-    "file": "sources/60239aa773690af1.pdf"
+    "quote_verified": true,
+    "file": "sources/60239aa773690af1.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2019-03-08",
@@ -41330,9 +41419,10 @@
     "quote": "Effective Date of the Scheme of Amalgamation between Wyeth Limited and",
     "sha256": "dcddef4267d6c15708562ac07c79d460e13c891061c4a8aa8652ced3ba08b787",
     "retrieved_utc": "2026-12-24T17:12:02+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dcddef4267d6c157.zip"
+    "file": "sources/dcddef4267d6c157.zip",
+    "verified_by": "page image"
    },
    "announced_date": {
     "value": "2013-11-23",
@@ -41344,7 +41434,8 @@
     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
     "retrieved_utc": "2026-12-25T05:37:54+00:00",
     "file": "sources/013385830a7d84c5.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2014-12-01",
@@ -41353,9 +41444,10 @@
     "quote": "become effective on December 1, 2014",
     "sha256": "dcddef4267d6c15708562ac07c79d460e13c891061c4a8aa8652ced3ba08b787",
     "retrieved_utc": "2026-12-24T17:12:02+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dcddef4267d6c157.zip"
+    "file": "sources/dcddef4267d6c157.zip",
+    "verified_by": "page image"
    },
    "holder_outcome": {
     "value": "swap",
@@ -41364,9 +41456,10 @@
     "quote": "7 (seven) fully paid up equity shares of Rs. 10 each of Pfizer Limited for every 10 (ten)",
     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
     "retrieved_utc": "2026-12-25T05:37:54+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/013385830a7d84c5.zip"
+    "file": "sources/013385830a7d84c5.zip",
+    "verified_by": "page image"
    },
    "trading_resumed": {
     "value": "no",
@@ -41411,9 +41504,10 @@
     "quote": "fully paid up equity shares of Rs. 10 each of Wyeth Limited.",
     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
     "retrieved_utc": "2026-12-25T05:37:54+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/013385830a7d84c5.zip"
+    "file": "sources/013385830a7d84c5.zip",
+    "verified_by": "page image"
    },
    "cash_per_share": {
     "value": "not applicable",
@@ -41430,9 +41524,10 @@
     "quote": "with Pfizer Limited",
     "sha256": "7374044326790567ea4aab175089331d5d4de6ae15df4e6c7a21b97551386558",
     "retrieved_utc": "2026-12-24T17:08:46+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/7374044326790567.zip"
+    "file": "sources/7374044326790567.zip",
+    "verified_by": "page image"
    },
    "acquirer_face_value": {
     "value": 10,
@@ -41441,9 +41536,10 @@
     "quote": "7 (seven) fully paid up equity shares of Rs. 10 each of Pfizer Limited for every 10 (ten)",
     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
     "retrieved_utc": "2026-12-25T05:37:54+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/013385830a7d84c5.zip"
+    "file": "sources/013385830a7d84c5.zip",
+    "verified_by": "page image"
    },
    "swap_new_shares": {
     "value": 7,
@@ -41452,9 +41548,10 @@
     "quote": "7 (seven) fully paid up equity shares of Rs. 10 each of Pfizer Limited for every 10 (ten)",
     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
     "retrieved_utc": "2026-12-25T05:37:54+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/013385830a7d84c5.zip"
+    "file": "sources/013385830a7d84c5.zip",
+    "verified_by": "page image"
    },
    "swap_old_shares": {
     "value": 10,
@@ -41463,9 +41560,10 @@
     "quote": "7 (seven) fully paid up equity shares of Rs. 10 each of Pfizer Limited for every 10 (ten)",
     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
     "retrieved_utc": "2026-12-25T05:37:54+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/013385830a7d84c5.zip"
+    "file": "sources/013385830a7d84c5.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2014-12-11",
@@ -41474,9 +41572,10 @@
     "quote": "has fixed Thursday, December 11, 2014 as the",
     "sha256": "7374044326790567ea4aab175089331d5d4de6ae15df4e6c7a21b97551386558",
     "retrieved_utc": "2026-12-24T17:08:46+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/7374044326790567.zip"
+    "file": "sources/7374044326790567.zip",
+    "verified_by": "page image"
    },
    "shares_available_date": {
     "value": "2015-01-12",
@@ -41546,13 +41645,14 @@
     "value": "7 Pfizer equity shares of Rs 10 each for every 10 Wyeth equity shares of Rs 10 each, stated on a post-interim-dividend basis",
     "url": "https://nsearchives.nseindia.com/corporate/pfizer_11252013082801_.zip",
     "page": "pfizer.pdf#2",
-    "quote": "7 (seven) fully paid up equity shares of Rs. 10 each of Pfizer Limited for every 10 (ten)\nfully paid up equity shares of Rs. 10 each of Wyeth Limited.\n\nThe above swap ratio has been recommended after taking into account the payment of\nthe interim dividend, as set out above, and is on a post-dividend basis.",
+    "quote": "7 (seven) fully paid up equity shares of Rs. 10 each of Pfizer Limited for every 10 (ten) fully paid up equity shares of Rs. 10 each of Wyeth Limited. ... is on a post-dividend basis.",
     "why": "One passage states both the face values and the post-dividend basis; A is the same ratio without that qualification.",
     "decided_by": "referee",
     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
     "retrieved_utc": "2026-12-25T05:37:54+00:00",
     "file": "sources/013385830a7d84c5.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -41564,8 +41664,9 @@
     "quote": "7 (seven) fully paid up equity shares of Rs. 10 each of Pfizer Limited for every 10 (ten)",
     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
     "retrieved_utc": "2026-12-25T05:37:54+00:00",
-    "quote_verified": false,
-    "file": "sources/013385830a7d84c5.zip"
+    "quote_verified": true,
+    "file": "sources/013385830a7d84c5.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2014-12-02",
@@ -41575,8 +41676,9 @@
     "quote": "allot 7 equity shares of Rs. 10 each fully paid up in its capital in respect of",
     "sha256": "7374044326790567ea4aab175089331d5d4de6ae15df4e6c7a21b97551386558",
     "retrieved_utc": "2026-12-24T17:08:46+00:00",
-    "quote_verified": false,
-    "file": "sources/7374044326790567.zip"
+    "quote_verified": true,
+    "file": "sources/7374044326790567.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2014-12-02",
@@ -41600,8 +41702,9 @@
     "quote": "a Scheme of Amalgamation of Wyeth Limited",
     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
     "retrieved_utc": "2026-12-25T05:37:54+00:00",
-    "quote_verified": false,
-    "file": "sources/013385830a7d84c5.zip"
+    "quote_verified": true,
+    "file": "sources/013385830a7d84c5.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2014-10-31",
@@ -41611,8 +41714,9 @@
     "quote": "October 31, 2014 has approved the Scheme.",
     "sha256": "7374044326790567ea4aab175089331d5d4de6ae15df4e6c7a21b97551386558",
     "retrieved_utc": "2026-12-24T17:08:46+00:00",
-    "quote_verified": false,
-    "file": "sources/7374044326790567.zip"
+    "quote_verified": true,
+    "file": "sources/7374044326790567.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2014-12-01",
@@ -41622,8 +41726,9 @@
     "quote": "become effective on December 1, 2014",
     "sha256": "dcddef4267d6c15708562ac07c79d460e13c891061c4a8aa8652ced3ba08b787",
     "retrieved_utc": "2026-12-24T17:12:02+00:00",
-    "quote_verified": false,
-    "file": "sources/dcddef4267d6c157.zip"
+    "quote_verified": true,
+    "file": "sources/dcddef4267d6c157.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2014-12-03",
@@ -41747,77 +41852,84 @@
     "quote": "consequent issue of Equity",
     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
     "retrieved_utc": "2026-12-24T17:04:29+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/83e446ac49afd348.zip"
+    "file": "sources/83e446ac49afd348.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "26 equity shares of Rs 10 each of Pantaloons Fashion & Retail Limited (renamed Aditya Birla Fashion and Retail Limited) for every 5 ABNL equity shares of Rs 10 each held, on demerger of the Madura Undertaking",
     "url": "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
     "page": "Aditya_RD.pdf#2",
-    "quote": "ratio of 26 (twenty six) equity shares of PFRL of the face value of Rs.10/- each credited\nas fully paid up for every 5 (five) equity shares of the face value of Rs.10/- each fully paid\nup held by the equity shareholders in ABNL.",
+    "quote": "26 (twenty six) equity shares of PFRL of the face value of Rs.10/- each credited as fully paid up for every 5 (five) equity shares of the face value of Rs.10/- each fully paid up held by the equity shareholders in ABNL.",
     "why": "All readings state the same entitlement.",
     "decided_by": "referee",
     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
     "retrieved_utc": "2026-12-24T17:04:29+00:00",
     "file": "sources/83e446ac49afd348.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Aditya Birla Fashion and Retail Limited",
     "url": "https://nsearchives.nseindia.com/corporate/ABFRL_12022016134505.zip",
     "page": "ABFRL.pdf#3",
-    "quote": "name of the Company has been changed from “Pantaloons Fashion & Retail Limited’ to “Aditya Birla Fashion and Retail\nLimited” w.e.f. January 12, 2016",
+    "quote": "Aditya Birla Fashion and Retail Limited",
     "why": "The resulting company was renamed from Pantaloons Fashion & Retail (C, former name) on 12 Jan 2016, before the ex-date.",
     "decided_by": "referee",
     "sha256": "609b2d16c3866c883ed58b1657c2b8e6071023babe06f0ad97032279e7c2a2cd",
     "retrieved_utc": "2026-12-25T05:52:50+00:00",
     "file": "sources/609b2d16c3866c88.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 26,
     "url": "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
     "page": "Aditya_RD.pdf#2",
-    "quote": "26 (twenty six) equity shares of PFRL of the face value of Rs.10/- each credited",
+    "quote": "26 (twenty six) equity shares of PFRL of the face value of Rs.10/- each credited as fully paid up for every 5 (five) equity shares of the face value of Rs.10/- each fully paid up held by the equity shareholders in ABNL.",
     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
     "retrieved_utc": "2026-12-24T17:04:29+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/83e446ac49afd348.zip"
+    "file": "sources/83e446ac49afd348.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 5,
     "url": "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
     "page": "Aditya_RD.pdf#2",
-    "quote": "for every 5 (five) equity shares of the face value",
+    "quote": "26 (twenty six) equity shares of PFRL of the face value of Rs.10/- each credited as fully paid up for every 5 (five) equity shares of the face value of Rs.10/- each fully paid up held by the equity shareholders in ABNL.",
     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
     "retrieved_utc": "2026-12-24T17:04:29+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/83e446ac49afd348.zip"
+    "file": "sources/83e446ac49afd348.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2016-01-21",
     "url": "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
     "page": "Aditya_RD.pdf#2",
-    "quote": "January, 2016, as the Record Date for",
+    "quote": "Thursday, the 21st January, 2016, as the Record Date",
     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
     "retrieved_utc": "2026-12-24T17:04:29+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/83e446ac49afd348.zip"
+    "file": "sources/83e446ac49afd348.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2016-01-09",
     "url": "https://nsearchives.nseindia.com/corporate/postallotmentintimation_27012016173352_315.zip",
     "page": "postallotmentintimation.pdf#1",
-    "quote": "declared the Effective Date of the Composite Scheme to",
+    "quote": "declared the Effective Date of the Composite Scheme to be January 9, 2016",
     "sha256": "c56c972a0f90a0cea8e792839eb803763e8cbed7ad5c72a23292a3adee88c8a4",
     "retrieved_utc": "2026-12-25T05:51:16+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c56c972a0f90a0ce.zip"
+    "file": "sources/c56c972a0f90a0ce.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2016-01-20",
@@ -41838,9 +41950,10 @@
     "quote": "today i.e. on January 27, 2016, allotted 67,60,37,600",
     "sha256": "c56c972a0f90a0cea8e792839eb803763e8cbed7ad5c72a23292a3adee88c8a4",
     "retrieved_utc": "2026-12-25T05:51:16+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c56c972a0f90a0ce.zip"
+    "file": "sources/c56c972a0f90a0ce.zip",
+    "verified_by": "page image"
    },
    "listing_date": {
     "value": "2016-02-04",
@@ -41863,24 +41976,26 @@
     "document": "ABNL press release",
     "url": "https://nsearchives.nseindia.com/corporate/ABIRLANUVO_press_05042015091302_1.zip",
     "page": "ABIRLANUVO_press.pdf#1",
-    "quote": "Shareholders of ABNL will get 26 new equity shares of PFRL for every 5 equity shares held",
+    "quote": "Mumbai, 3rd May 2015 ... Shareholders of ABNL will get 26 new equity shares of PFRL for every 5 equity shares held",
     "sha256": "c0dd985f542963c09872b4a3af6d3cdea23c139d35d0af19fe84d938297a4cb0",
     "retrieved_utc": "2026-12-25T05:54:35+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c0dd985f542963c0.zip"
+    "file": "sources/c0dd985f542963c0.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "26 PFRL equity shares of Rs 10 each for every 5 ABNL equity shares of Rs 10 each",
     "url": "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
     "page": "Aditya_RD.pdf#2",
-    "quote": "ratio of 26 (twenty six) equity shares of PFRL of the face value of Rs.10/- each credited\nas fully paid up for every 5 (five) equity shares of the face value of Rs.10/- each fully paid\nup held by the equity shareholders in ABNL.",
+    "quote": "26 (twenty six) equity shares of PFRL of the face value of Rs.10/- each credited as fully paid up for every 5 (five) equity shares of the face value of Rs.10/- each fully paid up held by the equity shareholders in ABNL.",
     "why": "Both readings state the same basis.",
     "decided_by": "referee",
     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
     "retrieved_utc": "2026-12-24T17:04:29+00:00",
     "file": "sources/83e446ac49afd348.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -41892,8 +42007,9 @@
     "quote": "Shareholders of ABNL will get 26 new equity shares of PFRL for every 5 equity shares held",
     "sha256": "c0dd985f542963c09872b4a3af6d3cdea23c139d35d0af19fe84d938297a4cb0",
     "retrieved_utc": "2026-12-25T05:54:35+00:00",
-    "quote_verified": false,
-    "file": "sources/c0dd985f542963c0.zip"
+    "quote_verified": true,
+    "file": "sources/c0dd985f542963c0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-01-09",
@@ -41903,19 +42019,21 @@
     "quote": "Shareholders of ABNL will get 26 new equity shares of PFRL for every 5 equity shares held",
     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
     "retrieved_utc": "2026-12-24T17:04:29+00:00",
-    "quote_verified": false,
-    "file": "sources/83e446ac49afd348.zip"
+    "quote_verified": true,
+    "file": "sources/83e446ac49afd348.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-02-12",
     "document": "ABFRL results for quarter ended 31 Dec 2015",
     "url": "https://nsearchives.nseindia.com/corporate/ABFRL_12022016134505.zip",
     "page": "ABFRL.pdf#3",
-    "quote": "i) 26 Equity Shares of the Company to the Equity Shareholders of ABNL for every 5 Equity Shares held by them in ABNL",
+    "quote": "26 Equity Shares of the Company to the Equity Shareholders of ABNL for every 5 Equity Shares held by them in ABNL",
     "sha256": "609b2d16c3866c883ed58b1657c2b8e6071023babe06f0ad97032279e7c2a2cd",
     "retrieved_utc": "2026-12-25T05:52:50+00:00",
-    "quote_verified": false,
-    "file": "sources/609b2d16c3866c88.zip"
+    "quote_verified": true,
+    "file": "sources/609b2d16c3866c88.zip",
+    "verified_by": "page image"
    }
   ],
   "events": [
@@ -41927,19 +42045,21 @@
     "quote": "have considered and approved a Composite Scheme of Arrangement",
     "sha256": "c58477e118548669865379df0c744605fa5829214ab5947be2a60a223cb27e62",
     "retrieved_utc": "2026-12-25T05:49:54+00:00",
-    "quote_verified": false,
-    "file": "sources/c58477e118548669.zip"
+    "quote_verified": true,
+    "file": "sources/c58477e118548669.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-01-09",
     "event": "Scheme declared effective (Gujarat HC sanction 2015-10-23, Bombay HC 2015-12-05)",
     "url": "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
     "page": "Aditya_RD.pdf#1",
-    "quote": "declared the Effective Date of the Scheme to be",
+    "quote": "Effective Date of the Scheme to be 9th January, 2016.",
     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
     "retrieved_utc": "2026-12-24T17:04:29+00:00",
-    "quote_verified": false,
-    "file": "sources/83e446ac49afd348.zip"
+    "quote_verified": true,
+    "file": "sources/83e446ac49afd348.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-01-27",
@@ -41949,8 +42069,9 @@
     "quote": "January 27, 2016",
     "sha256": "c56c972a0f90a0cea8e792839eb803763e8cbed7ad5c72a23292a3adee88c8a4",
     "retrieved_utc": "2026-12-25T05:51:16+00:00",
-    "quote_verified": false,
-    "file": "sources/c56c972a0f90a0ce.zip"
+    "quote_verified": true,
+    "file": "sources/c56c972a0f90a0ce.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-02-04",
@@ -41972,8 +42093,9 @@
     "quote": "have approved the",
     "sha256": "c0dd985f542963c09872b4a3af6d3cdea23c139d35d0af19fe84d938297a4cb0",
     "retrieved_utc": "2026-12-25T05:54:35+00:00",
-    "quote_verified": false,
-    "file": "sources/c0dd985f542963c0.zip"
+    "quote_verified": true,
+    "file": "sources/c0dd985f542963c0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-10-23",
@@ -41983,19 +42105,21 @@
     "quote": "by the Hon’ble High Court of Gujarat at",
     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
     "retrieved_utc": "2026-12-24T17:04:29+00:00",
-    "quote_verified": false,
-    "file": "sources/83e446ac49afd348.zip"
+    "quote_verified": true,
+    "file": "sources/83e446ac49afd348.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-12-05",
     "event": "Bombay High Court sanctions scheme",
     "url": "https://nsearchives.nseindia.in/corporate/Aditya_RD.zip",
     "page": "Aditya_RD.pdf#1",
-    "quote": "December, 2015.",
+    "quote": "sanctioned the said Scheme on 5th December, 2015.",
     "sha256": "83e446ac49afd348cf14ba80291067af35d853a15c1f016a5c320cda58c59d9b",
     "retrieved_utc": "2026-12-24T17:04:29+00:00",
-    "quote_verified": false,
-    "file": "sources/83e446ac49afd348.zip"
+    "quote_verified": true,
+    "file": "sources/83e446ac49afd348.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-01-09",
@@ -42005,8 +42129,9 @@
     "quote": "be January 9, 2016",
     "sha256": "c56c972a0f90a0cea8e792839eb803763e8cbed7ad5c72a23292a3adee88c8a4",
     "retrieved_utc": "2026-12-25T05:51:16+00:00",
-    "quote_verified": false,
-    "file": "sources/c56c972a0f90a0ce.zip"
+    "quote_verified": true,
+    "file": "sources/c56c972a0f90a0ce.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-01-21",
@@ -42016,8 +42141,9 @@
     "quote": "had fixed Thursday, January 21, 2016, as the Record Date",
     "sha256": "c56c972a0f90a0cea8e792839eb803763e8cbed7ad5c72a23292a3adee88c8a4",
     "retrieved_utc": "2026-12-25T05:51:16+00:00",
-    "quote_verified": false,
-    "file": "sources/c56c972a0f90a0ce.zip"
+    "quote_verified": true,
+    "file": "sources/c56c972a0f90a0ce.zip",
+    "verified_by": "page image"
    }
   ],
   "share_events": [
@@ -42083,9 +42209,10 @@
     "quote": "simultaneous issuance of equity shares by APSEZ, APL",
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c06c534b61cd9864.zip"
+    "file": "sources/c06c534b61cd9864.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "Kept AEL shares and received 14,123 APSEZ shares per 10,000 AEL shares, 18,596 APL shares per 10,000 AEL shares and 1 ATL share per AEL share (demerger)",
@@ -42110,7 +42237,8 @@
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
     "file": "sources/c06c534b61cd9864.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 14123,
@@ -42122,7 +42250,8 @@
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
     "file": "sources/c06c534b61cd9864.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 10000,
@@ -42134,18 +42263,20 @@
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
     "file": "sources/c06c534b61cd9864.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2015-06-04",
     "url": "https://nsearchives.nseindia.in/corporate/AEL_05262015130401_1.zip",
     "page": "AEL.pdf#2",
-    "quote": "whose names appear in the Register of Members of AEL as on the Record Date i.e. 4°\" June, 2015",
+    "quote": "as on the Record Date i.e. 4th June, 2015",
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c06c534b61cd9864.zip"
+    "file": "sources/c06c534b61cd9864.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2015-05-22",
@@ -42182,7 +42313,8 @@
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
     "file": "sources/c06c534b61cd9864.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "new_shares_2": {
     "value": 18596,
@@ -42191,9 +42323,10 @@
     "quote": "18,596 (eighteen thousand five hundred ninety six) equity shares in APL of Rs.10/- each credited as fully paid-up for every 10,000 (ten thousand)",
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c06c534b61cd9864.zip"
+    "file": "sources/c06c534b61cd9864.zip",
+    "verified_by": "page image"
    },
    "old_shares_2": {
     "value": 10000,
@@ -42202,9 +42335,10 @@
     "quote": "18,596 (eighteen thousand five hundred ninety six) equity shares in APL of Rs.10/- each credited as fully paid-up for every 10,000 (ten thousand)",
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c06c534b61cd9864.zip"
+    "file": "sources/c06c534b61cd9864.zip",
+    "verified_by": "page image"
    },
    "entity_3": {
     "value": "Adani Transmission Limited",
@@ -42216,7 +42350,8 @@
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
     "file": "sources/c06c534b61cd9864.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "new_shares_3": {
     "value": 1,
@@ -42225,9 +42360,10 @@
     "quote": "1 (one) equity share in ATL of Rs.10/- each credited as fully paid-up for every 1 (one) equity share of Re.1/- each",
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c06c534b61cd9864.zip"
+    "file": "sources/c06c534b61cd9864.zip",
+    "verified_by": "page image"
    },
    "old_shares_3": {
     "value": 1,
@@ -42236,9 +42372,10 @@
     "quote": "1 (one) equity share in ATL of Rs.10/- each credited as fully paid-up for every 1 (one) equity share of Re.1/- each",
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c06c534b61cd9864.zip"
+    "file": "sources/c06c534b61cd9864.zip",
+    "verified_by": "page image"
    },
    "allotment_date": {
     "value": "2015-06-08",
@@ -42292,7 +42429,8 @@
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
     "file": "sources/c06c534b61cd9864.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -42316,8 +42454,9 @@
     "quote": "14,123 (fourteen thousand one hundred twenty three) equity shares in",
     "sha256": "c06c534b61cd98642210ee451182eeb89fdb56dfc72804a4f90e17c12309ec0e",
     "retrieved_utc": "2026-12-24T17:04:10+00:00",
-    "quote_verified": false,
-    "file": "sources/c06c534b61cd9864.zip"
+    "quote_verified": true,
+    "file": "sources/c06c534b61cd9864.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-05-04",
@@ -42362,11 +42501,12 @@
     "event": "scheme effective (ROC filing of Gujarat HC order)",
     "url": "https://nsearchives.nseindia.in/corporate/NSE_05292015124401_1.zip",
     "page": "NSE.pdf#1",
-    "quote": "accordingly, the effective date of scheme is 22™ May",
+    "quote": "accordingly, the effective date of scheme is 22nd May",
     "sha256": "508d76fc9481b4babd0833378161410dabdcb6bd93a3e22b5b545f33b743b49e",
     "retrieved_utc": "2026-12-25T05:33:52+00:00",
-    "quote_verified": false,
-    "file": "sources/508d76fc9481b4ba.zip"
+    "quote_verified": true,
+    "file": "sources/508d76fc9481b4ba.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-06-08",
@@ -42454,9 +42594,10 @@
     "quote": "Renewable Power Undertaking (as defined in the",
     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
     "retrieved_utc": "2026-12-24T17:05:36+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/40750ebb438318d6.zip"
+    "file": "sources/40750ebb438318d6.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "Kept AEL shares and received 761 Adani Green Energy shares (Rs.10) for every 1000 AEL shares (Re.1)",
@@ -42468,7 +42609,8 @@
     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
     "retrieved_utc": "2026-12-24T17:05:36+00:00",
     "file": "sources/40750ebb438318d6.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Adani Green Energy Limited",
@@ -42477,9 +42619,10 @@
     "quote": "Adani Green Energy Limited",
     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
     "retrieved_utc": "2026-12-24T17:05:36+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/40750ebb438318d6.zip"
+    "file": "sources/40750ebb438318d6.zip",
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 761,
@@ -42488,9 +42631,10 @@
     "quote": "761 (Seven Hundred & Sixty One) equity shares of Rs. 10/-",
     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
     "retrieved_utc": "2026-12-24T17:05:36+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/40750ebb438318d6.zip"
+    "file": "sources/40750ebb438318d6.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 1000,
@@ -42499,20 +42643,22 @@
     "quote": "for every 1000 (One Thousand) equity shares of Re. 1/-",
     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
     "retrieved_utc": "2026-12-24T17:05:36+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/40750ebb438318d6.zip"
+    "file": "sources/40750ebb438318d6.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2018-04-06",
     "url": "https://nsearchives.nseindia.in/corporate/Doc_044.zip",
     "page": "Ann - 1_Record Date Intimation.pdf#1",
-    "quote": "as members of AEL as on the Record Date i.e. 6\" April, 2018",
+    "quote": "as members of AEL as on the Record Date i.e. 6th April, 2018",
     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
     "retrieved_utc": "2026-12-24T17:05:36+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/40750ebb438318d6.zip"
+    "file": "sources/40750ebb438318d6.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2018-04-01",
@@ -42546,9 +42692,10 @@
     "quote": "On 8th April, 2018, AGEL has allotted 761",
     "sha256": "c6cde2ef08ad235e0f5baca9b3413961965f9e4425263b11702f310b69b834b3",
     "retrieved_utc": "2026-12-25T05:33:12+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c6cde2ef08ad235e.zip"
+    "file": "sources/c6cde2ef08ad235e.zip",
+    "verified_by": "page image"
    },
    "listing_date": {
     "value": "2018-06-18",
@@ -42571,13 +42718,14 @@
     "document": "AEL outcome of board meeting and press release approving the scheme",
     "url": "https://nsearchives.nseindia.in/corporate/AEL07102017_07102017153607_346.zip",
     "page": "AEL07102017.pdf#3",
-    "quote": "761 equity shares of Rs.10/- (Rupees Ten Only)",
+    "quote": "dated 7th October, 2017 ... 761 equity shares of Rs.10/- (Rupees Ten Only)",
     "value": "2017-10-07",
     "sha256": "ef663cdb39302cafe54622fa54d9ff3566d6da9a530ee096dc464ddd9bb38cc7",
     "retrieved_utc": "2026-12-25T05:40:33+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/ef663cdb39302caf.zip"
+    "file": "sources/ef663cdb39302caf.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "761 AGEL equity shares of Rs.10 each for every 1000 AEL equity shares of Re.1 each",
@@ -42589,7 +42737,8 @@
     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
     "retrieved_utc": "2026-12-24T17:05:36+00:00",
     "file": "sources/40750ebb438318d6.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -42601,8 +42750,9 @@
     "quote": "761 equity shares of Rs.10/- (Rupees Ten Only)",
     "sha256": "ef663cdb39302cafe54622fa54d9ff3566d6da9a530ee096dc464ddd9bb38cc7",
     "retrieved_utc": "2026-12-25T05:40:33+00:00",
-    "quote_verified": false,
-    "file": "sources/ef663cdb39302caf.zip"
+    "quote_verified": true,
+    "file": "sources/ef663cdb39302caf.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-03-23",
@@ -42612,8 +42762,9 @@
     "quote": "761 (Seven Hundred & Sixty One) equity shares of Rs. 10/- (Rupees Ten",
     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
     "retrieved_utc": "2026-12-24T17:05:36+00:00",
-    "quote_verified": false,
-    "file": "sources/40750ebb438318d6.zip"
+    "quote_verified": true,
+    "file": "sources/40750ebb438318d6.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-03-26",
@@ -42623,8 +42774,9 @@
     "quote": "761 (Seven Hundred Sixty One) equity shares of Rs.",
     "sha256": "f789bc2429d2fc4dfd516349d4d4bd490e2c1981de739c833e2ed56a7bd8bac3",
     "retrieved_utc": "2026-12-25T05:33:21+00:00",
-    "quote_verified": false,
-    "file": "sources/f789bc2429d2fc4d.zip"
+    "quote_verified": true,
+    "file": "sources/f789bc2429d2fc4d.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-04-26",
@@ -42646,8 +42798,9 @@
     "quote": "761 (Seven Hundred Sixty One) equity shares of Rs.",
     "sha256": "f789bc2429d2fc4dfd516349d4d4bd490e2c1981de739c833e2ed56a7bd8bac3",
     "retrieved_utc": "2026-12-25T05:33:21+00:00",
-    "quote_verified": false,
-    "file": "sources/f789bc2429d2fc4d.zip"
+    "quote_verified": true,
+    "file": "sources/f789bc2429d2fc4d.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2019-05-15",
@@ -42695,8 +42848,9 @@
     "quote": "On 8th April, 2018, AGEL has allotted",
     "sha256": "c6cde2ef08ad235e0f5baca9b3413961965f9e4425263b11702f310b69b834b3",
     "retrieved_utc": "2026-12-25T05:33:12+00:00",
-    "quote_verified": false,
-    "file": "sources/c6cde2ef08ad235e.zip"
+    "quote_verified": true,
+    "file": "sources/c6cde2ef08ad235e.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-06-18",
@@ -42718,8 +42872,9 @@
     "quote": "has considered and approved the Scheme of Arrangement",
     "sha256": "ef663cdb39302cafe54622fa54d9ff3566d6da9a530ee096dc464ddd9bb38cc7",
     "retrieved_utc": "2026-12-25T05:40:33+00:00",
-    "quote_verified": false,
-    "file": "sources/ef663cdb39302caf.zip"
+    "quote_verified": true,
+    "file": "sources/ef663cdb39302caf.zip",
+    "verified_by": "page image"
    }
   ],
   "share_events": [
@@ -42761,8 +42916,9 @@
     "quote": "cancellation of equity shares held by AEL in AGEL",
     "sha256": "40750ebb438318d65ec3919e451c6519c885b41a0dbef9bd3ed56b95fdd28ecf",
     "retrieved_utc": "2026-12-24T17:05:36+00:00",
-    "quote_verified": false,
-    "file": "sources/40750ebb438318d6.zip"
+    "quote_verified": true,
+    "file": "sources/40750ebb438318d6.zip",
+    "verified_by": "page image"
    }
   ],
   "disputed_fields": [],
@@ -42953,8 +43109,9 @@
     "quote": "share exchange ratio of 1 (one) equity share of Re.",
     "sha256": "fe643f35ba3ca0ae407086357114b2bdf70ca0f307f1822eb00b6da3bb2c5f8e",
     "retrieved_utc": "2026-12-25T05:40:46+00:00",
-    "quote_verified": false,
-    "file": "sources/fe643f35ba3ca0ae.zip"
+    "quote_verified": true,
+    "file": "sources/fe643f35ba3ca0ae.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-08-28",
