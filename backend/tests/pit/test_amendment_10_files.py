@@ -1035,11 +1035,11 @@ def test_an_undated_problem_of_the_company_that_gave_up_the_acquirer_s_symbol(tm
     assert gate(got) == set()
 
 
-def test_a_plain_swap_keeps_the_scope_it_has_on_main(tmp_path):
-    # no listing date and no second security: what main only lists stays only listed (a known fault, for the owner)
+def test_an_undated_problem_of_the_acquirer_of_a_plain_swap(tmp_path):
+    # no listing date and no second security: a problem belongs to the company it was found on (Amendment 12, 2 and 4)
     ren = [("NEWCO", "XN", DAYS[20])]
     record = {k: v for k, v in swap(effective=iso(STOP), share_date=iso(DAYS[-3])).items() if not k.startswith("listing")}
     bad = {"security": "NEWCO", "kind": "reduction", "source": "s", "effective": iso(DAYS[I[STOP] + 9])}
     got = shared(tmp_path, ren, ren, cessations=[record, bad], isins={"XN": "INEX1"},
                  series={"XN": {d: 80.0 for d in DAYS}, "NEWCO": {d: 120.0 for d in DAYS if d >= DAYS[30]}})
-    assert Reason.MISSING_TERMS in {p.reason for p in got.problems if p.symbol == "NEWCO"} and gate(got) == set()
+    assert Reason.MISSING_TERMS in gate(got)

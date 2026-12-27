@@ -46,6 +46,12 @@ def reduction(i, cash=30.0, ratio=1.0, share=None, terms_dated=DOC, **kw):
                      share_date=S[share or i], terms_dated=terms_dated, **kw)
 
 
+def test_a_reduction_whose_name_resumes_only_after_the_mark_is_as_on_main(side):
+    # not a shape of Amendment 12: the new shares due by the mark are no purchase of the holder's
+    m = world(lambda i: None if E < i <= MARK + 5 else 100.0 if i < E else 70.0, {}, [reduction(E), suspended(S[E + 1])])
+    assert returns(m, side) == near(0, 0, 0)
+
+
 def test_an_own_split_before_a_cash_reduction_is_not_credited_twice(side):
     # 200, split 1:2 on W - 3 -> 100; one new share and 10 in cash on W, trading again at 90 after W + 7
     price = lambda i: None if W < i <= W + 7 else 200.0 if i < W - 3 else 100.0 if i < W else 90.0

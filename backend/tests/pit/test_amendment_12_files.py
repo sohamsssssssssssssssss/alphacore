@@ -257,6 +257,28 @@ def test_reviews_and_confirmations_under_a_reused_symbol_state_their_isin(tmp_pa
     assert handed_on(tmp_path / "d", beta=jump, reviews=[{**review, "isin": "INEB"}]).returns[0] == pytest.approx(-0.6)
 
 
+def test_a_percentage_dividend_uses_the_face_value_history_of_its_own_company(tmp_path):
+    # both have a face value of 10 today; Alpha's was 20 until a split under N10, Beta's always 10
+    split = at(EX, 6)
+    rows = [("N10", "Dividend - 100%", EX, "Beta Ltd."), ("N10", "Face Value Split From Rs 20 To Rs 10", split, "Alpha Ltd.")]
+    got = go(tmp_path, {"AN": move(split, 100.0, 50.0), "N10": move(EX, 100.0, 90.0), "N20": {}}, isins={"AN": "INEA", "N10": "INEB"},
+             names=(("N10", "Alpha Ltd."), ("N20", "Beta Ltd.")), changes=changed(("N10", "AN", A_LEAVES), ("N20", "N10", B_TAKES)),
+             renames=[("\nN10,", "\nN20,", lambda d: d < B_TAKES), ("\nAN,", "\nN10,", lambda d: d < A_LEAVES)], rows=rows)
+    assert got.returns == FLAT
+
+
+@pytest.mark.parametrize("row", [None, "Face Value Split From Rs 20 To Rs 10"])
+def test_a_percentage_dividend_before_a_split_that_only_a_typed_record_dates(tmp_path, row):
+    split = at(EX, 6)
+    price = {d: 100.0 if d < EX else 80.0 if d < split else 40.0 for d in DAYS}
+    typed = {"symbol": "N05", "kind": "split", "ex_date": iso(split), "source": "x", "old_shares": 1, "new_shares": 2}
+    rows = [("N05", "Dividend - 100%", EX)]
+    got = go(tmp_path, {"N05": price}, rows=rows + ([("N05", row, None)] if row else []), actions=[{**typed, "row": row} if row else typed])
+    assert Reason.MISSING_TERMS in got.reasons  # 100% of 20, not of the 10 the export shows today
+    got = go(tmp_path / "b", {"N05": price}, rows=[*rows, ("N05", "Face Value Split From Rs 20 To Rs 10", split)], actions=[typed])
+    assert got.returns == FLAT
+
+
 NEW_FROM = at(STOP, 25)
 
 

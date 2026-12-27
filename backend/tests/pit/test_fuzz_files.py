@@ -16,7 +16,7 @@ import sys
 import tempfile
 import zipfile
 from collections import Counter
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -42,6 +42,7 @@ class Company:
         self.isins, self.symbols = [(first, f"INE{k:02d}A")], [(first, symbol)]
         self.name, self.first, self.end, self.listed = f"Company {k:02d} Ltd.", first, len(DAYS), listed
         self.later, self.via, self.shown = None, None, {}  # symbols after the data ends; symbol its rows are shown under
+        self.face = 10.0                                    # today's face value once all is made: the export's column
         self.moves, self.counts, self.bz, self.halt = [], [], len(DAYS), range(0)  # (session, price factor), (session, share factor)
 
     def at(self, pairs, i):
@@ -115,7 +116,7 @@ class World:
 
     def identity(self, c):
         rng = self.rng
-        how = rng.choice((None, "rename", "rename", "handover", "handover", "handover", "isin", "isin", "bz", "late", "halt"))
+        how = rng.choice((None, "rename", "rename", "handover", "handover", "handover", "isin", "isin", "bz", "late", "halt", "shrink", "shrink"))
         first = c.symbols[0][1]
         if how in ("rename", "handover"):
             i = self.day(EXECS[0] - 150)
@@ -152,10 +153,27 @@ class World:
                 self.add("change", [first, f"T{len(self.companies)}", len(DAYS) + 80])
                 other.later, other.via = f"T{len(self.companies)}", first
                 self.event(other)
+        elif how == "shrink":
+            self.shrink(c)
         elif how == "halt":
             i = self.day(EXECS[0])
             c.halt = range(i, i + rng.choice((2, 6, 12)))
             self.add("cessations", dict(of=c, on=i, kind="suspension", source="n", effective=iso(i)), "isin")
+
+    def shrink(self, c):
+        """A capital reduction with cash: some sessions without trading, then the new shares."""
+        i, cf, r = self.day(EXECS[0]), self.rng.choice((0.1, 0.3)), self.rng.choice((0.5, 1.0))
+        c.halt = range(i, i + self.rng.choice((1, 2, 4, 5, 12)))
+        if len(c.halt) > 5:
+            self.expected.add("NO_ACQUIRER_CLOSE")  # no close values the new shares (A4 §8b)
+        if any(e in range(i, max(c.halt.stop, i + 6) + 1) for e in [*EXECS, MARK]):
+            self.expected.add("EFFECTIVE_ON_EXECUTION")
+        p = c.price(i)
+        c.moves.append((i, (1 - cf) / r)), c.counts.append((i, r))
+        self.add("cessations", dict(of=c, on=i, kind="suspension", source="n", effective=iso(i)), "isin", "source")
+        self.add("cessations", dict(of=c, on=i, kind="reduction", source="s", effective=iso(i), terms_dated=iso(i - 1), ratio=r,
+                                    cash_per_share=cf * p, cash_date=iso(i + self.rng.choice((0, 3, 9))),
+                                    share_date=iso(c.halt.stop)), "isin", "source", "ratio")
 
     def link(self, old, new, i):
         """The files show a new ISIN under a symbol another company had: a document says they are two companies."""
@@ -172,6 +190,9 @@ class World:
         p, kind = c.price(i - 1), rng.choice(("dividend", "dividend", "bonus", "split", "both", "undated", "nothing", "relink"))
         cash, (a, b) = round(p * rng.choice((0.08, 0.15)), 2), rng.choice(((1, 4), (1, 2), (1, 1)))
         dividend, bonus = f"Dividend - Rs {cash} Per Share", f"Bonus {a}:{b}"
+        if kind == "dividend" and rng.random() < 0.5:  # in per cent of the face value of that day
+            dividend = f"Dividend - {round(cash / c.face * 100)}%"
+            cash = round(cash / c.face * 100) / 100 * c.face
         typed = dict(of=c, on=i, ex_date=iso(i), source="t")
         if kind in ("dividend", "undated"):
             c.moves.append((i, (p - cash) / p))
@@ -184,7 +205,8 @@ class World:
                     self.add("actions", dict(typed, kind="dividend", amount=cash, row=dividend), "isin", "drop")
         elif kind == "split" or kind == "relink":
             c.moves.append((i, 0.5)), c.counts.append((i, 2.0))
-            self.add("row", [c, i, "Face Value Split From Rs 10 To Rs 5", i], "company")
+            self.add("row", [c, i, f"Face Value Split From Rs {c.face:g} To Rs {c.face / 2:g}", i], "company")
+            c.face /= 2
             if kind == "relink" and len(c.isins) == 1 and c.bz > i:
                 c.isins.append((i, c.isins[0][1][:-1] + "C"))
                 self.add("link", dict(old=c.isins[0][1], new=c.isins[1][1], effective=iso(i), kind="split", source="l"), "drop", "source")
@@ -221,6 +243,8 @@ class World:
             return
         i = c.end = self.day(max(last + 3, EXECS[0] + 3))
         t = max(i - 5, c.first)
+        if c.count(t) != c.count(t - 1):
+            self.expected.add("MISSING_TERMS")         # terms written on the day of a split
         record = dict(of=c, on=i, source="s", effective=iso(i), terms_dated=iso(t))
         self.add("cessations", dict(of=c, on=i, kind="suspension", source="n", effective=iso(i)), "isin", "source")
         if kind in ("swap", "new"):
@@ -244,6 +268,7 @@ class World:
                     if not y.moves:
                         y.moves.append((j, 0.5)), y.counts.append((j, 2.0))
                         self.add("row", [y, j, "Face Value Split From Rs 10 To Rs 5", j], "company")
+                        y.face = 5.0
             basis = self.confirmed(record, c.count(i) / c.count(t), y.count(f) / y.count(t))
             if y.count(i) != y.count(i - 1):
                 self.expected.add("SAME_DAY_ORDER")
@@ -289,6 +314,8 @@ class World:
             return
         doc, how = self.rng.choice(found)
         kind, content, _ = doc
+        if {("change", "drop"), ("row", "company")} == {(kind, how), *self.spoiled}:
+            return  # a row under a symbol and a name that no file knows: only logged (A3 §10), and nobody could tell
         self.spoiled.append((kind, how))
         if how == "drop":
             self.docs.remove(doc)
@@ -316,6 +343,14 @@ class World:
         known = {c for c in self.companies if c.listed and any(c.first <= r < c.end + 15 for r in RANKS)}
         return any(d[0] == "row" and d[1][0] not in known and "General Meeting" not in d[1][2]
                    and len(self.owners(d[1][0].shown.get(d[1][2]))) > 1 for d in self.docs)
+
+    def faceless(self):
+        """Is a dividend in per cent followed by a change of the face value that no row dates? It needs a document (A5 §9)."""
+        rows = [(d[1][0], d[1][1]) for d in self.docs if d[0] == "row" and "%" in d[1][2]]
+        later = [(d["of"], d["on"]) for k, d, _ in self.docs if k == "cessations" and d["kind"] == "reduction"]
+        later += [(c, I[date.fromisoformat(d["effective"])]) for k, d, _ in self.docs if k == "link" and d["kind"] == "face_value"
+                  for c in self.companies if (0, d["old"]) in c.isins]
+        return any(c == who and on >= i for c, i in rows for who, on in later)
 
     def files(self):
         rng, out = random.Random(self.seed + 1), {}
@@ -348,7 +383,8 @@ class World:
                 c, i, purpose, ex, *wrong = content
                 names = [s for j, s in c.symbols if j >= i] + [c.at(c.symbols, i), *filter(None, (c.via, c.later))]
                 symbol = rng.choice(names)
-                rows.append((symbol, purpose, ex if ex is None else DAYS[ex], (wrong or [c.name])[0]))
+                rows.append(f'"{symbol}","{(wrong or [c.name])[0]}","EQ","{purpose}","{c.face:g}",'
+                            f'"{"-" if ex is None else format(DAYS[ex], "%d-%b-%Y")}","-","-","-"\n')
                 c.shown[purpose] = symbol
             else:
                 c = content["of"]
@@ -364,8 +400,7 @@ class World:
                 if "acquirer" in record:
                     record["acquirer"] = record["acquirer"].symbols[0][1]
                 terms[kind].append(record)
-        text = export([r for r in rows if r[2]])
-        out["actions/nse.csv"] = (text + "".join(f'"{s}","{n}","EQ","{p}","10","-","-","-","-"\n' for s, p, d, n in rows if not d)).encode()
+        out["actions/nse.csv"] = (export([]) + "".join(rows)).encode()
         out["symbolchange.csv"] = changes.encode()
         out.update({f"terms/{k}.jsonl": "".join(json.dumps(r) + "\n" for r in v).encode() for k, v in terms.items()})
         out["terms/holidays.json"] = b"{}"
@@ -416,7 +451,7 @@ def check(seed):
             stop = x.problems
     if stop:
         reasons = {p.reason.value for p in stop}
-        needless = not world.spoiled and not world.expected and not world.nameless()
+        needless = not world.spoiled and not world.expected and not world.nameless() and not world.faceless()
         return "abort", reasons, f"needless abort {[(p.reason.value, p.symbol, str(p.on), p.detail) for p in stop][:4]}" if needless else None
     for arm in runner.ARMS:
         for config in CONFIGS:
