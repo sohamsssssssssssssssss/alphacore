@@ -949,3 +949,32 @@ def test_an_undated_problem_of_an_acquirer_whose_symbol_had_an_earlier_holder(tm
     names = [("NEWCO", "XN", given_up)]
     assert Reason.MISSING_TERMS in gate(shared(tmp_path / "a", names, names, cessations=[late, bad], **kw))
     assert gate(shared(tmp_path / "b", names, names, cessations=[late], **kw)) == set()
+
+
+@pytest.mark.parametrize("first, then", [(LATER, LATER), (LATER + timedelta(30), LATER), (LATER, LATER + timedelta(30))])
+def test_a_symbol_taken_through_a_chain_of_changes(tmp_path, first, then):
+    # N10 becomes M1, which becomes the symbol the document uses; the two changes can have one date, or be out of order
+    chain = lambda last: [("N10", "M1", first), ("M1", last, then)]
+    case = {**CASE, "security": "GONE", "from": iso(LEGAL)}
+    gone = {"GONE": {d: 50.0 for d in DAYS[:60]}}
+    assert Reason.OPEN_CASE in gate(shared(tmp_path / "a", chain("GONE"), series=gone, open_cases=[case]))
+    row = [("NEWCO", "Dividend - Rs 8 Per Share", DAYS[I[LISTED] - 6])]
+    changes = [("NEWCO", "NEWQ", LATER), *chain("NEWCO")]
+    assert Reason.UNMATCHED_ACTION_ROW in gate(shared(tmp_path / "b", changes, rows=row, cessations=[swap()]))
+
+
+def test_an_undated_problem_of_the_company_of_a_second_security(tmp_path):
+    # its symbol had an earlier holder, who would be looked up for a problem without a date
+    ren, bad = [("PREFCO", "XN", DAYS[20])], {"security": "PREFCO", "kind": "reduction", "source": "s", "effective": iso(PREF)}
+    part = swap(parts=[{**PARTS[1], "series": "BE", "payments": []}])
+    kw = dict(series={"XN": {d: 80.0 for d in DAYS}}, isins={"XN": "INEX1", "PREFCO": "INEPREF"}, codes={"PREFCO": "BE"})
+    assert Reason.MISSING_TERMS in gate(shared(tmp_path / "a", ren, ren, cessations=[part, bad], **kw))
+    assert gate(shared(tmp_path / "b", ren, ren, cessations=[part], **kw)) == set()
+
+
+def test_an_undated_problem_under_the_acquirer_s_later_symbol(tmp_path):
+    ren, bad = [("NEWQ", "WN", DAYS[20])], {"security": "NEWQ", "kind": "reduction", "source": "s", "effective": iso(DAYS[I[LISTED] + 3])}
+    changes = [*ren, ("NEWCO", "NEWM", LATER), ("NEWM", "NEWQ", LATER)]
+    kw = dict(series={"WN": {d: 80.0 for d in DAYS}}, isins={"WN": "INEW1"})
+    assert Reason.MISSING_TERMS in gate(shared(tmp_path / "a", changes, ren, cessations=[swap(), bad], **kw))
+    assert gate(shared(tmp_path / "b", changes, ren, cessations=[swap()], **kw)) == set()
