@@ -1011,3 +1011,17 @@ def test_only_one_of_two_records_gives_the_listing_date_of_their_acquirer():
     assert reasons(both(E3 + 1)) == {Reason.CONFLICTING_EVIDENCE}
     assert Reason.CONFLICTING_EVIDENCE not in reasons(both(E3 + 4))
     assert Reason.CONFLICTING_EVIDENCE not in reasons(both(E3 + 2))  # not before it: an ordinary swap
+
+
+@pytest.mark.parametrize("off, ok", [(0, True), (5, True), (6, False), (-2, False)])
+def test_the_short_window_needs_a_valid_first_close(off, ok):
+    # Z, never held, waits for NEW; A swaps into NEW later. NEW's first close must be on L or within 5 sessions
+    at, lists = E2 + 4, E1 + 6
+    z = replace(swap(S[E1 + 2], 1.0, S[E1 + 2], "NEW", listing_date=S[lists], listing_source="l"), security="Z")
+    m = world(flat(until=at), {"NEW": flat(100.0, start=lists + off), "Z": flat(until=E1 + 2)}, [swap(S[at], 1.0, S[at], "NEW")])
+    def of(*records):
+        return simulator.placed(replace(m, cessations={**m.cessations, "Z": list(records)}))
+    assert reasons(of(z)) == (set() if ok else {Reason.NO_ADV})
+    # another record of Z that this close does not fit
+    if ok:
+        assert reasons(of(z, replace(z, source="o", listing_date=S[lists + 20]))) == {Reason.NO_ADV}
