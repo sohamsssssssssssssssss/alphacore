@@ -397,3 +397,75 @@ def test_random_damage():
         fact[damage] = rng.choice([False, 1, None]) if damage == "quote_verified" else -1
         with pytest.raises(ValueError, match=f"N01.*{key}"):
             run([c])
+
+
+def test_first_listing_is_not_an_allotment():
+    c = swap(1, listing_date="2013-05-20")
+    fact = c["facts"]["listing_date"]
+    fact["quote"] = "securities further admitted to dealings"
+    assert all("listing_date" not in r for r in records(run([c])[0], "cessations"))
+    fact["url"] = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+    assert any("listing_date" in r for r in records(run([c])[0], "cessations"))
+    fact["value"] = "2013-05-01"
+    assert all("listing_date" not in r for r in records(run([c])[0], "cessations"))
+
+
+def test_invalid_even_if_already_open():
+    for key, bad in [("offer_paid_by", "2013-02-29"), ("open_from", "20130502"),
+                     ("cash_per_share", "5"), ("cash_per_share", float("nan")),
+                     ("cash_per_share", True), ("unknown", 1)]:
+        with pytest.raises(ValueError, match=f"N01.*{key}"):
+            run([cash(1, open_="missing document", **{key: bad})])
+    for key in ("url", "sha256", "quote_verified"):
+        c = swap(1)
+        del c["facts"]["terms_dated"][key]
+        with pytest.raises(ValueError, match=f"N01.*{key}"):
+            run([c])
+    c = swap(1)
+    c["parts"] = parts()
+    c["parts"][1]["payments"] = {}
+    with pytest.raises(ValueError, match="N01.*payments"):
+        run([c])
+
+
+def test_duplicate_case_part_or_payment_stops():
+    c = swap(1)
+    with pytest.raises(ValueError, match="id"):
+        run([c, c])
+    for path in [(), (1, "payments")]:
+        c["parts"] = parts()
+        items = at(c["parts"], path)
+        items.append(items[0])
+        with pytest.raises(ValueError, match="N01.*parts"):
+            run([c])
+
+
+def test_unresolved_legs_cannot_disappear():
+    for key in ("entity_2", "additional_cash_per_share"):
+        c = swap(1, **{key: "not found"})
+        assert run([c])[1]
+    c = swap(1, suspended_date="not found")
+    c["suspensions"] = [{"suspended_date": f("2013-05-02")}, {"suspended_date": f("not found")}]
+    assert run([c])[1]
+    assert run([swap(1, listing_date="not found")])[1]
+
+
+def test_plan_evidence_controls_cutoff():
+    c = case(1, event_type="insolvency_resolution", holder_outcome="cancelled", effective_date="2013-05-06",
+             withdrawn_date="2023-04-01", holders_get_nothing="yes", suspended_date="2013-05-02")
+    assert [r["kind"] for r in records(run([c])[0], "cessations")] == ["suspension"]
+    c["facts"]["withdrawn_date"] = f("2013-05-07")
+    c["facts"]["holders_get_nothing"] = f("no")
+    assert run([c])[1]
+
+
+def test_no_effect_requires_a_matching_row():
+    c = dividend(1, "Interim Dividend")
+    for k in ("row_purpose", "row_ex_date", "reason", "fact"):
+        row = dict(row_ex_date=c["ex_date"], row_purpose=c["purpose"], reason="none declared", fact=f("none"))
+        del row[k]
+        c["no_effect"] = [row]
+        assert run([c])[1]
+    c["no_effect"] = [dict(row_ex_date=c["ex_date"], row_purpose="Interim Dividend ",
+                           reason="none declared", fact=f("none"))]
+    assert run([c])[1]
