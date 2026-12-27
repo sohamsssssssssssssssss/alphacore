@@ -9,6 +9,7 @@ import argparse
 import csv
 import io
 import json
+import operator
 import re
 import sys
 from datetime import date
@@ -54,10 +55,12 @@ demerger_old_shares dividend_per_share dividend_percent exchange_offer_per_resul
 exchange_offer_wipro_shares face_value new_face_value new_shares new_shares_2 new_shares_3 old_face_value
 old_shares old_shares_2 old_shares_3 retained_percent_of_capital_value rights_held rights_issue_price
 rights_new rights_premium swap_new_shares swap_old_shares
-amount units sum
+amount units
 """.split())
 DATES = {k for k in FIELDS if ("_date" in k and k != "listed_on_retrieval_date")} | {
     "terms_dated", "trade_for_trade_end", "open_from", "offer_paid_by", "paid", "row_ex_date"}
+OPS = {"add": ("+", operator.add), "subtract": ("-", operator.sub),
+       "multiply": ("*", operator.mul), "divide": ("/", operator.truediv)}
 FORMS = {"cash": ("amount", "paid"), "security": ("units", "isin", "series"),
          "dividend": ("amount", "paid", "ex_date"), "redemption": ("amount", "paid")}
 
@@ -164,13 +167,15 @@ def validate(c):
             check_fact("fact", row["fact"], "no_effect.fact")
     seen = set()
     for calc in c.get("computed", []):
-        check_keys(calc, ("field", "sum", "inputs"), "computed")
+        check_keys(calc, ("field", "op", "result", "inputs"), "computed")
         key = calc.get("field")
         if key not in NUMBERS & FIELDS or key in seen:
             raise ValueError(f"computed.field invalid or repeated: {key}")
         seen.add(key)
-        if "sum" in calc:
-            check_value("sum", calc["sum"], f"computed.{key}.sum")
+        if calc.get("op") not in OPS:
+            raise ValueError(f"computed.{key}.op invalid")
+        if "result" in calc:
+            check_value(key, calc["result"], f"computed.{key}.result")
         if not isinstance(calc.get("inputs", []), list):
             raise ValueError(f"computed.{key}.inputs: expected list")
         for i, fact in enumerate(calc.get("inputs", [])):
@@ -181,14 +186,17 @@ def computed(c):
     facts = c["facts"].copy()
     for calc in c.get("computed", []):
         key, inputs = calc["field"], calc.get("inputs", [])
-        if len(inputs) != 2 or any(x.get("value") in ABSENT for x in inputs) or "sum" not in calc:
-            raise Open(f"{key} needs a sum and two documented figures")
+        if len(inputs) != 2 or any(x.get("value") in ABSENT for x in inputs) or "result" not in calc:
+            raise Open(f"{key} needs a result and two documented figures")
         a, b = (x["value"] for x in inputs)
-        total = calc["sum"]
-        if (Fraction(str(a)) + Fraction(str(b)) != Fraction(str(total))
-                or value(c, key) not in (*ABSENT, total)):
-            raise ValueError(f"{key}: inconsistent sum")
-        facts[key] = dict(value=total, calculation=f"{a} + {b} = {total} ({source(*inputs)})")
+        sign, operation = OPS[calc["op"]]
+        result = calc["result"]
+        if sign == "/" and b == 0:
+            raise ValueError(f"{key}: division by zero")
+        if (operation(Fraction(str(a)), Fraction(str(b))) != Fraction(str(result))
+                or value(c, key) not in (*ABSENT, result)):
+            raise ValueError(f"{key}: inconsistent result")
+        facts[key] = dict(value=result, calculation=f"{a} {sign} {b} = {result} ({source(*inputs)})")
     return {**c, "facts": facts}
 
 
@@ -413,6 +421,8 @@ def build(cases, holidays):
             raise ValueError(f"{case.get('id', case.get('symbol', 'unknown case'))}: {exc}") from exc
         except Open as why:
             since = value(case, "open_from")
+            if since in ABSENT and case["list"] in (1, 3):
+                since = case.get("ex_date")
             event = value(case, "event_type")
             records["open_cases"].append({
                 "security": case["symbol"], "event": event if event not in ABSENT else case.get("purpose") or "cessation",

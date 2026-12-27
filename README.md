@@ -88,6 +88,12 @@ a populated fact stops the build before writing files. Discard any stale output 
 For swaps, the converter accepts a later first listing from the NSE equity list or an explicit
 “first listing” quote. A further admission of shares cannot establish a first listing.
 
+Each entry in `computed` names a numeric `field`, an `op` (`add`, `subtract`, `multiply` or
+`divide`), two documented facts in `inputs` in operand order and the exact `result`.
+The converter checks fractions, rejects rounding and division by zero, and records the
+calculation and both sources. Without a documented `open_from`, an open row on list 1
+or 3 starts on its export ex-date if present. Otherwise the start stays unknown.
+
 Until Amendment 12, compound export rows stay open, including meeting and dividend pairs.
 No extra record is needed for an export row that already states its terms (A5 §4),
 a continuing scheme handled by the export (A5 §1), a rename or no cessation (A2 §1),

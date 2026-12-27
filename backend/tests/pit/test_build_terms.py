@@ -325,7 +325,7 @@ def test_new_terms_round_trip(tmp_path):
     a = swap(1, acquirer_symbol="NEWCO", listing_date=listing.isoformat(), basis_confirmed="post split shares")
     a["facts"]["listing_date"]["quote"] = "first listing"
     b = cash(2, offer_paid_by="2013-05-01", cash_per_share="not found")
-    b["computed"] = [dict(field="cash_per_share", sum=0.3, inputs=[f(0.1, "left"), f(0.2, "right")])]
+    b["computed"] = [dict(field="cash_per_share", op="add", result=0.3, inputs=[f(0.1, "left"), f(0.2, "right")])]
     a["parts"] = b["parts"] = parts()
     c = case(3, event_type="insolvency_resolution", holder_outcome="cancelled", effective_date="2013-05-06",
              withdrawn_date="2013-05-07", holders_get_nothing="yes", suspended_date="2013-05-02")
@@ -400,7 +400,7 @@ def test_idle_row(tmp_path, reason):
 
 def test_computed_requires_two_exact_figures():
     c = cash(1)
-    c["computed"] = [dict(field="cash_per_share", sum=120, inputs=[f(50), f(71)])]
+    c["computed"] = [dict(field="cash_per_share", op="add", result=120, inputs=[f(50), f(71)])]
     with pytest.raises(ValueError, match="N01.*cash_per_share"):
         run([c])
     c["computed"][0]["inputs"].pop()
@@ -550,7 +550,7 @@ def test_missing_type_or_evidence_and_illegal_keys():
 
 def test_missing_documents_do_not_turn_into_zero_or_partial_cash():
     c = cash(1)
-    c["computed"] = [dict(field="cash_per_share", sum=120, inputs=[f(120), f("not found")])]
+    c["computed"] = [dict(field="cash_per_share", op="add", result=120, inputs=[f(120), f("not found")])]
     assert run([c])[1]
     c = cash(1, additional_cash_per_share=5)
     c["parts"] = parts()
@@ -579,3 +579,30 @@ def test_several_idle_rows_are_all_quoted(tmp_path):
     got = loaded(tmp_path, files, rows)
     assert not of_terms(got)
     assert sorted((a.symbol, a.row, a.ex_date) for v in got.actions.values() for a in v) == sorted(rows)
+
+
+@pytest.mark.parametrize("op,sign,result", [("add", "+", 7), ("subtract", "-", 3),
+                                           ("multiply", "*", 10), ("divide", "/", 2.5)])
+def test_exact_operation(op, sign, result):
+    c = cash(1, cash_per_share="not found")
+    c["computed"] = [dict(field="cash_per_share", op=op, result=result, inputs=[f(5), f(2)])]
+    row, = [r for r in records(run([c])[0], "cessations") if r["kind"] == "cash"]
+    assert row["cash_per_share"] == result and f"5 {sign} 2 = {result}" in row["source"]
+
+
+@pytest.mark.parametrize("op,b,result", [("divide", 3, 0.3333333333333333), ("divide", 0, 1),
+                                         ("bad", 1, 2), ("add", 1, True), ("add", 1, 2)])
+def test_invalid_or_conflicting_operation(op, b, result):
+    c = cash(1)
+    c["computed"] = [dict(field="cash_per_share", op=op, result=result, inputs=[f(1), f(b)])]
+    with pytest.raises(ValueError, match="cash_per_share"):
+        run([c])
+
+
+def test_open_export_dates():
+    day = "2013-05-06"
+    cases = [case(i, list_=n, open_="missing", purpose="Dividend", ex_date=d, **facts)
+             for i, (n, d, facts) in enumerate([(1, day, {}), (3, day, {}), (2, day, {}),
+                                                 (3, None, {}), (1, day, {"open_from": "2013-05-01"})])]
+    rows = records(run(cases)[0], "open_cases")
+    assert {r["security"]: r["from"] for r in rows} == dict(zip(NAMES, [day, day, None, None, "2013-05-01"]))
