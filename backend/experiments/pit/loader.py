@@ -475,7 +475,7 @@ def _load(root, universe_path, window):
         if on > listing.get(symbol, date.min):
             return [found]
         new = as_listed(symbol)
-        if others := (takers(symbol, on) | takers(asked, on)) - {found, new}:
+        if others := takers(asked, on) - {found, new}:
             return [new, *sorted(others)]
         if found in (None, new):
             return [new]
@@ -533,7 +533,10 @@ def _load(root, universe_path, window):
                     elif record.kind is not ac.Kind.NO_EFFECT:
                         part_events[k].add(on)
                 continue
-            if not quoted and not own_row and any(on >= part_since[k] for k in second):  # ambiguous: A2 §3
+            for k in second if not own_row else ():  # it may be about the second security: its units are in doubt
+                if record.kind is not ac.Kind.NO_EFFECT and (record.kind is not ac.Kind.DIVIDEND or on >= part_since[k]):
+                    part_events[k].add(on)
+            if not own_row and any(on >= part_since[k] for k in second):  # ambiguous: A2 §3
                 problems.append(Problem(Reason.UNMATCHED_SYMBOL, "typed action under a symbol of a company and of a second "
                                         "security, and it quotes no row of either", record.symbol, on))
             if len(meant(record.symbol, on)) > 1:  # another company had the symbol: which one is meant?

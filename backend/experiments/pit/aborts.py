@@ -108,6 +108,7 @@ class Scope:
 
     def __init__(self, symbol_changes, sessions=()):
         self.changes, self.intervals, self.sessions = list(symbol_changes), {}, sessions
+        self.undated = set()  # symbols in scope whose undated problems may be read as an earlier holder's
 
     def _key(self, symbol, on):
         from .identity import FORMATION_START, canonical, untagged  # identity imports this module
@@ -123,7 +124,7 @@ class Scope:
     def __call__(self, symbol, on=None):
         spans = self.intervals.get(self._key(symbol, on), [])
         if on is None:
-            return bool(spans)
+            return bool(spans) or symbol in self.undated
         # a date on a closed day takes effect on the next session (A9 §7)
         i = bisect_left(self.sessions, on)
         takes = self.sessions[i] if i < len(self.sessions) else on

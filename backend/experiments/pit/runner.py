@@ -157,14 +157,17 @@ class Prepared:
                         scope.add({untagged(key)}, d.sessions[max(0, i - 252)],
                                   d.sessions[min(i + 1, len(d.sessions) - 1)])
 
+        new = {c.acquirer for found in d.cessations.values() for c in found if c.listing_date}
+
         def owned(security, start, end):  # it may have taken its symbol from another company after `start`
             first = {}
             for day, symbol in sorted(d.symbols.get(security, {}).items()):
                 first.setdefault(symbol, day)
             for symbol, day in first.items():
                 scope.add({symbol}, start, end, day)
+                if security in new:
+                    scope.undated.add(symbol)
 
-        new = {c.acquirer for found in d.cessations.values() for c in found if c.listing_date}
         for security, spans in held.items():
             for start, end in spans:
                 last = end if end != d.terminal else d.sessions[-1]
