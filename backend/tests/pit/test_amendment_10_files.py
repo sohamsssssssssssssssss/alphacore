@@ -979,3 +979,35 @@ def test_an_undated_problem_under_the_acquirer_s_later_symbol(tmp_path, then):
     kw = dict(series={"WN": {d: 80.0 for d in DAYS}}, isins={"WN": "INEW1"})
     assert Reason.MISSING_TERMS in gate(shared(tmp_path / "a", changes, ren, cessations=[swap(), bad], **kw))
     assert gate(shared(tmp_path / "b", changes, ren, cessations=[swap()], **kw)) == set()
+
+
+@pytest.mark.parametrize("record, day, stops", [
+    ({"kind": "no_effect_scheme", "row": "Dividend - Rs 8 Per Share"}, DAYS[I[PREF] - 1], False),
+    ({"kind": "dividend", "amount": 3.0}, LEGAL, True), ({"kind": "dividend", "amount": 3.0}, DAYS[I[LEGAL] - 1], False),
+    ({"kind": "split", "old_shares": 1, "new_shares": 2, "row": SPLIT_ROW}, DAYS[I[PREF] - 1], False)])
+def test_what_a_typed_record_under_a_shared_symbol_puts_in_doubt(tmp_path, record, day, stops):
+    # the last record quotes the company's own row, so it is not about the second security
+    root, universe = archive(tmp_path, [swap(parts=[{**PARTS[1], "payments": []}])], series={"OTHER": {d: 70.0 for d in DAYS}},
+                             rows=[("OTHER", SPLIT_ROW, day)] if record["kind"] == "split" else [],
+                             actions=[{"symbol": "OTHER", "ex_date": iso(day), "source": "x", **record}])
+    for d in (d for d in DAYS if d >= PREF):
+        rewrite(root / "bhavcopy" / name(d), d, "PREFCO,", "OTHER,")
+    rehash(root)
+    assert (Reason.MISSING_TERMS in gate(loader.load(root, universe, WINDOW))) == stops
+
+
+def test_a_typed_split_that_quotes_the_own_row_of_a_second_security_s_company(tmp_path):
+    part = swap(parts=[{**PARTS[1], "series": "BE", "payments": []}])
+    day = DAYS[I[PREF] - 1]
+    split = {"symbol": "PREFCO", "kind": "split", "ex_date": iso(day), "source": "x", "old_shares": 1, "new_shares": 2, "row": SPLIT_ROW}
+    got = load(tmp_path, [part], isins={"PREFCO": "INEPREF"}, codes={"PREFCO": "BE"},
+               series={"PREFCO": {d: 9.0 for d in DAYS if d >= DAYS[I[LEGAL] - 20] and not LEGAL <= d < PREF}},
+               rows=[("PREFCO", SPLIT_ROW, day)], actions=[split])
+    assert Reason.MISSING_TERMS in gate(got)
+
+
+def test_an_undated_problem_of_the_company_that_gave_up_the_acquirer_s_symbol(tmp_path):
+    ren = [("NEWCO", "XN", DAYS[I[LEGAL] - 130])]
+    bad = {"security": "XN", "kind": "reduction", "source": "s", "effective": iso(DAYS[I[LISTED] + 3])}
+    got = shared(tmp_path, ren, ren, cessations=[swap(share_date=iso(DAYS[-3])), bad], series={"XN": {d: 80.0 for d in DAYS}}, isins={"XN": "INEX1"})
+    assert gate(got) == set()
