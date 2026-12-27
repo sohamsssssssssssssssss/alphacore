@@ -43216,11 +43216,12 @@
     "event": "board approved composite scheme",
     "url": "https://nsearchives.nseindia.in/corporate/doc00957220180118140300_18012018143205_110.zip",
     "page": "doc00957220180118140300.pdf#1",
-    "quote": "Outcome of Board Meeting held on 18",
+    "quote": "Outcome of Board Meeting held on 18th January, 2018",
     "sha256": "fe643f35ba3ca0ae407086357114b2bdf70ca0f307f1822eb00b6da3bb2c5f8e",
     "retrieved_utc": "2026-12-25T05:40:46+00:00",
-    "quote_verified": false,
-    "file": "sources/fe643f35ba3ca0ae.zip"
+    "quote_verified": true,
+    "file": "sources/fe643f35ba3ca0ae.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-08-03",
@@ -43271,11 +43272,12 @@
     "ex_date": "not found",
     "url": "https://nsearchives.nseindia.in/corporate/cdharod_29082018132836_intimation_107.zip",
     "page": "Detailed Note on Scheme.pdf#6",
-    "quote": "face value per equity share of the Resulting Company shall be sub-divivded from Rs. 10/- to Re. 1/-",
+    "quote": "face value per equity share of the Resulting Company shall be sub-divided from Rs. 10/- to Re. 1/-",
     "sha256": "20bde39e31b20274d980cf10e47608bd7603ebd115a6d3eeed0c299d5e7ba9b9",
     "retrieved_utc": "2026-12-24T17:12:08+00:00",
-    "quote_verified": false,
-    "file": "sources/20bde39e31b20274.zip"
+    "quote_verified": true,
+    "file": "sources/20bde39e31b20274.zip",
+    "verified_by": "page image"
    },
    {
     "id": "L3-ADANIENT-2018-09-06",
@@ -43286,13 +43288,14 @@
     "ex_date": "not found",
     "url": "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/IM_ADANIGAS.pdf",
     "page": "60",
-    "quote": "Cancellation\not Shares\nSeptember\n9, 2018 233,60,00,000]",
+    "quote": "September 9, 2018 ... 233,60,00,000 ... Cancellation of Shares",
     "verdict": "settled",
     "field": "share_event",
     "sha256": "2fdeae34007da9814e968fd779bb2d558cbf4604798606ca75a7c883962b8b98",
     "retrieved_utc": "2026-12-25T12:17:05+00:00",
     "file": "sources/2fdeae34007da981.pdf",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   ],
   "disputed_fields": [],
@@ -43324,9 +43327,10 @@
     "quote": "for De-merger and Transfer of Real Estate Undertaking to Arvind",
     "sha256": "060ffb8eb59b98671987d89c3412fb0e91e11d96dda7b7a1ec0fd04b30861f7f",
     "retrieved_utc": "2026-12-25T05:44:42+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/060ffb8eb59b9867.zip"
+    "file": "sources/060ffb8eb59b9867.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "Kept Arvind shares and received 1 Arvind Infrastructure share (Rs.10) for every 10 Arvind shares (Rs.10)",
@@ -43450,13 +43454,14 @@
     "document": "Arvind quarterly results note / press release on board approval of the scheme",
     "url": "https://nsearchives.nseindia.in/corporate/arvind_30JUN2014_07302014150302_.zip",
     "page": "arvind_30JUN2014.pdf#1",
-    "quote": "for every 10 (Ten) fully paid up Equity Shares of",
+    "quote": "July 30, 2014 ... Rs.10/- each of Arvind Infrastructure Limited for every 10 (Ten) fully paid up Equity Shares",
     "value": "2014-07-30",
     "sha256": "060ffb8eb59b98671987d89c3412fb0e91e11d96dda7b7a1ec0fd04b30861f7f",
     "retrieved_utc": "2026-12-25T05:44:42+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/060ffb8eb59b9867.zip"
+    "file": "sources/060ffb8eb59b9867.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 AIL equity share of Rs.10 for every 10 Arvind equity shares of Rs.10",
@@ -43481,8 +43486,9 @@
     "quote": "for every 10 (Ten) fully paid up Equity Shares of",
     "sha256": "060ffb8eb59b98671987d89c3412fb0e91e11d96dda7b7a1ec0fd04b30861f7f",
     "retrieved_utc": "2026-12-25T05:44:42+00:00",
-    "quote_verified": false,
-    "file": "sources/060ffb8eb59b9867.zip"
+    "quote_verified": true,
+    "file": "sources/060ffb8eb59b9867.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-05-19",
@@ -43504,8 +43510,9 @@
     "quote": "1 (one) equity share of Arvind Infrastructure Limited for every 10 (ten) equity",
     "sha256": "74b5c089a9a03a2679a989864854ee45fcd0dea80c5ddc8002d1a63c2b00c23b",
     "retrieved_utc": "2026-12-25T05:43:23+00:00",
-    "quote_verified": false,
-    "file": "sources/74b5c089a9a03a26.zip"
+    "quote_verified": true,
+    "file": "sources/74b5c089a9a03a26.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-05-19",
@@ -43515,8 +43522,9 @@
     "quote": "1 (One) fully paid up Equity Share of Re. 10/- each of Resulting",
     "sha256": "236908c8b897c4cf1b9b15c5ccc8faca01a7372060794b77cbb742d628510bb2",
     "retrieved_utc": "2026-12-25T05:42:47+00:00",
-    "quote_verified": false,
-    "file": "sources/236908c8b897c4cf.zip"
+    "quote_verified": true,
+    "file": "sources/236908c8b897c4cf.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-05-13",
@@ -43549,22 +43557,24 @@
     "event": "certified HC order filed with ROC",
     "url": "https://nsearchives.nseindia.in/corporate/NSEClause36IntimationArvind_05142015165002_1.zip",
     "page": "NSEClause36IntimationArvind.pdf#1",
-    "quote": "Registrar of Companies, Gujarat on 14\" May, 2015.",
+    "quote": "Registrar of Companies, Gujarat on 14th May, 2015.",
     "sha256": "9c896b149d33375a6315f9d98482b03a925f08228b3c915a143a17cde7f18d5c",
     "retrieved_utc": "2026-12-25T05:43:29+00:00",
-    "quote_verified": false,
-    "file": "sources/9c896b149d33375a.zip"
+    "quote_verified": true,
+    "file": "sources/9c896b149d33375a.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-04-01",
     "event": "Scheme effective from appointed date",
     "url": "https://nsearchives.nseindia.in/annual_reports/AR_9233_ARVIND_2015_2016_05082016152805.zip",
     "page": "AR_2015_2016.pdf#98",
-    "quote": "become effective fromthe appointed date 1 st April 2015",
+    "quote": "become effective from the appointed date 1st April 2015.",
     "sha256": "043707eb45b20b7849b944968c978bbbaebbd163319b5fa74371136c7a558c6a",
     "retrieved_utc": "2026-12-25T05:46:06+00:00",
-    "quote_verified": false,
-    "file": "sources/043707eb45b20b78.zip"
+    "quote_verified": true,
+    "file": "sources/043707eb45b20b78.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-08-26",
@@ -43586,8 +43596,9 @@
     "quote": "has considered and approved the following",
     "sha256": "060ffb8eb59b98671987d89c3412fb0e91e11d96dda7b7a1ec0fd04b30861f7f",
     "retrieved_utc": "2026-12-25T05:44:42+00:00",
-    "quote_verified": false,
-    "file": "sources/060ffb8eb59b9867.zip"
+    "quote_verified": true,
+    "file": "sources/060ffb8eb59b9867.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-03-30",
@@ -43673,24 +43684,26 @@
     "value": "other_company_shares",
     "url": "https://nsearchives.nseindia.in/corporate/Balkrishna_16032015_03162015171302_1.zip",
     "page": "Balkrishna_16032015.pdf#1",
-    "quote": "Business along with BIL's",
+    "quote": "NPML to issue shares to shareholders of BIL in the same proportion as their holding in BIL",
     "sha256": "2a399bf8f43542dcf66f58a002682610b1d13036673806541bb2acb894e06065",
     "retrieved_utc": "2026-12-24T17:04:53+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/2a399bf8f43542dc.zip"
+    "file": "sources/2a399bf8f43542dc.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "Kept BIL shares and received 1 Nirvikara Paper Mills share (Rs.10) for every 9 BIL shares (Rs.2)",
     "url": "https://nsearchives.nseindia.in/corporate/Balkrishna_16032015_03162015171302_1.zip",
     "page": "Balkrishna_16032015.pdf#2",
-    "quote": "one fully paid up equity share of Rs. 10 of NPML each credited as fully paid up for every Nine fully paid equity share of Rs. 2 each held by such shareholder",
+    "quote": "one fully paid up equity share of Rs. 10 of NPML each credited as fully paid up for every Nine fully paid equity share of Rs. 2 each held by such shareholder or his/her/its heirs, executors, administrators or successors in BIL.",
     "why": "All agree on the ratio; retention of BIL shares is not in this quote.",
     "decided_by": "referee",
     "sha256": "2a399bf8f43542dcf66f58a002682610b1d13036673806541bb2acb894e06065",
     "retrieved_utc": "2026-12-24T17:04:53+00:00",
     "file": "sources/2a399bf8f43542dc.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Nirvikara Paper Mills Limited",
@@ -43711,9 +43724,10 @@
     "quote": "entitled to receive 1 (one) equity share of NPML of Rs.",
     "sha256": "775ef2c395a3480e3c0cc62e0dc40fc45d788dc7f72478b7ce9936abc416e5b6",
     "retrieved_utc": "2026-12-25T05:47:00+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/775ef2c395a3480e.zip"
+    "file": "sources/775ef2c395a3480e.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 9,
@@ -43722,9 +43736,10 @@
     "quote": "for every 9 (nine) equity shares of BIL of Rs. 2/- each",
     "sha256": "775ef2c395a3480e3c0cc62e0dc40fc45d788dc7f72478b7ce9936abc416e5b6",
     "retrieved_utc": "2026-12-25T05:47:00+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/775ef2c395a3480e.zip"
+    "file": "sources/775ef2c395a3480e.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2015-03-25",
@@ -43807,13 +43822,14 @@
     "value": "1 NPML equity share of Rs.10 for every 9 BIL equity shares of Rs.2",
     "url": "https://nsearchives.nseindia.in/corporate/Balkrishna_16032015_03162015171302_1.zip",
     "page": "Balkrishna_16032015.pdf#2",
-    "quote": "one fully paid up equity share of Rs. 10 of NPML each credited as fully paid up for every Nine fully paid equity share of Rs. 2 each held by such shareholder",
+    "quote": "one fully paid up equity share of Rs. 10 of NPML each credited as fully paid up for every Nine fully paid equity share of Rs. 2 each held by such shareholder or his/her/its heirs, executors, administrators or successors in BIL.",
     "why": "Both say the same.",
     "decided_by": "referee",
     "sha256": "2a399bf8f43542dcf66f58a002682610b1d13036673806541bb2acb894e06065",
     "retrieved_utc": "2026-12-24T17:04:53+00:00",
     "file": "sources/2a399bf8f43542dc.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -43825,8 +43841,9 @@
     "quote": "(one) equity share of NPML of Rs.",
     "sha256": "775ef2c395a3480e3c0cc62e0dc40fc45d788dc7f72478b7ce9936abc416e5b6",
     "retrieved_utc": "2026-12-25T05:47:00+00:00",
-    "quote_verified": false,
-    "file": "sources/775ef2c395a3480e.zip"
+    "quote_verified": true,
+    "file": "sources/775ef2c395a3480e.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2014-07-04",
@@ -43845,11 +43862,12 @@
     "document": "record date intimation (date is the filing date)",
     "url": "https://nsearchives.nseindia.in/corporate/Balkrishna_16032015_03162015171302_1.zip",
     "page": "Balkrishna_16032015.pdf#2",
-    "quote": "for every Nine fully paid equity share of Rs. 2 each",
+    "quote": "one fully paid up equity share of Rs. 10 of NPML each credited as fully paid up for every Nine fully paid equity share of Rs. 2 each held by such shareholder or his/her/its heirs, executors, administrators or successors in BIL.",
     "sha256": "2a399bf8f43542dcf66f58a002682610b1d13036673806541bb2acb894e06065",
     "retrieved_utc": "2026-12-24T17:04:53+00:00",
-    "quote_verified": false,
-    "file": "sources/2a399bf8f43542dc.zip"
+    "quote_verified": true,
+    "file": "sources/2a399bf8f43542dc.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-04-10",
@@ -44031,9 +44049,10 @@
     "quote": "demerger of the Engineering Business",
     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
     "retrieved_utc": "2026-12-24T17:12:26+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/e605796fdc7adca0.zip"
+    "file": "sources/e605796fdc7adca0.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "Kept KPIT Technologies (later Birlasoft) shares and received 1 KPIT Engineering share for every 1 share held",
@@ -44055,9 +44074,10 @@
     "quote": "KPIT Engineering Limited shall issue its equity shares to shareholders of KPIT Technologies Limited",
     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
     "retrieved_utc": "2026-12-24T17:12:26+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/e605796fdc7adca0.zip"
+    "file": "sources/e605796fdc7adca0.zip",
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 1,
@@ -44066,9 +44086,10 @@
     "quote": "in the ratio 1:1.",
     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
     "retrieved_utc": "2026-12-24T17:12:26+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/e605796fdc7adca0.zip"
+    "file": "sources/e605796fdc7adca0.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 1,
@@ -44077,9 +44098,10 @@
     "quote": "in the ratio 1:1.",
     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
     "retrieved_utc": "2026-12-24T17:12:26+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/e605796fdc7adca0.zip"
+    "file": "sources/e605796fdc7adca0.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2019-01-25",
@@ -44088,9 +44110,10 @@
     "quote": "fixed January 25, 2019 as the Record Date",
     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
     "retrieved_utc": "2026-12-24T17:12:26+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/e605796fdc7adca0.zip"
+    "file": "sources/e605796fdc7adca0.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2019-01-15",
@@ -44099,9 +44122,10 @@
     "quote": "The effective date of the Scheme is January 15, 2019.",
     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
     "retrieved_utc": "2026-12-24T17:12:26+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/e605796fdc7adca0.zip"
+    "file": "sources/e605796fdc7adca0.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2019-01-24",
@@ -44161,13 +44185,14 @@
     "value": "KPIT Technologies equity shares of INR 2 each; KPIT Engineering equity shares of INR 10 each",
     "url": "https://nsearchives.nseindia.in/corporate/listcontract1_16012019162652_KPIT_RD_170.zip",
     "page": "KPIT.pdf#2",
-    "quote": "divided into 19,74,98,742 equity shares of INR 2 each fully paid up. The issued, paid-up and subscribed capital of KPIT Engineering Limited as on the date of this letter is INR 10,00,000/- divided into 1,00,000 equity shares of INR 10 each fully paid up.",
+    "quote": "19,74,98,742 equity shares of INR 2 each fully paid up. ... 1,00,000 equity shares of INR 10 each fully paid up.",
     "why": "Both give face values Rs.2 old and Rs.10 new; the quote states face values, not the 1:1 ratio, and its share counts predate the merger allotment.",
     "decided_by": "referee",
     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
     "retrieved_utc": "2026-12-24T17:12:26+00:00",
     "file": "sources/e605796fdc7adca0.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -44191,8 +44216,9 @@
     "quote": "in the ratio 1:1.",
     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
     "retrieved_utc": "2026-12-24T17:12:26+00:00",
-    "quote_verified": false,
-    "file": "sources/e605796fdc7adca0.zip"
+    "quote_verified": true,
+    "file": "sources/e605796fdc7adca0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2019-03-16",
@@ -44359,7 +44385,8 @@
     "sha256": "e605796fdc7adca0b66bfc36e1e3ae19190280d680bd2e2697688a170c4111e8",
     "retrieved_utc": "2026-12-24T17:12:26+00:00",
     "file": "sources/e605796fdc7adca0.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   ],
   "disputed_fields": [],
@@ -44393,9 +44420,10 @@
     "quote": "Pursuant to the Scheme of Arrangement between Century Plyboards (India) Limited (CPIL)",
     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
     "retrieved_utc": "2026-12-24T17:08:56+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/36e5deea0f8635b4.zip"
+    "file": "sources/36e5deea0f8635b4.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "Kept Century Plyboards shares and received 1 Star Ferro and Cement share (Re.1) for every 1 share held (Re.1)",
@@ -44407,40 +44435,44 @@
     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
     "retrieved_utc": "2026-12-24T17:08:56+00:00",
     "file": "sources/36e5deea0f8635b4.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Star Ferro and Cement Limited",
     "url": "https://nsearchives.nseindia.in/corporate/Intimation_of_Allotment-22_07222013173202_1.zip",
     "page": "Intimation_of_Allotment-22.7.13.pdf#1",
-    "quote": "Star Ferro and Cement Ltd., at its meeting held today, i.e 2274 July, 2013 issued and allotted",
+    "quote": "22nd July, 2013 issued and allotted 1(one) fully paid up equity share of Re. 1 each in Star Ferro and Cement Limited",
     "sha256": "0c0337dfa3cdeb22715a2299c747023bc6f0c932a6df883e6011c701229e6ca2",
     "retrieved_utc": "2026-12-25T05:54:38+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/0c0337dfa3cdeb22.zip"
+    "file": "sources/0c0337dfa3cdeb22.zip",
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
     "page": "Scan0011.JPG#1",
-    "quote": "the shareholders of CPIL, 1 (One) Equity Share of Re.1/- each in SFCL, credited as fully paid",
+    "quote": "1 (One) Equity Share of Re.1/- each in SFCL, credited as fully paid up for every 1 (One) Equity Share of Re.1/- each held by them in CPIL.",
     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
     "retrieved_utc": "2026-12-24T17:08:56+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/36e5deea0f8635b4.zip"
+    "file": "sources/36e5deea0f8635b4.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
     "page": "Scan0011.JPG#1",
-    "quote": "up for every 1 (One) Equity Share of Re.1/- each held by them in CPIL.",
+    "quote": "1 (One) Equity Share of Re.1/- each in SFCL, credited as fully paid up for every 1 (One) Equity Share of Re.1/- each held by them in CPIL.",
     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
     "retrieved_utc": "2026-12-24T17:08:56+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/36e5deea0f8635b4.zip"
+    "file": "sources/36e5deea0f8635b4.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2013-07-19",
@@ -44458,12 +44490,13 @@
     "value": "2013-06-28",
     "url": "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
     "page": "Scan0010.JPG#1",
-    "quote": "The Scheme, though operative from the Appointed Date, has become effective on 28\" June, 2013,",
+    "quote": "has become effective on 28th June, 2013",
     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
     "retrieved_utc": "2026-12-24T17:08:56+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/36e5deea0f8635b4.zip"
+    "file": "sources/36e5deea0f8635b4.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2013-07-18",
@@ -44481,12 +44514,13 @@
     "value": "2013-07-22",
     "url": "https://nsearchives.nseindia.in/corporate/Intimation_of_Allotment-22_07222013173202_1.zip",
     "page": "Intimation_of_Allotment-22.7.13.pdf#1",
-    "quote": "Star Ferro and Cement Ltd., at its meeting held today, i.e 2274 July, 2013 issued and allotted",
+    "quote": "22nd July, 2013 issued and allotted 1(one) fully paid up equity share of Re. 1 each in Star Ferro and Cement Limited",
     "sha256": "0c0337dfa3cdeb22715a2299c747023bc6f0c932a6df883e6011c701229e6ca2",
     "retrieved_utc": "2026-12-25T05:54:38+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/0c0337dfa3cdeb22.zip"
+    "file": "sources/0c0337dfa3cdeb22.zip",
+    "verified_by": "page image"
    },
    "listing_date": {
     "value": "2013-10-24",
@@ -44509,13 +44543,14 @@
     "document": "Century Plyboards board meeting outcome approving the scheme",
     "url": "https://nsearchives.nseindia.in/corporate/Century_OBM_09052012.zip",
     "page": "Century_OBM_09052012.pdf#1",
-    "quote": "(One) Equity Share of Re.i/- each credited as fully paid up in SFCL for every 1 {One) Equity Share of",
+    "quote": "9th May 2012 ... Equity Share of Re.1/- each credited as fully paid up in SFCL for every 1 (One) Equity Share",
     "value": "2012-05-09",
     "sha256": "4d31b6b136e4e2ee7456ee6f43aeec54de7f65b5d82b43bf981c067f0931182b",
     "retrieved_utc": "2026-12-25T05:54:20+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/4d31b6b136e4e2ee.zip"
+    "file": "sources/4d31b6b136e4e2ee.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 SFCL equity share of Re.1 for every 1 CPIL equity share of Re.1",
@@ -44527,7 +44562,8 @@
     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
     "retrieved_utc": "2026-12-24T17:08:56+00:00",
     "file": "sources/36e5deea0f8635b4.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -44536,44 +44572,48 @@
     "document": "board outcome approving scheme",
     "url": "https://nsearchives.nseindia.in/corporate/Century_OBM_09052012.zip",
     "page": "Century_OBM_09052012.pdf#1",
-    "quote": "SFCL for every 1 {One) Equity Share of",
+    "quote": "9th May 2012 ... Equity Share of Re.1/- each credited as fully paid up in SFCL for every 1 (One) Equity Share",
     "sha256": "4d31b6b136e4e2ee7456ee6f43aeec54de7f65b5d82b43bf981c067f0931182b",
     "retrieved_utc": "2026-12-25T05:54:20+00:00",
-    "quote_verified": false,
-    "file": "sources/4d31b6b136e4e2ee.zip"
+    "quote_verified": true,
+    "file": "sources/4d31b6b136e4e2ee.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-07-09",
     "document": "Synopsis of scheme with record date notice (announcement of 9 July 2013)",
     "url": "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
     "page": "Scan0011.JPG#1",
-    "quote": "the shareholders of CPIL, 1 (One) Equity Share of Re.1/- each in SFCL, credited as fully paid",
+    "quote": "1 (One) Equity Share of Re.1/- each in SFCL, credited as fully paid up for every 1 (One) Equity Share of Re.1/- each held by them in CPIL.",
     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
     "retrieved_utc": "2026-12-24T17:08:56+00:00",
-    "quote_verified": false,
-    "file": "sources/36e5deea0f8635b4.zip"
+    "quote_verified": true,
+    "file": "sources/36e5deea0f8635b4.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-07-22",
     "document": "allotment intimation",
     "url": "https://nsearchives.nseindia.in/corporate/Intimation_of_Allotment-22_07222013173202_1.zip",
     "page": "Intimation_of_Allotment-22.7.13.pdf#1",
-    "quote": "l(one) fully paid up equity share of Re. | each in Star Ferro and Cement Limited for every",
+    "quote": "22nd July, 2013 issued and allotted 1(one) fully paid up equity share of Re. 1 each in Star Ferro and Cement Limited",
     "sha256": "0c0337dfa3cdeb22715a2299c747023bc6f0c932a6df883e6011c701229e6ca2",
     "retrieved_utc": "2026-12-25T05:54:38+00:00",
-    "quote_verified": false,
-    "file": "sources/0c0337dfa3cdeb22.zip"
+    "quote_verified": true,
+    "file": "sources/0c0337dfa3cdeb22.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-07-08",
     "document": "record date notice with scheme synopsis",
     "url": "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
     "page": "Scan0011.JPG#1",
-    "quote": "up for every 1 (One) Equity Share of Re.1/- each held by them in CPIL.",
+    "quote": "1 (One) Equity Share of Re.1/- each in SFCL, credited as fully paid up for every 1 (One) Equity Share of Re.1/- each held by them in CPIL.",
     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
     "retrieved_utc": "2026-12-24T17:08:56+00:00",
-    "quote_verified": false,
-    "file": "sources/36e5deea0f8635b4.zip"
+    "quote_verified": true,
+    "file": "sources/36e5deea0f8635b4.zip",
+    "verified_by": "page image"
    }
   ],
   "events": [
@@ -44582,33 +44622,36 @@
     "event": "Calcutta HC sanctioned scheme",
     "url": "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
     "page": "Scan0010.JPG#1",
-    "quote": "vide its order dated \n178 May, 2013",
+    "quote": "vide its order dated 17th May, 2013",
     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
     "retrieved_utc": "2026-12-24T17:08:56+00:00",
-    "quote_verified": false,
-    "file": "sources/36e5deea0f8635b4.zip"
+    "quote_verified": true,
+    "file": "sources/36e5deea0f8635b4.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-06-28",
     "event": "scheme effective (orders filed with ROC)",
     "url": "https://nsearchives.nseindia.in/corporate/Notice_of_Record_Date_07092013085601_1.zip",
     "page": "Scan0010.JPG#1",
-    "quote": "has become effective on 28\" June, 2013,",
+    "quote": "has become effective on 28th June, 2013",
     "sha256": "36e5deea0f8635b4932ed1049f20bf00ff548d67f6497d31cd6c6e96c6cf07a3",
     "retrieved_utc": "2026-12-24T17:08:56+00:00",
-    "quote_verified": false,
-    "file": "sources/36e5deea0f8635b4.zip"
+    "quote_verified": true,
+    "file": "sources/36e5deea0f8635b4.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-07-22",
     "event": "SFCL allotted shares",
     "url": "https://nsearchives.nseindia.in/corporate/Intimation_of_Allotment-22_07222013173202_1.zip",
     "page": "Intimation_of_Allotment-22.7.13.pdf#1",
-    "quote": "2274 July, 2013 issued and allotted",
+    "quote": "22nd July, 2013 issued and allotted 1(one) fully paid up equity share of Re. 1 each in Star Ferro and Cement Limited",
     "sha256": "0c0337dfa3cdeb22715a2299c747023bc6f0c932a6df883e6011c701229e6ca2",
     "retrieved_utc": "2026-12-25T05:54:38+00:00",
-    "quote_verified": false,
-    "file": "sources/0c0337dfa3cdeb22.zip"
+    "quote_verified": true,
+    "file": "sources/0c0337dfa3cdeb22.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-10-24",
@@ -44630,8 +44673,9 @@
     "quote": "have approved of a Scheme of Arrangement",
     "sha256": "4d31b6b136e4e2ee7456ee6f43aeec54de7f65b5d82b43bf981c067f0931182b",
     "retrieved_utc": "2026-12-25T05:54:20+00:00",
-    "quote_verified": false,
-    "file": "sources/4d31b6b136e4e2ee.zip"
+    "quote_verified": true,
+    "file": "sources/4d31b6b136e4e2ee.zip",
+    "verified_by": "page image"
    }
   ],
   "share_events": [
@@ -44782,9 +44826,10 @@
     "quote": "The effective date of the Scheme is October 12, 2018.",
     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
     "retrieved_utc": "2026-12-24T17:12:29+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/813373b2862ddd48.zip"
+    "file": "sources/813373b2862ddd48.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2018-10-30",
@@ -44859,9 +44904,10 @@
     "quote": "each of RP-SG Business Process Services",
     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
     "retrieved_utc": "2026-12-24T17:12:29+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/813373b2862ddd48.zip"
+    "file": "sources/813373b2862ddd48.zip",
+    "verified_by": "page image"
    },
    "new_shares_2": {
     "value": 2,
@@ -44870,9 +44916,10 @@
     "quote": "(two) fully paid up equity shares of INR 10 each of RP-SG Business Process Services",
     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
     "retrieved_utc": "2026-12-24T17:12:29+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/813373b2862ddd48.zip"
+    "file": "sources/813373b2862ddd48.zip",
+    "verified_by": "page image"
    },
    "old_shares_2": {
     "value": 10,
@@ -44896,8 +44943,9 @@
     "quote": "shareholder shall be entitled to receive 2 (two) fully paid up equity shares of INR 10",
     "sha256": "f3d541ffa6e9bf1b33b001cee623f7cb92f10de20bb0031ef890d1649a96a27c",
     "retrieved_utc": "2026-12-25T05:57:57+00:00",
-    "quote_verified": false,
-    "file": "sources/f3d541ffa6e9bf1b.zip"
+    "quote_verified": true,
+    "file": "sources/f3d541ffa6e9bf1b.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-10-12",
@@ -44919,8 +44967,9 @@
     "quote": "(two) fully paid up equity shares of INR 10 each of RP-SG Business Process Services",
     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
     "retrieved_utc": "2026-12-24T17:12:29+00:00",
-    "quote_verified": false,
-    "file": "sources/813373b2862ddd48.zip"
+    "quote_verified": true,
+    "file": "sources/813373b2862ddd48.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2019-05-17",
@@ -44968,8 +45017,9 @@
     "quote": "The effective date of the Scheme is October 12, 2018.",
     "sha256": "813373b2862ddd48bde49c65929511b2816c814ef213cf80d06565681e7bb653",
     "retrieved_utc": "2026-12-24T17:12:29+00:00",
-    "quote_verified": false,
-    "file": "sources/813373b2862ddd48.zip"
+    "quote_verified": true,
+    "file": "sources/813373b2862ddd48.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-11-14",
@@ -45003,8 +45053,9 @@
     "quote": "approved the draft Scheme.",
     "sha256": "f3d541ffa6e9bf1b33b001cee623f7cb92f10de20bb0031ef890d1649a96a27c",
     "retrieved_utc": "2026-12-25T05:57:57+00:00",
-    "quote_verified": false,
-    "file": "sources/f3d541ffa6e9bf1b.zip"
+    "quote_verified": true,
+    "file": "sources/f3d541ffa6e9bf1b.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-10-05",
@@ -45155,9 +45206,10 @@
     "quote": "by way of demerger of the",
     "sha256": "c14887d2e6d6f776d844fd388b499cd5a243f30025238c7bf0a5a948eab0d07b",
     "retrieved_utc": "2026-12-25T06:01:00+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c14887d2e6d6f776.zip"
+    "file": "sources/c14887d2e6d6f776.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "Kept Crompton Greaves shares and received 1 CG Consumer Electricals share (Rs.2) for every 1 share held (Rs.2)",
@@ -45179,31 +45231,34 @@
     "quote": "Crompton Greaves Consumer Electricals Limited",
     "sha256": "c14887d2e6d6f776d844fd388b499cd5a243f30025238c7bf0a5a948eab0d07b",
     "retrieved_utc": "2026-12-25T06:01:00+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c14887d2e6d6f776.zip"
+    "file": "sources/c14887d2e6d6f776.zip",
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/CROMPGREAV_22032016161940_786.zip",
     "page": "CROMPGREAV.pdf#1",
-    "quote": "1 (one) fully paid up equity share of the face value of Rs. 2/- each of CGCEL for every 1 (one) share of Rs. 2/- each fully paid held",
+    "quote": "1 (one) fully paid up equity share of the face value of Rs. 2/- each of CGCEL for every 1 (one) share of Rs. 2/- each fully paid held by such member in CGL.",
     "sha256": "c14887d2e6d6f776d844fd388b499cd5a243f30025238c7bf0a5a948eab0d07b",
     "retrieved_utc": "2026-12-25T06:01:00+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c14887d2e6d6f776.zip"
+    "file": "sources/c14887d2e6d6f776.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/CROMPGREAV_22032016161940_786.zip",
     "page": "CROMPGREAV.pdf#1",
-    "quote": "1 (one) fully paid up equity share of the face value of Rs. 2/- each of CGCEL for every 1 (one) share of Rs. 2/- each fully paid held",
+    "quote": "1 (one) fully paid up equity share of the face value of Rs. 2/- each of CGCEL for every 1 (one) share of Rs. 2/- each fully paid held by such member in CGL.",
     "sha256": "c14887d2e6d6f776d844fd388b499cd5a243f30025238c7bf0a5a948eab0d07b",
     "retrieved_utc": "2026-12-25T06:01:00+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c14887d2e6d6f776.zip"
+    "file": "sources/c14887d2e6d6f776.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2016-03-16",
@@ -45274,13 +45329,14 @@
     "document": "Crompton Greaves board outcome / note on demerger scheme",
     "url": "https://nsearchives.nseindia.in/corporate/CROMPTON_DEmergert_03032015140840_.zip",
     "page": "CROMPTON_DEmergert.pdf#2",
-    "quote": "will issue one (1) new equity share to CG shareholders for every one (1) share they hold in CG.",
+    "quote": "March 03, 2015 ... will issue one (1) new equity share to CG shareholders for every one (1) share they hold in CG.",
     "value": "2015-03-03",
     "sha256": "4377929c97ea7b8f5de8189177e687c3ed8359cfb506c34f5c938f1397949e29",
     "retrieved_utc": "2026-12-25T06:00:42+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/4377929c97ea7b8f.zip"
+    "file": "sources/4377929c97ea7b8f.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 CGCEL equity share of Rs.2 for every 1 Crompton Greaves equity share of Rs.2",
@@ -45305,8 +45361,9 @@
     "quote": "equity share of Rs. 2 each for every one (1) equity share held in CG.",
     "sha256": "4377929c97ea7b8f5de8189177e687c3ed8359cfb506c34f5c938f1397949e29",
     "retrieved_utc": "2026-12-25T06:00:42+00:00",
-    "quote_verified": false,
-    "file": "sources/4377929c97ea7b8f.zip"
+    "quote_verified": true,
+    "file": "sources/4377929c97ea7b8f.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-02-25",
@@ -45316,8 +45373,9 @@
     "quote": "will receive 1(one) equity share of Crompton Greaves Consumer Electricals Limited.",
     "sha256": "d494f11a4a7cd18c719a660ec85ace22f0ffe2862bad6ae2bcc46c7c6dc99d7c",
     "retrieved_utc": "2026-12-25T06:00:54+00:00",
-    "quote_verified": false,
-    "file": "sources/d494f11a4a7cd18c.zip"
+    "quote_verified": true,
+    "file": "sources/d494f11a4a7cd18c.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-03-22",
@@ -45327,8 +45385,9 @@
     "quote": "1 (one) fully paid up equity share of the face value of Rs. 2/- each of CGCEL",
     "sha256": "c14887d2e6d6f776d844fd388b499cd5a243f30025238c7bf0a5a948eab0d07b",
     "retrieved_utc": "2026-12-25T06:01:00+00:00",
-    "quote_verified": false,
-    "file": "sources/c14887d2e6d6f776.zip"
+    "quote_verified": true,
+    "file": "sources/c14887d2e6d6f776.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-05-06",
@@ -45364,8 +45423,9 @@
     "quote": "on November 20, 2015.",
     "sha256": "f1c23bf423c8d68bc212d0057f96fd94305a47ec78883528a168cd42bc216cb6",
     "retrieved_utc": "2026-12-25T06:00:48+00:00",
-    "quote_verified": false,
-    "file": "sources/f1c23bf423c8d68b.zip"
+    "quote_verified": true,
+    "file": "sources/f1c23bf423c8d68b.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-12-31",
@@ -45375,8 +45435,9 @@
     "quote": "Registrar of Companies, Maharashtra on December 31, 2015.",
     "sha256": "f1c23bf423c8d68bc212d0057f96fd94305a47ec78883528a168cd42bc216cb6",
     "retrieved_utc": "2026-12-25T06:00:48+00:00",
-    "quote_verified": false,
-    "file": "sources/f1c23bf423c8d68b.zip"
+    "quote_verified": true,
+    "file": "sources/f1c23bf423c8d68b.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-01-01",
@@ -45422,19 +45483,21 @@
     "quote": "Scheme of demerger of Consumer BU",
     "sha256": "4377929c97ea7b8f5de8189177e687c3ed8359cfb506c34f5c938f1397949e29",
     "retrieved_utc": "2026-12-25T06:00:42+00:00",
-    "quote_verified": false,
-    "file": "sources/4377929c97ea7b8f.zip"
+    "quote_verified": true,
+    "file": "sources/4377929c97ea7b8f.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-03-25",
     "event": "amalgamation of CG Energy Management and CG-ZIV (100% subsidiaries) into Crompton Greaves effective",
     "url": "https://nsearchives.nseindia.in/corporate/CROMPGREAVE_03252015184001_1.zip",
     "page": "CROMPGREAVE.pdf#1",
-    "quote": "has become effective on 25\" March, 2015",
+    "quote": "has become effective on 25th March, 2015",
     "sha256": "30ae2558f87b1cbf98b4c2a36b1f64218c769340f81f97960e70d4e4c5c371b8",
     "retrieved_utc": "2026-12-25T06:09:24+00:00",
-    "quote_verified": false,
-    "file": "sources/30ae2558f87b1cbf.zip"
+    "quote_verified": true,
+    "file": "sources/30ae2558f87b1cbf.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-03-22",
@@ -45491,13 +45554,14 @@
     "ex_date": "not found",
     "url": "https://nsearchives.nseindia.in/corporate/CROMPGREAVE_03252015184001_1.zip",
     "page": "1",
-    "quote": "the Scheme of Amalgamation of CG Energy Management Limited (\"CGEML\" or \"the Transferor\nCompany No 1\"), CG-ZIV Power Automation Solutions Limited (“CG-ZIV\" or \"the Transferor\nCompany No 2\") 100% subsidiaries, with Crompton Greaves Limited (\"the Transferee\nCompany or the Company\"), the holding company.\n\nThe High Court Order has been filed with the Registrar of Companies, Mumbai and the Scheme\nhas become effective on 25\" March, 2015",
+    "quote": "the Scheme of Amalgamation of CG Energy Management Limited ... CG-ZIV Power Automation Solutions Limited ... with Crompton Greaves Limited ... has become effective on 25th March, 2015",
     "verdict": "settled",
     "field": "share_event",
     "sha256": "30ae2558f87b1cbf98b4c2a36b1f64218c769340f81f97960e70d4e4c5c371b8",
     "retrieved_utc": "2026-12-25T06:09:24+00:00",
     "file": "sources/30ae2558f87b1cbf.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   ],
   "disputed_fields": [],
@@ -45528,9 +45592,10 @@
     "quote": "segregation of the Home Retail Business of",
     "sha256": "906feb74da91f91a3e0e4a9238b4860ee6996404f419e276bb00c2ca5b291d52",
     "retrieved_utc": "2026-12-25T06:03:02+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/906feb74da91f91a.zip"
+    "file": "sources/906feb74da91f91a.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "Kept Future Retail shares and received 1 Praxis Home Retail share (Rs.5) for every 20 FRL shares (Rs.2)",
@@ -45650,13 +45715,14 @@
     "document": "FRL board outcome approving the composite scheme",
     "url": "https://nsearchives.nseindia.in/corporate/FRL_Outcome_BM_Demerger_20042017_20042017130941_815.zip",
     "page": "FRL_Outcome_BM_Demerger_20042017.pdf#1",
-    "quote": "for every 20 (Twenty) fully paid up equity share of Rs. 2/- each of FRL.",
+    "quote": "today, 20th April, 2017 ... for every 20 (Twenty) fully paid up equity share of Rs. 2/- each of FRL.",
     "value": "2017-04-20",
     "sha256": "906feb74da91f91a3e0e4a9238b4860ee6996404f419e276bb00c2ca5b291d52",
     "retrieved_utc": "2026-12-25T06:03:02+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/906feb74da91f91a.zip"
+    "file": "sources/906feb74da91f91a.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 PHRL equity share of Rs.5 for every 20 FRL equity shares of Rs.2",
@@ -45681,8 +45747,9 @@
     "quote": "for every 20 (Twenty) fully paid up equity share of Rs. 2/- each of FRL",
     "sha256": "906feb74da91f91a3e0e4a9238b4860ee6996404f419e276bb00c2ca5b291d52",
     "retrieved_utc": "2026-12-25T06:03:02+00:00",
-    "quote_verified": false,
-    "file": "sources/906feb74da91f91a.zip"
+    "quote_verified": true,
+    "file": "sources/906feb74da91f91a.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-11-20",
@@ -45718,8 +45785,9 @@
     "quote": "considered and approved segregation of the Home Retail Business",
     "sha256": "906feb74da91f91a3e0e4a9238b4860ee6996404f419e276bb00c2ca5b291d52",
     "retrieved_utc": "2026-12-25T06:03:02+00:00",
-    "quote_verified": false,
-    "file": "sources/906feb74da91f91a.zip"
+    "quote_verified": true,
+    "file": "sources/906feb74da91f91a.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-11-20",
@@ -45777,8 +45845,9 @@
     "quote": "on May 1, 2016 with Registrar of Companies",
     "sha256": "5ab719fd4d0f050182b59c2136d33750dd77ce6fe86cf655332669546c8cc87e",
     "retrieved_utc": "2026-12-25T06:09:15+00:00",
-    "quote_verified": false,
-    "file": "sources/5ab719fd4d0f0501.zip"
+    "quote_verified": true,
+    "file": "sources/5ab719fd4d0f0501.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-05-19",
@@ -45788,8 +45857,9 @@
     "quote": "made effective from 19th May, 2017",
     "sha256": "2b8964ce88b33b875b4072c65bcb540e23b8f7aeb1b2fbfd111d87dd97e74707",
     "retrieved_utc": "2026-12-25T06:03:45+00:00",
-    "quote_verified": false,
-    "file": "sources/2b8964ce88b33b87.zip"
+    "quote_verified": true,
+    "file": "sources/2b8964ce88b33b87.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-04-04",
@@ -45897,24 +45967,26 @@
     "value": "other_company_shares",
     "url": "https://nsearchives.nseindia.com/corporate/SEIntimationGHLAllotment_02022018170830_417.zip",
     "page": "SEIntimationGHLAllotment.pdf#1",
-    "quote": "1 (One) Equity share of Rs.2/- each (fully paid-up) of Gayatri Highways Limited (Resulting Company) issued and allotted for every 1 (One) Equity share of Rs .2/- each (fully paid-up) held by the shareholders in Gayatri Projects Limited",
+    "quote": "1 (One) Equity share of Rs.2/- each (fully paid-up) of Gayatri Highways Limited (Resulting Company) issued and allotted for every 1 (One) Equity share of Rs.2/- each (fully paid-up) held by the shareholders in Gayatri Projects Limited",
     "sha256": "cdcaf9bd57d1a1ecb25f0e5cdb5b9b01025e7a183a1fe7e07db055780158a425",
     "retrieved_utc": "2026-12-25T06:14:50+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/cdcaf9bd57d1a1ec.zip"
+    "file": "sources/cdcaf9bd57d1a1ec.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "1 equity share (Rs.2) of Gayatri Highways Limited for every 1 Gayatri Projects share (Rs.2) held, in addition to the Gayatri Projects shares",
     "url": "https://nsearchives.nseindia.com/corporate/SEIntimationGHLAllotment_02022018170830_417.zip",
     "page": "SEIntimationGHLAllotment.pdf#1",
-    "quote": "1 (One) Equity share of Rs.2/- each (fully paid-up) of Gayatri Highways Limited (Resulting Company) \nissued and allotted for every 1 (One) Equity share of Rs .2/- each (fully paid-up) held by the \nshareholders in Gayatri Projects Limited",
+    "quote": "1 (One) Equity share of Rs.2/- each (fully paid-up) of Gayatri Highways Limited (Resulting Company) issued and allotted for every 1 (One) Equity share of Rs.2/- each (fully paid-up) held by the shareholders in Gayatri Projects Limited",
     "why": "All three agree; C's Rs.10 basis is the ratio as originally approved, before both companies sub-divided.",
     "decided_by": "referee",
     "sha256": "cdcaf9bd57d1a1ecb25f0e5cdb5b9b01025e7a183a1fe7e07db055780158a425",
     "retrieved_utc": "2026-12-25T06:14:50+00:00",
     "file": "sources/cdcaf9bd57d1a1ec.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Gayatri Highways Limited",
@@ -45933,34 +46005,37 @@
     "value": 1,
     "url": "https://nsearchives.nseindia.com/corporate/SEIntimationGHLAllotment_02022018170830_417.zip",
     "page": "SEIntimationGHLAllotment.pdf#1",
-    "quote": "1 (One) Equity share of Rs.2/- each (fully paid-up) of Gayatri Highways Limited (Resulting Company) issued and allotted for every 1 (One) Equity share of Rs .2/- each (fully paid-up) held by the shareholders in Gayatri Projects Limited",
+    "quote": "1 (One) Equity share of Rs.2/- each (fully paid-up) of Gayatri Highways Limited (Resulting Company) issued and allotted for every 1 (One) Equity share of Rs.2/- each (fully paid-up) held by the shareholders in Gayatri Projects Limited",
     "sha256": "cdcaf9bd57d1a1ecb25f0e5cdb5b9b01025e7a183a1fe7e07db055780158a425",
     "retrieved_utc": "2026-12-25T06:14:50+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/cdcaf9bd57d1a1ec.zip"
+    "file": "sources/cdcaf9bd57d1a1ec.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.com/corporate/SEIntimationGHLAllotment_02022018170830_417.zip",
     "page": "SEIntimationGHLAllotment.pdf#1",
-    "quote": "1 (One) Equity share of Rs.2/- each (fully paid-up) of Gayatri Highways Limited (Resulting Company) issued and allotted for every 1 (One) Equity share of Rs .2/- each (fully paid-up) held by the shareholders in Gayatri Projects Limited",
+    "quote": "1 (One) Equity share of Rs.2/- each (fully paid-up) of Gayatri Highways Limited (Resulting Company) issued and allotted for every 1 (One) Equity share of Rs.2/- each (fully paid-up) held by the shareholders in Gayatri Projects Limited",
     "sha256": "cdcaf9bd57d1a1ecb25f0e5cdb5b9b01025e7a183a1fe7e07db055780158a425",
     "retrieved_utc": "2026-12-25T06:14:50+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/cdcaf9bd57d1a1ec.zip"
+    "file": "sources/cdcaf9bd57d1a1ec.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2018-01-31",
     "url": "https://nsearchives.nseindia.com/corporate/Doc_18012018104925.zip",
     "page": "Annexure I- Notice of Book Date.pdf#1",
-    "quote": "Record Date has been fixed as 31° January, 2018",
+    "quote": "Record Date has been fixed as 31st January, 2018",
     "sha256": "6d903bd0407954020ecaf73e6d129cfa83f8d406ff5ec936c3f1166689ac422e",
     "retrieved_utc": "2026-12-24T17:05:39+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/6d903bd040795402.zip"
+    "file": "sources/6d903bd040795402.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2017-11-23",
@@ -45969,9 +46044,10 @@
     "quote": "the scheme has become effective from\n23.11.2017",
     "sha256": "9caee5bc203d83a25e7482f2a8f6fbc0cfaeaece76d41fbe03feb6288811f74c",
     "retrieved_utc": "2026-12-24T17:10:52+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/9caee5bc203d83a2.zip"
+    "file": "sources/9caee5bc203d83a2.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2018-01-30",
@@ -46029,13 +46105,14 @@
     "value": "1:1 stated on Rs.10 shares (each since split into 5 shares of Rs.2); the resulting company's shares are allotted as Rs.2 shares after its own sub-division",
     "url": "https://nsearchives.nseindia.com/corporate/Doc_18012018104925.zip",
     "page": "Annexure-II.pdf#3",
-    "quote": "in the ratio of 1 (One) equity share\n\nof “10/- (At present the “10 share split into 5 shares °2 each) each fully paid up\nheld by such member in the demerged company, 1 (One) equity share in the\nresulting company of ‘10/- each. The demerged company shareholders will be\nallotted 17,72,51,900 equity shares of © 2/- each (after sub-division of equity\n\nshares of GDPL from * 10/- each to ‘ 2/- each) fully paid in the resulting\n\ncompany.",
+    "quote": "in the ratio of 1 (One) equity share ... share split into 5 shares ... 1 (One) equity share in the resulting company ... allotted 17,72,51,900 equity shares",
     "why": "One page passage supports the Rs.10 statement and both sub-divisions (checked on the page image).",
     "decided_by": "referee",
     "sha256": "6d903bd0407954020ecaf73e6d129cfa83f8d406ff5ec936c3f1166689ac422e",
     "retrieved_utc": "2026-12-24T17:05:39+00:00",
     "file": "sources/6d903bd040795402.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -46047,8 +46124,9 @@
     "quote": "having face value of\nINR 10 each of Gayatri Domicile Private",
     "sha256": "22b4e14439c3f038b1ecf27f9098dd7377349788c9f12a14b4898d1032e15696",
     "retrieved_utc": "2026-12-25T06:16:12+00:00",
-    "quote_verified": false,
-    "file": "sources/22b4e14439c3f038.zip"
+    "quote_verified": true,
+    "file": "sources/22b4e14439c3f038.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-11-07",
@@ -46058,8 +46136,9 @@
     "quote": "All GPL shareholders will be issued one equity share of Resultant Company",
     "sha256": "1e13db65560e6805f9fb3e234fe15cefdbcee1d51cdacc2c15ad2b3334f4d3db",
     "retrieved_utc": "2026-12-25T06:14:57+00:00",
-    "quote_verified": false,
-    "file": "sources/1e13db65560e6805.zip"
+    "quote_verified": true,
+    "file": "sources/1e13db65560e6805.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-01-17",
@@ -46069,8 +46148,9 @@
     "quote": "(One) equity share in the",
     "sha256": "6d903bd0407954020ecaf73e6d129cfa83f8d406ff5ec936c3f1166689ac422e",
     "retrieved_utc": "2026-12-24T17:05:39+00:00",
-    "quote_verified": false,
-    "file": "sources/6d903bd040795402.zip"
+    "quote_verified": true,
+    "file": "sources/6d903bd040795402.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-02-02",
@@ -46094,8 +46174,9 @@
     "quote": "Unanimously approved Composite Scheme of Arrangement",
     "sha256": "22b4e14439c3f038b1ecf27f9098dd7377349788c9f12a14b4898d1032e15696",
     "retrieved_utc": "2026-12-25T06:16:12+00:00",
-    "quote_verified": false,
-    "file": "sources/22b4e14439c3f038.zip"
+    "quote_verified": true,
+    "file": "sources/22b4e14439c3f038.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-11-03",
@@ -46105,8 +46186,9 @@
     "quote": "has sanctioned the Composite scheme of arrangement",
     "sha256": "6d903bd0407954020ecaf73e6d129cfa83f8d406ff5ec936c3f1166689ac422e",
     "retrieved_utc": "2026-12-24T17:05:39+00:00",
-    "quote_verified": false,
-    "file": "sources/6d903bd040795402.zip"
+    "quote_verified": true,
+    "file": "sources/6d903bd040795402.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-11-23",
@@ -46116,8 +46198,9 @@
     "quote": "the scheme has become effective from",
     "sha256": "9caee5bc203d83a25e7482f2a8f6fbc0cfaeaece76d41fbe03feb6288811f74c",
     "retrieved_utc": "2026-12-24T17:10:52+00:00",
-    "quote_verified": false,
-    "file": "sources/9caee5bc203d83a2.zip"
+    "quote_verified": true,
+    "file": "sources/9caee5bc203d83a2.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-02-02",
@@ -46218,24 +46301,26 @@
     "value": "other_company_shares",
     "url": "https://nsearchives.nseindia.com/corporate/GRASIM_23062017171214.zip",
     "page": "GRASIM.pdf#1",
-    "quote": "ratio of 7 (Seven) fully paid up equity share of = 10/- (Rupees Ten) each of",
+    "quote": "ratio of 7 (Seven) fully paid up equity share of ₹ 10/- (Rupees Ten) each of ABCL credited as fully paid up for every 5 (Five) fully paid up equity shares of ₹ 2/- (Rupees Two) each, held by such shareholder in Grasim.",
     "sha256": "0743cd8c7fdf107cf52522f8670db5cac7e0dacd17d8c1fd2317f3765f117149",
     "retrieved_utc": "2026-12-24T17:06:03+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/0743cd8c7fdf107c.zip"
+    "file": "sources/0743cd8c7fdf107c.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "7 equity shares (Rs.10) of Aditya Birla Capital Limited for every 5 Grasim shares (Rs.2) held, in addition to the Grasim shares",
     "url": "https://nsearchives.nseindia.com/corporate/GRASIM_23062017171214.zip",
     "page": "GRASIM.pdf#1",
-    "quote": "ratio of 7 (Seven) fully paid up equity share of = 10/- (Rupees Ten) each of\nABCL credited as fully paid up for every 5 (Five) fully paid up equity shares of = 2/- (Rupees Two)\neach, held by such shareholder in Grasim.",
+    "quote": "ratio of 7 (Seven) fully paid up equity share of ₹ 10/- (Rupees Ten) each of ABCL credited as fully paid up for every 5 (Five) fully paid up equity shares of ₹ 2/- (Rupees Two) each, held by such shareholder in Grasim.",
     "why": "All readings agree; record-date letter checked on the page image.",
     "decided_by": "referee",
     "sha256": "0743cd8c7fdf107cf52522f8670db5cac7e0dacd17d8c1fd2317f3765f117149",
     "retrieved_utc": "2026-12-24T17:06:03+00:00",
     "file": "sources/0743cd8c7fdf107c.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Aditya Birla Capital Limited",
@@ -46244,53 +46329,58 @@
     "quote": "Aditya Birla Capital Limited (ABCL)",
     "sha256": "288ff47b6a56fc1dae1f93164dc6498aa3dabc8245bcb5dfe194679edb6ffa31",
     "retrieved_utc": "2026-12-25T06:19:10+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/288ff47b6a56fc1d.zip"
+    "file": "sources/288ff47b6a56fc1d.zip",
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 7,
     "url": "https://nsearchives.nseindia.com/corporate/GRASIM_23062017171214.zip",
     "page": "GRASIM.pdf#1",
-    "quote": "ratio of 7 (Seven) fully paid up equity share of = 10/- (Rupees Ten) each of",
+    "quote": "ratio of 7 (Seven) fully paid up equity share of ₹ 10/- (Rupees Ten) each of ABCL credited as fully paid up for every 5 (Five) fully paid up equity shares of ₹ 2/- (Rupees Two) each, held by such shareholder in Grasim.",
     "sha256": "0743cd8c7fdf107cf52522f8670db5cac7e0dacd17d8c1fd2317f3765f117149",
     "retrieved_utc": "2026-12-24T17:06:03+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/0743cd8c7fdf107c.zip"
+    "file": "sources/0743cd8c7fdf107c.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 5,
     "url": "https://nsearchives.nseindia.com/corporate/GRASIM_23062017171214.zip",
     "page": "GRASIM.pdf#1",
-    "quote": "for every 5 (Five) fully paid up equity shares of = 2/- (Rupees Two)",
+    "quote": "ratio of 7 (Seven) fully paid up equity share of ₹ 10/- (Rupees Ten) each of ABCL credited as fully paid up for every 5 (Five) fully paid up equity shares of ₹ 2/- (Rupees Two) each, held by such shareholder in Grasim.",
     "sha256": "0743cd8c7fdf107cf52522f8670db5cac7e0dacd17d8c1fd2317f3765f117149",
     "retrieved_utc": "2026-12-24T17:06:03+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/0743cd8c7fdf107c.zip"
+    "file": "sources/0743cd8c7fdf107c.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2017-07-20",
     "url": "https://nsearchives.nseindia.com/corporate/GRASIM_23062017171214.zip",
     "page": "GRASIM.pdf#1",
-    "quote": "the 20\" July 2017 as the “Record Date-2”",
+    "quote": "the 20th July 2017 as the “Record Date-2”",
     "sha256": "0743cd8c7fdf107cf52522f8670db5cac7e0dacd17d8c1fd2317f3765f117149",
     "retrieved_utc": "2026-12-24T17:06:03+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/0743cd8c7fdf107c.zip"
+    "file": "sources/0743cd8c7fdf107c.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2017-07-04",
     "url": "https://nsearchives.nseindia.com/corporate/EffectiveDateForDemerger_21062017185306_833.zip",
     "page": "EffectiveDateForDemerger.pdf#1",
-    "quote": "4'\" July 2017 to be the Effective Date-2",
+    "quote": "4th July 2017 to be the Effective Date-2",
     "sha256": "48f10d2748ba81317d5df6cf31fdeda66df039bbc1daeb45e9b72f3afe3b02a7",
     "retrieved_utc": "2026-12-25T06:18:03+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/48f10d2748ba8131.zip"
+    "file": "sources/48f10d2748ba8131.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2017-07-19",
@@ -46308,12 +46398,13 @@
     "value": "2017-08-14",
     "url": "https://nsearchives.nseindia.com/corporate/BSENSECostofAcquisition_13092017134016_512.zip",
     "page": "BSENSECostofAcquisition.pdf#2",
-    "quote": "On 14\" August 2017, ABCL has allotted 7 (Seven) fully paid up equity share",
+    "quote": "On 14th August 2017, ABCL has allotted 7 (Seven) fully paid up equity share",
     "sha256": "288ff47b6a56fc1dae1f93164dc6498aa3dabc8245bcb5dfe194679edb6ffa31",
     "retrieved_utc": "2026-12-25T06:19:10+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/288ff47b6a56fc1d.zip"
+    "file": "sources/288ff47b6a56fc1d.zip",
+    "verified_by": "page image"
    },
    "listing_date": {
     "value": "2017-09-01",
@@ -46379,8 +46470,9 @@
     "quote": "7 (Seven) equity shares of INR 10 (Indian Rupees Ten) each of Aditya Birla Financial",
     "sha256": "fcefec01a74e4e43bbb4bb3cbe730cc8db7de3c10b13bc6281ee9a7e08cf1ec8",
     "retrieved_utc": "2026-12-25T10:41:18+00:00",
-    "quote_verified": false,
-    "file": "sources/fcefec01a74e4e43.zip"
+    "quote_verified": true,
+    "file": "sources/fcefec01a74e4e43.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-10-06",
@@ -46399,22 +46491,24 @@
     "document": "Detailed note on scheme (filed 22 Jun 2017)",
     "url": "https://nsearchives.nseindia.com/corporate/Detailednote_22062017144604.zip",
     "page": "Detailednote.pdf#5",
-    "quote": "of Aditya Birta Financial Services for every",
+    "quote": "of Aditya Birla Financial Services for every",
     "sha256": "5a3cffeb39f5b8a06ca6731611b9a43aa1ccfebedaec9ab74ad977a9df09bc63",
     "retrieved_utc": "2026-12-25T06:18:21+00:00",
-    "quote_verified": false,
-    "file": "sources/5a3cffeb39f5b8a0.zip"
+    "quote_verified": true,
+    "file": "sources/5a3cffeb39f5b8a0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-06-23",
     "document": "Record Date-2 intimation",
     "url": "https://nsearchives.nseindia.com/corporate/GRASIM_23062017171214.zip",
     "page": "GRASIM.pdf#1",
-    "quote": "in the ratio of 7 (Seven) fully paid up equity share",
+    "quote": "ratio of 7 (Seven) fully paid up equity share of ₹ 10/- (Rupees Ten) each of ABCL credited as fully paid up for every 5 (Five) fully paid up equity shares of ₹ 2/- (Rupees Two) each, held by such shareholder in Grasim.",
     "sha256": "0743cd8c7fdf107cf52522f8670db5cac7e0dacd17d8c1fd2317f3765f117149",
     "retrieved_utc": "2026-12-24T17:06:03+00:00",
-    "quote_verified": false,
-    "file": "sources/0743cd8c7fdf107c.zip"
+    "quote_verified": true,
+    "file": "sources/0743cd8c7fdf107c.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-09-13",
@@ -46424,8 +46518,9 @@
     "quote": "ABCL has allotted 7 (Seven) fully paid up equity share",
     "sha256": "288ff47b6a56fc1dae1f93164dc6498aa3dabc8245bcb5dfe194679edb6ffa31",
     "retrieved_utc": "2026-12-25T06:19:10+00:00",
-    "quote_verified": false,
-    "file": "sources/288ff47b6a56fc1d.zip"
+    "quote_verified": true,
+    "file": "sources/288ff47b6a56fc1d.zip",
+    "verified_by": "page image"
    }
   ],
   "events": [
@@ -46434,22 +46529,24 @@
     "event": "Board approved composite scheme",
     "url": "https://nsearchives.nseindia.com/corporate/GrasimBSENSELODRDisclosures_12082016165619_060.zip",
     "page": "GrasimBSENSELODRDisclosures.pdf#3",
-    "quote": "The Board of Directors of Grasim in its meeting held on 11\" August 2016",
+    "quote": "The Board of Directors of Grasim in its meeting held on 11th August 2016",
     "sha256": "fcefec01a74e4e43bbb4bb3cbe730cc8db7de3c10b13bc6281ee9a7e08cf1ec8",
     "retrieved_utc": "2026-12-25T10:41:18+00:00",
-    "quote_verified": false,
-    "file": "sources/fcefec01a74e4e43.zip"
+    "quote_verified": true,
+    "file": "sources/fcefec01a74e4e43.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-06-01",
     "event": "NCLT Ahmedabad sanctions composite scheme",
     "url": "https://nsearchives.nseindia.com/corporate/GRASIMBSENSEINTIMATIONOFSANCTIONINGOFSCHEME_01062017183615_890.zip",
     "page": "GRASIMBSENSEINTIMATIONOFSANCTIONINGOFSCHEME.pdf#1",
-    "quote": "Limited and their respective shareholders and creditors has been sanctioned by the Hon",
+    "quote": "their respective shareholders and creditors has been sanctioned",
     "sha256": "87163bf33e63814b875156ae9e5a8c2d4f5b7e5f90a54b1c839a23ccd7645f61",
     "retrieved_utc": "2026-12-25T10:41:27+00:00",
-    "quote_verified": false,
-    "file": "sources/87163bf33e63814b.zip"
+    "quote_verified": true,
+    "file": "sources/87163bf33e63814b.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-07-01",
@@ -46459,8 +46556,9 @@
     "quote": "2017 will be the Effective Date-1 and the Appointed Date for the effectiveness of merger",
     "sha256": "a7f5cdbbeb14a28285de205f7c678fab4168504af0832b2fbc9836938003aa76",
     "retrieved_utc": "2026-12-24T17:32:36+00:00",
-    "quote_verified": false,
-    "file": "sources/a7f5cdbbeb14a282.zip"
+    "quote_verified": true,
+    "file": "sources/a7f5cdbbeb14a282.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-07-04",
@@ -46470,19 +46568,21 @@
     "quote": "to be the Effective Date-2 for the effectiveness of demerger",
     "sha256": "48f10d2748ba81317d5df6cf31fdeda66df039bbc1daeb45e9b72f3afe3b02a7",
     "retrieved_utc": "2026-12-25T06:18:03+00:00",
-    "quote_verified": false,
-    "file": "sources/48f10d2748ba8131.zip"
+    "quote_verified": true,
+    "file": "sources/48f10d2748ba8131.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-08-14",
     "event": "ABCL shares allotted",
     "url": "https://nsearchives.nseindia.com/corporate/BSENSECostofAcquisition_13092017134016_512.zip",
     "page": "BSENSECostofAcquisition.pdf#2",
-    "quote": "On 14\" August 2017, ABCL has allotted 7 (Seven) fully paid up equity share",
+    "quote": "On 14th August 2017, ABCL has allotted 7 (Seven) fully paid up equity share",
     "sha256": "288ff47b6a56fc1dae1f93164dc6498aa3dabc8245bcb5dfe194679edb6ffa31",
     "retrieved_utc": "2026-12-25T06:19:10+00:00",
-    "quote_verified": false,
-    "file": "sources/288ff47b6a56fc1d.zip"
+    "quote_verified": true,
+    "file": "sources/288ff47b6a56fc1d.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-09-01",
@@ -46501,11 +46601,12 @@
     "event": "Aditya Birla Chemicals amalgamation into Grasim effective (record date 2016-01-15, 1 for 16)",
     "url": "https://nsearchives.nseindia.in/corporate/Grasim_AdityaBirlaChem_RD_05Jan2015.zip",
     "page": "(3)BSENSRecordDateAmalgamationofABCILwithGrasim.pdf#1",
-    "quote": "the Effective Date of the Scheme is 4",
+    "quote": "the Effective Date of the Scheme is 4th January 2016",
     "sha256": "1a54cd09d297453d6faa69f237de08607e26b444f958840233ea11b3ab99646a",
     "retrieved_utc": "2026-12-25T11:35:35+00:00",
-    "quote_verified": false,
-    "file": "sources/1a54cd09d297453d.zip"
+    "quote_verified": true,
+    "file": "sources/1a54cd09d297453d.zip",
+    "verified_by": "page image"
    }
   ],
   "share_events": [
@@ -46546,13 +46647,14 @@
     "ex_date": "not found",
     "url": "https://nsearchives.nseindia.com/corporate/GRASIM_Record_20062017194834.zip",
     "page": "GRASIM_Record.pdf#1",
-    "quote": "fixed Thursday, the 6\" July 2017 as the “Record Date-1” for merger of \nABNL with Grasim",
+    "quote": "fixed Thursday, the 6th July 2017 as the “Record Date-1” for merger of ABNL with Grasim",
     "verdict": "settled",
     "field": "share_event",
     "sha256": "a7f5cdbbeb14a28285de205f7c678fab4168504af0832b2fbc9836938003aa76",
     "retrieved_utc": "2026-12-24T17:32:36+00:00",
     "file": "sources/a7f5cdbbeb14a282.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   ],
   "disputed_fields": [],
@@ -46691,12 +46793,13 @@
     "value": "2017-11-16",
     "url": "https://nsearchives.nseindia.com/corporate/Updates_15112017112221_316.zip",
     "page": "Updates.pdf#1",
-    "quote": "16, 2017 as the listing date for commencement of trading of equity shares of 5paisa Capital",
+    "quote": "November 16, 2017 as the listing date for commencement of trading of equity shares of 5paisa Capital",
     "sha256": "96d96aa16204f6a0d28600d8e2e2dfbc7f6eeef1e0c09155ad9376f3258e2bb4",
     "retrieved_utc": "2026-12-25T10:43:35+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/96d96aa16204f6a0.zip"
+    "file": "sources/96d96aa16204f6a0.zip",
+    "verified_by": "page image"
    },
    "cash_payment_date": {
     "value": "not applicable",
@@ -46707,12 +46810,13 @@
     "document": "Outcome of board meeting",
     "url": "https://nsearchives.nseindia.com/corporate/intimation_01102016142034_218.zip",
     "page": "intimation.pdf#1",
-    "quote": "ratio of 1 share of Rs 10 each of 5Paisa for every 25",
+    "quote": "September 30, 2016 ... ratio of 1 share of Rs 10 each of 5Paisa for every 25",
     "sha256": "3794c190e18f075c8d9553affab200ce1d467e65cd3e7595f44b0637476039ee",
     "retrieved_utc": "2026-12-25T10:44:19+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/3794c190e18f075c.zip"
+    "file": "sources/3794c190e18f075c.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 Rs.10 share of 5paisa Capital for every 25 Rs.2 shares of IIFL Holdings",
@@ -46737,8 +46841,9 @@
     "quote": "ratio of 1 share of Rs 10 each of 5Paisa for every 25",
     "sha256": "3794c190e18f075c8d9553affab200ce1d467e65cd3e7595f44b0637476039ee",
     "retrieved_utc": "2026-12-25T10:44:19+00:00",
-    "quote_verified": false,
-    "file": "sources/3794c190e18f075c.zip"
+    "quote_verified": true,
+    "file": "sources/3794c190e18f075c.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-10-04",
@@ -46748,8 +46853,9 @@
     "quote": "ratio of 1 shares of Rs.10/- each of 5Paisa for every 25 Equity Shares",
     "sha256": "faa675da67901fadcb5f938d6f402448c2f6b86071a3e733d4de10f2a6873549",
     "retrieved_utc": "2026-12-25T10:44:28+00:00",
-    "quote_verified": false,
-    "file": "sources/faa675da67901fad.zip"
+    "quote_verified": true,
+    "file": "sources/faa675da67901fad.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-10-06",
@@ -46771,8 +46877,9 @@
     "quote": "to the shareholders of the Company for every 25 fully paid up equity shares of Rs. 2/- each",
     "sha256": "f087a85d5181f60868bbadc37b02bc5c01919c854eddb9893a05f9540ec5fdf2",
     "retrieved_utc": "2026-12-25T10:43:17+00:00",
-    "quote_verified": false,
-    "file": "sources/f087a85d5181f608.zip"
+    "quote_verified": true,
+    "file": "sources/f087a85d5181f608.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-09-12",
@@ -46808,8 +46915,9 @@
     "quote": "considered and approved",
     "sha256": "3794c190e18f075c8d9553affab200ce1d467e65cd3e7595f44b0637476039ee",
     "retrieved_utc": "2026-12-25T10:44:19+00:00",
-    "quote_verified": false,
-    "file": "sources/3794c190e18f075c.zip"
+    "quote_verified": true,
+    "file": "sources/3794c190e18f075c.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-09-06",
@@ -46819,8 +46927,9 @@
     "quote": "is approved by NCLT, Mumbai vide its order dated September 06, 2017",
     "sha256": "81bf775b4e9c28e2d6b1a98962f405a0b52cb1515172898dbdd6f8dbb7f4262e",
     "retrieved_utc": "2026-12-24T17:06:22+00:00",
-    "quote_verified": false,
-    "file": "sources/81bf775b4e9c28e2.zip"
+    "quote_verified": true,
+    "file": "sources/81bf775b4e9c28e2.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-09-30",
@@ -46863,11 +46972,12 @@
     "event": "5paisa shares listed",
     "url": "https://nsearchives.nseindia.com/corporate/Updates_15112017112221_316.zip",
     "page": "Updates.pdf#1",
-    "quote": "2017 as the listing date for commencement of trading of equity shares of 5paisa Capital",
+    "quote": "November 16, 2017 as the listing date for commencement of trading of equity shares of 5paisa Capital",
     "sha256": "96d96aa16204f6a0d28600d8e2e2dfbc7f6eeef1e0c09155ad9376f3258e2bb4",
     "retrieved_utc": "2026-12-25T10:43:35+00:00",
-    "quote_verified": false,
-    "file": "sources/96d96aa16204f6a0.zip"
+    "quote_verified": true,
+    "file": "sources/96d96aa16204f6a0.zip",
+    "verified_by": "page image"
    }
   ],
   "share_events": [
@@ -47147,8 +47257,9 @@
     "quote": "have, inter alia, approved the draft Scheme",
     "sha256": "51107569a45ab21d0ebaca4c13ca4274ed58c4e6243da227fd4556c1be2a9e8a",
     "retrieved_utc": "2026-12-25T10:47:41+00:00",
-    "quote_verified": false,
-    "file": "sources/51107569a45ab21d.zip"
+    "quote_verified": true,
+    "file": "sources/51107569a45ab21d.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2019-05-15",
@@ -47196,8 +47307,9 @@
     "quote": "have, inter alia, approved the draft Scheme",
     "sha256": "51107569a45ab21d0ebaca4c13ca4274ed58c4e6243da227fd4556c1be2a9e8a",
     "retrieved_utc": "2026-12-25T10:47:41+00:00",
-    "quote_verified": false,
-    "file": "sources/51107569a45ab21d.zip"
+    "quote_verified": true,
+    "file": "sources/51107569a45ab21d.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2019-03-07",
@@ -47378,13 +47490,14 @@
     "ex_date": "not found",
     "url": "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/IM_IIFLWAM.pdf",
     "page": "224",
-    "quote": "4,50,00,000 shares held by IIFL Finance have been cancelled by the Company as \non June 06, 2019.",
+    "quote": "4,50,00,000 shares held by IIFL Finance have been cancelled by the Company as on June 06, 2019.",
     "verdict": "settled",
     "field": "share_event",
     "sha256": "efb822ecabbeb389302497b33a19a9e566348a759a78fc50235f5ab32aa1484c",
     "retrieved_utc": "2026-12-25T12:16:56+00:00",
     "file": "sources/efb822ecabbeb389.pdf",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   ],
   "disputed_fields": [],
@@ -47416,21 +47529,23 @@
     "quote": "1 shall be issued 50(Fifty) equity share of face value Rs.2(Rupees Two only) each",
     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
     "retrieved_utc": "2026-12-25T10:50:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/4530fa3524c67315.zip"
+    "file": "sources/4530fa3524c67315.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "50 equity shares (Rs.2) of JITF Infralogistics Limited for every 622 Jindal Saw shares (Rs.2) held, in addition to the Jindal Saw shares",
     "url": "https://nsearchives.nseindia.com/corporate/SE_12092016_JindalSaw_12092016164231_431.zip",
     "page": "SE_12092016_JindalSaw.pdf#2",
-    "quote": "such that for every 622(Six\nHundred twenty twojequity shares of face value Rs.2(Rupees:- two) each held in the Demerged\nCompany 1 as on the Demerger 1 Record Date, the equity shareholders of the Demerged Company\n1 shall be issued 50(Fifty) equity share of face value Rs.2(Rupees Two only) each credited as fully\npaid-up in the Resulting Company 1.",
+    "quote": "for every 622(Six Hundred twenty two)equity shares ... shall be issued 50(Fifty) equity share of face value Rs.2(Rupees Two only) each",
     "why": "All readings agree; ratio checked on the page image.",
     "decided_by": "referee",
     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
     "retrieved_utc": "2026-12-25T10:50:59+00:00",
     "file": "sources/4530fa3524c67315.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "JITF Infralogistics Limited",
@@ -47439,9 +47554,10 @@
     "quote": "who are entitled\nto the equity shares of JIL",
     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
     "retrieved_utc": "2026-12-25T10:50:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/4530fa3524c67315.zip"
+    "file": "sources/4530fa3524c67315.zip",
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 50,
@@ -47450,20 +47566,22 @@
     "quote": "1 shall be issued 50(Fifty) equity share of face value Rs.2(Rupees Two only) each",
     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
     "retrieved_utc": "2026-12-25T10:50:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/4530fa3524c67315.zip"
+    "file": "sources/4530fa3524c67315.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 622,
     "url": "https://nsearchives.nseindia.com/corporate/SE_12092016_JindalSaw_12092016164231_431.zip",
     "page": "SE_12092016_JindalSaw.pdf#2",
-    "quote": "such that for every 622(Six",
+    "quote": "for every 622(Six Hundred twenty two)equity shares ... shall be issued 50(Fifty) equity share of face value Rs.2(Rupees Two only) each",
     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
     "retrieved_utc": "2026-12-25T10:50:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/4530fa3524c67315.zip"
+    "file": "sources/4530fa3524c67315.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2016-08-27",
@@ -47472,9 +47590,10 @@
     "quote": "has fixed August 27, 2016 as the Record Date",
     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
     "retrieved_utc": "2026-12-25T10:50:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/4530fa3524c67315.zip"
+    "file": "sources/4530fa3524c67315.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2016-08-05",
@@ -47483,9 +47602,10 @@
     "quote": "became effective on August 05, 2016",
     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
     "retrieved_utc": "2026-12-25T10:50:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/4530fa3524c67315.zip"
+    "file": "sources/4530fa3524c67315.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2016-08-25",
@@ -47537,7 +47657,8 @@
     "sha256": "464f76d7df43a2d75b97ca79e2a60c0727d5b793e93ed684f19289c8581896f2",
     "retrieved_utc": "2026-12-24T16:58:05+00:00",
     "file": "sources/464f76d7df43a2d7.pdf",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "basis": {
     "value": "50 Rs.2 shares of JITF Infralogistics for every 622 Rs.2 shares of Jindal Saw",
@@ -47574,19 +47695,21 @@
     "quote": "share entitlement ratio such",
     "sha256": "d76dd605730bc4433ca381ab2a32ecb45465901c88a9daac2c51163bd23fada1",
     "retrieved_utc": "2026-12-24T17:11:19+00:00",
-    "quote_verified": false,
-    "file": "sources/d76dd605730bc443.zip"
+    "quote_verified": true,
+    "file": "sources/d76dd605730bc443.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-09-09",
     "document": "Cost of acquisition certificate (filed 12 Sep 2016)",
     "url": "https://nsearchives.nseindia.com/corporate/SE_12092016_JindalSaw_12092016164231_431.zip",
     "page": "SE_12092016_JindalSaw.pdf#2",
-    "quote": "equity shares of face value Rs.2(Rupees:- two) each held in the Demerged",
+    "quote": "for every 622(Six Hundred twenty two)equity shares ... shall be issued 50(Fifty) equity share of face value Rs.2(Rupees Two only) each",
     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
     "retrieved_utc": "2026-12-25T10:50:59+00:00",
-    "quote_verified": false,
-    "file": "sources/4530fa3524c67315.zip"
+    "quote_verified": true,
+    "file": "sources/4530fa3524c67315.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-08-09",
@@ -47608,8 +47731,9 @@
     "quote": "every 622 equity share of Rs. Two each held in Jindal Saw Limited",
     "sha256": "464f76d7df43a2d75b97ca79e2a60c0727d5b793e93ed684f19289c8581896f2",
     "retrieved_utc": "2026-12-24T16:58:05+00:00",
-    "quote_verified": false,
-    "file": "sources/464f76d7df43a2d7.pdf"
+    "quote_verified": true,
+    "file": "sources/464f76d7df43a2d7.pdf",
+    "verified_by": "page image"
    },
    {
     "date": "2017-10-04",
@@ -47633,19 +47757,21 @@
     "quote": "Sub: Outcome of the Board Meeting held on November 10, 2015",
     "sha256": "f81f682c0413309922a477f916ec3616d272f6e79f825f3e39003d29368accd6",
     "retrieved_utc": "2026-12-25T10:50:44+00:00",
-    "quote_verified": false,
-    "file": "sources/f81f682c04133099.zip"
+    "quote_verified": true,
+    "file": "sources/f81f682c04133099.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-07-08",
     "event": "Allahabad High Court sanctions scheme",
     "url": "https://nsearchives.nseindia.com/corporate/SE_12092016_JindalSaw_12092016164231_431.zip",
     "page": "SE_12092016_JindalSaw.pdf#2",
-    "quote": "sanctioned by the Hon’ble High Court of Judicature at Allahabad vide its order dated July 08, 2016",
+    "quote": "High Court of Judicature at Allahabad vide its order dated July 08, 2016",
     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
     "retrieved_utc": "2026-12-25T10:50:59+00:00",
-    "quote_verified": false,
-    "file": "sources/4530fa3524c67315.zip"
+    "quote_verified": true,
+    "file": "sources/4530fa3524c67315.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-08-05",
@@ -47655,8 +47781,9 @@
     "quote": "became effective on August 05, 2016",
     "sha256": "4530fa3524c673156eaa6ca68ad1f0539e3c74fe6362ef50cc37c780254c172d",
     "retrieved_utc": "2026-12-25T10:50:59+00:00",
-    "quote_verified": false,
-    "file": "sources/4530fa3524c67315.zip"
+    "quote_verified": true,
+    "file": "sources/4530fa3524c67315.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-09-07",
@@ -47740,79 +47867,86 @@
     "value": "other_company_shares",
     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
     "page": "JSL_RD.pdf#1",
-    "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1)\nequity share held by them in Jindal Stainless Limited",
+    "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1) equity share held by them in Jindal Stainless Limited, each fully paid-up.",
     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
     "retrieved_utc": "2026-12-24T17:07:15+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/3126a428b81d4db9.zip"
+    "file": "sources/3126a428b81d4db9.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "1 equity share (Rs.2) of Jindal Stainless (Hisar) Limited for every 1 Jindal Stainless share held, in addition to the Jindal Stainless shares",
     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
     "page": "JSL_RD.pdf#1",
-    "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1)\nequity share held by them in Jindal Stainless Limited, each fully paid-up.",
+    "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1) equity share held by them in Jindal Stainless Limited, each fully paid-up.",
     "why": "All readings agree; checked on the page image.",
     "decided_by": "referee",
     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
     "retrieved_utc": "2026-12-24T17:07:15+00:00",
     "file": "sources/3126a428b81d4db9.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Jindal Stainless (Hisar) Limited",
     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
     "page": "JSL_RD.pdf#1",
-    "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1)\nequity share held by them in Jindal Stainless Limited",
+    "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1) equity share held by them in Jindal Stainless Limited, each fully paid-up.",
     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
     "retrieved_utc": "2026-12-24T17:07:15+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/3126a428b81d4db9.zip"
+    "file": "sources/3126a428b81d4db9.zip",
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
     "page": "JSL_RD.pdf#1",
-    "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1)\nequity share held by them in Jindal Stainless Limited",
+    "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1) equity share held by them in Jindal Stainless Limited, each fully paid-up.",
     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
     "retrieved_utc": "2026-12-24T17:07:15+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/3126a428b81d4db9.zip"
+    "file": "sources/3126a428b81d4db9.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
     "page": "JSL_RD.pdf#1",
-    "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1)\nequity share held by them in Jindal Stainless Limited",
+    "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1) equity share held by them in Jindal Stainless Limited, each fully paid-up.",
     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
     "retrieved_utc": "2026-12-24T17:07:15+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/3126a428b81d4db9.zip"
+    "file": "sources/3126a428b81d4db9.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2015-11-21",
     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
     "page": "JSL_RD.pdf#1",
-    "quote": "21° November, 2015 being the record date",
+    "quote": "21st November, 2015 being the record date",
     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
     "retrieved_utc": "2026-12-24T17:07:15+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/3126a428b81d4db9.zip"
+    "file": "sources/3126a428b81d4db9.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2015-11-01",
     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
     "page": "JSL_RD.pdf#2",
-    "quote": "1*' November, 2015 (Effective Date 1)",
+    "quote": "1st November, 2015 (Effective Date 1)",
     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
     "retrieved_utc": "2026-12-24T17:07:15+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/3126a428b81d4db9.zip"
+    "file": "sources/3126a428b81d4db9.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2015-11-19",
@@ -47870,13 +48004,14 @@
     "value": "1 Rs.2 share of Jindal Stainless (Hisar) for every 1 Rs.2 share of Jindal Stainless",
     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
     "page": "JSL_RD.pdf#5",
-    "quote": "for every 1 (one) equity share having\n\nface value of Rs.2/ each held in (Jindal Stainless Limited) JSL as on the Record Dale\n\nequity shareholders of JSL shall be issued one equity share having face value of Rs.",
+    "quote": "for every 1 (one) equity share ... equity shareholders of JSL shall be issued one equity share",
     "why": "p5 gives Rs.2 on the held share; the second 'Rs.2' is under a stamp in the OCR (legible on the image, and stated cleanly on p1).",
     "decided_by": "referee",
     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
     "retrieved_utc": "2026-12-24T17:07:15+00:00",
     "file": "sources/3126a428b81d4db9.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -47888,19 +48023,21 @@
     "quote": "as per the share entitlement ratio of 1:1",
     "sha256": "f2d3357c0769a744b1724701577951e8c7cae5519869cf2dd0eac786d5ba1d4c",
     "retrieved_utc": "2026-12-25T10:56:32+00:00",
-    "quote_verified": false,
-    "file": "sources/f2d3357c0769a744.zip"
+    "quote_verified": true,
+    "file": "sources/f2d3357c0769a744.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-11-06",
     "document": "Record date announcement",
     "url": "https://nsearchives.nseindia.com/corporate/JSL_RD_09112015183245.zip",
     "page": "JSL_RD.pdf#1",
-    "quote": "equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1)",
+    "quote": "one (1) equity share having a face value of Rs.2/- each of Jindal Stainless (Hisar) Limited for every one (1) equity share held by them in Jindal Stainless Limited, each fully paid-up.",
     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
     "retrieved_utc": "2026-12-24T17:07:15+00:00",
-    "quote_verified": false,
-    "file": "sources/3126a428b81d4db9.zip"
+    "quote_verified": true,
+    "file": "sources/3126a428b81d4db9.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-08-12",
@@ -47936,8 +48073,9 @@
     "quote": "share entitlement ratio of 1:1",
     "sha256": "f2d3357c0769a744b1724701577951e8c7cae5519869cf2dd0eac786d5ba1d4c",
     "retrieved_utc": "2026-12-25T10:56:32+00:00",
-    "quote_verified": false,
-    "file": "sources/f2d3357c0769a744.zip"
+    "quote_verified": true,
+    "file": "sources/f2d3357c0769a744.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-09-21",
@@ -47947,8 +48085,9 @@
     "quote": "has approved the",
     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
     "retrieved_utc": "2026-12-24T17:07:15+00:00",
-    "quote_verified": false,
-    "file": "sources/3126a428b81d4db9.zip"
+    "quote_verified": true,
+    "file": "sources/3126a428b81d4db9.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-11-01",
@@ -47958,8 +48097,9 @@
     "quote": "Effective Date 1",
     "sha256": "3126a428b81d4db90cbaea13ff5945f6e2bf9a694d4231bd3ce358505f19f76c",
     "retrieved_utc": "2026-12-24T17:07:15+00:00",
-    "quote_verified": false,
-    "file": "sources/3126a428b81d4db9.zip"
+    "quote_verified": true,
+    "file": "sources/3126a428b81d4db9.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2015-11-25",
@@ -48048,57 +48188,62 @@
     "value": "other_company_shares",
     "url": "https://nsearchives.nseindia.com/corporate/Marico.zip",
     "page": "Marico_update.pdf#1",
-    "quote": "Kaya shall be\nissued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each",
+    "quote": "1 (One) fully paid-up Equity Share of INR 10 (Rupees Ten) each of Marico Kaya shall be issued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b116156654bc69c8.zip"
+    "file": "sources/b116156654bc69c8.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "1 Marico Kaya Enterprises share (Rs.10) for every 50 Marico shares (Re.1); Marico shares retained, fractions sold for cash; the same ex-date also carried a first interim dividend",
     "url": "https://nsearchives.nseindia.com/corporate/Marico.zip",
     "page": "Marico_synopsis.pdf#2",
-    "quote": "1 (One) fully paid Equity Share of INR 10 (Rupees Ten) each of MaKE shall be issued and allotted\nfor every 50 (Fifty) fully paid Equity Shares of INR 1 (Rupee One) each held in Marico.",
+    "quote": "1 (One) fully paid Equity Share of INR 10 (Rupees Ten) each of MaKE shall be issued and allotted for every 50 (Fifty) fully paid Equity Shares of INR 1 (Rupee One) each held in Marico.",
     "why": "Same ratio in all readings; the dividend mentioned by B and C is additional cash on the same record date.",
     "decided_by": "referee",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
     "file": "sources/b116156654bc69c8.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Marico Kaya Enterprises Limited",
     "url": "https://nsearchives.nseindia.com/corporate/Marico.zip",
     "page": "Marico_update.pdf#1",
-    "quote": "Equity Share of INR 10 (Rupees Ten) each of Marico Kaya",
+    "quote": "1 (One) fully paid-up Equity Share of INR 10 (Rupees Ten) each of Marico Kaya shall be issued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b116156654bc69c8.zip"
+    "file": "sources/b116156654bc69c8.zip",
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.com/corporate/Marico.zip",
     "page": "Marico_update.pdf#1",
-    "quote": "Equity Share of INR 10 (Rupees Ten) each of Marico Kaya",
+    "quote": "1 (One) fully paid-up Equity Share of INR 10 (Rupees Ten) each of Marico Kaya shall be issued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b116156654bc69c8.zip"
+    "file": "sources/b116156654bc69c8.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 50,
     "url": "https://nsearchives.nseindia.com/corporate/Marico.zip",
     "page": "Marico_update.pdf#1",
-    "quote": "Kaya shall be\nissued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each",
+    "quote": "1 (One) fully paid-up Equity Share of INR 10 (Rupees Ten) each of Marico Kaya shall be issued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b116156654bc69c8.zip"
+    "file": "sources/b116156654bc69c8.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2013-11-05",
@@ -48107,9 +48252,10 @@
     "quote": "Fixed November 5, 2013 as the record date",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b116156654bc69c8.zip"
+    "file": "sources/b116156654bc69c8.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2013-10-17",
@@ -48118,9 +48264,10 @@
     "quote": "Accordingly October 17, 2013 becomes the effective",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b116156654bc69c8.zip"
+    "file": "sources/b116156654bc69c8.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2013-11-01",
@@ -48189,13 +48336,14 @@
     "value": "1 MaKE share of INR 10 for every 50 Marico shares of INR 1",
     "url": "https://nsearchives.nseindia.com/corporate/Marico.zip",
     "page": "Marico_synopsis.pdf#2",
-    "quote": "1 (One) fully paid Equity Share of INR 10 (Rupees Ten) each of MaKE shall be issued and allotted\nfor every 50 (Fifty) fully paid Equity Shares of INR 1 (Rupee One) each held in Marico.",
+    "quote": "1 (One) fully paid Equity Share of INR 10 (Rupees Ten) each of MaKE shall be issued and allotted for every 50 (Fifty) fully paid Equity Shares of INR 1 (Rupee One) each held in Marico.",
     "why": "Both face values in one sentence.",
     "decided_by": "referee",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
     "file": "sources/b116156654bc69c8.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -48216,11 +48364,12 @@
     "document": "Update on scheme / record date",
     "url": "https://nsearchives.nseindia.com/corporate/Marico.zip",
     "page": "Marico_update.pdf#1",
-    "quote": "issued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each",
+    "quote": "1 (One) fully paid-up Equity Share of INR 10 (Rupees Ten) each of Marico Kaya shall be issued and allotted for every 50 (Fifty) fully paid-up Equity Shares of INR 1 (Rupee One) each",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
-    "quote_verified": false,
-    "file": "sources/b116156654bc69c8.zip"
+    "quote_verified": true,
+    "file": "sources/b116156654bc69c8.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-11-18",
@@ -48292,8 +48441,9 @@
     "quote": "vide an order passed on September 27, 2013",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
-    "quote_verified": false,
-    "file": "sources/b116156654bc69c8.zip"
+    "quote_verified": true,
+    "file": "sources/b116156654bc69c8.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-10-17",
@@ -48303,8 +48453,9 @@
     "quote": "Accordingly October 17, 2013 becomes the effective",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
-    "quote_verified": false,
-    "file": "sources/b116156654bc69c8.zip"
+    "quote_verified": true,
+    "file": "sources/b116156654bc69c8.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-11-09",
@@ -48356,8 +48507,9 @@
     "quote": "stand cancelled without any",
     "sha256": "b116156654bc69c87373d023160894353e45713990c318bc6bd7d8f5e7a88467",
     "retrieved_utc": "2026-12-24T17:08:22+00:00",
-    "quote_verified": false,
-    "file": "sources/b116156654bc69c8.zip"
+    "quote_verified": true,
+    "file": "sources/b116156654bc69c8.zip",
+    "verified_by": "page image"
    }
   ],
   "disputed_fields": [],
@@ -48389,9 +48541,10 @@
     "quote": "in the ratio of 1:1, pursuant to Part II of the\nScheme of Arrangement",
     "sha256": "e2a5bc931404e180fea40f83fcbef4a13e74d78cf42b5f9d9d6a9ebef29e3699",
     "retrieved_utc": "2026-12-24T17:12:54+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/e2a5bc931404e180.zip"
+    "file": "sources/e2a5bc931404e180.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "1 equity share of Majesco Limited (formerly Minefields Computers) for every 1 Mastek share held; Mastek shares retained",
@@ -48426,9 +48579,10 @@
     "quote": "in the ratio of 1:1, pursuant to Part II of the\nScheme of Arrangement",
     "sha256": "e2a5bc931404e180fea40f83fcbef4a13e74d78cf42b5f9d9d6a9ebef29e3699",
     "retrieved_utc": "2026-12-24T17:12:54+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/e2a5bc931404e180.zip"
+    "file": "sources/e2a5bc931404e180.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 1,
@@ -48437,9 +48591,10 @@
     "quote": "in the ratio of 1:1, pursuant to Part II of the\nScheme of Arrangement",
     "sha256": "e2a5bc931404e180fea40f83fcbef4a13e74d78cf42b5f9d9d6a9ebef29e3699",
     "retrieved_utc": "2026-12-24T17:12:54+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/e2a5bc931404e180.zip"
+    "file": "sources/e2a5bc931404e180.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2015-06-15",
@@ -48448,9 +48603,10 @@
     "quote": "has decided June 15, 2015 as the Record date",
     "sha256": "e2a5bc931404e180fea40f83fcbef4a13e74d78cf42b5f9d9d6a9ebef29e3699",
     "retrieved_utc": "2026-12-24T17:12:54+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/e2a5bc931404e180.zip"
+    "file": "sources/e2a5bc931404e180.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2015-06-01",
@@ -48553,8 +48709,9 @@
     "quote": "in the ratio of 1:1",
     "sha256": "e2a5bc931404e180fea40f83fcbef4a13e74d78cf42b5f9d9d6a9ebef29e3699",
     "retrieved_utc": "2026-12-24T17:12:54+00:00",
-    "quote_verified": false,
-    "file": "sources/e2a5bc931404e180.zip"
+    "quote_verified": true,
+    "file": "sources/e2a5bc931404e180.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-05-18",
@@ -48708,33 +48865,36 @@
     "quote": "One equity share of Rs. 2/- each of Resulting Company 1 for every one",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/825ae5fb9709adbb.zip"
+    "file": "sources/825ae5fb9709adbb.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "Per Rs.2 share held: 1 new Max India share (Rs.2) per 1, and 1 Max Ventures and Industries share (Rs.10) per 5; the listed company (Max Financial Services) retained",
     "url": "https://nsearchives.nseindia.com/corporate/SEDISCLOSURE_15012016142542_138.zip",
     "page": "SEDISCLOSURE.PDF#2",
-    "quote": "One equity share of Rs. 2/- each of Resulting Company 1 for every one\nequity share of Rs. 2/- each; and\n\n. One equity share of Rs. 10/- each of Resulting Company 2 for every five\nequity shares of Rs. 2/- each.",
+    "quote": "One equity share of Rs. 2/- each of Resulting Company 1 for every one equity share of Rs. 2/- each; and ... One equity share of Rs. 10/- each of Resulting Company 2 for every five equity shares of Rs. 2/- each.",
     "why": "All readings give the same two legs.",
     "decided_by": "referee",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
     "file": "sources/825ae5fb9709adbb.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Max India Limited",
     "url": "https://nsearchives.nseindia.com/corporate/SEdisclosure13072016_13072016121817_127.zip",
     "page": "SEdisclosure13072016.pdf#1",
-    "quote": "Max India Limited (formerly ‘Taurus\n\nVentures Limited",
+    "quote": "Max India Limited",
     "why": "Resulting Company 1 (ex-Taurus Ventures); C also names the second leg.",
     "decided_by": "referee",
     "sha256": "2aa8f90a5f05d28bbd1872a226bcc6192a577a3553933f35aa38d8c8a2c350de",
     "retrieved_utc": "2026-12-25T11:12:44+00:00",
     "file": "sources/2aa8f90a5f05d28b.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 1,
@@ -48743,9 +48903,10 @@
     "quote": "One equity share of Rs. 2/- each of Resulting Company 1 for every one",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/825ae5fb9709adbb.zip"
+    "file": "sources/825ae5fb9709adbb.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 1,
@@ -48754,9 +48915,10 @@
     "quote": "One equity share of Rs. 2/- each of Resulting Company 1 for every one",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/825ae5fb9709adbb.zip"
+    "file": "sources/825ae5fb9709adbb.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2016-01-28",
@@ -48765,9 +48927,10 @@
     "quote": "Thursday, January 28, 2016, as the Record Date",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/825ae5fb9709adbb.zip"
+    "file": "sources/825ae5fb9709adbb.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2016-01-15",
@@ -48776,9 +48939,10 @@
     "quote": "thereby\nachieving the Effective Date today, i.e., January 15, 2016",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/825ae5fb9709adbb.zip"
+    "file": "sources/825ae5fb9709adbb.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2016-01-27",
@@ -48812,9 +48976,10 @@
     "quote": "One equity share of Rs. 10/- each of Resulting Company 2 for every five",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/825ae5fb9709adbb.zip"
+    "file": "sources/825ae5fb9709adbb.zip",
+    "verified_by": "page image"
    },
    "old_shares_2": {
     "value": 5,
@@ -48823,9 +48988,10 @@
     "quote": "One equity share of Rs. 10/- each of Resulting Company 2 for every five",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/825ae5fb9709adbb.zip"
+    "file": "sources/825ae5fb9709adbb.zip",
+    "verified_by": "page image"
    },
    "allotment_date": {
     "value": "2016-05-14",
@@ -48834,9 +49000,10 @@
     "quote": "Max India Limited, in its Board meeting held on May 14, 2016 allotted",
     "sha256": "698e181dd44ee419a4052d052eeae925574dc819e5a2db12b0b2539102b35d4c",
     "retrieved_utc": "2026-12-25T11:12:11+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/698e181dd44ee419.zip"
+    "file": "sources/698e181dd44ee419.zip",
+    "verified_by": "page image"
    },
    "listing_date": {
     "value": "2016-07-14",
@@ -48845,9 +49012,10 @@
     "quote": "will commence trading at BSE and NSE w.e.f. July 14, 2016",
     "sha256": "2aa8f90a5f05d28bbd1872a226bcc6192a577a3553933f35aa38d8c8a2c350de",
     "retrieved_utc": "2026-12-25T11:12:44+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/2aa8f90a5f05d28b.zip"
+    "file": "sources/2aa8f90a5f05d28b.zip",
+    "verified_by": "page image"
    },
    "cash_payment_date": {
     "value": "not applicable",
@@ -48870,13 +49038,14 @@
     "value": "Ratios stated on Rs.2 shares of the demerged company: 1 Rs.2 share of Resulting Company 1 per 1; 1 Rs.10 share of Resulting Company 2 per 5",
     "url": "https://nsearchives.nseindia.com/corporate/SEDISCLOSURE_15012016142542_138.zip",
     "page": "SEDISCLOSURE.PDF#2",
-    "quote": "One equity share of Rs. 2/- each of Resulting Company 1 for every one\nequity share of Rs. 2/- each; and\n\n. One equity share of Rs. 10/- each of Resulting Company 2 for every five\nequity shares of Rs. 2/- each.",
+    "quote": "One equity share of Rs. 2/- each of Resulting Company 1 for every one equity share of Rs. 2/- each; and ... One equity share of Rs. 10/- each of Resulting Company 2 for every five equity shares of Rs. 2/- each.",
     "why": "One passage gives all face values; both readings match it.",
     "decided_by": "referee",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
     "file": "sources/825ae5fb9709adbb.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "allotment_date_2": {
     "value": "2016-03-07",
@@ -48897,9 +49066,10 @@
     "quote": "MVIL will commence trading at BSE and NSE w.e.f. June 22, 2016",
     "sha256": "02ab08bf7ce5e02b0886da64b952ee5ffa31b41f8a35fd6c9c9ea91307dd45e4",
     "retrieved_utc": "2026-12-25T11:12:29+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/02ab08bf7ce5e02b.zip"
+    "file": "sources/02ab08bf7ce5e02b.zip",
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -48923,8 +49093,9 @@
     "quote": "One equity share of Rs. 2/- each of Resulting Company 1 for every one",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
-    "quote_verified": false,
-    "file": "sources/825ae5fb9709adbb.zip"
+    "quote_verified": true,
+    "file": "sources/825ae5fb9709adbb.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-01-19",
@@ -48934,8 +49105,9 @@
     "quote": "Resulting Company 2 to be issued for every 5 (five) equity shares of Rs. 2/- each of",
     "sha256": "3a1becf52c79980a61f283294de859550304c8ca1f1d64f436f298e3ca1d0da1",
     "retrieved_utc": "2026-12-24T17:08:27+00:00",
-    "quote_verified": false,
-    "file": "sources/3a1becf52c79980a.zip"
+    "quote_verified": true,
+    "file": "sources/3a1becf52c79980a.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-05-10",
@@ -48957,8 +49129,9 @@
     "quote": "one equity share of Rs. 2/- each of Max India Limited",
     "sha256": "698e181dd44ee419a4052d052eeae925574dc819e5a2db12b0b2539102b35d4c",
     "retrieved_utc": "2026-12-25T11:12:11+00:00",
-    "quote_verified": false,
-    "file": "sources/698e181dd44ee419.zip"
+    "quote_verified": true,
+    "file": "sources/698e181dd44ee419.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-06-21",
@@ -48977,11 +49150,12 @@
     "document": "Max India audited results FY2016, note 1",
     "url": "https://nsearchives.nseindia.in/corporate/Maxindiaresults_26052016092206_079.zip",
     "page": "Maxindiaresults.pdf#6",
-    "quote": "one equity shure:of Rs. 2+ each in the Company",
+    "quote": "one equity share of Rs. 2/- each in the Company",
     "sha256": "9c9808bdadde208be3d3b58f9c8934babff7763f490d8078e504144f3b546402",
     "retrieved_utc": "2026-12-25T11:13:00+00:00",
-    "quote_verified": false,
-    "file": "sources/9c9808bdadde208b.zip"
+    "quote_verified": true,
+    "file": "sources/9c9808bdadde208b.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-10-17",
@@ -49017,8 +49191,9 @@
     "quote": "vide its order dated December 14, 2015",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
-    "quote_verified": false,
-    "file": "sources/825ae5fb9709adbb.zip"
+    "quote_verified": true,
+    "file": "sources/825ae5fb9709adbb.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-01-15",
@@ -49028,8 +49203,9 @@
     "quote": "achieving the Effective Date today",
     "sha256": "825ae5fb9709adbba700c0e99c7c4c2bc21aa492b9afcf315d34ee59879ec55f",
     "retrieved_utc": "2026-12-24T17:10:12+00:00",
-    "quote_verified": false,
-    "file": "sources/825ae5fb9709adbb.zip"
+    "quote_verified": true,
+    "file": "sources/825ae5fb9709adbb.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-03-07",
@@ -49051,8 +49227,9 @@
     "quote": "May 14, 2016 allotted",
     "sha256": "698e181dd44ee419a4052d052eeae925574dc819e5a2db12b0b2539102b35d4c",
     "retrieved_utc": "2026-12-25T11:12:11+00:00",
-    "quote_verified": false,
-    "file": "sources/698e181dd44ee419.zip"
+    "quote_verified": true,
+    "file": "sources/698e181dd44ee419.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-06-22",
@@ -49062,8 +49239,9 @@
     "quote": "w.e.f. June 22, 2016",
     "sha256": "02ab08bf7ce5e02b0886da64b952ee5ffa31b41f8a35fd6c9c9ea91307dd45e4",
     "retrieved_utc": "2026-12-25T11:12:29+00:00",
-    "quote_verified": false,
-    "file": "sources/02ab08bf7ce5e02b.zip"
+    "quote_verified": true,
+    "file": "sources/02ab08bf7ce5e02b.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-07-14",
@@ -49073,19 +49251,21 @@
     "quote": "w.e.f. July 14, 2016",
     "sha256": "2aa8f90a5f05d28bbd1872a226bcc6192a577a3553933f35aa38d8c8a2c350de",
     "retrieved_utc": "2026-12-25T11:12:44+00:00",
-    "quote_verified": false,
-    "file": "sources/2aa8f90a5f05d28b.zip"
+    "quote_verified": true,
+    "file": "sources/2aa8f90a5f05d28b.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-05-14",
     "event": "Max India allots shares; its pre-scheme capital cancelled",
     "url": "https://nsearchives.nseindia.in/corporate/Maxindiaresults_26052016092206_079.zip",
     "page": "Maxindiaresults.pdf#6",
-    "quote": "existing equity capital ef the Comp",
+    "quote": "existing equity capital of the Company ... has been cancelled",
     "sha256": "9c9808bdadde208be3d3b58f9c8934babff7763f490d8078e504144f3b546402",
     "retrieved_utc": "2026-12-25T11:13:00+00:00",
-    "quote_verified": false,
-    "file": "sources/9c9808bdadde208b.zip"
+    "quote_verified": true,
+    "file": "sources/9c9808bdadde208b.zip",
+    "verified_by": "page image"
    }
   ],
   "share_events": [
@@ -49124,11 +49304,12 @@
     "ex_date": "not found",
     "url": "https://nsearchives.nseindia.com/corporate/Maxindiaresults_26052016092206_079.zip",
     "page": "Maxindiaresults.pdf#11",
-    "quote": "Of the Company shill'stand cancelled",
+    "quote": "of the Company shall stand cancelled",
     "sha256": "9c9808bdadde208be3d3b58f9c8934babff7763f490d8078e504144f3b546402",
     "retrieved_utc": "2026-12-25T11:13:00+00:00",
-    "quote_verified": false,
-    "file": "sources/9c9808bdadde208b.zip"
+    "quote_verified": true,
+    "file": "sources/9c9808bdadde208b.zip",
+    "verified_by": "page image"
    }
   ],
   "disputed_fields": [],
@@ -49156,12 +49337,13 @@
     "value": "other_company_shares",
     "url": "https://nsearchives.nseindia.com/corporate/Relcap_record_251.zip",
     "page": "Relcap_record.pdf#1",
-    "quote": "Equity Shares of Rs.10/- of RHFL is to be issued and allotted to the\nshareholders of RCap in the ratio of 1:1.",
+    "quote": "Equity Shares of Rs.10/- of RHFL is to be issued and allotted to the shareholders of RCap in the ratio of 1:1.",
     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
     "retrieved_utc": "2026-12-24T17:10:06+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/a010bae2db1902e0.zip"
+    "file": "sources/a010bae2db1902e0.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "1 equity share (Rs.10) of Reliance Home Finance Limited for every 1 Reliance Capital share (Rs.10) held; Reliance Capital shares retained",
@@ -49180,34 +49362,37 @@
     "value": "Reliance Home Finance Limited",
     "url": "https://nsearchives.nseindia.com/corporate/Relcap_record_251.zip",
     "page": "Relcap_record.pdf#1",
-    "quote": "Reliance Home Finance Limited (“RHFL”",
+    "quote": "Reliance Home Finance Limited",
     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
     "retrieved_utc": "2026-12-24T17:10:06+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/a010bae2db1902e0.zip"
+    "file": "sources/a010bae2db1902e0.zip",
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.com/corporate/Relcap_record_251.zip",
     "page": "Relcap_record.pdf#1",
-    "quote": "Equity Shares of Rs.10/- of RHFL is to be issued and allotted to the\nshareholders of RCap in the ratio of 1:1.",
+    "quote": "Equity Shares of Rs.10/- of RHFL is to be issued and allotted to the shareholders of RCap in the ratio of 1:1.",
     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
     "retrieved_utc": "2026-12-24T17:10:06+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/a010bae2db1902e0.zip"
+    "file": "sources/a010bae2db1902e0.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.com/corporate/Relcap_record_251.zip",
     "page": "Relcap_record.pdf#1",
-    "quote": "Equity Shares of Rs.10/- of RHFL is to be issued and allotted to the\nshareholders of RCap in the ratio of 1:1.",
+    "quote": "Equity Shares of Rs.10/- of RHFL is to be issued and allotted to the shareholders of RCap in the ratio of 1:1.",
     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
     "retrieved_utc": "2026-12-24T17:10:06+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/a010bae2db1902e0.zip"
+    "file": "sources/a010bae2db1902e0.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2017-09-06",
@@ -49216,9 +49401,10 @@
     "quote": "Wednesday, September 6, 2017 as Record Date",
     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
     "retrieved_utc": "2026-12-24T17:10:06+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/a010bae2db1902e0.zip"
+    "file": "sources/a010bae2db1902e0.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2017-09-05",
@@ -49333,8 +49519,9 @@
     "quote": "shareholders of RCap in the ratio of 1:1",
     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
     "retrieved_utc": "2026-12-24T17:10:06+00:00",
-    "quote_verified": false,
-    "file": "sources/a010bae2db1902e0.zip"
+    "quote_verified": true,
+    "file": "sources/a010bae2db1902e0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-08-28",
@@ -49356,8 +49543,9 @@
     "quote": "Reliance Home Finance Limited for every 1",
     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
     "retrieved_utc": "2026-12-24T17:10:06+00:00",
-    "quote_verified": false,
-    "file": "sources/a010bae2db1902e0.zip"
+    "quote_verified": true,
+    "file": "sources/a010bae2db1902e0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-09-22",
@@ -49391,8 +49579,9 @@
     "quote": "Equity Share of Rs.10 each fully paid-up of Reliance Home Finance Limited for every 1",
     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
     "retrieved_utc": "2026-12-24T17:10:06+00:00",
-    "quote_verified": false,
-    "file": "sources/a010bae2db1902e0.zip"
+    "quote_verified": true,
+    "file": "sources/a010bae2db1902e0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-09-20",
@@ -49440,8 +49629,9 @@
     "quote": "vide Order dated August 10, 2017",
     "sha256": "a010bae2db1902e0f10f21a148e4538d7f7bed8780a9d84e08425af3ae96f2d8",
     "retrieved_utc": "2026-12-24T17:10:06+00:00",
-    "quote_verified": false,
-    "file": "sources/a010bae2db1902e0.zip"
+    "quote_verified": true,
+    "file": "sources/a010bae2db1902e0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-09-05",
@@ -49580,13 +49770,14 @@
     "value": "1 equity share of Re 1 of Sintex Plastics Technology Limited for every 1 equity share of Re 1 of Sintex Industries Limited held (two demerger legs of 1 for every 2 each); Sintex Industries shares retained",
     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
-    "quote": "have been issued and\nallotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One)\nequity share of INR 1/- each",
+    "quote": "have been issued and allotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One) equity share of INR 1/- each fully paid up and held by such equity shareholder in the Company",
     "why": "Allotment letter states the combined ratio; the legs are in the record date note, and retention follows from the demerger (IM_SPTL p68 'mirror shareholding'), not from this quote. The record date note (RD_530.zip, Note on Scheme of Arrangement.pdf#2) states two legs of 1 for every 2, and the allotment letter states the combined 1 for every 1; C's 2-and-2 is the same ratio summed by the reader and is not printed.",
     "decided_by": "referee",
     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
     "retrieved_utc": "2026-12-25T06:15:57+00:00",
     "file": "sources/5dfb5f4ff66c2471.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Sintex Plastics Technology Limited",
@@ -49604,25 +49795,27 @@
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
-    "quote": "have been issued and\nallotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One)\nequity share of INR 1/- each",
+    "quote": "have been issued and allotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One) equity share of INR 1/- each fully paid up and held by such equity shareholder in the Company",
     "why": "The record date note (RD_530.zip, Note on Scheme of Arrangement.pdf#2) states two legs of 1 for every 2, and the allotment letter states the combined 1 for every 1; C's 2-and-2 is the same ratio summed by the reader and is not printed.",
     "decided_by": "referee",
     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
     "retrieved_utc": "2026-12-25T06:15:57+00:00",
     "file": "sources/5dfb5f4ff66c2471.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
-    "quote": "have been issued and\nallotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One)\nequity share of INR 1/- each",
+    "quote": "have been issued and allotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One) equity share of INR 1/- each fully paid up and held by such equity shareholder in the Company",
     "why": "The record date note (RD_530.zip, Note on Scheme of Arrangement.pdf#2) states two legs of 1 for every 2, and the allotment letter states the combined 1 for every 1; C's 2-and-2 is the same ratio summed by the reader and is not printed.",
     "decided_by": "referee",
     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
     "retrieved_utc": "2026-12-25T06:15:57+00:00",
     "file": "sources/5dfb5f4ff66c2471.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2017-05-26",
@@ -49631,9 +49824,10 @@
     "quote": "Sintex Industries has fixed 26 May 2017 as the Record Date",
     "sha256": "4f4c3a47cb9e6ec39dd68f0ac55e4f4858e1e3d4bcb665cc98663d4e683bd082",
     "retrieved_utc": "2026-12-25T06:16:06+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/4f4c3a47cb9e6ec3.zip"
+    "file": "sources/4f4c3a47cb9e6ec3.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2017-05-12",
@@ -49703,13 +49897,14 @@
     "value": "1 Sintex Plastics Technology share of Re 1 for every 1 Sintex Industries share of Re 1 held on the record date (May 26, 2017)",
     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
-    "quote": "have been issued and\nallotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One)\nequity share of INR 1/- each",
+    "quote": "have been issued and allotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One) equity share of INR 1/- each fully paid up and held by such equity shareholder in the Company",
     "why": "Page image checked; A's quote alone does not carry the ratio or face value, B's does; B's 1-for-2-per-leg wording comes from the record date note.",
     "decided_by": "referee",
     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
     "retrieved_utc": "2026-12-25T06:15:57+00:00",
     "file": "sources/5dfb5f4ff66c2471.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -49721,19 +49916,21 @@
     "quote": "one equity share of Sintex Plastics Technology",
     "sha256": "eaba60d1bae11529c3dd641866a4ff09cf0798f6fc257973a7d08ff835b2afa6",
     "retrieved_utc": "2026-12-25T06:15:48+00:00",
-    "quote_verified": false,
-    "file": "sources/eaba60d1bae11529.zip"
+    "quote_verified": true,
+    "file": "sources/eaba60d1bae11529.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-09-29",
     "document": "Press release on composite scheme",
     "url": "https://nsearchives.nseindia.com/corporate/PressRelease_29092016135730_257.zip",
     "page": "PressRelease.pdf#2",
-    "quote": "shareholders of Sintex Industries Limited will effectively\nget one equity share of Sintex Plastics Technology Limited upon demergers against one\nequity share held in Sintex Industries Limited",
+    "quote": "shareholders of Sintex Industries Limited will effectively get one equity share of Sintex Plastics Technology Limited upon demergers against one equity share held in Sintex Industries Limited",
     "sha256": "05b75064bc9018799a9e5558c738bb4e0e3bc5b6d6a196577fd5ff692296587b",
     "retrieved_utc": "2026-12-24T17:11:01+00:00",
-    "quote_verified": false,
-    "file": "sources/05b75064bc901879.zip"
+    "quote_verified": true,
+    "file": "sources/05b75064bc901879.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-05-25",
@@ -49743,19 +49940,21 @@
     "quote": "share of INR 1/- each of Sintex Plastics for every 1 (One) equity share of INR 1/- each",
     "sha256": "4f4c3a47cb9e6ec39dd68f0ac55e4f4858e1e3d4bcb665cc98663d4e683bd082",
     "retrieved_utc": "2026-12-25T06:16:06+00:00",
-    "quote_verified": false,
-    "file": "sources/4f4c3a47cb9e6ec3.zip"
+    "quote_verified": true,
+    "file": "sources/4f4c3a47cb9e6ec3.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-05-30",
     "document": "Allotment intimation",
     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
-    "quote": "have been issued and\nallotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One)\nequity share of INR 1/- each",
+    "quote": "have been issued and allotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One) equity share of INR 1/- each fully paid up and held by such equity shareholder in the Company",
     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
     "retrieved_utc": "2026-12-25T06:15:57+00:00",
-    "quote_verified": false,
-    "file": "sources/5dfb5f4ff66c2471.zip"
+    "quote_verified": true,
+    "file": "sources/5dfb5f4ff66c2471.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-08-04",
@@ -49791,8 +49990,9 @@
     "quote": "today unanimously approved the Composite Scheme of Arrangement",
     "sha256": "05b75064bc9018799a9e5558c738bb4e0e3bc5b6d6a196577fd5ff692296587b",
     "retrieved_utc": "2026-12-24T17:11:01+00:00",
-    "quote_verified": false,
-    "file": "sources/05b75064bc901879.zip"
+    "quote_verified": true,
+    "file": "sources/05b75064bc901879.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-03-23",
@@ -49802,8 +50002,9 @@
     "quote": "vide its Order dated 23 March 2017, has approved the Scheme of Arrangement",
     "sha256": "4f4c3a47cb9e6ec39dd68f0ac55e4f4858e1e3d4bcb665cc98663d4e683bd082",
     "retrieved_utc": "2026-12-25T06:16:06+00:00",
-    "quote_verified": false,
-    "file": "sources/4f4c3a47cb9e6ec3.zip"
+    "quote_verified": true,
+    "file": "sources/4f4c3a47cb9e6ec3.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-05-12",
@@ -49825,19 +50026,21 @@
     "quote": "has sanctioned the Composite Scheme of Arrangement",
     "sha256": "f2aa452eda9aaaaec668193f1fb5763c4928c79c1c599397212a08c5803ede04",
     "retrieved_utc": "2026-12-25T11:04:23+00:00",
-    "quote_verified": false,
-    "file": "sources/f2aa452eda9aaaae.zip"
+    "quote_verified": true,
+    "file": "sources/f2aa452eda9aaaae.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-05-30",
     "event": "Allotment of SPTL shares",
     "url": "https://nsearchives.nseindia.in/corporate/SE_Intimation_SPTL_Allotment_30052017145307_892.zip",
     "page": "SE_Intimation_SPTL_Allotment.pdf#1",
-    "quote": "have been issued and\nallotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One)\nequity share of INR 1/- each",
+    "quote": "have been issued and allotted 1 (One) fully paid up equity share of INR 1/- each of the Transferee Company for every 1 (One) equity share of INR 1/- each fully paid up and held by such equity shareholder in the Company",
     "sha256": "5dfb5f4ff66c2471a6209683248b90102e83ba12015b495e0312e6f6f1d2e4c1",
     "retrieved_utc": "2026-12-25T06:15:57+00:00",
-    "quote_verified": false,
-    "file": "sources/5dfb5f4ff66c2471.zip"
+    "quote_verified": true,
+    "file": "sources/5dfb5f4ff66c2471.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2017-08-08",
@@ -50165,11 +50368,12 @@
     "document": "Outcome of board meeting",
     "url": "https://nsearchives.nseindia.in/corporate/StridesShasunOutcomeofBoardMeetingMar202017_20032017163425_135.zip",
     "page": "StridesShasunOutcomeofBoardMeetingMar202017.pdf#2",
-    "quote": "Every shareholder of Strides will get 1 (one) equity share of Rs. 10/- each of SSL for every 6\n(six) equity shares of Rs.10/- each held by them in Strides",
+    "quote": "Every shareholder of Strides will get 1 (one) equity share of Rs. 10/- each of SSL for every 6 (six) equity shares of Rs. 10/- each held by them in Strides.",
     "sha256": "e664eb131dab61d0e8f6c52d6fb91c75df2d8d0950dec64f16b285c8d7655d8f",
     "retrieved_utc": "2026-12-25T06:17:44+00:00",
-    "quote_verified": false,
-    "file": "sources/e664eb131dab61d0.zip"
+    "quote_verified": true,
+    "file": "sources/e664eb131dab61d0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-03-26",
@@ -50202,11 +50406,12 @@
     "event": "Board approved Composite Scheme (demerger into SSL Pharma Sciences, later Solara)",
     "url": "https://nsearchives.nseindia.in/corporate/StridesShasunOutcomeofBoardMeetingMar202017_20032017163425_135.zip",
     "page": "StridesShasunOutcomeofBoardMeetingMar202017.pdf#2",
-    "quote": "Every shareholder of Strides will get 1 (one) equity share of Rs. 10/- each of SSL for every 6 (six) equity shares of Rs.10/- each held by them in Strides",
+    "quote": "Every shareholder of Strides will get 1 (one) equity share of Rs. 10/- each of SSL for every 6 (six) equity shares of Rs. 10/- each held by them in Strides.",
     "sha256": "e664eb131dab61d0e8f6c52d6fb91c75df2d8d0950dec64f16b285c8d7655d8f",
     "retrieved_utc": "2026-12-25T06:17:44+00:00",
-    "quote_verified": false,
-    "file": "sources/e664eb131dab61d0.zip"
+    "quote_verified": true,
+    "file": "sources/e664eb131dab61d0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-03-09",
@@ -50366,9 +50571,10 @@
     "quote": "has fixed Thursday, June 16, 2016 as Record Date",
     "sha256": "c5908fc86f835ccbbb99a9c9768ec624f61baa96f68a2157e3eb6929cceae499",
     "retrieved_utc": "2026-12-24T17:09:35+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c5908fc86f835ccb.zip"
+    "file": "sources/c5908fc86f835ccb.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2016-05-23",
@@ -50377,9 +50583,10 @@
     "quote": "Accordingly the Effective Date of the Scheme is May 23, 2016.",
     "sha256": "ee0c8588e54ca8016d5290030040dd57e9a8003a1ccfe14986baca7254414777",
     "retrieved_utc": "2026-12-24T17:08:41+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/ee0c8588e54ca801.zip"
+    "file": "sources/ee0c8588e54ca801.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2016-06-15",
@@ -50484,11 +50691,12 @@
     "document": "Notice of Court Convened Meeting with the Scheme (dated by its cover letter)",
     "url": "https://nsearchives.nseindia.in/corporate/Sterlite_technologies0001_13112015164300.zip",
     "page": "Sterlite_technologies0001.pdf#10",
-    "quote": "every 5 (five) fully paid up equity shares of Rs 2 (Rupees two) each of the Demerged Company held by the said Eligible",
+    "quote": "every 5 (five) fully paid up equity shares of Rs 2 (Rupees two) each of the Demerged Company",
     "sha256": "b73816a83bc21977f4f57478862369e41a4758597772725e05e9cecebaa69ae2",
     "retrieved_utc": "2026-12-25T10:46:29+00:00",
-    "quote_verified": false,
-    "file": "sources/b73816a83bc21977.zip"
+    "quote_verified": true,
+    "file": "sources/b73816a83bc21977.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-05-24",
@@ -50510,8 +50718,9 @@
     "quote": "share in SPTL for every 5 (five) equity shares with face value of Rs.2 each in the",
     "sha256": "c5908fc86f835ccbbb99a9c9768ec624f61baa96f68a2157e3eb6929cceae499",
     "retrieved_utc": "2026-12-24T17:09:35+00:00",
-    "quote_verified": false,
-    "file": "sources/c5908fc86f835ccb.zip"
+    "quote_verified": true,
+    "file": "sources/c5908fc86f835ccb.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-06-27",
@@ -50542,11 +50751,12 @@
     "document": "Court convened meeting notice and explanatory statement",
     "url": "https://nsearchives.nseindia.in/corporate/Sterlite_technologies0001_13112015164300.zip",
     "page": "Sterlite_technologies0001.pdf#10",
-    "quote": "for every 5 (five) fully paid up equity shares of Rs 2 (Rupees two) each of the Demerged Company held by the said Eligible",
+    "quote": "every 5 (five) fully paid up equity shares of Rs 2 (Rupees two) each of the Demerged Company",
     "sha256": "b73816a83bc21977f4f57478862369e41a4758597772725e05e9cecebaa69ae2",
     "retrieved_utc": "2026-12-25T10:46:29+00:00",
-    "quote_verified": false,
-    "file": "sources/b73816a83bc21977.zip"
+    "quote_verified": true,
+    "file": "sources/b73816a83bc21977.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-06-27",
@@ -50594,8 +50804,9 @@
     "quote": "Accordingly the Effective Date of the Scheme is May 23, 2016.",
     "sha256": "ee0c8588e54ca8016d5290030040dd57e9a8003a1ccfe14986baca7254414777",
     "retrieved_utc": "2026-12-24T17:08:41+00:00",
-    "quote_verified": false,
-    "file": "sources/ee0c8588e54ca801.zip"
+    "quote_verified": true,
+    "file": "sources/ee0c8588e54ca801.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2016-08-22",
@@ -50641,8 +50852,9 @@
     "quote": "Accordingly the Effective Date of the Scheme is May 20, 2016.",
     "sha256": "ee0c8588e54ca8016d5290030040dd57e9a8003a1ccfe14986baca7254414777",
     "retrieved_utc": "2026-12-24T17:08:41+00:00",
-    "quote_verified": false,
-    "file": "sources/ee0c8588e54ca801.zip"
+    "quote_verified": true,
+    "file": "sources/ee0c8588e54ca801.zip",
+    "verified_by": "page image"
    }
   ],
   "share_events": [
@@ -50711,7 +50923,8 @@
     "sha256": "ee0c8588e54ca8016d5290030040dd57e9a8003a1ccfe14986baca7254414777",
     "retrieved_utc": "2026-12-24T17:08:41+00:00",
     "file": "sources/ee0c8588e54ca801.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   ],
   "disputed_fields": [],
@@ -50744,79 +50957,86 @@
     "value": "other_company_shares",
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
-    "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid up in the capital of SFHL, for",
+    "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid up in the capital of SFHL, for every 1 (One) fully paid up equity share of Rs.10/- each held by them in SFL as on the Record Date, i.e. 2nd February, 2018.",
     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
     "retrieved_utc": "2026-12-24T17:08:28+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b9c3f20407388aa6.zip"
+    "file": "sources/b9c3f20407388aa6.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "1 equity share of Rs 5 of Sundaram Finance Holdings Limited for every 1 equity share of Rs 10 of Sundaram Finance Limited held; Sundaram Finance shares retained",
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
-    "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid up in the capital of SFHL, for\nevery 1 (One) fully paid up equity share of Rs.10/- each held by them in SFL as on the Record Date",
+    "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid up in the capital of SFHL, for every 1 (One) fully paid up equity share of Rs.10/- each held by them in SFL as on the Record Date, i.e. 2nd February, 2018.",
     "why": "All readings agree (page image checked); retention follows from the demerger, not from this quote.",
     "decided_by": "referee",
     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
     "retrieved_utc": "2026-12-24T17:08:28+00:00",
     "file": "sources/b9c3f20407388aa6.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Sundaram Finance Holdings Limited",
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
-    "quote": "As provided under the Scheme, the Board of Directors of SFHL",
+    "quote": "Sundaram Finance Holdings Limited",
     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
     "retrieved_utc": "2026-12-24T17:08:28+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b9c3f20407388aa6.zip"
+    "file": "sources/b9c3f20407388aa6.zip",
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
-    "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid up in the capital of SFHL, for",
+    "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid up in the capital of SFHL, for every 1 (One) fully paid up equity share of Rs.10/- each held by them in SFL as on the Record Date, i.e. 2nd February, 2018.",
     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
     "retrieved_utc": "2026-12-24T17:08:28+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b9c3f20407388aa6.zip"
+    "file": "sources/b9c3f20407388aa6.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
-    "quote": "every 1 (One) fully paid up equity share of Rs.10/- each held by them in SFL as on the Record Date",
+    "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid up in the capital of SFHL, for every 1 (One) fully paid up equity share of Rs.10/- each held by them in SFL as on the Record Date, i.e. 2nd February, 2018.",
     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
     "retrieved_utc": "2026-12-24T17:08:28+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b9c3f20407388aa6.zip"
+    "file": "sources/b9c3f20407388aa6.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2018-02-02",
     "url": "https://nsearchives.nseindia.in/corporate/Docs_23012018185827.zip",
     "page": "NEAPSSFHLRD.pdf#1",
-    "quote": "February 2018 as the ‘Record Date’",
+    "quote": "Friday, the 2nd February 2018 as the ‘Record Date’",
     "sha256": "ee1d123fdffadcb0c27b8b4eb16fde8166e889701bd99b22b0ba08d2d93c9dd9",
     "retrieved_utc": "2026-12-24T17:05:45+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/ee1d123fdffadcb0.zip"
+    "file": "sources/ee1d123fdffadcb0.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2018-01-18",
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
-    "quote": "received on 18\" January 2018, which is deemed to be the ‘Effective Date’",
+    "quote": "received on 18th January 2018, which is deemed to be the ‘Effective Date’",
     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
     "retrieved_utc": "2026-12-24T17:08:28+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b9c3f20407388aa6.zip"
+    "file": "sources/b9c3f20407388aa6.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2018-02-01",
@@ -50834,12 +51054,13 @@
     "value": "2018-02-12",
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
-    "quote": "at the meeting held on 12\" February 2018",
+    "quote": "at the meeting held on 12th February 2018",
     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
     "retrieved_utc": "2026-12-24T17:08:28+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/b9c3f20407388aa6.zip"
+    "file": "sources/b9c3f20407388aa6.zip",
+    "verified_by": "page image"
    },
    "listing_date": {
     "value": "2018-03-26",
@@ -50873,13 +51094,14 @@
     "value": "1 SFHL share of Rs 5 for every 1 SFL share of Rs 10 held on the record date (February 2, 2018)",
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
-    "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid up in the capital of SFHL, for\nevery 1 (One) fully paid up equity share of Rs.10/- each held by them in SFL as on the Record Date",
+    "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid up in the capital of SFHL, for every 1 (One) fully paid up equity share of Rs.10/- each held by them in SFL as on the Record Date, i.e. 2nd February, 2018.",
     "why": "Both agree; page image checked.",
     "decided_by": "referee",
     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
     "retrieved_utc": "2026-12-24T17:08:28+00:00",
     "file": "sources/b9c3f20407388aa6.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -50888,11 +51110,12 @@
     "document": "Scheme of arrangement intimation (resulting company then named SFIL)",
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSCHEMEINTIMATION170217_17022017142514_530.zip",
     "page": "NEAPSSCHEMEINTIMATION170217.pdf#2",
-    "quote": "(One) equity share of %5/- each, credited as fully paid in the capital of SFIL, for\nevery 1 (One) fully paid-up equity share of %10/- each",
+    "quote": "1 (One) equity share of ₹5/- each, credited as fully paid in the capital of SFIL, for every 1 (One) fully paid-up equity share of ₹10/- each held by them in SFL.",
     "sha256": "34ebc678e07fb1626a4c9cc10f50e9db6ef99159a285f8dd5fe2888233ac4aca",
     "retrieved_utc": "2026-12-25T10:49:22+00:00",
-    "quote_verified": false,
-    "file": "sources/34ebc678e07fb162.zip"
+    "quote_verified": true,
+    "file": "sources/34ebc678e07fb162.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-01-12",
@@ -50902,30 +51125,33 @@
     "quote": "SFL in respect of the shares of SFL on the Record Date, 1 (One) equity share of Rs. 5/- each,",
     "sha256": "2b5159cac1d33b346a0505f2acc310abfe8b628275b6d65033438cb9f74b8526",
     "retrieved_utc": "2026-12-25T10:49:37+00:00",
-    "quote_verified": false,
-    "file": "sources/2b5159cac1d33b34.zip"
+    "quote_verified": true,
+    "file": "sources/2b5159cac1d33b34.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-01-19",
     "document": "Record date filing with detailed note on scheme (Annexure II)",
     "url": "https://nsearchives.nseindia.in/corporate/Docs_23012018185827.zip",
     "page": "Annexure II.pdf#3",
-    "quote": "is 1 (One) equity share of\nRs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share",
+    "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid in the capital of SFHL for every 1 (One) fully paid up SFL Equity Share",
     "sha256": "ee1d123fdffadcb0c27b8b4eb16fde8166e889701bd99b22b0ba08d2d93c9dd9",
     "retrieved_utc": "2026-12-24T17:05:45+00:00",
-    "quote_verified": false,
-    "file": "sources/ee1d123fdffadcb0.zip"
+    "quote_verified": true,
+    "file": "sources/ee1d123fdffadcb0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-02-21",
     "document": "Shareholder communication on cost of acquisition",
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
-    "quote": "issued and\nallotted to the shareholders of SFL, 1 (One) equity share of Rs.5/- each",
+    "quote": "1 (One) equity share of Rs.5/- each, credited as fully paid up in the capital of SFHL, for every 1 (One) fully paid up equity share of Rs.10/- each held by them in SFL as on the Record Date, i.e. 2nd February, 2018.",
     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
     "retrieved_utc": "2026-12-24T17:08:28+00:00",
-    "quote_verified": false,
-    "file": "sources/b9c3f20407388aa6.zip"
+    "quote_verified": true,
+    "file": "sources/b9c3f20407388aa6.zip",
+    "verified_by": "page image"
    }
   ],
   "events": [
@@ -50937,8 +51163,9 @@
     "quote": "approved a draft Composite Scheme of Arrangement and Amalgamation",
     "sha256": "34ebc678e07fb1626a4c9cc10f50e9db6ef99159a285f8dd5fe2888233ac4aca",
     "retrieved_utc": "2026-12-25T10:49:22+00:00",
-    "quote_verified": false,
-    "file": "sources/34ebc678e07fb162.zip"
+    "quote_verified": true,
+    "file": "sources/34ebc678e07fb162.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-01-12",
@@ -50948,30 +51175,33 @@
     "quote": "National Company Law Tribunal, Division Bench, Chennai, vide Order No. CP/210-",
     "sha256": "ee1d123fdffadcb0c27b8b4eb16fde8166e889701bd99b22b0ba08d2d93c9dd9",
     "retrieved_utc": "2026-12-24T17:05:45+00:00",
-    "quote_verified": false,
-    "file": "sources/ee1d123fdffadcb0.zip"
+    "quote_verified": true,
+    "file": "sources/ee1d123fdffadcb0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-01-18",
     "event": "Effective Date (receipt of certified NCLT order)",
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
-    "quote": "received on 18\" January 2018, which is deemed to be the ‘Effective Date’",
+    "quote": "received on 18th January 2018, which is deemed to be the ‘Effective Date’",
     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
     "retrieved_utc": "2026-12-24T17:08:28+00:00",
-    "quote_verified": false,
-    "file": "sources/b9c3f20407388aa6.zip"
+    "quote_verified": true,
+    "file": "sources/b9c3f20407388aa6.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-02-12",
     "event": "Allotment of Sundaram Finance Holdings shares",
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSHAREHOLDERCOSTCOMM_22022018173606_141.zip",
     "page": "NEAPSSHAREHOLDERCOSTCOMM.pdf#2",
-    "quote": "at the meeting held on 12\" February 2018",
+    "quote": "at the meeting held on 12th February 2018",
     "sha256": "b9c3f20407388aa69314ecfcc4cadddb08ddd30d9cbd51b3e80a7496ecab1316",
     "retrieved_utc": "2026-12-24T17:08:28+00:00",
-    "quote_verified": false,
-    "file": "sources/b9c3f20407388aa6.zip"
+    "quote_verified": true,
+    "file": "sources/b9c3f20407388aa6.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-03-26",
@@ -51044,24 +51274,26 @@
     "value": "other_company_shares",
     "url": "https://nsearchives.nseindia.in/corporate/RD_Seq_27032018172344.zip",
     "page": "Annexure 1 BSENSERECORDDATEINTIMATION.pdf#1",
-    "quote": "1 (one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of INR 2/- held by the Shareholder in the Company",
+    "quote": "1 (one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of INR 2/- held by the Shareholder in the Company.",
     "sha256": "dd83454a8b4edcb7819190bb3fe051cc87953d55fbd40ee239bb713b3ff784d7",
     "retrieved_utc": "2026-12-24T17:09:41+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dd83454a8b4edcb7.zip"
+    "file": "sources/dd83454a8b4edcb7.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "1 equity share of Rs 10 of Solara Active Pharma Sciences Limited for every 25 equity shares of Rs 2 of SeQuent Scientific Limited; SeQuent shares retained",
     "url": "https://nsearchives.nseindia.in/corporate/RD_Seq_27032018172344.zip",
     "page": "Annexure 1 BSENSERECORDDATEINTIMATION.pdf#1",
-    "quote": "1\n(one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of\nINR 2/- held by the Shareholder in the Company",
+    "quote": "1 (one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of INR 2/- held by the Shareholder in the Company.",
     "why": "All readings agree (page image checked); retention follows from the demerger, not from this quote.",
     "decided_by": "referee",
     "sha256": "dd83454a8b4edcb7819190bb3fe051cc87953d55fbd40ee239bb713b3ff784d7",
     "retrieved_utc": "2026-12-24T17:09:41+00:00",
     "file": "sources/dd83454a8b4edcb7.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Solara Active Pharma Sciences Limited",
@@ -51070,31 +51302,34 @@
     "quote": "shares by Solara, as consideration under the Composite Scheme",
     "sha256": "dd83454a8b4edcb7819190bb3fe051cc87953d55fbd40ee239bb713b3ff784d7",
     "retrieved_utc": "2026-12-24T17:09:41+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dd83454a8b4edcb7.zip"
+    "file": "sources/dd83454a8b4edcb7.zip",
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 1,
     "url": "https://nsearchives.nseindia.in/corporate/RD_Seq_27032018172344.zip",
     "page": "Annexure 1 BSENSERECORDDATEINTIMATION.pdf#1",
-    "quote": "1 (one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of INR 2/- held by the Shareholder in the Company",
+    "quote": "1 (one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of INR 2/- held by the Shareholder in the Company.",
     "sha256": "dd83454a8b4edcb7819190bb3fe051cc87953d55fbd40ee239bb713b3ff784d7",
     "retrieved_utc": "2026-12-24T17:09:41+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dd83454a8b4edcb7.zip"
+    "file": "sources/dd83454a8b4edcb7.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 25,
     "url": "https://nsearchives.nseindia.in/corporate/RD_Seq_27032018172344.zip",
     "page": "Annexure 1 BSENSERECORDDATEINTIMATION.pdf#1",
-    "quote": "1 (one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of INR 2/- held by the Shareholder in the Company",
+    "quote": "1 (one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of INR 2/- held by the Shareholder in the Company.",
     "sha256": "dd83454a8b4edcb7819190bb3fe051cc87953d55fbd40ee239bb713b3ff784d7",
     "retrieved_utc": "2026-12-24T17:09:41+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dd83454a8b4edcb7.zip"
+    "file": "sources/dd83454a8b4edcb7.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2018-04-09",
@@ -51115,9 +51350,10 @@
     "quote": "To make the Composite Scheme effective from Saturday, March 31, 2018.",
     "sha256": "dd83454a8b4edcb7819190bb3fe051cc87953d55fbd40ee239bb713b3ff784d7",
     "retrieved_utc": "2026-12-24T17:09:41+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dd83454a8b4edcb7.zip"
+    "file": "sources/dd83454a8b4edcb7.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2018-04-06",
@@ -51175,13 +51411,14 @@
     "value": "1 Solara share of Rs 10 for every 25 SeQuent Scientific shares of Rs 2 held on the record date (April 9, 2018)",
     "url": "https://nsearchives.nseindia.in/corporate/RD_Seq_27032018172344.zip",
     "page": "Annexure 1 BSENSERECORDDATEINTIMATION.pdf#1",
-    "quote": "1\n(one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of\nINR 2/- held by the Shareholder in the Company",
+    "quote": "1 (one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of INR 2/- held by the Shareholder in the Company.",
     "why": "Both agree; A's extra mention of Strides' shares concerns the other company's leg; page image checked.",
     "decided_by": "referee",
     "sha256": "dd83454a8b4edcb7819190bb3fe051cc87953d55fbd40ee239bb713b3ff784d7",
     "retrieved_utc": "2026-12-24T17:09:41+00:00",
     "file": "sources/dd83454a8b4edcb7.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -51190,22 +51427,24 @@
     "document": "Outcome of board meeting",
     "url": "https://nsearchives.nseindia.in/corporate/OutcomeBM20032017_20032017165240_156.zip",
     "page": "OutcomeBM20032017.pdf#2",
-    "quote": "Every shareholder of the Company will get 1 (one) equity shares of INR 10/- each of\nSSL for every 25 (Twenty Five) equity shares of INR 2/- each held by them in the\nCompany",
+    "quote": "Every shareholder of the Company will get 1 (one) equity shares of INR 10/- each of SSL for every 25 (Twenty Five) equity shares of INR 2/- each held by them in the Company.",
     "sha256": "382c5923e2bf4864e2d9acd1a61f987a9994f5759ee59bce883d221efa5988f9",
     "retrieved_utc": "2026-12-25T06:18:40+00:00",
-    "quote_verified": false,
-    "file": "sources/382c5923e2bf4864.zip"
+    "quote_verified": true,
+    "file": "sources/382c5923e2bf4864.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-03-26",
     "document": "Record date intimation",
     "url": "https://nsearchives.nseindia.in/corporate/RD_Seq_27032018172344.zip",
     "page": "Annexure 1 BSENSERECORDDATEINTIMATION.pdf#1",
-    "quote": "(one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of",
+    "quote": "1 (one) equity share of INR 10/- each of Solara for every 25 (Twenty Five) equity shares of INR 2/- held by the Shareholder in the Company.",
     "sha256": "dd83454a8b4edcb7819190bb3fe051cc87953d55fbd40ee239bb713b3ff784d7",
     "retrieved_utc": "2026-12-24T17:09:41+00:00",
-    "quote_verified": false,
-    "file": "sources/dd83454a8b4edcb7.zip"
+    "quote_verified": true,
+    "file": "sources/dd83454a8b4edcb7.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-04-12",
@@ -51226,11 +51465,12 @@
     "event": "Board approved Composite Scheme (demerger into SSL Pharma Sciences, later Solara)",
     "url": "https://nsearchives.nseindia.in/corporate/OutcomeBM20032017_20032017165240_156.zip",
     "page": "OutcomeBM20032017.pdf#2",
-    "quote": "Every shareholder of the Company will get 1 (one) equity shares of INR 10/- each of SSL for every 25 (Twenty Five) equity shares of INR 2/-",
+    "quote": "Every shareholder of the Company will get 1 (one) equity shares of INR 10/- each of SSL for every 25 (Twenty Five) equity shares of INR 2/- each held by them in the Company.",
     "sha256": "382c5923e2bf4864e2d9acd1a61f987a9994f5759ee59bce883d221efa5988f9",
     "retrieved_utc": "2026-12-25T06:18:40+00:00",
-    "quote_verified": false,
-    "file": "sources/382c5923e2bf4864.zip"
+    "quote_verified": true,
+    "file": "sources/382c5923e2bf4864.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-03-09",
@@ -51240,8 +51480,9 @@
     "quote": "vide its Order dated March 9, 2018 issued on March 22, 2018 has approved",
     "sha256": "d8370c172b2d13e8ea96fc4f18c37b4d4eed09ddf09ce89516736f365769acb7",
     "retrieved_utc": "2026-12-25T06:19:01+00:00",
-    "quote_verified": false,
-    "file": "sources/d8370c172b2d13e8.zip"
+    "quote_verified": true,
+    "file": "sources/d8370c172b2d13e8.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-03-31",
@@ -51251,8 +51492,9 @@
     "quote": "To make the Composite Scheme effective from Saturday, March 31, 2018",
     "sha256": "dd83454a8b4edcb7819190bb3fe051cc87953d55fbd40ee239bb713b3ff784d7",
     "retrieved_utc": "2026-12-24T17:09:41+00:00",
-    "quote_verified": false,
-    "file": "sources/dd83454a8b4edcb7.zip"
+    "quote_verified": true,
+    "file": "sources/dd83454a8b4edcb7.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2018-06-27",
@@ -51335,13 +51577,14 @@
     "value": "1 equity share of Rs 10 of Welspun Enterprises Limited for every 20 equity shares of Rs 5 of Welspun Corp Limited held; Welspun Corp shares retained",
     "url": "https://nsearchives.nseindia.in/corporate/WELCORP_12022014_12022014103613.zip",
     "page": "NoticeofRecordDate20.02.2014.pdf#2",
-    "quote": "1 (One) Equity Share of Rs 10/- each fully paid up of the\nResulting Company for every 20 Equity Shares of Rs. 5/-",
+    "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company",
     "why": "All readings agree (page image checked); retention follows from the demerger, not from this quote.",
     "decided_by": "referee",
     "sha256": "f8b4e919ff0146fd54d5ae4f0449f2bef293cd29bd238a9c466413c288b4cb83",
     "retrieved_utc": "2026-12-24T17:11:56+00:00",
     "file": "sources/f8b4e919ff0146fd.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Welspun Enterprises Limited",
@@ -51459,13 +51702,14 @@
     "value": "1 Welspun Enterprises share of Rs 10 for every 20 Welspun Corp shares of Rs 5 held on the record date",
     "url": "https://nsearchives.nseindia.in/corporate/WELCORP_12022014_12022014103613.zip",
     "page": "NoticeofRecordDate20.02.2014.pdf#2",
-    "quote": "1 (One) Equity Share of Rs 10/- each fully paid up of the\nResulting Company for every 20 Equity Shares of Rs. 5/-",
+    "quote": "1 (One) Equity Share of Rs. 10/- each fully paid up of the Resulting Company for every 20 Equity Shares of Rs. 5/- each fully paid up held in the Demerged Company",
     "why": "Both agree; page image checked; A's quote lacks the Rs 10 and the 1.",
     "decided_by": "referee",
     "sha256": "f8b4e919ff0146fd54d5ae4f0449f2bef293cd29bd238a9c466413c288b4cb83",
     "retrieved_utc": "2026-12-24T17:11:56+00:00",
     "file": "sources/f8b4e919ff0146fd.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -51474,11 +51718,12 @@
     "document": "Note on scheme enclosed with record date notice (undated)",
     "url": "https://nsearchives.nseindia.in/corporate/WELCORP_12022014_12022014103613.zip",
     "page": "Scan.JPG#1",
-    "quote": "of Rs. 10/- each fully paid-up in the Resulting Compnay for every 20 (twenty)",
+    "quote": "of Rs. 10/- each fully paid-up in the Resulting Company for every 20 (twenty)",
     "sha256": "f8b4e919ff0146fd54d5ae4f0449f2bef293cd29bd238a9c466413c288b4cb83",
     "retrieved_utc": "2026-12-24T17:11:56+00:00",
-    "quote_verified": false,
-    "file": "sources/f8b4e919ff0146fd.zip"
+    "quote_verified": true,
+    "file": "sources/f8b4e919ff0146fd.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2014-06-10",
@@ -51574,19 +51819,21 @@
     "quote": "sanctioned the demerger of the other businesses of Welspun",
     "sha256": "f8b4e919ff0146fd54d5ae4f0449f2bef293cd29bd238a9c466413c288b4cb83",
     "retrieved_utc": "2026-12-24T17:11:56+00:00",
-    "quote_verified": false,
-    "file": "sources/f8b4e919ff0146fd.zip"
+    "quote_verified": true,
+    "file": "sources/f8b4e919ff0146fd.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2014-01-24",
     "event": "Scheme effective",
     "url": "https://nsearchives.nseindia.in/corporate/WELCORP_12022014_12022014103613.zip",
     "page": "Scan0001.JPG#1",
-    "quote": "The Appointed Date for the Scheme was April 1, 2012 and the Effective Date is\nJanuary 24, 2014.",
+    "quote": "the Effective Date is January 24, 2014.",
     "sha256": "f8b4e919ff0146fd54d5ae4f0449f2bef293cd29bd238a9c466413c288b4cb83",
     "retrieved_utc": "2026-12-24T17:11:56+00:00",
-    "quote_verified": false,
-    "file": "sources/f8b4e919ff0146fd.zip"
+    "quote_verified": true,
+    "file": "sources/f8b4e919ff0146fd.zip",
+    "verified_by": "page image"
    }
   ],
   "share_events": [
@@ -51652,21 +51899,23 @@
     "quote": "(i) 1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dab6b45eea4cb1c0.zip"
+    "file": "sources/dab6b45eea4cb1c0.zip",
+    "verified_by": "page image"
    },
    "what_holder_got": {
     "value": "Wipro shares retained; per 5 Wipro shares of Rs 2, at the holder's option: 1 Wipro Enterprises equity share of Rs 10 (unlisted), or (resident holders only) 1 7% redeemable preference share of Rs 50, or an exchange of that entitlement for promoter-held Wipro shares (1 per 1.65 resulting company shares), which is the default; the ADS custodian receives the exchange",
     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
     "page": "Wipro_Synopsis.pdf#1",
-    "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited\nEquity Share of face value of Rs.2 each that such shareholder holds on the Record Date;",
+    "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited Equity Share of face value of Rs.2 each ... 1 Resulting Company 7 per cent Redeemable Preference Share of face value of Rs.50 each for every 5 Wipro Limited Equity Share of face value of Rs.2 each ... 1 Wipro Limited Equity Share from the Promoter & Promoter Group of Wipro Limited for every 1.65 Resulting Company equity shares",
     "why": "Quote gives the equity leg; the preference, exchange, non-resident, custodian and default terms are on the same page (image checked); retention follows from the demerger.",
     "decided_by": "referee",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
     "file": "sources/dab6b45eea4cb1c0.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "entity": {
     "value": "Wipro Enterprises Limited",
@@ -51678,7 +51927,8 @@
     "sha256": "8c3c0a2c3c509b102a71d6aad502bdf8ba9f95c040440cc0dcca4de4ef254780",
     "retrieved_utc": "2026-12-25T11:02:12+00:00",
     "file": "sources/8c3c0a2c3c509b10.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "new_shares": {
     "value": 1,
@@ -51687,9 +51937,10 @@
     "quote": "(i) 1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dab6b45eea4cb1c0.zip"
+    "file": "sources/dab6b45eea4cb1c0.zip",
+    "verified_by": "page image"
    },
    "old_shares": {
     "value": 5,
@@ -51698,9 +51949,10 @@
     "quote": "(i) 1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dab6b45eea4cb1c0.zip"
+    "file": "sources/dab6b45eea4cb1c0.zip",
+    "verified_by": "page image"
    },
    "record_date": {
     "value": "2013-04-11",
@@ -51709,9 +51961,10 @@
     "quote": "Record Date has been fixed as April 11, 2013",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dab6b45eea4cb1c0.zip"
+    "file": "sources/dab6b45eea4cb1c0.zip",
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2013-03-31",
@@ -51720,9 +51973,10 @@
     "quote": "the Demerger is effective March 31, 2013",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dab6b45eea4cb1c0.zip"
+    "file": "sources/dab6b45eea4cb1c0.zip",
+    "verified_by": "page image"
    },
    "ex_date": {
     "value": "2013-04-09",
@@ -51740,25 +51994,27 @@
     "value": "1 7% redeemable preference share of face value Rs 50 of Wipro Enterprises for every 5 Wipro shares of Rs 2 (resident shareholders only)",
     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
     "page": "Wipro_Synopsis.pdf#1",
-    "quote": "1 Resulting Company 7 per cent Redeemable Preference Share of face value of Rs.50\neach for every 5 Wipro Limited Equity Share of face value of Rs.2 each",
+    "quote": "1 Resulting Company 7 per cent Redeemable Preference Share of face value of Rs.50 each for every 5 Wipro Limited Equity Share of face value of Rs.2 each",
     "why": "All readings agree; C omits the resident-only limit, and maturity 12 months / Rs 235.20 (A, B) is stated in the annual report and press release.",
     "decided_by": "referee",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
     "file": "sources/dab6b45eea4cb1c0.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "default_option": {
     "value": "Share exchange: 1 Wipro Limited equity share from the promoters for every 1.65 Resulting Company equity shares otherwise receivable",
     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
     "page": "Wipro_Synopsis.pdf#1",
-    "quote": "Where the shareholders do not choose any option then the default option would be to receive\n1 Wipro Limited Equity Share from the Promoter & Promoter Group of Wipro Limited for",
+    "quote": "Where the shareholders do not choose any option then the default option would be to receive 1 Wipro Limited Equity Share from the Promoter & Promoter Group of Wipro Limited for every 1.65 Resulting Company equity shares",
     "why": "All agree; the 1.65 ratio is on the same page (option (iii) and the end of this sentence, checked on the page image; also election notice pdf#4 para 5 for the default); C's 'per 8.25 Wipro shares' is derived and not printed.",
     "decided_by": "referee",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
     "file": "sources/dab6b45eea4cb1c0.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "exchange_offer_wipro_shares": {
     "value": 1,
@@ -51767,9 +52023,10 @@
     "quote": "(iii) 1 Wipro Limited Equity Share from the Promoter & Promoter Group of Wipro Limited",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dab6b45eea4cb1c0.zip"
+    "file": "sources/dab6b45eea4cb1c0.zip",
+    "verified_by": "page image"
    },
    "exchange_offer_per_resulting_shares": {
     "value": 1.65,
@@ -51778,9 +52035,10 @@
     "quote": "for every 1.65 Resulting Company equity shares that such shareholder shall otherwise be",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dab6b45eea4cb1c0.zip"
+    "file": "sources/dab6b45eea4cb1c0.zip",
+    "verified_by": "page image"
    },
    "allotment_date": {
     "value": "2013-05-12",
@@ -51837,13 +52095,14 @@
     "value": "Per 5 Wipro equity shares of Rs 2 each held on the record date: 1 Resulting Company equity share of Rs 10 or 1 preference share of Rs 50; exchange is 1 Wipro share per 1.65 Resulting Company equity shares",
     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
     "page": "Wipro_Synopsis.pdf#1",
-    "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited\nEquity Share of face value of Rs.2 each that such shareholder holds on the Record Date;",
+    "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited Equity Share of face value of Rs.2 each ... 1 Resulting Company 7 per cent Redeemable Preference Share of face value of Rs.50 each for every 5 Wipro Limited Equity Share of face value of Rs.2 each ... 1 Wipro Limited Equity Share from the Promoter & Promoter Group of Wipro Limited for every 1.65 Resulting Company equity shares",
     "why": "Both agree; page image checked; the preference and exchange terms are further lines on the same page.",
     "decided_by": "referee",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
     "file": "sources/dab6b45eea4cb1c0.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -51864,33 +52123,36 @@
     "document": "Notice of court convened meeting with scheme",
     "url": "https://nsearchives.nseindia.in/corporate/wiproltd_NOTCCM_11122012.zip",
     "page": "wipro_NOTCCM_11122012.pdf#15",
-    "quote": "for every 5 (five) Demerged Company\nEquity Shares held by them, be issued and allotted 1 (one) Resulting\nCompany Equity Share",
+    "quote": "for every 5 (five) Demerged Company Equity Shares held by them, be issued and allotted 1 (one) Resulting Company Equity Share",
     "sha256": "de72d3f20f72b5ee08f9494c62286ea0d3d9883f3607c9cf9ecd9cd8e10dc3ec",
     "retrieved_utc": "2026-12-24T17:13:10+00:00",
-    "quote_verified": false,
-    "file": "sources/de72d3f20f72b5ee.zip"
+    "quote_verified": true,
+    "file": "sources/de72d3f20f72b5ee.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-04-01",
     "document": "Synopsis enclosed with record date intimation",
     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
     "page": "Wipro_Synopsis.pdf#1",
-    "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited\nEquity Share of face value of Rs.2 each that such shareholder holds on the Record Date",
+    "quote": "1 Resulting Company equity share of face value of Rs.10 each for every 5 Wipro Limited Equity Share of face value of Rs.2 each ... 1 Resulting Company 7 per cent Redeemable Preference Share of face value of Rs.50 each for every 5 Wipro Limited Equity Share of face value of Rs.2 each ... 1 Wipro Limited Equity Share from the Promoter & Promoter Group of Wipro Limited for every 1.65 Resulting Company equity shares",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
-    "quote_verified": false,
-    "file": "sources/dab6b45eea4cb1c0.zip"
+    "quote_verified": true,
+    "file": "sources/dab6b45eea4cb1c0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-04-19",
     "document": "Election and Exchange Notice (letter dated April 19, 2013)",
     "url": "https://nsearchives.nseindia.in/corporate/Intimation_online_availability_of_election_notice_and_form_of_acceptance_04222013122402_1.zip",
     "page": "Intimation_online_availability_of_election_notice_and_form_of_acceptance.pdf#4",
-    "quote": "(iii) One (1) Equity Share of face value of Rs.2 each of Wipro from Transferring Promoters in exchange for every",
+    "quote": "One (1) Equity Share of face value of Rs.2 each of Wipro from Transferring Promoters",
     "sha256": "db83f7afe2fff3f8104c981ef6e3b02061d978d742ee53fe594a45d738de5f79",
     "retrieved_utc": "2026-12-25T10:57:33+00:00",
-    "quote_verified": false,
-    "file": "sources/db83f7afe2fff3f8.zip"
+    "quote_verified": true,
+    "file": "sources/db83f7afe2fff3f8.zip",
+    "verified_by": "page image"
    }
   ],
   "events": [
@@ -51899,11 +52161,12 @@
     "event": "Board approved the Scheme of Arrangement for demerger of the Diversified Business",
     "url": "https://nsearchives.nseindia.in/corporate/Wipro_scheme_01042013.zip",
     "page": "Wipro_Press_Release.pdf#1",
-    "quote": "company approved by the Board of Directors on November 1, 2012 is effective from March 31, 2013",
+    "quote": "approved by the Board of Directors on November 1, 2012 is effective from March 31, 2013.",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
-    "quote_verified": false,
-    "file": "sources/dab6b45eea4cb1c0.zip"
+    "quote_verified": true,
+    "file": "sources/dab6b45eea4cb1c0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-03-01",
@@ -51913,8 +52176,9 @@
     "quote": "vide its Order dated March 1, 2013 approved the Scheme of Arrangement",
     "sha256": "db83f7afe2fff3f8104c981ef6e3b02061d978d742ee53fe594a45d738de5f79",
     "retrieved_utc": "2026-12-25T10:57:33+00:00",
-    "quote_verified": false,
-    "file": "sources/db83f7afe2fff3f8.zip"
+    "quote_verified": true,
+    "file": "sources/db83f7afe2fff3f8.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-03-31",
@@ -51924,30 +52188,33 @@
     "quote": "the Demerger is effective March 31, 2013",
     "sha256": "dab6b45eea4cb1c0c63f642397bc4eca2c96f00bda5eca3196b43bece6e92da5",
     "retrieved_utc": "2026-12-24T17:11:59+00:00",
-    "quote_verified": false,
-    "file": "sources/dab6b45eea4cb1c0.zip"
+    "quote_verified": true,
+    "file": "sources/dab6b45eea4cb1c0.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-04-16",
     "event": "Election period opens (closes 2013-05-09)",
     "url": "https://nsearchives.nseindia.in/corporate/Intimation_online_availability_of_election_notice_and_form_of_acceptance_04222013122402_1.zip",
     "page": "Intimation_online_availability_of_election_notice_and_form_of_acceptance.pdf#7",
-    "quote": "the Election Period shail commence on April 16, 2013 and close",
+    "quote": "the Election Period shall commence on April 16, 2013 and close",
     "sha256": "db83f7afe2fff3f8104c981ef6e3b02061d978d742ee53fe594a45d738de5f79",
     "retrieved_utc": "2026-12-25T10:57:33+00:00",
-    "quote_verified": false,
-    "file": "sources/db83f7afe2fff3f8.zip"
+    "quote_verified": true,
+    "file": "sources/db83f7afe2fff3f8.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-05-13",
     "event": "Promoter transfer of Wipro shares to the trustee for the Exchange Offer, completed in two tranches (13 and 15 May 2013)",
     "url": "https://nsearchives.nseindia.in/corporate/zash_Wipro_Reg29_05152013190801_1.zip",
     "page": "zash_Wipro_Reg29.pdf#3",
-    "quote": "Services Limited was completed on May 13, 2013 and",
+    "quote": "Services Limited was completed on May 13, 2013 and May 15, 2013 in two tranches.",
     "sha256": "8c3c0a2c3c509b102a71d6aad502bdf8ba9f95c040440cc0dcca4de4ef254780",
     "retrieved_utc": "2026-12-25T11:02:12+00:00",
-    "quote_verified": false,
-    "file": "sources/8c3c0a2c3c509b10.zip"
+    "quote_verified": true,
+    "file": "sources/8c3c0a2c3c509b10.zip",
+    "verified_by": "page image"
    },
    {
     "date": "2013-05-12",
