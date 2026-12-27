@@ -781,6 +781,14 @@ def security_events(symbol, rows, sessions, actions, weekend=None, reviews=None,
                         flagged.append(day)
             except PitError as exc:
                 record(exc, day)
+        elif day in by_ex_date:  # no close it could adjust, but the share count of a claim changes (A12, 12)
+            try:
+                shares = prod(_covered(a, 1.0) for a in by_ex_date[day]
+                              if a.kind not in (Kind.DIVIDEND, Kind.RIGHTS, Kind.NO_EFFECT))
+                if shares != 1.0:
+                    events.append(Event(day, shares, shares))
+            except PitError as exc:
+                record(exc, day)
         if observed:
             last = (day, row.close, index)
     return SecurityEvents(events, problems, demergers, flagged, priors, matches, bases=bases, twice=twice)

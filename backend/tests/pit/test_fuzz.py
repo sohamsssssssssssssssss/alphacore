@@ -1,5 +1,5 @@
 """
-Fuzz test of the #17 simulator, written from the protocol and Amendments 1-11 only.
+Fuzz test of the #17 simulator, written from the protocol and Amendments 1-12 only.
 
 One seed = one market. A seed makes a *spec* (which names, which events, on which session, which
 documents); build() derives every price, ratio, cash amount and row from it, so dropping an event
@@ -8,6 +8,7 @@ event conserves value, so every return must be 0 (P4). Odd seeds also get noise 
 
     python -m tests.pit.test_fuzz START COUNT     # batch, one process, Amendment 10 records on every market
     python -m tests.pit.test_fuzz old START COUNT # the same markets without them
+    python -m tests.pit.test_fuzz 12 START COUNT  # with the shapes of Amendment 12 as well
     python -m tests.pit.test_fuzz shrink SEED     # shrink one seed and print it
 """
 import copy
@@ -260,7 +261,10 @@ def build(spec):
                 before = max(d for d in m.rows[e["n"]] if d < back[0])
                 if not 0.7 < m.rows[e["n"]][back[0]].open / m.rows[e["n"]][before].close < 1.4:
                     reviews[e["n"], back[0]] = "no_missing_action"
-    return as_loaded(replace(m, reviews=reviews))
+    links = {}
+    for n, i in spec.get("links", ()):
+        links.setdefault(n, set()).add(S[i])
+    return as_loaded(replace(m, reviews=reviews, link_dates=links))
 
 
 def as_loaded(m):
@@ -296,8 +300,6 @@ def value_unsafe(spec):
             who, i = e["acq"], e["i"]
             first = next((j for j in range(i, len(S)) if traded(spec, who, j)), LAST)
             end = max(i + e["dsh"], first)
-            if who in spec.get("late", {}) and e.get("listing", 0) <= i:  # no earlier close to split: the loader finds no such acquirer
-                bad += [x for x in evs if x["n"] == who and x["k"] in SHARE and i < x["i"] <= first]
         elif e["k"] == "ownred" and not e["keeps"]:
             who, i = e["n"], e["i"]
             end = max(i + e["dsh"], i + e["gap"] + 1)
@@ -511,6 +513,38 @@ def generate10(seed):
     return spec
 
 
+def generate12(seed):
+    """generate10(seed) with the shapes of Amendment 12 laid over it: they lose value by the rules, so P4 is not asked."""
+    spec, rng = generate10(seed), random.Random(seed * 104729 + 12)
+    spec["conserve"] = False
+    doc = lambda **kw: {"wk": rng.choice((0, 0, 0, 1)), "doc": True, "lag": rng.choice((0, 1, 1, 3)), **kw}
+    busy = {x for e in spec["events"] for x in (e["n"], e.get("acq"))} | {s[0] for s in spec["stops"]}
+    free = [n for n in spec["names"] if n not in busy]
+    at = lambda: rng.choice((E1, E2, E3, MARK)) + rng.choice((-6, -3, -1, 1, 2, 4, 8, 13))
+    if rng.random() < 0.7:                                   # a cash reduction, then a cancellation (11)
+        own = [e for e in spec["events"] if e["k"] == "ownred" and not e["keeps"]]
+        if not own and free:
+            own = [doc(k="ownred", n=free.pop(), i=at(), wk=0, wkc=0, mult=1.0, terms=rng.choice((None, -9)), conf=False, dup=0,
+                       dsh=rng.choice((-4, 0, 3, 12, 40)), dca=rng.choice((-4, 0, 5, 40)), asof="eff", keeps=False,
+                       r=rng.choice((0.5, 1.0)), cf=rng.choice((0.1, 0.4)), gap=rng.choice((6, 12, 90)))]
+            spec["events"] += own
+        for e in own:
+            i = min(e["i"] + rng.choice((0, 1, 2, 5, 9, 16, 24, 45)), LAST)
+            spec["events"].append(doc(k="cancel", n=e["n"], i=i, lag=0 if rng.random() < 0.7 else 2))
+    if rng.random() < 0.15 and free:                         # a swap that names the company itself (10)
+        n = free.pop()
+        spec["events"].append(doc(k="swap", n=n, acq=n, i=at(), wkc=0, mult=1.0, terms=-9, conf=False, dup=0, dsh=rng.choice((0, 9)),
+                                  dca=0, asof="eff", cf=0.0))
+    swaps = [e for e in spec["events"] if e["k"] in ("swap", "cash")]
+    if rng.random() < 0.4 and swaps:                         # an ISIN change with no share ratio (12)
+        e = rng.choice(swaps)
+        spec["links"] = [(rng.choice((e["n"], e.get("acq", e["n"]))), max(0, min(e["i"] + rng.choice((-30, -5, -1, 0, 1, 3, 9, 40)), LAST)))]
+    for e in swaps:                                          # shares and cash dated before the effective session (1)
+        if rng.random() < 0.2 and "listing" not in e:
+            e["dsh" if e["k"] == "swap" else "dca"] = -rng.choice((1, 3, 8))
+    return spec
+
+
 # ---------------------------------------------------------------- properties
 
 BASKET = Config(min_eligible=4, top_divisor=2)               # with the real costs
@@ -615,6 +649,7 @@ def rename(m):
         scheme_dates=keyed(m.scheme_dates),
         part_closes=m.part_closes,
         open_cases=keyed(m.open_cases),
+        link_dates=keyed(m.link_dates),
     ), new
 
 
@@ -642,6 +677,7 @@ def cut(m, t):
         reviews={(n, d): v for (n, d), v in m.reviews.items() if d <= day},
         scheme_dates={n: {d for d in v if d <= day} for n, v in m.scheme_dates.items()},
         part_closes={k: {d: p for d, p in v.items() if d <= day} for k, v in m.part_closes.items()},
+        link_dates={n: {d for d in v if d <= day} for n, v in m.link_dates.items()},
     )
 
 
@@ -883,7 +919,7 @@ def run(seeds, make=generate10):
     return stats, fails
 
 
-@pytest.mark.parametrize("make", [generate, generate10])
+@pytest.mark.parametrize("make", [generate, generate10, generate12])
 def test_fuzz(make):
     stats, fails = run(range(200), make)
     assert stats["passed_2plus"] >= 40, stats
@@ -896,12 +932,12 @@ def test_fuzz(make):
 
 def main(argv):
     if argv[0] == "shrink":
-        spec = generate10(int(argv[1]))
+        spec = (generate12 if len(argv) > 2 else generate10)(int(argv[1]))
         for prop in sorted({p for p, _ in check(spec)}):
             small = shrink(spec, prop)
             print(f"# {prop}: {[d for p, d in check(small) if p == prop]}\n{script(small)}\n")
         return
-    make = generate if argv[0] == "old" else generate10
+    make = {"old": generate, "12": generate12}.get(argv[0], generate10)
     start, count = map(int, argv[-2:])
     stats, fails = run(range(start, start + count), make)
     print(f"markets run {stats['run']}; passed phase 1 {stats['passed']}; "

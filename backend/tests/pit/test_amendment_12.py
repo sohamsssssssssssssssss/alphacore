@@ -243,7 +243,8 @@ def test_a_split_known_only_from_an_isin_change(who, i, confirmed, share, stops)
         assert not reasons(m)
 
 
-@pytest.mark.parametrize("i, confirmed, stops", [(W + 9, "", True), (W + 9, "c", False), (W + 12, "c", False), (W + 13, "", False)])
+@pytest.mark.parametrize("i, confirmed, stops", [(W + 9, "", True), (W + 9, "c", False), (W + 12, "c", False), (W + 13, "", True),
+                                                 (W + 13, "c", True), (W + 14, "", False)])
 def test_an_isin_change_of_an_acquirer_that_waits_counts_up_to_its_first_close(i, confirmed, stops):
     m = linked(i, confirmed, listing_date=S[W + 12], listing_source="c", start=W + 12)
     assert reasons(m) == ({Reason.MISSING_TERMS} if stops else set())
