@@ -787,3 +787,26 @@ def test_isin_links_that_say_nothing_about_a_ratio_or_units(tmp_path):
     for k, pair in enumerate((("INEPREF", "INEPNEW"), ("INEPOLD", "INEPREF"))):
         got = second_rows(tmp_path / f"p{k}", isin_links=[{**split, "old": pair[0], "new": pair[1]}])
         assert got.part_events == {("INEPREF", "P1"): {on}}
+
+
+def test_the_acquirer_s_symbol_passes_to_a_renamed_company_before_a_moved_swap_session(tmp_path):
+    # on the legal date ACQ is P; P becomes ACQN, and then Q takes the symbol
+    left, taken = DAYS[I[LEGAL] + 3], DAYS[I[LEGAL] + 7]
+    data = {**closes(), "ACQN": {d: 50.0 for d in DAYS}, "ACQ": {d: 90.0 for d in DAYS}}
+    data["N05"] = {d: v for d, v in data["N05"].items() if d < STOP}
+    changes = "".join(f"x,{a},{b},{d:%d-%b-%Y}\n" for a, b, d in (("ACQ", "ACQN", left), ("QCO", "ACQ", taken)))
+    got = {}
+    for symbol in ("ACQ", "ACQN"):
+        record = {k: v for k, v in swap(acquirer=symbol).items() if not k.startswith("listing")}
+        root = write_archive(tmp_path / symbol, data, isins={"ACQN": "INEP1", "ACQ": "INEQ1"}, changes=changes, terms={
+            "cessations": [record, {"security": "N05", "kind": "suspension", "source": "notice", "effective": iso(STOP)}]})
+        for day in DAYS:
+            if day < taken:
+                rewrite(root / "bhavcopy" / name(day), day, "ACQ,", "QCO,")
+            if day < left:
+                rewrite(root / "bhavcopy" / name(day), day, "ACQN,", "ACQ,")
+        rehash(root)
+        got[symbol] = loader.load(root, universe_file(tmp_path, NAMES[:55]), WINDOW)
+    assert gate(got["ACQ"]) == {Reason.CONFLICTING_EVIDENCE}
+    assert next(c for c in got["ACQN"].cessations["INEN05"] if c.kind == "swap").acquirer == "INEP1"
+    assert gate(got["ACQN"]) == set()
