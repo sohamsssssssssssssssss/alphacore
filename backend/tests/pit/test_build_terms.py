@@ -469,3 +469,88 @@ def test_no_effect_requires_a_matching_row():
     c["no_effect"] = [dict(row_ex_date=c["ex_date"], row_purpose="Interim Dividend ",
                            reason="none declared", fact=f("none"))]
     assert run([c])[1]
+
+
+def test_even_absent_facts_cannot_have_a_failed_check():
+    c = swap(1)
+    c["facts"]["cash_per_share"]["quote_verified"] = False
+    with pytest.raises(ValueError, match="N01.*cash_per_share.quote_verified"):
+        run([c])
+
+
+def test_random_valid_round_trips(tmp_path):
+    import random
+    rng = random.Random(11)
+    cases = []
+    for i in range(1, 31):
+        c = (swap(i, swap_new_shares=rng.randint(1, 100), swap_old_shares=rng.randint(1, 100)) if i % 2
+             else cash(i, cash_per_share=rng.uniform(1, 500), offer_paid_by=f"2013-05-{rng.randint(1, 28):02d}"))
+        c["parts"] = parts()
+        c["parts"][0]["amount"] = f(rng.random())
+        c["parts"][1]["isin"] = f(f"INEPART{i:05d}")
+        c["parts"][1]["units"] = f(rng.uniform(0.01, 4))
+        cases.append(c)
+    files, reasons, _ = run(cases)
+    assert not reasons
+    got = loaded(tmp_path, files)
+    assert not of_terms(got)
+    for c in cases:
+        row, = [x for x in got.cessations[security(got, c["symbol"])] if x.kind != "suspension"]
+        assert row.kind == bt.value(c, "holder_outcome")
+        if row.kind == "cash":
+            assert row.cash_per_share == bt.value(c, "cash_per_share")
+            assert row.cash_date == max(date(2013, 5, 6), date.fromisoformat(bt.value(c, "offer_paid_by")))
+        else:
+            assert row.ratio == bt.value(c, "swap_new_shares") / bt.value(c, "swap_old_shares")
+        later, secondary = row.parts
+        assert later.amount == c["parts"][0]["amount"]["value"]
+        assert secondary.units == c["parts"][1]["units"]["value"]
+        assert secondary.isin == c["parts"][1]["isin"]["value"]
+
+
+def test_missing_type_or_evidence_and_illegal_keys():
+    for path in [(), ("facts",), ("parts", 0), ("parts", 1, "payments", 1), ("parts", 1, "units")]:
+        c = swap(1)
+        c["parts"] = parts()
+        at(c, path)["typo"] = True
+        with pytest.raises(ValueError, match="N01.*typo"):
+            run([c])
+    for path in [(0,), (1, "payments", 0)]:
+        c = cash(1)
+        c["parts"] = parts()
+        del at(c["parts"], path)["type"]
+        with pytest.raises(ValueError, match="N01.*type"):
+            run([c])
+
+
+def test_missing_documents_do_not_turn_into_zero_or_partial_cash():
+    c = cash(1)
+    c["computed"] = [dict(field="cash_per_share", sum=120, inputs=[f(120), f("not found")])]
+    assert run([c])[1]
+    c = cash(1, additional_cash_per_share=5)
+    c["parts"] = parts()
+    assert not run([c])[1]
+    c["parts"][0]["amount"] = f(4)
+    assert run([c])[1]
+    c["parts"][0]["amount"] = f("not found")
+    assert run([c])[1]
+
+
+def test_missing_offer_identity_and_undocumented_plan_are_open():
+    c = cash(1, event_type="not found", cash_available_date="2013-05-10")
+    assert run([c])[1]
+    c = case(2, event_type="insolvency_resolution", holder_outcome="none_documented",
+             suspended_date="2013-05-02", withdrawn_date="2013-05-07")
+    assert run([c])[1]
+
+
+def test_several_idle_rows_are_all_quoted(tmp_path):
+    c = dividend(1, "Interim Dividend")
+    rows = [(NAMES[1], c["purpose"], date(2013, 5, 6)), (NAMES[1], "Final Dividend", date(2013, 5, 8))]
+    c["no_effect"] = [dict(row_ex_date=d.isoformat(), row_purpose=p, reason="none declared", fact=f("none"))
+                      for _, p, d in rows]
+    files, reasons, _ = run([c])
+    assert not reasons
+    got = loaded(tmp_path, files, rows)
+    assert not of_terms(got)
+    assert sorted((a.symbol, a.row, a.ex_date) for v in got.actions.values() for a in v) == sorted(rows)
