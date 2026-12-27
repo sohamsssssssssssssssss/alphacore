@@ -11,6 +11,7 @@ with nothing spoiled it must give the answer, unless a rule named in `expected` 
 import hashlib
 import io
 import json
+import math
 import random
 import sys
 import tempfile
@@ -43,6 +44,7 @@ class Company:
         self.name, self.first, self.end, self.listed = f"Company {k:02d} Ltd.", first, len(DAYS), listed
         self.later, self.via, self.shown = None, None, {}  # symbols after the data ends; symbol its rows are shown under
         self.face = 10.0                                    # today's face value once all is made: the export's column
+        self.paid = []                                      # (session, the share of its value a reduction paid out in cash)
         self.moves, self.counts, self.bz, self.halt = [], [], len(DAYS), range(0)  # (session, price factor), (session, share factor)
 
     def at(self, pairs, i):
@@ -169,7 +171,7 @@ class World:
         if any(e in range(i, max(c.halt.stop, i + 6) + 1) for e in [*EXECS, MARK]):
             self.expected.add("EFFECTIVE_ON_EXECUTION")
         p = c.price(i)
-        c.moves.append((i, (1 - cf) / r)), c.counts.append((i, r))
+        c.moves.append((i, (1 - cf) / r)), c.counts.append((i, r)), c.paid.append((i, cf))
         self.add("cessations", dict(of=c, on=i, kind="suspension", source="n", effective=iso(i)), "isin", "source")
         self.add("cessations", dict(of=c, on=i, kind="reduction", source="s", effective=iso(i), terms_dated=iso(i - 1), ratio=r,
                                     cash_per_share=cf * p, cash_date=iso(i + self.rng.choice((0, 3, 9))),
@@ -239,8 +241,10 @@ class World:
     def ending(self, c, kind):
         rng = self.rng
         last = max([c.first, c.symbols[-1][0], c.isins[-1][0], *[j for j, _ in c.moves], *c.halt, min(c.bz, len(DAYS) - 99)])
-        if max(last + 3, EXECS[0] + 3) >= MARK - 12 or c.halt or c.later:
+        if max(last + 3, EXECS[0] + 3) >= MARK - 12 or c.halt and not c.paid or c.later:
             return
+        if c.paid and kind == "reduce":
+            kind = "cancel"
         i = c.end = self.day(max(last + 3, EXECS[0] + 3))
         t = max(i - 5, c.first)
         if c.count(t) != c.count(t - 1):
@@ -278,20 +282,27 @@ class World:
         else:
             kept, gone = 0.0, i
             if kind == "reduce":
-                kept, gone = rng.choice((0.1, 0.4)), i + rng.choice((0, 1, 4, 9, 30))
+                kept, gone = rng.choice((0.1, 0.4)), i + rng.choice((0, 1, 4, 9, 30, MARK + 1 - i, MARK + 14 - i))
                 paid, share = i + rng.choice((-3, 0, 6, 50)), i + rng.choice((0, 5, 20, 70))
                 self.add("cessations", dict(record, kind="reduction", ratio=1.0, cash_per_share=kept * c.price(i) * self.confirmed(record, c.count(i) / c.count(t)),
                                             cash_date=iso(paid), share_date=iso(share)), "isin", "source", "ratio")
                 if gone == i:
                     self.expected.add("SAME_DAY_ORDER")
-                gone = min(gone, MARK - 1)
-                if gone in EXECS:
+                if rng.random() < 0.3 and i + 2 not in EXECS:      # it splits the new shares, not the cash
+                    self.add("row", [c, i + 2, f"Face Value Split From Rs {c.face:g} To Rs {c.face / 2:g}", i + 2], "company")
+                    c.face /= 2
+                if gone in [*EXECS, MARK]:
                     gone += 1
-                if any(i <= e <= max(i + 5, gone) for e in EXECS):
+                if any(i <= e <= max(i + 5, gone) for e in EXECS if e < MARK):
                     # traded on while the name may still resume (A6), or the new shares have no close and no cancellation yet
                     self.expected.add("EFFECTIVE_ON_EXECUTION")
-            record = dict(of=c, on=gone, kind="cancelled", source="x", effective=iso(gone))
-            self.losses.append((c, i, 1 - kept))
+            if kind == "reduce" and rng.random() < 0.25:           # not cancelled: a merger pays for the new shares
+                self.expected.add("CONFLICTING_EVIDENCE")
+                record = dict(of=c, on=gone, kind="cash", source="x", effective=iso(gone), terms_dated=iso(gone - 1),
+                              cash_per_share=c.price(i) * (1 - kept), cash_date=iso(gone + 3))
+            else:
+                record = dict(of=c, on=gone, kind="cancelled", source="x", effective=iso(gone))
+                self.losses.append((c, i, 1 - kept))
         self.add("cessations", record, *["isin", "source"] if kind != "cancel" else ["isin"])  # an unsourced one is no evidence of a loss
         if kind in ("cash", "cancel", "reduce") and rng.random() < 0.35 and i + 9 < MARK:
             f = i + rng.choice((9, 40))                # an unrelated company lists under the free symbol
@@ -432,7 +443,8 @@ def wealth(world, loaded, result):
         ids = {s for s, rows in loaded.rows.items() if (row := rows.get(DAYS[i - 1])) and row.isin == c.at(c.isins, i - 1)}
         for s in ids:
             if held and s in held[-1].holdings:
-                lost += held[-1].holdings[s] * c.price(I[held[-1].day]) * share
+                day = I[held[-1].day]
+                lost += held[-1].holdings[s] * c.price(day) * share * math.prod(1 - cf for j, cf in c.paid if day < j <= i)
     return 1 - lost / CONFIGS[0].budget
 
 

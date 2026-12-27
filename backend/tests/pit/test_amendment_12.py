@@ -9,6 +9,7 @@ from experiments.pit.aborts import PitAbort, Reason
 from experiments.pit.actions import Action, Kind
 from experiments.pit.inputs import Cessation
 
+from .test_fuzz import E1
 from .test_amendment_10 import (DOC, SIDES, E2, E3, MARK, S, W, flat, fuzz, near, reasons, returns, steps, suspended,
                                 swap, world)
 
@@ -265,3 +266,72 @@ def test_an_isin_change_beside_a_cash_record():
     record = Cessation("A", "cash", "s", effective=S[W], cash_per_share=100.0, cash_date=S[W], terms_dated=DOC)
     m = replace(world(flat(until=W), {}, [record, suspended(S[W])]), link_dates={"A": {S[W - 9]}})
     both_abort(m, Reason.MISSING_TERMS)
+
+
+# ------------------------------------------------------------ found in review
+
+def test_a_later_record_of_the_company_after_its_booked_reduction():
+    # 30 in cash and one new share, then a cash merger at 50 after the mark: 80, not 30. A9 §10 aborts on two records.
+    later = Cessation("A", "cash", "s", effective=S[MARK + 9], cash_per_share=50.0, cash_date=S[MARK + 12], terms_dated=DOC)
+    for share in (MARK - 4, MARK + 6):
+        for first in (W, MARK - 5):
+            m = world(flat(until=first + 1), {}, [reduction(first, share=share), later, suspended(S[first + 1])])
+            both_abort(m, Reason.CONFLICTING_EVIDENCE)
+
+
+def test_new_shares_undelivered_at_the_mark_and_cancelled_after_it(side):
+    # valued as delivered ones are (A6, 8): a cancellation comes before a later close
+    price = lambda i: 100.0 if i <= MARK - 5 else 70.0 if MARK + 6 <= i < MARK + 12 else None
+    m = world(price, {}, [reduction(MARK - 5, share=MARK + 4), cancelled(MARK + 12), suspended(S[MARK - 4])])
+    assert returns(m, side) == near(0, 0, -0.7 * side[1])
+
+
+def test_a_second_reduction_between_the_first_and_the_cancellation_aborts():
+    second = reduction(E3 + 2, 10.0, terms_dated=S[E3 + 1])
+    first = reduction(E1 + 2, share=MARK + 9)  # 62 days before the second: no conflict by A4 §9
+    m = world(flat(until=E1 + 3), {}, [first, second, cancelled(E3 + 6), suspended(S[E1 + 3])])
+    with pytest.raises(PitAbort):
+        simulator.simulate(m, SIDES["benchmark"][0])
+    assert reasons(m)
+
+
+def test_an_unknown_split_before_the_first_close_after_the_mark_aborts():
+    price = lambda i: 100.0 if i <= W else 35.0 if i >= MARK + 9 else None
+    m = world(price, {}, [reduction(W, share=MARK + 4), suspended(S[W + 1])])
+    both_abort(replace(m, link_dates={"A": {S[MARK + 6]}}), Reason.MISSING_TERMS)
+
+
+def test_an_acquirer_with_an_isin_change_and_no_close_is_listed_not_raised():
+    m = world(flat(until=W), {"ACQ": lambda i: 50.0 if i < W - 2 or i > W + 9 else None},
+              [swap(S[W], 2.0, basis_confirmed="letter"), suspended(S[W])])
+    found = simulator.walk(simulator.Data(replace(m, link_dates={"ACQ": {S[W + 2]}})), SIDES["benchmark"][0]).problems
+    assert Reason.NO_ACQUIRER_CLOSE in {p.reason for p in found}
+
+
+def test_the_sensitivity_sells_the_resumed_share_before_its_cancellation():
+    # 30 in cash and a share last traded at 70: the sensitivity exits at that close (A2 §1, A5 last case)
+    price = lambda i: 100.0 if i <= W else 70.0 if W + 8 <= i < W + 11 else None
+    m = world(price, {}, [reduction(W), cancelled(W + 11), suspended(S[W + 1])])
+    assert not simulator.walk(simulator.Data(m), SIDES["benchmark"][0], True).problems
+    got = simulator.simulate(m, SIDES["benchmark"][0], last_close_exit=True)
+    assert list(got.returns) == pytest.approx([0, 0, 0], abs=2e-3)
+
+
+def test_a_split_between_a_reduction_and_the_mark_does_not_multiply_its_cash(side):
+    for end in ([], [cancelled(MARK + 6)]):
+        m = world(flat(until=E), {}, [reduction(E), *end, suspended(S[E])], actions={"A": [split("A", E + 3)]})
+        assert returns(m, side) == near(0, 0, -0.7 * side[1])
+
+
+def test_a_link_before_the_data_does_not_doubt_undated_terms(side):
+    m = world(flat(until=W), {"ACQ": flat(50.0)}, [swap(S[W], 2.0, terms_dated=None), suspended(S[W])])
+    assert returns(replace(m, link_dates={"ACQ": {S[0] - timedelta(400)}}), side) == near(0, 0, 0)
+
+
+def test_a_scheme_row_while_a_name_that_resumes_after_the_mark_is_dark():
+    price = lambda i: 100.0 if i <= E else 70.0 if i > MARK + 12 else None
+    m = world(price, {}, [reduction(E, share=E + 4), suspended(S[E + 1])], scheme_dates={"A": {S[E + 3]}})
+    try:
+        simulator.simulate(m, SIDES["benchmark"][0])
+    except PitAbort as exc:
+        assert reasons(m), exc.problems

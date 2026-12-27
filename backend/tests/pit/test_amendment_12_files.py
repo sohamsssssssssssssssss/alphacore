@@ -624,3 +624,93 @@ def test_a_row_of_the_old_company_under_the_acquirer_s_symbol(tmp_path):
              isin_links=[link("INEN05", "INENEWCO", LISTED, continuing=False)], rows=[("NEWCO", SMALL, at(STOP, -9), "N05 Company Ltd.")],
              cessations=[swap(effective=iso(STOP), share_date=iso(LISTED), isin="INEN05"), suspension(isin="INEN05")])
     assert got.reasons == set() and [s for s, v in got.loaded.actions.items() if v] == ["INEN05"]
+
+
+# ------------------------------------------------------------ found in review
+
+def test_a_record_for_an_undated_row_does_not_replace_a_dated_row(tmp_path):
+    special, final = "Special Dividend - Rs 20 Per Share", "Final Dividend - Rs 5 Per Share"
+    rows = [("N05", special, None), ("N05", final, EX)]
+    record = {**CLEARS, "row": special, "component": "special"}
+    price = {"N05": move(EX, 100.0, 75.0)}
+    assert Reason.MISSING_TERMS in go(tmp_path, price, rows=rows, actions=[record]).reasons
+    second = {**CLEARS, "row": final, "component": "final", "amount": 5.0}
+    both = [{**r, "basis": "pre", "order": i, "announcement": "a"} for i, r in enumerate((record, second), 1)]
+    assert go(tmp_path / "b", price, rows=rows, actions=both).returns == FLAT
+
+
+@pytest.mark.parametrize("fault", [dict(source=""), dict(amount=None), dict(amount=0), dict(ex_date=None)])
+def test_a_faulty_action_with_an_isin_is_a_problem_of_every_holder(tmp_path, fault):
+    # Alpha (INEA) is on no list and Beta is held; the record may just as well be Beta's
+    record = {**dividend(row=DIV, isin="INEA"), **fault}
+    got = handed_on(tmp_path, [("N10", DIV, EX, "Gamma Ltd.")], names=(), edit=one_list_only, beta=flat(), actions=[record])
+    assert got.reasons
+
+
+@pytest.mark.parametrize("kind, kw, rows", [
+    ("capital_reduction", dict(count_unchanged="circular"), []),
+    ("face_value", {}, [("N05", "Bonus 1:1", 40)]),
+    ("face_value", dict(count_unchanged="circular"), [("N05", "Dividend - Rs 1 Per Share", 20)])])
+def test_a_percentage_dividend_before_a_link_that_changes_the_face_value(tmp_path, kind, kw, rows):
+    day = at(EX, 20)
+    rows = [("N05", "Dividend - 100%", EX), *((s, p, at(EX, k)) for s, p, k in rows)]
+    got = relinked(tmp_path, {"N05": move(EX, 100.0, 90.0)}, day=day, kind=kind, rows=rows, **kw)
+    assert Reason.MISSING_TERMS in {p.reason for p in got.stop + got.listed}
+
+
+@pytest.mark.parametrize("company", ["Beta Ltd.", "Gamma Ltd."])
+def test_a_split_after_the_data_under_a_symbol_the_company_took_then(tmp_path, company):
+    # N10 was Alpha's until it became AN; N20 (Beta) becomes N10 only in June 2024, just after it split
+    rows = [("N10", "Dividend - 100%", EX, "Beta Ltd."), ("N10", "Face Value Split From Rs 20 To Rs 10", date(2024, 3, 4), company)]
+
+    got = go(tmp_path, {"AN": flat(), "N20": move(EX, 100.0, 80.0)}, isins={"AN": "INEA", "N20": "INEB"},
+             names=(("N10", "Alpha Ltd."), ("N20", "Beta Ltd.")), changes=changed(("N10", "AN", A_LEAVES), ("N20", "N10", date(2024, 6, 3))),
+             renames=[("\nAN,", "\nN10,", lambda d: d < A_LEAVES)], rows=rows,
+             spans={"actions/nse.csv": {"to": "2024-06-30", "retrieved": "2024-06-30"}})
+    face = [x["face_value"] for x in got.loaded.face_values]
+    assert face == [20.0 if company == "Beta Ltd." else None] or Reason.MISSING_TERMS in got.reasons, face
+
+
+def test_two_parts_with_the_same_terms_are_not_one_payment(tmp_path):
+    a, b = "Interim Dividend - Rs 10 Per Share", "Second Interim Dividend - Rs 10 Per Share"
+    row = [("N05", f"{a}/{b}", EX)]
+    record = {**CLEARS, "row": row[0][1], "component": "interim", "amount": 10.0}
+    price = {"N05": move(EX, 100.0, 80.0)}
+    for k, records in enumerate(([{**record, "part": a}, {**record, "part": b}], [{**record, "part": a}])):
+        got = go(tmp_path / str(k), price, rows=row, actions=records)
+        assert got.reasons & {Reason.UNRESOLVED_RECORDS, Reason.MISSING_TERMS} or got.returns == FLAT, got.returns
+        assert got.reasons
+    whole = {**record, "amount": 20.0, "part": row[0][1]}
+    assert go(tmp_path / "w", price, rows=row, actions=[whole]).returns == FLAT
+
+
+def test_one_record_does_not_clear_two_undated_rows_in_two_files(tmp_path):
+    def second(root):
+        (root / "actions" / "more.csv").write_bytes((root / "actions" / "nse.csv").read_bytes())
+        manifest = json.loads((root / "MANIFEST.json").read_text())
+        manifest["files"].append({**next(f for f in manifest["files"] if f["path"] == "actions/nse.csv"), "path": "actions/more.csv"})
+        (root / "MANIFEST.json").write_text(json.dumps(manifest))
+    price = {"N05": move(EX, 100.0, 80.0)}
+    assert Reason.UNDOCUMENTED_EVENT in go(tmp_path, price, rows=UNDATED, edit=second, actions=[CLEARS]).reasons
+    assert go(tmp_path / "b", price, rows=UNDATED, edit=second, actions=[CLEARS, CLEARS]).returns == FLAT
+
+
+@pytest.mark.parametrize("isin", ["INEA", "INEN07"])
+@pytest.mark.parametrize("kind", ["dividend", "no_effect_scheme"])
+def test_a_record_of_another_company_does_not_clear_an_undated_row(tmp_path, isin, kind):
+    record = {**dividend(row=DIV, isin=isin), "kind": kind}
+    if kind != "dividend":
+        del record["ex_date"], record["amount"]
+    got = handed_on(tmp_path, [("N10", DIV, None, "Beta Ltd.")], beta=flat(), actions=[record])
+    assert Reason.UNDOCUMENTED_EVENT in got.reasons
+
+
+def test_a_second_security_whose_isin_changes_with_the_count_unchanged(tmp_path):
+    part = {"type": "security", "isin": "INEPREF", "series": "P1", "units": 1.0, "source": "p",
+            "payments": [{"type": "redemption", "amount": 20.0, "paid": iso(at(STOP, 9)), "source": "r"}]}
+    paid = {"security": "N05", "kind": "cash", "source": "s", "effective": iso(STOP), "cash_per_share": 80.0,
+            "cash_date": iso(STOP), "terms_dated": iso(at(STOP, -9)), "parts": [part]}
+    for k, (kw, stops) in enumerate((({}, True), (dict(count_unchanged="circular"), False))):
+        got = go(tmp_path / str(k), {"N05": until(STOP)}, cessations=[paid, suspension()],
+                 isin_links=[link("INEPREF", "INEPREG", at(STOP, 4), "face_value", **kw)])
+        assert (Reason.MISSING_TERMS in got.reasons) == stops, got.stop
