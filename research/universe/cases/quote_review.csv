@@ -76,8 +76,8 @@ L2-ADVANTA.events[2],sources/1d76850f52fcdb97.zip,Updateonamlgamation21Jul16.pdf
 L2-ADVANTA.events[3],sources/1f958d7666ab8a39.zip,Outcome-of-Committee-Meeting-for-allotment-of-shares.pdf#1,True,page image
 L2-ALOKTEXT.facts.announced_date,sources/baf8f116e038268f.pdf,1,False,page image
 L2-ALOKTEXT.facts.holder_outcome,sources/724371096d760f4e.pdf,2,True,page image
-L2-ALOKTEXT.facts.suspended_date,sources/cb39802c00398b31.json,1,True,pending
-L2-ALOKTEXT.facts.last_trade_date,sources/cb39802c00398b31.json,1,True,pending
+L2-ALOKTEXT.facts.suspended_date,sources/cb39802c00398b31.json,1,True,page image
+L2-ALOKTEXT.facts.last_trade_date,sources/cb39802c00398b31.json,1,True,page image
 L2-ALOKTEXT.facts.basis,sources/724371096d760f4e.pdf,2,False,page image
 L2-ALOKTEXT.events[2],sources/baf8f116e038268f.pdf,34,True,page image
 L2-ALOKTEXT.events[7],sources/724371096d760f4e.pdf,1,True,page image
@@ -92,9 +92,9 @@ L2-AMTEKAUTO.events[1],sources/514f2844af4218ed.pdf,1,True,page image
 L2-AMTEKAUTO.share_events[0],sources/514f2844af4218ed.pdf,1,True,page image
 L2-ANDHRABANK.facts.announced_date,sources/7393bc832281d068.pdf,1,False,page image
 L2-ANDHRABANK.facts.holder_outcome,sources/db31739456c23e34.pdf,2,True,page image
-L2-ANDHRABANK.facts.trading_resumed,sources/a90c8b7f98c01934.json,1,True,pending
-L2-ANDHRABANK.facts.suspended_date,sources/a90c8b7f98c01934.json,1,True,pending
-L2-ANDHRABANK.facts.last_trade_date,sources/a90c8b7f98c01934.json,1,True,pending
+L2-ANDHRABANK.facts.trading_resumed,sources/a90c8b7f98c01934.json,1,True,page image
+L2-ANDHRABANK.facts.suspended_date,sources/a90c8b7f98c01934.json,1,True,page image
+L2-ANDHRABANK.facts.last_trade_date,sources/a90c8b7f98c01934.json,1,True,page image
 L2-ANDHRABANK.facts.old_face_value,sources/db31739456c23e34.pdf,2,True,page image
 L2-ANDHRABANK.facts.swap_new_shares,sources/db31739456c23e34.pdf,2,True,page image
 L2-ANDHRABANK.facts.swap_old_shares,sources/db31739456c23e34.pdf,2,True,page image
@@ -156,8 +156,8 @@ L2-DALMIABHA.facts.event_type,sources/dfe4aa1f12058bfb.zip,DBLOutComeofBMandpres
 L2-DALMIABHA.facts.announced_date,sources/dfe4aa1f12058bfb.zip,DBLOutComeofBMandpressrelease.pdf#1,False,page image
 L2-DALMIABHA.facts.holder_outcome,sources/dfe4aa1f12058bfb.zip,DBLOutComeofBMandpressrelease.pdf#5,True,page image
 L2-DALMIABHA.facts.trading_resumed,sources/dfe4aa1f12058bfb.zip,DBLOutComeofBMandpressrelease.pdf#6,True,page image
-L2-DALMIABHA.facts.suspended_date,sources/bf1f71d3f2844bbe.json,1,True,pending
-L2-DALMIABHA.facts.last_trade_date,sources/bf1f71d3f2844bbe.json,1,True,pending
+L2-DALMIABHA.facts.suspended_date,sources/bf1f71d3f2844bbe.json,1,True,page image
+L2-DALMIABHA.facts.last_trade_date,sources/bf1f71d3f2844bbe.json,1,True,page image
 L2-DALMIABHA.facts.old_face_value,sources/dfe4aa1f12058bfb.zip,DBLOutComeofBMandpressrelease.pdf#5,True,page image
 L2-DALMIABHA.facts.swap_new_shares,sources/dfe4aa1f12058bfb.zip,DBLOutComeofBMandpressrelease.pdf#5,True,page image
 L2-DALMIABHA.facts.swap_old_shares,sources/dfe4aa1f12058bfb.zip,DBLOutComeofBMandpressrelease.pdf#5,True,page image
@@ -167,15 +167,15 @@ L2-DALMIABHA.terms_documents[0],sources/dfe4aa1f12058bfb.zip,DBLOutComeofBMandpr
 L2-DALMIABHA.terms_documents[4],sources/201d08f30e674452.zip,Annexure 2NoteonScheme.pdf#3,True,page image
 L2-DALMIABHA.events[0],sources/dfe4aa1f12058bfb.zip,DBLOutComeofBMandpressrelease.pdf#1,True,page image
 L2-DALMIABHA.share_events[0],sources/201d08f30e674452.zip,Annexure 2NoteonScheme.pdf#2,True,page image
-L2-DENABANK.facts.suspended_date,sources/23dc35ccae22ec9a.json,1,True,pending
-L2-DENABANK.facts.last_trade_date,sources/23dc35ccae22ec9a.json,1,True,pending
+L2-DENABANK.facts.suspended_date,sources/23dc35ccae22ec9a.json,1,True,page image
+L2-DENABANK.facts.last_trade_date,sources/23dc35ccae22ec9a.json,1,True,page image
 L2-DISHMAN.facts.announced_date,sources/c7a17109f580560d.zip,NSEBSEScheme.pdf#1,False,page image
-L2-DISHMAN.facts.shares_available_date,sources/c072fceaa325bbd3.dat,1,True,pending
-L2-DISHMAN.facts.listing_date,sources/c072fceaa325bbd3.dat,1,True,pending
-L2-DISHMAN.facts.acquirer_symbol,sources/c072fceaa325bbd3.dat,1,True,pending
+L2-DISHMAN.facts.shares_available_date,sources/c072fceaa325bbd3.dat,1,True,page image
+L2-DISHMAN.facts.listing_date,sources/c072fceaa325bbd3.dat,1,True,page image
+L2-DISHMAN.facts.acquirer_symbol,sources/c072fceaa325bbd3.dat,1,True,page image
 L2-DISHMAN.facts.terms_dated,sources/c7a17109f580560d.zip,NSEBSEScheme.pdf#1,True,page image
 L2-DISHMAN.terms_documents[0],sources/c7a17109f580560d.zip,NSEBSEScheme.pdf#2,True,page image
-L2-DRDATSONS.facts.announced_date.readings[1],sources/167250282cf009fe.json,1,True,pending
+L2-DRDATSONS.facts.announced_date.readings[1],sources/167250282cf009fe.json,1,True,page image
 L2-DRDATSONS.events[2],sources/22128fd03ec3b73f.zip,5th_Initial_Public_Notice_02022018_English.pdf#1,True,page image
 L2-ELDERPHARM.facts.event_type.readings[0],sources/25861d14e0e4902e.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,page image
 L2-ELDERPHARM.facts.event_type.readings[1],sources/25861d14e0e4902e.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,page image
@@ -306,12 +306,12 @@ L2-LITL.facts.trading_resumed,sources/e25ee1aeb2e87752.pdf,1,True,page image
 L2-LITL.events[3],sources/e25ee1aeb2e87752.pdf,1,True,page image
 L2-LITL.events[5],sources/d392ad6b4d58329c.pdf,1,True,page image
 L2-MANDHANA.facts.announced_date,sources/76f487a2c5221a9f.pdf,1,False,page image
-L2-MANDHANA.facts.suspended_date,sources/c40fb639db85e916.json,1,True,pending
-L2-MANDHANA.facts.last_trade_date,sources/c40fb639db85e916.json,1,True,pending
+L2-MANDHANA.facts.suspended_date,sources/c40fb639db85e916.json,1,True,page image
+L2-MANDHANA.facts.last_trade_date,sources/c40fb639db85e916.json,1,True,page image
 L2-MANDHANA.terms_documents[0],sources/767075524c75087e.pdf,1,True,page image
 L2-MANDHANA.events[1],sources/76f487a2c5221a9f.pdf,1,True,page image
 L2-MANDHANA.events[2],sources/76f487a2c5221a9f.pdf,1,True,page image
-L2-MANDHANA.events[3],sources/c40fb639db85e916.json,1,True,pending
+L2-MANDHANA.events[3],sources/c40fb639db85e916.json,1,True,page image
 L2-MANDHANA.events[10],sources/cd12368ffe85e0cc.zip,NSEOutcomeofBoardMeetingIntimationUnderClause36ofListingAgreement.pdf#1,True,page image
 L2-MANPASAND.facts.old_face_value,sources/acf08f5749b79e87.zip,Outcomesofboardmeeting.pdf#2,False,page image
 L2-MANPASAND.events[1],sources/dca9762fc7f6a431.pdf,1,True,page image
@@ -510,10 +510,10 @@ L2-TUBEINVEST.facts.acquirer,sources/35d3ca6e340885aa.zip,AlltofSharesTIFHLnTIIo
 L2-TUBEINVEST.facts.acquirer_face_value,sources/71335f75c50f047b.zip,TUBEINVEST.pdf#1,True,page image
 L2-TUBEINVEST.facts.swap_new_shares,sources/b8c34854951d266e.zip,DemergerintimationtoBSENSE.pdf#1,True,page image
 L2-TUBEINVEST.facts.swap_old_shares,sources/b8c34854951d266e.zip,DemergerintimationtoBSENSE.pdf#1,True,page image
-L2-TUBEINVEST.facts.shares_available_date,sources/c072fceaa325bbd3.dat,1,True,pending
+L2-TUBEINVEST.facts.shares_available_date,sources/c072fceaa325bbd3.dat,1,True,page image
 L2-TUBEINVEST.facts.allotment_date,sources/35d3ca6e340885aa.zip,AlltofSharesTIFHLnTIIon1stSept2017.pdf#3,True,page image
-L2-TUBEINVEST.facts.listing_date,sources/c072fceaa325bbd3.dat,1,True,pending
-L2-TUBEINVEST.facts.acquirer_symbol,sources/c072fceaa325bbd3.dat,1,True,pending
+L2-TUBEINVEST.facts.listing_date,sources/c072fceaa325bbd3.dat,1,True,page image
+L2-TUBEINVEST.facts.acquirer_symbol,sources/c072fceaa325bbd3.dat,1,True,page image
 L2-TUBEINVEST.facts.terms_dated,sources/b8c34854951d266e.zip,DemergerintimationtoBSENSE.pdf#1,True,page image
 L2-TUBEINVEST.facts.basis,sources/71335f75c50f047b.zip,TUBEINVEST.pdf#1,False,page image
 L2-TUBEINVEST.terms_documents[0],sources/b8c34854951d266e.zip,DemergerintimationtoBSENSE.pdf#1,True,page image
@@ -604,7 +604,7 @@ L2-WYETH.terms_documents[1],sources/7374044326790567.zip,Note.pdf#3,True,page im
 L2-WYETH.events[0],sources/013385830a7d84c5.zip,pfizer.pdf#1,True,page image
 L2-WYETH.events[1],sources/7374044326790567.zip,Note.pdf#1,True,page image
 L2-WYETH.events[2],sources/dcddef4267d6c157.zip,Wyeth-SE.pdf#1,True,page image
-L2-WYETH.share_events[1],sources/a504f3562963783a.json,1,False,pending
+L2-WYETH.share_events[1],sources/a504f3562963783a.json,1,False,page image
 L3-ABIRLANUVO-2016-01-20.facts.scheme_effect,sources/83e446ac49afd348.zip,Aditya_RD.pdf#1,True,page image
 L3-ABIRLANUVO-2016-01-20.facts.what_holder_got,sources/83e446ac49afd348.zip,Aditya_RD.pdf#2,False,page image
 L3-ABIRLANUVO-2016-01-20.facts.entity,sources/609b2d16c3866c88.zip,ABFRL.pdf#3,False,page image

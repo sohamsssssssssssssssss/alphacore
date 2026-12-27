@@ -3873,23 +3873,25 @@
     "value": "2020-01-31",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ALOKTEXT&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Alok Industries Limited shall be suspended w.e.f. January 31, 2020 (i.e. closing hours of trading on January 30, 2020) on account of Reduction of Share Cap",
+    "quote": "trading in Equity Shares of Alok Industries Limited shall be suspended w.e.f. January 31, 2020 (i.e. closing hours of trading on January 30, 2020) on account of Reduction of Share Capital",
     "sha256": "cb39802c00398b312331f5d1a38f14504e5ca0bb25c3ef33195a411cfa1ee884",
     "retrieved_utc": "2026-12-24T17:14:09+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/cb39802c00398b31.json"
+    "file": "sources/cb39802c00398b31.json",
+    "verified_by": "page image"
    },
    "last_trade_date": {
     "value": "2020-01-30",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ALOKTEXT&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Alok Industries Limited shall be suspended w.e.f. January 31, 2020 (i.e. closing hours of trading on January 30, 2020) on account of Reduction of Share Cap",
+    "quote": "trading in Equity Shares of Alok Industries Limited shall be suspended w.e.f. January 31, 2020 (i.e. closing hours of trading on January 30, 2020) on account of Reduction of Share Capital",
     "sha256": "cb39802c00398b312331f5d1a38f14504e5ca0bb25c3ef33195a411cfa1ee884",
     "retrieved_utc": "2026-12-24T17:14:09+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/cb39802c00398b31.json"
+    "file": "sources/cb39802c00398b31.json",
+    "verified_by": "page image"
    },
    "old_face_value": {
     "value": 10,
@@ -4536,34 +4538,37 @@
     "value": "no",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ANDHRABANK&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Andhra Bank shall be suspended w.e.f. March 20, 2020 (i.e. closing hours of trading on March 19, 2020) on account of Scheme o",
+    "quote": "trading in Equity Shares of Andhra Bank shall be suspended w.e.f. March 20, 2020 (i.e. closing hours of trading on March 19, 2020) on account of Scheme of Amalgamation of Andhra Bank with Union Bank of India.",
     "sha256": "a90c8b7f98c019348c7ef2ebd8a9801467ab98be57283c176dc223bcf7534ee6",
     "retrieved_utc": "2026-12-24T17:14:20+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/a90c8b7f98c01934.json"
+    "file": "sources/a90c8b7f98c01934.json",
+    "verified_by": "page image"
    },
    "suspended_date": {
     "value": "2020-03-20",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ANDHRABANK&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Andhra Bank shall be suspended w.e.f. March 20, 2020 (i.e. closing hours of trading on March 19, 2020) on account of Scheme o",
+    "quote": "trading in Equity Shares of Andhra Bank shall be suspended w.e.f. March 20, 2020 (i.e. closing hours of trading on March 19, 2020) on account of Scheme of Amalgamation of Andhra Bank with Union Bank of India.",
     "sha256": "a90c8b7f98c019348c7ef2ebd8a9801467ab98be57283c176dc223bcf7534ee6",
     "retrieved_utc": "2026-12-24T17:14:20+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/a90c8b7f98c01934.json"
+    "file": "sources/a90c8b7f98c01934.json",
+    "verified_by": "page image"
    },
    "last_trade_date": {
     "value": "2020-03-19",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ANDHRABANK&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Andhra Bank shall be suspended w.e.f. March 20, 2020 (i.e. closing hours of trading on March 19, 2020) on account of Scheme o",
+    "quote": "trading in Equity Shares of Andhra Bank shall be suspended w.e.f. March 20, 2020 (i.e. closing hours of trading on March 19, 2020) on account of Scheme of Amalgamation of Andhra Bank with Union Bank of India.",
     "sha256": "a90c8b7f98c019348c7ef2ebd8a9801467ab98be57283c176dc223bcf7534ee6",
     "retrieved_utc": "2026-12-24T17:14:20+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/a90c8b7f98c01934.json"
+    "file": "sources/a90c8b7f98c01934.json",
+    "verified_by": "page image"
    },
    "old_face_value": {
     "value": 10,
@@ -9130,23 +9135,25 @@
     "value": "2018-11-29",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DALMIABHA&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. November 29, 2018 (i.e. closing hours of trading on November 28, 2018) on account of Scheme of Ar",
+    "quote": "shall be suspended w.e.f. November 29, 2018 (i.e. closing hours of trading on November 28, 2018) on account of Scheme of Arrangement and Amalgamation",
     "sha256": "bf1f71d3f2844bbe1cca8bffb6cff02834c5f8449330c745b1d0cf6d5e7738ef",
     "retrieved_utc": "2026-12-24T17:16:45+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/bf1f71d3f2844bbe.json"
+    "file": "sources/bf1f71d3f2844bbe.json",
+    "verified_by": "page image"
    },
    "last_trade_date": {
     "value": "2018-11-28",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DALMIABHA&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. November 29, 2018 (i.e. closing hours of trading on November 28, 2018) on account of Scheme of Ar",
+    "quote": "shall be suspended w.e.f. November 29, 2018 (i.e. closing hours of trading on November 28, 2018) on account of Scheme of Arrangement and Amalgamation",
     "sha256": "bf1f71d3f2844bbe1cca8bffb6cff02834c5f8449330c745b1d0cf6d5e7738ef",
     "retrieved_utc": "2026-12-24T17:16:45+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/bf1f71d3f2844bbe.json"
+    "file": "sources/bf1f71d3f2844bbe.json",
+    "verified_by": "page image"
    },
    "old_face_value": {
     "value": 2,
@@ -9640,23 +9647,25 @@
     "value": "2019-03-08",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DENABANK&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. March 08, 2019 (i.e. closing hours of trading on March 07, 2019) on account of Scheme of Amalgamati",
+    "quote": "shall be suspended w.e.f. March 08, 2019 (i.e. closing hours of trading on March 07, 2019) on account of Scheme of Amalgamation of Dena Bank with Bank of Baroda",
     "sha256": "23dc35ccae22ec9a83b8011d2e98423b34a135fd4b903bfb45c25b689b9d9e7d",
     "retrieved_utc": "2026-12-24T17:16:51+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/23dc35ccae22ec9a.json"
+    "file": "sources/23dc35ccae22ec9a.json",
+    "verified_by": "page image"
    },
    "last_trade_date": {
     "value": "2019-03-07",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DENABANK&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. March 08, 2019 (i.e. closing hours of trading on March 07, 2019) on account of Scheme of Amalgamati",
+    "quote": "shall be suspended w.e.f. March 08, 2019 (i.e. closing hours of trading on March 07, 2019) on account of Scheme of Amalgamation of Dena Bank with Bank of Baroda",
     "sha256": "23dc35ccae22ec9a83b8011d2e98423b34a135fd4b903bfb45c25b689b9d9e7d",
     "retrieved_utc": "2026-12-24T17:16:51+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/23dc35ccae22ec9a.json"
+    "file": "sources/23dc35ccae22ec9a.json",
+    "verified_by": "page image"
    },
    "old_face_value": {
     "value": 10,
@@ -10533,9 +10542,10 @@
     "quote": "DCAL,Dishman Carbogen Amcis Limited,EQ,21-SEP-2017",
     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
     "retrieved_utc": "2026-12-24T16:58:14+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c072fceaa325bbd3.dat"
+    "file": "sources/c072fceaa325bbd3.dat",
+    "verified_by": "page image"
    },
    "allotment_date": {
     "value": "2017-06-06",
@@ -10557,9 +10567,10 @@
     "quote": "DCAL,Dishman Carbogen Amcis Limited,EQ,21-SEP-2017",
     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
     "retrieved_utc": "2026-12-24T16:58:14+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c072fceaa325bbd3.dat"
+    "file": "sources/c072fceaa325bbd3.dat",
+    "verified_by": "page image"
    },
    "cash_payment_date": {
     "value": "not applicable",
@@ -10572,9 +10583,10 @@
     "quote": "DCAL,Dishman Carbogen Amcis Limited,EQ,21-SEP-2017",
     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
     "retrieved_utc": "2026-12-24T16:58:14+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c072fceaa325bbd3.dat"
+    "file": "sources/c072fceaa325bbd3.dat",
+    "verified_by": "page image"
    },
    "terms_dated": {
     "value": "2016-02-24",
@@ -10803,11 +10815,12 @@
       "value": "2018-06-18",
       "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DRDATSONS&from_date=01-01-2013&to_date=20-12-2026",
       "page": "1",
-      "quote": "ssion to dealings in) equity shares of the Dr. Datson's Labs Limited w.e.f. July 02, 2018.",
+      "quote": "18-Jun-2018 17:58:00 ... it has been decided to delist (withdraw the admission to dealings in) equity shares of the Dr. Datson's Labs Limited w.e.f. July 02, 2018.",
       "sha256": "167250282cf009febfa775e56625dffc6ca4dba69f25adfb1b7c5901f241b924",
       "retrieved_utc": "2026-12-24T17:17:10+00:00",
-      "quote_verified": false,
-      "file": "sources/167250282cf009fe.json"
+      "quote_verified": true,
+      "file": "sources/167250282cf009fe.json",
+      "verified_by": "page image"
      }
     ],
     "decided_by": "3_consistency_A1"
@@ -23490,23 +23503,25 @@
     "value": "2019-02-14",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MANDHANA&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. February 14, 2019 (i.e. closing hours of trading on February 13, 2019) on account of Reduction of Share C",
+    "quote": "shall be suspended w.e.f. February 14, 2019 (i.e. closing hours of trading on February 13, 2019) on account of Reduction of Share Capital",
     "sha256": "c40fb639db85e916c4af18bd18a66ac757e5ba12751c286ebc7b54649f1588c1",
     "retrieved_utc": "2026-12-24T17:25:03+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c40fb639db85e916.json"
+    "file": "sources/c40fb639db85e916.json",
+    "verified_by": "page image"
    },
    "last_trade_date": {
     "value": "2019-02-13",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MANDHANA&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. February 14, 2019 (i.e. closing hours of trading on February 13, 2019) on account of Reduction of Share C",
+    "quote": "shall be suspended w.e.f. February 14, 2019 (i.e. closing hours of trading on February 13, 2019) on account of Reduction of Share Capital",
     "sha256": "c40fb639db85e916c4af18bd18a66ac757e5ba12751c286ebc7b54649f1588c1",
     "retrieved_utc": "2026-12-24T17:25:03+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c40fb639db85e916.json"
+    "file": "sources/c40fb639db85e916.json",
+    "verified_by": "page image"
    },
    "old_face_value": {
     "value": 10,
@@ -23769,11 +23784,12 @@
     "event": "NSE suspension for capital reduction",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MANDHANA&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. February 14, 2019 (i.e. closing hours of trading on February 13, 2019) on account of Reduction of Share C",
+    "quote": "shall be suspended w.e.f. February 14, 2019 (i.e. closing hours of trading on February 13, 2019) on account of Reduction of Share Capital",
     "sha256": "c40fb639db85e916c4af18bd18a66ac757e5ba12751c286ebc7b54649f1588c1",
     "retrieved_utc": "2026-12-24T17:25:03+00:00",
-    "quote_verified": false,
-    "file": "sources/c40fb639db85e916.json"
+    "quote_verified": true,
+    "file": "sources/c40fb639db85e916.json",
+    "verified_by": "page image"
    },
    {
     "date": "2019-06-04",
@@ -37732,9 +37748,10 @@
     "quote": "TIINDIA,Tube Investments of India Limited,EQ,02-NOV-2017",
     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
     "retrieved_utc": "2026-12-24T16:58:14+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c072fceaa325bbd3.dat"
+    "file": "sources/c072fceaa325bbd3.dat",
+    "verified_by": "page image"
    },
    "resumed_date": {
     "value": "2017-09-25",
@@ -37767,9 +37784,10 @@
     "quote": "TIINDIA,Tube Investments of India Limited,EQ,02-NOV-2017",
     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
     "retrieved_utc": "2026-12-24T16:58:14+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c072fceaa325bbd3.dat"
+    "file": "sources/c072fceaa325bbd3.dat",
+    "verified_by": "page image"
    },
    "cash_payment_date": {
     "value": "not applicable",
@@ -37782,9 +37800,10 @@
     "quote": "TIINDIA,Tube Investments of India Limited,EQ,02-NOV-2017",
     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
     "retrieved_utc": "2026-12-24T16:58:14+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/c072fceaa325bbd3.dat"
+    "file": "sources/c072fceaa325bbd3.dat",
+    "verified_by": "page image"
    },
    "terms_dated": {
     "value": "2016-11-03",
@@ -41822,7 +41841,8 @@
     "sha256": "a504f3562963783aac6d401d5534ca8a3456e8c3b80bd6c4227572a60dcff6b4",
     "retrieved_utc": "2026-12-24T17:40:01+00:00",
     "file": "sources/a504f3562963783a.json",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   ],
   "disputed_fields": [],
