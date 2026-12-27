@@ -68,11 +68,14 @@ Signal, top fifth, weights, costs, statistics, pass bar and predictions are unch
 
 ## Readings
 
-Where there was a choice, the one that aborts was taken.
+The readings on points 4, 5, 8 and 11 were added while the code was written, still before any #17 result. Where there was a choice, the one that aborts was taken.
 
 - **2.** The replaced company is in scope over the same dates, for a swap and for a cash record, because A9 §9 covers its events too.
 - **6.** One record clears one row. If two rows with ex-date "-" have the same symbol and text, each needs its own record. A record that quotes a dated row clears that row only.
-- **8.** A text that cannot be read may name more than one event, so a record that quotes it names its part as well, which may be the whole text. A part is bounded by the ends of the text or by a separator.
+- **4.** A faulty typed record (no source, no date, a missing term) is a problem of every company its symbol can mean, whatever ISIN it states. If the one company the name fits had stopped trading for good, and another that no list names traded under the symbol that session, the row has no single match.
+- **5, 13.** A company that goes on under a symbol no file links after a swap, cash or cancellation record took effect is in scope if it was held.
+- **8.** A text that cannot be read may name more than one event, so a record that quotes it names its part as well, which may be the whole text. A part is bounded by the ends of the text or by a separator. A part of a text that can be read is one event, not two. A no-effect record on a row that names a meeting and one event names its part too.
+- **11.** A cash reduction on a name that kept trading is an ordinary action (A5 §1): its cash was reinvested in the shares, and a later cancellation takes it as well. An execution between a reduction and the cancellation still needs a close for the new shares, because the cancellation has not happened yet.
 - **12.** A rights issue or demerger does not explain a link of another kind. For a held or ranked name the rule needs a close before the change: without one no price or volume crosses it. `basis_confirmed` settles the terms of a record, not the price and volume history of a name that is then held.
 
 Where this file conflicts with the protocol or Amendments 1 to 11, this file applies.
