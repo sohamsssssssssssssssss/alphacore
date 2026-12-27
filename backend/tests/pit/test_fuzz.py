@@ -85,14 +85,29 @@ def traded(spec, name, i):
     return not any(n == name and a <= i and (b is None or i <= b) for n, a, b, _ in gaps(spec))
 
 
-def settled(p):
-    """What the rules count of part p, as {offset from the swap session: fraction}: worked out from the spec alone."""
+def swapped_on(spec, e):
+    """The session on which a record takes effect: the legal one, or the documented stop if it trades on (A10 §1)."""
+    if "legal" not in e or not any(traded(spec, e["n"], j) for j in range(e["legal"] + 1, MARK + 1)):
+        return e.get("legal", e["i"])
+    stops = {a for n, a, _, doc in gaps(spec) if n == e["n"] and doc and a > e["legal"]}
+    return stops.pop() if len(stops) == 1 else e["legal"]    # no single stop: it aborts
+
+
+def settled(p, start=0):
+    """
+    What the rules count of part p, as {offset from session e["i"]: fraction}, worked out from the spec alone.
+    start: the offset of the session on which the record takes effect.
+    """
     if p["t"] == "cash":
         return {p["d"]: p["g"]}
-    out, traded_first = {}, p["close"] is not None and (p["red"] is None or p["close"] < p["red"])
-    out[p["close"] if traded_first else p["red"]] = p["g"]
+    closes = {} if p["close"] is None else {p["close"]: p["g"], p["close"] + 1: 3.5}  # as _part prices them
+    if p.get("before"):
+        closes[-p["before"]] = 1.5
+    first = min((d for d in closes if d >= start), default=None)
+    out, traded_first = {}, first is not None and (p["red"] is None or first < p["red"])
+    out[first if traded_first else p["red"]] = closes[first] if traded_first else p["g"]
     for g, ex, paid in p["div"]:
-        if ex <= p["close"] if traded_first else paid <= p["red"]:
+        if ex <= first if traded_first else paid <= p["red"]:
             out[paid] = out.get(paid, 0.0) + g
     return out
 
@@ -281,6 +296,8 @@ def value_unsafe(spec):
             who, i = e["acq"], e["i"]
             first = next((j for j in range(i, len(S)) if traded(spec, who, j)), LAST)
             end = max(i + e["dsh"], first)
+            if who in spec.get("late", {}) and e.get("listing", 0) <= i:  # no earlier close to split: the loader aborts it
+                bad += [x for x in evs if x["n"] == who and x["k"] in SHARE and i < x["i"] <= first]
         elif e["k"] == "ownred" and not e["keeps"]:
             who, i = e["n"], e["i"]
             end = max(i + e["dsh"], i + e["gap"] + 1)
@@ -513,8 +530,12 @@ def case_oracle(spec, m, result):
             held = [r for r in result.rebalances if name in r.holdings]
             if gone and held and since <= m.terminal and name not in result.rebalances[-1].holdings and all(
                     c.effective <= m.terminal for c in m.cessations[name] if c.kind != "suspension"):
-                out[name] = out.get(name, False) or any(
-                    c.effective > held[0].day for c in m.cessations[name] if c.kind != "suspension")
+                # converted: held into the effective session, or bought at its open. A name sold before is not settled here
+                for c in m.cessations[name]:
+                    into = [r for r in result.rebalances if r.day < c.effective][-1:]
+                    into += [r for r in result.rebalances if r.day == c.effective]
+                    if c.kind != "suspension" and any(name in r.holdings for r in into):
+                        out[name] = True
             continue
         days = [r.day for r in result.rebalances] + [m.terminal]
         held = any(name in r.holdings and b >= since for r, b in zip(result.rebalances, days[1:]))
@@ -679,6 +700,9 @@ def check(spec, stats=None):
         for prop, stage, other, back in (("P1", "renamed", renamed, {v: k for k, v in new.items()}),
                                          ("P5", "shuffled", shuffled(m, spec["seed"]), {})):
             got = walk(other)
+            reductions = Counter(e["n"] for e in spec["events"] if e["k"] == "ownred")
+            if prop == "P5" and got and problems and max(reductions.values(), default=0) > 1:
+                continue                                     # contradictory records: either order aborts, for either reason
             if keys(got, back) != keys(problems):
                 fails.append((prop, f"problems {sorted(keys(problems))} vs {stage} {sorted(keys(got, back))}"))
             elif result:
@@ -739,8 +763,10 @@ def check(spec, stats=None):
             for e in spec["events"]:
                 if e.get("parts") and e["n"] in {x["security"] for x in result.parts}:
                     # nothing counts before the first close of an acquirer that lists later (A11, 8)
-                    f = spec["late"][e["acq"]] if e.get("listing", 0) > e["i"] else 0
-                    want[e["n"]] = [by_day((S[max(e["i"] + d, f if f <= LAST else 0)], g) for d, g in settled(p).items())
+                    at = swapped_on(spec, e)
+                    f = spec["late"][e["acq"]] if e.get("listing", 0) > at else 0
+                    want[e["n"]] = [by_day((S[max(e["i"] + d, f if f <= LAST else 0)], g)
+                                           for d, g in settled(p, at - e["i"]).items())
                                     for p in e["parts"]]
             got = {}
             for x in result.parts:
@@ -768,7 +794,11 @@ def check(spec, stats=None):
                         fails.append(("P8", f"open case on {n}: {'no ' if must else ''}abort"))
             # an acquirer that lists after the data ends leaves shares worth 0 at the mark, as the rules say
             never_lists = any(first > LAST for first in spec.get("late", {}).values())
-            if spec["conserve"] and (never_lists or any(e.get("parts") for e in spec["events"])):
+            # build() prices the main consideration for a swap on e["i"]; on another session a part can be worth more
+            moved = any(settled(p, swapped_on(spec, e) - e["i"]) != settled(p) for e in spec["events"] for p in e.get("parts", ()))
+            if moved:
+                pass
+            elif spec["conserve"] and (never_lists or any(e.get("parts") for e in spec["events"])):
                 stats["P4"] += 1  # a part is worth 0 until it is counted, then exactly what is missing
                 worth = [r.equity / FREE.budget for r in result.rebalances] + [result.terminal_equity / FREE.budget]
                 if (abs(worth[-1] - 1) > 1e-9 and not never_lists) or max(worth) > 1 + 1e-9:

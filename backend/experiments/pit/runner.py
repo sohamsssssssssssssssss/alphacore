@@ -164,7 +164,7 @@ class Prepared:
             for symbol, day in first.items():
                 scope.add({symbol}, start, end, day)
 
-        new = {c.acquirer for found in d.cessations.values() for c in found if c.listing_date} | {*d.part_company.values()}
+        new = {c.acquirer for found in d.cessations.values() for c in found if c.listing_date}
         for security, spans in held.items():
             for start, end in spans:
                 last = end if end != d.terminal else d.sessions[-1]

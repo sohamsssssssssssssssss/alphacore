@@ -881,3 +881,25 @@ def test_a_typed_record_under_a_symbol_of_a_company_and_its_second_security(tmp_
     row, day = "Dividend - Rs 3 Per Share", DAYS[I[PREF] + 1]
     path.write_text(path.read_text() + f'"N10","N10 Ltd.","EQ","{row}","10","{day:%d-%b-%Y}","-","-","-"\n')
     assert Reason.UNMATCHED_SYMBOL not in gate(of(day, row=row))  # it quotes the row of the ordinary shares
+
+
+@pytest.mark.parametrize("listed", [0, -3])
+def test_an_acquirer_with_no_close_by_the_swap_session_and_no_later_listing_date(tmp_path, listed):
+    # not A10 2; its split before the first close would have no earlier price, so the simulator must never see it
+    first = DAYS[I[STOP] + 3]
+    got = load(tmp_path, [swap(listing_date=iso(DAYS[I[STOP] + listed]))], {"NEWCO": {d: 120.0 for d in DAYS if d >= first}},
+               rows=[("NEWCO", SPLIT_ROW, DAYS[I[STOP] + 2])])
+    assert Reason.UNMATCHED_ACTION_ROW in gate(got)
+
+
+def test_which_companies_a_row_before_the_listing_can_mean(tmp_path):
+    day = DAYS[I[LISTED] - 6]
+    def of(name, changes, symbol="NEWCO", **kw):
+        return gate(shared(tmp_path / name, changes, rows=[(symbol, "Dividend - Rs 8 Per Share", day)], cessations=[swap()], **kw))
+    # N10 takes the acquirer's later name
+    later = [("NEWCO", "NEWQ", LATER), ("NEWQ", "NEWZ", LATER + timedelta(9)), ("N10", "NEWQ", LATER + timedelta(30))]
+    assert Reason.UNMATCHED_ACTION_ROW in of("later", later, "NEWQ")
+    # XN had the symbol for a while and gave it up before the row: it is not one of the two
+    past = [("XM", "NEWCO", DAYS[40]), ("NEWCO", "XN", DAYS[90])]
+    renames = [("NEWCO", "XN", DAYS[90]), ("XM", "NEWCO", DAYS[40])]
+    assert of("past", past, renames=renames, series={"XN": {d: 80.0 for d in DAYS}}, isins={"XN": "INEX1"}) == set()
