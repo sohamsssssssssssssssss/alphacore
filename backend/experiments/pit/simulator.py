@@ -204,10 +204,15 @@ class Data:
         self.events = events if events is not None else {s: security_events(market, s).events for s in market.rows}
         self.index = {d: i for i, d in enumerate(market.sessions)}
         self._elig, self._events, self._delayed = {}, {}, {}
-        self.listed = {}  # acquirer of a swap that waits for it -> its first close
+        self.listed, bad = {}, set()  # acquirer of a swap that waits for it -> its first close F
         for c in (c for records in market.cessations.values() for c in records if waits(market, c)):
             if closes := _observed(market, c.acquirer, c.effective, market.sessions[-1]):
                 self.listed[c.acquirer] = closes[0]
+                i = bisect_left(market.sessions, c.listing_date)
+                if closes[0] not in market.sessions[i:i + 6]:  # no valid F, whoever's record says so (A10 §2)
+                    bad.add(c.acquirer)
+        for s in bad:
+            del self.listed[s]
 
     def events_at(self, s, asof):
         """s's events as they could be known on `asof`."""
