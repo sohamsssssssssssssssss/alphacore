@@ -88,6 +88,8 @@ def check_fact(key, fact, path):
     check_keys(fact, FACT_KEYS, path)
     for i, reading in enumerate(fact.get("readings", [])):
         check_fact(key, reading, f"{path}.readings[{i}]")
+    if "date" in fact and fact["date"] not in ABSENT:
+        check_value("ex_date", fact["date"], f"{path}.date")
     if "quote_verified" in fact and fact["quote_verified"] is not True:
         raise ValueError(f"{path}.quote_verified must be true")
     if fact.get("value") in ABSENT:
@@ -96,7 +98,7 @@ def check_fact(key, fact, path):
     if fact.get("quote_verified") is not True:
         raise ValueError(f"{path}.quote_verified must be true")
     for attr in ("url", "sha256"):
-        if not str(fact.get(attr) or "").strip():
+        if not isinstance(fact.get(attr), str) or not fact[attr].strip():
             raise ValueError(f"{path}.{attr} missing")
 
 
@@ -120,6 +122,8 @@ def validate(c):
         check_value(key, c.get(key), key)
     if type(c["list"]) is not int or c["list"] not in (1, 2, 3):
         raise ValueError("list must be 1, 2 or 3")
+    if c.get("open"):
+        check_value("open", c["open"], "open")
     if "ex_date" in c:
         check_value("ex_date", c["ex_date"], "ex_date")
     for name in ("parts", "no_effect", "computed", "suspensions", "events", "share_events", "terms_documents"):
@@ -152,6 +156,9 @@ def validate(c):
         check_keys(row, ("row_ex_date", "row_purpose", "reason", "fact"), "no_effect")
         if "row_ex_date" in row:
             check_value("row_ex_date", row["row_ex_date"], "no_effect.row_ex_date")
+        for key in ("row_purpose", "reason"):
+            if key in row:
+                check_value(key, row[key], f"no_effect.{key}")
         if "fact" in row:
             check_fact("fact", row["fact"], "no_effect.fact")
     seen = set()
@@ -229,6 +236,10 @@ def suspensions(case):
 
 def cessations(case):
     event, outcome = value(case, "event_type"), value(case, "holder_outcome")
+    if outcome == "cash":
+        need(case, "event_type")
+    if {"withdrawn_date", "holders_get_nothing"} & case["facts"].keys() and outcome != "cancelled":
+        raise Open("confirmation of cancellation under the plan")
     if event in ("no_cessation", "rename"):
         return []
     symbol, out = case["symbol"], suspensions(case)
@@ -240,15 +251,15 @@ def cessations(case):
             raise ValueError(f"parts: {exc}") from exc
     for episode in case.get("suspensions", []):
         need({"facts": episode}, "suspended_date")
-    for name in ("entity_2", "additional_cash_per_share"):
-        if name in case["facts"] and value(case, name) != "not applicable":
-            need(case, name)
-        if value(case, name) not in ABSENT:
-            if name == "entity_2" and not any(p["type"] == "security" for p in parts):
-                raise Open("terms of the second security")
-            if name == "additional_cash_per_share" and not any(
-                    p.get("amount") == value(case, name) for p in parts):
-                raise Open("amount and payment date of the additional cash")
+    if "entity_2" in case["facts"] and value(case, "entity_2") != "not applicable":
+        need(case, "entity_2")
+        if not any(p["type"] == "security" for p in parts):
+            raise Open("terms of the second security")
+    extra = "additional_cash_per_share"
+    if extra in case["facts"] and value(case, extra) != "not applicable":
+        amount = need(case, extra)
+        if not any(p.get("amount") == amount for p in parts):
+            raise Open("amount and payment date of the additional cash")
     if not case.get("suspensions") and value(case, "suspended_date") in ("not found", "DISPUTED"):
         need(case, "suspended_date")
     # trading again ends a suspension for the loader, so weekly trading needs the later stop as well
@@ -336,13 +347,19 @@ def carries(reading, facts):
 def actions(case):
     """Typed records for an unclear action row, or none when the row reads correctly by itself."""
     if case.get("no_effect"):
-        row, *others = case["no_effect"]
-        if others or (row.get("row_ex_date"), row.get("row_purpose")) != (case["ex_date"], case["purpose"]):
+        seen, out = set(), []
+        for row in case["no_effect"]:
+            key = row.get("row_ex_date"), row.get("row_purpose")
+            if not all(key) or key in seen:
+                raise Open("distinct dated dividend rows for the no-effect decision")
+            seen.add(key)
+            if not row.get("reason") or row.get("fact", {}).get("value") in ABSENT:
+                raise Open("documented reason for no dividend payment on this row")
+            out.append(dict(symbol=case["symbol"], kind="no_effect_scheme", ex_date=row["row_ex_date"],
+                            row=row["row_purpose"], source=f"{row['reason']} ({source(row['fact'])})"))
+        if (case["ex_date"], case["purpose"]) not in seen:
             raise Open("exact dividend row for the no-effect decision")
-        if not row.get("reason") or row.get("fact", {}).get("value") in ABSENT:
-            raise Open("documented reason for no dividend payment on this row")
-        return [dict(symbol=case["symbol"], kind="no_effect_scheme", ex_date=row["row_ex_date"],
-                     row=row["row_purpose"], source=f"{row['reason']} ({source(row['fact'])})")]
+        return out
     readings = read_purpose(case["purpose"])
     if readings and all(carries(x, case["facts"]) for x in readings):
         return []
@@ -382,7 +399,7 @@ def build(cases, holidays):
                 found = cessations(case)
             # list 3, schemes of a name that keeps trading: OPEN/P prices them (A5 §1), no record
         except (ValueError, KeyError, TypeError) as exc:
-            raise ValueError(f"{case['id']}: {exc}") from exc
+            raise ValueError(f"{case.get('id', case.get('symbol', 'unknown case'))}: {exc}") from exc
         except Open as why:
             since = value(case, "open_from")
             event = value(case, "event_type")
