@@ -115,9 +115,10 @@ class Scope:
         # every holder of a symbol counts: a filter that can only widen never drops a held name's problem
         return untagged(canonical(symbol, on or FORMATION_START, self.changes))
 
-    def add(self, symbols, start, end):
+    def add(self, symbols, start, end, on=None):
+        """on: a day on which the symbols are the security's own, if `start` may be before it had them."""
         for symbol in symbols:
-            self.intervals.setdefault(self._key(symbol, start), []).append((start, end))
+            self.intervals.setdefault(self._key(symbol, on or start), []).append((start, end))
 
     def __call__(self, symbol, on=None):
         spans = self.intervals.get(self._key(symbol, on), [])

@@ -461,15 +461,27 @@ def _load(root, universe_path, window):
         found = lookup(symbol, listing[symbol])
         return symbol if found is None or found in replaced[symbol] else found
 
+    def takers(symbol, after=date.min):
+        """Who had, just before, the name of each company that takes `symbol` after `after`: files use later symbols."""
+        out, todo = set(), [(symbol, after)]
+        for name, since in todo:
+            for c in changes:
+                if c.new == name and c.effective > since and (c.old, date.min) not in todo:
+                    out.add(lookup(c.old, c.effective - timedelta(days=1)))
+                    todo.append((c.old, date.min))
+        return out - {None}
+
     def meant(symbol, on):
         """The securities a document may mean by `symbol` on `on`: until an acquirer lists, it may be the one meant."""
-        found = lookup(symbol, on)
+        found, asked = lookup(symbol, on), symbol
         if listing and symbol not in listing:  # perhaps another name of it: a later one, or the one it had
             name = idn.untagged(lookup.key(symbol, on))
             symbol = next((a for a, day in listing.items() if idn.untagged(lookup.key(a, day)) == name), symbol)
         if on > listing.get(symbol, date.min):
             return [found]
         new = as_listed(symbol)
+        if others := (takers(symbol, on) | takers(asked, on)) - {found, new}:
+            return [new, *sorted(others)]
         if found in (None, new):
             return [new]
         return [found] if on <= replaced[symbol].get(found, date.min) else [found, new]
@@ -484,6 +496,11 @@ def _load(root, universe_path, window):
             listing[r["acquirer"]] = max(last, listing.get(r["acquirer"], last))
 
     part_events, part_dividends = {k: set() for k in seconds}, {k: {} for k in seconds}
+    part_since = {}  # (isin, series) -> the earliest date a record brings it in
+    for r, further in zip(cessation_records, parts):
+        for key in {(p.isin, p.series) for p in further}:
+            day = date.fromisoformat(r.get("effective") or r.get("suspended") or window.start.isoformat())
+            part_since[key] = min(day, part_since.get(key, day))
     part_quoted = set()  # (symbol, date, PURPOSE) of rows of second securities that a typed record replaces
     for names in part_symbols.values():
         known = 0
@@ -521,6 +538,9 @@ def _load(root, universe_path, window):
                     elif record.kind is not ac.Kind.NO_EFFECT:
                         part_events[k].add(on)
                 continue
+            if not quoted and not own_row and any(on >= part_since[k] for k in second):  # ambiguous: A2 §3
+                problems.append(Problem(Reason.UNMATCHED_SYMBOL, "typed action under a symbol of a company and of a second "
+                                        "security, and it quotes no row of either", record.symbol, on))
             if len(meant(record.symbol, on)) > 1:  # another company had the symbol: which one is meant?
                 problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, "typed action before the listing of an acquirer "
                                         "whose symbol had another holder", record.symbol, on))
@@ -752,6 +772,7 @@ def _load(root, universe_path, window):
     for c in cases:
         # everyone the symbol can mean, on that date or since, so that no case is lost
         found = {lookup(c["security"], sessions[-1])} | lookup.holders(c["security"])
+        found |= takers(c["security"])
         if c["from"]:
             found |= set(meant(c["security"], c["from"]))
         if found == {None}:

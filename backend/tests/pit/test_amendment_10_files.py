@@ -856,7 +856,7 @@ def test_an_open_case_under_a_symbol_the_company_takes_after_the_data(tmp_path):
     assert set(shared(tmp_path / "c", [], series=gone, open_cases=[case]).open_cases) == {"INEGONE"}
 
 
-@pytest.mark.parametrize("stops", [(), (0, 3)])
+@pytest.mark.parametrize("stops", [(3,), (3, 6)])  # beside the one the archive has
 def test_a_swap_without_one_suspension_record_under_a_symbol_with_an_earlier_holder(tmp_path, stops):
     first, second = DAYS[13], DAYS[120]
     notices = [{"security": "N05", "kind": "suspension", "source": "n", "effective": iso(DAYS[I[STOP] + k])} for k in stops]
