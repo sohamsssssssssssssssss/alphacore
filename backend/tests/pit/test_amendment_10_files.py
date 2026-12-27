@@ -903,3 +903,49 @@ def test_which_companies_a_row_before_the_listing_can_mean(tmp_path):
     past = [("XM", "NEWCO", DAYS[40]), ("NEWCO", "XN", DAYS[90])]
     renames = [("NEWCO", "XN", DAYS[90]), ("XM", "NEWCO", DAYS[40])]
     assert of("past", past, renames=renames, series={"XN": {d: 80.0 for d in DAYS}}, isins={"XN": "INEX1"}) == set()
+
+
+def test_a_typed_record_older_than_the_second_security_is_the_company_s(tmp_path):
+    root, universe = archive(tmp_path)
+    for d in (d for d in DAYS if d >= PREF):
+        rewrite(root / "bhavcopy" / name(d), d, "PREFCO,", "N10,")
+    path = root / "terms" / "cessations.jsonl"
+    text = path.read_text()
+    def doubted(day, more=()):
+        record = {"symbol": "N10", "kind": "dividend", "ex_date": iso(day), "source": "x", "amount": 3.0}
+        (root / "terms" / "actions.jsonl").write_text(json.dumps(record) + "\n")
+        path.write_text(text + "".join(json.dumps(r) + "\n" for r in more))
+        rehash(root)
+        return (Reason.UNMATCHED_SYMBOL, "N10") in {(p.reason, p.symbol) for p in loader.load(root, universe, WINDOW).problems}
+    assert [doubted(DAYS[I[LEGAL] + k]) for k in (-1, 0)] == [False, True]
+    # another record brings it in later: the earlier date counts
+    other = {**swap(parts=PARTS[1:]), "security": "N20", "effective": iso(STOP), "acquirer": "N11"}
+    assert doubted(LEGAL, [{k: v for k, v in other.items() if not k.startswith("listing")}])
+
+
+# ---------------------------------------------------------------- found by the check of the final fixes
+
+@pytest.mark.parametrize("where, kind, stops", [(1, "split", True), (0, "dividend", True), (None, "split", True),
+                                                (None, "dividend", False)])
+def test_an_unquoted_typed_record_under_a_symbol_of_a_company_nobody_holds(tmp_path, where, kind, stops):
+    # the second security trades as OTHER, an ordinary company on no list, so only the part can be in doubt
+    first = DAYS[I[LEGAL] - 20] if where is None else PREF
+    day = DAYS[I[LEGAL] - 10] if where is None else DAYS[I[PREF] - where]
+    root, universe = archive(tmp_path, [swap(parts=[{**PARTS[1], "payments": []}])], series={
+        "OTHER": {d: 70.0 for d in DAYS}, "PREFCO": {d: 9.0 for d in DAYS if d >= first}}, actions=[
+        {"symbol": "OTHER", "kind": kind, "ex_date": iso(day), "source": "x",
+         **({"old_shares": 1, "new_shares": 2} if kind == "split" else {"amount": 3.0})}])
+    for d in (d for d in DAYS if d >= first):
+        rewrite(root / "bhavcopy" / name(d), d, "PREFCO,", "OTHER,")
+    rehash(root)
+    assert (Reason.MISSING_TERMS in gate(loader.load(root, universe, WINDOW))) == stops
+
+
+def test_an_undated_problem_of_an_acquirer_whose_symbol_had_an_earlier_holder(tmp_path):
+    given_up = DAYS[I[LEGAL] - 130]
+    bad = {"security": "NEWCO", "kind": "reduction", "source": "s", "effective": iso(DAYS[I[LISTED] + 3]), "cash_date": iso(MARK)}
+    late = swap(share_date=iso(DAYS[-3]))
+    kw = dict(series={"XN": {d: 80.0 for d in DAYS}}, isins={"XN": "INEX1"})
+    names = [("NEWCO", "XN", given_up)]
+    assert Reason.MISSING_TERMS in gate(shared(tmp_path / "a", names, names, cessations=[late, bad], **kw))
+    assert gate(shared(tmp_path / "b", names, names, cessations=[late], **kw)) == set()
