@@ -23,7 +23,7 @@ SHA = "a" * 64
 def f(value, doc="d"):
     out = {"value": value}
     if value not in ("not found", "not applicable", "DISPUTED"):
-        out.update(url=f"https://example.invalid/{doc}", sha256=SHA)
+        out.update(url=f"https://example.invalid/{doc}", sha256=SHA, quote_verified=True)
     return out
 
 
@@ -46,7 +46,7 @@ def swap(n, **over):
 
 def cash(n, **over):
     facts = dict(event_type="voluntary_delisting", holder_outcome="cash", suspended_date="2013-05-02",
-                 effective_date="2013-05-06", cash_per_share=120, cash_available_date="2013-05-20",
+                 effective_date="2013-05-06", cash_per_share=120, offer_paid_by="2013-05-20",
                  terms_dated="2013-01-10")
     facts.update(over)
     return case(n, **facts)
@@ -62,7 +62,7 @@ def run(cases):
 
 
 def loaded(tmp_path, files, export_rows=(), series=None):
-    terms = {n: records(files, n) for n in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations")}
+    terms = {n: records(files, n) for n in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations", "open_cases")}
     root = write_archive(tmp_path / "a", series=series, export_rows=export_rows, terms=terms)
     return load(root, universe_file(tmp_path, []), WINDOW)
 
@@ -137,7 +137,7 @@ def test_a_case_missing_a_needed_field_gets_no_record_at_all():
     bad = [swap(1, shares_available_date="not found"), swap(2, swap_new_shares="not found"),
            swap(3, terms_dated="not found"), swap(4, effective_date="not found"),
            swap(5, cash_per_share="not found"), swap(6, cash_per_share=7.5, cash_available_date="not found"),
-           cash(7, cash_per_share="not found"), cash(8, cash_available_date="DISPUTED"),
+           cash(7, cash_per_share="not found"), cash(8, offer_paid_by="DISPUTED"),
            cash(9, cash_per_share=0), swap(10, acquirer_symbol="not found"),
            case(11, event_type="suspension", holder_outcome="none_documented", suspended_date="not found"),
            swap(12, open_="several resulting companies")]
@@ -156,7 +156,7 @@ def test_a_disputed_field_no_record_needs_does_not_block():
 
 
 def test_an_amount_stated_as_zero_is_written_as_zero():
-    files, _, _ = run([case(3, event_type="insolvency_resolution", holder_outcome="cancelled",
+    files, _, _ = run([case(3, event_type="insolvency_resolution", holder_outcome="cancelled", withdrawn_date="2013-05-07", holders_get_nothing="yes",
                             suspended_date="2013-05-02", effective_date="2013-05-06", cash_per_share=0)])
     assert next(r for r in records(files, "cessations") if r["kind"] == "cancelled")["cash_per_share"] == 0
 
@@ -166,7 +166,7 @@ def test_no_cessation_and_schemes_of_a_trading_name_need_nothing():
         case(1, event_type="no_cessation", holder_outcome="none_documented", suspended_date="not applicable"),
         case(2, list_=3, purpose="Scheme Of Arrangement", ex_date="2013-05-06", new_shares=1, old_shares=1),
         case(3, list_=1, purpose="Interim Dividend - Rs 3 Per Share", ex_date="2013-05-06", event_type="dividend",
-             dividend_type="interim", dividend_per_share=3, ex_date_=None)])
+             dividend_type="interim", dividend_per_share=3)])
     assert not reasons and set(status.values()) == {"none"}
     assert files["actions.jsonl"] == files["cessations.jsonl"] == b""
 
@@ -220,7 +220,7 @@ def test_the_command_writes_the_files_and_the_list(tmp_path):
     listed = list(csv.reader(io.StringIO((out / "not_converted.csv").read_text())))
     assert listed == [["id", "symbol", "reason"], [f"L2-{NAMES[2]}", NAMES[2], "terms_dated: not found"]]
     assert sorted(p.name for p in out.iterdir()) == sorted(
-        [f"{n}.jsonl" for n in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations")]
+        [f"{n}.jsonl" for n in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations", "open_cases")]
         + ["holidays.json", "not_converted.csv"])
 
 
@@ -284,3 +284,116 @@ def test_a_later_stop_after_the_window_needs_no_date():
     late = case(8, holder_outcome="none_documented", suspended_date="2023-03-13", trade_for_trade_end="2023-10-03")
     files, reasons, _ = run([late])
     assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]
+
+
+def parts():
+    return [{"type": "cash", "amount": f(5), "paid": f("2013-07-01")},
+            {"type": "security", "units": f(2), "isin": f("INEOTHER"), "series": f("P1"),
+             "payments": [{"type": "dividend", "amount": f(4), "paid": f("2013-06-03"), "ex_date": f("2013-05-24")},
+                          {"type": "redemption", "amount": f(12), "paid": f("2013-07-02")}]}]
+
+
+def test_new_terms_round_trip(tmp_path):
+    listing = date(2013, 5, 20)
+    series = closes()
+    series[NAMES[50]] = {d: v for d, v in series[NAMES[50]].items() if d >= listing}
+    a = swap(1, listing_date=listing.isoformat(), basis_confirmed="post split shares")
+    a["facts"]["listing_date"]["quote"] = "first listing"
+    b = cash(2, offer_paid_by="2013-05-01", cash_per_share="not found")
+    b["computed"] = [dict(field="cash_per_share", sum=0.3, inputs=[f(0.1, "left"), f(0.2, "right")])]
+    a["parts"] = b["parts"] = parts()
+    c = case(3, event_type="insolvency_resolution", holder_outcome="cancelled", effective_date="2013-05-06",
+             withdrawn_date="2013-05-07", holders_get_nothing="yes", suspended_date="2013-05-02")
+    files, reasons, _ = run([a, b, c])
+    assert not reasons
+    got = loaded(tmp_path, files, series=series)
+    assert not of_terms(got)
+    x, y, z = [next(r for r in got.cessations[security(got, NAMES[i])] if r.kind != "suspension")
+               for i in (1, 2, 3)]
+    assert x.listing_date == listing and x.listing_source == bt.source(a["facts"]["listing_date"])
+    assert "post split shares" in x.basis_confirmed and "/basis_confirmed" in x.basis_confirmed
+    assert y.effective == y.cash_date == date(2013, 5, 6) and y.cash_per_share == 0.3
+    assert all(s in y.source for s in ("/left", "/right", "0.1 + 0.2 = 0.3", "/offer_paid_by"))
+    assert z.kind == "cancelled" and z.effective == date(2013, 5, 7)
+    assert "/withdrawn_date" in z.source and "/holders_get_nothing" in z.source
+    assert x.parts == y.parts
+    later, stock = x.parts
+    assert (later.type, later.amount, later.paid) == ("cash", 5, date(2013, 7, 1))
+    assert (stock.type, stock.units, stock.isin, stock.series) == ("security", 2, "INEOTHER", "P1")
+    assert [(p.type, p.amount, p.paid, p.ex_date) for p in stock.payments] == [
+        ("dividend", 4, date(2013, 6, 3), date(2013, 5, 24)), ("redemption", 12, date(2013, 7, 2), None)]
+    assert all(p.source == bt.source(f(1)) for p in (later, stock, *stock.payments))
+
+
+def test_missing_facts_are_loaded_without_partial_records(tmp_path):
+    cases = [cash(1, offer_paid_by="not found", cash_available_date="2013-06-03", open_from="2013-05-02"),
+             swap(2, basis_confirmed="not found")]
+    for key in ("withdrawn_date", "holders_get_nothing"):
+        fields = dict(withdrawn_date="2013-05-07", holders_get_nothing="yes")
+        del fields[key]
+        cases.append(case(len(cases)+1, event_type="insolvency_resolution", holder_outcome="cancelled",
+                          effective_date="2013-05-06", suspended_date="2013-05-02", **fields))
+    for path in [(0,), (1,), (1, "payments", 0), (1, "payments", 1)]:
+        for key in set(at(parts(), path)) - {"type"}:
+            c = swap(len(cases)+1)
+            c["parts"] = parts()
+            del at(c["parts"], path)[key]
+            cases.append(c)
+    files, reasons, status = run(cases)
+    assert set(status.values()) == {"open"} and not files["cessations.jsonl"]
+    got = loaded(tmp_path, files)
+    assert not of_terms(got) and not got.cessations
+    opened = {got.symbol(s): v for s, v in got.open_cases.items()}
+    assert len(opened) == len(cases)
+    for c in cases:
+        item, = opened[c["symbol"]]
+        assert item.event == c["facts"]["event_type"]["value"] and item.source
+        assert item.since == (date(2013, 5, 2) if c is cases[0] else None)
+        assert item.missing == reasons[c["id"]].replace("_", " ")
+
+
+def at(root, path):
+    for key in path:
+        root = root[key]
+    return root
+
+
+@pytest.mark.parametrize("reason", ["none declared", "covered by another row"])
+def test_idle_row(tmp_path, reason):
+    c = dividend(1, "Interim Dividend")
+    c["no_effect"] = [dict(row_ex_date=c["ex_date"], row_purpose=c["purpose"], reason=reason, fact=f("evidence"))]
+    files, reasons, _ = run([c])
+    assert not reasons
+    got = loaded(tmp_path, files, [(NAMES[1], c["purpose"], date(2013, 5, 6))])
+    assert not of_terms(got)
+    a, = [a for rows in got.actions.values() for a in rows]
+    assert (a.kind.value, a.row, a.ex_date) == ("no_effect_scheme", c["purpose"], date(2013, 5, 6))
+    assert reason in a.source and SHA in a.source
+    c["no_effect"][0]["fact"] = f("not found")
+    assert run([c])[1]
+
+
+def test_computed_requires_two_exact_figures():
+    c = cash(1)
+    c["computed"] = [dict(field="cash_per_share", sum=120, inputs=[f(50), f(71)])]
+    with pytest.raises(ValueError, match="N01.*cash_per_share"):
+        run([c])
+    c["computed"][0]["inputs"].pop()
+    assert run([c])[1]
+
+
+def test_random_damage():
+    import random
+    rng = random.Random(17)
+    for _ in range(150):
+        c = swap(1, swap_new_shares=rng.randint(1, 200))
+        c["parts"] = parts()
+        c["parts"][0]["amount"]["value"] = rng.random()
+        assert not run([c])[1]
+        obj = rng.choice([c["facts"], *c["parts"], *c["parts"][1]["payments"]])
+        key = rng.choice(sorted(k for k in obj if k not in ("type", "payments")))
+        fact = obj[key]
+        damage = rng.choice(["extra", "quote_verified", "value"])
+        fact[damage] = rng.choice([False, 1, None]) if damage == "quote_verified" else -1
+        with pytest.raises(ValueError, match=f"N01.*{key}"):
+            run([c])
