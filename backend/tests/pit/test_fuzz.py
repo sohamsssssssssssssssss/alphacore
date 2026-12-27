@@ -296,7 +296,7 @@ def value_unsafe(spec):
             who, i = e["acq"], e["i"]
             first = next((j for j in range(i, len(S)) if traded(spec, who, j)), LAST)
             end = max(i + e["dsh"], first)
-            if who in spec.get("late", {}) and e.get("listing", 0) <= i:  # no earlier close to split: the loader aborts it
+            if who in spec.get("late", {}) and e.get("listing", 0) <= i:  # no earlier close to split: the loader finds no such acquirer
                 bad += [x for x in evs if x["n"] == who and x["k"] in SHARE and i < x["i"] <= first]
         elif e["k"] == "ownred" and not e["keeps"]:
             who, i = e["n"], e["i"]

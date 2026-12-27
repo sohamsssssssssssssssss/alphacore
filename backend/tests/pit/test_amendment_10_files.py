@@ -883,13 +883,17 @@ def test_a_typed_record_under_a_symbol_of_a_company_and_its_second_security(tmp_
     assert Reason.UNMATCHED_SYMBOL not in gate(of(day, row=row))  # it quotes the row of the ordinary shares
 
 
-@pytest.mark.parametrize("listed", [0, -3])
-def test_an_acquirer_with_no_close_by_the_swap_session_and_no_later_listing_date(tmp_path, listed):
-    # not A10 2; its split before the first close would have no earlier price, so the simulator must never see it
+@pytest.mark.parametrize("split", [None, 2, 3])  # none, just before the first close, and on it
+@pytest.mark.parametrize("listed", [None, 0, -3])
+def test_an_acquirer_with_no_close_by_the_swap_session_and_no_later_listing_date(tmp_path, listed, split):
+    # not A10 2, so no company is matched, split or not: the simulator never has to value such a claim (test_fuzz.py)
+    record = swap(listing_date=iso(DAYS[I[STOP] + (listed or 0)]))
+    if listed is None:
+        record = {k: v for k, v in record.items() if not k.startswith("listing")}
     first = DAYS[I[STOP] + 3]
-    got = load(tmp_path, [swap(listing_date=iso(DAYS[I[STOP] + listed]))], {"NEWCO": {d: 120.0 for d in DAYS if d >= first}},
-               rows=[("NEWCO", SPLIT_ROW, DAYS[I[STOP] + 2])])
-    assert Reason.UNMATCHED_ACTION_ROW in gate(got)
+    got = load(tmp_path, [record], {"NEWCO": {d: 120.0 for d in DAYS if d >= first}},
+               rows=[] if split is None else [("NEWCO", SPLIT_ROW, DAYS[I[STOP] + split])])
+    assert "acquirer matches no security" in {p.detail for p in prepared(got).gate()[0]}
 
 
 def test_which_companies_a_row_before_the_listing_can_mean(tmp_path):
@@ -1011,3 +1015,13 @@ def test_an_undated_problem_of_the_company_that_gave_up_the_acquirer_s_symbol(tm
     bad = {"security": "XN", "kind": "reduction", "source": "s", "effective": iso(DAYS[I[LISTED] + 3])}
     got = shared(tmp_path, ren, ren, cessations=[swap(share_date=iso(DAYS[-3])), bad], series={"XN": {d: 80.0 for d in DAYS}}, isins={"XN": "INEX1"})
     assert gate(got) == set()
+
+
+def test_a_plain_swap_keeps_the_scope_it_has_on_main(tmp_path):
+    # no listing date and no second security: what main only lists stays only listed (a known fault, for the owner)
+    ren = [("NEWCO", "XN", DAYS[20])]
+    record = {k: v for k, v in swap(effective=iso(STOP), share_date=iso(DAYS[-3])).items() if not k.startswith("listing")}
+    bad = {"security": "NEWCO", "kind": "reduction", "source": "s", "effective": iso(DAYS[I[STOP] + 9])}
+    got = shared(tmp_path, ren, ren, cessations=[record, bad], isins={"XN": "INEX1"},
+                 series={"XN": {d: 80.0 for d in DAYS}, "NEWCO": {d: 120.0 for d in DAYS if d >= DAYS[30]}})
+    assert Reason.MISSING_TERMS in {p.reason for p in got.problems if p.symbol == "NEWCO"} and gate(got) == set()
