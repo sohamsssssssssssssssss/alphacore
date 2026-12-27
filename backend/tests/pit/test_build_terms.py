@@ -84,7 +84,7 @@ def test_each_kind_loads_and_is_complete_for_the_simulator(tmp_path):
     cases = [
         swap(1),
         cash(2),
-        case(3, event_type="insolvency_resolution", holder_outcome="cancelled", suspended_date="2013-05-02",
+        case(3, event_type="insolvency_resolution", holder_outcome="cancelled", withdrawn_date="2013-05-07", holders_get_nothing="yes", suspended_date="2013-05-02",
              effective_date="2013-05-06", cash_per_share=0),
         case(4, event_type="insolvency_resolution", holder_outcome="continues", suspended_date="2013-05-02",
              effective_date="2013-05-06", swap_new_shares=1, swap_old_shares=10,
@@ -296,8 +296,8 @@ def parts():
 def test_new_terms_round_trip(tmp_path):
     listing = date(2013, 5, 20)
     series = closes()
-    series[NAMES[50]] = {d: v for d, v in series[NAMES[50]].items() if d >= listing}
-    a = swap(1, listing_date=listing.isoformat(), basis_confirmed="post split shares")
+    series["NEWCO"] = {d: v for d, v in series[NAMES[50]].items() if d >= listing}
+    a = swap(1, acquirer_symbol="NEWCO", listing_date=listing.isoformat(), basis_confirmed="post split shares")
     a["facts"]["listing_date"]["quote"] = "first listing"
     b = cash(2, offer_paid_by="2013-05-01", cash_per_share="not found")
     b["computed"] = [dict(field="cash_per_share", sum=0.3, inputs=[f(0.1, "left"), f(0.2, "right")])]

@@ -10,18 +10,182 @@ import csv
 import io
 import json
 import sys
+from datetime import date
+from fractions import Fraction
+from math import isfinite
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "backend"))
+from experiments.pit.aborts import PitAbort  # noqa: E402
+from experiments.pit.loader import read_parts  # noqa: E402
 from experiments.pit.reader import read_purpose  # noqa: E402
 
-FILES = ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations")
+FILES = ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations", "open_cases")
 ABSENT = (None, "not found", "not applicable", "DISPUTED")
 
 
 class Open(Exception):
     pass
+
+
+
+CASE_KEYS = set("""company disputed_fields events ex_date excluded_49 export_row facts id list list_symbols
+missing_fields on_lists open purpose share_events status suspensions symbol terms_documents parts computed no_effect""".split())
+FACT_KEYS = set("""value url page quote sha256 retrieved_utc quote_verified decided_by file document date date_basis
+readings why single_reading""".split())
+FIELDS = set("""
+acquirer acquirer_face_value acquirer_face_value_change acquirer_symbol additional_cash_per_share
+aggregate_exit_price_rs_crore allotment_date allotment_date_2 announced_date basis cash_available_date
+cash_payment_date cash_per_share default_option demerger_entity demerger_new_shares demerger_old_shares
+dividend_per_share dividend_percent dividend_share_basis dividend_type effective_date entity entity_2 entity_3
+event_type ex_date exchange_offer_per_resulting_shares exchange_offer_wipro_shares face_value
+first_suspended_date first_suspension_revoked_date holder_outcome last_trade_date listed_on_retrieval_date
+listing_date listing_date_2 new_face_value new_shares new_shares_2 new_shares_3 old_face_value old_shares
+old_shares_2 old_shares_3 other_ex_date plan_approved_date preference_alternative record_date resumed_date
+retained_percent_of_capital_value rights_held rights_issue_price rights_new rights_premium same_dividend
+scheme_effect shares_available_date suspended_date swap_new_shares swap_old_shares terms_dated
+trade_for_trade_end trading_resumed what_holder_got
+offer_paid_by withdrawn_date holders_get_nothing basis_confirmed open_from
+""".split())
+NUMBERS = set("""
+acquirer_face_value additional_cash_per_share aggregate_exit_price_rs_crore cash_per_share demerger_new_shares
+demerger_old_shares dividend_per_share dividend_percent exchange_offer_per_resulting_shares
+exchange_offer_wipro_shares face_value new_face_value new_shares new_shares_2 new_shares_3 old_face_value
+old_shares old_shares_2 old_shares_3 retained_percent_of_capital_value rights_held rights_issue_price
+rights_new rights_premium swap_new_shares swap_old_shares
+amount units sum
+""".split())
+DATES = {k for k in FIELDS if ("_date" in k and k != "listed_on_retrieval_date")} | {
+    "terms_dated", "trade_for_trade_end", "open_from", "offer_paid_by", "paid", "row_ex_date"}
+FORMS = {"cash": ("amount", "paid"), "security": ("units", "isin", "series"),
+         "dividend": ("amount", "paid", "ex_date"), "redemption": ("amount", "paid")}
+
+
+def check_keys(obj, allowed, path):
+    if not isinstance(obj, dict):
+        raise ValueError(f"{path}: expected object")
+    extra = obj.keys() - set(allowed)
+    if extra:
+        raise ValueError(f"{path}: unknown field {min(extra)}")
+
+
+def check_value(key, v, path):
+    if key in DATES:
+        try:
+            if date.fromisoformat(v).isoformat() != v:
+                raise ValueError
+        except (ValueError, TypeError):
+            raise ValueError(f"{path}: invalid date {v}") from None
+    elif key in NUMBERS:
+        if type(v) not in (int, float) or not isfinite(v) or v < 0 or (key in {
+                "units", "swap_old_shares", "rights_held"} and v == 0):
+            raise ValueError(f"{path}: invalid amount {v}")
+    elif not isinstance(v, str) or not v.strip():
+        raise ValueError(f"{path}: expected text")
+
+
+def check_fact(key, fact, path):
+    check_keys(fact, FACT_KEYS, path)
+    for i, reading in enumerate(fact.get("readings", [])):
+        check_fact(key, reading, f"{path}.readings[{i}]")
+    if "quote_verified" in fact and fact["quote_verified"] is not True:
+        raise ValueError(f"{path}.quote_verified must be true")
+    if fact.get("value") in ABSENT:
+        return
+    check_value(key, fact["value"], path)
+    if fact.get("quote_verified") is not True:
+        raise ValueError(f"{path}.quote_verified must be true")
+    for attr in ("url", "sha256"):
+        if not str(fact.get(attr) or "").strip():
+            raise ValueError(f"{path}.{attr} missing")
+
+
+def check_part(item, path, payment=False):
+    kind = item.get("type") if isinstance(item, dict) else None
+    if kind not in (("dividend", "redemption") if payment else ("security", "cash")):
+        raise ValueError(f"{path}.type invalid")
+    check_keys(item, {"type", *FORMS[kind]} | ({"payments"} if kind == "security" else set()), path)
+    for k in FORMS[kind]:
+        if k in item:
+            check_fact(k, item[k], f"{path}.{k}")
+    for i, child in enumerate(item.get("payments", [])):
+        check_part(child, f"{path}.payments[{i}]", True)
+
+
+def validate(c):
+    check_keys(c, CASE_KEYS, "case")
+    if c["list"] not in (1, 2, 3):
+        raise ValueError("list must be 1, 2 or 3")
+    if "ex_date" in c:
+        check_value("ex_date", c["ex_date"], "ex_date")
+    for name in ("parts", "no_effect", "computed", "suspensions", "events", "share_events", "terms_documents"):
+        if not isinstance(c.get(name, []), list):
+            raise ValueError(f"{name}: expected list")
+    for name, allowed in [("events", {"event"}), ("terms_documents", {"document"}),
+                          ("share_events", set("company symbol type ex_date id date_kind verdict referee_note field".split()))]:
+        for i, obj in enumerate(c.get(name, [])):
+            path = f"{name}[{i}]"
+            check_keys(obj, allowed | set("date url page quote sha256 retrieved_utc quote_verified file".split()), path)
+            if obj.get("quote_verified", True) is not True:
+                raise ValueError(f"{path}.quote_verified must be true")
+            for k in ("date", "ex_date"):
+                if k in obj and obj[k] not in ABSENT:
+                    check_value("ex_date", obj[k], f"{path}.{k}")
+    check_keys(c["facts"], FIELDS, "facts")
+    for k, fact in c["facts"].items():
+        check_fact(k, fact, k)
+    for i, episode in enumerate(c.get("suspensions", [])):
+        check_keys(episode, ("suspended_date", "resumed_date"), f"suspensions[{i}]")
+        for k, fact in episode.items():
+            check_fact(k, fact, f"suspensions[{i}].{k}")
+    if c.get("parts") and (c["list"] != 2 or value(c, "holder_outcome") not in ("swap", "cash")):
+        raise ValueError("parts need a swap or cash record")
+    for i, item in enumerate(c.get("parts", [])):
+        check_part(item, f"parts[{i}]")
+    for row in c.get("no_effect", []):
+        check_keys(row, ("row_ex_date", "row_purpose", "reason", "fact"), "no_effect")
+        if "row_ex_date" in row:
+            check_value("row_ex_date", row["row_ex_date"], "no_effect.row_ex_date")
+        if "fact" in row:
+            check_fact("fact", row["fact"], "no_effect.fact")
+    seen = set()
+    for calc in c.get("computed", []):
+        check_keys(calc, ("field", "sum", "inputs"), "computed")
+        key = calc.get("field")
+        if key not in NUMBERS & FIELDS or key in seen:
+            raise ValueError(f"computed.field invalid or repeated: {key}")
+        seen.add(key)
+        if "sum" in calc:
+            check_value("sum", calc["sum"], f"computed.{key}.sum")
+        for i, fact in enumerate(calc.get("inputs", [])):
+            check_fact("amount", fact, f"computed.{key}.inputs[{i}]")
+
+
+def computed(c):
+    facts = c["facts"].copy()
+    for calc in c.get("computed", []):
+        key, inputs = calc["field"], calc.get("inputs", [])
+        if len(inputs) != 2 or any(x.get("value") in ABSENT for x in inputs) or "sum" not in calc:
+            raise Open(f"{key} needs a sum and two documented figures")
+        a, b = (x["value"] for x in inputs)
+        total = calc["sum"]
+        if (Fraction(str(a)) + Fraction(str(b)) != Fraction(str(total))
+                or value(c, key) not in (*ABSENT, total)):
+            raise ValueError(f"{key}: inconsistent sum")
+        facts[key] = dict(value=total, calculation=f"{a} + {b} = {total} ({source(*inputs)})")
+    return {**c, "facts": facts}
+
+
+def part(item):
+    kind = item["type"]
+    fields = {key: need({"facts": item}, key) for key in FORMS[kind]}
+    out = dict(type=kind, source=source(*(item[k] for k in fields)), **fields)
+    if kind == "security":
+        if "payments" not in item:
+            raise Open("payment list for the second security")
+        out["payments"] = [part(x) for x in item["payments"]]
+    return out
 
 
 def value(case, name):
@@ -37,7 +201,8 @@ def need(case, name):
 
 def source(*facts):
     """Every document a record was read from, with its hash."""
-    return "; ".join(sorted({f"{x['url']} sha256 {x['sha256']}" for x in facts if x.get("sha256")}))
+    docs = {f"{x['url']} sha256 {x['sha256']}" for x in facts if x.get("sha256")}
+    return "; ".join(sorted(docs | {x["calculation"] for x in facts if "calculation" in x}))
 
 
 def record(case, names, **fields):
@@ -60,10 +225,19 @@ def cessations(case):
     if event in ("no_cessation", "rename"):
         return []
     symbol, out = case["symbol"], suspensions(case)
-    # legs a cessation record has no field for: writing the rest would look complete
+    parts = [part(x) for x in case.get("parts", [])]
+    if parts:
+        try:
+            read_parts(parts)
+        except PitAbort as exc:
+            raise ValueError(f"parts: {exc}") from exc
     for name in ("entity_2", "additional_cash_per_share"):
         if value(case, name) not in ABSENT:
-            raise Open(f"{name} is documented and no record can hold it")
+            if name == "entity_2" and not any(p["type"] == "security" for p in parts):
+                raise Open("terms of the second security")
+            if name == "additional_cash_per_share" and not any(
+                    p.get("amount") == value(case, name) for p in parts):
+                raise Open("amount and payment date of the additional cash")
     if not case.get("suspensions") and value(case, "suspended_date") in ("not found", "DISPUTED"):
         need(case, "suspended_date")
     # trading again ends a suspension for the loader, so weekly trading needs the later stop as well
@@ -75,14 +249,20 @@ def cessations(case):
     dated = [d for d in (value(case, "effective_date"), value(case, "plan_approved_date")) if d not in ABSENT]
     if outcome == "cancelled" and dated and max(dated) > "2023-03-31":
         return out
+    if event == "voluntary_delisting" and outcome != "cash":
+        raise Open("documented exit offer terms")
     if outcome in ("swap", "cash", "shares_and_cash"):
+        effective = need(case, "effective_date")
+        payment = "offer_paid_by" if event == "voluntary_delisting" else "cash_available_date"
         cash = {}
         if outcome != "swap" or value(case, "cash_per_share") != "not applicable":
-            cash = {"cash_per_share": need(case, "cash_per_share"), "cash_date": need(case, "cash_available_date")}
+            paid = need(case, payment)
+            cash = {"cash_per_share": need(case, "cash_per_share"),
+                    "cash_date": max(effective, paid) if payment == "offer_paid_by" else paid}
             if cash["cash_per_share"] <= 0:
                 raise Open("cash_per_share: zero")
-        used = ["effective_date", "terms_dated", *(["cash_per_share", "cash_available_date"] if cash else [])]
-        fields = dict(security=symbol, kind="cash", effective=need(case, "effective_date"),
+        used = ["effective_date", "terms_dated", *(["cash_per_share", payment] if cash else [])]
+        fields = dict(security=symbol, kind="cash", effective=effective,
                       terms_dated=need(case, "terms_dated"), **cash)
         if outcome != "cash":
             used += ["swap_new_shares", "swap_old_shares", "shares_available_date"]
@@ -92,11 +272,29 @@ def cessations(case):
         if outcome == "swap":
             used.append("acquirer_symbol")
             fields["acquirer"] = need(case, "acquirer_symbol")
+            listing = value(case, "listing_date")
+            if listing not in ABSENT and listing > max([effective] + [r["effective"] for r in out]):
+                fact = case["facts"]["listing_date"]
+                # Further admissions of shares of an existing issuer are not first listings.
+                if fact["url"].endswith("/EQUITY_L.csv") or "first listing" in fact.get("quote", "").lower():
+                    fields.update(listing_date=listing, listing_source=source(fact))
+        if parts:
+            fields["parts"] = parts
+        if "basis_confirmed" in case["facts"]:
+            words = need(case, "basis_confirmed")
+            fields["basis_confirmed"] = f"{words} ({source(case['facts']['basis_confirmed'])})"
         out.append(record(case, used, **fields))
     elif outcome == "cancelled":
+        plan = event == "insolvency_resolution" or "withdrawn_date" in case["facts"] or "holders_get_nothing" in case["facts"]
+        when = "withdrawn_date" if plan else "effective_date"
+        used = [when, "holder_outcome"]
+        if plan:
+            if need(case, "holders_get_nothing") != "yes" or value(case, "cash_per_share") not in (*ABSENT, 0):
+                raise Open("confirmation that holders get nothing")
+            used.append("holders_get_nothing")
         zero = {"cash_per_share": 0} if value(case, "cash_per_share") == 0 else {}
-        out.append(record(case, ["effective_date", "holder_outcome", *(["cash_per_share"] if zero else [])],
-                          security=symbol, kind="cancelled", effective=need(case, "effective_date"), **zero))
+        out.append(record(case, used + (["cash_per_share"] if zero else []),
+                          security=symbol, kind="cancelled", effective=need(case, when), **zero))
     elif outcome in ("continues", "none_documented"):
         # the equity is not replaced; a documented change in the holder's own share count is a reduction
         if (value(case, "swap_new_shares") not in ABSENT and value(case, "acquirer_symbol") in ABSENT):
@@ -123,6 +321,14 @@ def carries(reading, facts):
 
 def actions(case):
     """Typed records for an unclear action row, or none when the row reads correctly by itself."""
+    if case.get("no_effect"):
+        row, *others = case["no_effect"]
+        if others or (row.get("row_ex_date"), row.get("row_purpose")) != (case["ex_date"], case["purpose"]):
+            raise Open("exact dividend row for the no-effect decision")
+        if not row.get("reason") or row.get("fact", {}).get("value") in ABSENT:
+            raise Open("documented reason for no dividend payment on this row")
+        return [dict(symbol=case["symbol"], kind="no_effect_scheme", ex_date=row["row_ex_date"],
+                     row=row["row_purpose"], source=f"{row['reason']} ({source(row['fact'])})")]
     readings = read_purpose(case["purpose"])
     if readings and all(carries(x, case["facts"]) for x in readings):
         return []
@@ -151,6 +357,8 @@ def build(cases, holidays):
     refused, status = [], {}
     for case in cases:
         try:
+            validate(case)
+            case = computed(case)
             if case.get("open"):
                 raise Open(case["open"])
             name, found = "cessations", []
@@ -159,13 +367,22 @@ def build(cases, holidays):
             elif case["list"] == 2:
                 found = cessations(case)
             # list 3, schemes of a name that keeps trading: OPEN/P prices them (A5 §1), no record
+        except (ValueError, KeyError, TypeError) as exc:
+            raise ValueError(f"{case['id']}: {exc}") from exc
         except Open as why:
+            since = value(case, "open_from")
+            event = value(case, "event_type")
+            records["open_cases"].append({
+                "security": case["symbol"], "event": event if event not in ABSENT else case.get("purpose") or "cessation",
+                "missing": str(why).replace("_", " "), "from": None if since in ABSENT else since,
+                "source": f"cases.json {case['id']} " + source(*case["facts"].values())})
             refused.append([case["id"], case["symbol"], str(why)])
             status[case["id"]] = "open"
             continue
         records[name] += found
         status[case["id"]] = "record" if found else "none"
-    assert len(status) == len(cases), "two cases share an id"
+    if len(status) != len(cases) or len(records["open_cases"]) != list(status.values()).count("open"):
+        raise ValueError("case counts disagree or two cases share an id")
     files = {f"{name}.jsonl": "".join(sorted(json.dumps(r, sort_keys=True) + "\n" for r in found)).encode()
              for name, found in records.items()}
     files["holidays.json"] = holidays
