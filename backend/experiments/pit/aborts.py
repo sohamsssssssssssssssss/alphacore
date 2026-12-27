@@ -68,6 +68,7 @@ class Problem:
     paths: tuple = field(default=(), compare=False)
     where: str | None = field(default=None, compare=False)
     case: tuple = field(default=(), compare=False)  # (event, missing fact) of an open case (Amendment 10 §6)
+    security: str | None = None  # the company it was found on, whatever symbol it is shown under (Amendment 12, 4)
 
 
 def raised_at(exc):
@@ -108,6 +109,7 @@ class Scope:
 
     def __init__(self, symbol_changes, sessions=()):
         self.changes, self.intervals, self.sessions = list(symbol_changes), {}, sessions
+        self.ids = {}  # the same date ranges by security
         self.undated = set()  # symbols in scope whose undated problems may be read as an earlier holder's
 
     def _key(self, symbol, on):
@@ -121,10 +123,18 @@ class Scope:
         for symbol in symbols:
             self.intervals.setdefault(self._key(symbol, on or start), []).append((start, end))
 
-    def __call__(self, symbol, on=None):
-        spans = self.intervals.get(self._key(symbol, on), [])
+    def add_id(self, security, start, end):
+        self.ids.setdefault(security, []).append((start, end))
+
+    def __call__(self, symbol, on=None, security=None):
+        by_id = self._within(self.ids.get(security, []), on)
+        if by_id or symbol is None:
+            return by_id
+        return self._within(self.intervals.get(self._key(symbol, on), []), on) or (on is None and symbol in self.undated)
+
+    def _within(self, spans, on):
         if on is None:
-            return bool(spans) or symbol in self.undated
+            return bool(spans)
         # a date on a closed day takes effect on the next session (A9 §7)
         i = bisect_left(self.sessions, on)
         takes = self.sessions[i] if i < len(self.sessions) else on
@@ -137,7 +147,7 @@ def gate(problems, scope):
     for p in problems:
         # fail closed: a problem nobody attributed to a security cannot be shown to be out of scope
         unscoped = p.reason in FILE_LEVEL or p.symbol is None
-        (stop if unscoped or scope(p.symbol, p.on) else listed).append(p)
+        (stop if unscoped or scope(p.symbol, p.on, *[p.security] * bool(p.security)) else listed).append(p)
     if stop:
         raise PitAbort(stop, listed)
     return listed

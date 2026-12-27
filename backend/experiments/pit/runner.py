@@ -27,6 +27,7 @@ from . import actions as ac
 from . import cases
 from . import loader, reader, report, simulator
 from .aborts import PitAbort, Problem, Reason, Scope, raised_at, render_abort_md
+from .bhavcopy import valid_observation
 from .identity import untagged
 from .inputs import Config, Market
 from .loader import Window
@@ -82,15 +83,12 @@ class Prepared:
         self.walk_problems = []  # about held names by construction, so never filtered by scope
         self.walk_raw = []  # the same, still under security ids, for the CASES file
         self.priors, self.idle, self.bases, self.twice, self.matches = [], [], [], [], []
-        conflicts = {}  # security -> undated problems of its swap records
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
                       loaded.weekend, loaded.reviews, loaded.confirmed)
         for security in sorted(loaded.rows):
             got = simulator.security_events(base, security)
             self.events[security] = got.events
             self.problems += [self._named(p) for p in got.problems]
-            if any(c.kind == "swap" for c in loaded.cessations.get(security, ())):
-                conflicts[security] = [p for p in got.problems if p.on is None]
             self.demergers += got.demergers
             self.idle += got.idle
             self.bases += got.bases
@@ -101,7 +99,7 @@ class Prepared:
             market = Market(loaded.sessions, loaded.rows, loaded.actions, loaded.members[arm], loaded.terminal,
                             loaded.cessations, loaded.weekend, loaded.reviews, loaded.confirmed,
                             loaded.scheme_dates, loaded.part_closes, loaded.part_events, loaded.part_dividends, loaded.part_company,
-                            loaded.part_issuers, loaded.open_cases)
+                            loaded.part_issuers, loaded.open_cases, loaded.link_dates)
             self.data[arm] = simulator.Data(market, self.events)
             try:
                 self.walks[arm] = simulator.walk(self.data[arm], config)
@@ -119,9 +117,6 @@ class Prepared:
             self.problems += [self._named(p) for p in got.problems]
             self.priors += got.priors
             self.flagged += [(loaded.symbol(security, d), d.isoformat()) for d in got.flagged]
-        for security in sorted(held.keys() & conflicts.keys()):  # A10 §1: its symbol may have had an earlier holder
-            self.walk_raw += conflicts[security]
-            self.walk_problems += [self._named(p) for p in conflicts[security]]
         self.scope = self._scope(held)
         found = self._open_cases()  # like the walk's: decided by the list, never filtered by scope
         self.walk_raw += found
@@ -135,7 +130,8 @@ class Prepared:
         """Problems raised against a security id are re-labelled with its symbol on that date."""
         if problem.symbol not in self.loaded.symbols:
             return problem
-        return Problem(problem.reason, problem.detail, self.loaded.symbol(problem.symbol, problem.on), problem.on)
+        return Problem(problem.reason, problem.detail, self.loaded.symbol(problem.symbol, problem.on), problem.on,
+                       security=problem.symbol)
 
     def _scope(self, held):
         d, scope = self.loaded, Scope(self.loaded.changes, self.loaded.sessions)
@@ -148,6 +144,7 @@ class Prepared:
                     if rows and passes_raw_checks(rows, d.sessions, rank):
                         scope.add({key, d.symbol(security, rank)}, d.sessions[max(0, i - 252)],
                                   d.sessions[min(i + 1, len(d.sessions) - 1)])
+                        scope.add_id(security, d.sessions[max(0, i - 252)], d.sessions[min(i + 1, len(d.sessions) - 1)])
         for arm in ARMS:  # a listed name nothing was matched to is in scope on the raw checks alone
             for rank, keys in d.unmatched[arm].items():
                 i = index[rank]
@@ -179,11 +176,37 @@ class Prepared:
                 if security in new:
                     owned(security, start, last)
                 scope.add({d.symbol(security, start)}, d.sessions[max(0, index[start] - 252)], last)
+                scope.add_id(security, d.sessions[max(0, index[start] - 252)], last)
+        self._links(scope, held)  # before the scope of claims: a confirmed basis settles those (A12, 12)
         for walk in self.walks.values():  # an acquirer may be on no list and not yet, or never, held
-            for security, start, end in walk.claims:
+            for security, start, end in walk.claims + walk.basis:
                 scope.add({d.symbol(security, start)}, start, end)
+                scope.add_id(security, start, end)
                 owned(security, start, end)
         return scope
+
+    def _links(self, scope, held):
+        """Amendment 12, 5 and 12: symbols no file links, and ISIN changes no share-count event explains."""
+        d, index = self.loaded, {day: i for i, day in enumerate(self.loaded.sessions)}
+        for security, dates in sorted(d.link_dates.items()):
+            first = min((day for day, row in d.rows.get(security, {}).items() if valid_observation(row)), default=None)
+            for on in sorted(dates):
+                if first and first < simulator._session(d.sessions, on) and scope(None, on, security):
+                    self.problems.append(Problem(Reason.MISSING_ACTION, "the ISIN changes and no share-count event within 60 "
+                                                 "days explains it", d.symbol(security, on), on, security=security))
+        for security, old, new, on, rows in d.broken_names:
+            for arm in ARMS:
+                for rank, names in d.listed[arm].items():  # its own rows under every symbol, for this problem only
+                    i = index[rank]
+                    listed = {*names.values(), *map(untagged, names), *map(untagged, d.unmatched[arm].get(rank, ()))}
+                    if (listed & {security, old, new} and d.sessions[max(0, i - 252)] <= on <= d.sessions[min(i + 1, len(d.sessions) - 1)]
+                            and passes_raw_checks(rows, d.sessions, rank)):
+                        scope.add_id(security, on, on)
+            if security in held and any(c.kind in simulator.CONSIDERATION and c.effective and c.effective < on
+                                        for c in d.cessations.get(security, ())):
+                scope.add_id(security, on, on)  # it trades on after its record, as point 13 says
+            self.problems.append(Problem(Reason.UNMATCHED_SYMBOL, f"trades on as {new}, and no symbol change of that date links "
+                                         f"it to {old}", old, on, security=security))
 
     def _open_cases(self):
         """The open cases of names on a list that pass the raw checks as A2 runs them, by symbol (A11, 17)."""
@@ -274,7 +297,7 @@ def build_record(prepared, config):
                               for x in prepared.matches],
         "flagged_gaps": prepared.flagged,
         "unmatched_action_rows": {"count": len(d.logged_rows),
-                                  "rows": [{**r, "ex_date": r["ex_date"].isoformat()} for r in d.logged_rows]},
+                                  "rows": [{**r, "ex_date": r["ex_date"] and r["ex_date"].isoformat()} for r in d.logged_rows]},
         "list_changes": [{"month": log["month"], "unexplained_count": log["unexplained_count"],
                           "unexplained": log["unexplained"], "disagreements": log["disagreements"],
                           "notices": [{"source": s, "notice_date": n.isoformat(), "effective": e.isoformat()}

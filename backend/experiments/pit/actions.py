@@ -15,7 +15,7 @@ from .aborts import PitAbort, PitError, Problem, Reason
 from .bhavcopy import SERIES, valid_execution, valid_observation
 from .identity import canonical, untagged
 from .monthly_lists import name_key
-from .reader import Kind, read_purpose
+from .reader import Kind, read_all, read_purpose
 from .views import Event
 
 SHARE_BASIS = ("split", "bonus", "capital_reduction")
@@ -68,6 +68,7 @@ class Action:
     revises: date | None = None        # ex-date that a dated official revision replaces
     separate_evidence: str | None = None  # official source showing a similar record is a separate event
     row: str | None = None             # the export PURPOSE this record reads or replaces
+    part: str = ""                     # the part of a compound `row` it covers, in the row's words (A12, 8)
     from_text: bool = False
     with_cash: bool = False            # a capital reduction with cash on a name that keeps trading
     parts: tuple = ()                  # the payments a summed dividend holds, for A3 §11
@@ -122,14 +123,22 @@ class RowHistory:
         # without bars to tell holders apart, every holder of a symbol shares one history
         self.key = key or (lambda symbol, on: untagged(canonical(symbol, on, symbol_changes)))
         self.by_symbol, self.by_name = {}, {}
+        self.owner, self.by_owner = {}, {}  # a row's source -> its company; company -> its entries (Amendment 12, 4)
         for r in rows:
-            entry = (r["ex_date"], r["purpose"])
+            entry = (r["ex_date"], r["purpose"], r.get("source"))
             self.by_symbol.setdefault(self.key(r["symbol"], r["ex_date"]), set()).add(entry)
             self.by_name.setdefault(name_key(r["company"]), set()).add(entry)
 
+    def own(self, security, on, purpose, source=None):
+        if source:
+            self.owner[source] = security
+        self.by_owner.setdefault(security, set()).add((on, purpose, source))
+
     def of(self, row):
-        symbol = self.key(row["symbol"], row["ex_date"])
-        return sorted(self.by_symbol.get(symbol, set()) | self.by_name.get(name_key(row["company"]), set()))
+        symbol, mine = self.key(row["symbol"], row["ex_date"]), row.get("security")
+        found = self.by_symbol.get(symbol, set()) | self.by_name.get(name_key(row["company"]), set())
+        found = {x for x in found if self.owner.get(x[2], mine) == mine} | self.by_owner.get(mine, set())
+        return sorted({x[:2] for x in found})
 
 
 def face_value_on(day, column, history, retrieved):
@@ -185,6 +194,45 @@ def text_action(x, row, history, spans):
                   issue_price=x.issue_price, premium=premium, face_value=face,
                   face_value_source=None if face is None else f"{row['source']}: FACE VALUE and split chain",
                   row=row["purpose"], from_text=True), log
+
+
+_MARK = r"(?:/|&|\+|,|\band\b|\bplus\b)"  # the separators of the reader
+
+
+def _without(text, part):
+    """`text` without `part`, which must stand once between its ends or separators; else None."""
+    found = [(text[:m.start()], text[m.end():]) for m in re.finditer(re.escape(part), text)
+             if re.search(rf"(?:^|{_MARK})\s*$", text[:m.start()], re.I) and re.match(rf"\s*(?:$|{_MARK})", text[m.end():], re.I)]
+    if len(found) != 1:
+        return None
+    before, after = found[0]
+    return "/".join(x for x in (re.sub(rf"\s*{_MARK}?\s*$", "", before, flags=re.I),
+                                re.sub(rf"^\s*{_MARK}?\s*", "", after, flags=re.I)) if x)
+
+
+def unnamed(purpose, records):
+    """
+    Amendment 12, 8: what is left of a row once the parts its typed records name are taken out. None if a record
+    must name its part and does not, or if a part or what is left cannot be read.
+    """
+    read = read_all(purpose)
+    several = read is None or len(read[0]) > 1  # an unreadable text may name several events
+    for t in records:  # beside a meeting, "no effect" may be about either
+        if not t.part and (several or (t.kind is Kind.NO_EFFECT and read[0] and read[1])):
+            return None
+    if any(not t.part for t in records):
+        return ""
+    for part in dict.fromkeys(t.part for t in records):
+        one = read_all(part)
+        purpose = _without(purpose, part)
+        if purpose is None or (len(one[0]) > 1 if one else read is not None):  # a part is one event, or a text nobody can read
+            return None
+    return None if purpose and read_purpose(purpose) is None else purpose
+
+
+def harmless(purpose):
+    """Does a PURPOSE read as nothing that can change a holding or a price?"""
+    return {x.kind for x in read_purpose(purpose) or ()} == {Kind.NO_EFFECT}
 
 
 def linked_reduction(pairs):
@@ -442,7 +490,7 @@ def combine(actions, p, open_price=None):
 def _terms(r):
     """What a record says happens, without where or when it was said."""
     out = replace(r, symbol="", source="", ex_date=None, announcement=None, announced=None, established_by=None,
-                  basis=None, order=None, revises=None, separate_evidence=None, spos_circular=None, row=None,
+                  basis=None, order=None, revises=None, separate_evidence=None, spos_circular=None, row=None, part="",
                   from_text=False, parts=(), listed_twice=(), if_trading=False)
     if r.kind in (Kind.SPLIT, Kind.REDUCTION) and r.old_shares and r.new_shares:
         return replace(out, old_shares=round(r.old_shares / r.new_shares, 9), new_shares=1)
@@ -593,7 +641,10 @@ def demerger_open(ex_date, sessions, rows):
 
 
 def read_action_export(text, also=frozenset()):
-    """Equity-series rows of an NSE export, and those of the series in `also`. PURPOSE is kept as text; terms are supplied separately."""
+    """
+    Equity-series rows of an NSE export, and those of the series in `also`. PURPOSE is kept as text; terms are
+    supplied separately. An ex-date "-" is None (A12, 6).
+    """
     table = list(csv.reader(io.StringIO(text.lstrip("\ufeff"))))
     try:
         if not table or table[0] != EXPORT_HEADER or any(len(r) != len(EXPORT_HEADER) for r in table):
@@ -601,43 +652,71 @@ def read_action_export(text, also=frozenset()):
         out = []
         for number, cells in enumerate(table[1:], start=2):
             f = dict(zip(EXPORT_HEADER, cells))
-            if f["SERIES"] not in SERIES and f["SERIES"] not in also or f["EX-DATE"] == "-":
+            if f["SERIES"] not in SERIES and f["SERIES"] not in also :
                 continue
             out.append({"symbol": f["SYMBOL"], "company": f["COMPANY NAME"], "series": f["SERIES"],
                         "purpose": f["PURPOSE"].strip(), "row": number, "face_value": f["FACE VALUE"].strip(),
-                        "ex_date": datetime.strptime(f["EX-DATE"], "%d-%b-%Y").date()})
+                        "ex_date": None if f["EX-DATE"] == "-" else datetime.strptime(f["EX-DATE"], "%d-%b-%Y").date()})
     except ValueError as exc:
         raise PitAbort([Problem(Reason.SCHEMA, f"corporate-action export: {exc}")]) from exc
     return out
 
 
-def map_action_rows(rows, security_of, lists, symbol_changes):
+def list_names(lists, security_of):
+    """security -> the names the monthly lists give it."""
+    company = {}
+    for m in lists:
+        for symbol, name in m.named:
+            company.setdefault(security_of(symbol, m.as_of), set()).add(name_key(name))
+    return company
+
+
+def whose(row, among, company, security_of):
+    """
+    The one of the companies in `among` a row means, or None (Amendment 12, 4). The export uses later symbols for
+    earlier events, so everyone who ever has the symbol may be meant and the exact company name decides; if it fits
+    several, the one whose ISIN traded under the symbol that session.
+    """
+    if len(among) < 2:
+        return next(iter(among), None)
+    on = row["ex_date"]
+    trading = getattr(security_of, "trading", lambda symbol, on: set())(row["symbol"], on) if on else set()
+    fits = {s for s in among if name_key(row["company"]) in company.get(s, ())}
+    if len(fits) > 1:
+        fits &= trading
+    elif fits and any(s not in company for s in trading - fits) and security_of.last[next(iter(fits))] < on:
+        return None  # it had stopped for good, and the one trading that day has no name on any list to rule it out
+    return next(iter(fits)) if len(fits) == 1 else None
+
+
+def map_action_rows(rows, security_of, lists, symbol_changes, stated=None):
     """
     (mapped, problems, logged). lists: every monthly list and the frozen list, as MonthlyList. An unmatched
     row aborts only if its symbol or company name is on one of them; the rest are logged (A3 §10).
+    stated: {(symbol, ex-date, PURPOSE): the company whose ISIN a typed record that quotes the row states}.
     """
     symbols = {name for m in lists for s in m.symbols for name in (s, canonical(s, m.as_of, symbol_changes))}
     names = {name_key(n) for m in lists for n in m.names}
     unsplit = [name_key(n) for m in lists for n in m.unsplit_names]
     mapped, problems, logged = [], [], []
-    displaced = getattr(security_of, "displaced", lambda symbol, on: False)
     holders = getattr(security_of, "holders", lambda symbol: set())
-    company = {}  # security -> the names the monthly lists give it
-    for m in lists:
-        for symbol, name in m.named:
-            company.setdefault(security_of(symbol, m.as_of), set()).add(name_key(name))
+    company = list_names(lists, security_of)
     for r in rows:
         security = security_of(r["symbol"], r["ex_date"])
+        among = holders(r["symbol"]) | ({security} - {None})
         key = name_key(r["company"])
-        # the export uses later symbols for earlier events: under a taken-over symbol either holder may be meant
-        two = security is not None and displaced(r["symbol"], r["ex_date"])
-        if two and COVERAGE[0] <= r["ex_date"] <= COVERAGE[1] and r["symbol"] in symbols:
-            found = [s for s in holders(r["symbol"]) | {security} if key in company.get(s, ())]
-            if len(found) == 1:
-                mapped.append({**r, "security": found[0]})
+        if among and COVERAGE[0] <= r["ex_date"] <= COVERAGE[1]:
+            means = whose(r, among, company, security_of)
+            said = (stated or {}).get((r["symbol"], r["ex_date"], r["purpose"]))
+            said = said if said in among else None  # the record itself aborts then
+            if said and (means or said) == said or means and not said:
+                mapped.append({**r, "security": said or means})
+            elif harmless(r["purpose"]):
+                logged.append(r)
             else:  # scoped, unlike an unmatched row (Amendment 6, answer 11)
-                problems.append(Problem(Reason.UNMATCHED_SYMBOL, "symbol has had two holders and the company name "
-                                        f"matches no single one: {r['purpose']}", r["symbol"], r["ex_date"]))
+                problems += [Problem(Reason.UNMATCHED_SYMBOL, "the symbol has had several holders and the company name "
+                                     f"and the records do not agree on one: {r['purpose']}", r["symbol"], r["ex_date"],
+                                     security=s) for s in sorted(among)]
         elif security is not None:
             mapped.append({**r, "security": security})
         elif not COVERAGE[0] <= r["ex_date"] <= COVERAGE[1]:

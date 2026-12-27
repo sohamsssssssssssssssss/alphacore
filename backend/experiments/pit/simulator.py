@@ -1130,6 +1130,8 @@ def walk(data, config, sensitivity=False):
         record = booked
         if record is None and len(problems) == listed:  # a bad record is listed once, not again by date
             booked = record = attempt(data.consideration, s, end, spent, bool(resumed))
+        elif record and record.acquirer == s and record.kind == "swap" and not resumed and data.traded_since(record, s, end):
+            record = None  # it trades again after the mark: its own new shares are no claim to deliver there
         if booked is not None:
             converted.add(s)
             try:
