@@ -1,45 +1,45 @@
 path,file,page,previously_true,status
 L1-JSWENERGY-2017-06-30.facts.event_type,sources/977d735a102220dd.zip,JSWELOutcomeofAGM.pdf#1,True,pending
 L1-JSWENERGY-2017-06-30.facts.terms_dated,sources/1a5d0fa85fa16b6b.zip,JSWENERGY.pdf#2,True,pending
-L1-JSWENERGY-2017-06-30.facts.basis,sources/1a5d0fa85fa16b6b.zip,JSWENERGY.pdf#2,False,pending
-L1-JSWENERGY-2017-06-30.terms_documents[0],sources/1a5d0fa85fa16b6b.zip,JSWENERGY.pdf#2,True,pending
-L1-JSWENERGY-2017-06-30.events[0],sources/1a5d0fa85fa16b6b.zip,JSWENERGY.pdf#2,True,pending
-L1-JSWENERGY-2017-06-30.events[1],sources/977d735a102220dd.zip,JSWELOutcomeofAGM.pdf#1,True,pending
-L1-LAKSHVILAS-2014-07-25.events[5],sources/fdd9539b9c6f2379.zip,LAKSHMI_01.pdf#1,True,pending
-L1-NFL-2017-09-19.facts.event_type,sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,pending
-L1-NFL-2017-09-19.facts.dividend_per_share,sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,pending
-L1-NFL-2017-09-19.facts.dividend_percent,sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,pending
-L1-NFL-2017-09-19.facts.face_value,sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,pending
+L1-JSWENERGY-2017-06-30.facts.basis,sources/1a5d0fa85fa16b6b.zip,JSWENERGY.pdf#2,False,page image
+L1-JSWENERGY-2017-06-30.terms_documents[0],sources/1a5d0fa85fa16b6b.zip,JSWENERGY.pdf#2,True,page image
+L1-JSWENERGY-2017-06-30.events[0],sources/1a5d0fa85fa16b6b.zip,JSWENERGY.pdf#2,True,page image
+L1-JSWENERGY-2017-06-30.events[1],sources/977d735a102220dd.zip,JSWELOutcomeofAGM.pdf#1,True,page image
+L1-LAKSHVILAS-2014-07-25.events[5],sources/fdd9539b9c6f2379.zip,LAKSHMI_01.pdf#1,True,page image
+L1-NFL-2017-09-19.facts.event_type,sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,page image
+L1-NFL-2017-09-19.facts.dividend_per_share,sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,page image
+L1-NFL-2017-09-19.facts.dividend_percent,sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,page image
+L1-NFL-2017-09-19.facts.face_value,sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,page image
 L1-NFL-2017-09-19.facts.cash_payment_date,sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,False,pending
-L1-NFL-2017-09-19.facts.terms_dated,sources/5decb992e8e29f28.zip,NSEIntimation.pdf#1,True,pending
-L1-NFL-2017-09-19.facts.basis,sources/5decb992e8e29f28.zip,NSEIntimation.pdf#1,False,pending
-L1-NFL-2017-09-19.terms_documents[0],sources/5decb992e8e29f28.zip,NSEIntimation.pdf#1,True,pending
-L1-NFL-2017-09-19.terms_documents[1],sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,pending
-L1-NFL-2017-09-19.events[1],sources/5decb992e8e29f28.zip,NSEIntimation.pdf#2,True,pending
-L1-NFL-2017-09-19.events[2],sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,pending
-L1-SINTEX-2016-08-08.facts.dividend_type,sources/39646910895187ed.zip,85th_AGM_Proceedings_SIL.pdf#1,True,pending
-L1-SINTEX-2016-08-08.facts.dividend_per_share,sources/39646910895187ed.zip,85th_AGM_Proceedings_SIL.pdf#1,True,pending
-L1-SINTEX-2016-08-08.facts.face_value,sources/39646910895187ed.zip,85th_AGM_Proceedings_SIL.pdf#1,True,pending
-L1-SINTEX-2016-08-08.facts.dividend_share_basis,sources/e130abd2247f0311.zip,SintexAGMnotice.pdf#6,False,pending
-L1-SINTEX-2016-08-08.facts.allotment_date,sources/28816f58d857837b.zip,Outcome_of_Meeting_Allotment_Right_Issue_26092016.pdf#1,True,pending
-L1-SINTEX-2016-08-08.facts.terms_dated,sources/ce034f668451a1d3.zip,SINTEX_dividend1.pdf#3,True,pending
-L1-SINTEX-2016-08-08.facts.basis,sources/a938934ca39218b3.zip,SINTEX01.pdf#1,False,pending
-L1-SINTEX-2016-08-08.terms_documents[0],sources/ce034f668451a1d3.zip,SINTEX_dividend1.pdf#1,True,pending
-L1-SINTEX-2016-08-08.terms_documents[2],sources/a938934ca39218b3.zip,SINTEX01.pdf#2,True,pending
-L1-SINTEX-2016-08-08.terms_documents[4],sources/39646910895187ed.zip,85th_AGM_Proceedings_SIL.pdf#1,True,pending
-L1-SINTEX-2016-08-08.events[0],sources/ce034f668451a1d3.zip,SINTEX_dividend1.pdf#3,True,pending
-L1-SINTEX-2016-08-08.events[3],sources/39646910895187ed.zip,85th_AGM_Proceedings_SIL.pdf#1,True,pending
-L1-SINTEX-2016-08-08.events[4],sources/28816f58d857837b.zip,Outcome_of_Meeting_Allotment_Right_Issue_26092016.pdf#1,True,pending
-L1-SINTEX-2016-08-08.events[6],sources/08f3e1ef72edf4a9.zip,RD.pdf#1,True,pending
-L2-ABGSHIP.facts.event_type.readings[0],sources/597025d2c87f3447.pdf,1,True,pending
-L2-ABGSHIP.facts.event_type.readings[1],sources/597025d2c87f3447.pdf,1,True,pending
-L2-ABGSHIP.facts.announced_date.readings[0],sources/597025d2c87f3447.pdf,1,True,pending
-L2-ABGSHIP.facts.effective_date,sources/597025d2c87f3447.pdf,1,True,pending
+L1-NFL-2017-09-19.facts.terms_dated,sources/5decb992e8e29f28.zip,NSEIntimation.pdf#1,True,page image
+L1-NFL-2017-09-19.facts.basis,sources/5decb992e8e29f28.zip,NSEIntimation.pdf#1,False,page image
+L1-NFL-2017-09-19.terms_documents[0],sources/5decb992e8e29f28.zip,NSEIntimation.pdf#1,True,page image
+L1-NFL-2017-09-19.terms_documents[1],sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,page image
+L1-NFL-2017-09-19.events[1],sources/5decb992e8e29f28.zip,NSEIntimation.pdf#2,True,page image
+L1-NFL-2017-09-19.events[2],sources/4389f5fbb393f3d3.zip,NSE123.pdf#1,True,page image
+L1-SINTEX-2016-08-08.facts.dividend_type,sources/39646910895187ed.zip,85th_AGM_Proceedings_SIL.pdf#1,True,page image
+L1-SINTEX-2016-08-08.facts.dividend_per_share,sources/39646910895187ed.zip,85th_AGM_Proceedings_SIL.pdf#1,True,page image
+L1-SINTEX-2016-08-08.facts.face_value,sources/39646910895187ed.zip,85th_AGM_Proceedings_SIL.pdf#1,True,page image
+L1-SINTEX-2016-08-08.facts.dividend_share_basis,sources/e130abd2247f0311.zip,SintexAGMnotice.pdf#6,False,page image
+L1-SINTEX-2016-08-08.facts.allotment_date,sources/28816f58d857837b.zip,Outcome_of_Meeting_Allotment_Right_Issue_26092016.pdf#1,True,page image
+L1-SINTEX-2016-08-08.facts.terms_dated,sources/ce034f668451a1d3.zip,SINTEX_dividend1.pdf#3,True,page image
+L1-SINTEX-2016-08-08.facts.basis,sources/a938934ca39218b3.zip,SINTEX01.pdf#1,False,page image
+L1-SINTEX-2016-08-08.terms_documents[0],sources/ce034f668451a1d3.zip,SINTEX_dividend1.pdf#1,True,page image
+L1-SINTEX-2016-08-08.terms_documents[2],sources/a938934ca39218b3.zip,SINTEX01.pdf#2,True,page image
+L1-SINTEX-2016-08-08.terms_documents[4],sources/39646910895187ed.zip,85th_AGM_Proceedings_SIL.pdf#1,True,page image
+L1-SINTEX-2016-08-08.events[0],sources/ce034f668451a1d3.zip,SINTEX_dividend1.pdf#3,True,page image
+L1-SINTEX-2016-08-08.events[3],sources/39646910895187ed.zip,85th_AGM_Proceedings_SIL.pdf#1,True,page image
+L1-SINTEX-2016-08-08.events[4],sources/28816f58d857837b.zip,Outcome_of_Meeting_Allotment_Right_Issue_26092016.pdf#1,True,page image
+L1-SINTEX-2016-08-08.events[6],sources/08f3e1ef72edf4a9.zip,RD.pdf#1,True,page image
+L2-ABGSHIP.facts.event_type.readings[0],sources/597025d2c87f3447.pdf,1,True,page image
+L2-ABGSHIP.facts.event_type.readings[1],sources/597025d2c87f3447.pdf,1,True,page image
+L2-ABGSHIP.facts.announced_date.readings[0],sources/597025d2c87f3447.pdf,1,True,page image
+L2-ABGSHIP.facts.effective_date,sources/597025d2c87f3447.pdf,1,True,page image
 L2-ABGSHIP.facts.trading_resumed,sources/9dd0be74613bc41c.pdf,1,True,pending
 L2-ABGSHIP.events[0],sources/53ff5655470fd181.zip,16030_ABG.pdf#1,True,pending
 L2-ABGSHIP.events[3],sources/9dd0be74613bc41c.pdf,1,True,pending
-L2-ABGSHIP.events[4],sources/597025d2c87f3447.pdf,1,True,pending
-L2-ABGSHIP.events[5],sources/597025d2c87f3447.pdf,1,True,pending
+L2-ABGSHIP.events[4],sources/597025d2c87f3447.pdf,1,True,page image
+L2-ABGSHIP.events[5],sources/597025d2c87f3447.pdf,1,True,page image
 L2-ABIRLANUVO.facts.event_type,sources/f951f13b834953d7.zip,ABIRLANUVO_record.pdf#1,True,pending
 L2-ABIRLANUVO.facts.announced_date,sources/d7fd7feb5943c416.zip,ABIRLANUVO.pdf#2,False,pending
 L2-ABIRLANUVO.facts.effective_date,sources/f951f13b834953d7.zip,ABIRLANUVO_record.pdf#1,True,pending
@@ -227,265 +227,265 @@ L2-GEOMETRIC.events[3],sources/e66fb1dffe6ab00d.zip,UpdateSchemeOfArrangement.pd
 L2-GEOMETRIC.share_events[0],sources/13e90f5277558ca1.zip,SE_Intimation.pdf#1,False,pending
 L2-GITANJALI.events[2],sources/d392ad6b4d58329c.pdf,1,True,pending
 L2-GTOFFSHORE.facts.old_face_value,sources/5a41604e07f6f20b.zip,allotmentofshares.PDF#1,True,pending
-L2-GUJNRECOKE.facts.event_type.readings[0],sources/4a49ba4141fd8c8f.pdf,1,True,pending
-L2-GUJNRECOKE.facts.event_type.readings[1],sources/4a49ba4141fd8c8f.pdf,1,True,pending
-L2-GUJNRECOKE.facts.effective_date,sources/4a49ba4141fd8c8f.pdf,1,True,pending
-L2-GUJNRECOKE.facts.holder_outcome,sources/4a49ba4141fd8c8f.pdf,1,True,pending
-L2-GUJNRECOKE.events[3],sources/4a49ba4141fd8c8f.pdf,1,True,pending
-L2-GUJRATGAS.terms_documents[2],sources/31fbaf2d2c7744e5.zip,Gujaratgas_013.pdf#1,True,pending
-L2-HDIL.facts.old_face_value,sources/e18d4046452fd5df.pdf,3,False,pending
-L2-HEXAWARE.facts.cash_available_date.readings[0],sources/b3f8a5b28e334c7d.pdf,2,False,pending
-L2-HEXAWARE.facts.cash_payment_date.readings[0],sources/b3f8a5b28e334c7d.pdf,2,False,pending
-L2-HEXAWARE.terms_documents[0],sources/b3f8a5b28e334c7d.pdf,2,False,pending
-L2-INGVYSYABK.facts.event_type,sources/ab6cfd69c940eb51.zip,ING_01.pdf#1,True,pending
-L2-INGVYSYABK.facts.announced_date,sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,True,pending
-L2-INGVYSYABK.facts.effective_date,sources/ab6cfd69c940eb51.zip,ING_01.pdf#1,True,pending
-L2-INGVYSYABK.facts.holder_outcome,sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,True,pending
-L2-INGVYSYABK.facts.old_face_value,sources/42033e233b75a3d5.zip,KOTAK.pdf#1,True,pending
-L2-INGVYSYABK.facts.swap_new_shares,sources/42033e233b75a3d5.zip,KOTAK.pdf#1,True,pending
-L2-INGVYSYABK.facts.swap_old_shares,sources/42033e233b75a3d5.zip,KOTAK.pdf#1,True,pending
-L2-INGVYSYABK.facts.terms_dated,sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,True,pending
-L2-INGVYSYABK.facts.basis,sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,False,pending
-L2-INGVYSYABK.terms_documents[0],sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,True,pending
-L2-INGVYSYABK.terms_documents[1],sources/42033e233b75a3d5.zip,KOTAK.pdf#1,True,pending
-L2-INGVYSYABK.events[0],sources/ab6cfd69c940eb51.zip,ING_01.pdf#1,True,pending
-L2-INGVYSYABK.events[2],sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,True,pending
-L2-INGVYSYABK.events[4],sources/42033e233b75a3d5.zip,KOTAK.pdf#1,True,pending
-L2-INNOIND.facts.old_face_value,sources/88f086603b38ab9f.zip,INNOIND_31Mar14_B.pdf#2,False,pending
-L2-INNOIND.events[0],sources/938b8c932b10e93a.zip,IntimationCIRP.pdf#1,True,pending
-L2-INNOIND.events[1],sources/78ddcddea90e0d3f.zip,IntimationtoSE.pdf#1,True,pending
-L2-JSWISPAT.facts.event_type,sources/b78e221259e50d0c.zip,stock exchange.pdf#2,True,pending
-L2-JSWISPAT.facts.announced_date,sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#1,True,pending
-L2-JSWISPAT.facts.effective_date,sources/2f838ed1918a898e.zip,JSWISPAT_update_03062013.pdf#1,True,pending
-L2-JSWISPAT.facts.holder_outcome,sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,pending
-L2-JSWISPAT.facts.trading_resumed,sources/b78e221259e50d0c.zip,stock exchange.pdf#2,True,pending
-L2-JSWISPAT.facts.old_face_value,sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#2,True,pending
-L2-JSWISPAT.facts.acquirer,sources/b78e221259e50d0c.zip,stock exchange.pdf#2,True,pending
-L2-JSWISPAT.facts.acquirer_face_value,sources/2ab8498a4c8c23e7.zip,JSWSteel_allot_18062013.pdf#1,True,pending
-L2-JSWISPAT.facts.swap_new_shares,sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,pending
-L2-JSWISPAT.facts.swap_old_shares,sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,pending
-L2-JSWISPAT.facts.record_date,sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,pending
-L2-JSWISPAT.facts.allotment_date,sources/2ab8498a4c8c23e7.zip,JSWSteel_allot_18062013.pdf#1,True,pending
-L2-JSWISPAT.facts.acquirer_symbol,sources/2ab8498a4c8c23e7.zip,JSWSteel_allot_18062013.pdf#1,True,pending
-L2-JSWISPAT.facts.terms_dated,sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#1,True,pending
-L2-JSWISPAT.facts.basis,sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#2,False,pending
-L2-JSWISPAT.terms_documents[0],sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#2,True,pending
-L2-JSWISPAT.terms_documents[1],sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,pending
-L2-JSWISPAT.terms_documents[2],sources/2f838ed1918a898e.zip,JSWISPAT_update_03062013.pdf#1,True,pending
-L2-JSWISPAT.terms_documents[3],sources/b78e221259e50d0c.zip,brief note.pdf#2,True,pending
-L2-JSWISPAT.events[0],sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#1,True,pending
-L2-JSWISPAT.events[1],sources/2ab8498a4c8c23e7.zip,JSWSteel_allot_18062013.pdf#1,True,pending
-L2-JSWISPAT.events[2],sources/2f838ed1918a898e.zip,JSWISPAT_update_03062013.pdf#1,True,pending
-L2-JSWISPAT.events[4],sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,pending
-L2-JSWISPAT.events[5],sources/2ab8498a4c8c23e7.zip,JSWSteel_allot_18062013.pdf#1,True,pending
-L2-JSWISPAT.share_events[0],sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,pending
-L2-JSWISPAT.share_events[1],sources/b78e221259e50d0c.zip,stock exchange.pdf#2,True,pending
-L2-JSWISPAT.share_events[2],sources/b78e221259e50d0c.zip,stock exchange.pdf#1,False,pending
-L2-KEMROCK.facts.event_type,sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,pending
-L2-KEMROCK.facts.effective_date,sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,pending
-L2-KEMROCK.facts.trading_resumed,sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,pending
-L2-KEMROCK.facts.cash_per_share,sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,pending
-L2-KEMROCK.facts.terms_dated,sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,pending
-L2-KEMROCK.terms_documents[0],sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,pending
-L2-KEMROCK.events[1],sources/78f59a252351b0fb.zip,6thInitialPublicNotice_28022018_English.pdf#1,True,pending
-L2-KEMROCK.events[2],sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,pending
-L2-KGL.facts.event_type,sources/4c7c4c08b46ab5a8.pdf,4,False,pending
-L2-KGL.events[0],sources/4c7c4c08b46ab5a8.pdf,2,True,pending
-L2-KGL.events[4],sources/b8a73ff0e99d0a31.pdf,1,True,pending
-L2-KSOILS.facts.event_type,sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,pending
-L2-KSOILS.facts.effective_date,sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,pending
-L2-KSOILS.facts.cash_per_share,sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,pending
-L2-KSOILS.facts.terms_dated,sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,pending
-L2-KSOILS.terms_documents[0],sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,pending
-L2-KSOILS.events[1],sources/f427b3581cce9b79.zip,NSEcorporateannoucement.pdf#1,True,pending
-L2-KSOILS.events[2],sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,pending
-L2-LITL.facts.event_type.readings[0],sources/e25ee1aeb2e87752.pdf,1,True,pending
-L2-LITL.facts.event_type.readings[1],sources/e25ee1aeb2e87752.pdf,1,True,pending
-L2-LITL.facts.effective_date,sources/e25ee1aeb2e87752.pdf,1,True,pending
-L2-LITL.facts.trading_resumed,sources/e25ee1aeb2e87752.pdf,1,True,pending
-L2-LITL.events[3],sources/e25ee1aeb2e87752.pdf,1,True,pending
+L2-GUJNRECOKE.facts.event_type.readings[0],sources/4a49ba4141fd8c8f.pdf,1,True,page image
+L2-GUJNRECOKE.facts.event_type.readings[1],sources/4a49ba4141fd8c8f.pdf,1,True,page image
+L2-GUJNRECOKE.facts.effective_date,sources/4a49ba4141fd8c8f.pdf,1,True,page image
+L2-GUJNRECOKE.facts.holder_outcome,sources/4a49ba4141fd8c8f.pdf,1,True,page image
+L2-GUJNRECOKE.events[3],sources/4a49ba4141fd8c8f.pdf,1,True,page image
+L2-GUJRATGAS.terms_documents[2],sources/31fbaf2d2c7744e5.zip,Gujaratgas_013.pdf#1,True,page image
+L2-HDIL.facts.old_face_value,sources/e18d4046452fd5df.pdf,3,False,page image
+L2-HEXAWARE.facts.cash_available_date.readings[0],sources/b3f8a5b28e334c7d.pdf,2,False,page image
+L2-HEXAWARE.facts.cash_payment_date.readings[0],sources/b3f8a5b28e334c7d.pdf,2,False,page image
+L2-HEXAWARE.terms_documents[0],sources/b3f8a5b28e334c7d.pdf,2,False,page image
+L2-INGVYSYABK.facts.event_type,sources/ab6cfd69c940eb51.zip,ING_01.pdf#1,True,page image
+L2-INGVYSYABK.facts.announced_date,sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,True,page image
+L2-INGVYSYABK.facts.effective_date,sources/ab6cfd69c940eb51.zip,ING_01.pdf#1,True,page image
+L2-INGVYSYABK.facts.holder_outcome,sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,True,page image
+L2-INGVYSYABK.facts.old_face_value,sources/42033e233b75a3d5.zip,KOTAK.pdf#1,True,page image
+L2-INGVYSYABK.facts.swap_new_shares,sources/42033e233b75a3d5.zip,KOTAK.pdf#1,True,page image
+L2-INGVYSYABK.facts.swap_old_shares,sources/42033e233b75a3d5.zip,KOTAK.pdf#1,True,page image
+L2-INGVYSYABK.facts.terms_dated,sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,True,page image
+L2-INGVYSYABK.facts.basis,sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,False,page image
+L2-INGVYSYABK.terms_documents[0],sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,True,page image
+L2-INGVYSYABK.terms_documents[1],sources/42033e233b75a3d5.zip,KOTAK.pdf#1,True,page image
+L2-INGVYSYABK.events[0],sources/ab6cfd69c940eb51.zip,ING_01.pdf#1,True,page image
+L2-INGVYSYABK.events[2],sources/ec220ee2664bbcf4.zip,ing_amal.pdf#1,True,page image
+L2-INGVYSYABK.events[4],sources/42033e233b75a3d5.zip,KOTAK.pdf#1,True,page image
+L2-INNOIND.facts.old_face_value,sources/88f086603b38ab9f.zip,INNOIND_31Mar14_B.pdf#2,False,page image
+L2-INNOIND.events[0],sources/938b8c932b10e93a.zip,IntimationCIRP.pdf#1,True,page image
+L2-INNOIND.events[1],sources/78ddcddea90e0d3f.zip,IntimationtoSE.pdf#1,True,page image
+L2-JSWISPAT.facts.event_type,sources/b78e221259e50d0c.zip,stock exchange.pdf#2,True,page image
+L2-JSWISPAT.facts.announced_date,sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#1,True,page image
+L2-JSWISPAT.facts.effective_date,sources/2f838ed1918a898e.zip,JSWISPAT_update_03062013.pdf#1,True,page image
+L2-JSWISPAT.facts.holder_outcome,sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,page image
+L2-JSWISPAT.facts.trading_resumed,sources/b78e221259e50d0c.zip,stock exchange.pdf#2,True,page image
+L2-JSWISPAT.facts.old_face_value,sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#2,True,page image
+L2-JSWISPAT.facts.acquirer,sources/b78e221259e50d0c.zip,stock exchange.pdf#2,True,page image
+L2-JSWISPAT.facts.acquirer_face_value,sources/2ab8498a4c8c23e7.zip,JSWSteel_allot_18062013.pdf#1,True,page image
+L2-JSWISPAT.facts.swap_new_shares,sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,page image
+L2-JSWISPAT.facts.swap_old_shares,sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,page image
+L2-JSWISPAT.facts.record_date,sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,page image
+L2-JSWISPAT.facts.allotment_date,sources/2ab8498a4c8c23e7.zip,JSWSteel_allot_18062013.pdf#1,True,page image
+L2-JSWISPAT.facts.acquirer_symbol,sources/2ab8498a4c8c23e7.zip,JSWSteel_allot_18062013.pdf#1,True,page image
+L2-JSWISPAT.facts.terms_dated,sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#1,True,page image
+L2-JSWISPAT.facts.basis,sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#2,False,page image
+L2-JSWISPAT.terms_documents[0],sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#2,True,page image
+L2-JSWISPAT.terms_documents[1],sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,page image
+L2-JSWISPAT.terms_documents[2],sources/2f838ed1918a898e.zip,JSWISPAT_update_03062013.pdf#1,True,page image
+L2-JSWISPAT.terms_documents[3],sources/b78e221259e50d0c.zip,brief note.pdf#2,True,page image
+L2-JSWISPAT.events[0],sources/c597424c741b2bbe.zip,jswsteel_pr_03092012.pdf#1,True,page image
+L2-JSWISPAT.events[1],sources/2ab8498a4c8c23e7.zip,JSWSteel_allot_18062013.pdf#1,True,page image
+L2-JSWISPAT.events[2],sources/2f838ed1918a898e.zip,JSWISPAT_update_03062013.pdf#1,True,page image
+L2-JSWISPAT.events[4],sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,page image
+L2-JSWISPAT.events[5],sources/2ab8498a4c8c23e7.zip,JSWSteel_allot_18062013.pdf#1,True,page image
+L2-JSWISPAT.share_events[0],sources/b78e221259e50d0c.zip,stock exchange.pdf#1,True,page image
+L2-JSWISPAT.share_events[1],sources/b78e221259e50d0c.zip,stock exchange.pdf#2,True,page image
+L2-JSWISPAT.share_events[2],sources/b78e221259e50d0c.zip,stock exchange.pdf#1,False,page image
+L2-KEMROCK.facts.event_type,sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,page image
+L2-KEMROCK.facts.effective_date,sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,page image
+L2-KEMROCK.facts.trading_resumed,sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,page image
+L2-KEMROCK.facts.cash_per_share,sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,page image
+L2-KEMROCK.facts.terms_dated,sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,page image
+L2-KEMROCK.terms_documents[0],sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,page image
+L2-KEMROCK.events[1],sources/78f59a252351b0fb.zip,6thInitialPublicNotice_28022018_English.pdf#1,True,page image
+L2-KEMROCK.events[2],sources/f3d98943ac999266.zip,12th_Final_Public_Notice_18052018_English.pdf#1,True,page image
+L2-KGL.facts.event_type,sources/4c7c4c08b46ab5a8.pdf,4,False,page image
+L2-KGL.events[0],sources/4c7c4c08b46ab5a8.pdf,2,True,page image
+L2-KGL.events[4],sources/b8a73ff0e99d0a31.pdf,1,True,page image
+L2-KSOILS.facts.event_type,sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,page image
+L2-KSOILS.facts.effective_date,sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,page image
+L2-KSOILS.facts.cash_per_share,sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,page image
+L2-KSOILS.facts.terms_dated,sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,page image
+L2-KSOILS.terms_documents[0],sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,page image
+L2-KSOILS.events[1],sources/f427b3581cce9b79.zip,NSEcorporateannoucement.pdf#1,True,page image
+L2-KSOILS.events[2],sources/bd9c1d1a316480ce.zip,11th_Final_Public_Notice_28042018_English.pdf#1,True,page image
+L2-LITL.facts.event_type.readings[0],sources/e25ee1aeb2e87752.pdf,1,True,page image
+L2-LITL.facts.event_type.readings[1],sources/e25ee1aeb2e87752.pdf,1,True,page image
+L2-LITL.facts.effective_date,sources/e25ee1aeb2e87752.pdf,1,True,page image
+L2-LITL.facts.trading_resumed,sources/e25ee1aeb2e87752.pdf,1,True,page image
+L2-LITL.events[3],sources/e25ee1aeb2e87752.pdf,1,True,page image
 L2-LITL.events[5],sources/d392ad6b4d58329c.pdf,1,True,pending
-L2-MANDHANA.facts.announced_date,sources/76f487a2c5221a9f.pdf,1,False,pending
+L2-MANDHANA.facts.announced_date,sources/76f487a2c5221a9f.pdf,1,False,page image
 L2-MANDHANA.facts.suspended_date,sources/c40fb639db85e916.json,1,True,pending
 L2-MANDHANA.facts.last_trade_date,sources/c40fb639db85e916.json,1,True,pending
-L2-MANDHANA.terms_documents[0],sources/767075524c75087e.pdf,1,True,pending
-L2-MANDHANA.events[1],sources/76f487a2c5221a9f.pdf,1,True,pending
-L2-MANDHANA.events[2],sources/76f487a2c5221a9f.pdf,1,True,pending
+L2-MANDHANA.terms_documents[0],sources/767075524c75087e.pdf,1,True,page image
+L2-MANDHANA.events[1],sources/76f487a2c5221a9f.pdf,1,True,page image
+L2-MANDHANA.events[2],sources/76f487a2c5221a9f.pdf,1,True,page image
 L2-MANDHANA.events[3],sources/c40fb639db85e916.json,1,True,pending
-L2-MANDHANA.events[10],sources/cd12368ffe85e0cc.zip,NSEOutcomeofBoardMeetingIntimationUnderClause36ofListingAgreement.pdf#1,True,pending
-L2-MANPASAND.facts.old_face_value,sources/acf08f5749b79e87.zip,Outcomesofboardmeeting.pdf#2,False,pending
-L2-MANPASAND.events[1],sources/dca9762fc7f6a431.pdf,1,True,pending
-L2-MINDTREE.events[4],sources/3eaae19109c32dd2.pdf,10,True,pending
-L2-MONSANTO.facts.allotment_date,sources/9efac0f99974f7d7.pdf,2,False,pending
-L2-MONSANTO.terms_documents[2],sources/56c9c6cd0f7d7e0f.pdf,2,True,pending
-L2-MONSANTO.events[5],sources/9efac0f99974f7d7.pdf,2,False,pending
-L2-ONELIFECAP.facts.old_face_value,sources/e6c238d06f564589.pdf,8,False,pending
-L2-OPTOCIRCUI.facts.old_face_value,sources/c56ed5af9bca40e6.pdf,2,True,pending
-L2-ORBITCORP.facts.event_type,sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-ORBITCORP.facts.holder_outcome,sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,False,pending
-L2-ORBITCORP.facts.old_face_value,sources/8fca0687c67b5462.zip,ORBITCORP.pdf#4,False,pending
-L2-ORBITCORP.facts.cash_per_share,sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-ORBITCORP.facts.terms_dated,sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-ORBITCORP.terms_documents[0],sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-ORBITCORP.events[2],sources/d3dba277e047aacb.zip,7th_Initial_Public_Notice_22052018_English.pdf#1,True,pending
-L2-ORBITCORP.events[4],sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-ORIENTBANK.facts.effective_date,sources/f49bee578bbfa019.pdf,9,True,pending
-L2-ORIENTBANK.facts.record_date,sources/f49bee578bbfa019.pdf,1,True,pending
-L2-ORIENTBANK.facts.shares_available_date,sources/410f9935bedd2845.pdf,2,True,pending
-L2-ORIENTBANK.facts.listing_date,sources/410f9935bedd2845.pdf,2,True,pending
-L2-ORIENTBANK.events[1],sources/f49bee578bbfa019.pdf,1,True,pending
-L2-ORIENTBANK.events[8],sources/410f9935bedd2845.pdf,2,True,pending
-L2-ORIENTBANK.share_events[0],sources/f49bee578bbfa019.pdf,9,False,pending
-L2-POLARIS.facts.event_type,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,pending
+L2-MANDHANA.events[10],sources/cd12368ffe85e0cc.zip,NSEOutcomeofBoardMeetingIntimationUnderClause36ofListingAgreement.pdf#1,True,page image
+L2-MANPASAND.facts.old_face_value,sources/acf08f5749b79e87.zip,Outcomesofboardmeeting.pdf#2,False,page image
+L2-MANPASAND.events[1],sources/dca9762fc7f6a431.pdf,1,True,page image
+L2-MINDTREE.events[4],sources/3eaae19109c32dd2.pdf,10,True,page image
+L2-MONSANTO.facts.allotment_date,sources/9efac0f99974f7d7.pdf,2,False,page image
+L2-MONSANTO.terms_documents[2],sources/56c9c6cd0f7d7e0f.pdf,2,True,page image
+L2-MONSANTO.events[5],sources/9efac0f99974f7d7.pdf,2,False,page image
+L2-ONELIFECAP.facts.old_face_value,sources/e6c238d06f564589.pdf,8,False,page image
+L2-OPTOCIRCUI.facts.old_face_value,sources/c56ed5af9bca40e6.pdf,2,True,page image
+L2-ORBITCORP.facts.event_type,sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-ORBITCORP.facts.holder_outcome,sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,False,page image
+L2-ORBITCORP.facts.old_face_value,sources/8fca0687c67b5462.zip,ORBITCORP.pdf#4,False,page image
+L2-ORBITCORP.facts.cash_per_share,sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-ORBITCORP.facts.terms_dated,sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-ORBITCORP.terms_documents[0],sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-ORBITCORP.events[2],sources/d3dba277e047aacb.zip,7th_Initial_Public_Notice_22052018_English.pdf#1,True,page image
+L2-ORBITCORP.events[4],sources/33d551ae0051d672.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-ORIENTBANK.facts.effective_date,sources/f49bee578bbfa019.pdf,9,True,page image
+L2-ORIENTBANK.facts.record_date,sources/f49bee578bbfa019.pdf,1,True,page image
+L2-ORIENTBANK.facts.shares_available_date,sources/410f9935bedd2845.pdf,2,True,page image
+L2-ORIENTBANK.facts.listing_date,sources/410f9935bedd2845.pdf,2,True,page image
+L2-ORIENTBANK.events[1],sources/f49bee578bbfa019.pdf,1,True,page image
+L2-ORIENTBANK.events[8],sources/410f9935bedd2845.pdf,2,True,page image
+L2-ORIENTBANK.share_events[0],sources/f49bee578bbfa019.pdf,9,False,page image
+L2-POLARIS.facts.event_type,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,page image
 L2-POLARIS.facts.announced_date,sources/710d82ef6d7ef182.zip,lettertoSE.pdf#2,False,pending
-L2-POLARIS.facts.effective_date,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,pending
-L2-POLARIS.facts.holder_outcome,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,pending
-L2-POLARIS.facts.trading_resumed,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,pending
-L2-POLARIS.facts.suspended_date,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,pending
-L2-POLARIS.facts.last_trade_date,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,pending
-L2-POLARIS.facts.acquirer,sources/ce888984ad1dacd8.zip,SE_31_10_2017.pdf#1,True,pending
-L2-POLARIS.terms_documents[1],sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,pending
-L2-POLARIS.events[0],sources/ce888984ad1dacd8.zip,SE_31_10_2017.pdf#1,True,pending
-L2-POLARIS.events[3],sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,pending
-L2-POLARIS.events[4],sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,pending
-L2-PSL.facts.old_face_value,sources/c9529260e74a6f5f.zip,finalresultssept14.pdf#2,False,pending
-L2-PSL.events[5],sources/ad3e4d8dbceb2245.pdf,4,True,pending
-L2-PUNJLLOYD.facts.trading_resumed,sources/11354ab264b06b46.pdf,27,True,pending
-L2-PUNJLLOYD.facts.suspended_date,sources/11354ab264b06b46.pdf,27,True,pending
-L2-PUNJLLOYD.facts.old_face_value,sources/11354ab264b06b46.pdf,47,False,pending
-L2-PUNJLLOYD.facts.basis,sources/11354ab264b06b46.pdf,47,False,pending
+L2-POLARIS.facts.effective_date,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,page image
+L2-POLARIS.facts.holder_outcome,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,page image
+L2-POLARIS.facts.trading_resumed,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,page image
+L2-POLARIS.facts.suspended_date,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,page image
+L2-POLARIS.facts.last_trade_date,sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,page image
+L2-POLARIS.facts.acquirer,sources/ce888984ad1dacd8.zip,SE_31_10_2017.pdf#1,True,page image
+L2-POLARIS.terms_documents[1],sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,page image
+L2-POLARIS.events[0],sources/ce888984ad1dacd8.zip,SE_31_10_2017.pdf#1,True,page image
+L2-POLARIS.events[3],sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,page image
+L2-POLARIS.events[4],sources/fa417cdd09fbfec7.zip,exitofferltrtoSE.pdf#4,True,page image
+L2-PSL.facts.old_face_value,sources/c9529260e74a6f5f.zip,finalresultssept14.pdf#2,False,page image
+L2-PSL.events[5],sources/ad3e4d8dbceb2245.pdf,4,True,page image
+L2-PUNJLLOYD.facts.trading_resumed,sources/11354ab264b06b46.pdf,27,True,page image
+L2-PUNJLLOYD.facts.suspended_date,sources/11354ab264b06b46.pdf,27,True,page image
+L2-PUNJLLOYD.facts.old_face_value,sources/11354ab264b06b46.pdf,47,False,page image
+L2-PUNJLLOYD.facts.basis,sources/11354ab264b06b46.pdf,47,False,page image
 L2-PUNJLLOYD.facts.plan_approved_date,sources/11354ab264b06b46.pdf,,False,pending
-L2-PUNJLLOYD.events[3],sources/11354ab264b06b46.pdf,27,True,pending
-L2-PUNJLLOYD.events[5],sources/11354ab264b06b46.pdf,47,True,pending
-L2-PUNJLLOYD.events[6],sources/11354ab264b06b46.pdf,47,True,pending
-L2-PUNJLLOYD.share_events[0],sources/11354ab264b06b46.pdf,47,True,pending
-L2-PUNJLLOYD.share_events[1],sources/eb7310856c02bdc7.pdf,16,True,pending
-L2-RANBAXY.facts.event_type,sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,True,pending
-L2-RANBAXY.facts.effective_date,sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,True,pending
-L2-RANBAXY.facts.acquirer,sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,True,pending
-L2-RANBAXY.terms_documents[2],sources/cda1b8d8e40f906a.zip,sunpharma.pdf#1,True,pending
-L2-RANBAXY.events[1],sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,True,pending
-L2-RANBAXY.share_events[1],sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,False,pending
-L2-RANBAXY.share_events[2],sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,False,pending
-L2-RANBAXY.share_events[4],sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,False,pending
-L2-REIAGROLTD.facts.event_type.readings[0],sources/8a44a9789ef3816d.zip,15th_Final_Public_Notice_17082018_English.pdf#1,True,pending
-L2-REIAGROLTD.facts.event_type.readings[1],sources/8a44a9789ef3816d.zip,15th_Final_Public_Notice_17082018_English.pdf#1,True,pending
-L2-REIAGROLTD.facts.announced_date.readings[0],sources/5f884214ca5df6c7.zip,19871_AAA.pdf#1,True,pending
-L2-REIAGROLTD.facts.announced_date.readings[1],sources/5f884214ca5df6c7.zip,19871_AAA.pdf#1,True,pending
-L2-REIAGROLTD.facts.old_face_value,sources/2fc6bc3e464ade7f.zip,results30062016REIAGRoLTd.pdf#2,True,pending
-L2-REIAGROLTD.events[0],sources/16011cd6bad60f0d.zip,IntimationREIAgroLimited.pdf#1,True,pending
-L2-REIAGROLTD.events[1],sources/5f884214ca5df6c7.zip,19871_AAA.pdf#1,True,pending
-L2-REIAGROLTD.events[3],sources/bf067134840f3d4a.zip,7th_Initial_Public_Notice_22052018_English.pdf#1,True,pending
-L2-REIAGROLTD.events[4],sources/8a44a9789ef3816d.zip,15th_Final_Public_Notice_17082018_English.pdf#1,True,pending
-L2-RELCAPITAL.facts.old_face_value,sources/0e5619a486b5c019.pdf,2,True,pending
-L2-RUCHISOYA.facts.announced_date,sources/a1909fb09f7046c5.pdf,1,False,pending
-L2-RUCHISOYA.facts.holder_outcome,sources/26059c0f414683be.pdf,6,True,pending
-L2-RUCHISOYA.facts.old_face_value,sources/26059c0f414683be.pdf,6,True,pending
-L2-RUCHISOYA.facts.swap_new_shares,sources/26059c0f414683be.pdf,6,True,pending
-L2-RUCHISOYA.facts.swap_old_shares,sources/26059c0f414683be.pdf,6,True,pending
-L2-RUCHISOYA.facts.record_date,sources/80f957fe803cc35c.pdf,1,True,pending
+L2-PUNJLLOYD.events[3],sources/11354ab264b06b46.pdf,27,True,page image
+L2-PUNJLLOYD.events[5],sources/11354ab264b06b46.pdf,47,True,page image
+L2-PUNJLLOYD.events[6],sources/11354ab264b06b46.pdf,47,True,page image
+L2-PUNJLLOYD.share_events[0],sources/11354ab264b06b46.pdf,47,True,page image
+L2-PUNJLLOYD.share_events[1],sources/eb7310856c02bdc7.pdf,16,True,page image
+L2-RANBAXY.facts.event_type,sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,True,page image
+L2-RANBAXY.facts.effective_date,sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,True,page image
+L2-RANBAXY.facts.acquirer,sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,True,page image
+L2-RANBAXY.terms_documents[2],sources/cda1b8d8e40f906a.zip,sunpharma.pdf#1,True,page image
+L2-RANBAXY.events[1],sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,True,page image
+L2-RANBAXY.share_events[1],sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,False,page image
+L2-RANBAXY.share_events[2],sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,False,page image
+L2-RANBAXY.share_events[4],sources/73524abd03227ef1.zip,SUNPHARMA_update00000.pdf#1,False,page image
+L2-REIAGROLTD.facts.event_type.readings[0],sources/8a44a9789ef3816d.zip,15th_Final_Public_Notice_17082018_English.pdf#1,True,page image
+L2-REIAGROLTD.facts.event_type.readings[1],sources/8a44a9789ef3816d.zip,15th_Final_Public_Notice_17082018_English.pdf#1,True,page image
+L2-REIAGROLTD.facts.announced_date.readings[0],sources/5f884214ca5df6c7.zip,19871_AAA.pdf#1,True,page image
+L2-REIAGROLTD.facts.announced_date.readings[1],sources/5f884214ca5df6c7.zip,19871_AAA.pdf#1,True,page image
+L2-REIAGROLTD.facts.old_face_value,sources/2fc6bc3e464ade7f.zip,results30062016REIAGRoLTd.pdf#2,True,page image
+L2-REIAGROLTD.events[0],sources/16011cd6bad60f0d.zip,IntimationREIAgroLimited.pdf#1,True,page image
+L2-REIAGROLTD.events[1],sources/5f884214ca5df6c7.zip,19871_AAA.pdf#1,True,page image
+L2-REIAGROLTD.events[3],sources/bf067134840f3d4a.zip,7th_Initial_Public_Notice_22052018_English.pdf#1,True,page image
+L2-REIAGROLTD.events[4],sources/8a44a9789ef3816d.zip,15th_Final_Public_Notice_17082018_English.pdf#1,True,page image
+L2-RELCAPITAL.facts.old_face_value,sources/0e5619a486b5c019.pdf,2,True,page image
+L2-RUCHISOYA.facts.announced_date,sources/a1909fb09f7046c5.pdf,1,False,page image
+L2-RUCHISOYA.facts.holder_outcome,sources/26059c0f414683be.pdf,6,True,page image
+L2-RUCHISOYA.facts.old_face_value,sources/26059c0f414683be.pdf,6,True,page image
+L2-RUCHISOYA.facts.swap_new_shares,sources/26059c0f414683be.pdf,6,True,page image
+L2-RUCHISOYA.facts.swap_old_shares,sources/26059c0f414683be.pdf,6,True,page image
+L2-RUCHISOYA.facts.record_date,sources/80f957fe803cc35c.pdf,1,True,page image
 L2-RUCHISOYA.facts.terms_dated,sources/26059c0f414683be.pdf,6,True,pending
-L2-RUCHISOYA.facts.basis,sources/26059c0f414683be.pdf,6,False,pending
-L2-RUCHISOYA.terms_documents[0],sources/26059c0f414683be.pdf,6,True,pending
-L2-RUCHISOYA.events[0],sources/f851c985cfadb2cb.zip,lettertoSE.pdf#1,True,pending
-L2-RUCHISOYA.events[3],sources/80f957fe803cc35c.pdf,1,True,pending
-L2-RUCHISOYA.events[8],sources/26059c0f414683be.pdf,1,True,pending
-L2-SBBJ.facts.event_type,sources/d32a007ee3aa3fb7.zip,16022017stockech.pdf#1,True,pending
-L2-SBBJ.facts.announced_date,sources/0637440e781e330a.zip,Merger.pdf#1,False,pending
-L2-SBBJ.facts.effective_date,sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,pending
-L2-SBBJ.facts.holder_outcome,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBBJ.facts.trading_resumed,sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,pending
-L2-SBBJ.facts.old_face_value,sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,pending
-L2-SBBJ.facts.acquirer,sources/0637440e781e330a.zip,Merger.pdf#1,True,pending
-L2-SBBJ.facts.acquirer_face_value,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBBJ.facts.swap_new_shares,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBBJ.facts.swap_old_shares,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBBJ.facts.record_date,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBBJ.facts.terms_dated,sources/0637440e781e330a.zip,Merger.pdf#1,True,pending
-L2-SBBJ.facts.basis,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,False,pending
-L2-SBBJ.terms_documents[0],sources/0637440e781e330a.zip,Merger.pdf#1,True,pending
-L2-SBBJ.terms_documents[1],sources/53ceed0987071771.zip,SBBJSchemeAcq.pdf#1,True,pending
-L2-SBBJ.terms_documents[3],sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBBJ.terms_documents[4],sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,pending
-L2-SBBJ.events[0],sources/79071ef568ad5615.zip,20160517165258.pdf#1,True,pending
-L2-SBBJ.events[1],sources/d32a007ee3aa3fb7.zip,16022017stockech.pdf#1,True,pending
-L2-SBBJ.events[4],sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBBJ.events[5],sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,pending
-L2-SBBJ.events[8],sources/0637440e781e330a.zip,Merger.pdf#1,True,pending
-L2-SBBJ.events[9],sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,pending
-L2-SBBJ.events[10],sources/19d6b5ebc697b925.zip,24032017.pdf#1,True,pending
-L2-SBT.facts.event_type,sources/44debbffff64ee7b.zip,NSEBSEMergerAnnouncement16022017.pdf#1,True,pending
-L2-SBT.facts.announced_date,sources/5ba07c2fe17c8abe.zip,NSEBSEMergerOutcome18082016.pdf#1,False,pending
-L2-SBT.facts.effective_date,sources/601089d50933fb2d.zip,SBT.pdf#1,True,pending
-L2-SBT.facts.holder_outcome,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBT.facts.trading_resumed,sources/601089d50933fb2d.zip,SBT.pdf#1,True,pending
-L2-SBT.facts.old_face_value,sources/601089d50933fb2d.zip,SBT.pdf#1,True,pending
-L2-SBT.facts.acquirer,sources/0637440e781e330a.zip,Merger.pdf#1,True,pending
-L2-SBT.facts.acquirer_face_value,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBT.facts.swap_new_shares,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBT.facts.swap_old_shares,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBT.facts.record_date,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBT.facts.terms_dated,sources/0637440e781e330a.zip,Merger.pdf#1,True,pending
-L2-SBT.facts.basis,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,False,pending
-L2-SBT.terms_documents[0],sources/0637440e781e330a.zip,Merger.pdf#1,True,pending
-L2-SBT.terms_documents[1],sources/5ba07c2fe17c8abe.zip,NSEBSEMergerOutcome18082016.pdf#1,True,pending
-L2-SBT.terms_documents[3],sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBT.terms_documents[4],sources/601089d50933fb2d.zip,SBT.pdf#1,True,pending
-L2-SBT.events[0],sources/dfb85a2dd2878c40.zip,NSEBSESBIMerger17052016.pdf#1,True,pending
-L2-SBT.events[1],sources/44debbffff64ee7b.zip,NSEBSEMergerAnnouncement16022017.pdf#1,True,pending
-L2-SBT.events[4],sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,pending
-L2-SBT.events[5],sources/601089d50933fb2d.zip,SBT.pdf#1,True,pending
-L2-SBT.events[8],sources/0637440e781e330a.zip,Merger.pdf#1,True,pending
-L2-SBT.events[9],sources/601089d50933fb2d.zip,SBT.pdf#1,True,pending
-L2-SBT.events[10],sources/19d6b5ebc697b925.zip,24032017.pdf#1,True,pending
-L2-SHASUNPHAR.facts.effective_date,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,pending
-L2-SHASUNPHAR.facts.trading_resumed,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#5,False,pending
-L2-SHASUNPHAR.facts.old_face_value,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,pending
-L2-SHASUNPHAR.facts.acquirer,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,pending
-L2-SHASUNPHAR.facts.acquirer_face_value,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,pending
-L2-SHASUNPHAR.facts.swap_new_shares,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,pending
-L2-SHASUNPHAR.facts.swap_old_shares,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,pending
-L2-SHASUNPHAR.facts.record_date,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,pending
-L2-SHASUNPHAR.facts.basis,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,False,pending
-L2-SHASUNPHAR.terms_documents[1],sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,pending
-L2-SHASUNPHAR.terms_documents[2],sources/33a8aac6f10534af.zip,Strides_Shasun_-_Allotment.pdf#1,True,pending
-L2-SHASUNPHAR.events[1],sources/c420640dbcaaf2a7.zip,SHASUNPHAR_update.pdf#1,True,pending
-L2-SHASUNPHAR.events[3],sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,pending
-L2-SHASUNPHAR.events[4],sources/33a8aac6f10534af.zip,Strides_Shasun_-_Allotment.pdf#1,True,pending
+L2-RUCHISOYA.facts.basis,sources/26059c0f414683be.pdf,6,False,page image
+L2-RUCHISOYA.terms_documents[0],sources/26059c0f414683be.pdf,6,True,page image
+L2-RUCHISOYA.events[0],sources/f851c985cfadb2cb.zip,lettertoSE.pdf#1,True,page image
+L2-RUCHISOYA.events[3],sources/80f957fe803cc35c.pdf,1,True,page image
+L2-RUCHISOYA.events[8],sources/26059c0f414683be.pdf,1,True,page image
+L2-SBBJ.facts.event_type,sources/d32a007ee3aa3fb7.zip,16022017stockech.pdf#1,True,page image
+L2-SBBJ.facts.announced_date,sources/0637440e781e330a.zip,Merger.pdf#1,False,page image
+L2-SBBJ.facts.effective_date,sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,page image
+L2-SBBJ.facts.holder_outcome,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBBJ.facts.trading_resumed,sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,page image
+L2-SBBJ.facts.old_face_value,sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,page image
+L2-SBBJ.facts.acquirer,sources/0637440e781e330a.zip,Merger.pdf#1,True,page image
+L2-SBBJ.facts.acquirer_face_value,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBBJ.facts.swap_new_shares,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBBJ.facts.swap_old_shares,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBBJ.facts.record_date,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBBJ.facts.terms_dated,sources/0637440e781e330a.zip,Merger.pdf#1,True,page image
+L2-SBBJ.facts.basis,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,False,page image
+L2-SBBJ.terms_documents[0],sources/0637440e781e330a.zip,Merger.pdf#1,True,page image
+L2-SBBJ.terms_documents[1],sources/53ceed0987071771.zip,SBBJSchemeAcq.pdf#1,True,page image
+L2-SBBJ.terms_documents[3],sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBBJ.terms_documents[4],sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,page image
+L2-SBBJ.events[0],sources/79071ef568ad5615.zip,20160517165258.pdf#1,True,page image
+L2-SBBJ.events[1],sources/d32a007ee3aa3fb7.zip,16022017stockech.pdf#1,True,page image
+L2-SBBJ.events[4],sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBBJ.events[5],sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,page image
+L2-SBBJ.events[8],sources/0637440e781e330a.zip,Merger.pdf#1,True,page image
+L2-SBBJ.events[9],sources/ee203638b70c2179.zip,SBBJ.pdf#1,True,page image
+L2-SBBJ.events[10],sources/19d6b5ebc697b925.zip,24032017.pdf#1,True,page image
+L2-SBT.facts.event_type,sources/44debbffff64ee7b.zip,NSEBSEMergerAnnouncement16022017.pdf#1,True,page image
+L2-SBT.facts.announced_date,sources/5ba07c2fe17c8abe.zip,NSEBSEMergerOutcome18082016.pdf#1,False,page image
+L2-SBT.facts.effective_date,sources/601089d50933fb2d.zip,SBT.pdf#1,True,page image
+L2-SBT.facts.holder_outcome,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBT.facts.trading_resumed,sources/601089d50933fb2d.zip,SBT.pdf#1,True,page image
+L2-SBT.facts.old_face_value,sources/601089d50933fb2d.zip,SBT.pdf#1,True,page image
+L2-SBT.facts.acquirer,sources/0637440e781e330a.zip,Merger.pdf#1,True,page image
+L2-SBT.facts.acquirer_face_value,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBT.facts.swap_new_shares,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBT.facts.swap_old_shares,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBT.facts.record_date,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBT.facts.terms_dated,sources/0637440e781e330a.zip,Merger.pdf#1,True,page image
+L2-SBT.facts.basis,sources/83d3b8325a9d0991.zip,SBIN.pdf#1,False,page image
+L2-SBT.terms_documents[0],sources/0637440e781e330a.zip,Merger.pdf#1,True,page image
+L2-SBT.terms_documents[1],sources/5ba07c2fe17c8abe.zip,NSEBSEMergerOutcome18082016.pdf#1,True,page image
+L2-SBT.terms_documents[3],sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBT.terms_documents[4],sources/601089d50933fb2d.zip,SBT.pdf#1,True,page image
+L2-SBT.events[0],sources/dfb85a2dd2878c40.zip,NSEBSESBIMerger17052016.pdf#1,True,page image
+L2-SBT.events[1],sources/44debbffff64ee7b.zip,NSEBSEMergerAnnouncement16022017.pdf#1,True,page image
+L2-SBT.events[4],sources/83d3b8325a9d0991.zip,SBIN.pdf#1,True,page image
+L2-SBT.events[5],sources/601089d50933fb2d.zip,SBT.pdf#1,True,page image
+L2-SBT.events[8],sources/0637440e781e330a.zip,Merger.pdf#1,True,page image
+L2-SBT.events[9],sources/601089d50933fb2d.zip,SBT.pdf#1,True,page image
+L2-SBT.events[10],sources/19d6b5ebc697b925.zip,24032017.pdf#1,True,page image
+L2-SHASUNPHAR.facts.effective_date,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,page image
+L2-SHASUNPHAR.facts.trading_resumed,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#5,False,page image
+L2-SHASUNPHAR.facts.old_face_value,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,page image
+L2-SHASUNPHAR.facts.acquirer,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,page image
+L2-SHASUNPHAR.facts.acquirer_face_value,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,page image
+L2-SHASUNPHAR.facts.swap_new_shares,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,page image
+L2-SHASUNPHAR.facts.swap_old_shares,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,page image
+L2-SHASUNPHAR.facts.record_date,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,page image
+L2-SHASUNPHAR.facts.basis,sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,False,page image
+L2-SHASUNPHAR.terms_documents[1],sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,page image
+L2-SHASUNPHAR.terms_documents[2],sources/33a8aac6f10534af.zip,Strides_Shasun_-_Allotment.pdf#1,True,page image
+L2-SHASUNPHAR.events[1],sources/c420640dbcaaf2a7.zip,SHASUNPHAR_update.pdf#1,True,page image
+L2-SHASUNPHAR.events[3],sources/69dda5bc5019be5d.zip,Shasun_Star.pdf#1,True,page image
+L2-SHASUNPHAR.events[4],sources/33a8aac6f10534af.zip,Strides_Shasun_-_Allotment.pdf#1,True,page image
 L2-SHILPI.facts.event_type.readings[0],sources/597025d2c87f3447.pdf,1,True,pending
-L2-SHILPI.facts.event_type.readings[1],sources/597025d2c87f3447.pdf,1,True,pending
+L2-SHILPI.facts.event_type.readings[1],sources/597025d2c87f3447.pdf,1,True,page image
 L2-SHILPI.facts.announced_date.readings[0],sources/9dd0be74613bc41c.pdf,1,True,pending
-L2-SHILPI.facts.effective_date,sources/597025d2c87f3447.pdf,1,True,pending
+L2-SHILPI.facts.effective_date,sources/597025d2c87f3447.pdf,1,True,page image
 L2-SHILPI.facts.holder_outcome,sources/597025d2c87f3447.pdf,1,True,pending
 L2-SHILPI.facts.trading_resumed,sources/597025d2c87f3447.pdf,1,True,pending
-L2-SHILPI.facts.old_face_value,sources/b3c6585a51899143.zip,Outcome_LRR_UFR_JUNE_2016.pdf#1,True,pending
+L2-SHILPI.facts.old_face_value,sources/b3c6585a51899143.zip,Outcome_LRR_UFR_JUNE_2016.pdf#1,True,page image
 L2-SHILPI.events[3],sources/9dd0be74613bc41c.pdf,1,True,pending
-L2-SHILPI.events[4],sources/597025d2c87f3447.pdf,1,True,pending
-L2-SHREEASHTA.facts.event_type.readings[0],sources/845f4342469f8c3a.zip,5th_Initial_Public_Notice_02022018_English.pdf#1,True,pending
-L2-SHREEASHTA.facts.announced_date.readings[0],sources/845f4342469f8c3a.zip,5th_Initial_Public_Notice_02022018_English.pdf#1,True,pending
-L2-SHREEASHTA.facts.old_face_value,sources/6d9ebe57d5c2dcda.zip,SHREEASHTA_31MAR2013_b.pdf#2,True,pending
-L2-SHREEASHTA.events[2],sources/845f4342469f8c3a.zip,5th_Initial_Public_Notice_02022018_English.pdf#1,True,pending
-L2-SHRENUJ.facts.event_type,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-SHRENUJ.facts.effective_date,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-SHRENUJ.facts.holder_outcome,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,False,pending
-L2-SHRENUJ.facts.trading_resumed,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-SHRENUJ.facts.old_face_value,sources/c451b6bbe898f643.zip,ConsolidatedResults311215.pdf#2,False,pending
-L2-SHRENUJ.facts.cash_per_share,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-SHRENUJ.facts.terms_dated,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-SHRENUJ.terms_documents[0],sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-SHRENUJ.events[0],sources/d6a8658381a9be4e.zip,7th_Initial_Public_Notice_22052018_English.pdf#1,True,pending
-L2-SHRENUJ.events[1],sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,pending
-L2-SKUMARSYNF.facts.event_type.readings[0],sources/b19872f85124b688.pdf,1,True,pending
-L2-SKUMARSYNF.facts.event_type.readings[1],sources/b19872f85124b688.pdf,1,True,pending
-L2-SKUMARSYNF.facts.announced_date.readings[1],sources/75aefd3efe27b684.zip,5th_Initial_Public_Notice_02022018_English.pdf#1,True,pending
-L2-SKUMARSYNF.facts.effective_date,sources/b19872f85124b688.pdf,1,True,pending
-L2-SKUMARSYNF.facts.holder_outcome,sources/b19872f85124b688.pdf,1,True,pending
-L2-SKUMARSYNF.facts.trading_resumed,sources/b19872f85124b688.pdf,1,True,pending
+L2-SHILPI.events[4],sources/597025d2c87f3447.pdf,1,True,page image
+L2-SHREEASHTA.facts.event_type.readings[0],sources/845f4342469f8c3a.zip,5th_Initial_Public_Notice_02022018_English.pdf#1,True,page image
+L2-SHREEASHTA.facts.announced_date.readings[0],sources/845f4342469f8c3a.zip,5th_Initial_Public_Notice_02022018_English.pdf#1,True,page image
+L2-SHREEASHTA.facts.old_face_value,sources/6d9ebe57d5c2dcda.zip,SHREEASHTA_31MAR2013_b.pdf#2,True,page image
+L2-SHREEASHTA.events[2],sources/845f4342469f8c3a.zip,5th_Initial_Public_Notice_02022018_English.pdf#1,True,page image
+L2-SHRENUJ.facts.event_type,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-SHRENUJ.facts.effective_date,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-SHRENUJ.facts.holder_outcome,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,False,page image
+L2-SHRENUJ.facts.trading_resumed,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-SHRENUJ.facts.old_face_value,sources/c451b6bbe898f643.zip,ConsolidatedResults311215.pdf#2,False,page image
+L2-SHRENUJ.facts.cash_per_share,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-SHRENUJ.facts.terms_dated,sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-SHRENUJ.terms_documents[0],sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-SHRENUJ.events[0],sources/d6a8658381a9be4e.zip,7th_Initial_Public_Notice_22052018_English.pdf#1,True,page image
+L2-SHRENUJ.events[1],sources/cfd7fea078387d16.zip,14th_Final_Public_Notice_27072018_English.pdf#1,True,page image
+L2-SKUMARSYNF.facts.event_type.readings[0],sources/b19872f85124b688.pdf,1,True,page image
+L2-SKUMARSYNF.facts.event_type.readings[1],sources/b19872f85124b688.pdf,1,True,page image
+L2-SKUMARSYNF.facts.announced_date.readings[1],sources/75aefd3efe27b684.zip,5th_Initial_Public_Notice_02022018_English.pdf#1,True,page image
+L2-SKUMARSYNF.facts.effective_date,sources/b19872f85124b688.pdf,1,True,page image
+L2-SKUMARSYNF.facts.holder_outcome,sources/b19872f85124b688.pdf,1,True,page image
+L2-SKUMARSYNF.facts.trading_resumed,sources/b19872f85124b688.pdf,1,True,page image
 L2-SKUMARSYNF.events[0],sources/addc0ed8549a5bfc.zip,LetterSKumar.PDF#1,True,pending
-L2-SKUMARSYNF.events[5],sources/b19872f85124b688.pdf,1,True,pending
+L2-SKUMARSYNF.events[5],sources/b19872f85124b688.pdf,1,True,page image
 L2-SKUMARSYNF.events[6],sources/1c6f6474a18b87ed.zip,SKUMAR_01.pdf#1,True,pending
-L2-SKUMARSYNF.events[7],sources/75aefd3efe27b684.zip,5th_Initial_Public_Notice_02022018_English.pdf#1,True,pending
-L2-SKUMARSYNF.events[9],sources/b19872f85124b688.pdf,1,True,pending
+L2-SKUMARSYNF.events[7],sources/75aefd3efe27b684.zip,5th_Initial_Public_Notice_02022018_English.pdf#1,True,page image
+L2-SKUMARSYNF.events[9],sources/b19872f85124b688.pdf,1,True,page image
 L2-SREINFRA.events[3],sources/f36e4ff351321008.pdf,8,True,pending
 L2-SUPPETRO.facts.announced_date,sources/54967f83afa8f1c8.pdf,1,False,pending
 L2-SUPPETRO.facts.old_face_value,sources/54967f83afa8f1c8.pdf,1,True,pending
@@ -555,15 +555,15 @@ L2-UBHOLDINGS.events[6],sources/9141bda97988f660.zip,7th_Initial_Public_Notice_2
 L2-UBHOLDINGS.events[7],sources/8672812b459401fa.zip,15th_Final_Public_Notice_17082018_English.pdf#1,True,pending
 L2-UBHOLDINGS.events[8],sources/6b0b42fbcc4c8563.zip,UBHLNSELETTERDATED15MAY2017.pdf#1,True,pending
 L2-UBHOLDINGS.events[11],sources/8672812b459401fa.zip,15th_Final_Public_Notice_17082018_English.pdf#1,True,pending
-L2-UNITEDBNK.facts.effective_date,sources/f49bee578bbfa019.pdf,9,True,pending
-L2-UNITEDBNK.facts.record_date,sources/f49bee578bbfa019.pdf,1,True,pending
-L2-UNITEDBNK.facts.shares_available_date,sources/410f9935bedd2845.pdf,2,True,pending
-L2-UNITEDBNK.facts.listing_date,sources/410f9935bedd2845.pdf,2,True,pending
+L2-UNITEDBNK.facts.effective_date,sources/f49bee578bbfa019.pdf,9,True,page image
+L2-UNITEDBNK.facts.record_date,sources/f49bee578bbfa019.pdf,1,True,page image
+L2-UNITEDBNK.facts.shares_available_date,sources/410f9935bedd2845.pdf,2,True,page image
+L2-UNITEDBNK.facts.listing_date,sources/410f9935bedd2845.pdf,2,True,page image
 L2-UNITEDBNK.events[0],sources/0511e455fd117fdd.pdf,1,True,pending
-L2-UNITEDBNK.events[1],sources/f49bee578bbfa019.pdf,9,True,pending
-L2-UNITEDBNK.events[4],sources/410f9935bedd2845.pdf,2,True,pending
-L2-UNITEDBNK.events[5],sources/f49bee578bbfa019.pdf,1,True,pending
-L2-UNITEDBNK.events[7],sources/f49bee578bbfa019.pdf,9,True,pending
+L2-UNITEDBNK.events[1],sources/f49bee578bbfa019.pdf,9,True,page image
+L2-UNITEDBNK.events[4],sources/410f9935bedd2845.pdf,2,True,page image
+L2-UNITEDBNK.events[5],sources/f49bee578bbfa019.pdf,1,True,page image
+L2-UNITEDBNK.events[7],sources/f49bee578bbfa019.pdf,9,True,page image
 L2-UTTAMSTL.facts.old_face_value,sources/820b70fc942ace29.pdf,1,False,pending
 L2-VARUNSHIP.facts.announced_date,sources/7a254fdf49e88a40.zip,VARUNSHIPPING_bmoutcome_02042012.pdf#1,False,pending
 L2-VARUNSHIP.facts.old_face_value,sources/7a254fdf49e88a40.zip,VARUNSHIPPING_bmoutcome_02042012.pdf#2,True,pending
@@ -874,7 +874,7 @@ L3-SINTEX-2017-05-25.terms_documents[0],sources/eaba60d1bae11529.zip,RevisedPres
 L3-SINTEX-2017-05-25.terms_documents[1],sources/05b75064bc901879.zip,PressRelease.pdf#2,True,pending
 L3-SINTEX-2017-05-25.terms_documents[2],sources/4f4c3a47cb9e6ec3.zip,SE_Cost_of_Acquisition.pdf#2,True,pending
 L3-SINTEX-2017-05-25.terms_documents[3],sources/5dfb5f4ff66c2471.zip,SE_Intimation_SPTL_Allotment.pdf#1,True,pending
-L3-SINTEX-2017-05-25.terms_documents[5],sources/08f3e1ef72edf4a9.zip,RD.pdf#1,True,pending
+L3-SINTEX-2017-05-25.terms_documents[5],sources/08f3e1ef72edf4a9.zip,RD.pdf#1,True,page image
 L3-SINTEX-2017-05-25.events[0],sources/05b75064bc901879.zip,PressRelease.pdf#2,True,pending
 L3-SINTEX-2017-05-25.events[1],sources/4f4c3a47cb9e6ec3.zip,SE_Cost_of_Acquisition.pdf#2,True,pending
 L3-SINTEX-2017-05-25.events[3],sources/f2aa452eda9aaaae.zip,SE_Approval_Scheme_24032017.pdf#1,True,pending
