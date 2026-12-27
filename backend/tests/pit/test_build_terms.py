@@ -182,10 +182,9 @@ def dividend(n, purpose, documented=None, **over):
 
 def test_an_unclear_row_gets_typed_records_that_replace_it(tmp_path):
     rows = [(NAMES[1], "Annual General Meeting- Re 0.85 Per Share", date(2013, 5, 6)),
-            (NAMES[2], "Dividend Re1/- Per Share + Rights Issue 5:6", date(2013, 5, 6))]
+            (NAMES[2], "Rights Issue 5:6", date(2013, 5, 6))]
     cases = [dividend(1, rows[0][1]),
-             dividend(2, rows[1][1], event_type="dividend+rights", dividend_type="unstated", dividend_per_share=1,
-                      rights_new=5, rights_held=6, rights_issue_price=50)]
+             dividend(2, rows[1][1], event_type="rights", rights_new=5, rights_held=6, rights_issue_price=50)]
     files, reasons, _ = run(cases)
     assert not reasons
     got = loaded(tmp_path, files, export_rows=rows)
@@ -193,7 +192,28 @@ def test_an_unclear_row_gets_typed_records_that_replace_it(tmp_path):
     by = {records_[0].symbol: sorted((a.kind.value, a.amount, a.component, a.a, a.issue_price) for a in records_)
           for records_ in got.actions.values()}
     assert by == {NAMES[1]: [("dividend", 0.85, "final", None, None)],
-                  NAMES[2]: [("dividend", 1, "", None, None), ("rights", None, "", 5, 50)]}
+                  NAMES[2]: [("rights", None, "", 5, 50)]}
+
+
+def test_compound_rows_wait_for_amendment_12(tmp_path):
+    reason = "compound row, waits for Amendment 12"
+    cases = [
+        dividend(1, "Dividend Rs 8 / Bonus 1:4", dividend_per_share=8),
+        dividend(2, "Dividend Re1/- Per Share + Rights Issue 5:6", event_type="dividend+rights",
+                 dividend_per_share=1, rights_new=5, rights_held=6, rights_issue_price=50),
+        dividend(3, "Dividend - Re 0.70/- Per Share/ Right 26:151", event_type="dividend+rights"),
+        dividend(4, "Dividend / Bonus terms pending"),
+        dividend(5, "Interim Dividend"),
+    ]
+    cases[-1]["no_effect"] = [dict(row_ex_date=c["ex_date"], row_purpose=c["purpose"],
+                                  reason="covered elsewhere", fact=f("covered")) for c in (cases[-1], cases[0])]
+    files, reasons, status = run(cases)
+    assert not files["actions.jsonl"] and set(status.values()) == {"open"}
+    assert reasons == {c["id"]: reason for c in cases}
+    got = loaded(tmp_path, files)
+    assert not of_terms(got)
+    assert {got.symbol(s): rows[0].missing for s, rows in got.open_cases.items()} == {
+        c["symbol"]: reason for c in cases}
 
 
 def test_documents_that_give_another_ex_date_or_no_dividend_leave_the_row_open():
