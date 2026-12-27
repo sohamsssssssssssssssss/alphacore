@@ -1011,6 +1011,10 @@ def walk(data, config, sensitivity=False):
         if problem and not any((p.reason, p.symbol, p.on) == (problem.reason, s, problem.on) for p in problems):
             problems.append(problem)
 
+    def still_trades(record, s, day):  # a name that resumed is asked although it trades: not if the record ends it (A6, 2)
+        if (record.kind != "swap" or record.acquirer != s) and data.observed(s, day):
+            problems.append(Problem(Reason.CONFLICTING_EVIDENCE, "trades after its consideration took effect", s, day))
+
     def not_credited(s, record):  # A4 §8c: acquirer events between the effective date and delivery
         uncredited.extend(
             {"security": record.acquirer, "swapped_from": s, "date": e.effective.isoformat()}
@@ -1079,6 +1083,7 @@ def walk(data, config, sensitivity=False):
                     rests_on(record, s, record.effective)
                 bought(record, s)
                 settled(record, s)
+                still_trades(record, s, day)
                 converted.add(s)
                 kept[s] = data.m.terminal
                 held.remove(s)
@@ -1168,6 +1173,7 @@ def walk(data, config, sensitivity=False):
         elif record and record.acquirer == s and record.kind == "swap" and not resumed and data.traded_since(record, s, end):
             record = None  # it trades again after the mark: its own new shares are no claim to deliver there
         if booked is not None:
+            still_trades(booked, s, mark)
             converted.add(s)
             try:
                 valued = data.acquirer_close(booked, s)[0] if booked.kind == "swap" else booked.effective
