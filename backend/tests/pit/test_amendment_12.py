@@ -335,3 +335,13 @@ def test_a_scheme_row_while_a_name_that_resumes_after_the_mark_is_dark():
         simulator.simulate(m, SIDES["benchmark"][0])
     except PitAbort as exc:
         assert reasons(m), exc.problems
+
+
+@pytest.mark.parametrize("first, second, gone", [(MARK - 5, MARK + 9, MARK + 14), (W, W + 3, W + 6), (W, MARK + 9, MARK + 14)])
+def test_a_merger_between_the_reduction_and_the_cancellation_aborts(first, second, gone):
+    merger = Cessation("A", "cash", "s", effective=S[second], cash_per_share=50.0, cash_date=S[second + 1], terms_dated=DOC)
+    for share in (first, gone + 9):
+        m = world(flat(until=first + 1), {}, [reduction(first, share=share), merger, cancelled(gone), suspended(S[first + 1])])
+        assert reasons(m)
+        with pytest.raises(PitAbort):
+            simulator.simulate(m, SIDES["benchmark"][0])

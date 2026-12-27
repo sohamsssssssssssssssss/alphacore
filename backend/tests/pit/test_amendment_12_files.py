@@ -714,3 +714,38 @@ def test_a_second_security_whose_isin_changes_with_the_count_unchanged(tmp_path)
         got = go(tmp_path / str(k), {"N05": until(STOP)}, cessations=[paid, suspension()],
                  isin_links=[link("INEPREF", "INEPREG", at(STOP, 4), "face_value", **kw)])
         assert (Reason.MISSING_TERMS in got.reasons) == stops, got.stop
+
+
+def test_two_parts_of_one_type_are_no_revision_of_each_other(tmp_path):
+    a, b = "Interim Dividend - Rs 5 Per Share", "Second Interim Dividend - Rs 15 Per Share"
+    row = [("N05", f"{a}/{b}", EX)]
+    first = {**CLEARS, "row": row[0][1], "component": "interim", "amount": 5.0, "part": a, "announced": iso(at(EX, -9)), "established_by": "circular"}
+    second = {**first, "part": b, "amount": 15.0, "announced": iso(at(EX, -5))}
+    for k, records in enumerate(([first], [first, second])):
+        got = go(tmp_path / str(k), {"N05": move(EX, 100.0, 80.0)}, rows=row, actions=records)
+        assert got.reasons & {Reason.UNRESOLVED_RECORDS, Reason.MISSING_TERMS}, got.returns
+
+
+def test_two_parts_that_change_nothing(tmp_path):
+    a, b = "Bonus 1:4", "Dividend - Rs 8 Per Share"
+    records = [quoting(NOT_PAID, row=f"{a}/{b}", part=x) for x in (a, b)]
+    assert go(tmp_path, rows=[("N05", f"{a}/{b}", EX)], actions=records).returns == FLAT
+
+
+def test_one_company_s_records_do_not_clear_the_undated_row_of_another(tmp_path):
+    rows = [("N10", DIV, None, "Alpha Ltd."), ("N10", DIV, None, "Beta Ltd.")]
+    record = {"symbol": "N10", "kind": "no_effect_scheme", "source": "letter", "row": DIV}
+    for k, (isins, stops) in enumerate(((("INEA", "INEA"), True), (("INEA", "INEB"), False))):
+        got = handed_on(tmp_path / str(k), rows, beta=flat(), actions=[{**record, "isin": x} for x in isins])
+        assert (Reason.UNDOCUMENTED_EVENT in got.reasons) == stops, got.stop
+
+
+def test_a_later_row_of_another_company_does_not_date_a_link(tmp_path):
+    # Beta is N20 until 2023-06-01 and then N10, long after Alpha left N10; the split of April 2023 under N10 is Beta's
+    late = date(2023, 6, 1)
+    rows = [("N10", "Dividend - 100%", EX, "Alpha Ltd."), ("N10", "Face Value Split From Rs 20 To Rs 10", date(2023, 4, 20), "Beta Ltd.")]
+    got = go(tmp_path, {"N10": move(EX, 100.0, 90.0), "N20": flat()}, isins={"N10": "INEA", "N20": "INEB"},
+             names=(("N10", "Alpha Ltd."), ("N20", "Beta Ltd.")), changes=changed(("N20", "N10", late)), rows=rows,
+             isin_links=[{**link("INEA", "INEA2", EX, "capital_reduction", count_unchanged="c"), "effective": "2023-03-10"}],
+             spans={"actions/nse.csv": {"to": "2024-06-30", "retrieved": "2024-06-30"}})
+    assert Reason.MISSING_TERMS in got.reasons, got.loaded.face_values
