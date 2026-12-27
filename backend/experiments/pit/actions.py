@@ -141,6 +141,9 @@ class RowHistory:
         return sorted({x[:2] for x in found})
 
 
+_FACE_WORDS = r"spli?t|sub-?division|consolidat"
+
+
 def face_value_on(day, column, history, retrieved):
     """(face value on `day`, None), or (None, why a document is needed). A5 §9."""
     if retrieved is None:
@@ -159,7 +162,7 @@ def face_value_on(day, column, history, retrieved):
         found = {(x.new_shares, x.old_shares) for x in readings if x.kind is Kind.SPLIT and x.old_shares}
         if any(x.kind is Kind.REDUCTION for x in readings):
             return None, f"capital reduction on {on}"
-        if not found and re.search(r"spli?t|sub-?division|consolidat", purpose, re.I):
+        if not found and re.search(_FACE_WORDS, purpose, re.I):
             return None, f"split without both values on {on}: {purpose}"
         if found:
             splits.setdefault(on, set()).update(found)
@@ -228,6 +231,13 @@ def unnamed(purpose, records):
         if purpose is None or (len(one[0]) > 1 if one else read is not None):  # a part is one event, or a text nobody can read
             return None
     return None if purpose and read_purpose(purpose) is None else purpose
+
+
+def tells_face_value(purpose):
+    """Does a PURPOSE show `face_value_on` a change of the face value, or leave it unknown?"""
+    readings = read_purpose(purpose)
+    return (readings is None or any(x.kind in (Kind.SPLIT, Kind.REDUCTION) for x in readings)
+            or bool(re.search(_FACE_WORDS, purpose, re.I)))
 
 
 def harmless(purpose):
@@ -521,6 +531,10 @@ def resolve_records(records):
 
     out = []
     for group in groups.values():
+        named = {(r.row, r.part) for r in group if r.part and r.kind is not Kind.NO_EFFECT}
+        if len(named) > len({row for row, _ in named}):  # two events, neither the other's duplicate nor its revision
+            raise _error(Reason.UNRESOLVED_RECORDS, "two parts of one row have the same type: one record must cover "
+                         "both", group[0])
         if len({_terms(r) for r in group}) == 1:
             merged = {}
             for name in ("basis", "order", "announcement", "separate_evidence", "revises"):

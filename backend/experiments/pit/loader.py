@@ -583,14 +583,18 @@ def _load(root, universe_path, window):
         return a == b or (a in SERIES and b in SERIES)
 
     # a row with ex-date "-" is logged; one that can change something needs a record for each of its appearances (A12, 6)
+    quoted_for = defaultdict(list)  # an undated row -> the company whose ISIN each of its records states, or None
     quotes, dated_rows = defaultdict(list), {(r["symbol"], r["ex_date"], r["purpose"]) for r in export + second_rows}
-    times = Counter((r["file"], r["symbol"], r["purpose"]) for r in undated)
+    times = Counter((r["symbol"], r["purpose"]) for r in undated
+                    if date.fromisoformat(archive.entries[r["file"]]["from"]) <= ac.COVERAGE[1])
     undated_rows = {(r["symbol"], r["purpose"]): r for r in undated if not ac.harmless(r["purpose"])
                     and date.fromisoformat(archive.entries[r["file"]]["from"]) <= ac.COVERAGE[1]}
+    placed_rows = {}  # an undated row -> the companies its name settles; row_owners has every company it can mean
     for symbol, purpose in undated_rows:
-        meant = {whose for r in undated if (r["symbol"], r["purpose"]) == (symbol, purpose)
-                 if (whose := ac.whose(r, lookup.holders(symbol), company_names, lookup))}
-        row_owners[symbol, None, purpose] = meant
+        among = lookup.holders(symbol)
+        meant = [ac.whose(r, among, company_names, lookup) for r in undated if (r["symbol"], r["purpose"]) == (symbol, purpose)]
+        placed_rows[symbol, purpose] = set(meant) - {None}
+        row_owners[symbol, None, purpose] = placed_rows[symbol, purpose] | (among if None in meant else set())
 
     typed, actions = {}, {}  # typed: (security, date) -> typed records
     with in_file("terms/actions.jsonl"):
@@ -599,8 +603,12 @@ def _load(root, universe_path, window):
             record = _record(ac.Action, {**dateless, **{k: v for k, v in raw.items() if k != "isin"}}, kind=ac.Kind(raw["kind"]))
             undated_row = ((record.symbol, record.row) in undated_rows
                            and (record.symbol, record.ex_date, record.row) not in dated_rows)
+            if raw.get("isin") and undated_row and chains.security_of.get(raw["isin"]) not in (
+                    row_owners[record.symbol, None, record.row] or lookup.holders(record.symbol)):
+                undated_row = False  # it means another company, so it does not clear the row
             if undated_row and (record.source or "").strip() and (record.ex_date or record.kind is ac.Kind.NO_EFFECT):
                 quotes[record.symbol, record.row].append(record)
+                quoted_for[record.symbol, record.row].append(chains.security_of.get(raw.get("isin")))
                 if not record.ex_date:
                     continue  # it says that the row changes nothing, and has no date to place
             on = record.ex_date or window.start
@@ -627,6 +635,12 @@ def _load(root, universe_path, window):
             if not own_row and any(on >= part_since[k] for k in second):  # ambiguous: A2 §3
                 doubt(Reason.UNMATCHED_SYMBOL, "typed action under a symbol of a company and of a second security, and it quotes "
                       "no row of either", record.symbol, on)
+            if len(lookup.holders(record.symbol)) > 1:
+                try:
+                    ac.factor(record, float("inf"), 1.0)
+                except PitError as exc:  # whose it is cannot rest on a faulty record (A12, 4)
+                    if exc.problem.reason in (Reason.UNDOCUMENTED_EVENT, Reason.MISSING_TERMS):
+                        doubt(exc.problem.reason, exc.problem.detail, record.symbol, record.ex_date)
             security = owner(raw, record.symbol, None if undated_row else record.ex_date, "typed action", record.row)
             if security is not None:
                 actions.setdefault(security, []).append(record)
@@ -638,8 +652,11 @@ def _load(root, universe_path, window):
     for (symbol, purpose), r in undated_rows.items():
         found = quotes[symbol, purpose]
         rest = ac.unnamed(purpose, found) if found else None
+        said = quoted_for[symbol, purpose]
+        if len(placed_rows[symbol, purpose] - set(said)) > said.count(None):  # a company whose row no record is about
+            rest = None
         once = min(Counter(t.part for t in found).values(), default=0)
-        if (rest == "" or rest and ac.harmless(rest)) and once >= max(n for (_, *key), n in times.items() if key == [symbol, purpose]):
+        if (rest == "" or rest and ac.harmless(rest)) and once >= times[symbol, purpose]:
             continue
         among = row_owners[symbol, None, purpose] or lookup.holders(symbol) or {
             s for s, known in company_names.items() if s and ml.name_key(r["company"]) in known}
@@ -712,13 +729,26 @@ def _load(root, universe_path, window):
     for r in mapped:
         if window.start <= r["ex_date"] <= window.end:
             exported.setdefault((r["security"], r["ex_date"]), {}).setdefault(r["purpose"], r)
-    for r in mapped:
-        history.own(r["security"], r["ex_date"], r["purpose"], r["source"])
+    owners = {r["source"]: r["security"] for r in mapped if ac.COVERAGE[0] <= r["ex_date"] <= ac.COVERAGE[1]}
+    dated = set()
+    for r in export:  # a row nobody can place, or one outside the coverage under a reused symbol, may be of any holder
+        among = lookup.holders(r["symbol"])
+        who = owners.get(r["source"]) or ac.whose(r, among, company_names, lookup)
+        if who:
+            history.own(who, r["ex_date"], r["purpose"], r["source"])
+            if ac.tells_face_value(r["purpose"]):
+                dated.add((who, r["ex_date"]))
+        for s in among if not who and ac.tells_face_value(r["purpose"]) else ():
+            history.own(s, r["ex_date"], "split")  # without its values: they may be another company's
     # a change of face value that no export row dates: without both values, so a percentage needs a document (A5 §9)
-    dated = {(r["security"], r["ex_date"]) for r in mapped}
+
+    def shown(k):  # by an export row at most 60 days from the link
+        return any(s == chains.security_of.get(k.new) and abs((d - k.effective).days) <= ac.MOVED_DAYS for s, d in dated)
+
     for s, on in [*((s, t.ex_date) for (s, _), found in typed.items() for t in found if t.kind in (ac.Kind.SPLIT, ac.Kind.REDUCTION)),
                   *((s, c.effective) for s, found in cessations.items() for c in found if c.kind == "reduction"),
-                  *((chains.security_of.get(k.new), k.effective) for k in links if k.kind == "face_value" and k.count_unchanged)]:
+                  *((chains.security_of.get(k.new), k.effective) for k in links
+                    if k.source and k.continuing and k.kind in ("split", "consolidation", "face_value", "capital_reduction") and not shown(k))]:
         if on and (s, on) not in dated:
             history.own(s, on, "split")
     overrides, to_cessation, face_values, no_amount = [], [], [], []
@@ -727,7 +757,8 @@ def _load(root, universe_path, window):
     for (security, ex_date), purposes in sorted(exported.items()):
         symbol = min(r["symbol"] for r in purposes.values())
         here = typed.get((security, ex_date), [])
-        unquoted = [t for t in here if t.row not in purposes]
+        apart = [t for t in here if t.row not in purposes and (t.symbol, t.row) in undated_rows]  # of a row with ex-date "-"
+        unquoted = [t for t in here if t.row not in purposes and t not in apart]
         text, payments, unreadable = {}, [], []  # text: distinct non-dividend reading -> its action
 
         def flag(reason, detail):
@@ -745,6 +776,7 @@ def _load(root, universe_path, window):
                 pieces.append((purpose, r, covered, quoted))
             if rest:
                 pieces.append((purpose, r, rest, []))
+        partly = {purpose for purpose, _, _, quoted in pieces if quoted}
         for purpose, r, words, quoted in pieces:
             readings = reader.read_purpose(words)
             scheme = bool(readings) and any(x.scheme for x in readings)
@@ -768,6 +800,8 @@ def _load(root, universe_path, window):
             mine = []
             for x in readings or ():
                 action, log = ac.text_action(x, r, history, spans)
+                if purpose in partly:
+                    action = replace(action, part=words)
                 # on a name that keeps trading, the factor waits for the trade that shows it; a later record
                 # must not decide which earlier dates see it
                 mine.append((x, replace(action, if_trading=True) if trades and x.scheme else action))
@@ -798,6 +832,8 @@ def _load(root, universe_path, window):
             flag(Reason.ACTION_TYPE_MISMATCH, detail)
         if any(0 < have[k] < need[k] for k in need):
             flag(Reason.MISSING_TERMS, detail)
+        if any(t.kind in need for t in apart):  # one event or two? a record that quotes the dated row settles it
+            flag(Reason.MISSING_TERMS, f"a record for a row without an ex-date beside a dated row of its type: {detail}")
         if clash and not have[ac.Kind.DIVIDEND]:
             flag(Reason.UNRESOLVED_RECORDS, f"document needed: {clash}")
             records = [a for a in records if a.kind is not ac.Kind.DIVIDEND]
@@ -863,7 +899,8 @@ def _load(root, universe_path, window):
                 dates.add(r["ex_date"])
         if len(repaid) > 1 or any(d > redeemed.get(key, date.min) for d in repaid):  # not the one the record has
             dates |= repaid
-        dates |= {k.effective for k in links if k.source and k.kind in idn.CAPITAL_EVENTS and key[0] in (k.old, k.new)}
+        dates |= {k.effective for k in links
+                  if k.source and k.kind in idn.CAPITAL_EVENTS and not k.count_unchanged and key[0] in (k.old, k.new)}
     logged += [r for r in second_rows if not any(r["series"] == k[1] and of_second(k, r["symbol"]) for k in seconds)]
 
     part_company = {k: chains.security_of[k[0]] for k in seconds if k[0] in chains.security_of}
