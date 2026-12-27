@@ -55,6 +55,7 @@ class Reason(str, Enum):
     UNREADABLE_PURPOSE = "UNREADABLE_PURPOSE"
     REVIEW_UNCONFIRMED = "REVIEW_UNCONFIRMED"
     EFFECTIVE_ON_EXECUTION = "EFFECTIVE_ON_EXECUTION"
+    OPEN_CASE = "OPEN_CASE"
 
 
 @dataclass(frozen=True)
@@ -66,6 +67,7 @@ class Problem:
     # what CASES may add (Amendment 9 §1): archive paths, and where a program error was raised
     paths: tuple = field(default=(), compare=False)
     where: str | None = field(default=None, compare=False)
+    case: tuple = field(default=(), compare=False)  # (event, missing fact) of an open case (Amendment 10 §6)
 
 
 def raised_at(exc):
@@ -106,6 +108,7 @@ class Scope:
 
     def __init__(self, symbol_changes, sessions=()):
         self.changes, self.intervals, self.sessions = list(symbol_changes), {}, sessions
+        self.undated = set()  # symbols in scope whose undated problems may be read as an earlier holder's
 
     def _key(self, symbol, on):
         from .identity import FORMATION_START, canonical, untagged  # identity imports this module
@@ -113,14 +116,15 @@ class Scope:
         # every holder of a symbol counts: a filter that can only widen never drops a held name's problem
         return untagged(canonical(symbol, on or FORMATION_START, self.changes))
 
-    def add(self, symbols, start, end):
+    def add(self, symbols, start, end, on=None):
+        """on: a day on which the symbols are the security's own, if `start` may be before it had them."""
         for symbol in symbols:
-            self.intervals.setdefault(self._key(symbol, start), []).append((start, end))
+            self.intervals.setdefault(self._key(symbol, on or start), []).append((start, end))
 
     def __call__(self, symbol, on=None):
         spans = self.intervals.get(self._key(symbol, on), [])
         if on is None:
-            return bool(spans)
+            return bool(spans) or symbol in self.undated
         # a date on a closed day takes effect on the next session (A9 §7)
         i = bisect_left(self.sessions, on)
         takes = self.sessions[i] if i < len(self.sessions) else on

@@ -6,6 +6,38 @@ from datetime import date
 
 
 @dataclass(frozen=True)
+class Payment:
+    """A payment on a second security, per unit (Amendment 10 §4, Amendment 11, 12)."""
+    type: str                       # "dividend" or "redemption"
+    amount: float
+    paid: date
+    source: str
+    ex_date: date | None = None     # dividends only
+
+
+@dataclass(frozen=True)
+class Part:
+    """A further part of a swap or cash record, per old share: later cash, or a second security."""
+    type: str                       # "cash" or "security"
+    source: str
+    amount: float = 0.0             # cash
+    paid: date | None = None        # cash
+    units: float = 0.0              # security, as are the rest
+    isin: str = ""
+    series: str = ""
+    payments: tuple = ()
+
+
+@dataclass(frozen=True)
+class OpenCase:
+    """A fact no official document gives (Amendment 10 §6)."""
+    event: str
+    missing: str
+    since: date | None              # "from"; None: unknown, so the start of the data window
+    source: str
+
+
+@dataclass(frozen=True)
 class Cessation:
     """
     One sourced record about a security's equity, from the case ledger.
@@ -30,6 +62,10 @@ class Cessation:
     suspended: date | None = None
     terms_dated: date | None = None  # the date of the document that states the terms
     basis_confirmed: str = ""        # source confirming the terms are on the effective-date share basis
+    listing_date: date | None = None  # a swap's acquirer first lists then (Amendment 10 §2)
+    listing_source: str = ""
+    parts: tuple = ()
+    legal: date | None = None        # the legal date, where `effective` is the swap session (Amendment 10 §1)
 
 
 @dataclass(frozen=True)
@@ -55,6 +91,12 @@ class Market:
     reviews: dict = field(default_factory=dict)     # (id, day) -> "no_missing_action" | "action_missing"
     confirmed: dict = field(default_factory=dict)   # id -> {(ex_date, review flag)} (A5 §6)
     scheme_dates: dict = field(default_factory=dict)  # id -> {ex_date} of its scheme rows, kept or not (A8)
+    part_closes: dict = field(default_factory=dict)   # (isin, series) -> {session: valid close} of second securities
+    part_events: dict = field(default_factory=dict)   # (isin, series) -> {date its share count may change}
+    part_dividends: dict = field(default_factory=dict)  # (isin, series) -> {ex-date: [amount or None]}, official
+    part_company: dict = field(default_factory=dict)  # (isin, series) -> id of the company, if it is one of rows
+    part_issuers: dict = field(default_factory=dict)  # (isin, series) -> {id of a company that may have issued it}
+    open_cases: dict = field(default_factory=dict)    # id -> [OpenCase]
 
 
 @dataclass(frozen=True)
@@ -69,7 +111,7 @@ class Rebalance:
     equity: float
     dropped: tuple = ()        # unheld targets with no execution open, removed before sizing
     adv_fallbacks: tuple = ()  # (held name, end of the earlier ADV window used)
-    adv_short: tuple = ()      # (held name, sessions) of each ADV over fewer than 63 sessions since a reduction
+    adv_short: tuple = ()      # (held name, sessions) of each ADV over fewer than 63 sessions since a reduction or a listing
 
 
 @dataclass(frozen=True)
@@ -78,3 +120,5 @@ class Result:
     terminal_equity: float
     returns: list                   # one per rebalance: next equity / this equity - 1; the last uses terminal
     carried_at_mark: tuple | list = ()  # (security, source day) of each carried price the terminal mark used
+    waited: list = field(default_factory=list)  # claims on companies not yet listed (Amendment 10 §2)
+    parts: list = field(default_factory=list)   # later cash and second securities, and how each was settled (§4)

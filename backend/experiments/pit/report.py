@@ -64,6 +64,9 @@ def _side(data, result):
                               for r in rebalances for s, e in r.adv_fallbacks],
             "adv_short": [{"date": r.day.isoformat(), "security": s, "sessions": n}
                           for r in rebalances for s, n in r.adv_short],
+            "waiting_claims": [{**x, "first": x["first"].isoformat(), "last": x["last"].isoformat()} for x in result.waited],
+            "parts": [{**x, "counted": [[on.isoformat(), what, amount] for on, what, amount in x["counted"]]}
+                      for x in result.parts],
             "dropped_targets": [{"date": r.day.isoformat(), "security": s} for r in rebalances for s in r.dropped],
             "rebalances": [{"rank_date": r.rank_date.isoformat(), "execution": r.day.isoformat(),
                             "positions": len(r.holdings), "costs": r.costs, "claims": r.claims, "cash": r.cash,
@@ -125,6 +128,8 @@ def assemble(arms, aborted, sensitivity, yahoo, record, prepared):
             for key in ("carried_prices", "adv_fallbacks", "adv_short", "dropped_targets"):
                 for x in arm[side][key]:
                     x["security"] = d.symbol(x["security"], date.fromisoformat(x["date"]))
+            for x in [*arm[side]["waiting_claims"], *arm[side]["parts"]]:
+                x["security"] = d.symbol(x["security"])
     shown = {(x["symbol"], x["ex_date"]): x for x in record["demergers"]}
     demergers = []
     for x in prepared.demergers:
@@ -235,6 +240,28 @@ def render(result):
     lines += [f"| {arm} | {c['symbol']} | {c['first_frozen']} | {c['last_trade']} | "
               + "; ".join(f"{r['kind']}: {r['source']}" for r in c["records"]) + " |"
               for arm, cases in result["case_ledger"].items() for c in cases]
+    lines += ["", "## Claims on companies not yet listed", "",
+              "The largest share is measured at the rebalances at which the claim waited.", "",
+              "| Arm | Security | First session | Last session | Sessions | Largest share of equity, basket | benchmark |",
+              "|---|---|---|---|---|---|---|"]
+    for arm, got in result["arms"].items():
+        found = {(x["security"], x["first"], x["last"], x["sessions"]): {} for side in ("basket", "benchmark")
+                 for x in got[side]["waiting_claims"]}
+        for side in ("basket", "benchmark"):
+            for x in got[side]["waiting_claims"]:
+                found[x["security"], x["first"], x["last"], x["sessions"]][side] = (
+                    "at no rebalance" if x["largest_share"] is None else f"{x['largest_share']:.6f}")
+        lines += [f"| {arm} | {s} | {a} | {b} | {n} | {shares.get('basket', 'not held')} | {shares.get('benchmark', 'not held')} |"
+                  for (s, a, b, n), shares in sorted(found.items())]
+    lines += ["", "## Later cash and second securities", "", "Amounts are rupees per old share.", "",
+              "| Arm | Security | Part | Counted | Held by |", "|---|---|---|---|---|"]
+    for arm, got in result["arms"].items():
+        found = {}
+        for side in ("basket", "benchmark"):
+            for x in got[side]["parts"]:
+                how = ", ".join(f"{on} {what} {amount:.10g}" for on, what, amount in x["counted"])
+                found.setdefault((x["security"], x["part"], how), []).append(side)
+        lines += [f"| {arm} | {' | '.join(k)} | {' and '.join(sides)} |" for k, sides in sorted(found.items())]
     lines += ["", "## Contributions (12 x mean monthly net return)", "",
               "| Arm | Basket | Benchmark | Difference |", "|---|---|---|---|"]
     lines += [f"| {arm} | {c['basket']:.6f} | {c['benchmark']:.6f} | {c['difference']:.6f} |"

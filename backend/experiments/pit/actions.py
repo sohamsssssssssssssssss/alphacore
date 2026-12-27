@@ -528,7 +528,8 @@ def moved_ex_dates(records):
                 dropped.add(id(old))
     kept = [r for r in records if id(r) not in dropped]
     for a, b in combinations(sorted(kept, key=lambda r: r.ex_date), 2):
-        if (_near(a, b) and not (a.from_text and b.from_text)  # A5 §15: two export rows are two events
+        if (_near(a, b) and a.kind is not Kind.NO_EFFECT  # A11, 18
+                and not (a.from_text and b.from_text)  # A5 §15: two export rows are two events
                 and not (a.separate_evidence or b.separate_evidence)):
             clashes.append((a, b, "no revision and no evidence of two events"))
     kept = []
@@ -591,8 +592,8 @@ def demerger_open(ex_date, sessions, rows):
     raise _error(Reason.NO_OPEN_WITHIN_5, f"no valid open within 5 sessions of {ex_date}")
 
 
-def read_action_export(text):
-    """Equity-series rows of an NSE export. PURPOSE is kept as text; terms are supplied separately."""
+def read_action_export(text, also=frozenset()):
+    """Equity-series rows of an NSE export, and those of the series in `also`. PURPOSE is kept as text; terms are supplied separately."""
     table = list(csv.reader(io.StringIO(text.lstrip("\ufeff"))))
     try:
         if not table or table[0] != EXPORT_HEADER or any(len(r) != len(EXPORT_HEADER) for r in table):
@@ -600,7 +601,7 @@ def read_action_export(text):
         out = []
         for number, cells in enumerate(table[1:], start=2):
             f = dict(zip(EXPORT_HEADER, cells))
-            if f["SERIES"] not in SERIES or f["EX-DATE"] == "-":
+            if f["SERIES"] not in SERIES and f["SERIES"] not in also or f["EX-DATE"] == "-":
                 continue
             out.append({"symbol": f["SYMBOL"], "company": f["COMPANY NAME"], "series": f["SERIES"],
                         "purpose": f["PURPOSE"].strip(), "row": number, "face_value": f["FACE VALUE"].strip(),

@@ -82,12 +82,15 @@ class Prepared:
         self.walk_problems = []  # about held names by construction, so never filtered by scope
         self.walk_raw = []  # the same, still under security ids, for the CASES file
         self.priors, self.idle, self.bases, self.twice, self.matches = [], [], [], [], []
+        conflicts = {}  # security -> undated problems of its swap records
         base = Market(loaded.sessions, loaded.rows, loaded.actions, {}, loaded.terminal, loaded.cessations,
                       loaded.weekend, loaded.reviews, loaded.confirmed)
         for security in sorted(loaded.rows):
             got = simulator.security_events(base, security)
             self.events[security] = got.events
             self.problems += [self._named(p) for p in got.problems]
+            if any(c.kind == "swap" for c in loaded.cessations.get(security, ())):
+                conflicts[security] = [p for p in got.problems if p.on is None]
             self.demergers += got.demergers
             self.idle += got.idle
             self.bases += got.bases
@@ -97,7 +100,8 @@ class Prepared:
         for arm in ARMS:
             market = Market(loaded.sessions, loaded.rows, loaded.actions, loaded.members[arm], loaded.terminal,
                             loaded.cessations, loaded.weekend, loaded.reviews, loaded.confirmed,
-                            loaded.scheme_dates)
+                            loaded.scheme_dates, loaded.part_closes, loaded.part_events, loaded.part_dividends, loaded.part_company,
+                            loaded.part_issuers, loaded.open_cases)
             self.data[arm] = simulator.Data(market, self.events)
             try:
                 self.walks[arm] = simulator.walk(self.data[arm], config)
@@ -115,7 +119,13 @@ class Prepared:
             self.problems += [self._named(p) for p in got.problems]
             self.priors += got.priors
             self.flagged += [(loaded.symbol(security, d), d.isoformat()) for d in got.flagged]
+        for security in sorted(held.keys() & conflicts.keys()):  # A10 §1: its symbol may have had an earlier holder
+            self.walk_raw += conflicts[security]
+            self.walk_problems += [self._named(p) for p in conflicts[security]]
         self.scope = self._scope(held)
+        found = self._open_cases()  # like the walk's: decided by the list, never filtered by scope
+        self.walk_raw += found
+        self.walk_problems += [self._named(p) for p in found]
         primary = self.arm_aborts.get("point_in_time")
         if primary:
             self.problems += primary
@@ -146,14 +156,45 @@ class Prepared:
                     if rows and passes_raw_checks(rows, d.sessions, rank):
                         scope.add({untagged(key)}, d.sessions[max(0, i - 252)],
                                   d.sessions[min(i + 1, len(d.sessions) - 1)])
+
+        new = {c.acquirer for found in d.cessations.values() for c in found if c.listing_date} | {*d.part_company.values()}
+
+        def owned(security, start, end):  # it may have taken its symbol from another company after `start`
+            first = {}
+            for day, symbol in sorted(d.symbols.get(security, {}).items()):
+                first.setdefault(symbol, day)
+            for symbol, day in first.items():
+                scope.add({symbol}, start, end, day)
+            todo = list(first.items()) if security in new else []
+            for symbol, day in todo:  # and the symbols it takes later: a document may use those
+                scope.undated.add(symbol)
+                for c in d.changes:
+                    step = c.new, date.min  # the next change can have any date in the file
+                    if c.old == symbol and c.effective > day and step not in todo:
+                        todo.append(step)
+
         for security, spans in held.items():
             for start, end in spans:
                 last = end if end != d.terminal else d.sessions[-1]
+                if security in new:
+                    owned(security, start, last)
                 scope.add({d.symbol(security, start)}, d.sessions[max(0, index[start] - 252)], last)
         for walk in self.walks.values():  # an acquirer may be on no list and not yet, or never, held
             for security, start, end in walk.claims:
                 scope.add({d.symbol(security, start)}, start, end)
+                owned(security, start, end)
         return scope
+
+    def _open_cases(self):
+        """The open cases of names on a list that pass the raw checks as A2 runs them, by symbol (A11, 17)."""
+        d, ranks = self.loaded, {}
+        for arm in ARMS:
+            for rank, names in d.listed[arm].items():
+                for key, security in names.items():
+                    if security in d.open_cases and key in d.raw and passes_raw_checks(d.raw[key], d.sessions, rank):
+                        ranks[security] = max(rank, ranks.get(security, rank))
+        market = Market(d.sessions, {}, {}, {}, d.terminal, open_cases=d.open_cases)
+        return simulator.open_cases(market, {}, ranks)
 
     def gate(self):
         """(aborting, listed)."""

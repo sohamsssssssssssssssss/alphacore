@@ -32,7 +32,7 @@ def _zip(name, text):
     return buf.getvalue()
 
 
-def bhavcopy(day, series, no_open=(), isins=None):
+def bhavcopy(day, series, no_open=(), isins=None, codes=None):
     """series: {symbol: {day: close}}; PREVCLOSE is the previous raw close."""
     lines = [",".join(HEADER)]
     for symbol, by_day in series.items():
@@ -41,7 +41,7 @@ def bhavcopy(day, series, no_open=(), isins=None):
             prev = by_day[max(earlier)] if earlier else by_day[day]
             c = by_day[day]
             o = 0 if (symbol, day) in no_open else c
-            lines.append(f"{symbol},EQ,{o},{c},{c},{c},{c},{prev},1000000,0,{day:%d-%b-%Y},1,{(isins or {}).get(symbol, 'INE' + symbol)},")
+            lines.append(f"{symbol},{(codes or {}).get(symbol, 'EQ')},{o},{c},{c},{c},{c},{prev},1000000,0,{day:%d-%b-%Y},1,{(isins or {}).get(symbol, 'INE' + symbol)},")
     return _zip("cm.csv", "\n".join(lines) + "\n")
 
 
@@ -59,19 +59,19 @@ def export(rows):
 
 
 def write_archive(root, series=None, days=DAYS, lists=None, export_rows=(), terms=None, no_open=(), isins=None, changes="",
-                  list_days=None):
+                  list_days=None, codes=None):
     series = series or closes()
     files = {}
     for day in days:
         files[f"bhavcopy/cm{day:%d%b%Y}bhav.csv.zip".replace(day.strftime("%b"), day.strftime("%b").upper())] = (
-            bhavcopy(day, series, no_open, isins))
+            bhavcopy(day, series, no_open, isins, *([codes] if codes else [])))
     for y, m in MONTHS:
         last = max(d for d in days if (d.year, d.month) == (y, m))
         dated = (list_days or {}).get((y, m), last)
         files[f"lists/indices_data{last:%b%Y}.zip"] = monthly_list(dated, lists[(y, m)] if lists else NAMES + FILLER)
     files["actions/nse.csv"] = export(export_rows).encode()
     files["symbolchange.csv"] = ("NAME,OLD,NEW,DATE\n" + changes).encode()
-    for name in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations"):
+    for name in ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations", "open_cases"):
         records = (terms or {}).get(name, [])
         files[f"terms/{name}.jsonl"] = "".join(json.dumps(r) + "\n" for r in records).encode()
     files["terms/holidays.json"] = b"{}"
