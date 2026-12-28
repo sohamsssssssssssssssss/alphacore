@@ -407,7 +407,7 @@ def _load(root, universe_path, window):
         if window.start <= day <= window.end:
             files.append((day, path))
     files.sort()
-    current, renamed = {}, {}  # ISIN -> (last day, symbol); (ISIN, symbol, next symbol) -> (last day, first day)
+    current, renamed = {}, []  # ISIN -> (last day, its symbols then); (ISIN, symbol, next symbol, last day, first day)
     for day, path in files:
         if day in by_day or day in weekend_rows:  # A2 §2: a second file is a second row for every name
             raise _abort(Reason.DUPLICATE_ROW, f"two bhavcopy files for {day}: {path}", path)
@@ -419,11 +419,13 @@ def _load(root, universe_path, window):
                     raise _abort(Reason.DUPLICATE_ROW, f"two rows for {r.isin} {r.series} on {day}", path)
                 part_closes[r.isin, r.series][day] = r
         parsed = [r for r in parsed if r.series in SERIES]
+        names = defaultdict(set)
         for r in parsed if day.weekday() < 5 else ():  # every row: one under a symbol no file links is not kept below
-            before = current.get(r.isin)
-            if before and before[1] != r.symbol and before[0] < day:
-                renamed.setdefault((r.isin, before[1], r.symbol), (before[0], day))
-            current[r.isin] = day, r.symbol
+            names[r.isin].add(r.symbol)
+        for isin, now in names.items():  # it may trade under both symbols on one day, or take a symbol twice
+            last, before = current.get(isin, (day, now))
+            renamed += [(isin, a, b, last, day) for b in sorted(now - before) for a in sorted(before)]
+            current[isin] = day, now
         kept = [r for r in parsed if r.symbol in wanted or r.isin in linked]
         (weekend_rows if day.weekday() >= 5 else by_day)[day] = kept
         if day.weekday() < 5:
@@ -456,14 +458,15 @@ def _load(root, universe_path, window):
     lookup.trading = lambda symbol, on: {chains.security_of.get(r.isin) for day in sessions[bisect_left(sessions, on):][:1]
                                          for r in by_day[day] if r.symbol == symbol} - {None}
 
-    broken_names = [(chains.security_of.get(isin, isin), isin, a, b, day) for (isin, a, b), (last, day) in renamed.items()
+    broken_names = [(chains.security_of.get(isin, isin), isin, a, b, day) for isin, a, b, last, day in renamed
                     if (isin in chains.security_of or {a, b} & wanted)
                     and idn.canonical(a, last, changes) != idn.canonical(b, day, changes)]
     if broken_names:  # shortcut: reads every price file again, worth indexing if links are often missing
         whole = {isin: {} for _, isin, *_ in broken_names}
         for day, path in files:
             for r in parse_bhavcopy(archive.read(path), day) if day in by_day else ():
-                if r.isin in whole and (day not in whole[r.isin] or SERIES.index(r.series) < SERIES.index(whole[r.isin][day].series)):
+                if r.isin in whole and valid_observation(r) and (
+                        day not in whole[r.isin] or SERIES.index(r.series) < SERIES.index(whole[r.isin][day].series)):
                     whole[r.isin][day] = r
         broken_names = [(security, a, b, day, whole[isin]) for security, isin, a, b, day in broken_names]
 
