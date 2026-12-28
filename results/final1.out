@@ -1,0 +1,10 @@
+{"key": "21", "head": "39e948d", "by": "test_a_symbol_in_scope_for_undated_problems_only", "secs": 6}
+{"key": "45", "head": "39e948d", "by": "later", "secs": 0}
+{"key": "66", "head": "39e948d", "by": "test_a_part_that_is_also_inside_another_part[Dividend - Rs 8 Per Share-Special Dividend - Rs 8 Per Share]", "secs": 8}
+{"key": "68", "head": "39e948d", "by": "test_a_part_that_is_also_inside_another_part[Dividend - Rs 8 Per Share-Special Dividend - Rs 8 Per Share]", "secs": 10}
+{"key": "103", "head": "39e948d", "by": "test_no_effect_on_a_meeting_alone_needs_no_part", "secs": 21}
+{"key": "119", "head": "39e948d", "by": "test_a_part_the_row_does_not_have_beside_one_it_has", "secs": 7}
+{"key": "142", "head": "39e948d", "by": "test_a_row_tells_the_face_value_exactly_when_it_moves_the_reading[Dividend - Rs 2 Per Share (Stock Split Revised)]", "secs": 7}
+{"key": "154", "head": "39e948d", "by": "test_records_of_parts_that_are_no_two_events[no_effect_scheme]", "secs": 9}
+{"key": "201", "head": "39e948d", "by": "later", "secs": 0}
+{"key": "222", "head": "39e948d", "by": "test_a_row_of_nobody_on_the_first_and_last_day_of_the_coverage[day0-True]", "secs": 8}

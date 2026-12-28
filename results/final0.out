@@ -1,0 +1,14 @@
+{"key": "15", "head": "39e948d", "by": "test_a_symbol_in_scope_for_undated_problems_only", "secs": 5}
+{"key": "38", "head": "39e948d", "by": "later", "secs": 0}
+{"key": "65", "head": "39e948d", "by": "test_a_part_that_is_also_inside_another_part[Dividend - Rs 8 Per Share-Special Dividend - Rs 8 Per Share]", "secs": 7}
+{"key": "67", "head": "39e948d", "by": "test_a_part_that_is_also_inside_another_part[Bonus 1:1-Bonus 1:10]", "secs": 6}
+{"key": "102", "head": "39e948d", "by": "test_no_effect_on_a_meeting_alone_needs_no_part", "secs": 15}
+{"key": "107", "head": "39e948d", "by": "test_two_records_on_one_event_of_which_one_names_it", "secs": 7}
+{"key": "139", "head": "39e948d", "by": "test_a_row_tells_the_face_value_exactly_when_it_moves_the_reading[Capital Reduction]", "secs": 6}
+{"key": "144", "head": "39e948d", "by": "test_a_row_tells_the_face_value_exactly_when_it_moves_the_reading[Dividend - Rs 2 Per Share (Stock Split Revised)]", "secs": 9}
+{"key": "162", "head": "39e948d", "by": "later", "secs": 0}
+{"key": "203", "head": "39e948d", "by": "test_the_named_company_s_last_day_of_trading_is_still_its_own", "secs": 10}
+{"key": "223", "head": "39e948d", "by": "test_a_row_of_nobody_on_the_first_and_last_day_of_the_coverage[day1-True]", "secs": 8}
+{"key": "278", "head": "39e948d", "by": "test_a_faulty_dividend_before_the_first_trade_is_no_problem", "secs": 7}
+{"key": "294", "head": "39e948d", "by": "test_a_case_shows_the_records_of_its_own_company", "secs": 7}
+{"key": "296", "head": "39e948d", "by": "later", "secs": 0}

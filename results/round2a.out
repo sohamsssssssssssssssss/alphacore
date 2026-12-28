@@ -121,3 +121,6 @@
 {"id": 1956, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 199.0}
 {"id": 1954, "verdict": "survived", "by": null, "why": null, "selected": 6, "ran": 6, "secs": 488.4}
 {"id": 1955, "verdict": "survived", "by": null, "why": null, "selected": 6, "ran": 6, "secs": 486.7}
+{"id": 1929, "verdict": "survived", "by": null, "why": null, "selected": 13, "ran": 13, "secs": 1188.9}
+{"id": 1999, "verdict": "caught", "by": "tests/pit/test_vs_reference.py::test_variant_markets_agree[few_targets-basket-INVESTED_GATE]", "why": "TypeError: 'datetime.date' object is not iterable", "selected": 13, "ran": 6, "secs": 221.4}
+{"id": 2001, "verdict": "caught", "by": "tests/pit/test_vs_reference.py::test_variant_markets_agree[few_targets-basket-INVESTED_GATE]", "why": "TypeError: 'datetime.date' object is not iterable", "selected": 13, "ran": 1, "secs": 6.5}
