@@ -529,13 +529,17 @@ def _load(root, universe_path, window):
         """A faulty record is a problem of everyone its symbol may mean, whatever ISIN it states (A12, 4)."""
         problems.extend(Problem(reason, detail, symbol, on, security=s) for s in sorted(lookup.holders(symbol)) or [None])
 
-    def owner(raw, symbol, on, what, row=None):
-        """The company a typed record means (A12, 4): by its ISIN, else the only holder, else that of the row it quotes."""
+    def owner(raw, symbol, on, what, row=None, takes=None):
+        """
+        The company a typed record means (A12, 4): by its ISIN, else the only holder, else that of the row it quotes.
+        takes: the date of the event, if the quoted row has none (`on` is None).
+        """
         among = lookup.holders(symbol)
         if "isin" in raw or not among:
             if (security := chains.security_of.get(raw.get("isin"))) in among:
-                if on and len(among) > 1 and sessions[0] <= on < min(rows.get(security, ()), default=on):
-                    doubt(Reason.UNMATCHED_SYMBOL, f"{what} states the ISIN of a company that first trades later", symbol, on)
+                day = on or takes
+                if day and len(among) > 1 and sessions[0] <= day < min(rows.get(security, ()), default=day):
+                    doubt(Reason.UNMATCHED_SYMBOL, f"{what} states the ISIN of a company that first trades later", symbol, day)
                     return None
                 return security
             problems.append(Problem(Reason.UNMATCHED_ACTION_ROW, f"{what} matches no security", symbol, on))
@@ -647,7 +651,8 @@ def _load(root, universe_path, window):
                 except PitError as exc:  # whose it is cannot rest on a faulty record (A12, 4)
                     if exc.problem.reason in (Reason.UNDOCUMENTED_EVENT, Reason.MISSING_TERMS):
                         doubt(exc.problem.reason, exc.problem.detail, record.symbol, record.ex_date)
-            security = owner(raw, record.symbol, None if undated_row else record.ex_date, "typed action", record.row)
+            security = owner(raw, record.symbol, None if undated_row else record.ex_date, "typed action", record.row,
+                             record.ex_date)
             if security is not None:
                 actions.setdefault(security, []).append(record)
                 # an unevidenced revision must not remove the old record unseen (A3 §11)
