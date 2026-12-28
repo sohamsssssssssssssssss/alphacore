@@ -79,3 +79,26 @@ def test_case_review():
             assert all(r["quote"] for r in c["facts"]["acquirer_face_value_change"]["readings"])
         if c["id"] == "L2-BHARATFIN":
             assert c["events"][9]["quote"] == "8,96,17,781"
+
+
+def test_review_coverage():
+    import csv
+    import json
+
+    root = Path(v.__file__).resolve().parent
+
+    def rows(name):
+        with (root / name).open() as file:
+            return list(csv.DictReader(file))
+
+    cases = json.loads((root / "cases.json").read_bytes())
+    audit = rows("image_audit.csv")
+    sample = [r for r in audit if r["blind_read"]]
+    assert len(audit) == 920 and len(sample) == 60
+    assert {Path(r["file"]).suffix for r in sample} == {".pdf", ".zip", ".json", ".dat"}
+    misses = rows("quote_review.csv")
+    for status, reviewed in [("page image", audit), ("unverified", rows("quote_fixes.csv"))]:
+        assert sorted(r["path"] for r in reviewed) == sorted(r["path"] for r in misses if r["status"] == status)
+    searches = rows("search_log.csv")
+    assert len(searches) == 28 and all(r["finder"] and r["checker"] for r in searches)
+    assert {r["case"] for r in rows("pr62_comparison.csv")} == {c["id"] for c in cases}

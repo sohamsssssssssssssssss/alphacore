@@ -1,148 +1,148 @@
-case,PR62,PR64 input as committed,PR64 stop reason,PR64 without verified_by for diagnosis,difference from PR62 or first blocking check
-L1-BEL-2019-03-19,none,blocked,events[0]: unknown field verified_by,none,
-L1-GRINFRA-2022-11-17,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=2022-11-17. event_type: none_declared
-L1-JSWENERGY-2017-06-30,record,blocked,events[0]: unknown field verified_by,blocked,event_type.quote_verified must be true
-L1-LAKSHVILAS-2014-07-25,record,blocked,events[0]: unknown field verified_by,open,"Added open_cases.jsonl with from=2014-07-25. compound row, waits for Amendment 12"
-L1-MOIL-2022-02-17,open,blocked,events[0]: unknown field verified_by,open,"Added open_cases.jsonl with from=2022-02-17. the documents give ex-date 2022-02-24, the export row 2022-02-17"
-L1-NFL-2017-09-19,record,blocked,events[0]: unknown field verified_by,blocked,cash_payment_date.quote_verified must be true
-L1-SINTEX-2016-08-08,record,blocked,events[0]: unknown field verified_by,open,"Added open_cases.jsonl with from=2016-08-08. compound row, waits for Amendment 12"
-L1-VEDL-2022-03-09,record,blocked,events[0]: unknown field verified_by,record,
-L1-VIPIND-2022-03-08,record,blocked,events[0]: unknown field verified_by,record,
-L2-ABGSHIP,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-ABIRLANUVO,record,blocked,events[0]: unknown field verified_by,record,
-L2-ADVANTA,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. merger also issues 3 UPL preference shares per share to equity holders; a swap record holds only the acquirer's shares and cash
-L2-ALBK,record,blocked,events[0]: unknown field verified_by,record,
-L2-ALOKTEXT,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. capital reduction with no dated ratio and no export row that states it
-L2-AMTEKAUTO,open,blocked,events[0]: unknown field verified_by,open,"Added open_cases.jsonl with from=unknown. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
-L2-ANDHRABANK,record,blocked,events[0]: unknown field verified_by,record,
-L2-BHARATFIN,record,blocked,events[0]: unknown field verified_by,blocked,events[9].quote_verified must be true
-L2-BRFL,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. traded weekly after the suspension; no document gives the date of the later stop
-L2-CAIRN,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. merger also issues redeemable preference shares to equity holders; a swap record holds only the acquirer's shares and cash
-L2-CAPF,record,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L2-CASTEXTECH,open,blocked,events[0]: unknown field verified_by,open,"Added open_cases.jsonl with from=unknown. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
-L2-CASTROL,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. cash_available_date: not found
-L2-CMC,record,blocked,events[0]: unknown field verified_by,record,
-L2-COFFEEDAY,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-COREEDUTEC,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-CORPBANK,record,blocked,events[0]: unknown field verified_by,record,
-L2-COX&KINGS,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-DALMIABHA,record,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L2-DENABANK,record,blocked,events[0]: unknown field verified_by,record,
-L2-DHFL,open,blocked,events[0]: unknown field verified_by,open,"Added open_cases.jsonl with from=unknown. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
-L2-DISHMAN,record,blocked,events[0]: unknown field verified_by,record,"cessations.jsonl swap 2017-03-17: listing_date added (2017-09-21), listing_source added (https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv sha256 c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce)"
-L2-DRDATSONS,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-ELDERPHARM,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-EQUITAS,record,blocked,events[0]: unknown field verified_by,record,
-L2-ERAINFRA,record,blocked,events[0]: unknown field verified_by,record,
-L2-ESSAROIL,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. amount and payment date of the additional cash
-L2-FKONCO,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. offer_paid_by: not found
-L2-FRETAIL,record,blocked,events[0]: unknown field verified_by,record,
-L2-FUTUREVENT,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. capital reduction with no dated ratio and no export row that states it
-L2-GAMMONIND,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-GDL,record,blocked,events[0]: unknown field verified_by,record,"cessations.jsonl swap 2021-12-28: listing_date added (2022-03-22), listing_source added (https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv sha256 c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce)"
-L2-GEODESIC,record,blocked,events[0]: unknown field verified_by,record,
-L2-GEOMETRIC,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. merger also issues 3D PLM preference or equity shares to equity holders; a swap record holds only the acquirer's shares and cash
-L2-GITANJALI,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. traded weekly after the suspension; no document gives the date of the later stop
-L2-GRUH,record,blocked,events[0]: unknown field verified_by,record,
-L2-GSKCONS,record,blocked,events[0]: unknown field verified_by,record,
-L2-GTOFFSHORE,record,blocked,events[0]: unknown field verified_by,record,
-L2-GUJNRECOKE,record,blocked,events[0]: unknown field verified_by,record,
-L2-GUJRATGAS,record,blocked,events[0]: unknown field verified_by,record,
-L2-GVKPIL,none,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-HDIL,none,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-HEXAWARE,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. offer_paid_by: not found
-L2-INGVYSYABK,record,blocked,events[0]: unknown field verified_by,record,
-L2-INNOIND,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-INOXLEISUR,record,blocked,events[0]: unknown field verified_by,record,
-L2-IVRCLINFRA,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-JBFIND,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-JMTAUTOLTD,record,blocked,events[0]: unknown field verified_by,record,
-L2-JPINFRATEC,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. cash_per_share: not found
-L2-JSLHISAR,record,blocked,events[0]: unknown field verified_by,record,
-L2-JSWISPAT,record,blocked,events[0]: unknown field verified_by,record,
-L2-JYOTISTRUC,none,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-KEMROCK,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-KGL,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-KSK,record,blocked,events[0]: unknown field verified_by,record,
-L2-KSOILS,record,blocked,events[0]: unknown field verified_by,record,
-L2-KWALITY,open,blocked,events[0]: unknown field verified_by,open,"Added open_cases.jsonl with from=unknown. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
-L2-LAKSHVILAS,record,blocked,events[0]: unknown field verified_by,record,
-L2-LITL,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-MANDHANA,record,blocked,events[0]: unknown field verified_by,record,
-L2-MANPASAND,record,blocked,events[0]: unknown field verified_by,record,
-L2-MAXINDIA,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. merger also issues 1 Advaita share per 5 shares to equity holders; a swap record holds only the acquirer's shares and cash
-L2-MERCATOR,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-MINDTREE,record,blocked,events[0]: unknown field verified_by,record,
-L2-MONNETISPA,record,blocked,events[0]: unknown field verified_by,record,
-L2-MONSANTO,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. shares_available_date: not found
-L2-NITINFIRE,record,blocked,events[0]: unknown field verified_by,record,
-L2-ONELIFECAP,none,blocked,share_events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-OPTOCIRCUI,open,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-ORBITCORP,record,blocked,events[0]: unknown field verified_by,record,
-L2-ORCHIDPHAR,record,blocked,events[0]: unknown field verified_by,record,
-L2-ORIENTBANK,record,blocked,events[0]: unknown field verified_by,record,
-L2-POLARIS,open,blocked,events[0]: unknown field verified_by,blocked,announced_date.quote_verified must be true
-L2-PSL,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-PUNJLLOYD,record,blocked,events[0]: unknown field verified_by,blocked,plan_approved_date.quote_verified must be true
-L2-RANBAXY,record,blocked,events[0]: unknown field verified_by,record,
-L2-RCOM,none,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-REIAGROLTD,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-RELCAPITAL,record,blocked,events[0]: unknown field verified_by,record,
-L2-ROLTA,record,blocked,events[0]: unknown field verified_by,record,
-L2-RUCHISOYA,record,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L2-SBBJ,record,blocked,events[0]: unknown field verified_by,record,
-L2-SBT,record,blocked,events[0]: unknown field verified_by,record,
-L2-SECURKLOUD,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-SHASUNPHAR,record,blocked,events[0]: unknown field verified_by,record,
-L2-SHILPI,record,blocked,events[0]: unknown field verified_by,blocked,event_type.readings[0].quote_verified must be true
-L2-SHREEASHTA,record,blocked,events[0]: unknown field verified_by,record,
-L2-SHRENUJ,record,blocked,events[0]: unknown field verified_by,record,
-L2-SHRIRAMCIT,record,blocked,events[0]: unknown field verified_by,record,
-L2-SINTEX,open,blocked,events[0]: unknown field verified_by,open,"Added open_cases.jsonl with from=unknown. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
-L2-SKUMARSYNF,record,blocked,events[0]: unknown field verified_by,record,
-L2-SREINFRA,record,blocked,events[0]: unknown field verified_by,record,
-L2-SUJANATOW,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. effective_date: not found
-L2-SUPPETRO,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. cash_available_date: not found
-L2-SUPREMEINF,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-SYNDIBANK,record,blocked,events[0]: unknown field verified_by,record,
-L2-TATASTLBSL,record,blocked,events[0]: unknown field verified_by,record,
-L2-TECHNO,record,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L2-TUBEINVEST,open,blocked,events[0]: unknown field verified_by,open,Added open_cases.jsonl with from=unknown. capital reduction with no dated ratio and no export row that states it
-L2-TULIP,record,blocked,events[0]: unknown field verified_by,record,
-L2-UBHOLDINGS,record,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-UJJIVAN,record,blocked,events[0]: unknown field verified_by,record,
-L2-UNITEDBNK,record,blocked,events[0]: unknown field verified_by,record,
-L2-UTTAMSTL,open,blocked,events[0]: unknown field verified_by,open,"Added open_cases.jsonl with from=unknown. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
-L2-VARUNSHIP,open,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L2-VIDEOIND,record,blocked,events[0]: unknown field verified_by,blocked,events[11].quote_verified must be true
-L2-VIJAYABANK,record,blocked,events[0]: unknown field verified_by,record,
-L2-WABCOINDIA,none,blocked,events[0]: unknown field verified_by,blocked,holder_outcome.quote_verified must be true
-L2-WYETH,record,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-ABIRLANUVO-2016-01-20,none,blocked,events[0]: unknown field verified_by,none,
-L3-ADANIENT-2015-06-03,none,blocked,events[0]: unknown field verified_by,none,
-L3-ADANIENT-2018-04-05,none,blocked,events[0]: unknown field verified_by,none,
-L3-ADANIENT-2018-09-06,none,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-ARVIND-2015-05-28,none,blocked,events[0]: unknown field verified_by,none,
-L3-BALKRISIND-2015-03-24,none,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-BSOFT-2019-01-24,none,blocked,events[0]: unknown field verified_by,none,
-L3-CENTURYPLY-2013-07-18,none,blocked,events[0]: unknown field verified_by,none,
-L3-CESC-2018-10-30,none,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-CGPOWER-2016-03-15,none,blocked,events[0]: unknown field verified_by,none,
-L3-FRETAIL-2017-11-29,none,blocked,events[0]: unknown field verified_by,none,
-L3-GAYAPROJ-2018-01-30,none,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-GRASIM-2017-07-19,none,blocked,events[0]: unknown field verified_by,none,
-L3-IIFL-2017-10-17,none,blocked,events[0]: unknown field verified_by,none,
-L3-IIFL-2019-05-30,none,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-JINDALSAW-2016-08-25,none,blocked,events[0]: unknown field verified_by,none,
-L3-JSL-2015-11-19,none,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-MARICO-2013-11-01,none,blocked,events[0]: unknown field verified_by,none,
-L3-MASTEK-2015-06-12,none,blocked,events[0]: unknown field verified_by,none,
-L3-MFSL-2016-01-27,none,blocked,events[0]: unknown field verified_by,none,
-L3-RELCAPITAL-2017-09-05,none,blocked,events[0]: unknown field verified_by,none,
-L3-SINTEX-2017-05-25,none,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-STAR-2018-04-06,none,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-STLTECH-2016-06-15,none,blocked,events[0]: unknown field verified_by,none,
-L3-SUNDARMFIN-2018-02-01,none,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-VIYASH-2018-04-06,none,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-WELCORP-2014-02-18,none,blocked,events[0]: unknown field verified_by,blocked,terms_dated.quote_verified must be true
-L3-WIPRO-2013-04-09,none,blocked,events[0]: unknown field verified_by,none,
+case,PR62,A12,difference or rule
+L1-BEL-2019-03-19,none,none,A5 §4 export states terms
+L1-GRINFRA-2022-11-17,open,open,A10 §6 open case. event_type: none_declared
+L1-JSWENERGY-2017-06-30,record,record,dividend part None -> Dividend - Re 0.0 Per Share
+L1-LAKSHVILAS-2014-07-25,record,record,dividend part None -> Dividend Re1/- Per Share. rights part None -> Rights Issue 5:6
+L1-MOIL-2022-02-17,open,open,"A10 §6 open case. the documents give ex-date 2022-02-24, the export row 2022-02-17"
+L1-NFL-2017-09-19,record,record,dividend part None -> Annual General Meeting- Re 0.85 Per Share (Purpose Revised)
+L1-SINTEX-2016-08-08,record,record,dividend part None -> Dividend - Re 0.70/- Per Share. rights part None -> Right 26:151
+L1-VEDL-2022-03-09,record,record,Unchanged
+L1-VIPIND-2022-03-08,record,record,Unchanged
+L2-ABGSHIP,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-ABIRLANUVO,record,record,Unchanged
+L2-ADVANTA,open,open,A10 §6 open case. merger also issues 3 UPL preference shares per share to equity holders; a swap record holds only the acquirer's shares and cash
+L2-ALBK,record,record,Unchanged
+L2-ALOKTEXT,open,open,A10 §6 open case. capital reduction with no dated ratio and no export row that states it
+L2-AMTEKAUTO,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-ANDHRABANK,record,record,Unchanged
+L2-BHARATFIN,record,record,Unchanged
+L2-BRFL,open,open,A10 §6 open case. traded weekly after the suspension; no document gives the date of the later stop
+L2-CAIRN,open,open,A10 §6 open case. merger also issues redeemable preference shares to equity holders; a swap record holds only the acquirer's shares and cash
+L2-CAPF,record,record,Unchanged
+L2-CASTEXTECH,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-CASTROL,open,open,A10 §6 open case. cash_available_date: not found
+L2-CMC,record,record,Unchanged
+L2-COFFEEDAY,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-COREEDUTEC,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-CORPBANK,record,record,Unchanged
+L2-COX&KINGS,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-DALMIABHA,record,open,A10 §6 open case. Scheme implementation does not date the acquirer face value reduction separately. Withheld suspension. Withheld swap
+L2-DENABANK,record,record,Unchanged
+L2-DHFL,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-DISHMAN,record,record,swap listing_date None -> 2017-09-21. swap listing_source None -> https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv sha256 c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce
+L2-DRDATSONS,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-ELDERPHARM,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-EQUITAS,record,record,Unchanged
+L2-ERAINFRA,record,record,Unchanged
+L2-ESSAROIL,open,open,A10 §6 open case. amount and payment date of the additional cash
+L2-FKONCO,open,open,A10 §6 open case. offer_paid_by: not found
+L2-FRETAIL,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-FUTUREVENT,open,open,A10 §6 open case. capital reduction with no dated ratio and no export row that states it
+L2-GAMMONIND,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-GDL,record,record,swap listing_date None -> 2022-03-22. swap listing_source None -> https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv sha256 c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce
+L2-GEODESIC,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-GEOMETRIC,open,open,A10 §6 open case. merger also issues 3D PLM preference or equity shares to equity holders; a swap record holds only the acquirer's shares and cash
+L2-GITANJALI,open,open,A10 §6 open case. traded weekly after the suspension; no document gives the date of the later stop
+L2-GRUH,record,record,Unchanged
+L2-GSKCONS,record,record,Unchanged
+L2-GTOFFSHORE,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-GUJNRECOKE,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-GUJRATGAS,record,record,Unchanged
+L2-GVKPIL,none,none,A2 §1 rename or no cessation
+L2-HDIL,none,none,A2 §1 rename or no cessation
+L2-HEXAWARE,open,open,A10 §6 open case. offer_paid_by: not found
+L2-INGVYSYABK,record,record,Unchanged
+L2-INNOIND,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-INOXLEISUR,record,record,Unchanged
+L2-IVRCLINFRA,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-JBFIND,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-JMTAUTOLTD,record,record,Unchanged
+L2-JPINFRATEC,open,open,A10 §6 open case. cash_per_share: not found
+L2-JSLHISAR,record,record,Unchanged
+L2-JSWISPAT,record,record,Unchanged
+L2-JYOTISTRUC,none,none,A2 §1 rename or no cessation
+L2-KEMROCK,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-KGL,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-KSK,record,record,Unchanged
+L2-KSOILS,record,record,Unchanged
+L2-KWALITY,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-LAKSHVILAS,record,record,Unchanged
+L2-LITL,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-MANDHANA,record,record,Unchanged
+L2-MANPASAND,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-MAXINDIA,open,open,A10 §6 open case. merger also issues 1 Advaita share per 5 shares to equity holders; a swap record holds only the acquirer's shares and cash
+L2-MERCATOR,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-MINDTREE,record,record,Unchanged
+L2-MONNETISPA,record,record,Unchanged
+L2-MONSANTO,open,open,A10 §6 open case. shares_available_date: not found
+L2-NITINFIRE,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-ONELIFECAP,none,none,A2 §1 rename or no cessation
+L2-OPTOCIRCUI,open,open,A10 §6 open case. traded weekly after the suspension; no document gives the date of the later stop
+L2-ORBITCORP,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-ORCHIDPHAR,record,record,Unchanged
+L2-ORIENTBANK,record,record,Unchanged
+L2-POLARIS,open,open,A10 §6 open case. offer_paid_by: not found
+L2-PSL,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-PUNJLLOYD,record,record,Unchanged
+L2-RANBAXY,record,record,Unchanged
+L2-RCOM,none,none,A2 §1 rename or no cessation
+L2-REIAGROLTD,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-RELCAPITAL,record,record,Unchanged
+L2-ROLTA,record,record,Unchanged
+L2-RUCHISOYA,record,record,Unchanged
+L2-SBBJ,record,record,Unchanged
+L2-SBT,record,record,Unchanged
+L2-SECURKLOUD,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-SHASUNPHAR,record,record,Unchanged
+L2-SHILPI,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-SHREEASHTA,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-SHRENUJ,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-SHRIRAMCIT,record,record,Unchanged
+L2-SINTEX,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-SKUMARSYNF,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-SREINFRA,record,record,Unchanged
+L2-SUJANATOW,open,open,A10 §6 open case. effective_date: not found
+L2-SUPPETRO,open,open,A10 §6 open case. cash_available_date: not found
+L2-SUPREMEINF,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-SYNDIBANK,record,record,Unchanged
+L2-TATASTLBSL,record,record,Unchanged
+L2-TECHNO,record,record,Unchanged
+L2-TUBEINVEST,open,open,A10 §6 open case. capital reduction with no dated ratio and no export row that states it
+L2-TULIP,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-UBHOLDINGS,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-UJJIVAN,record,record,Unchanged
+L2-UNITEDBNK,record,record,Unchanged
+L2-UTTAMSTL,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-VARUNSHIP,open,open,A10 §6 open case. effective_date: not found
+L2-VIDEOIND,record,open,A10 §6 open case. holder_outcome: none_documented. Withheld suspension
+L2-VIJAYABANK,record,record,Unchanged
+L2-WABCOINDIA,none,none,A2 §1 rename or no cessation
+L2-WYETH,record,record,Unchanged
+L3-ABIRLANUVO-2016-01-20,none,none,A5 §1 continuing scheme
+L3-ADANIENT-2015-06-03,none,none,A5 §1 continuing scheme
+L3-ADANIENT-2018-04-05,none,none,A5 §1 continuing scheme
+L3-ADANIENT-2018-09-06,none,none,A5 §1 continuing scheme
+L3-ARVIND-2015-05-28,none,none,A5 §1 continuing scheme
+L3-BALKRISIND-2015-03-24,none,none,A5 §1 continuing scheme
+L3-BSOFT-2019-01-24,none,none,A5 §1 continuing scheme
+L3-CENTURYPLY-2013-07-18,none,none,A5 §1 continuing scheme
+L3-CESC-2018-10-30,none,none,A5 §1 continuing scheme
+L3-CGPOWER-2016-03-15,none,none,A5 §1 continuing scheme
+L3-FRETAIL-2017-11-29,none,none,A5 §1 continuing scheme
+L3-GAYAPROJ-2018-01-30,none,none,A5 §1 continuing scheme
+L3-GRASIM-2017-07-19,none,none,A5 §1 continuing scheme
+L3-IIFL-2017-10-17,none,none,A5 §1 continuing scheme
+L3-IIFL-2019-05-30,none,none,A5 §1 continuing scheme
+L3-JINDALSAW-2016-08-25,none,none,A5 §1 continuing scheme
+L3-JSL-2015-11-19,none,none,A5 §1 continuing scheme
+L3-MARICO-2013-11-01,none,none,A5 §1 continuing scheme
+L3-MASTEK-2015-06-12,none,none,A5 §1 continuing scheme
+L3-MFSL-2016-01-27,none,none,A5 §1 continuing scheme
+L3-RELCAPITAL-2017-09-05,none,none,A5 §1 continuing scheme
+L3-SINTEX-2017-05-25,none,none,A5 §1 continuing scheme
+L3-STAR-2018-04-06,none,none,A5 §1 continuing scheme
+L3-STLTECH-2016-06-15,none,none,A5 §1 continuing scheme
+L3-SUNDARMFIN-2018-02-01,none,none,A5 §1 continuing scheme
+L3-VIYASH-2018-04-06,none,none,A5 §1 continuing scheme
+L3-WELCORP-2014-02-18,none,none,A5 §1 continuing scheme
+L3-WIPRO-2013-04-09,none,none,A5 §1 continuing scheme

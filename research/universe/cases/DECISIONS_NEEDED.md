@@ -1,6 +1,8 @@
 # Test #17: choices the rules do not settle
 
-Prepared 26 December 2026. No prices were read and nothing was run. Nothing here has been decided: each case below is in `not_converted.csv` (or, for category 9, has a record that may stop the run).
+This historical list covers PR #62. See the [current review](REVIEW.md) for the later changes.
+
+Prepared 26 December 2026. No prices were read and nothing was run. Nothing here has been decided: each case below is in the PR #62 version of `not_converted.csv` (or, for category 9, has a record that may stop the run).
 
 **What "no record" costs.** The converter writes all of a company's records or none, so an open case also loses its suspension record. In a run, a name in scope with no record either aborts or is carried to the terminal mark (Amendment 2 section 1, "Terminal mark" and "Evidence"). Which names are in scope is not known and was not looked at.
 
