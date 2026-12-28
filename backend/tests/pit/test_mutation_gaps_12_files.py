@@ -384,7 +384,7 @@ def test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date(tmp_p
              rows=[("N10", DIV, None, company)], actions=[{**CLEARS, "symbol": "N10", "isin": "INEB"}],
              cessations=[paid_out(STOP, "N10", isin="INEA"), suspension(s="N10", isin="INEA")])
     assert company != "Alpha Ltd." or undocumented(got) == {"INEA"}  # its row by name, so the record does not clear it
-    assert {p.security for p in got.loaded.problems if "first trades later" in p.detail} == {"INEA", "INEB"}
+    assert {(p.security, p.on) for p in got.loaded.problems if "first trades later" in p.detail} == {("INEA", EX), ("INEB", EX)}
     assert not got.loaded.actions.get("INEB") and got.reasons
 
 
