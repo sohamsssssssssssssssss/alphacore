@@ -1,6 +1,6 @@
 """Boundaries of Amendment 12 on made-up markets that mutants of the changed lines survived. See test_amendment_12."""
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -13,7 +13,7 @@ from experiments.pit.bhavcopy import Row
 from experiments.pit.inputs import Cessation, Part
 
 from .test_amendment_10 import DOC, E3, MARK, S, W, flat, near, reasons, returns, steps, suspended, swap, world
-from .test_amendment_12 import E, E1, SIDES, both_abort, cancelled, linked, reduction, split
+from .test_amendment_12 import E, E1, E2, SIDES, both_abort, cancelled, linked, reduction, span, split
 
 
 @pytest.fixture(params=SIDES)
@@ -197,3 +197,92 @@ def test_a_part_nobody_can_settle_of_a_cancelled_company_that_trades_after_the_m
     m = world(lambda i: 100.0 if i < E else 70.0 if i == E or i >= MARK + 2 else None, {},
               [reduction(E, parts=(part,)), cancelled(E + 1), suspended(S[E])])
     both_abort(m, Reason.MISSING_TERMS)
+
+
+# ------------------------------------------------------------ what the walk finds, and on which company and date
+
+def walked(m):
+    return simulator.walk(simulator.Data(m), SIDES["benchmark"][0])
+
+
+def found(m):
+    return {(p.reason, p.symbol, p.on) for p in walked(m).problems}
+
+
+def test_a_cancelled_company_that_trades_again():
+    both_abort(world(lambda i: 100.0 if i <= W or i >= W + 21 else None, {}, [cancelled(W + 3), suspended(S[W + 1])]), Reason.CONFLICTING_EVIDENCE)
+
+
+def test_new_shares_of_a_reduction_that_were_cancelled_and_trade_again():
+    # dark at E3, where the 30 in cash and the worthless new share replace the holding; both trade again by the mark
+    m = world(lambda i: 100.0 if i <= W else 70.0 if i >= E3 + 2 else None, {}, [reduction(W, share=MARK + 9), cancelled(W + 6), suspended(S[W + 1])])
+    both_abort(m, Reason.CONFLICTING_EVIDENCE)
+
+
+@pytest.mark.parametrize("k, reason", [(0, Reason.SAME_DAY_ORDER), (3, Reason.NO_ACQUIRER_CLOSE)])
+def test_a_swap_into_the_own_shares_and_a_reduction(k, reason):
+    m = world(flat(until=W), {}, [reduction(W - k), swap(S[W], acquirer="A"), suspended(S[W])])
+    assert found(m) == {(reason, "A", S[W])}
+
+
+@pytest.mark.parametrize("change", [W - 10, 200])  # 200: on the date of the terms
+def test_an_isin_change_since_the_terms_of_a_cash_record(change):
+    record = Cessation("A", "cash", "s", effective=S[W], cash_per_share=100.0, cash_date=S[W], terms_dated=DOC)
+    m = replace(world(flat(until=W), {}, [record, suspended(S[W])]), link_dates={"A": {S[change]}})
+    assert found(m) == {(Reason.MISSING_TERMS, "A", S[W])}
+
+
+def test_an_acquirer_without_a_close_is_a_problem_of_the_old_company():
+    m = world(flat(until=W), {"ACQ": flat(50.0, start=W + 20)}, [swap(S[W], 2.0), suspended(S[W])])
+    assert found(replace(m, link_dates={"ACQ": {S[190]}})) == {(Reason.NO_ACQUIRER_CLOSE, "A", S[W])}
+
+
+def test_a_reduction_on_the_day_the_shares_were_bought():
+    both_abort(world(flat(until=E1 + 1), {}, [reduction(E1), suspended(S[E1 + 1])]), Reason.EFFECTIVE_ON_EXECUTION)
+
+
+def test_a_swap_before_the_mark_that_a_cancellation_follows_after_it():
+    # the terms are from before a split of the old shares, and nothing says that they count it
+    m = world(steps((0, 100.0), (E3 + 3, 50.0), until=E3 + 9), {"ACQ": flat()},
+              [swap(S[E3 + 14]), cancelled(MARK + 8), suspended(S[E3 + 9])], actions={"A": [split("A", E3 + 3)]})
+    both_abort(m, Reason.MISSING_TERMS)
+
+
+def test_a_reduction_to_nothing_before_the_mark(side):
+    assert returns(world(flat(until=E3 + 3), {}, [reduction(E3 + 2, 0.0, 0.0), suspended(S[E3 + 3])]), side) == near(0, 0, -side[1])
+
+
+# ------------------------------------------------------------ which dates are in scope
+
+@pytest.mark.parametrize("share", [W, E3])
+def test_shares_of_a_swap_are_held_until_the_sale(share):
+    # delivered and sold at E3: ACQ is on no list, and what happens to it later is nobody's problem
+    m = world(flat(until=W), {"ACQ": flat(50.0)}, [swap(S[W], 2.0, S[share]), suspended(S[W])])
+    assert walked(m).held["ACQ"] == [(S[E2], S[E3])]
+
+
+def test_shares_worth_their_close_on_the_mark_are_not_held():
+    m = world(flat(until=MARK), {"ACQ": flat(50.0)}, [swap(S[MARK], 2.0), suspended(S[MARK])])
+    assert "ACQ" not in walked(m).held
+
+
+def test_the_close_that_values_a_claim_five_sessions_later_is_in_scope():
+    monday = next(i for i in range(E2 + 1, E3) if S[i].weekday() == 0)
+    m = world(flat(until=monday), {"ACQ": lambda i: None if monday - 3 <= i < monday + 5 else 50.0},
+              [swap(S[monday] - timedelta(1), 2.0), suspended(S[monday])])
+    assert span(m) == (DOC, S[monday + 5])
+
+
+def test_shares_dated_before_the_swap_are_due_on_its_effective_session():
+    m = world(flat(until=E3 + 9), {"ACQ": flat(50.0)}, [swap(S[E3 + 14], 2.0, S[E3]), suspended(S[E3 + 9])])
+    assert span(m) == (DOC, S[E3 + 14])
+
+
+def test_the_terms_of_a_cash_record_before_the_mark_are_in_scope():
+    record = Cessation("A", "cash", "s", effective=S[E3 + 4], cash_per_share=100.0, cash_date=S[E3 + 4], terms_dated=DOC)
+    assert span(world(flat(until=E3 + 4), {}, [record, suspended(S[E3 + 4])]), "A") == (DOC, S[E3 + 4])
+
+
+def test_an_old_company_that_trades_after_the_mark_leaves_its_claim_in_scope():
+    m = world(lambda i: 100.0 if i < E3 + 5 or i >= MARK + 7 else None, {"ACQ": flat(50.0)}, [swap(S[E3 + 5], 2.0), suspended(S[E3 + 5])])
+    assert span(m) == (DOC, S[E3 + 5])
