@@ -71,3 +71,9 @@
 {"key": "1181", "head": "fef859b", "by": "test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]", "tests": 117, "secs": 15}
 {"key": "1185", "head": "fef859b", "by": "SURVIVES", "tests": 117, "secs": 322}
 {"key": "1192", "head": "fef859b", "by": "test_an_isin_change_of_an_acquirer_in_the_year_before_its_delivery[-252-True]", "tests": 117, "secs": 37}
+{"key": "1306", "head": "fef859b", "by": "SURVIVES", "tests": 250, "secs": 371}
+{"key": "1555", "head": "fef859b", "by": "SURVIVES", "tests": 120, "secs": 99}
+{"key": "1689", "head": "fef859b", "by": "test_a_later_cancellation_of_the_old_company_leaves_the_claim_on_the_acquirer[basket-368]", "tests": 5, "secs": 5}
+{"key": "1868", "head": "fef859b", "by": "test_new_shares_cancelled_between_two_executions_before_their_delivery[basket]", "tests": 223, "secs": 13}
+{"key": "1905", "head": "fef859b", "by": "test_a_cancelled_company_that_trades_again", "tests": 23, "secs": 5}
+{"key": "2119", "head": "fef859b", "by": "SURVIVES", "tests": 33, "secs": 50}

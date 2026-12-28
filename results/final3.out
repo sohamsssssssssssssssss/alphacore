@@ -68,3 +68,32 @@
 {"key": "221", "head": "fef859b", "by": "test_a_row_of_nobody_on_the_first_and_last_day_of_the_coverage[day2-False]", "tests": 35, "secs": 3}
 {"key": "1175", "head": "fef859b", "by": "SURVIVES", "tests": 117, "secs": 323}
 {"key": "1180", "head": "fef859b", "by": "test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]", "tests": 117, "secs": 18}
+{"key": "1184", "head": "fef859b", "by": "SURVIVES", "tests": 117, "secs": 358}
+{"key": "1191", "head": "fef859b", "by": "test_an_isin_change_of_an_acquirer_in_the_year_before_its_delivery[-252-True]", "tests": 117, "secs": 24}
+{"key": "1305", "head": "fef859b", "by": "test_a_reduction_after_the_mark_of_a_name_that_trades_again_is_worth_its_first_close[basket]", "tests": 250, "secs": 5}
+{"key": "1554", "head": "fef859b", "by": "test_an_isin_change_of_the_company_that_pays_cash[benchmark]", "tests": 120, "secs": 5}
+{"key": "1685", "head": "fef859b", "by": "test_a_later_cancellation_of_the_old_company_leaves_the_claim_on_the_acquirer[basket-368]", "tests": 19, "secs": 3}
+{"key": "1846", "head": "fef859b", "by": "SURVIVES", "tests": 23, "secs": 22}
+{"key": "1902", "head": "fef859b", "by": "test_a_cancelled_company_that_trades_again", "tests": 49, "secs": 4}
+{"key": "2083", "head": "fef859b", "by": "test_a_reduction_on_the_mark_is_in_scope_from_its_document_on", "tests": 223, "secs": 4}
+{"key": "2125", "head": "fef859b", "by": "SURVIVES", "tests": 20, "secs": 16}
+{"key": "382", "head": "fef859b", "by": "test_a_blank_part_is_a_schema_error", "tests": 118, "secs": 4}
+{"key": "404", "by": "line rewritten by a fix"}
+{"key": "446", "head": "fef859b", "by": "test_two_missing_renames_of_which_the_first_is_before_the_ranking_year", "tests": 36, "secs": 5}
+{"key": "486", "head": "fef859b", "by": "test_a_new_company_that_trades_only_in_bz[change2-True]", "tests": 41, "secs": 24}
+{"key": "494", "head": "fef859b", "by": "test_a_record_dated_before_the_first_trade_of_the_only_holder", "tests": 117, "secs": 7}
+{"key": "600", "head": "fef859b", "by": "test_the_old_company_of_a_listing_is_the_only_one_of_its_symbol", "tests": 4, "secs": 4}
+{"key": "723", "head": "fef859b", "by": "test_a_typed_dividend_of_a_second_security", "tests": 39, "secs": 88}
+{"key": "750", "head": "fef859b", "by": "test_a_later_circular_replaces_a_record_without_its_amount", "tests": 37, "secs": 72}
+{"key": "932", "head": "fef859b", "by": "test_a_typed_bonus_does_not_change_the_face_value", "tests": 23, "secs": 22}
+{"key": "954", "head": "fef859b", "by": "test_a_reduction_without_a_date_leaves_the_face_value_known", "tests": 13, "secs": 19}
+{"key": "N1", "head": "fef859b", "by": "test_more_than_two_single_rows_need_a_document[two stated types]", "tests": 566, "secs": 5}
+{"key": "N6", "head": "fef859b", "by": "test_more_than_two_single_rows_need_a_document[two stated types]", "tests": 566, "secs": 4}
+{"key": "N11", "head": "fef859b", "by": "test_two_missing_renames_of_which_the_first_is_before_the_ranking_year", "tests": 32, "secs": 5}
+{"key": "N16", "head": "fef859b", "by": "test_a_row_without_volume_beside_a_trade_does_not_hide_a_missing_rename", "tests": 1, "secs": 8}
+{"key": "N21", "head": "fef859b", "by": "test_two_missing_renames_of_which_the_first_is_before_the_ranking_year", "tests": 32, "secs": 4}
+{"key": "N26", "head": "fef859b", "by": "test_the_raw_check_of_a_missing_rename_uses_the_eq_row[order1]", "tests": 9, "secs": 4}
+{"key": "N30", "head": "fef859b", "by": "test_a_record_that_states_a_company_not_yet_trading_aborts", "tests": 26, "secs": 93}
+{"key": "N36", "head": "fef859b", "by": "test_a_record_dated_before_the_first_trade_of_the_only_holder", "tests": 1, "secs": 7}
+{"key": "N41", "head": "fef859b", "by": "test_a_record_dated_before_the_first_trade_of_the_only_holder", "tests": 42, "secs": 6}
+{"key": "N48", "head": "fef859b", "by": "test_a_record_that_states_the_later_company_before_and_on_its_first_day[day0-True]", "tests": 40, "secs": 26}

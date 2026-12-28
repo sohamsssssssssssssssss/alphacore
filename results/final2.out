@@ -69,3 +69,13 @@
 {"key": "1172", "head": "fef859b", "by": "test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]", "tests": 117, "secs": 14}
 {"key": "1179", "head": "fef859b", "by": "test_an_isin_change_after_the_sale[1-False]", "tests": 117, "secs": 93}
 {"key": "1183", "head": "fef859b", "by": "SURVIVES", "tests": 117, "secs": 347}
+{"key": "1189", "head": "fef859b", "by": "SURVIVES", "tests": 117, "secs": 341}
+{"key": "1198", "head": "fef859b", "by": "test_an_unreadable_row_of_an_acquirer_under_its_old_symbol", "tests": 31, "secs": 37}
+{"key": "1553", "head": "fef859b", "by": "test_an_isin_change_of_the_company_that_pays_cash[benchmark]", "tests": 120, "secs": 8}
+{"key": "1569", "head": "fef859b", "by": "test_two_records_are_a_conflict_also_when_the_acquirer_never_closes", "tests": 111, "secs": 5}
+{"key": "1829", "head": "fef859b", "by": "SURVIVES", "tests": 49, "secs": 27}
+{"key": "1901", "head": "fef859b", "by": "test_a_cancelled_company_that_trades_again", "tests": 25, "secs": 4}
+{"key": "1911", "head": "fef859b", "by": "test_shares_of_a_swap_are_held_until_the_sale[331]", "tests": 16, "secs": 3}
+{"key": "2122", "head": "fef859b", "by": "SURVIVES", "tests": 37, "secs": 51}
+{"key": "359", "head": "fef859b", "by": "test_a_company_that_traded_for_one_day_before_its_later_symbol", "tests": 13, "secs": 5}
+{"key": "399", "head": "fef859b", "by": "test_another_name_on_a_saturday_is_no_missing_rename", "tests": 117, "secs": 187}
