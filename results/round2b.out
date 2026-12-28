@@ -11,3 +11,5 @@
 {"id": 1189, "verdict": "survived", "by": null, "why": null, "selected": 341, "ran": 341, "secs": 1987.5}
 {"id": 1483, "verdict": "survived", "by": null, "why": null, "selected": 702, "ran": 702, "secs": 2003.9}
 {"id": 326, "verdict": "caught", "by": "tests/pit/test_amendment_12_files.py::test_a_symbol_taken_after_the_data_counts_as_held", "why": "experiments.pit.aborts.PitAbort: SCHEMA: KeyError: 'INEN10'", "selected": 448, "ran": 35, "secs": 165.4}
+{"id": 2119, "verdict": "survived", "by": null, "why": null, "selected": 411, "ran": 411, "secs": 1051.4}
+{"id": 1846, "verdict": "survived", "by": null, "why": null, "selected": 533, "ran": 533, "secs": 1152.8}
