@@ -2,3 +2,6 @@
 {"id": 140, "verdict": "survived", "by": null, "why": null, "selected": 174, "ran": 174, "secs": 873.7}
 {"id": 153, "verdict": "timeout", "by": "tests/pit/test_amendment_12_files.py::test_a_record_that_does_not_name_its_part_aborts[record1-MISSING_TERMS]", "why": null, "selected": 652, "ran": null, "secs": 102.8}
 {"id": 155, "verdict": "timeout", "by": "tests/pit/test_amendment_12_files.py::test_a_record_that_does_not_name_its_part_aborts[record1-MISSING_TERMS]", "why": null, "selected": 658, "ran": null, "secs": 102.4}
+{"id": 212, "verdict": "timeout", "by": "tests/pit/test_amendment_12_files.py::test_a_record_that_does_not_name_its_part_aborts[record1-MISSING_TERMS]", "why": null, "selected": 208, "ran": null, "secs": 101.9}
+{"id": 221, "verdict": "timeout", "by": "tests/pit/test_amendment_12_files.py::test_a_record_that_does_not_name_its_part_aborts[record1-MISSING_TERMS]", "why": null, "selected": 192, "ran": null, "secs": 103.2}
+{"id": 234, "verdict": "caught", "by": "tests/pit/test_amendment_12_files.py::test_a_typed_record_with_an_isin_settles_the_row_it_quotes", "why": "AssertionError: assert None == [0, 0, 0, 0, 0]\n +  where None = namespace(loaded=Loaded(sessions=[datetime.date(2012, 4, 2), datetime.date(2012, 4, 3), datetime.date(2012, 4, 4), dat...list date', sym", "selected": 192, "ran": 42, "secs": 205.8}
