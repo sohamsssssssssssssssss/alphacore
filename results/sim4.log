@@ -61,3 +61,4 @@
 2179 simulator.py 1486 swap name -> caught by test_a_dividend_beside_a_reduction_with_no_later_close[benchmark-351-7.0-30.0-373]
 2182 simulator.py 1486 off by one -> SURVIVES
 2183 simulator.py 1486 off by one -> caught by test_a_dividend_beside_a_reduction_with_no_later_close[benchmark-349-10.0-27.0-350]
+1955 simulator.py 1173 drop condition -> SURVIVES

@@ -110,3 +110,6 @@
 {"id": 1854, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 49.6}
 {"id": 1749, "verdict": "survived", "by": null, "why": null, "selected": 9, "ran": 9, "secs": 1028.4}
 {"id": 1747, "verdict": "survived", "by": null, "why": null, "selected": 9, "ran": 9, "secs": 1056.3}
+{"id": 1904, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 208.6}
+{"id": 1921, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 50.0}
+{"id": 1923, "verdict": "survived", "by": null, "why": null, "selected": 5, "ran": 5, "secs": 234.0}

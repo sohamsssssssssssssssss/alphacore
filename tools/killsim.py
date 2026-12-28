@@ -2,9 +2,10 @@
 import json, os, shutil, subprocess, sys
 from pathlib import Path
 S = Path(__file__).resolve().parent; T = S / "mine3"; R = Path("/home/user/alphacore")
-subprocess.run(["git", "-C", str(T), "checkout", "-q", "--", "."], check=True)
+subprocess.run(["git", "-C", str(T), "checkout", "-q", "-f", "--detach", subprocess.run(["git", "-C", str(R), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()], check=True)
 for f in (R / "backend/tests/pit").glob("*.py"): shutil.copy(f, T / "backend/tests/pit" / f.name)
 ms = {json.loads(l)["id"]: json.loads(l) for l in open(S / "mutants.jsonl")}
+from mapm import move
 JOBS = []
 import pytest, numpy, pandas, pytest_asyncio, asyncio  # noqa
 def run(i, tests):
@@ -24,7 +25,7 @@ for line in open(sys.argv[1]):
     ids, k = line.strip().split(" ", 1)
     for i in map(int, ids.split(",")): JOBS.append((i, ["-k", k, "tests/pit/test_mutation_gaps_12.py"]))
 for i, tests in JOBS:
-    m = ms[i]; p = T / m["file"]; src = p.read_bytes()
+    m = move(ms[i]); p = T / m["file"]; src = p.read_bytes()
     p.write_bytes(src[:m["a"]] + m["new"].encode() + src[m["b"]:])
     try: print(i, m["file"].split("/")[-1], m["line"], m["kind"], "->", run(i, tests), flush=True)
     finally: p.write_bytes(src)
