@@ -22,7 +22,7 @@ def run(files, only=None):
     d = os.open("/dev/null", os.O_WRONLY); os.dup2(d, 1); os.dup2(d, 2); f = []
     class P:
         def pytest_collection_modifyitems(s, items):
-            if only: items[:] = [i for i in items if i.nodeid.split("::")[-1] in only]
+            order = {t: n for n, t in enumerate(only)}; items[:] = sorted((i for i in items if i.nodeid in order), key=lambda i: order[i.nodeid])
         def pytest_runtest_logreport(s, report):
             if report.failed: f.append(report.nodeid.split("::")[-1])
         def pytest_collectreport(s, report):
@@ -30,18 +30,24 @@ def run(files, only=None):
     rc = pytest.main(["-q", "-x", "-p", "no:cacheprovider", f"--basetemp={S}/tmpfin{k}", *files], plugins=[P()])
     os.write(w, (f[0] if f else "SURVIVES" if rc == 0 else f"rc {rc}").encode()); os._exit(0)
 SIM = ["tests/pit/test_mutation_gaps_12.py"]; FILES = ["tests/pit/test_missing_renames.py", "tests/pit/test_mutation_gaps_12_files.py"]
+sees = {}  # mutant -> tests that see a difference, measured on the fixed code (cov2)
+for f in (S / "cov2").glob("x.*"):
+    for t, ids in json.loads(f.read_text()).items():
+        for i in ids: sees.setdefault(i, []).append(t)
+import xml.etree.ElementTree as ET
+dur = {t.get("classname").replace(".", "/") + ".py::" + t.get("name"): float(t.get("time")) for t in ET.parse(S / "cov2.xml").iter("testcase")}
 with open(out, "a", buffering=1) as o:
     for j, m in enumerate(ms):
         if j % n != k or m["key"] in done: continue
         if m.get("gone"): o.write(json.dumps({"key": m["key"], "by": "line rewritten by a fix"}) + "\n"); continue
+        i = int(m["id"]) + 100000 * m["key"].startswith("N")
+        t0 = [t for t in sees.get(i, []) if t]
+        whole = m["key"].startswith("N")  # a mutant of a line the fixes wrote: every test counts
+        pick = sorted((t for t in (dur if "" in sees.get(i, []) else t0) if whole or t.split("::")[0] in SIM + FILES), key=lambda t: dur[t])
+        if not pick: o.write(json.dumps({"key": m["key"], "by": "never differs in the new tests", "seen": len(t0)}) + "\n"); continue
         p = T / m["file"]; src = p.read_bytes(); t = time.time()
         assert src[m["a"]:m["b"]].decode() == m["old"]
         p.write_bytes(src[:m["a"]] + m["new"].encode() + src[m["b"]:])
-        try:
-            h = [x.strip() for x in hints.get(m["key"], [])]
-            names = {x.split("[")[0] for x in h}
-            where = [f for f in SIM + FILES if any(f"def {x}(" in (T / "backend" / f).read_text() for x in names)]
-            got = run(where, h) if where else "none"
-            if got in ("none", "SURVIVES", "rc 5"): got = "later" if not os.environ.get("ALL") else run(SIM + FILES if "simulator" in m["file"] else FILES + SIM)
+        try: got = run(sorted({x.split("::")[0] for x in pick}), pick)
         finally: p.write_bytes(src)
-        o.write(json.dumps({"key": m["key"], "head": head[:7], "by": got, "secs": round(time.time() - t)}) + "\n")
+        o.write(json.dumps({"key": m["key"], "head": head[:7], "by": got, "tests": len(pick), "secs": round(time.time() - t)}) + "\n")
