@@ -1032,7 +1032,7 @@ def test_an_undated_problem_of_the_company_that_gave_up_the_acquirer_s_symbol(tm
     ren = [("NEWCO", "XN", DAYS[I[LEGAL] - 130])]
     bad = {"security": "XN", "kind": "reduction", "source": "s", "effective": iso(DAYS[I[LISTED] + 3])}
     got = shared(tmp_path, ren, ren, cessations=[swap(share_date=iso(DAYS[-3])), bad], series={"XN": {d: 80.0 for d in DAYS}}, isins={"XN": "INEX1"})
-    assert gate(got) == set()
+    assert gate(got) == {Reason.MISSING_TERMS}  # XN was NEWCO, so the record may be about the acquirer (Amendment 12, answer 2)
 
 
 def test_an_undated_problem_of_the_acquirer_of_a_plain_swap(tmp_path):

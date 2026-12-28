@@ -91,7 +91,7 @@ def test_two_changes_of_one_date_may_be_one_chain():
 def test_a_company_that_takes_a_symbol_whose_holder_traded_under_it_for_one_day():
     # I1 is R on one session and P from the next; I0 becomes R a week later and is never P
     trades = {"I0": [(5, "Q"), (8, "R"), (12, None)], "I1": [(0, "R"), (1, "P"), (12, None)]}
-    assert holders("P", trades, ("R", "P", 1), ("Q", "R", 8)) == {"I1"}
+    assert holders("P", trades, ("R", "P", 1), ("Q", "R", 8)) == {"I0", "I1"}  # R is an earlier symbol of P (answer 2)
 
 
 def test_a_company_that_traded_for_one_day_before_its_later_symbol():
@@ -241,10 +241,10 @@ def test_a_reduction_on_the_day_the_shares_were_bought():
     both_abort(world(flat(until=E1 + 1), {}, [reduction(E1), suspended(S[E1 + 1])]), Reason.EFFECTIVE_ON_EXECUTION)
 
 
-def test_a_swap_before_the_mark_that_a_cancellation_follows_after_it():
+def test_a_swap_before_the_mark_on_terms_from_before_a_split():
     # the terms are from before a split of the old shares, and nothing says that they count it
     m = world(steps((0, 100.0), (E3 + 3, 50.0), until=E3 + 9), {"ACQ": flat()},
-              [swap(S[E3 + 14]), cancelled(MARK + 8), suspended(S[E3 + 9])], actions={"A": [split("A", E3 + 3)]})
+              [swap(S[E3 + 14]), suspended(S[E3 + 9])], actions={"A": [split("A", E3 + 3)]})
     both_abort(m, Reason.MISSING_TERMS)
 
 
@@ -408,10 +408,10 @@ def cash(on, **given):
 
 
 @pytest.mark.parametrize("dies", [E + 3, MARK])
-def test_a_later_cancellation_of_the_old_company_leaves_the_claim_on_the_acquirer(side, dies):
-    # booked at E3 as one share of ACQ at 100, not yet delivered; A12, 11 is about a company's own reduction only
+def test_a_later_cancellation_of_the_old_company_stops_with_the_claim_not_yet_delivered(dies):
+    # booked at E3 as one share of ACQ at 100; the cancellation contradicts the swap (A12, answer 4)
     m = world(flat(until=W + 1), {"ACQ": flat()}, [swap(S[W], share=S[MARK + 5]), cancelled(dies), suspended(S[W + 1])])
-    assert returns(m, side) == near(0, 0, 0)
+    both_abort(m, Reason.CONFLICTING_EVIDENCE)
 
 
 @pytest.mark.parametrize("share", [E, MARK - 2])
@@ -448,10 +448,10 @@ def test_a_name_that_trades_at_a_later_execution_after_its_record_stops(records,
     both_abort(m, Reason.CONFLICTING_EVIDENCE)
 
 
-def test_a_reduction_after_the_mark_of_a_name_that_trades_again_is_worth_its_first_close(side):
-    # A5, last reading: valued by the first close after the mark, 70, so the 30 in cash is not added
+def test_a_reduction_after_the_mark_of_a_name_that_trades_again_is_worth_its_cash_and_first_close(side):
+    # A12, answer 5: 30 in cash and the first close after the mark, 70
     m = world(lambda i: 100.0 if i < E else 70.0 if i in (MARK + 2, MARK + 12) else None, {}, [reduction(MARK + 2), suspended(S[E])])
-    assert returns(m, side) == near(0, 0, -0.3 * side[1])
+    assert returns(m, side) == near(0, 0, 0)
 
 
 def test_two_records_are_a_conflict_also_when_the_acquirer_never_closes():

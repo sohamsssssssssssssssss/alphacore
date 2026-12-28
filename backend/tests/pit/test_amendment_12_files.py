@@ -317,14 +317,18 @@ def test_a_company_with_no_known_name_that_traded_that_day_is_not_ruled_out(tmp_
     assert Reason.UNMATCHED_SYMBOL in {p.reason for p in got.stop + got.listed}
 
 
-def test_a_company_that_takes_a_symbol_after_its_holder_left_it_does_not_follow_the_holder(tmp_path):
-    # N05 becomes R1, then N06 becomes N05: N06 never has R1, so a record under R1 needs no ISIN
+def test_a_company_that_takes_a_symbol_after_its_holder_left_it_may_be_meant_by_the_holder_s_next_one(tmp_path):
+    # N05 becomes R1, then N06 becomes N05: both had N05, an earlier symbol of R1, so a record under R1 needs its ISIN (answer 2)
     first, then = at(EXEC[0], -20), at(EXEC[0], -12)
-    got = go(tmp_path, {"N05": until(STOP)}, names={}, changes=changed(("N05", "R1", first), ("N06", "N05", then)), renames=[
-        ("\nN05,", "\nR1,", lambda d: d >= first), ("\nN06,", "\nN05,", lambda d: d >= then)], cessations=[
-        {"security": "R1", "kind": "cash", "source": "s", "effective": iso(STOP), "cash_per_share": 100.0, "cash_date": iso(STOP),
-         "terms_dated": iso(at(STOP, -9))}, suspension(s="R1")])
+
+    def paid(tmp, **isin):
+        return go(tmp, {"N05": until(STOP)}, names={}, changes=changed(("N05", "R1", first), ("N06", "N05", then)), renames=[
+            ("\nN05,", "\nR1,", lambda d: d >= first), ("\nN06,", "\nN05,", lambda d: d >= then)], cessations=[
+            {"security": "R1", "kind": "cash", "source": "s", "effective": iso(STOP), "cash_per_share": 100.0, "cash_date": iso(STOP),
+             "terms_dated": iso(at(STOP, -9)), **isin}, suspension(s="R1", **isin)])
+    got = paid(tmp_path, isin="INEN05")
     assert set(got.loaded.cessations) == {"INEN05"} and got.returns == FLAT
+    assert Reason.UNMATCHED_SYMBOL in paid(tmp_path / "b").reasons
 
 
 def test_a_symbol_taken_after_the_data_counts_as_held(tmp_path):

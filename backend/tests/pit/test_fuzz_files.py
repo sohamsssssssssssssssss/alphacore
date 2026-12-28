@@ -350,7 +350,11 @@ class World:
     # ------------------------------------------------------------ the files
 
     def owners(self, symbol):
-        return {c for c in self.companies if any(s == symbol for _, s in c.symbols) or symbol in (c.later, c.via)}
+        """Whoever has the symbol at any time, or an earlier symbol that the changes on file lead to it (A12, answer 2)."""
+        names = [symbol]
+        for name in names:
+            names += [d[0] for k, d, _ in self.docs if k == "change" and d[1] == name and d[0] not in names]
+        return {c for c in self.companies if {s for _, s in c.symbols} & {*names} or {c.later, c.via} & {*names}}
 
     def nameless(self):
         """Is there a row under a symbol of several companies whose own company is on no list? No name can settle it."""
