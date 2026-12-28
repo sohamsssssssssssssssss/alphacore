@@ -345,6 +345,15 @@ def test_a_meeting_left_of_an_undated_row_needs_no_record(tmp_path):
     assert got.returns == FLAT
 
 
+def test_an_undated_row_under_an_unknown_symbol_with_a_listed_company_s_name(tmp_path):
+    # beside it a typed action of an acquirer that never lists in the data, which has nothing to do with the row
+    record = plain(security="N08", acquirer="NEWCO", listing_date=iso(AFTER), listing_source="notice", share_date=iso(AFTER))
+    paid = {"symbol": "NEWCO", "kind": "dividend", "ex_date": iso(EX), "source": "x", "amount": 1.0}
+    got = go(tmp_path, {"N08": until(STOP)}, rows=[("QQ", DIV, None, "N05 Company Ltd."), ("QR", DIV, None, "Z001 Company Ltd.")],
+             cessations=[record, suspension(s="N08")], actions=[paid])
+    assert undocumented(got) == {"INEN05"} and Reason.UNDOCUMENTED_EVENT in got.reasons  # Z001 is listed and never trades
+
+
 def test_a_dividend_without_a_date_does_not_clear_an_undated_row(tmp_path):
     record = {k: v for k, v in CLEARS.items() if k != "ex_date"}
     assert Reason.UNDOCUMENTED_EVENT in undocumented_reasons(go(tmp_path, rows=[("N05", DIV, None)], actions=[record]))
@@ -423,8 +432,9 @@ def test_a_typed_dividend_of_a_second_security(tmp_path):
 @pytest.mark.parametrize("both", [False, True])
 def test_a_typed_dividend_that_quotes_the_company_s_own_row(tmp_path, both):
     # the second security trades as N05 too; the record quotes a row of the company, and `both` have a row with that text
-    record = {"symbol": "N05", "kind": "dividend", "ex_date": iso(EX), "source": "x", "amount": 20.0, "row": DIV}
-    got = with_second(tmp_path, [("N05", "P1", DIV, EX)] * both, traded_as="N05", actions=[record], rows=[("N05", DIV, EX)])
+    row = "Dividend - Rs 19 Per Share"  # which the record corrects to 20
+    record = {"symbol": "N05", "kind": "dividend", "ex_date": iso(EX), "source": "x", "amount": 20.0, "row": row}
+    got = with_second(tmp_path, [("N05", "P1", row, EX)] * both, traded_as="N05", actions=[record], rows=[("N05", row, EX)])
     assert [a.amount for a in got.loaded.actions["INEN05"]] == [20.0]
 
 
