@@ -595,6 +595,21 @@ def test_a_typed_bonus_does_not_change_the_face_value(tmp_path):
     assert face == [10.0] and got.returns == FLAT
 
 
+def test_a_typed_split_that_quotes_its_row_leaves_the_face_value_known(tmp_path):
+    # 100% of 20 on EX, then a split 20 -> 10 that is both a row and a record
+    ex, row = at(EX, 9), "Face Value Split From Rs 20 To Rs 10"
+    record = {"symbol": "N05", "kind": "split", "ex_date": iso(ex), "source": "x", "old_shares": 10, "new_shares": 20, "row": row}
+    got, face = per_cent(tmp_path, [("N05", row, ex)], price={d: 100.0 if d < EX else 80.0 if d < ex else 40.0 for d in DAYS}, actions=[record])
+    assert face == [20.0] and got.returns == FLAT
+
+
+def test_a_reduction_without_a_date_leaves_the_face_value_known(tmp_path):
+    record = {x: v for x, v in paid_out(STOP, "N05", kind="reduction", ratio=1.0, share_date=iso(STOP)).items() if x != "effective"}
+    price = {d: p for d, p in move(EX, 100.0, 90.0).items() if d < STOP}
+    _, face = per_cent(tmp_path, price=price, cessations=[{**record, "suspended": iso(STOP)}, suspension()])
+    assert face == [10.0]
+
+
 @pytest.mark.parametrize("kind, known", [("reduction", False), ("cash", True)])
 def test_a_ledger_reduction_after_the_dividend_hides_the_face_value(tmp_path, kind, known):
     # the terms are dated before the dividend, the record takes effect after it
@@ -647,6 +662,19 @@ def test_a_record_that_says_what_the_text_says_is_reported_as_agreeing(tmp_path,
     typed = {"symbol": "N05", "ex_date": iso(EX), "source": "x", **record}
     (seen,) = go(tmp_path, rows=[("N05", row, EX)], actions=[typed]).loaded.text_overrides
     assert (seen["row"], seen["disagrees"], len(seen["typed"]), len(seen["text"])) == (row, False, 1, 1)
+
+
+def test_two_rows_of_one_event_with_other_numbers_are_one_bonus(tmp_path):
+    got = go(tmp_path, {"N05": move(EX, 100.0, 80.0)}, rows=[("N05", "Bonus 1:4", EX), ("N05", "Bonus 2:8", EX)])
+    assert got.returns == FLAT
+
+
+def test_a_record_of_the_dated_row_of_two_beside_another_dividend(tmp_path):
+    # one text dated and undated, and a record for each: 20 on EX. The special dividend beside them is another 5
+    row = "Interim Dividend - Rs 20 Per Share"
+    got = go(tmp_path, {"N05": move(EX, 100.0, 75.0)}, rows=[("N05", row, None), ("N05", row, EX), ("N05", "Special Dividend - Rs 5 Per Share", EX)],
+             actions=[{**CLEARS, "row": row, "component": "interim"}, {**NOTHING, "row": row}])
+    assert got.returns == FLAT
 
 
 def test_an_open_case_reaches_the_company_its_symbol_led_from_on_its_date(tmp_path):
