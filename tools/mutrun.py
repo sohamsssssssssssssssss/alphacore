@@ -3,6 +3,7 @@ import argparse, json, os, shutil, signal, sys, time
 from pathlib import Path
 S = Path(__file__).resolve().parent
 ap = argparse.ArgumentParser(); ap.add_argument("mutants"); ap.add_argument("out"); ap.add_argument("--full", action="store_true")
+ap.add_argument("--cap", type=int, default=0, help="seconds, then set aside as open and run again without a cap")
 ap.add_argument("--rest", action="store_true", help="the slow and fuzz tests that see a difference, and the tests that start other processes")
 ap.add_argument("--limit", type=float, default=1e9, help="own tests longer than this are left to --rest"); ap.add_argument("--budget", type=float, default=1e9); ap.add_argument("--jobs", type=int, default=4); ap.add_argument("--trees", default="wt")
 a = ap.parse_args()
@@ -38,6 +39,9 @@ class Sel:
 
 def child(slot, order, path):
     os.setsid(); signal.signal(signal.SIGALRM, signal.SIG_DFL)
+    if a.cap:
+        import threading
+        threading.Timer(a.cap, lambda: os.kill(os.getpid(), signal.SIGUSR1)).start()
     tree = S / a.trees / str(slot) / "backend"; os.chdir(tree); sys.path.insert(0, str(tree)); sys.dont_write_bytecode = True
     os.environ["PYTHONDONTWRITEBYTECODE"] = "1"; os.environ.pop("PYTHONPATH", None)
     fd = os.open(str(path) + ".log", os.O_WRONLY | os.O_CREAT | os.O_TRUNC); os.dup2(fd, 1); os.dup2(fd, 2)
@@ -45,7 +49,7 @@ def child(slot, order, path):
     rc = pytest.main(["-q", "-x", "-p", "no:cacheprovider", "-p", "no:xdist", "--tb=short", f"--basetemp={S}/tmp{a.trees}{slot}", *sorted({t.split("::")[0] for t in order})], plugins=[sel])
     res["rc"] = int(rc); sel.dump(); os._exit(0)
 
-subprocess.run(f"for i in $(seq 0 {a.jobs - 1}); do git -C {S}/{a.trees}/$i checkout -q -- . ; done", shell=True, check=True)
+subprocess.run(f"for i in $(seq 0 {a.jobs - 1}); do git -C {S}/{a.trees}/$i checkout -q -- . ; done; python {S}/speed.py {S}/{a.trees}/*/backend/tests/pit/archive_helpers.py", shell=True, check=True)
 killers = {}  # (file, function) -> tests that caught a mutant there: tried first, since the order does not change a verdict
 muts = [json.loads(l) for l in open(a.mutants)]
 done = {json.loads(l)["id"] for l in open(a.out)} if os.path.exists(a.out) else set()
@@ -58,7 +62,7 @@ out = open(a.out, "a", buffering=1)
 def finish(m, slot, path, start, status):
     f = S / a.trees / str(slot) / m["file"]; f.write_bytes(m["_orig"])
     res = json.loads(path.read_text()) if path.exists() else {}
-    if os.WIFSIGNALED(status): v = "timeout" if os.WTERMSIG(status) == signal.SIGALRM else f"signal {os.WTERMSIG(status)}"
+    if os.WIFSIGNALED(status): v = "timeout" if os.WTERMSIG(status) == signal.SIGALRM else "open" if os.WTERMSIG(status) == signal.SIGUSR1 else f"signal {os.WTERMSIG(status)}"
     elif res.get("failed"): v = "caught"
     elif res.get("rc") == 0 and res.get("ran"): v = "survived"
     else: v = f"error rc {res.get('rc')}"
