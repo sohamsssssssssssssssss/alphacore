@@ -3,3 +3,8 @@
 {"id": 234, "verdict": "caught", "by": "tests/pit/test_amendment_12_files.py::test_a_typed_record_with_an_isin_settles_the_row_it_quotes", "why": "AssertionError: assert None == [0, 0, 0, 0, 0]\n +  where None = namespace(loaded=Loaded(sessions=[datetime.date(2012, 4, 2), datetime.date(2012, 4, 3), datetime.date(2012, 4, 4), dat...list date', sym", "selected": 192, "ran": 42, "secs": 205.8}
 {"id": 292, "verdict": "survived", "by": null, "why": null, "selected": 31, "ran": 31, "secs": 252.0}
 {"id": 18, "verdict": "survived", "by": null, "why": null, "selected": 350, "ran": 350, "secs": 1978.2}
+{"id": 1185, "verdict": "survived", "by": null, "why": null, "selected": 341, "ran": 341, "secs": 1578.5}
+{"id": 1175, "verdict": "survived", "by": null, "why": null, "selected": 341, "ran": 341, "secs": 1597.6}
+{"id": 1184, "verdict": "survived", "by": null, "why": null, "selected": 341, "ran": 341, "secs": 1606.3}
+{"id": 1183, "verdict": "survived", "by": null, "why": null, "selected": 341, "ran": 341, "secs": 1618.6}
+{"id": 1555, "verdict": "timeout", "by": "tests/pit/test_amendment_12_files.py::test_an_acquirer_whose_isin_changes_with_no_action[2--True]", "why": null, "selected": 820, "ran": 105, "secs": 116.0}
