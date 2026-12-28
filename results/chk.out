@@ -1,0 +1,2 @@
+{"id": 1667, "verdict": "caught", "by": "tests/pit/test_fuzz.py::test_fuzz[generate12]", "why": "AssertionError: Counter({'run': 1, 'reason:EFFECTIVE_ON_EXECUTION': 1, 'reason:SAME_DAY_ORDER': 1, 'reason:MISSING_TERMS': 1})\nassert 0 >= 40", "selected": 4, "ran": 4, "secs": 36.1}
+{"id": 1989, "verdict": "survived", "by": null, "why": null, "selected": 9, "ran": 9, "secs": 69.5}
