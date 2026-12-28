@@ -80,4 +80,23 @@ The readings on points 4, 5, 8 and 11, the one on face values and those marked *
 - **11.** A cash reduction on a name that kept trading is an ordinary action (A5 §1): its cash was reinvested in the shares, and a later cancellation takes it as well. An execution between a reduction and the cancellation still needs a close for the new shares, because the cancellation has not happened yet. New shares still dark at the mark and cancelled by the end of the data are worth 0, delivered or not (A2 §1, terminal rule 1). If another record with proceeds follows the company's own reduction while its new shares are undelivered, or dark at the mark, the run aborts (A9 §10). In the sensitivity, shares that resumed are sold at their last close, before the cancellation (A2 §1). A split after the reduction does not multiply its cash *(review)*.
 - **12.** For new shares undelivered at the mark, an ISIN change counts up to the later close that values them *(review)*. A rights issue or demerger does not explain a link of another kind. For a held or ranked name the rule needs a close before the change: without one no price or volume crosses it. `basis_confirmed` settles the terms of a record, not the price and volume history of a name that is then held.
 
+## Answers of 28 December 2026
+
+Given by Sam, the owner, on 28 December 2026, after the mutation check of PR #66, before the code that applies them and before any #17 result. Where an answer differs from the text above or from an earlier amendment, the answer applies.
+
+1. **A new ISIN only in BZ** (point 6). Stop. A new ISIN that no file links is an unexplained ISIN change (`UNEXPLAINED_ISIN_CHANGE`), also when it trades only in BZ from before the first ranking year.
+2. **Rows under a later symbol** (points 4, 5, 14). A row can mean every company that ever had its symbol or an earlier symbol that `symbolchange.csv` links to it. Then point 4 applies: the exact company name decides, otherwise stop. A typed record without an ISIN stops if several companies are possible.
+3. **A capital reduction with cash between the last rebalance and the mark**, on a held company that goes dark and trades again before the mark. It is booked normally, as between two rebalances (A5, last case).
+4. **A swap and a cancellation of the same company.** Stop (`CONFLICTING_EVIDENCE`), whether or not a rebalance falls in between. For a swap record this replaces A2 §1, "Documented cancellation overrides any merger or delisting label".
+5. **A capital reduction after the mark.** This changes the last case of A5. For a company still dark at the mark, documented cash from a capital reduction resolved by 31 March 2023 counts as well as the first close. Example: 100 before; 30 in cash and one new share; first close 70. The value is 100, not 70. The cash is never counted twice.
+6. **A record that says "cancelled without consideration" but states cash above 0.** Stop (`CONFLICTING_EVIDENCE`).
+
+Readings of these answers, added on the same day before the code. Where there was a choice, the one that aborts was taken.
+
+- **1.** The change is a problem on every session on which the new ISIN trades, not only on its first. It stops the run if the company is in scope on one of them.
+- **2.** The dates of the symbol changes do not narrow the companies: whoever had an earlier symbol counts, also if it took that symbol after another company had moved on. A typed record that quotes an export row still goes with that row, if point 4 gives the row to one company. The reading on point 4 about a company that no list names holds for the earlier symbols too.
+- **3.** The new shares that the reduction itself delivers at the mark are not "shares bought or delivered on or after the effective date" (A9 §10). Shares from any other record still are.
+- **4.** The order of the two records does not matter, and one session for both is no exception. "Cancellation" includes a reduction with no new shares and no cash (A6, answer 2).
+- **5.** A4 §9 gives the value: the cash plus the new shares per old share at the close that values them, which has to come within 5 sessions, else the run aborts as before. If the first close after the mark comes before the reduction, that close still holds the cash, so only the close counts. If the company trades in the 5 sessions after the reduction, it is an ordinary action (A5 §1): its factor already holds the cash, so nothing is added. A share date after the first resumed trade aborts, as in the rest of the last case.
+
 Where this file conflicts with the protocol or Amendments 1 to 11, this file applies.
