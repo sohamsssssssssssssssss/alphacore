@@ -94,6 +94,12 @@ def test_a_company_that_takes_a_symbol_whose_holder_traded_under_it_for_one_day(
     assert holders("P", trades, ("R", "P", 1), ("Q", "R", 8)) == {"I1"}
 
 
+def test_a_company_that_traded_for_one_day_before_its_later_symbol():
+    # I0 trades as Q on one session only and becomes P the next day, after which nothing trades
+    i = next(i for i in range(5, 12) if (S[i + 1] - S[i]).days == 1)
+    assert holders("P", {"I0": [(i, "Q"), (i + 1, None)], "I1": [(0, "R"), (12, None)]}, ("Q", "P", i + 1)) == {"I0"}
+
+
 # ------------------------------------------------------------ the CASES file
 
 def test_a_case_shows_the_records_of_its_own_company():

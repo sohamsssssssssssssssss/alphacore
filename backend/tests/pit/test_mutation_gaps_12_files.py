@@ -8,12 +8,12 @@ import pytest
 
 from experiments.pit import actions as ac
 from experiments.pit import audit, runner
-from experiments.pit.aborts import Reason
+from experiments.pit.aborts import PitAbort, Reason
 from experiments.pit.identity import SymbolChanges
 from experiments.pit.inputs import Config
 
 from .archive_helpers import NAMES, bhavcopy, write_archive
-from .test_amendment_10_files import EXEC, MARK, RANK, STOP, iso, name
+from .test_amendment_10_files import EXEC, I, MARK, RANK, STOP, iso, name, rewrite
 from .test_amendment_12_files import (AFTER, DAYS, DIV, EX, FLAT, NOT_PAID, NOTHING, at, changed, flat,
                                       go, handed_on, link, move, plain, quoting, relinked, since, suspension, until)
 
@@ -52,6 +52,63 @@ def test_an_unlinked_name_from_the_execution_of_the_last_list_on(tmp_path, k, st
     got = go(tmp_path, renames=[("\nN57,", "\nZZZ,", lambda d: d >= at(RANK[-1], k))],
              edit=on_lists(lambda f: [("N57", "ZZZ" if f == LAST_LIST else "Z900")]))
     assert (got.reasons == {Reason.UNMATCHED_SYMBOL}) if stops else (got.returns == FLAT)
+
+
+def test_two_missing_renames_of_which_the_first_is_before_the_ranking_year(tmp_path):
+    # the lists have N05; it is ZZZ from before the ranking year and YYY within it, both on no file and on no list
+    first, then = at(RANK[0], -300 if I[RANK[0]] >= 300 else -270), at(RANK[0], -60)
+    got = go(tmp_path, renames=[("\nN05,", "\nZZZ,", lambda d: first <= d < then), ("\nN05,", "\nYYY,", lambda d: d >= then)])
+    assert Reason.UNMATCHED_SYMBOL in got.reasons
+
+
+def test_a_missing_rename_of_a_name_that_only_ever_trades_in_bz(tmp_path):
+    # its ISIN is in no chain (A2, 2), but it passes the raw checks on its rows under both names
+    day = at(RANK[0], -60)
+
+    def bz(root):
+        for d in DAYS:
+            rewrite(root / "bhavcopy" / name(d), d, "\nN05,EQ,", "\nN05,BZ," if d < day else "\nZZZ,BZ,")
+    assert "trades on as ZZZ" in " ".join(p.detail for p in go(tmp_path, edit=bz).stop)
+
+
+@pytest.mark.parametrize("order", [("EQ", "BE"), ("BE", "EQ")])
+def test_the_raw_check_of_a_missing_rename_uses_the_eq_row(tmp_path, order):
+    # EQ turns over 1 lakh a day, far too little to rank the name; BE, which does not count beside it, 10 crore
+    day = at(RANK[0], -60)
+
+    def two(root):
+        for d in DAYS:
+            text_of(root / "bhavcopy" / name(d), lambda text: "\n".join("\n".join({
+                "EQ": r.replace(",1000000,", ",1000,"), "BE": r.replace(",EQ,", ",BE,")}[x] for x in order)
+                if ",INEN05," in r else r for r in text.splitlines()) + "\n")
+    got = go(tmp_path, renames=[("\nN05,", "\nOLDZ,", lambda d: d < day)], edit=two)
+    assert got.returns == FLAT and "INEN05" not in got.prepared.walks["point_in_time"].held
+
+
+def test_a_rename_on_a_friday_filed_for_the_monday(tmp_path):
+    friday = next(d for d in DAYS if d > EXEC[1] and d.weekday() == 4)
+    rename = dict(renames=[("\nN05,", "\nZZZ,", lambda d: d >= friday)])
+    assert Reason.UNMATCHED_SYMBOL in go(tmp_path, **rename, changes=changed(("N05", "ZZZ", at(friday, 1)))).reasons
+    assert go(tmp_path / "b", **rename, changes=changed(("N05", "ZZZ", friday))).returns == FLAT
+
+
+@pytest.mark.parametrize("change, stops", [({}, False), (dict(source=""), True), (dict(kind="reissue"), True)])
+def test_a_new_company_that_trades_only_in_bz(tmp_path, change, stops):
+    # N05 is cancelled; another company, which a link on file names, has the symbol from then on
+    def bz(root):
+        for d in (d for d in DAYS if d >= STOP):
+            rewrite(root / "bhavcopy" / name(d), d, "\nN05,EQ,", "\nN05,BZ,")
+            rewrite(root / "bhavcopy" / name(d), d, ",INEN05,", ",INENEW,")
+    got = go(tmp_path, edit=bz, isin_links=[{**link("INEN05", "INENEW", STOP, continuing=False), **change}],
+             cessations=[{"security": "N05", "kind": "cancelled", "source": "s", "effective": iso(STOP)}, suspension()])
+    assert bool([p for p in got.loaded.problems if p.reason is Reason.UNEXPLAINED_ISIN_CHANGE]) is stops
+
+
+def test_a_name_that_moves_to_bz_under_its_own_isin(tmp_path):
+    def bz(root):
+        for d in (d for d in DAYS if d >= STOP):
+            rewrite(root / "bhavcopy" / name(d), d, "\nN05,EQ,", "\nN05,BZ,")
+    assert go(tmp_path, edit=bz).returns == FLAT
 
 
 def test_another_name_on_a_saturday_is_no_missing_rename(tmp_path):
@@ -161,7 +218,36 @@ def test_a_record_that_states_the_later_company_before_and_on_its_first_day(tmp_
     got = go(tmp_path, {"N05": {d: 100.0 for d in DAYS if d < STOP or d >= LATE}}, actions=[paid],
              isin_links=[link("INEN05", "INENEW", LATE, continuing=False)], renames=[(",INEN05,", ",INENEW,", lambda d: d >= LATE)])
     early = [p for p in got.loaded.problems if "first trades later" in p.detail]
-    assert bool(early) is stops and bool(got.loaded.actions.get("INENEW")) is not stops
+    assert {p.on for p in early} == ({day} if stops else set()) and bool(got.loaded.actions.get("INENEW")) is not stops
+
+
+def test_a_row_on_the_last_day_before_another_company_takes_symbol_and_name(tmp_path):
+    # INENEW trades as N05, with N05's name, from the session after INEN05's last
+    got = go(tmp_path, renames=[(",INEN05,", ",INENEW,", lambda d: d >= STOP)], rows=[("N05", "Dividend - Rs 0.001 Per Share", at(STOP, -1))],
+             isin_links=[link("INEN05", "INENEW", STOP, continuing=False)], cessations=[paid_out(STOP, "N05", isin="INEN05")])
+    assert [s for s, v in got.loaded.actions.items() if v] == ["INEN05"]
+
+
+def test_a_record_under_the_symbol_of_an_acquirer_yet_to_list(tmp_path):
+    # NEWCO was N07's symbol until `day`, and the acquirer lists under it after the data: the record may mean either
+    day = at(EXEC[0], -20)
+    record = plain(acquirer="NEWCO", listing_date=iso(AFTER), listing_source="notice", share_date=iso(AFTER))
+    paid = {"symbol": "NEWCO", "kind": "dividend", "ex_date": iso(at(day, -5)), "source": "x", "amount": 1.0}
+    got = go(tmp_path, {"N05": until(STOP)}, changes=changed(("NEWCO", "N07", day)), renames=[("\nN07,", "\nNEWCO,", lambda d: d < day)],
+             cessations=[record, suspension()], actions=[paid])
+    assert {p.security for p in got.loaded.problems if p.symbol == "NEWCO" and p.reason is Reason.UNMATCHED_SYMBOL} == {"INEN07", "NEWCO"}
+
+
+def test_a_faulty_record_of_a_symbol_nobody_has_is_listed(tmp_path):
+    record = {"symbol": "QQ", "kind": NOT_PAID, "ex_date": iso(EX), "source": ""}
+    found = go(tmp_path, actions=[record]).loaded.problems
+    assert Reason.UNDOCUMENTED_EVENT in {p.reason for p in found if p.symbol == "QQ"}
+
+
+def test_a_blank_part_is_a_schema_error(tmp_path):
+    with pytest.raises(PitAbort) as exc:
+        go(tmp_path, rows=[("N05", DIV, EX)], actions=[quoting(NOT_PAID, DIV, part=" ")])
+    assert {p.reason for p in exc.value.problems} == {Reason.SCHEMA}
 
 
 def test_a_row_under_a_symbol_the_old_company_never_reached(tmp_path):
@@ -288,7 +374,8 @@ def test_a_split_row_exactly_60_days_before_the_link_shows_the_face_value(tmp_pa
 
 
 def test_a_change_that_is_no_share_count_event(tmp_path):
-    assert Reason.MISSING_ACTION not in relinked(tmp_path, {}, kind="reissue").reasons
+    assert go(tmp_path, isin_links=[link("INEOLD", "INEN05", EX, "reissue")]).returns == FLAT
+    assert Reason.MISSING_ACTION in go(tmp_path / "b", isin_links=[link("INEOLD", "INEN05", EX, "bonus")]).reasons
 
 
 @pytest.mark.parametrize("before", [False, True])
