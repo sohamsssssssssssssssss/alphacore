@@ -1,0 +1,7 @@
+1369 simulator.py 407 drop condition -> SURVIVES
+1389 simulator.py 412 drop condition -> SURVIVES
+1391 simulator.py 412 swap name -> SURVIVES
+1410 simulator.py 414 drop filter -> SURVIVES
+1412 simulator.py 414 swap name -> SURVIVES
+1431 simulator.py 417 drop filter -> SURVIVES
+1461 simulator.py 420 drop filter -> SURVIVES

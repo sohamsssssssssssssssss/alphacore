@@ -93,3 +93,11 @@
 {"id": 1641, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 43.7}
 {"id": 1667, "verdict": "caught", "by": "tests/pit/test_fuzz.py::test_fuzz[generate12]", "why": "AssertionError: Counter({'run': 1, 'reason:EFFECTIVE_ON_EXECUTION': 1, 'reason:SAME_DAY_ORDER': 1, 'reason:MISSING_TERMS': 1})\nassert 0 >= 40", "selected": 4, "ran": 4, "secs": 44.9}
 {"id": 1620, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 190.1}
+{"id": 1718, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 40.1}
+{"id": 1642, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 187.5}
+{"id": 1650, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 182.9}
+{"id": 1737, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 42.6}
+{"id": 1738, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 51.6}
+{"id": 1744, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 40.7}
+{"id": 1719, "verdict": "survived", "by": null, "why": null, "selected": 5, "ran": 5, "secs": 219.9}
+{"id": 1736, "verdict": "survived", "by": null, "why": null, "selected": 5, "ran": 5, "secs": 227.1}
