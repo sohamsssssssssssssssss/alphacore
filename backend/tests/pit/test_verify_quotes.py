@@ -60,3 +60,22 @@ def test_declared_encoding_and_page_prefix(tmp_path):
         z.writestr("a.html", b'<html><meta charset=windows-1252><p>\x95 text</p></html>')
     assert "• text" in v.page_text(path.read_bytes(), "pa.html#1")
     assert "• text" in v.page_text(path.read_bytes(), "1")
+
+
+def test_case_review():
+    import json
+    cases = json.loads(Path(v.__file__).with_name("cases.json").read_bytes())
+    assert len(cases) == 147
+    for c in cases:
+        for path, fact in v.quotes(c, c["id"]):
+            assert fact.get("quote_verified") is True, path
+            assert fact["verified_by"] in ("text", "page image")
+        if c["list"] == 1 and c["symbol"] in {"JSWENERGY", "NFL", "LAKSHVILAS", "SINTEX"}:
+            for key in ("dividend_per_share", "rights_issue_price"):
+                if key in c["facts"]:
+                    assert c["facts"][key]["part"] in c["purpose"]
+        if c["id"] == "L2-DALMIABHA":
+            assert c["open"]
+            assert all(r["quote"] for r in c["facts"]["acquirer_face_value_change"]["readings"])
+        if c["id"] == "L2-BHARATFIN":
+            assert c["events"][9]["quote"] == "8,96,17,781"

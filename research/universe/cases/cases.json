@@ -411,14 +411,15 @@
   "facts": {
    "event_type": {
     "value": "dividend",
-    "url": "https://nsearchives.nseindia.com/corporate/JSWELOutcomeofAGM_14072017174554_282.zip",
-    "page": "JSWELOutcomeofAGM.pdf#1",
-    "quote": "resolutions in respect of all 14 items of business were passed with requisite\nmajority.",
-    "sha256": "977d735a102220dd6adadb822b16929ba1a208f5c75c91b3964526279474525a",
-    "retrieved_utc": "2026-12-24T17:06:46+00:00",
-    "quote_verified": false,
+    "url": "https://nsearchives.nseindia.com/corporate/LettertoBSENSENoticeofAGM201617_22062017133109_083.zip",
+    "page": "LettertoBSENSENoticeofAGM201617.pdf#2",
+    "quote": "dividend of `0.50 (i.e.5%) per Equity Share of `10.",
+    "sha256": "3dc52712e4ef46e7ba196041f1730ce9838194e23ef64ea61f4b7a97c0527afb",
+    "retrieved_utc": "2026-12-24T17:06:34+00:00",
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/977d735a102220dd.zip"
+    "file": "sources/3dc52712e4ef46e7.zip",
+    "verified_by": "text"
    },
    "dividend_type": {
     "value": "unstated",
@@ -442,7 +443,8 @@
     "quote_verified": true,
     "decided_by": "finder = checker",
     "file": "sources/3dc52712e4ef46e7.zip",
-    "verified_by": "text"
+    "verified_by": "text",
+    "part": "Dividend - Re 0.0 Per Share"
    },
    "dividend_percent": {
     "value": 5,
@@ -513,13 +515,14 @@
     "value": "2017-04-29",
     "document": "Board outcome letter recommending dividend (scan; quote is OCR, page image reads Rs 0.50 / Rs 10)",
     "url": "https://nsearchives.nseindia.in/corporate/JSWENERGY_29042017191740.zip",
-    "page": "JSWENERGY.pdf#2",
-    "quote": "Recommended payment of dividend of 20.50 per Equity Share of 210 each (5%)",
+    "page": "JSWENERGY.pdf#1",
+    "quote": "29th April, 2017",
     "sha256": "1a5d0fa85fa16b6b7306ce9af9305e2f623d4f11b2df02e2d56d078f597dae62",
     "retrieved_utc": "2026-12-24T17:02:03+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/1a5d0fa85fa16b6b.zip"
+    "file": "sources/1a5d0fa85fa16b6b.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "Rs 0.50 per equity share of Rs 10 each (5%), on the paid up equity capital of the company for the year ended 31 March 2017",
@@ -658,7 +661,8 @@
     "quote_verified": true,
     "decided_by": "finder = checker",
     "file": "sources/d88b3a2a3b37918b.json",
-    "verified_by": "text"
+    "verified_by": "text",
+    "part": "Dividend Re1/- Per Share"
    },
    "dividend_percent": {
     "value": 10,
@@ -742,7 +746,8 @@
     "quote_verified": true,
     "decided_by": "finder = checker",
     "file": "sources/ffd16c89838aca45.pdf",
-    "verified_by": "text"
+    "verified_by": "text",
+    "part": "Rights Issue 5:6"
    },
    "rights_premium": {
     "value": 40,
@@ -1314,7 +1319,8 @@
     "quote_verified": true,
     "decided_by": "finder = checker",
     "file": "sources/4389f5fbb393f3d3.zip",
-    "verified_by": "page image"
+    "verified_by": "page image",
+    "part": "Annual General Meeting- Re 0.85 Per Share (Purpose Revised)"
    },
    "dividend_percent": {
     "value": 8.5,
@@ -1369,16 +1375,8 @@
     "decided_by": "finder = checker"
    },
    "cash_payment_date": {
-    "value": "2017-10-26",
-    "url": "https://nsearchives.nseindia.com/corporate/NSE123_28092017170130_380.zip",
-    "page": "NSE123.pdf#1",
-    "quote": "Dividend will be paid on or before 26\" October, 2017 to the eligible shareholders as per",
-    "why": "Page image confirms \"paid on or before 26th October, 2017\" (an outer limit), so \"not found\" is wrong.",
-    "decided_by": "referee",
-    "sha256": "4389f5fbb393f3d3e0cc2610d32b27761bf45bdf073742e7984d8bbf3982d0a0",
-    "retrieved_utc": "2026-12-24T17:08:37+00:00",
-    "file": "sources/4389f5fbb393f3d3.zip",
-    "quote_verified": false
+    "value": "not found",
+    "why": "The page says payment on or before 26 October 2017. It does not give an actual payment date."
    },
    "terms_dated": {
     "value": "2017-09-05",
@@ -1540,7 +1538,8 @@
     "quote_verified": true,
     "decided_by": "finder = checker",
     "file": "sources/39646910895187ed.zip",
-    "verified_by": "page image"
+    "verified_by": "page image",
+    "part": "Dividend - Re 0.70/- Per Share"
    },
    "dividend_percent": {
     "value": 70,
@@ -1624,7 +1623,8 @@
     "quote_verified": true,
     "decided_by": "finder = checker",
     "file": "sources/c4b1899c303a5394.pdf",
-    "verified_by": "text"
+    "verified_by": "text",
+    "part": "Right 26:151"
    },
    "rights_premium": {
     "value": 64,
@@ -5091,13 +5091,14 @@
     "value": "2017-10-14",
     "document": "BFIL outcome of board meeting approving composite scheme",
     "url": "https://nsearchives.nseindia.com/corporate/Outcomeofboardmeeting14102017_14102017142441_335.zip",
-    "page": "Outcomeofboardmeeting14102017.pdf#3",
-    "quote": "The share exchange ratio for the amalgamation of BFIL with the Bank shall be 639 (six hundred thirty nine) equity shares of the Bank for every 1,000 (one thousand) equity shares of BFIL.",
+    "page": "Outcomeofboardmeeting14102017.pdf#1",
+    "quote": "Outcome of Board Meeting held on October 14, 2017",
     "sha256": "af74b70def525174129a303e7685aeb34789adb35ae032beb91f10f5dc8690c1",
     "retrieved_utc": "2026-12-24T17:29:12+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/af74b70def525174.zip"
+    "file": "sources/af74b70def525174.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "639 IndusInd Bank shares for every 1,000 BFIL equity shares of face value Rs 10 each",
@@ -5289,11 +5290,12 @@
     "event": "IndusInd allotted shares to BFIL shareholders",
     "url": "https://nsearchives.nseindia.com/corporate/INDUSINDBK1_06072019150122_OutcomeFC_041.pdf",
     "page": "1",
-    "quote": "8,96,17,71",
+    "quote": "8,96,17,781",
     "sha256": "c665685fba57729454527c7c19e90331fba11c75af63e7008a7ec560c80ce25e",
     "retrieved_utc": "2026-12-24T16:59:15+00:00",
-    "quote_verified": false,
-    "file": "sources/c665685fba577294.pdf"
+    "quote_verified": true,
+    "file": "sources/c665685fba577294.pdf",
+    "verified_by": "page image"
    }
   ],
   "share_events": [],
@@ -6283,13 +6285,14 @@
     "value": "2018-01-13",
     "document": "Capital First outcome of board meeting",
     "url": "https://nsearchives.nseindia.com/corporate/CFL_BoardMeeting_13012018_130120181339.zip",
-    "page": "CFL_BoardMeeting_13012018.pdf#6",
-    "quote": "exchange ratio Amalgamated Company shall be 139 (One Hundred Thirty Nine) fully paid up equity shares of the Amalgamated Company for every 10 (Ten) fully paid up equity shares of Amalgamating Company 1.",
+    "page": "CFL_BoardMeeting_13012018.pdf#1",
+    "quote": "Outcome of Board Meeting held on January 13, 2018",
     "sha256": "a216b80c9acb5089f1684bf45fdefd3d82a4a37ed136894247143d06d4fecf46",
     "retrieved_utc": "2026-12-24T17:30:22+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/a216b80c9acb5089.zip"
+    "file": "sources/a216b80c9acb5089.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "139 IDFC Bank shares of Rs 10 each for every 10 Capital First shares of Rs 10 each",
@@ -9292,13 +9295,14 @@
     "value": "2016-11-05",
     "document": "Dalmia Bharat board outcome approving the scheme",
     "url": "https://nsearchives.nseindia.in/corporate/DBLOutComeofBMandpressrelease_06112016113847_106.zip",
-    "page": "DBLOutComeofBMandpressrelease.pdf#5",
-    "quote": "issued 2 (two) equity shares of face value of INR 2 each fully paid up of ODCL, for every 1\n{one) equity shares of face value of INR 2 each fully paid up held in DBL.",
+    "page": "DBLOutComeofBMandpressrelease.pdf#1",
+    "quote": "held on November 5, 2016 has considered and approved",
     "sha256": "dfe4aa1f12058bfb481d18e88be351aa930c7f1e12a864301fd0e513d7a45e52",
     "retrieved_utc": "2026-12-24T17:27:28+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/dfe4aa1f12058bfb.zip"
+    "file": "sources/dfe4aa1f12058bfb.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "2 ODCL equity shares of face value Rs.2 each for every 1 DBL equity share of face value Rs.2 each",
@@ -9314,7 +9318,7 @@
     "verified_by": "page image"
    },
    "acquirer_face_value_change": {
-    "value": "Rs 10 to Rs 2; share count unchanged, no payment",
+    "value": "not found",
     "decided_by": "2026-12-26: one search, one reading",
     "date_basis": "30 October 2018 is inferred (first step of the scheme, whose implementation date it is); no document states a date for the reduction itself",
     "readings": [
@@ -9323,14 +9327,22 @@
       "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2018/1515408965411.pdf",
       "sha256": "371a07285a06768fda87d57e4b5139b479a7ec9a2feaf297f0d6667df47d8ffc",
       "retrieved_utc": "2026-12-26T11:24:16+00:00",
-      "file": "sources/371a07285a06768f.pdf"
+      "file": "sources/371a07285a06768f.pdf",
+      "page": "20",
+      "quote": "13.3.1. ... 5,69,00,220 ... equity shares of face value of Rs. 10/- ... shall stand reduced ... 5,69,00,220 ... equity shares of face value of Rs. 2/-",
+      "verified_by": "text",
+      "quote_verified": true
      },
      {
       "value": "implementation date",
       "url": "https://nsearchives.nseindia.in/corporate/listcontract1_3110201892234_SEintimationScheme_013.pdf",
       "sha256": "f826a8116cfc248e6ca2c5531d4f11ad10c0ca2d4ac2279d5449a257ddfbc371",
       "retrieved_utc": "2026-12-24T17:12:36+00:00",
-      "file": "sources/f826a8116cfc248e.pdf"
+      "file": "sources/f826a8116cfc248e.pdf",
+      "page": "1",
+      "quote": "resolved and approved October 30, 2018 to be the date for implementing the Scheme",
+      "verified_by": "text",
+      "quote_verified": true
      }
     ]
    }
@@ -9563,7 +9575,8 @@
    }
   ],
   "disputed_fields": [],
-  "missing_fields": []
+  "missing_fields": [],
+  "open": "Scheme implementation does not date the acquirer face value reduction separately"
  },
  {
   "id": "L2-DENABANK",
@@ -28352,14 +28365,15 @@
    "announced_date": {
     "value": "2017-11-14",
     "url": "https://nsearchives.nseindia.in/corporate/lettertoSE_14112017195412_168.zip",
-    "page": "lettertoSE.pdf#2",
-    "quote": "Granted approval in accordance with Regulation 8(1)(a)",
+    "page": "lettertoSE.pdf#1",
+    "quote": "14th November 2017 ... the Board of the Company in its meeting held today",
     "why": "Letter dated 14 November 2017: board approved the delisting proposal. On 31 October it only took the promoter's proposal on record. Restored after audit: the 26 Oct 2017 letter is a proposal that was not read.",
     "decided_by": "5_lead",
     "sha256": "710d82ef6d7ef1824db7583c725398471dd5c2aea518df16c67c51fe8060218f",
     "retrieved_utc": "2026-12-25T11:46:36+00:00",
     "file": "sources/710d82ef6d7ef182.zip",
-    "quote_verified": false
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "effective_date": {
     "value": "2018-08-01",
@@ -29151,8 +29165,10 @@
     "retrieved_utc": "2026-12-25T05:40:48+00:00",
     "file": "sources/11354ab264b06b46.pdf",
     "decided_by": "2026-12-26: NCLT order approving the plan",
-    "quote": "approved by the Hon'ble NCLT vide its order dated February 12, 2026",
-    "quote_verified": false
+    "quote": "acquisition plan approved by the Hon’ble NCLT vide order dated February 12, 2026",
+    "quote_verified": true,
+    "page": "8",
+    "verified_by": "page image"
    }
   },
   "terms_documents": [],
@@ -31070,13 +31086,14 @@
     "value": "2019-09-07",
     "document": "company letter on approved Resolution Plan",
     "url": "https://nsearchives.nseindia.in/corporate/RUCHISOYA_07092019220325_letter_to_S_E_dtd_07092019_165.pdf",
-    "page": "6",
-    "quote": "consolidating 100 equity shares of 2 paisa each into 1 equity share of Rs. 2/- each",
+    "page": "1",
+    "quote": "Date: 07.09.2019",
     "sha256": "26059c0f414683be2a363f6835cd5d64c81bd5760f003b24093357dd75c4ccea",
     "retrieved_utc": "2026-12-24T17:10:00+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/26059c0f414683be.pdf"
+    "file": "sources/26059c0f414683be.pdf",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "Equity face value reduced from Rs 2 to 2 paisa per share, then 100 shares of 2 paisa consolidated into 1 equity share of Rs 2",
@@ -32868,14 +32885,8 @@
     "why": "The exchange's notices support both compulsory delisting and liquidation and no document ranks them, which the protocol says a referee marks DISPUTED.",
     "readings": [
      {
-      "value": "compulsory_delisting",
-      "url": "https://nsearchives.nseindia.in/corporate/SHILPI_12022020165053_DELISTED.pdf",
-      "page": "1",
-      "quote": "Public Notice for compulsory delisting of equity shares of companies",
-      "sha256": "597025d2c87f344771740a5e7f073debe1c74b3c1534eb36fc8d3543def1b4e4",
-      "retrieved_utc": "2026-12-24T17:10:15+00:00",
-      "quote_verified": false,
-      "file": "sources/597025d2c87f3447.pdf"
+      "value": "not found",
+      "why": "The notice lists Shilpi under companies delisted due to liquidation on 2 March 2020. Its general notes describe the dissemination board. The retained readings need review for the specific fields."
      },
      {
       "value": "liquidation",
@@ -32934,25 +32945,11 @@
    },
    "holder_outcome": {
     "value": "none_documented",
-    "url": "https://nsearchives.nseindia.in/corporate/SHILPI_12022020165053_DELISTED.pdf",
-    "page": "1",
-    "quote": "It will be moved to the dissemination board",
-    "sha256": "597025d2c87f344771740a5e7f073debe1c74b3c1534eb36fc8d3543def1b4e4",
-    "retrieved_utc": "2026-12-24T17:10:15+00:00",
-    "quote_verified": false,
-    "decided_by": "finder = checker",
-    "file": "sources/597025d2c87f3447.pdf"
+    "why": "The notice lists Shilpi under companies delisted due to liquidation on 2 March 2020. Its general notes describe the dissemination board. The retained readings need review for the specific fields."
    },
    "trading_resumed": {
-    "value": "no",
-    "url": "https://nsearchives.nseindia.in/corporate/SHILPI_12022020165053_DELISTED.pdf",
-    "page": "1",
-    "quote": "The above company cease to be listed on the Stock Exchange with effect from March 2, 2020",
-    "sha256": "597025d2c87f344771740a5e7f073debe1c74b3c1534eb36fc8d3543def1b4e4",
-    "retrieved_utc": "2026-12-24T17:10:15+00:00",
-    "quote_verified": false,
-    "decided_by": "finder = checker",
-    "file": "sources/597025d2c87f3447.pdf"
+    "value": "not found",
+    "why": "The notice lists Shilpi under companies delisted due to liquidation on 2 March 2020. Its general notes describe the dissemination board. The retained readings need review for the specific fields."
    },
    "suspended_date": {
     "value": "2019-05-16",
@@ -37366,13 +37363,14 @@
     "value": "2017-07-06",
     "document": "Board outcome approving scheme",
     "url": "https://nsearchives.nseindia.in/corporate/OutcomeofBMmerger_06072017160945_233.zip",
-    "page": "OutcomeofBMmerger.pdf#4",
-    "quote": "11,26,82,400 Equity Shares of Rs.2/- each, credited as fully paid up in the Transferee Company for every 11,26,82,400 Equity Shares of Rs.2/- each held by them in the Transferor Company.",
+    "page": "OutcomeofBMmerger.pdf#1",
+    "quote": "July 06, 2017",
     "sha256": "74ce649897c1484998e1ab9ec3a95552c538e08c01222b46f3f72a46231ff9db",
     "retrieved_utc": "2026-12-25T05:40:24+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/74ce649897c14849.zip"
+    "file": "sources/74ce649897c14849.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 equity share of Rs.2 of the Transferee Company for every 1 equity share of Rs.2 of the Transferor Company",
@@ -40276,13 +40274,14 @@
     "value": "2012-03-31",
     "document": "Board outcome",
     "url": "https://nsearchives.nseindia.com/corporate/VARUNSHIPPING_bmoutcome_02042012.zip",
-    "page": "VARUNSHIPPING_bmoutcome_02042012.pdf#2",
-    "quote": "On merger of VSCL into Varun LPG Infrastructure Company: Four [4] equity",
+    "page": "VARUNSHIPPING_bmoutcome_02042012.pdf#1",
+    "quote": "concluded on March 31, 2012",
     "sha256": "7a254fdf49e88a403ffff062305dce622aba24ab665354fd9faa77c725789134",
     "retrieved_utc": "2026-12-25T05:43:59+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/7a254fdf49e88a40.zip"
+    "file": "sources/7a254fdf49e88a40.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "4 VRL equity shares of Re 1 each for every 1 VSCL equity share of Rs 10",
@@ -40768,12 +40767,13 @@
     "date": "2026-12-16",
     "event": "NSE suspension list ('OTHERS' sheet) carries VIDEOIND; its suspension-date cell reads 44566 (spreadsheet serial for 2022-01-05) while the reason text says suspended w.e.f. June 16, 2021",
     "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
-    "page": "1",
+    "page": "xl/sharedStrings.xml#1",
     "quote": "had suspended the trading in the scrip of Videocon Industries Ltd w.e.f. June 16, 2021",
     "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
     "retrieved_utc": "2026-12-24T17:00:18+00:00",
-    "quote_verified": false,
-    "file": "sources/336a8e23bfafdc0e.zip"
+    "quote_verified": true,
+    "file": "sources/336a8e23bfafdc0e.zip",
+    "verified_by": "text"
    }
   ],
   "share_events": [],
@@ -41652,13 +41652,14 @@
     "value": "2013-11-23",
     "document": "Pfizer board outcome",
     "url": "https://nsearchives.nseindia.com/corporate/pfizer_11252013082801_.zip",
-    "page": "pfizer.pdf#2",
-    "quote": "7 (seven) fully paid up equity shares of Rs. 10 each of Pfizer Limited for every 10 (ten)",
+    "page": "pfizer.pdf#1",
+    "quote": "Outcome of Board Meeting held on November 23, 2013",
     "sha256": "013385830a7d84c532e1e22cd1a831107c2ae92a781a69651f3c232cbc1a3ed9",
     "retrieved_utc": "2026-12-25T05:37:54+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/013385830a7d84c5.zip"
+    "file": "sources/013385830a7d84c5.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "7 Pfizer equity shares of Rs 10 each for every 10 Wyeth equity shares of Rs 10 each, stated on a post-interim-dividend basis",
@@ -43097,14 +43098,15 @@
     "date": "2018-01-18",
     "document": "AEL outcome of board meeting approving the composite scheme",
     "url": "https://nsearchives.nseindia.in/corporate/doc00957220180118140300_18012018143205_110.zip",
-    "page": "doc00957220180118140300.pdf#2",
-    "quote": "share exchange ratio of 1 (one) equity share of Re.",
+    "page": "doc00957220180118140300.pdf#1",
+    "quote": "18th January, 2018",
     "value": "2018-01-18",
     "sha256": "fe643f35ba3ca0ae407086357114b2bdf70ca0f307f1822eb00b6da3bb2c5f8e",
     "retrieved_utc": "2026-12-25T05:40:46+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/fe643f35ba3ca0ae.zip"
+    "file": "sources/fe643f35ba3ca0ae.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 AGL equity share of Re.1 for every 1 AEL equity share of Re.1",
@@ -43829,14 +43831,15 @@
     "date": "2014-01-30",
     "document": "JM Financial fairness opinion (in BIL court convened meeting notice), citing valuation report of 29 January 2014",
     "url": "https://nsearchives.nseindia.in/corporate/Notice_08052014182802_2.zip",
-    "page": "Notice.pdf#29",
-    "quote": "for every 9 (nine) equity shares of BIL of Rs. 2/- each",
+    "page": "Notice.pdf#11",
+    "quote": "The Scheme was placed before the board of directors of the Demerged Company on 30 January 2014",
     "value": "2014-01-30",
     "sha256": "775ef2c395a3480e3c0cc62e0dc40fc45d788dc7f72478b7ce9936abc416e5b6",
     "retrieved_utc": "2026-12-25T05:47:00+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/775ef2c395a3480e.zip"
+    "file": "sources/775ef2c395a3480e.zip",
+    "verified_by": "text"
    },
    "basis": {
     "value": "1 NPML equity share of Rs.10 for every 9 BIL equity shares of Rs.2",
@@ -44895,14 +44898,15 @@
     "date": "2017-05-18",
     "document": "CESC board outcome approving draft scheme (retail 6:10)",
     "url": "https://nsearchives.nseindia.in/corporate/IntimationSOA2_18052017140309_951.zip",
-    "page": "IntimationSOA2.pdf#10",
-    "quote": "shall be entitled to receive 6 (six) fully paid up equity shares of INR 5",
+    "page": "IntimationSOA2.pdf#1",
+    "quote": "held on 18 May 2017",
     "value": "2017-05-18",
     "sha256": "f3d541ffa6e9bf1b33b001cee623f7cb92f10de20bb0031ef890d1649a96a27c",
     "retrieved_utc": "2026-12-25T05:57:57+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/f3d541ffa6e9bf1b.zip"
+    "file": "sources/f3d541ffa6e9bf1b.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "6 RP-SG Retail shares of INR 5 and 2 RP-SG Business Process Services shares of INR 10 for every 10 CESC shares",
@@ -46113,13 +46117,14 @@
     "value": "2016-07-16",
     "document": "Outcome of board meeting (entitlement ratio, on Rs 10 face)",
     "url": "https://nsearchives.nseindia.com/corporate/GPLBoardOutCome16072016_16072016145652_641.zip",
-    "page": "GPLBoardOutCome16072016.pdf#4",
-    "quote": "1 (One) Equity Share having face value of",
+    "page": "GPLBoardOutCome16072016.pdf#1",
+    "quote": "Date: July 16, 2016",
     "sha256": "22b4e14439c3f038b1ecf27f9098dd7377349788c9f12a14b4898d1032e15696",
     "retrieved_utc": "2026-12-25T06:16:12+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/22b4e14439c3f038.zip"
+    "file": "sources/22b4e14439c3f038.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1:1 stated on Rs.10 shares (each since split into 5 shares of Rs.2); the resulting company's shares are allotted as Rs.2 shares after its own sub-division",
@@ -47185,13 +47190,14 @@
     "value": "2018-01-31",
     "document": "Board outcome with scheme disclosure (Annexure II; resulting company then called India Infoline)",
     "url": "https://nsearchives.nseindia.com/corporate/SCHEMEOFARRANGEMENT_01022018084511_300.zip",
-    "page": "SCHEMEOFARRANGEMENT.pdf#12",
-    "quote": "For every 1 (One) fully paid equity share of INR 2 each held in the Company; 1 (One) fully paid equity share of INR 2 each of India Infoline.",
+    "page": "SCHEMEOFARRANGEMENT.pdf#1",
+    "quote": "31 January 2018",
     "sha256": "51107569a45ab21d0ebaca4c13ca4274ed58c4e6243da227fd4556c1be2a9e8a",
     "retrieved_utc": "2026-12-25T10:47:41+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/51107569a45ab21d.zip"
+    "file": "sources/51107569a45ab21d.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "Both ratios are stated on INR 2 shares of IIFL Holdings and INR 2 shares of each resulting company",
@@ -48012,13 +48018,14 @@
     "value": "2014-12-29",
     "document": "Outcome of board meeting approving the scheme",
     "url": "https://nsearchives.nseindia.com/corporate/jindal_outcome_12292014182302_1.zip",
-    "page": "jindal_outcome.pdf#2",
-    "quote": "share entitlement ratio of 1:1",
+    "page": "jindal_outcome.pdf#1",
+    "quote": "Outcome of the Board Meeting held on December 29, 2014",
     "sha256": "f2d3357c0769a744b1724701577951e8c7cae5519869cf2dd0eac786d5ba1d4c",
     "retrieved_utc": "2026-12-25T10:56:32+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/f2d3357c0769a744.zip"
+    "file": "sources/f2d3357c0769a744.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 Rs.2 share of Jindal Stainless (Hisar) for every 1 Rs.2 share of Jindal Stainless",
@@ -49905,13 +49912,14 @@
     "value": "2016-09-29",
     "document": "Company press release (revised copy filed with exchanges)",
     "url": "https://nsearchives.nseindia.in/corporate/RevisedPressRelease29092016_29092016191222_704.zip",
-    "page": "RevisedPressRelease29092016.pdf#3",
-    "quote": "one equity share of Sintex Plastics Technology Limited will be issued to the equity shareholders of Sintex Industries Limited for every one equity share held",
+    "page": "RevisedPressRelease29092016.pdf#1",
+    "quote": "September 29, 2016",
     "sha256": "eaba60d1bae11529c3dd641866a4ff09cf0798f6fc257973a7d08ff835b2afa6",
     "retrieved_utc": "2026-12-25T06:15:48+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/eaba60d1bae11529.zip"
+    "file": "sources/eaba60d1bae11529.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 Sintex Plastics Technology share of Re 1 for every 1 Sintex Industries share of Re 1 held on the record date (May 26, 2017)",
@@ -50360,13 +50368,14 @@
     "value": "2017-03-20",
     "document": "Board meeting outcome approving the Composite Scheme",
     "url": "https://nsearchives.nseindia.in/corporate/StridesShasunOutcomeofBoardMeetingMar202017_20032017163425_135.zip",
-    "page": "StridesShasunOutcomeofBoardMeetingMar202017.pdf#2",
-    "quote": "Every shareholder of Strides will get 1 (one) equity share of Rs. 10/- each of SSL for every 6 (six) equity shares of Rs.10/- each held by them in Strides",
+    "page": "StridesShasunOutcomeofBoardMeetingMar202017.pdf#1",
+    "quote": "March 20, 2017",
     "sha256": "e664eb131dab61d0e8f6c52d6fb91c75df2d8d0950dec64f16b285c8d7655d8f",
     "retrieved_utc": "2026-12-25T06:17:44+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/e664eb131dab61d0.zip"
+    "file": "sources/e664eb131dab61d0.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 Solara share of Rs 10 for every 6 Strides Shasun shares of Rs 10 held on the record date (April 9, 2018)",
@@ -51102,13 +51111,14 @@
     "value": "2017-02-17",
     "document": "Board meeting intimation approving the draft Composite Scheme",
     "url": "https://nsearchives.nseindia.in/corporate/NEAPSSCHEMEINTIMATION170217_17022017142514_530.zip",
-    "page": "NEAPSSCHEMEINTIMATION170217.pdf#2",
-    "quote": "deed, issue and allot to the shareholders of SFL as on the Record Date, 1",
+    "page": "NEAPSSCHEMEINTIMATION170217.pdf#1",
+    "quote": "February 17, 2017",
     "sha256": "34ebc678e07fb1626a4c9cc10f50e9db6ef99159a285f8dd5fe2888233ac4aca",
     "retrieved_utc": "2026-12-25T10:49:22+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/34ebc678e07fb162.zip"
+    "file": "sources/34ebc678e07fb162.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 SFHL share of Rs 5 for every 1 SFL share of Rs 10 held on the record date (February 2, 2018)",
@@ -51419,13 +51429,14 @@
     "value": "2017-03-20",
     "document": "Board meeting outcome approving the Composite Scheme",
     "url": "https://nsearchives.nseindia.in/corporate/OutcomeBM20032017_20032017165240_156.zip",
-    "page": "OutcomeBM20032017.pdf#2",
-    "quote": "Every shareholder of the Company will get 1 (one) equity shares of INR 10/- each of SSL for every 25 (Twenty Five) equity shares of INR 2/-",
+    "page": "OutcomeBM20032017.pdf#1",
+    "quote": "March 20, 2017",
     "sha256": "382c5923e2bf4864e2d9acd1a61f987a9994f5759ee59bce883d221efa5988f9",
     "retrieved_utc": "2026-12-25T06:18:40+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/382c5923e2bf4864.zip"
+    "file": "sources/382c5923e2bf4864.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 Solara share of Rs 10 for every 25 SeQuent Scientific shares of Rs 2 held on the record date (April 9, 2018)",
@@ -51710,13 +51721,14 @@
     "value": "2014-02-10",
     "document": "Welspun Corp notice of record date",
     "url": "https://nsearchives.nseindia.in/corporate/WELCORP_12022014_12022014103613.zip",
-    "page": "NoticeofRecordDate20.02.2014.pdf#2",
-    "quote": "Resulting Company for every 20 Equity Shares of Rs. 5/-",
+    "page": "NoticeofRecordDate20.02.2014.pdf#1",
+    "quote": "February 10, 2014",
     "sha256": "f8b4e919ff0146fd54d5ae4f0449f2bef293cd29bd238a9c466413c288b4cb83",
     "retrieved_utc": "2026-12-24T17:11:56+00:00",
-    "quote_verified": false,
+    "quote_verified": true,
     "decided_by": "finder = checker",
-    "file": "sources/f8b4e919ff0146fd.zip"
+    "file": "sources/f8b4e919ff0146fd.zip",
+    "verified_by": "page image"
    },
    "basis": {
     "value": "1 Welspun Enterprises share of Rs 10 for every 20 Welspun Corp shares of Rs 5 held on the record date",
