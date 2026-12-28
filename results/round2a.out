@@ -125,3 +125,22 @@
 {"id": 1999, "verdict": "caught", "by": "tests/pit/test_vs_reference.py::test_variant_markets_agree[few_targets-basket-INVESTED_GATE]", "why": "TypeError: 'datetime.date' object is not iterable", "selected": 13, "ran": 6, "secs": 221.4}
 {"id": 2001, "verdict": "caught", "by": "tests/pit/test_vs_reference.py::test_variant_markets_agree[few_targets-basket-INVESTED_GATE]", "why": "TypeError: 'datetime.date' object is not iterable", "selected": 13, "ran": 1, "secs": 6.5}
 {"id": 1989, "verdict": "survived", "by": null, "why": null, "selected": 9, "ran": 9, "secs": 1093.9}
+{"id": 2015, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 76.2}
+{"id": 2017, "verdict": "survived", "by": null, "why": null, "selected": 6, "ran": 6, "secs": 90.6}
+{"id": 2031, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 61.5}
+{"id": 2033, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 58.8}
+{"id": 2034, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 54.1}
+{"id": 1984, "verdict": "survived", "by": null, "why": null, "selected": 13, "ran": 13, "secs": 352.4}
+{"id": 2039, "verdict": "survived", "by": null, "why": null, "selected": 6, "ran": 6, "secs": 63.0}
+{"id": 2041, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 56.4}
+{"id": 1997, "verdict": "survived", "by": null, "why": null, "selected": 13, "ran": 13, "secs": 434.1}
+{"id": 2002, "verdict": "survived", "by": null, "why": null, "selected": 13, "ran": 13, "secs": 439.1}
+{"id": 2043, "verdict": "survived", "by": null, "why": null, "selected": 6, "ran": 6, "secs": 73.6}
+{"id": 2047, "verdict": "survived", "by": null, "why": null, "selected": 6, "ran": 6, "secs": 84.3}
+{"id": 2052, "verdict": "survived", "by": null, "why": null, "selected": 6, "ran": 6, "secs": 62.0}
+{"id": 2054, "verdict": "survived", "by": null, "why": null, "selected": 6, "ran": 6, "secs": 64.1}
+{"id": 2056, "verdict": "survived", "by": null, "why": null, "selected": 5, "ran": 5, "secs": 53.1}
+{"id": 2102, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 45.2}
+{"id": 2105, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 43.8}
+{"id": 2131, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 44.4}
+{"id": 2124, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 67.0}
