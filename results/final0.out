@@ -67,3 +67,7 @@
 {"key": "94", "head": "fef859b", "by": "test_a_record_on_a_compound_row_of_a_second_security_names_its_part", "tests": 20, "secs": 31}
 {"key": "153", "head": "fef859b", "by": "test_records_of_parts_that_are_no_two_events[dividend]", "tests": 60, "secs": 3}
 {"key": "234", "head": "fef859b", "by": "test_a_split_on_the_last_day_of_the_coverage_that_a_record_places", "tests": 33, "secs": 10}
+{"key": "1177", "head": "fef859b", "by": "test_an_isin_change_at_the_start_of_the_ranking_year[-252-True]", "tests": 117, "secs": 184}
+{"key": "1181", "head": "fef859b", "by": "test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]", "tests": 117, "secs": 15}
+{"key": "1185", "head": "fef859b", "by": "SURVIVES", "tests": 117, "secs": 322}
+{"key": "1192", "head": "fef859b", "by": "test_an_isin_change_of_an_acquirer_in_the_year_before_its_delivery[-252-True]", "tests": 117, "secs": 37}

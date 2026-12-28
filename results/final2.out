@@ -61,3 +61,11 @@
 {"key": "970", "head": "fef859b", "by": "test_a_record_of_the_dated_row_of_two_beside_another_dividend", "tests": 2, "secs": 8}
 {"key": "1041", "head": "fef859b", "by": "SURVIVES", "tests": 2, "secs": 8}
 {"key": "1086", "head": "fef859b", "by": "test_which_links_put_the_units_of_a_second_security_in_doubt[change2-False]", "tests": 1, "secs": 5}
+{"key": "1113", "head": "fef859b", "by": "test_an_isin_two_others_merge_into", "tests": 23, "secs": 56}
+{"key": "1127", "head": "fef859b", "by": "test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]", "tests": 5, "secs": 5}
+{"key": "1139", "head": "fef859b", "by": "test_a_bonus_exactly_60_days_before_the_change_explains_it", "tests": 2, "secs": 7}
+{"key": "151", "head": "fef859b", "by": "test_records_of_parts_that_are_no_two_events[dividend]", "tests": 64, "secs": 3}
+{"key": "212", "head": "fef859b", "by": "test_a_row_under_a_symbol_the_old_company_never_reached", "tests": 35, "secs": 60}
+{"key": "1172", "head": "fef859b", "by": "test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]", "tests": 117, "secs": 14}
+{"key": "1179", "head": "fef859b", "by": "test_an_isin_change_after_the_sale[1-False]", "tests": 117, "secs": 93}
+{"key": "1183", "head": "fef859b", "by": "SURVIVES", "tests": 117, "secs": 347}

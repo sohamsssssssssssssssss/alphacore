@@ -67,3 +67,14 @@
 {"key": "140", "head": "fef859b", "by": "test_a_row_tells_the_face_value_exactly_when_it_moves_the_reading[Capital Reduction/ Dividend - Rs 2 Per Share]", "tests": 37, "secs": 3}
 {"key": "155", "head": "fef859b", "by": "test_records_of_parts_that_are_no_two_events[dividend]", "tests": 60, "secs": 3}
 {"key": "292", "head": "fef859b", "by": "test_a_case_shows_the_records_of_its_own_company", "tests": 1, "secs": 2}
+{"key": "1178", "head": "fef859b", "by": "test_an_isin_change_at_the_start_of_the_ranking_year[-253-False]", "tests": 117, "secs": 162}
+{"key": "1182", "head": "fef859b", "by": "test_an_isin_change_of_a_ranked_name_that_was_never_bought[1-False]", "tests": 117, "secs": 171}
+{"key": "1186", "head": "fef859b", "by": "test_an_isin_change_of_an_acquirer_in_the_year_before_its_delivery[-252-True]", "tests": 117, "secs": 25}
+{"key": "1193", "head": "fef859b", "by": "test_an_isin_change_of_an_acquirer_in_the_year_before_its_delivery[-253-False]", "tests": 117, "secs": 42}
+{"key": "1483", "head": "fef859b", "by": "SURVIVES", "tests": 76, "secs": 41}
+{"key": "1566", "head": "fef859b", "by": "test_two_records_are_a_conflict_also_when_the_acquirer_never_closes", "tests": 111, "secs": 5}
+{"key": "1828", "head": "fef859b", "by": "test_the_close_that_values_a_claim_five_sessions_later_is_in_scope", "tests": 49, "secs": 5}
+{"key": "1891", "head": "fef859b", "by": "test_a_reduction_on_the_day_the_shares_were_bought", "tests": 70, "secs": 6}
+{"key": "1908", "head": "fef859b", "by": "test_shares_of_a_swap_are_held_until_the_sale[331]", "tests": 223, "secs": 4}
+{"key": "2121", "head": "fef859b", "by": "SURVIVES", "tests": 24, "secs": 17}
+{"key": "332", "head": "fef859b", "by": "test_a_record_under_the_symbol_of_an_acquirer_yet_to_list", "tests": 91, "secs": 32}

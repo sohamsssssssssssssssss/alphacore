@@ -66,3 +66,5 @@
 {"key": "18", "head": "fef859b", "by": "test_a_symbol_in_scope_for_undated_problems_only", "tests": 118, "secs": 4}
 {"key": "152", "head": "fef859b", "by": "test_records_of_parts_that_are_no_two_events[dividend]", "tests": 64, "secs": 5}
 {"key": "221", "head": "fef859b", "by": "test_a_row_of_nobody_on_the_first_and_last_day_of_the_coverage[day2-False]", "tests": 35, "secs": 3}
+{"key": "1175", "head": "fef859b", "by": "SURVIVES", "tests": 117, "secs": 323}
+{"key": "1180", "head": "fef859b", "by": "test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]", "tests": 117, "secs": 18}
