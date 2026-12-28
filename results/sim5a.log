@@ -1,0 +1,29 @@
+1369 simulator.py 407 drop condition -> SURVIVES
+1389 simulator.py 412 drop condition -> SURVIVES
+1391 simulator.py 412 swap name -> SURVIVES
+1410 simulator.py 414 drop filter -> SURVIVES
+1412 simulator.py 414 swap name -> SURVIVES
+1431 simulator.py 417 drop filter -> caught by test_shares_bought_long_after_a_reduction_get_none_of_its_cash[benchmark]
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/945936323661/scratchpad/mut/killsim.py", line 28, in <module>
+    m = move(ms[i]); p = T / m["file"]; src = p.read_bytes()
+                             ~^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+1461 -> rewritten by the fix
+1463 -> rewritten by the fix
+1483 simulator.py 466 compare -> SURVIVES
+1553 simulator.py 652 and/or -> SURVIVES
+1554 simulator.py 652 drop condition -> SURVIVES
+1555 simulator.py 652 drop condition -> SURVIVES
+1685 simulator.py 834 drop condition -> SURVIVES
+1689 simulator.py 834 swap name -> SURVIVES
+1719 simulator.py 840 compare -> SURVIVES
+1736 simulator.py 841 drop condition -> SURVIVES
+1738 simulator.py 842 drop condition -> SURVIVES
+1744 simulator.py 842 swap name -> SURVIVES
+1777 simulator.py 864 drop condition -> SURVIVES
+1829 simulator.py 990 off by one -> SURVIVES
+1846 simulator.py 1015 drop condition -> SURVIVES
+1868 simulator.py 1048 remove statement -> caught by test_new_shares_cancelled_between_two_executions_before_their_delivery[benchmark]
+1923 simulator.py 1168 drop condition -> SURVIVES
+2015 simulator.py 1204 drop condition -> SURVIVES

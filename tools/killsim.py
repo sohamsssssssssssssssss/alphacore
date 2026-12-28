@@ -25,7 +25,9 @@ for line in open(sys.argv[1]):
     ids, k = line.strip().split(" ", 1)
     for i in map(int, ids.split(",")): JOBS.append((i, ["-k", k, "tests/pit/test_mutation_gaps_12.py"]))
 for i, tests in JOBS:
-    m = move(ms[i]); p = T / m["file"]; src = p.read_bytes()
+    m = move(ms[i])
+    if m is None: print(i, "-> rewritten by the fix", flush=True); continue
+    p = T / m["file"]; src = p.read_bytes()
     p.write_bytes(src[:m["a"]] + m["new"].encode() + src[m["b"]:])
     try: print(i, m["file"].split("/")[-1], m["line"], m["kind"], "->", run(i, tests), flush=True)
     finally: p.write_bytes(src)
