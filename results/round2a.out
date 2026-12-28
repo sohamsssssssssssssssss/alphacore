@@ -101,3 +101,12 @@
 {"id": 1744, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 40.7}
 {"id": 1719, "verdict": "survived", "by": null, "why": null, "selected": 5, "ran": 5, "secs": 219.9}
 {"id": 1736, "verdict": "survived", "by": null, "why": null, "selected": 5, "ran": 5, "secs": 227.1}
+{"id": 1752, "verdict": "survived", "by": null, "why": null, "selected": 6, "ran": 6, "secs": 533.9}
+{"id": 1751, "verdict": "survived", "by": null, "why": null, "selected": 6, "ran": 6, "secs": 550.8}
+{"id": 1758, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 48.5}
+{"id": 1764, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 45.5}
+{"id": 1765, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 43.9}
+{"id": 1777, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 48.1}
+{"id": 1854, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 49.6}
+{"id": 1749, "verdict": "survived", "by": null, "why": null, "selected": 9, "ran": 9, "secs": 1028.4}
+{"id": 1747, "verdict": "survived", "by": null, "why": null, "selected": 9, "ran": 9, "secs": 1056.3}

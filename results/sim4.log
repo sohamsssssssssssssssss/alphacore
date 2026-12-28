@@ -5,3 +5,59 @@
 1412 simulator.py 414 swap name -> SURVIVES
 1431 simulator.py 417 drop filter -> SURVIVES
 1461 simulator.py 420 drop filter -> SURVIVES
+1463 simulator.py 420 swap name -> SURVIVES
+1483 simulator.py 466 compare -> SURVIVES
+1553 simulator.py 652 and/or -> SURVIVES
+1554 simulator.py 652 drop condition -> SURVIVES
+1555 simulator.py 652 drop condition -> SURVIVES
+1642 simulator.py 668 off by one -> caught by test_an_isin_change_on_the_first_session_and_an_undated_document
+1685 simulator.py 834 drop condition -> SURVIVES
+1689 simulator.py 834 swap name -> SURVIVES
+1719 simulator.py 840 compare -> SURVIVES
+1736 simulator.py 841 drop condition -> SURVIVES
+1738 simulator.py 842 drop condition -> SURVIVES
+1744 simulator.py 842 swap name -> SURVIVES
+1747 simulator.py 850 condition false -> caught by test_a_record_after_the_mark_of_a_name_that_trades_at_the_mark[benchmark]
+1749 simulator.py 850 swap arguments -> caught by test_a_record_after_the_mark_of_a_name_that_trades_at_the_mark[benchmark]
+1751 simulator.py 851 remove statement -> caught by test_a_record_after_the_mark_of_a_name_that_trades_at_the_mark[benchmark]
+1752 simulator.py 851 flip constant -> caught by test_a_record_after_the_mark_of_a_name_that_trades_at_the_mark[benchmark]
+1754 simulator.py 852 off by one -> caught by test_a_cancellation_on_the_last_day_of_the_data[benchmark]
+1777 simulator.py 864 drop condition -> SURVIVES
+1829 simulator.py 990 off by one -> SURVIVES
+1846 simulator.py 1015 drop condition -> SURVIVES
+1868 simulator.py 1048 remove statement -> SURVIVES
+1904 simulator.py 1093 drop condition -> caught by test_new_shares_of_a_reduction_that_were_cancelled_and_trade_again
+1910 simulator.py 1102 compare -> caught by test_shares_of_a_swap_are_held_until_the_sale[347]
+1923 simulator.py 1168 drop condition -> SURVIVES
+1954 simulator.py 1173 drop condition -> caught by test_the_scope_of_new_shares_that_are_not_delivered_by_the_mark
+2015 simulator.py 1204 drop condition -> SURVIVES
+2017 simulator.py 1204 drop condition -> SURVIVES
+2031 simulator.py 1206 off by one -> SURVIVES
+2033 simulator.py 1206 compare -> SURVIVES
+2034 simulator.py 1206 condition false -> SURVIVES
+2039 simulator.py 1207 compare -> SURVIVES
+2041 simulator.py 1207 compare -> SURVIVES
+2043 simulator.py 1207 condition false -> SURVIVES
+2047 simulator.py 1207 swap name -> SURVIVES
+2052 simulator.py 1209 swap name -> SURVIVES
+2054 simulator.py 1209 condition false -> SURVIVES
+2056 simulator.py 1209 off by one -> SURVIVES
+2079 simulator.py 1213 drop operand -> SURVIVES
+2102 simulator.py 1331 drop condition -> SURVIVES
+2105 simulator.py 1331 drop condition -> SURVIVES
+2119 simulator.py 1344 swap name -> SURVIVES
+2121 simulator.py 1344 and/or -> SURVIVES
+2122 simulator.py 1344 condition false -> SURVIVES
+2124 simulator.py 1344 drop condition -> SURVIVES
+2125 simulator.py 1344 drop condition -> SURVIVES
+2131 simulator.py 1353 drop condition -> SURVIVES
+2147 simulator.py 1355 compare -> SURVIVES
+2159 simulator.py 1485 swap name -> SURVIVES
+2161 simulator.py 1485 and/or -> caught by test_a_split_between_the_mark_and_a_reduction_of_a_dark_name[benchmark]
+2164 simulator.py 1485 drop condition -> SURVIVES
+2165 simulator.py 1485 drop condition -> caught by test_a_split_between_the_mark_and_a_reduction_of_a_dark_name[benchmark]
+2166 simulator.py 1485 compare -> SURVIVES
+2176 simulator.py 1486 plus/minus -> caught by test_a_dividend_beside_a_reduction_with_no_later_close[benchmark-351-7.0-30.0-350]
+2179 simulator.py 1486 swap name -> caught by test_a_dividend_beside_a_reduction_with_no_later_close[benchmark-351-7.0-30.0-373]
+2182 simulator.py 1486 off by one -> SURVIVES
+2183 simulator.py 1486 off by one -> caught by test_a_dividend_beside_a_reduction_with_no_later_close[benchmark-349-10.0-27.0-350]
