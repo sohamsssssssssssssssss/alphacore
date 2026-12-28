@@ -1,0 +1,33 @@
+15 aborts.py 133 drop condition -> caught by test_a_symbol_in_scope_for_undated_problems_only
+18 aborts.py 133 compare -> caught by test_a_symbol_in_scope_for_undated_problems_only
+65 actions.py 208 and/or -> caught by test_a_part_that_is_also_inside_another_part[Dividend - Rs 8 Per Share-Special Dividend - Rs 8 Per Share]
+66 actions.py 208 drop condition -> caught by test_a_part_that_is_also_inside_another_part[Dividend - Rs 8 Per Share-Special Dividend - Rs 8 Per Share]
+67 actions.py 208 drop condition -> caught by test_a_part_that_is_also_inside_another_part[Bonus 1:1-Bonus 1:10]
+68 actions.py 208 drop filter -> caught by test_a_part_that_is_also_inside_another_part[Dividend - Rs 8 Per Share-Special Dividend - Rs 8 Per Share]
+103 actions.py 224 off by one -> caught by test_no_effect_on_a_meeting_alone_needs_no_part
+119 actions.py 231 drop condition -> caught by test_a_part_the_row_does_not_have_beside_one_it_has
+107 actions.py 226 swap name -> caught by test_two_records_on_one_event_of_which_one_names_it
+139 actions.py 239 drop condition -> caught by test_a_row_tells_the_face_value_exactly_when_it_moves_the_reading[Capital Reduction]
+140 actions.py 239 swap name -> caught by test_a_row_tells_the_face_value_exactly_when_it_moves_the_reading[Capital Reduction/ Dividend - Rs 2 Per Share]
+151 actions.py 534 swap name -> caught by test_records_of_parts_that_are_no_two_events[dividend]
+152 actions.py 534 and/or -> caught by test_records_of_parts_that_are_no_two_events[dividend]
+153 actions.py 534 drop condition -> caught by test_records_of_parts_that_are_no_two_events[dividend]
+154 actions.py 534 drop condition -> caught by test_records_of_parts_that_are_no_two_events[no_effect_scheme]
+155 actions.py 534 drop filter -> caught by test_records_of_parts_that_are_no_two_events[dividend]
+212 actions.py 720 drop operand -> caught by test_a_row_under_a_symbol_the_old_company_never_reached
+221 actions.py 722 drop condition -> caught by test_a_row_of_nobody_on_the_first_and_last_day_of_the_coverage[day2-False]
+266 actions.py 727 drop condition -> caught by test_a_record_that_places_a_compound_row_covers_only_its_own_part
+278 actions.py 880 drop filter -> SURVIVES
+286 audit.py 67 drop filter -> caught by test_the_audit_of_an_export_leaves_out_undated_rows
+292 cases.py 110 condition false -> caught by test_a_case_shows_the_records_of_its_own_company
+294 cases.py 110 and/or -> caught by test_a_case_shows_the_records_of_its_own_company
+295 cases.py 110 drop condition -> caught by test_a_case_shows_the_records_of_its_own_company
+297 cases.py 110 drop filter -> caught by test_a_case_shows_the_records_of_its_own_company
+338 loader.py 218 drop condition -> caught by test_two_changes_of_one_date_may_be_one_chain
+344 loader.py 218 compare -> caught by test_two_changes_of_one_date_may_be_one_chain
+348 loader.py 218 off by one -> caught by test_a_company_that_takes_a_symbol_whose_holder_traded_under_it_for_one_day
+21 aborts.py 133 drop condition -> caught by test_a_symbol_in_scope_for_undated_problems_only
+142 actions.py 240 drop condition -> caught by test_a_row_tells_the_face_value_exactly_when_it_moves_the_reading[Dividend - Rs 2 Per Share (Stock Split Revised)]
+144 actions.py 240 swap arguments -> caught by test_a_row_tells_the_face_value_exactly_when_it_moves_the_reading[Dividend - Rs 2 Per Share (Stock Split Revised)]
+1765 simulator.py 854 swap arguments -> caught by test_a_second_equal_reduction_after_the_mark_competes_in_any_order[False]
+1953 simulator.py 1173 drop condition -> caught by test_a_part_nobody_can_settle_of_a_cancelled_company_that_trades_after_the_mark[part0]

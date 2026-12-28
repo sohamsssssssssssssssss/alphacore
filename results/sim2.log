@@ -1,0 +1,41 @@
+1828 simulator.py 990 off by one -> SURVIVES
+1829 simulator.py 990 off by one -> SURVIVES
+1846 simulator.py 1015 drop condition -> SURVIVES
+1854 simulator.py 1016 swap arguments -> SURVIVES
+1868 simulator.py 1048 remove statement -> SURVIVES
+1891 simulator.py 1084 remove statement -> SURVIVES
+1901 simulator.py 1093 and/or -> SURVIVES
+1902 simulator.py 1093 condition false -> SURVIVES
+1904 simulator.py 1093 drop condition -> SURVIVES
+1905 simulator.py 1093 drop condition -> SURVIVES
+1908 simulator.py 1102 remove statement -> SURVIVES
+1910 simulator.py 1102 compare -> SURVIVES
+1911 simulator.py 1102 drop filter -> SURVIVES
+1921 simulator.py 1168 condition false -> SURVIVES
+1923 simulator.py 1168 drop condition -> SURVIVES
+1925 simulator.py 1168 drop condition -> SURVIVES
+1927 simulator.py 1168 compare -> SURVIVES
+1929 simulator.py 1168 compare -> SURVIVES
+1954 simulator.py 1173 drop condition -> SURVIVES
+1955 simulator.py 1173 drop condition -> SURVIVES
+1956 simulator.py 1173 drop condition -> SURVIVES
+1984 simulator.py 1199 condition false -> SURVIVES
+1989 simulator.py 1199 compare -> SURVIVES
+1997 simulator.py 1200 condition false -> SURVIVES
+1999 simulator.py 1200 drop condition -> SURVIVES
+2001 simulator.py 1200 compare -> SURVIVES
+2002 simulator.py 1201 remove statement -> SURVIVES
+2015 simulator.py 1204 drop condition -> SURVIVES
+2017 simulator.py 1204 drop condition -> SURVIVES
+2031 simulator.py 1206 off by one -> SURVIVES
+2033 simulator.py 1206 compare -> SURVIVES
+2034 simulator.py 1206 condition false -> SURVIVES
+2039 simulator.py 1207 compare -> SURVIVES
+2041 simulator.py 1207 compare -> SURVIVES
+2043 simulator.py 1207 condition false -> SURVIVES
+2047 simulator.py 1207 swap name -> SURVIVES
+2052 simulator.py 1209 swap name -> SURVIVES
+2054 simulator.py 1209 condition false -> SURVIVES
+2056 simulator.py 1209 off by one -> SURVIVES
+2079 simulator.py 1213 drop operand -> SURVIVES
+2083 simulator.py 1227 swap arguments -> SURVIVES

@@ -1,0 +1,11 @@
+1177 runner.py 147 off by one -> caught by test_an_isin_change_at_the_start_of_the_ranking_year[-252-True]
+1175 runner.py 147 off by one -> SURVIVES
+1178 runner.py 147 off by one -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-253-False]
+1179 runner.py 147 swap name -> caught by test_an_isin_change_of_a_ranked_name_that_was_never_bought[1-False]
+1180 runner.py 147 plus/minus -> caught by test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]
+1181 runner.py 147 off by one -> caught by test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]
+1182 runner.py 147 off by one -> caught by test_an_isin_change_of_a_ranked_name_that_was_never_bought[1-False]
+1183 runner.py 147 plus/minus -> SURVIVES
+1184 runner.py 147 off by one -> SURVIVES
+1185 runner.py 147 off by one -> SURVIVES
+1186 runner.py 179 remove statement -> caught by test_an_isin_change_after_the_sale[0-True]

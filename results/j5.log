@@ -1,0 +1,11 @@
+746 loader.py 641 compare -> caught by test_a_later_circular_replaces_a_record_without_its_amount
+750 loader.py 641 off by one -> caught by test_a_later_circular_replaces_a_record_without_its_amount
+747 loader.py 641 condition false -> caught by test_a_faulty_record_that_states_one_holder_is_a_problem_of_both[fault0-MISSING_TERMS]
+751 loader.py 641 off by one -> caught by test_a_faulty_record_that_states_one_holder_is_a_problem_of_both[fault0-MISSING_TERMS]
+752 loader.py 643 remove statement -> caught by test_a_faulty_record_that_states_one_holder_is_a_problem_of_both[fault0-MISSING_TERMS]
+753 loader.py 645 compare -> caught by test_a_faulty_record_that_states_one_holder_is_a_problem_of_both[fault0-MISSING_TERMS]
+754 loader.py 645 condition false -> caught by test_a_faulty_record_that_states_one_holder_is_a_problem_of_both[fault0-MISSING_TERMS]
+756 loader.py 646 remove statement -> caught by test_a_faulty_record_that_states_one_holder_is_a_problem_of_both[fault0-MISSING_TERMS]
+788 loader.py 661 swap name -> caught by test_every_part_of_two_equal_undated_rows_needs_two_records
+800 loader.py 662 drop condition -> caught by test_a_meeting_left_of_an_undated_row_needs_no_record
+763 loader.py 647 condition false -> SURVIVES

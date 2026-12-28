@@ -1,0 +1,30 @@
+278 actions.py 880 drop filter -> caught by test_a_faulty_dividend_before_the_first_trade_is_no_problem
+394 loader.py 422 compare -> caught by test_another_name_on_a_saturday_is_no_missing_rename
+920 loader.py 749 compare -> caught by test_a_split_row_exactly_60_days_before_the_link_shows_the_face_value
+958 loader.py 755 drop condition -> caught by test_a_record_with_only_a_suspension_date_is_no_crash[reduction]
+1069 loader.py 885 condition false -> caught by test_a_record_on_a_compound_row_of_a_second_security_names_its_part
+1071 loader.py 886 remove statement -> caught by test_a_record_on_a_compound_row_of_a_second_security_names_its_part
+1085 loader.py 906 drop condition -> caught by test_which_links_put_the_units_of_a_second_security_in_doubt[change1-False]
+1086 loader.py 906 drop condition -> caught by test_which_links_put_the_units_of_a_second_security_in_doubt[change2-False]
+1088 loader.py 906 drop condition -> caught by test_which_links_put_the_units_of_a_second_security_in_doubt[change3-False]
+1109 loader.py 925 drop condition -> SURVIVES
+1139 loader.py 930 compare -> caught by test_a_bonus_exactly_60_days_before_the_change_explains_it
+1208 runner.py 192 drop filter -> caught by test_a_link_on_the_first_day_a_name_trades[True]
+1217 runner.py 194 compare -> caught by test_a_link_on_the_first_day_a_name_trades[False]
+1237 runner.py 202 drop condition -> caught by test_a_missing_rename_of_a_company_only_a_record_names
+1242 runner.py 202 compare -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-252-True]
+1243 runner.py 202 compare -> caught by test_an_unlinked_name_from_the_execution_of_the_last_list_on[1-True]
+1259 runner.py 203 drop condition -> caught by test_a_missing_rename_of_a_listed_name_too_young_to_rank
+1270 runner.py 205 condition false -> caught by test_a_company_paid_out_that_trades_on_under_an_unlinked_name
+1272 runner.py 205 drop condition -> caught by test_a_company_paid_out_that_trades_on_under_an_unlinked_name
+1277 runner.py 205 drop condition -> caught by test_a_sold_name_with_no_record_of_an_end
+1278 runner.py 205 drop condition -> caught by test_a_sold_name_with_no_record_of_an_end
+1279 runner.py 205 drop condition -> caught by test_a_sold_name_is_in_scope_only_if_its_record_came_first[0-False]
+1286 runner.py 205 swap name -> caught by test_a_company_paid_out_that_trades_on_under_an_unlinked_name
+1288 runner.py 205 compare -> caught by test_a_sold_name_is_in_scope_only_if_its_record_came_first[0-False]
+1292 runner.py 207 remove statement -> caught by test_a_company_paid_out_that_trades_on_under_an_unlinked_name
+1296 runner.py 207 swap name -> caught by test_a_company_paid_out_that_trades_on_under_an_unlinked_name
+1304 runner.py 300 drop condition -> caught by test_an_undated_row_in_the_record_of_the_run
+144 actions.py 240 swap arguments -> caught by test_a_row_tells_the_face_value_exactly_when_it_moves_the_reading[Dividend - Rs 2 Per Share (Stock Split Revised)]
+1765 simulator.py 854 swap arguments -> caught by test_a_second_equal_reduction_after_the_mark_competes_in_any_order[False]
+1953 simulator.py 1173 drop condition -> caught by test_a_part_nobody_can_settle_of_a_cancelled_company_that_trades_after_the_mark[part0]

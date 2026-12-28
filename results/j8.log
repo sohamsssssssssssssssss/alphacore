@@ -1,0 +1,47 @@
+763 loader.py 647 condition false -> SURVIVES
+884 loader.py 735 off by one -> SURVIVES
+885 loader.py 735 off by one -> SURVIVES
+887 loader.py 739 and/or -> SURVIVES
+888 loader.py 739 drop condition -> SURVIVES
+889 loader.py 739 drop condition -> SURVIVES
+909 loader.py 744 drop condition -> caught by test_a_meeting_of_a_company_nobody_knows_does_not_hide_the_face_value
+918 loader.py 749 drop condition -> caught by test_a_split_row_more_than_60_days_before_the_link_does_not_date_it
+922 loader.py 749 drop operand -> caught by test_a_split_row_exactly_60_days_before_the_link_shows_the_face_value
+923 loader.py 749 plus/minus -> caught by test_a_split_row_exactly_60_days_before_the_link_shows_the_face_value
+927 loader.py 749 swap name -> caught by test_a_split_row_exactly_60_days_before_the_link_shows_the_face_value
+932 loader.py 751 drop filter -> caught by test_a_typed_bonus_does_not_change_the_face_value
+937 loader.py 752 swap name -> caught by test_a_ledger_reduction_after_the_dividend_hides_the_face_value[reduction-False]
+939 loader.py 752 compare -> caught by test_a_ledger_reduction_after_the_dividend_hides_the_face_value[cash-True]
+940 loader.py 752 drop filter -> caught by test_a_ledger_reduction_after_the_dividend_hides_the_face_value[cash-True]
+946 loader.py 754 and/or -> caught by test_a_split_row_exactly_60_days_before_the_link_shows_the_face_value
+947 loader.py 754 drop condition -> caught by test_links_that_do_not_change_the_face_value[change0]
+948 loader.py 754 drop condition -> caught by test_a_split_row_exactly_60_days_before_the_link_shows_the_face_value
+949 loader.py 754 drop condition -> caught by test_links_that_do_not_change_the_face_value[change1]
+950 loader.py 754 drop condition -> caught by test_links_that_do_not_change_the_face_value[change2]
+951 loader.py 754 drop filter -> caught by test_a_split_row_exactly_60_days_before_the_link_shows_the_face_value
+954 loader.py 755 swap name -> SURVIVES
+966 loader.py 756 swap name -> SURVIVES
+970 loader.py 763 drop condition -> SURVIVES
+980 loader.py 764 drop condition -> caught by test_a_record_of_an_undated_row_on_the_day_of_a_meeting
+1009 loader.py 777 condition false -> caught by test_a_record_that_says_what_the_text_says_is_reported_as_agreeing[Dividend - Rs 8 Per Share/ Bonus 1:4-record0]
+1013 loader.py 778 swap name -> caught by test_a_record_that_says_what_the_text_says_is_reported_as_agreeing[Dividend - Rs 8 Per Share/ Bonus 1:4-record0]
+1014 loader.py 778 condition false -> caught by test_a_record_that_says_what_the_text_says_is_reported_as_agreeing[Dividend - Rs 8 Per Share/ Bonus 1:4-record0]
+1032 loader.py 782 drop filter -> SURVIVES
+1041 loader.py 807 swap name -> SURVIVES
+1100 loader.py 917 remove statement -> caught by test_an_open_case_reaches_the_company_its_symbol_led_from_on_its_date
+1113 loader.py 927 swap name -> caught by test_an_isin_two_others_merge_into
+1118 loader.py 928 drop condition -> caught by test_an_undated_bonus_does_not_explain_an_isin_change
+1120 loader.py 929 remove statement -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1126 loader.py 929 compare -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1127 loader.py 929 and/or -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1128 loader.py 929 drop condition -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1129 loader.py 929 drop condition -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1130 loader.py 929 drop filter -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1172 runner.py 147 remove statement -> caught by test_an_isin_change_at_the_start_of_the_ranking_year[-252-True]
+1175 runner.py 147 off by one -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1177 runner.py 147 off by one -> caught by test_an_isin_change_at_the_start_of_the_ranking_year[-252-True]
+1178 runner.py 147 off by one -> caught by test_an_isin_change_at_the_start_of_the_ranking_year[-253-False]
+1179 runner.py 147 swap name -> caught by test_an_isin_change_of_a_ranked_name_that_was_never_bought[1-False]
+1180 runner.py 147 plus/minus -> caught by test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]
+1181 runner.py 147 off by one -> caught by test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]
+1182 runner.py 147 off by one -> caught by test_an_isin_change_of_a_ranked_name_that_was_never_bought[1-False]

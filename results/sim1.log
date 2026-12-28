@@ -1,0 +1,38 @@
+1305 simulator.py 390 flip constant -> SURVIVES
+1306 simulator.py 390 flip constant -> SURVIVES
+1333 simulator.py 400 drop condition -> SURVIVES
+1345 simulator.py 401 swap arguments -> SURVIVES
+1350 simulator.py 402 swap name -> SURVIVES
+1357 simulator.py 403 and/or -> caught by test_a_swap_into_the_own_shares_beside_an_undated_record[dates0]
+1359 simulator.py 403 drop condition -> caught by test_a_swap_into_the_own_shares_beside_an_undated_record[dates0]
+1369 simulator.py 407 drop condition -> SURVIVES
+1389 simulator.py 412 drop condition -> SURVIVES
+1391 simulator.py 412 swap name -> SURVIVES
+1410 simulator.py 414 drop filter -> SURVIVES
+1412 simulator.py 414 swap name -> SURVIVES
+1431 simulator.py 417 drop filter -> SURVIVES
+1461 simulator.py 420 drop filter -> SURVIVES
+1463 simulator.py 420 swap name -> SURVIVES
+1483 simulator.py 466 compare -> SURVIVES
+1494 simulator.py 467 swap name -> SURVIVES
+1553 simulator.py 652 and/or -> SURVIVES
+1554 simulator.py 652 drop condition -> SURVIVES
+1555 simulator.py 652 drop condition -> SURVIVES
+1566 simulator.py 655 condition false -> SURVIVES
+1569 simulator.py 656 remove statement -> SURVIVES
+1620 simulator.py 662 swap name -> SURVIVES
+1642 simulator.py 668 off by one -> caught by test_an_isin_change_on_the_first_session_and_an_undated_document
+1650 simulator.py 668 compare -> SURVIVES
+1667 simulator.py 670 swap arguments -> SURVIVES
+1685 simulator.py 834 drop condition -> SURVIVES
+1689 simulator.py 834 swap name -> SURVIVES
+1719 simulator.py 840 compare -> SURVIVES
+1736 simulator.py 841 drop condition -> SURVIVES
+1738 simulator.py 842 drop condition -> SURVIVES
+1744 simulator.py 842 swap name -> SURVIVES
+1747 simulator.py 850 condition false -> SURVIVES
+1749 simulator.py 850 swap arguments -> SURVIVES
+1751 simulator.py 851 remove statement -> SURVIVES
+1752 simulator.py 851 flip constant -> SURVIVES
+1754 simulator.py 852 off by one -> SURVIVES
+1777 simulator.py 864 drop condition -> SURVIVES

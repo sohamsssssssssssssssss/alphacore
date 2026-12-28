@@ -1,0 +1,2 @@
+726 loader.py 624 drop condition -> caught by test_a_typed_dividend_that_quotes_the_company_s_own_row[False]
+735 loader.py 624 drop condition -> caught by test_a_typed_dividend_that_quotes_the_company_s_own_row[True]

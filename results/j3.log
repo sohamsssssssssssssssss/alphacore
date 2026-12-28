@@ -1,0 +1,33 @@
+94 actions.py 224 swap name -> SURVIVES
+234 actions.py 724 drop condition -> caught by test_a_record_that_places_a_compound_row_covers_only_its_own_part
+326 loader.py 197 remove statement -> caught by test_a_company_with_no_known_name_that_traded_that_day_is_not_ruled_out
+332 loader.py 215 drop operand -> caught by test_a_record_under_the_symbol_of_an_acquirer_yet_to_list
+359 loader.py 221 off by one -> caught by test_a_company_that_traded_for_one_day_before_its_later_symbol
+382 loader.py 391 compare -> caught by test_a_blank_part_is_a_schema_error
+392 loader.py 409 remove statement -> caught by test_a_rename_on_a_friday_filed_for_the_monday
+398 loader.py 422 off by one -> caught by test_a_rename_on_a_friday_filed_for_the_monday
+399 loader.py 422 off by one -> caught by test_another_name_on_a_saturday_is_no_missing_rename
+434 loader.py 456 off by one -> caught by test_a_row_on_the_last_day_before_another_company_takes_symbol_and_name
+446 loader.py 460 compare -> caught by test_two_missing_renames_of_which_the_first_is_before_the_ranking_year
+447 loader.py 460 and/or -> caught by test_two_missing_renames_of_which_the_first_is_before_the_ranking_year
+449 loader.py 460 drop condition -> caught by test_two_missing_renames_of_which_the_first_is_before_the_ranking_year
+448 loader.py 460 drop condition -> caught by test_a_missing_rename_of_a_name_that_only_ever_trades_in_bz
+471 loader.py 466 drop condition -> caught by test_the_raw_check_of_a_missing_rename_uses_the_eq_row[order0]
+476 loader.py 466 drop condition -> caught by test_the_raw_check_of_a_missing_rename_uses_the_eq_row[order1]
+483 loader.py 468 swap name -> caught by test_a_company_paid_out_that_trades_on_under_an_unlinked_name
+485 loader.py 470 swap name -> caught by test_a_new_company_that_trades_only_in_bz[change0-False]
+486 loader.py 470 and/or -> caught by test_a_new_company_that_trades_only_in_bz[change1-True]
+487 loader.py 470 drop condition -> caught by test_a_new_company_that_trades_only_in_bz[change1-True]
+488 loader.py 470 drop condition -> caught by test_a_new_company_that_trades_only_in_bz[change2-True]
+489 loader.py 470 drop filter -> caught by test_a_new_company_that_trades_only_in_bz[change1-True]
+490 loader.py 470 compare -> caught by test_a_new_company_that_trades_only_in_bz[change0-False]
+493 loader.py 473 compare -> caught by test_a_new_company_that_trades_only_in_bz[change1-True]
+494 loader.py 473 and/or -> caught by test_a_new_company_that_trades_only_in_bz[change0-False]
+499 loader.py 473 drop condition -> caught by test_a_name_that_moves_to_bz_under_its_own_isin
+498 loader.py 473 drop condition -> caught by test_a_new_company_that_trades_only_in_bz[change0-False]
+503 loader.py 473 drop operand -> caught by test_a_new_company_that_trades_only_in_bz[change0-False]
+528 loader.py 527 drop condition -> caught by test_a_faulty_record_of_a_symbol_nobody_has_is_listed
+551 loader.py 534 compare -> caught by test_a_record_dated_before_the_first_trade_of_the_only_holder
+570 loader.py 536 remove statement -> caught by test_a_record_that_states_the_later_company_before_and_on_its_first_day[day0-True]
+577 loader.py 538 swap name -> SURVIVES
+1109 loader.py 925 drop condition -> caught by test_a_change_that_is_no_share_count_event

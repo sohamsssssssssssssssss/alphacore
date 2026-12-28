@@ -43,7 +43,9 @@ def watched():
 def run(M, m):
     out = []
     for name, (cfg, _) in CFG.items():
-        try: out.append(tuple(sorted({(p.reason.value, p.symbol, str(p.on), p.detail) for p in M.walk(M.Data(m), cfg).problems})))
+        try:
+            w = M.walk(M.Data(m), cfg); out.append(("SCOPE", tuple(sorted(map(str, w.claims))), tuple(sorted(map(str, w.basis))), str(w.intervals), str(w.uncredited)))
+            out.append(tuple(sorted({(p.reason.value, p.symbol, str(p.on), p.detail) for p in w.problems})))
         except PitAbort as e: out.append(("WALKABORT",) + tuple((p.reason.value, p.symbol, str(p.on)) for p in e.problems))
         except Exception as e: out.append(("CRASH", type(e).__name__))
         for kw in ({}, dict(last_close_exit=True)):
@@ -103,6 +105,7 @@ if __name__ == "__main__":
             infected[i] += 1
             q = run(M[i], m)
             if q != o:
-                hits[i] += 1; print("HIT", i, s, len(d["recs"]), [ (a, b) for a, b in zip(o, q) if a != b][0], file=out, flush=True)
+                real = [(a, b) for a, b in zip(o, q) if a != b and a[:1] != ("SCOPE",)] or len(o) != len(q)
+                hits[i] += 1 if real else 0.25; print("HIT" if real else "SCOPEHIT", i, s, len(d["recs"]), [ (a, b) for a, b in zip(o, q) if a != b][0], file=out, flush=True)
         if s % 100 == 0: print("at", s, stats, {i: infected[i] for i, h in hits.items() if not h}, file=out, flush=True)
     print("DONE", s0, n, stats, hits, infected, file=out, flush=True)

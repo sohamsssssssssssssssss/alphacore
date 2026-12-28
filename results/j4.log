@@ -1,0 +1,22 @@
+94 actions.py 224 swap name -> caught by test_a_record_that_does_not_name_its_part_aborts[record0-MISSING_TERMS]
+435 loader.py 457 drop operand -> SURVIVES
+553 loader.py 534 off by one -> caught by test_a_record_dated_before_the_first_trade_of_the_only_holder
+560 loader.py 534 off by one -> caught by test_a_record_that_states_the_later_company_before_and_on_its_first_day[day0-True]
+577 loader.py 538 swap name -> caught by test_a_record_with_an_isin_nobody_has_is_nobody_s
+578 loader.py 539 remove statement -> caught by test_a_record_with_an_isin_nobody_has_is_nobody_s
+600 loader.py 551 and/or -> caught by test_the_old_company_of_a_listing_is_the_one_whose_isin_the_record_states
+601 loader.py 551 drop condition -> caught by test_the_old_company_of_a_listing_is_the_only_one_of_its_symbol
+624 loader.py 592 compare -> caught by test_one_record_and_two_undated_rows_of_which_one_is_in_a_later_file[start0-True]
+626 loader.py 592 drop filter -> caught by test_one_record_and_two_undated_rows_of_which_one_is_in_a_later_file[start1-False]
+627 loader.py 592 off by one -> caught by test_one_record_and_two_undated_rows_of_which_one_is_in_a_later_file[start0-True]
+644 loader.py 598 drop filter -> caught by test_undated_rows_of_two_companies_with_two_texts
+682 loader.py 609 condition false -> caught by test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date
+688 loader.py 610 and/or -> caught by test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date
+689 loader.py 610 drop condition -> caught by test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date
+694 loader.py 611 flip constant -> caught by test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date
+700 loader.py 612 drop condition -> caught by test_a_dividend_without_a_date_does_not_clear_an_undated_row
+721 loader.py 619 swap name -> caught by test_a_faulty_record_of_a_symbol_nobody_has_is_listed
+723 loader.py 624 condition false -> caught by test_a_typed_dividend_of_a_second_security
+726 loader.py 624 drop condition -> SURVIVES
+735 loader.py 624 drop condition -> SURVIVES
+744 loader.py 640 swap name -> caught by test_a_typed_action_that_may_be_either_security_s_is_shown_on_its_date

@@ -1,0 +1,5 @@
+884 loader.py 735 off by one -> caught by test_a_split_row_a_record_gives_to_the_other_company_does_not_hide_the_face_value
+885 loader.py 735 off by one -> caught by test_a_split_row_a_record_gives_to_the_other_company_does_not_hide_the_face_value
+887 loader.py 739 and/or -> caught by test_a_split_row_a_record_gives_to_the_other_company_does_not_hide_the_face_value
+888 loader.py 739 drop condition -> caught by test_a_split_row_a_record_gives_to_the_other_company_does_not_hide_the_face_value
+889 loader.py 739 drop condition -> caught by test_a_split_after_the_coverage_tells_the_face_value_before_it
