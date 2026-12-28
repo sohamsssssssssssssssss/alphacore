@@ -693,12 +693,16 @@ def whose(row, among, company, security_of):
     """
     if len(among) < 2:
         return next(iter(among), None)
-    on = row["ex_date"]
-    trading = getattr(security_of, "trading", lambda symbol, on: set())(row["symbol"], on) if on else set()
+    on, symbol = row["ex_date"], row["symbol"]
+
+    def trading(names):
+        return getattr(security_of, "trading", lambda names, on: set())(names, on) if on else set()
+
     fits = {s for s in among if name_key(row["company"]) in company.get(s, ())}
     if len(fits) > 1:
-        fits &= trading
-    elif fits and any(s not in company for s in trading - fits) and security_of.last[next(iter(fits))] < on:
+        fits &= trading([symbol])
+    elif (fits and any(s not in company for s in trading(getattr(security_of, "names", lambda x: [x])(symbol)) - fits)
+          and security_of.last[next(iter(fits))] < on):
         return None  # it had stopped for good, and the one trading that day has no name on any list to rule it out
     return next(iter(fits)) if len(fits) == 1 else None
 

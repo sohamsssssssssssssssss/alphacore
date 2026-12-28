@@ -187,7 +187,7 @@ class SymbolIndex:
 
     def __init__(self, observations, chains, changes):
         self.changes, self.by_key, self.by_symbol, self.last = changes, {}, {}, {}
-        self.waiting, self._holders, self.trading = {}, {}, lambda symbol, on: set()
+        self.waiting, self._holders, self.trading = {}, {}, lambda names, on: set()
         # in date order; keyed by the name each observation leads to, keeping only the days the answer changes
         for day, group in groupby(observations, key=itemgetter(0)):
             today = {}
@@ -208,21 +208,20 @@ class SymbolIndex:
 
     def holders(self, symbol):
         """
-        Everyone `symbol` may mean (A12, 4): who ever traded under it, who takes it by a symbol change, also after the
-        data ends, and an acquirer that is to list under it.
+        Everyone `symbol` may mean (A12, 4, and answer 2): who ever traded under it or under an earlier symbol of it,
+        whatever the dates of the changes, and an acquirer that is to list under one of them.
         """
         if symbol not in self._holders:
-            out, todo = set(self.by_symbol.get(symbol, ())) | self.waiting.get(symbol, set()), [(symbol, None)]
-            for name, left in todo:
-                for c in self.changes.by_new.get(name, ()):
-                    if left and c.effective > left and self(name, left - timedelta(days=1)):
-                        continue  # it took the name after the holder had moved on with it
-                    # each step is asked: changes of one date hide the earlier holder from the lookup
-                    out.add(self(c.old, c.effective - timedelta(days=1)))
-                    if (c.old, c.effective) not in todo:
-                        todo.append((c.old, c.effective))
-            self._holders[symbol] = out - {None}
+            self._holders[symbol] = {s for name in self.names(symbol)
+                                     for s in (*self.by_symbol.get(name, ()), *self.waiting.get(name, ()))}
         return self._holders[symbol]
+
+    def names(self, symbol):
+        """`symbol` and every symbol that the change file leads to it, also after the data ends."""
+        out = [symbol]
+        for name in out:
+            out += dict.fromkeys(c.old for c in self.changes.by_new.get(name, ()) if c.old not in out)
+        return out
 
     def __call__(self, symbol, on):
         key = self.key(symbol, on)
@@ -271,6 +270,7 @@ class Loaded:
     open_cases: dict        # security -> [OpenCase] (A10 §6)
     link_dates: dict        # security -> {date of an ISIN change that no share-count event explains} (A12, 12)
     broken_names: list      # (security, its symbol, the next, first day, its rows): no symbol change links them (A12, 5)
+    only_bz: list           # per new ISIN that trades only in BZ: its problem on each of its sessions (A12, answer 1)
 
     def symbol(self, security, on=None):
         seen = self.symbols.get(security, {})
@@ -455,8 +455,8 @@ def _load(root, universe_path, window):
     chains = idn.build_chains(change_points, changes, links)
     lookup = SymbolIndex(observations(), chains, changes)
     problems = list(chains.problems)
-    lookup.trading = lambda symbol, on: {chains.security_of.get(r.isin) for day in sessions[bisect_left(sessions, on):][:1]
-                                         for r in by_day[day] if r.symbol == symbol} - {None}
+    lookup.trading = lambda names, on: {chains.security_of.get(r.isin) for day in sessions[bisect_left(sessions, on):][:1]
+                                        for r in by_day[day] if r.symbol in names} - {None}
 
     broken_names = [(chains.security_of.get(isin, isin), isin, a, b, day) for isin, a, b, last, day in renamed
                     if (isin in chains.security_of or {a, b} & wanted)
@@ -470,14 +470,14 @@ def _load(root, universe_path, window):
                     whole[r.isin][day] = r
         broken_names = [(security, a, b, day, whole[isin]) for security, isin, a, b, day in broken_names]
 
-    documented, unknown = {k.new for k in links if k.source and k.kind in idn.CAPITAL_EVENTS}, set()
+    documented, only_bz = {k.new for k in links if k.source and k.kind in idn.CAPITAL_EVENTS}, {}
     for day in sessions:  # A2 §2 reads a BZ row only by a known ISIN, so a new one there goes unseen (A12, 6)
         for r in by_day[day]:
-            if r.series == "BZ" and r.isin not in chains.security_of and r.isin not in documented | unknown:
-                unknown.add(r.isin)
+            if r.series == "BZ" and r.isin not in chains.security_of and r.isin not in documented:
                 if security := lookup(r.symbol, day):
-                    problems.append(Problem(Reason.UNEXPLAINED_ISIN_CHANGE, f"{security} -> {r.isin}, in BZ only", r.symbol, day,
-                                            security=security))
+                    only_bz.setdefault((security, r.isin), []).append(Problem(
+                        Reason.UNEXPLAINED_ISIN_CHANGE, f"{security} -> {r.isin}, in BZ only", r.symbol, day, security=security))
+    problems += [found[0] for found in only_bz.values()]
 
     rows, weekend, symbols, current = {}, {}, {}, {}
     for target, days in ((rows, by_day), (weekend, weekend_rows)):
@@ -695,6 +695,9 @@ def _load(root, universe_path, window):
             if (raw.get("kind") in ("swap", "reduction") and raw.get("cash_date")
                     and raw.get("cash_per_share") is None):  # read as no cash, it would be paid as 0
                 doubt(Reason.MISSING_TERMS, "a cash date without its amount", raw.get("security"))
+                continue
+            if raw.get("kind") == "cancelled" and (raw.get("cash_per_share") or 0) > 0:  # A12, answer 6
+                doubt(Reason.CONFLICTING_EVIDENCE, "cancelled without consideration, but it states cash", raw.get("security"))
                 continue
             on = raw.get("suspended") or raw.get("effective")
             if not on or not raw.get("source"):
@@ -977,7 +980,7 @@ def _load(root, universe_path, window):
                   raw, listed, symbols, changes, problems, logged, logs, not_traded,
                   digest.hexdigest(), [], differences, confirmed, overrides, to_cessation, face_values, no_amount, unmatched, dropped_dates,
                   scheme_dates, part_closes, part_dividends, part_events, part_company, part_issuers, open_cases,
-                  link_dates, broken_names)
+                  link_dates, broken_names, list(only_bz.values()))
     out.exclusions = sorted(out.symbol(s) for s in excluded if s in rows)
     return out
 

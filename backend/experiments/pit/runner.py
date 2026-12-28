@@ -183,6 +183,8 @@ class Prepared:
                 scope.add({d.symbol(security, start)}, start, end)
                 scope.add_id(security, start, end)
                 owned(security, start, end)
+        for found in d.only_bz:  # the new ISIN is unexplained on every session it trades, not only on its first (A12, answer 1)
+            self.problems += [p for p in found if scope(p.symbol, p.on, p.security)][:1]
         return scope
 
     def _links(self, scope, held):

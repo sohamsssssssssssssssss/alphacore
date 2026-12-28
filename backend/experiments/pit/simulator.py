@@ -379,13 +379,24 @@ class Data:
             if self.session(c.effective) == previous:
                 raise stop(Reason.CONFLICTING_EVIDENCE, "capital reduction effective on an execution day: "
                            "entitlement at that open is not stated", s, previous)
-            valued = self.acquirer_close(record, s)[0]
-            first = next(d for d in self.m.sessions[bisect_right(self.m.sessions, valued):] if self.observed(s, d))
-            if c.share_date and c.share_date > first:
-                raise stop(Reason.CONFLICTING_EVIDENCE, "trades again before the share date of the new shares",
-                           s, first)
+            self.usable(record, s)
             return True
         return False
+
+    def usable(self, record, s):
+        """Aborts if s trades again, after its own cash reduction, before the share date of the new shares (A5, last case)."""
+        valued = self.acquirer_close(record, s)[0]
+        first = next(d for d in self.m.sessions[bisect_right(self.m.sessions, valued):] if self.observed(s, d))
+        if record.share_date and record.share_date > first:
+            raise stop(Reason.CONFLICTING_EVIDENCE, "trades again before the share date of the new shares", s, first)
+
+    def first_close_is_ex(self, record, s):
+        """
+        Of s dark at the mark: does its own cash reduction come after the mark and not after its first close there? Then
+        the cash counts as well as that close (A12, answer 5). A close before the reduction still holds the cash.
+        """
+        mark, on = self.m.terminal, self.session(record.effective)
+        return on > mark and not any(d < on for d in _observed(self.m, s, mark, on))
 
     def consideration(self, s, day, spent=(), resumed=False, exits=False):
         """
@@ -403,11 +414,14 @@ class Data:
                 raise stop(Reason.NO_ACQUIRER_CLOSE, "the swap names the company itself as acquirer", s, c.effective or day)
         if any(not c.effective for c in records):  # ignored, it would let the position fall to 0
             raise stop(Reason.MISSING_TERMS, "consideration record without a legal effective date", s, day)
+        # whatever their order, and also if the swap is booked before the cancellation (A12, answer 4)
+        if any(c.kind == "swap" for c in records) and (ends := self.cancellations(s, date.max)):
+            raise stop(Reason.CONFLICTING_EVIDENCE, "a swap record and a cancellation", s, ends[0].effective)
         cancelled = self.cancellations(s, day)
         if exits and resumed:
             records, cancelled = [c for c in records if c not in cancelled], []
         due = [c for c in records if c.effective <= day]
-        if cancelled:  # documented cancellation overrides any merger or delisting label
+        if cancelled:  # documented cancellation overrides any merger or delisting label; a swap stopped above
             ends = min(self.session(c.effective) for c in cancelled)
             before = [c for c in cash_reductions(self.m, s) if c.effective <= day and self.session(c.effective) <= ends
                       and not trading_cash_reduction(self.m, s, c, day)]
@@ -462,7 +476,9 @@ class Data:
         if cancelled:  # the cash alone: the new shares are worth 0 from the cancellation, and need no close
             return replace(record, kind="cash")
         if own and not resumed and self.traded_since(record, s, day):
-            return None  # it resumed, so this is no longer consideration for a frozen holding
+            if not self.first_close_is_ex(record, s):
+                return None  # it resumed, so this is no longer consideration for a frozen holding
+            self.usable(record, s)
         # after the checks above, which compare the dates as documented (A12, 1)
         if record.kind == "swap" and self.session(record.share_date) < (on := self.session(record.effective)):
             record = replace(record, share_date=on)
@@ -1002,7 +1018,8 @@ def walk(data, config, sensitivity=False):
             problems.append(problem)
 
     def delivery(record, s, day):  # the execution (or the mark) that hands the shares over counts them
-        entered[record.acquirer] = day
+        if record.acquirer != s:  # its own new shares are no purchase of its holder (A12, answer 3)
+            entered[record.acquirer] = day
         confirmed(record, s, record.share_date, day)
 
     executions = {day for _, day in plan}
