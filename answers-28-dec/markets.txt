@@ -1,0 +1,8 @@
+rerun equals new True | all three reverted equals old: 840 of 840
+[]
+312 ('aimed', '3')
+353 ('aimed', '4')
+18 ('aimed', '5')
+156 ('general', '3')
+1 ('general', '4')
+Counter({'agrees': 770, 'with a split, left to the suite': 50})
