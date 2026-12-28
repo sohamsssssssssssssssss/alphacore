@@ -80,7 +80,7 @@ checked with tla2tools v1.7.4. Rows labelled *earlier run* quote
 
 ### PIT #17 company records
 
-Run `python3 research/universe/cases/build_terms.py --out ~/alphacore-wt/terms-draft-a10`
+Run `python3 research/universe/cases/build_terms.py --out ~/alphacore-wt/terms-draft-a12`
 to convert company documents offline under [Amendment 10](research/MOMENTUM_12_1_PIT_AMENDMENT_10.md)
 and [Amendment 11](research/MOMENTUM_12_1_PIT_AMENDMENT_11.md). A missing term puts the
 whole case in `open_cases.jsonl` and `not_converted.csv`. A missing or failed quote check on
@@ -94,7 +94,12 @@ The converter checks fractions, rejects rounding and division by zero, and recor
 calculation and both sources. Without a documented `open_from`, an open row on list 1
 or 3 starts on its export ex-date if present. Otherwise the start stays unknown.
 
-Until Amendment 12, compound export rows stay open, including meeting and dividend pairs.
+Under [Amendment 12 §8](research/MOMENTUM_12_1_PIT_AMENDMENT_12.md), put the exact export
+words in `part` on the documented `dividend_per_share`, `rights_issue_price` or no-effect
+`fact` for a compound or unreadable row. Missing coverage or an unreadable remainder
+leaves the whole case open. A missing holder outcome (`none_documented`) also stays
+open unless no record is needed. Optional `verified_by` accepts only `text` or `page image`.
+Conflicting swap, cash or cancellation outcomes and positive cash on cancellation stop the build.
 No extra record is needed for an export row that already states its terms (A5 §4),
 a continuing scheme handled by the export (A5 §1), a rename or no cessation (A2 §1),
 or an event entirely beyond the cutoff (A4 §10).

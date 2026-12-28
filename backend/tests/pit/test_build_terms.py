@@ -8,7 +8,6 @@ from pathlib import Path
 
 import pytest
 
-from experiments.pit.aborts import Reason
 from experiments.pit.inputs import Market
 from experiments.pit.loader import load
 from experiments.pit.simulator import Data
@@ -90,7 +89,7 @@ def test_each_kind_loads_and_is_complete_for_the_simulator(tmp_path):
         case(4, event_type="insolvency_resolution", holder_outcome="continues", suspended_date="2013-05-02",
              effective_date="2013-05-06", swap_new_shares=1, swap_old_shares=10,
              acquirer_symbol="not applicable"),
-        case(5, event_type="suspension", holder_outcome="none_documented", suspended_date="2013-05-02"),
+        case(5, event_type="suspension", holder_outcome="continues", suspended_date="2013-05-02"),
     ]
     files, reasons, status = run(cases)
     assert not reasons and set(status.values()) == {"record"}
@@ -128,7 +127,7 @@ def test_a_swap_with_cash(tmp_path):
 def test_two_suspensions_of_one_company():
     episodes = [{"suspended_date": f("2013-04-02"), "resumed_date": f("2013-04-10")},
                 {"suspended_date": f("2013-05-02")}]
-    files, _, _ = run([case(5, suspensions=episodes, event_type="suspension", holder_outcome="none_documented",
+    files, _, _ = run([case(5, suspensions=episodes, event_type="suspension", holder_outcome="continues",
                             suspended_date="DISPUTED")])
     assert [(r["kind"], r["effective"]) for r in records(files, "cessations")] == [
         ("suspension", "2013-04-02"), ("suspension", "2013-05-02")]
@@ -140,7 +139,7 @@ def test_a_case_missing_a_needed_field_gets_no_record_at_all():
            swap(5, cash_per_share="not found"), swap(6, cash_per_share=7.5, cash_available_date="not found"),
            cash(7, cash_per_share="not found"), cash(8, offer_paid_by="DISPUTED"),
            cash(9, cash_per_share=0), swap(10, acquirer_symbol="not found"),
-           case(11, event_type="suspension", holder_outcome="none_documented", suspended_date="not found"),
+           case(11, event_type="suspension", holder_outcome="continues", suspended_date="not found"),
            swap(12, open_="several resulting companies")]
     files, reasons, status = run(bad)
     assert files["cessations.jsonl"] == b"" and set(status.values()) == {"open"}
@@ -150,7 +149,7 @@ def test_a_case_missing_a_needed_field_gets_no_record_at_all():
 
 
 def test_a_disputed_field_no_record_needs_does_not_block():
-    files, reasons, _ = run([case(3, event_type="DISPUTED", holder_outcome="none_documented",
+    files, reasons, _ = run([case(3, event_type="DISPUTED", holder_outcome="continues",
                                   suspended_date="2013-05-02", announced_date="DISPUTED",
                                   cash_per_share="not found", effective_date="not found")])
     assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]
@@ -186,15 +185,9 @@ def test_an_unclear_row_gets_typed_records_that_replace_it(tmp_path):
             (NAMES[2], "Rights Issue 5:6", date(2013, 5, 6))]
     cases = [dividend(1, rows[0][1]),
              dividend(2, rows[1][1], event_type="rights", rights_new=5, rights_held=6, rights_issue_price=50)]
+    cases[0]["facts"]["dividend_per_share"]["part"] = rows[0][1]
     files, reasons, _ = run(cases)
     assert not reasons
-    # Amendment 12, 8: beside an unreadable text or a second event the converter must also write the part. It does not yet,
-    # so its records abort
-    (tmp_path / "x").mkdir()
-    assert {p.reason for p in of_terms(loaded(tmp_path / "x", files, export_rows=rows))} == {Reason.MISSING_TERMS}
-    parts = {"dividend": {NAMES[1]: rows[0][1], NAMES[2]: "Dividend Re1/- Per Share"}, "rights": {NAMES[2]: "Rights Issue 5:6"}}
-    written = [json.loads(x) for x in files["actions.jsonl"].splitlines()]
-    files["actions.jsonl"] = "".join(json.dumps({**r, "part": parts[r["kind"]][r["symbol"]]}) + "\n" for r in written).encode()
     got = loaded(tmp_path, files, export_rows=rows)
     assert not of_terms(got)
     by = {records_[0].symbol: sorted((a.kind.value, a.amount, a.component, a.a, a.issue_price) for a in records_)
@@ -203,30 +196,58 @@ def test_an_unclear_row_gets_typed_records_that_replace_it(tmp_path):
                   NAMES[2]: [("rights", None, "", 5, 50)]}
 
 
-def test_currency_punctuation_is_not_a_compound_row():
-    assert not bt.compound_row("Dividend Re1/- Per Share")
+def test_compound_parts(tmp_path):
+    row = "Dividend Re1/- Per Share + Rights Issue 5:6"
+    c = dividend(1, row, event_type="dividend+rights", dividend_per_share=1,
+                 rights_new=5, rights_held=6, rights_issue_price=50)
+    for part in (None, "Dividend", "Dividend re1/- Per Share", row, "Rights Issue 5:6"):
+        if part:
+            c["facts"]["dividend_per_share"]["part"] = part
+        c["facts"]["rights_issue_price"]["part"] = "Rights Issue 5:6"
+        files, reasons, _ = run([c])
+        assert reasons and not files["actions.jsonl"]
+    c["facts"]["dividend_per_share"]["part"] = "Dividend Re1/- Per Share"
+    files, reasons, _ = run([c])
+    assert not reasons and len(records(files, "actions")) == 2
+    assert not of_terms(loaded(tmp_path, files, [(NAMES[1], row, date(2013, 5, 6))]))
 
 
-def test_compound_rows_wait_for_amendment_12(tmp_path):
-    reason = "compound row, waits for Amendment 12"
-    cases = [
-        dividend(1, "Dividend Rs 8 / Bonus 1:4", dividend_per_share=8),
-        dividend(2, "Dividend Re1/- Per Share + Rights Issue 5:6", event_type="dividend+rights",
-                 dividend_per_share=1, rights_new=5, rights_held=6, rights_issue_price=50),
-        dividend(3, "Dividend - Re 0.70/- Per Share/ Right 26:151", event_type="dividend+rights"),
-        dividend(4, "Dividend / Bonus terms pending"),
-        dividend(6, "Annual General Meeting/ Dividend - Re 0.0 Per Share"),
-        dividend(5, "Interim Dividend"),
-    ]
-    cases[-1]["no_effect"] = [dict(row_ex_date=c["ex_date"], row_purpose=c["purpose"],
-                                  reason="covered elsewhere", fact=f("covered")) for c in (cases[-1], cases[0])]
-    files, reasons, status = run(cases)
-    assert not files["actions.jsonl"] and set(status.values()) == {"open"}
-    assert reasons == {c["id"]: reason for c in cases}
-    got = loaded(tmp_path, files)
-    assert not of_terms(got)
-    assert {got.symbol(s): rows[0].missing for s, rows in got.open_cases.items()} == {
-        c["symbol"]: reason for c in cases}
+def test_unreadable_or_meeting_needs_part():
+    for row in ("Unclear", "Annual General Meeting/ Dividend - Re 0.0 Per Share"):
+        c = dividend(1, row)
+        assert run([c])[1]
+        c["no_effect"] = [dict(row_ex_date=c["ex_date"], row_purpose=row, reason="none", fact=f("none"))]
+        assert run([c])[1]
+        c["no_effect"][0]["fact"]["part"] = row.split("/ ")[-1]
+        assert records(run([c])[0], "actions")[0]["part"] == row.split("/ ")[-1]
+
+
+def test_verification_methods_and_absence():
+    c = swap(1)
+    for method in ("text", "page image", "OCR", None):
+        c["events"] = [dict(verified_by=method, quote_verified=True)]
+        if method in ("text", "page image"):
+            c["facts"]["terms_dated"]["verified_by"] = method
+            assert not run([c])[1]
+        else:
+            with pytest.raises(ValueError, match="verified_by"):
+                run([c])
+    c = case(1, event_type="suspension", suspended_date="2013-05-02")
+    c["facts"]["holder_outcome"] = {"value": "none_documented"}
+    assert run([c])[1]
+    c["facts"]["event_type"] = f("rename")
+    assert set(run([c])[2].values()) == {"none"}
+
+
+def test_conflicting_outcomes():
+    cancelled = case(1, holder_outcome="cancelled", effective_date="2013-05-06", cash_per_share=0)
+    for x, y in [(swap(1), cash(1)), (cash(1), cancelled), (cancelled, swap(1))]:
+        y["id"] += "-other"
+        with pytest.raises(ValueError, match="conflicting"):
+            run([x, y])
+    cancelled["facts"]["cash_per_share"] = f(0.01)
+    with pytest.raises(ValueError, match="conflicting"):
+        run([cancelled])
 
 
 def test_documents_that_give_another_ex_date_or_no_dividend_leave_the_row_open():
@@ -295,7 +316,7 @@ def test_a_cancellation_after_the_window_counts_for_nothing_so_only_the_suspensi
 
 def test_weekly_trading_after_a_suspension_needs_the_date_of_the_later_stop():
     """The loader ends a suspension once the shares trade again, so the second stop needs its own record."""
-    facts = dict(holder_outcome="none_documented", suspended_date="2013-05-02", trade_for_trade_end="2013-09-30")
+    facts = dict(holder_outcome="continues", suspended_date="2013-05-02", trade_for_trade_end="2013-09-30")
     files, reasons, _ = run([case(6, **facts)])
     assert files["cessations.jsonl"] == b"" and reasons
     both = case(6, **facts)
@@ -314,7 +335,7 @@ def test_an_undated_cancellation_under_a_plan_approved_after_the_window_writes_o
 
 
 def test_a_later_stop_after_the_window_needs_no_date():
-    late = case(8, holder_outcome="none_documented", suspended_date="2023-03-13", trade_for_trade_end="2023-10-03")
+    late = case(8, holder_outcome="continues", suspended_date="2023-03-13", trade_for_trade_end="2023-10-03")
     files, reasons, _ = run([late])
     assert not reasons and [r["kind"] for r in records(files, "cessations")] == ["suspension"]
 
@@ -572,7 +593,7 @@ def test_missing_documents_do_not_turn_into_zero_or_partial_cash():
 def test_missing_offer_identity_and_undocumented_plan_are_open():
     c = cash(1, event_type="not found", cash_available_date="2013-05-10")
     assert run([c])[1]
-    c = case(2, event_type="insolvency_resolution", holder_outcome="none_documented",
+    c = case(2, event_type="insolvency_resolution", holder_outcome="continues",
              suspended_date="2013-05-02", withdrawn_date="2013-05-07")
     assert run([c])[1]
 

@@ -10,7 +10,6 @@ import csv
 import io
 import json
 import operator
-import re
 import sys
 from datetime import date
 from decimal import Decimal
@@ -22,7 +21,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "backend"))
 from experiments.pit.aborts import PitAbort  # noqa: E402
 from experiments.pit.loader import read_parts  # noqa: E402
-from experiments.pit.reader import read_purpose  # noqa: E402
+from experiments.pit.actions import Action, unnamed  # noqa: E402
+from experiments.pit.reader import Kind, read_all, read_purpose  # noqa: E402
 
 FILES = ("actions", "cessations", "notices", "isin_links", "reviews", "confirmations", "open_cases")
 ABSENT = (None, "not found", "not applicable", "DISPUTED")
@@ -35,7 +35,7 @@ class Open(Exception):
 CASE_KEYS = set("""company disputed_fields events ex_date excluded_49 export_row facts id list list_symbols
 missing_fields on_lists open purpose share_events status suspensions symbol terms_documents parts computed no_effect""".split())
 FACT_KEYS = set("""value url page quote sha256 retrieved_utc quote_verified decided_by file document date date_basis
-readings why single_reading""".split())
+readings why single_reading verified_by part""".split())
 FIELDS = set("""
 acquirer acquirer_face_value acquirer_face_value_change acquirer_symbol additional_cash_per_share
 aggregate_exit_price_rs_crore allotment_date allotment_date_2 announced_date basis cash_available_date
@@ -69,6 +69,8 @@ FORMS = {"cash": ("amount", "paid"), "security": ("units", "isin", "series"),
 def check_keys(obj, allowed, path):
     if not isinstance(obj, dict):
         raise ValueError(f"{path}: expected object")
+    if "verified_by" in obj and "verified_by" in allowed and obj["verified_by"] not in ("text", "page image"):
+        raise ValueError(f"{path}.verified_by invalid")
     extra = obj.keys() - set(allowed)
     if extra:
         raise ValueError(f"{path}: unknown field {min(extra)}")
@@ -97,6 +99,10 @@ def check_fact(key, fact, path):
         check_value("ex_date", fact["date"], f"{path}.date")
     if "quote_verified" in fact and fact["quote_verified"] is not True:
         raise ValueError(f"{path}.quote_verified must be true")
+    if "part" in fact:
+        check_value("part", fact["part"], path)
+    if key == "holder_outcome" and fact.get("value") == "none_documented" and not fact.get("quote"):
+        return
     if fact.get("value") in ABSENT:
         return
     check_value(key, fact["value"], path)
@@ -138,7 +144,7 @@ def validate(c):
                           ("share_events", set("company symbol type ex_date id date_kind verdict referee_note field".split()))]:
         for i, obj in enumerate(c.get(name, [])):
             path = f"{name}[{i}]"
-            check_keys(obj, allowed | set("date url page quote sha256 retrieved_utc quote_verified file".split()), path)
+            check_keys(obj, allowed | set("date url page quote sha256 retrieved_utc quote_verified verified_by file".split()), path)
             if obj.get("quote_verified", True) is not True:
                 raise ValueError(f"{path}.quote_verified must be true")
             for k in ("date", "ex_date"):
@@ -330,7 +336,7 @@ def cessations(case):
         zero = {"cash_per_share": 0} if value(case, "cash_per_share") == 0 else {}
         out.append(record(case, used + (["cash_per_share"] if zero else []),
                           security=symbol, kind="cancelled", effective=need(case, when), **zero))
-    elif outcome in ("continues", "none_documented"):
+    elif outcome == "continues":
         # the equity is not replaced; a documented change in the holder's own share count is a reduction
         if (value(case, "swap_new_shares") not in ABSENT and value(case, "acquirer_symbol") in ABSENT):
             out.append(record(case, ["effective_date", "swap_new_shares", "swap_old_shares"],
@@ -354,10 +360,24 @@ def carries(reading, facts):
     return reading.kind.value != "rights" or reading.issue_price is not None
 
 
-def compound_row(purpose):
-    # The reader can discard a meeting or return no readings for an unclear second clause.
-    return len(read_purpose(purpose) or []) > 1 or bool(
-        re.search(r"/(?!-)|[+&]|\b(?:and|plus)\b", purpose, re.I))
+def named_parts(rows, facts):
+    purpose = rows[0]["row"]
+    read = read_all(purpose)
+    typed = []
+    for row, fact in zip(rows, facts, strict=True):
+        kind = Kind(row["kind"])
+        words = fact.get("part", "")
+        if words:
+            one = read_purpose(words)
+            if kind != Kind.NO_EFFECT and one and not any(x.kind == kind for x in one):
+                raise Open("part names another event")
+            row["part"] = words
+        elif read is None or len(read[0]) + read[1] > 1:
+            raise Open("missing documented part")
+        typed.append(Action(row["symbol"], kind, date.fromisoformat(row["ex_date"]), row["source"], part=words))
+    if unnamed(purpose, typed) is None:
+        raise Open("invalid part or unreadable remainder")
+    return rows
 
 
 def actions(case):
@@ -371,8 +391,8 @@ def actions(case):
             seen.add(key)
             if not row.get("reason") or row.get("fact", {}).get("value") in ABSENT:
                 raise Open("documented reason for no dividend payment on this row")
-            out.append(dict(symbol=case["symbol"], kind="no_effect_scheme", ex_date=row["row_ex_date"],
-                            row=row["row_purpose"], source=f"{row['reason']} ({source(row['fact'])})"))
+            out.extend(named_parts([dict(symbol=case["symbol"], kind="no_effect_scheme", ex_date=row["row_ex_date"],
+                            row=row["row_purpose"], source=f"{row['reason']} ({source(row['fact'])})")], [row["fact"]]))
         if (case["ex_date"], case["purpose"]) not in seen:
             raise Open("exact dividend row for the no-effect decision")
         return out
@@ -395,21 +415,26 @@ def actions(case):
         out.append(record(case, ["rights_new", "rights_held", "rights_issue_price"], kind="rights",
                           a=need(case, "rights_new"), b=need(case, "rights_held"),
                           issue_price=need(case, "rights_issue_price"), **base))
-    return out
+    keys = {"dividend": "dividend_per_share", "rights": "rights_issue_price"}
+    return named_parts(out, [case["facts"][keys[r["kind"]]] for r in out])
 
 
 def build(cases, holidays):
     """({file name: bytes}, not_converted rows, {case id: "record" | "none" | "open"})."""
     records = {name: [] for name in FILES}
-    refused, status = [], {}
+    refused, status, outcomes = [], {}, {}
     for case in cases:
         try:
             validate(case)
             case = computed(case)
-            if case["list"] == 1 and (
-                    "+" in str(value(case, "event_type")) or compound_row(case["purpose"])
-                    or any(compound_row(r.get("row_purpose", "")) for r in case.get("no_effect", []))):
-                raise Open("compound row, waits for Amendment 12")
+            if case["list"] == 2:
+                outcome = value(case, "holder_outcome")
+                if outcome in ("swap", "cash", "cancelled"):
+                    if outcomes.setdefault(case["symbol"], outcome) != outcome:
+                        raise ValueError("conflicting holder outcomes")
+                    if outcome == "cancelled" and any(value(case, k) not in (*ABSENT, 0)
+                                                      for k in ("cash_per_share", "additional_cash_per_share")):
+                        raise ValueError("conflicting cash on cancellation")
             if case.get("open"):
                 raise Open(case["open"])
             name, found = "cessations", []
