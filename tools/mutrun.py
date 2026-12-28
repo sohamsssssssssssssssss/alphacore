@@ -49,6 +49,10 @@ subprocess.run(f"for i in $(seq 0 {a.jobs - 1}); do git -C {S}/{a.trees}/$i chec
 killers = {}  # (file, function) -> tests that caught a mutant there: tried first, since the order does not change a verdict
 muts = [json.loads(l) for l in open(a.mutants)]
 done = {json.loads(l)["id"] for l in open(a.out)} if os.path.exists(a.out) else set()
+byid = {m["id"]: m for m in muts}
+for l in open(a.out) if os.path.exists(a.out) else ():
+    r = json.loads(l)
+    if r["verdict"] == "caught" and r["by"] in dur: killers.setdefault(byid[r["id"]]["file"], []).append((byid[r["id"]]["line"], r["by"]))
 todo = [m for m in muts if m["id"] not in done]; free = list(range(a.jobs)); live = {}; t0 = time.time()
 out = open(a.out, "a", buffering=1)
 def finish(m, slot, path, start, status):
@@ -59,9 +63,7 @@ def finish(m, slot, path, start, status):
     elif res.get("rc") == 0 and res.get("ran"): v = "survived"
     else: v = f"error rc {res.get('rc')}"
     if v == "caught" and res["failed"] in dur:
-        k = killers.setdefault((m["file"], m["func"]), []); t = res["failed"]
-        if t in k: k.remove(t)
-        k.insert(0, t); k.sort(key=lambda x: dur[x] > 5)
+        killers.setdefault(m["file"], []).append((m["line"], res["failed"]))
     out.write(json.dumps({"id": m["id"], "verdict": v, "by": res.get("failed") or (res.get("at") if v == "timeout" else None), "why": res.get("why"),
                           "selected": res.get("selected"), "ran": res.get("ran"), "secs": round(time.time() - start, 1)}) + "\n")
 while todo or live:
@@ -72,7 +74,9 @@ while todo or live:
             got = infect.get(str(m["id"]), []); got = list(dur) if "" in got else got
             order = sorted({t for t in got if isfuzz(t) or dur[t] > a.limit} | {t for t in dur if t.split("::")[1].startswith(APART)}, key=lambda t: dur[t])
         else: mapped = [t for t in mapped if dur[t] <= a.limit]; order = sorted(mapped, key=lambda t: dur[t])
-        first = [t for t in killers.get((m["file"], m["func"]), [])[:6] if t in set(order)]
+        near = sorted((abs(l - m["line"]), n, t) for n, (l, t) in enumerate(killers.get(m["file"], [])))
+        first = [t for t in dict.fromkeys(t for _, _, t in near) if t in set(order)][:8]
+        order = sorted(order, key=lambda t: ("test_amendment_12" not in t, dur[t])) if not a.full else order
         if not a.full: order = first + [t for t in order if t not in first]
         if not order:
             out.write(json.dumps({"id": m["id"], "verdict": "no test reaches it"}) + "\n"); continue
