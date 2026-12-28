@@ -77,3 +77,26 @@
 {"key": "1868", "head": "fef859b", "by": "test_new_shares_cancelled_between_two_executions_before_their_delivery[basket]", "tests": 223, "secs": 13}
 {"key": "1905", "head": "fef859b", "by": "test_a_cancelled_company_that_trades_again", "tests": 23, "secs": 5}
 {"key": "2119", "head": "fef859b", "by": "SURVIVES", "tests": 33, "secs": 50}
+{"key": "326", "head": "fef859b", "by": "SURVIVES", "tests": 120, "secs": 356}
+{"key": "392", "head": "fef859b", "by": "test_a_sold_name_is_in_scope_only_if_its_record_came_first[0-False]", "tests": 117, "secs": 172}
+{"key": "409", "by": "line rewritten by a fix"}
+{"key": "447", "head": "fef859b", "by": "test_two_missing_renames_of_which_the_first_is_before_the_ranking_year", "tests": 36, "secs": 8}
+{"key": "488", "head": "fef859b", "by": "test_a_new_company_that_trades_only_in_bz[change2-True]", "tests": 38, "secs": 26}
+{"key": "528", "head": "fef859b", "by": "test_a_faulty_record_of_a_symbol_nobody_has_is_listed", "tests": 10, "secs": 16}
+{"key": "601", "head": "fef859b", "by": "test_the_old_company_of_a_listing_is_the_only_one_of_its_symbol", "tests": 3, "secs": 5}
+{"key": "726", "head": "fef859b", "by": "test_a_typed_dividend_that_quotes_the_company_s_own_row[True]", "tests": 39, "secs": 36}
+{"key": "751", "head": "fef859b", "by": "test_a_faulty_record_that_states_one_holder_is_a_problem_of_both[fault1-UNDOCUMENTED_EVENT]", "tests": 37, "secs": 10}
+{"key": "939", "head": "fef859b", "by": "test_a_reduction_without_a_date_leaves_the_face_value_known", "tests": 47, "secs": 48}
+{"key": "1009", "head": "fef859b", "by": "test_a_record_that_says_what_the_text_says_is_reported_as_agreeing[Dividend - Rs 8 Per Share/ Bonus 1:4-record0]", "tests": 30, "secs": 72}
+{"key": "N2", "head": "fef859b", "by": "test_more_than_two_single_rows_need_a_document[two stated types]", "tests": 566, "secs": 5}
+{"key": "N7", "head": "fef859b", "by": "test_more_than_two_single_rows_need_a_document[two stated types]", "tests": 566, "secs": 4}
+{"key": "N12", "head": "fef859b", "by": "test_two_missing_renames_of_which_the_first_is_before_the_ranking_year", "tests": 32, "secs": 3}
+{"key": "N17", "head": "fef859b", "by": "test_two_missing_renames_of_which_the_first_is_before_the_ranking_year", "tests": 32, "secs": 3}
+{"key": "N22", "head": "fef859b", "by": "test_two_missing_renames_of_which_the_first_is_before_the_ranking_year", "tests": 32, "secs": 3}
+{"key": "N27", "head": "fef859b", "by": "test_an_acquirer_that_takes_the_old_symbol", "tests": 44, "secs": 3}
+{"key": "N32", "head": "fef859b", "by": "test_an_acquirer_that_takes_the_old_symbol", "tests": 44, "secs": 3}
+{"key": "N37", "head": "fef859b", "by": "test_a_faulty_action_with_an_isin_is_a_problem_of_every_holder[fault3]", "tests": 2, "secs": 3}
+{"key": "N42", "head": "fef859b", "by": "test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date[Alpha Ltd.]", "tests": 42, "secs": 12}
+{"key": "N54", "head": "fef859b", "by": "test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date[Alpha Ltd.]", "tests": 5, "secs": 5}
+{"key": "N65", "head": "fef859b", "by": "test_a_reduction_and_a_cancellation_after_the_mark[benchmark]", "tests": 38, "secs": 2}
+{"key": "N69", "head": "fef859b", "by": "test_shares_bought_long_after_a_reduction_get_none_of_its_cash[basket]", "tests": 3, "secs": 2}

@@ -97,3 +97,6 @@
 {"key": "N36", "head": "fef859b", "by": "test_a_record_dated_before_the_first_trade_of_the_only_holder", "tests": 1, "secs": 7}
 {"key": "N41", "head": "fef859b", "by": "test_a_record_dated_before_the_first_trade_of_the_only_holder", "tests": 42, "secs": 6}
 {"key": "N48", "head": "fef859b", "by": "test_a_record_that_states_the_later_company_before_and_on_its_first_day[day0-True]", "tests": 40, "secs": 26}
+{"key": "N63", "head": "fef859b", "by": "test_a_typed_record_states_its_isin_or_quotes_its_row_or_aborts", "tests": 118, "secs": 312}
+{"key": "N68", "head": "fef859b", "by": "test_a_split_after_the_reduction_does_not_multiply_its_cash[benchmark]", "tests": 27, "secs": 3}
+{"key": "N77", "by": "never differs in the new tests", "seen": 0}
