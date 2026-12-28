@@ -7,9 +7,7 @@
 {"id": 1175, "verdict": "survived", "by": null, "why": null, "selected": 341, "ran": 341, "secs": 1597.6}
 {"id": 1184, "verdict": "survived", "by": null, "why": null, "selected": 341, "ran": 341, "secs": 1606.3}
 {"id": 1183, "verdict": "survived", "by": null, "why": null, "selected": 341, "ran": 341, "secs": 1618.6}
-{"id": 1555, "verdict": "timeout", "by": "tests/pit/test_amendment_12_files.py::test_an_acquirer_whose_isin_changes_with_no_action[2--True]", "why": null, "selected": 820, "ran": 105, "secs": 116.0}
 {"id": 1829, "verdict": "survived", "by": null, "why": null, "selected": 583, "ran": 583, "secs": 1664.8}
-{"id": 1846, "verdict": "timeout", "by": "tests/pit/test_amendment_12_files.py::test_an_acquirer_whose_isin_changes_with_no_action[2--True]", "why": null, "selected": 533, "ran": 62, "secs": 113.6}
 {"id": 1189, "verdict": "survived", "by": null, "why": null, "selected": 341, "ran": 341, "secs": 1987.5}
 {"id": 1483, "verdict": "survived", "by": null, "why": null, "selected": 702, "ran": 702, "secs": 2003.9}
-{"id": 2119, "verdict": "timeout", "by": "tests/pit/test_amendment_12_files.py::test_a_symbol_taken_after_the_data_counts_as_held", "why": null, "selected": 411, "ran": 36, "secs": 112.0}
+{"id": 326, "verdict": "caught", "by": "tests/pit/test_amendment_12_files.py::test_a_symbol_taken_after_the_data_counts_as_held", "why": "experiments.pit.aborts.PitAbort: SCHEMA: KeyError: 'INEN10'", "selected": 448, "ran": 35, "secs": 165.4}

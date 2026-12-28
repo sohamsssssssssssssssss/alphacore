@@ -52,7 +52,7 @@ class Sel:
             chk = A.check
             A.check = lambda seed: chk(seed) if sees(("a", None, seed)) else load()["a", None, seed]
     def pytest_runtest_logstart(s, nodeid):
-        s.res["at"] = nodeid; s.dump(); signal.setitimer(signal.ITIMER_REAL, (60 if s.res.get("ran") else 600) + 15 * dur.get(nodeid, 1))
+        s.res["at"] = nodeid; s.dump(); signal.setitimer(signal.ITIMER_REAL, 600 + 15 * dur.get(nodeid, 1))
     def pytest_runtest_logreport(s, report):
         if report.when == "call": s.res["ran"] = s.res.get("ran", 0) + 1
         if report.failed: s.res["failed"] = report.nodeid; s.res["why"] = str(getattr(report.longrepr, "reprcrash", None) and report.longrepr.reprcrash.message)[:200]
