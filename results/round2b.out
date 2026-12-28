@@ -17,3 +17,7 @@
 {"id": 2121, "verdict": "survived", "by": null, "why": null, "selected": 388, "ran": 388, "secs": 906.1}
 {"id": 2122, "verdict": "survived", "by": null, "why": null, "selected": 427, "ran": 427, "secs": 1025.2}
 {"id": 2125, "verdict": "survived", "by": null, "why": null, "selected": 372, "ran": 372, "secs": 876.0}
+{"id": 435, "verdict": "survived", "by": null, "why": null, "selected": 42, "ran": 42, "secs": 192.5}
+{"id": 553, "verdict": "survived", "by": null, "why": null, "selected": 30, "ran": 30, "secs": 150.0}
+{"id": 560, "verdict": "survived", "by": null, "why": null, "selected": 29, "ran": 29, "secs": 135.8}
+{"id": 1306, "verdict": "survived", "by": null, "why": null, "selected": 2160, "ran": 2160, "secs": 3024.5}
