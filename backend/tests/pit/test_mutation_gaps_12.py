@@ -388,3 +388,50 @@ def test_a_scheme_after_new_shares_were_delivered_on_the_mark(side):
 def test_a_scheme_of_the_acquirer_after_the_mark(side):
     m = world(flat(until=E + 1), {"ACQ": flat()}, [swap(S[E], share=S[MARK + 9]), suspended(S[E + 1])], scheme_dates={"ACQ": {S[MARK + 3]}})
     assert returns(m, side) == near(0, 0, 0)  # worth ACQ's close of E, delivered or not (A4 §8b)
+
+
+# ------------------------------------------------------------ records beside the company's own reduction
+
+def cash(on, **given):
+    return Cessation("A", "cash", "s", effective=S[on], cash_per_share=50.0, cash_date=S[on], terms_dated=DOC, **given)
+
+
+@pytest.mark.parametrize("dies", [E + 3, MARK])
+def test_a_later_cancellation_of_the_old_company_leaves_the_claim_on_the_acquirer(side, dies):
+    # booked at E3 as one share of ACQ at 100, not yet delivered; A12, 11 is about a company's own reduction only
+    m = world(flat(until=W + 1), {"ACQ": flat()}, [swap(S[W], share=S[MARK + 5]), cancelled(dies), suspended(S[W + 1])])
+    assert returns(m, side) == near(0, 0, 0)
+
+
+@pytest.mark.parametrize("share", [E, MARK - 2])
+@pytest.mark.parametrize("start", [W, E])
+def test_a_cash_record_on_the_session_of_the_cancellation(start, share):
+    m = world(flat(until=start + 1), {}, [reduction(start, share=share), cash(E + 6), cancelled(E + 6), suspended(S[start + 1])])
+    both_abort(m, Reason.CONFLICTING_EVIDENCE)
+
+
+def test_an_isin_change_of_the_company_that_pays_cash(side):
+    # 50 in cash: how many shares the buyer has does not matter
+    m = world(flat(until=E + 1), {"ACQ": flat()}, [cash(E, acquirer="ACQ"), suspended(S[E + 1])])
+    assert returns(replace(m, link_dates={"ACQ": {S[E - 2]}}), side) == near(0, 0, -0.5 * side[1])
+
+
+def test_a_cancellation_after_the_execution_that_booked_the_reduction(side):
+    # booked and delivered at E2: 30 in cash, 70 in shares that never trade; cancelled before E3
+    m = world(lambda i: 100.0 if i < E1 + 2 else 70.0 if i == E1 + 2 else None, {}, [reduction(E1 + 2), cancelled(E2 + 5), suspended(S[E1 + 3])])
+    assert returns(m, side) == near(0, -0.7 * side[1], 0)
+
+
+def test_a_reduction_of_a_trading_name_before_its_cancellation(side):
+    # 30 at E2; the undelivered new shares trade from E2 + 3, a second reduction is an ordinary action (A5 §1), then all is cancelled
+    m = world(lambda i: 100.0 if i < E1 + 2 else 70.0 if i == E1 + 2 or E2 + 3 <= i < MARK - 5 else None, {},
+              [reduction(E1 + 2, share=MARK + 5), reduction(MARK - 8, 10.0), cancelled(MARK - 3), suspended(S[E1 + 3]), suspended(S[MARK - 5])])
+    assert returns(m, side) == near(0, 0, -0.7 * side[1])
+
+
+@pytest.mark.parametrize("records, kind", [([reduction(E1 + 2), cancelled(E1 + 5)], "own cash"), ([cancelled(E1 + 2)], "cancelled"),
+                                           ([cash(E1 + 2)], "cash"), ([swap(S[E1 + 2])], "swap")])
+def test_a_name_that_trades_at_a_later_execution_after_its_record_stops_the_simulation_itself(records, kind):
+    # gone at E2, and it trades again at E3 only: not left to the walk before it
+    m = world(lambda i: 100.0 if i < E1 + 2 else 70.0 if i == E1 + 2 or i >= E3 else None, {"ACQ": flat()}, [*records, suspended(S[E1 + 3])])
+    both_abort(m, Reason.CONFLICTING_EVIDENCE)
