@@ -11,4 +11,4 @@ for a in sys.argv[1:]:
     print("==",i,s,"stop",nm(S[d["stop"]]),"gap",d["gap"],"after",d["after"],"blips",[nm(S[b]) for b in d["blips"]],"ACQ from",d["begin"],"hole",d["hole"],"link",{k:[nm(x) for x in v] for k,v in d["link"].items()},"acts",[(nm(S[0])) for _ in d["acts"]])
     for r in d["recs"]: print("  ",r.kind,{k:(nm(v) if hasattr(v,"year") else v) for k,v in vars(r).items() if v not in(None,"",(),0.0) and k not in("security","source","kind")})
     for x,y in zip(run(O,m),run(mod(i),m)):
-        if x!=y: print("   O",str(x)[:260],"\n   M",str(y)[:260])
+        if x!=y: print("   O",str(x).replace('datetime.date','')[:420],"\n   M",str(y).replace('datetime.date','')[:420])

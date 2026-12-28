@@ -21,3 +21,43 @@ SCOPE 2001 101038 2 0
 SCOPE 2002 101038 2 0
 SCOPE 2083 101038 2 0
 SCOPE 1828 101044 3 0
+SCOPE 1997 101079 3 0
+SCOPE 2001 101079 3 0
+SCOPE 2002 101079 3 0
+SCOPE 2083 101079 3 0
+HARD 1955 101094 2 (('ABORT', ('EFFECTIVE_ON_EXECUTION', 'A', '2015-05-05')), (0.0, 0.0, -0.0398))
+at 101100 {'clean': 86, 'abort': 15} {1305: 101, 1306: 101, 1333: 0, 1345: 0, 1350: 0, 1369: 0, 1389: 0, 1391: 1, 1410: 0, 1412: 2, 1431: 0, 1461: 0, 1463: 0, 1483: 3, 1494: 0, 1553: 10, 1554: 8, 1555: 2, 1566: 7, 1569: 7, 1620: 0, 1642: 1, 1685: 0, 1689: 0, 1719: 1, 1736: 0, 1738: 0, 1744: 0, 1747: 1, 1749: 1, 1751: 1, 1752: 1, 1754: 0, 1777: 0, 1829: 3, 1846: 1, 1854: 0, 1868: 101, 1891: 2, 1904: 0, 1908: 101, 1910: 0, 1911: 0, 1921: 0, 1923: 0, 1925: 0, 1927: 5, 1929: 2, 1954: 0, 1984: 0, 1989: 0, 1999: 0, 2015: 0, 2017: 1, 2031: 0, 2033: 0, 2034: 0, 2039: 0, 2041: 0, 2043: 0, 2047: 0, 2052: 0, 2054: 0, 2056: 0, 2079: 0, 2102: 0, 2105: 0, 2119: 2, 2121: 1, 2122: 2, 2124: 0, 2125: 1, 2131: 0, 2147: 0, 2159: 1, 2161: 0, 2164: 0, 2165: 0, 2166: 0, 2176: 0, 2179: 0, 2182: 0, 2183: 0}
+SCOPE 2083 101101 4 0
+SOFT 1891 101108 4 ((('EFFECTIVE_ON_EXECUTION', 'A', '2015-04-01', 'shares bought or delivered on or after the effective date of its capital reduction with cash, then converted'),), ())
+SOFT 1333 101113 5 ((('EFFECTIVE_ON_EXECUTION', 'A', '2015-05-01', 'held into an execution before trading decides whether a factor on or before it applies'), ('NO_ACQUIRER_CLOSE', 'A', '2015-05-05', 'the swap names the company itself as acquirer')), (('EFFECTIVE_ON_EXECUTION', 'A', '2015-05-01', 'held into an execution before trading decides whether a factor on or before it applies'), ('SAME_DAY_ORDER', 'A', '2015-05-05', 'capital reduction on the session of a swap that names the company itself')))
+SCOPE 2083 101119 2 0
+SCOPE 2083 101120 3 0
+SOFT 1333 101124 4 ((('NO_ACQUIRER_CLOSE', 'A', '2015-06-08', 'the swap names the company itself as acquirer'),), (('SAME_DAY_ORDER', 'A', '2015-06-08', 'capital reduction on the session of a swap that names the company itself'),))
+SCOPE 1999 101129 3 0
+SCOPE 2001 101129 3 0
+SOFT 1999 101131 2 
+SOFT 2001 101131 2 
+HARD 1901 101135 2 (('ABORT', ('CONFLICTING_EVIDENCE', 'A', '2015-06-01')), (0.0, -0.199, 0.0))
+HARD 1902 101135 2 (('ABORT', ('CONFLICTING_EVIDENCE', 'A', '2015-06-01')), (0.0, -0.199, 0.0))
+HARD 1905 101135 2 (('ABORT', ('CONFLICTING_EVIDENCE', 'A', '2015-06-01')), (0.0, -0.199, 0.0))
+SCOPE 1908 101138 3 0
+SCOPE 1911 101138 3 0
+SCOPE 2083 101138 3 0
+SOFT 1667 101143 3 ((('MISSING_TERMS', 'A', '2015-06-01', 'claim from A: the ISIN of A changes on 2015-05-06, and no source says by what share ratio'),), (('MISSING_TERMS', datetime.date(2015, 6, 1), 'A', 'claim from A: the ISIN of A changes on 2015-05-06, and no source says by what share ratio'),))
+SCOPE 1984 101143 3 0
+SCOPE 1989 101143 3 0
+SCOPE 2083 101143 3 0
+SOFT 1999 101150 3 
+SOFT 2001 101150 3 
+SOFT 1667 101151 3 ((('MISSING_TERMS', 'A', '2015-05-08', 'claim from A: the ISIN of A changes on 2015-04-01, and no source says by what share ratio'),), (('MISSING_TERMS', datetime.date(2015, 5, 8), 'A', 'claim from A: the ISIN of A changes on 2015-04-01, and no source says by what share ratio'),))
+SCOPE 1956 101151 3 0
+SCOPE 2083 101151 3 0
+SCOPE 1999 101153 4 0
+SCOPE 2001 101153 4 0
+SCOPE 1999 101156 3 0
+SCOPE 2001 101156 3 0
+SCOPE 1566 101159 2 0
+SCOPE 1569 101159 2 0
+SCOPE 2083 101159 2 0
+at 1000000 {'clean': 1} {1305: 1, 1306: 1, 1369: 0, 1389: 0, 1391: 0, 1410: 0, 1412: 0, 1431: 0, 1461: 0, 1463: 0, 1483: 0, 1494: 0, 1553: 0, 1554: 0, 1555: 0, 1566: 0, 1569: 0, 1642: 0, 1685: 0, 1689: 0, 1719: 0, 1736: 0, 1738: 0, 1744: 0, 1747: 0, 1749: 0, 1751: 0, 1752: 0, 1754: 0, 1777: 0, 1828: 0, 1829: 0, 1846: 0, 1854: 0, 1868: 1, 1904: 0, 1908: 1, 1910: 0, 1911: 0, 1921: 0, 1923: 0, 1927: 0, 1954: 0, 1956: 0, 1984: 0, 1989: 0, 1997: 0, 2002: 0, 2015: 0, 2017: 0, 2031: 0, 2033: 0, 2034: 0, 2039: 0, 2041: 0, 2043: 0, 2047: 0, 2052: 0, 2054: 0, 2056: 0, 2079: 0, 2083: 0, 2102: 0, 2105: 0, 2119: 0, 2121: 0, 2122: 0, 2124: 0, 2125: 0, 2131: 0, 2147: 0, 2159: 0, 2161: 0, 2164: 0, 2165: 0, 2166: 0, 2176: 0, 2179: 0, 2182: 0, 2183: 0}
+SCOPE 2083 1000006 5 0

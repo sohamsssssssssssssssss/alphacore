@@ -1,0 +1,3 @@
+1305 simulator.py 390 flip constant -> SURVIVES
+1306 simulator.py 390 flip constant -> SURVIVES
+1369 simulator.py 407 drop condition -> SURVIVES

@@ -33,3 +33,4 @@
 1269 runner.py 205 and/or -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-253-False]
 1273 runner.py 205 drop condition -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-253-False]
 1275 runner.py 205 compare -> caught by test_a_day_under_both_names_does_not_hide_a_missing_rename[stops0-EQ]
+1276 runner.py 205 and/or -> caught by test_a_day_under_both_names_does_not_hide_a_missing_rename[stops0-EQ]

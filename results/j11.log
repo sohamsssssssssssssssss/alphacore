@@ -1,0 +1,18 @@
+954 loader.py 755 swap name -> caught by test_a_reduction_without_a_date_leaves_the_face_value_known
+966 loader.py 756 swap name -> SURVIVES
+970 loader.py 763 drop condition -> caught by test_a_record_of_the_dated_row_of_two_beside_another_dividend
+1032 loader.py 782 drop filter -> SURVIVES
+1120 loader.py 929 remove statement -> caught by test_which_ledger_records_explain_an_isin_change[reduction-0-True]
+1126 loader.py 929 compare -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1127 loader.py 929 and/or -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1128 loader.py 929 drop condition -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1129 loader.py 929 drop condition -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1130 loader.py 929 drop filter -> caught by test_which_ledger_records_explain_an_isin_change[reduction-None-False]
+1175 runner.py 147 off by one -> SURVIVES
+1186 runner.py 179 remove statement -> caught by test_an_isin_change_of_a_held_company_after_the_last_execution
+1189 runner.py 179 off by one -> SURVIVES
+1191 runner.py 179 swap name -> caught by test_an_isin_change_of_an_acquirer_in_the_year_before_its_delivery[-252-True]
+1192 runner.py 179 off by one -> caught by test_an_isin_change_of_an_acquirer_in_the_year_before_its_delivery[-252-True]
+1193 runner.py 179 off by one -> caught by test_an_isin_change_of_an_acquirer_in_the_year_before_its_delivery[-253-False]
+1198 runner.py 184 remove statement -> caught by test_an_unreadable_row_of_an_acquirer_under_its_old_symbol
+1215 runner.py 194 drop condition -> caught by test_an_isin_change_on_the_first_day_of_trading[0-False]

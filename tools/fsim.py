@@ -22,7 +22,7 @@ def mod(i):
     text = src[:m["a"]] + m["new"].encode() + src[m["b"]:]
     x = types.ModuleType(f"experiments.pit.sim{i}"); x.__package__ = "experiments.pit"; x.__file__ = "x"; sys.modules[x.__name__] = x
     exec(compile(text, "x", "exec"), x.__dict__); return x
-CFG = SIDES
+CFG = {'benchmark': SIDES['benchmark']}
 class Watch:
     seen = set()
     def hit(self, ids): self.seen.update(ids)
@@ -61,8 +61,9 @@ def make(seed):
     recs = []; desc = []
     t = lambda: r.choice([DOC, DOC, DOC, None, S[day()], S[max(1, base - 30)]])
     c = lambda: r.choice(["", "", "", "letter"])
-    for _ in range(r.choice([1, 2, 2, 3])):
-        k = r.choice(["red", "red", "red", "swap", "swapA", "cash", "cancel", "notice"]); d = anyday()
+    mix = r.choice([None, None, ["red", "red", "cancel"], ["red", "cancel"], ["red", "red", "swap"], ["swap", "red", "cancel"], ["red", "red", "red", "cancel"]])
+    for n_ in range(len(mix) if mix else r.choice([1, 2, 2, 3])):
+        k = mix[n_] if mix else r.choice(["red", "red", "red", "swap", "swapA", "cash", "cancel", "notice"]); d = anyday()
         if k == "red":
             x = reduction(d, r.choice([30.0, 30.0, 0.0, 10.0]), r.choice([1.0, 0.5, 1.0, 0.0]), r.choice([None, d, max(1, d - 3), anyday(), MARK + 5, MARK + 1]), t(), basis_confirmed=c())
             if r.random() < .05: x = replace(x, effective=None)
