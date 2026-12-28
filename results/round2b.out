@@ -1,1 +1,4 @@
 {"id": 94, "verdict": "caught", "by": "tests/pit/test_amendment_12_files.py::test_a_record_that_does_not_name_its_part_aborts[record1-MISSING_TERMS]", "why": "AssertionError: assert <Reason.MISSING_TERMS: 'MISSING_TERMS'> in set()\n +  where set() = namespace(loaded=Loaded(sessions=[datetime.date(2012, 4, 2), datetime.date(2012, 4, 3), datetime.date(2012, 4,", "selected": 46, "ran": 5, "secs": 24.9}
+{"id": 140, "verdict": "survived", "by": null, "why": null, "selected": 174, "ran": 174, "secs": 873.7}
+{"id": 153, "verdict": "timeout", "by": "tests/pit/test_amendment_12_files.py::test_a_record_that_does_not_name_its_part_aborts[record1-MISSING_TERMS]", "why": null, "selected": 652, "ran": null, "secs": 102.8}
+{"id": 155, "verdict": "timeout", "by": "tests/pit/test_amendment_12_files.py::test_a_record_that_does_not_name_its_part_aborts[record1-MISSING_TERMS]", "why": null, "selected": 658, "ran": null, "secs": 102.4}
