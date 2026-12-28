@@ -518,3 +518,125 @@ def test_which_links_put_the_units_of_a_second_security_in_doubt(tmp_path, chang
     day = at(STOP, 4)
     got = with_second(tmp_path, [], isin_links=[{**link("INEPREF", "INEPREG", day, "face_value"), **change}])
     assert (day in got.loaded.part_events["INEPREF", "P1"]) is known
+
+
+FIRST_LIST = "indices_dataApr2013.zip"
+
+
+@pytest.mark.parametrize("k, stops", [(-253, False), (-252, True)])
+def test_an_isin_change_at_the_start_of_the_ranking_year(tmp_path, k, stops):
+    got = go(tmp_path, isin_links=[link("INEOLD", "INEN05", at(RANK[0], k), "bonus")])
+    assert (got.reasons == {Reason.MISSING_ACTION}) if stops else (got.returns == FLAT)
+
+
+@pytest.mark.parametrize("k, stops", [(0, True), (1, False)])
+def test_an_isin_change_of_a_ranked_name_that_was_never_bought(tmp_path, k, stops):
+    # only the first list has N57, which is suspended on the execution day; its ranking looks at the prices up to that day
+    got = go(tmp_path, {"N57": {d: 100.0 for d in DAYS if d < EXEC[0] or d >= at(EXEC[0], 30)}}, cessations=[suspension(EXEC[0], "N57")],
+             isin_links=[link("INEOLD", "INEN57", at(EXEC[0], k), "bonus")], edit=on_lists(lambda f: [] if f == FIRST_LIST else [("N57", "Z900")]))
+    assert not got.prepared.walks["point_in_time"].held.get("INEN57")
+    assert (got.reasons == {Reason.MISSING_ACTION}) if stops else (got.returns == FLAT)
+
+
+@pytest.mark.parametrize("k, stops", [(0, True), (1, False)])
+def test_an_isin_change_after_the_sale(tmp_path, k, stops):
+    got = go(tmp_path, isin_links=[link("INEOLD", "INEN57", at(EXEC[-1], k), "bonus")], edit=UNLISTED_LATE)
+    assert (got.reasons == {Reason.MISSING_ACTION}) if stops else (got.returns == FLAT)
+
+
+def test_an_isin_two_others_merge_into(tmp_path):
+    links = [link(old, "INEN05", EX, "bonus") for old in ("INEP", "INEQ")]
+    assert Reason.MISSING_ACTION in go(tmp_path, isin_links=links).reasons
+
+
+def test_an_undated_bonus_does_not_explain_an_isin_change(tmp_path):
+    record = {"symbol": "N05", "kind": "bonus", "source": "x", "a": 1, "b": 4}
+    got = go(tmp_path, actions=[{**record, "ex_date": None}], isin_links=[link("INEOLD", "INEN05", EX, "bonus")])
+    assert got.reasons == {Reason.MISSING_ACTION, Reason.UNDOCUMENTED_EVENT}
+
+
+@pytest.mark.parametrize("kind, k, explains", [("reduction", 0, True), ("reduction", None, False), ("cash", 0, False)])
+def test_which_ledger_records_explain_an_isin_change(tmp_path, kind, k, explains):
+    record = paid_out(STOP, "N05", kind=kind, **(dict(ratio=1.0, share_date=iso(STOP)) if kind == "reduction" else {}))
+    if k is None:
+        record = {**{x: v for x, v in record.items() if x != "effective"}, "suspended": iso(STOP)}
+    got = go(tmp_path, {"N05": until(STOP)}, cessations=[record, suspension()], isin_links=[link("INEOLD", "INEN05", at(STOP, -5), "capital_reduction")])
+    assert got.loaded.link_dates == ({} if explains else {"INEOLD": {at(STOP, -5)}})  # known by its first ISIN
+
+
+# ------------------------------------------------------------ the face value behind a dividend in per cent
+
+def per_cent(tmp, rows=(), price=None, **terms):
+    """N05 pays 100% on EX, of the 10 the export shows unless something later may have changed it."""
+    got = go(tmp, {"N05": price or move(EX, 100.0, 90.0)}, rows=[("N05", "Dividend - 100%", EX), *rows], **terms)
+    return got, [x["face_value"] for x in got.loaded.face_values]
+
+
+@pytest.mark.parametrize("change", [dict(source=""), dict(kind="bonus", count_unchanged="letter"), dict(continuing=False)])
+def test_links_that_do_not_change_the_face_value(tmp_path, change):
+    known = {**link("INEOLD", "INEN05", at(EX, 9), "face_value", count_unchanged="letter"), **change}
+    got, face = per_cent(tmp_path, isin_links=[known])
+    assert face == [10.0] and got.returns == FLAT
+
+
+def test_a_split_row_more_than_60_days_before_the_link_does_not_date_it(tmp_path):
+    split = next(d for d in DAYS if d >= EX and d + timedelta(61) in DAYS)
+    day = split + timedelta(61)
+    price = {d: 100.0 if d < EXEC[0] else 80.0 if d < split else 40.0 for d in DAYS}
+    got = go(tmp_path, {"N05": price}, rows=[("N05", "Dividend - 100%", EXEC[0]), ("N05", "Face Value Split From Rs 20 To Rs 10", split)],
+             isin_links=[link("INEOLD", "INEN05", day, "face_value", count_unchanged="letter")])
+    assert [x["face_value"] for x in got.loaded.face_values] == [None] and Reason.MISSING_TERMS in got.reasons
+
+
+def test_a_typed_bonus_does_not_change_the_face_value(tmp_path):
+    ex = at(EX, 9)
+    bonus = {"symbol": "N05", "kind": "bonus", "ex_date": iso(ex), "source": "x", "a": 1, "b": 1}
+    got, face = per_cent(tmp_path, price={d: 100.0 if d < EX else 90.0 if d < ex else 45.0 for d in DAYS}, actions=[bonus])
+    assert face == [10.0] and got.returns == FLAT
+
+
+@pytest.mark.parametrize("kind, known", [("reduction", False), ("cash", True)])
+def test_a_ledger_reduction_after_the_dividend_hides_the_face_value(tmp_path, kind, known):
+    # the terms are dated before the dividend, the record takes effect after it
+    record = paid_out(STOP, "N05", kind=kind, terms_dated=iso(at(EX, -5)), cash_per_share=90.0,
+                      **(dict(ratio=1.0, share_date=iso(STOP)) if kind == "reduction" else {}))
+    price = {d: p for d, p in move(EX, 100.0, 90.0).items() if d < STOP}
+    _, face = per_cent(tmp_path, price=price, cessations=[record, suspension()])
+    assert face == [10.0 if known else None]
+
+
+def test_a_meeting_of_a_company_nobody_knows_does_not_hide_the_face_value(tmp_path):
+    got = handed_on(tmp_path, [("N10", "Dividend - 100%", EX, "Beta Ltd."), ("N10", "Annual General Meeting", at(EX, 9), "Gamma Ltd.")],
+                    beta=move(EX, 100.0, 90.0))
+    assert got.returns == FLAT
+
+
+# ------------------------------------------------------------ typed records beside rows
+
+def test_two_records_for_a_dated_and_an_undated_row_of_one_text(tmp_path):
+    got = go(tmp_path, {"N05": move(EX, 100.0, 80.0)}, rows=[("N05", DIV, None), ("N05", DIV, EX)], actions=[CLEARS, NOTHING])
+    assert got.returns == FLAT
+
+
+def test_a_record_of_an_undated_row_on_the_day_of_a_meeting(tmp_path):
+    got = go(tmp_path, {"N05": move(EX, 100.0, 80.0)}, rows=[("N05", DIV, None), ("N05", "Annual General Meeting", EX)], actions=[CLEARS])
+    assert got.returns == FLAT
+
+
+@pytest.mark.parametrize("row, record", [
+    ("Dividend - Rs 8 Per Share/ Bonus 1:4", dict(kind="bonus", a=1, b=4, row="Dividend - Rs 8 Per Share/ Bonus 1:4", part="Bonus 1:4")),
+    (DIV, dict(kind="dividend", amount=20.0))])
+def test_a_record_that_says_what_the_text_says_is_reported_as_agreeing(tmp_path, row, record):
+    typed = {"symbol": "N05", "ex_date": iso(EX), "source": "x", **record}
+    (seen,) = go(tmp_path, rows=[("N05", row, EX)], actions=[typed]).loaded.text_overrides
+    assert (seen["row"], seen["disagrees"], len(seen["typed"]), len(seen["text"])) == (row, False, 1, 1)
+
+
+def test_an_open_case_reaches_the_company_its_symbol_led_from_on_its_date(tmp_path):
+    # INEA is N10 until STOP, INEB from 25 sessions later and NQ after the data; the case under NQ begins while INEA was N10
+    later = at(STOP, 25)
+    case = {"security": "NQ", "event": "scheme", "missing": "the ratio", "from": iso(EX), "source": "s"}
+    got = go(tmp_path, {"N10": {d: 100.0 for d in DAYS if d < STOP or d >= later}}, isins={"N10": "INEB"}, changes=changed(("N10", "NQ", AFTER)),
+             renames=[(",INEB,", ",INEA,", lambda d: d < later)], isin_links=[link("INEA", "INEB", later, continuing=False)],
+             cessations=[paid_out(STOP, "N10", isin="INEA"), suspension(s="N10", isin="INEA")], open_cases=[case])
+    assert set(got.loaded.open_cases) == {"INEA", "INEB"}
