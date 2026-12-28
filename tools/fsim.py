@@ -44,7 +44,7 @@ def run(M, m):
     out = []
     for name, (cfg, _) in CFG.items():
         try:
-            w = M.walk(M.Data(m), cfg); out.append(("SCOPE", tuple(sorted(map(str, w.claims))), tuple(sorted(map(str, w.basis))), str(w.intervals), str(w.uncredited)))
+            w = M.walk(M.Data(m), cfg); out.append(("SCOPE", tuple(sorted(map(str, w.claims))), tuple(sorted(map(str, w.basis))), str(sorted(w.held.items())), str(w.cases), str(w.uncredited)))
             out.append(tuple(sorted({(p.reason.value, p.symbol, str(p.on), p.detail) for p in w.problems})))
         except PitAbort as e: out.append(("WALKABORT",) + tuple((p.reason.value, p.symbol, str(p.on)) for p in e.problems))
         except Exception as e: out.append(("CRASH", type(e).__name__))

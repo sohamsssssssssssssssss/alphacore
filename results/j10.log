@@ -19,3 +19,17 @@
 1233 runner.py 202 drop operand -> caught by test_a_missing_rename_of_a_company_only_a_record_names
 1234 runner.py 202 and/or -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-253-False]
 1238 runner.py 202 drop condition -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-253-False]
+1247 runner.py 202 off by one -> caught by test_a_day_under_both_names_does_not_hide_a_missing_rename[stops0-EQ]
+1249 runner.py 202 off by one -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-252-True]
+1250 runner.py 202 off by one -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-253-False]
+1252 runner.py 202 swap name -> caught by test_an_unlinked_name_from_the_execution_of_the_last_list_on[2-False]
+1253 runner.py 202 plus/minus -> caught by test_an_unlinked_name_from_the_execution_of_the_last_list_on[1-True]
+1254 runner.py 202 off by one -> caught by test_an_unlinked_name_from_the_execution_of_the_last_list_on[1-True]
+1255 runner.py 202 off by one -> caught by test_an_unlinked_name_from_the_execution_of_the_last_list_on[2-False]
+1256 runner.py 202 plus/minus -> caught by test_a_day_under_both_names_does_not_hide_a_missing_rename[stops0-EQ]
+1257 runner.py 202 off by one -> caught by test_a_day_under_both_names_does_not_hide_a_missing_rename[stops0-EQ]
+1258 runner.py 202 off by one -> caught by test_a_day_under_both_names_does_not_hide_a_missing_rename[stops0-EQ]
+1268 runner.py 205 compare -> caught by test_a_company_paid_out_that_trades_on_under_an_unlinked_name
+1269 runner.py 205 and/or -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-253-False]
+1273 runner.py 205 drop condition -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-253-False]
+1275 runner.py 205 compare -> caught by test_a_day_under_both_names_does_not_hide_a_missing_rename[stops0-EQ]
