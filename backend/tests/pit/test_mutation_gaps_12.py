@@ -388,9 +388,10 @@ def test_a_scheme_after_new_shares_were_delivered_on_the_mark(side, back):
     assert returns(m, side) == near(0, 0, 0)
 
 
-def test_a_scheme_between_the_delivery_and_the_close_after_the_mark_that_values_the_new_shares():
-    # delivered on MARK - 1, first close on MARK + 2: is that the price of one new share, or of what the scheme made of it?
-    m = world(lambda i: 100.0 if i < E else 70.0 if i == MARK + 2 else None, {}, [reduction(MARK - 2, share=MARK - 1), suspended(S[E])],
+@pytest.mark.parametrize("again", [None, MARK + 12])
+def test_a_reduction_before_the_mark_with_its_first_close_after_it_stops(again):
+    # dark on the mark, trading 4 sessions after the effective date: an ordinary action, or a claim? A9 §10 stops, with a scheme row or without
+    m = world(lambda i: 100.0 if i < E else 70.0 if i in (MARK + 2, again) else None, {}, [reduction(MARK - 2, share=MARK - 1), suspended(S[E])],
               scheme_dates={"A": {S[MARK + 1]}})
     both_abort(m, Reason.EFFECTIVE_ON_EXECUTION)
 
