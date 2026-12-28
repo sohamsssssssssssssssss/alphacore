@@ -14,7 +14,7 @@ from experiments.pit.inputs import Config
 
 from .archive_helpers import NAMES, bhavcopy, write_archive
 from .test_amendment_10_files import EXEC, I, MARK, RANK, STOP, iso, name, rewrite
-from .test_amendment_12_files import (AFTER, CLEARS, DAYS, DIV, EX, FLAT, NOT_PAID, NOTHING, at, changed, flat,
+from .test_amendment_12_files import (AFTER, BAD, CLEARS, DAYS, DIV, EX, FLAT, NOT_PAID, NOTHING, at, changed, flat,
                                       go, handed_on, link, move, plain, quoting, relinked, since, suspension, until)
 
 LAST_LIST = "indices_dataAug2013.zip"
@@ -542,6 +542,36 @@ def test_an_isin_change_of_a_ranked_name_that_was_never_bought(tmp_path, k, stop
 def test_an_isin_change_after_the_sale(tmp_path, k, stops):
     got = go(tmp_path, isin_links=[link("INEOLD", "INEN57", at(EXEC[-1], k), "bonus")], edit=UNLISTED_LATE)
     assert (got.reasons == {Reason.MISSING_ACTION}) if stops else (got.returns == FLAT)
+
+
+def test_an_isin_change_of_a_held_company_after_the_last_execution(tmp_path):
+    assert go(tmp_path, isin_links=[link("INEOLD", "INEN05", at(MARK, -3), "bonus")]).reasons == {Reason.MISSING_ACTION}
+
+
+@pytest.mark.parametrize("k, stops", [(-252, True), (-253, False)])
+def test_an_isin_change_of_an_acquirer_in_the_year_before_its_delivery(tmp_path, k, stops):
+    # no list has it, and the terms are written 30 sessions before; the holding counts from the execution before STOP
+    got = go(tmp_path, {"N05": until(STOP), "ACQ": flat()}, isin_links=[link("INEOLD", "INEACQ", at(EXEC[1], k), "bonus")],
+             cessations=[plain(), suspension()])
+    assert (got.reasons == {Reason.MISSING_ACTION}) if stops else (got.returns == FLAT)
+
+
+@pytest.mark.parametrize("k, stops", [(0, False), (-1, True)])
+def test_an_isin_change_on_the_first_day_of_trading(tmp_path, k, stops):
+    # nobody can have held the old shares on the exchange if the first trade is under the new ISIN; delivered after the last execution
+    day = at(EXEC[-1], 3)
+    swapped = plain(effective=iso(day), share_date=iso(day), basis_confirmed="letter")
+    got = go(tmp_path, {"N05": until(day), "ACQ": since(at(day, k))}, isin_links=[link("INEOLD", "INEACQ", day, "bonus")],
+             cessations=[swapped, suspension(day)])
+    assert (got.reasons == {Reason.MISSING_ACTION}) if stops else (got.returns == FLAT)
+
+
+def test_an_unreadable_row_of_an_acquirer_under_its_old_symbol(tmp_path):
+    # no list has ACQ and it is never delivered; it was OLDQ until 3 sessions before a row that still says OLDQ
+    day = at(STOP, -20)
+    got = go(tmp_path, {"N05": until(STOP), "ACQ": flat()}, rows=[("OLDQ", BAD, at(day, 3))], changes=changed(("OLDQ", "ACQ", day)),
+             renames=[("\nACQ,", "\nOLDQ,", lambda d: d < day)], cessations=[plain(share_date=iso(at(MARK, 9))), suspension()])
+    assert got.reasons == {Reason.UNREADABLE_PURPOSE}
 
 
 def test_an_isin_two_others_merge_into(tmp_path):
