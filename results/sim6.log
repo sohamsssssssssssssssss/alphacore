@@ -32,3 +32,10 @@
 2166 simulator.py 1485 compare -> SURVIVES
 2176 simulator.py 1486 plus/minus -> caught by test_a_dividend_beside_a_reduction_with_no_later_close[benchmark-351-7.0-30.0-350]
 2179 simulator.py 1486 swap name -> caught by test_a_dividend_beside_a_reduction_with_no_later_close[benchmark-351-7.0-30.0-373]
+2182 simulator.py 1486 off by one -> SURVIVES
+2183 simulator.py 1486 off by one -> caught by test_a_dividend_beside_a_reduction_with_no_later_close[benchmark-349-10.0-27.0-350]
+1829 simulator.py 990 off by one -> SURVIVES
+1923 simulator.py 1168 drop condition -> SURVIVES
+2079 simulator.py 1213 drop operand -> SURVIVES
+2105 simulator.py 1331 drop condition -> SURVIVES
+2131 simulator.py 1353 drop condition -> SURVIVES
