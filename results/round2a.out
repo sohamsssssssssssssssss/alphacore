@@ -77,3 +77,19 @@
 {"id": 1389, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 43.8}
 {"id": 1357, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 189.1}
 {"id": 1400, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 55.4}
+{"id": 1359, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 202.0}
+{"id": 1391, "verdict": "survived", "by": null, "why": null, "selected": 5, "ran": 5, "secs": 308.4}
+{"id": 1431, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 247.1}
+{"id": 1410, "verdict": "survived", "by": null, "why": null, "selected": 5, "ran": 5, "secs": 314.2}
+{"id": 1412, "verdict": "survived", "by": null, "why": null, "selected": 5, "ran": 5, "secs": 298.9}
+{"id": 1581, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 44.7}
+{"id": 1582, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 43.1}
+{"id": 1461, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 189.3}
+{"id": 1589, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 43.7}
+{"id": 1603, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 46.9}
+{"id": 1463, "verdict": "survived", "by": null, "why": null, "selected": 5, "ran": 5, "secs": 228.2}
+{"id": 1627, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 43.0}
+{"id": 1494, "verdict": "survived", "by": null, "why": null, "selected": 5, "ran": 5, "secs": 227.4}
+{"id": 1641, "verdict": "survived", "by": null, "why": null, "selected": 3, "ran": 3, "secs": 43.7}
+{"id": 1667, "verdict": "caught", "by": "tests/pit/test_fuzz.py::test_fuzz[generate12]", "why": "AssertionError: Counter({'run': 1, 'reason:EFFECTIVE_ON_EXECUTION': 1, 'reason:SAME_DAY_ORDER': 1, 'reason:MISSING_TERMS': 1})\nassert 0 >= 40", "selected": 4, "ran": 4, "secs": 44.9}
+{"id": 1620, "verdict": "survived", "by": null, "why": null, "selected": 4, "ran": 4, "secs": 190.1}

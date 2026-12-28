@@ -1,3 +1,48 @@
 1305 simulator.py 390 flip constant -> SURVIVES
 1306 simulator.py 390 flip constant -> SURVIVES
 1369 simulator.py 407 drop condition -> SURVIVES
+1389 simulator.py 412 drop condition -> SURVIVES
+1391 simulator.py 412 swap name -> SURVIVES
+1410 simulator.py 414 drop filter -> SURVIVES
+1412 simulator.py 414 swap name -> SURVIVES
+1431 simulator.py 417 drop filter -> SURVIVES
+1461 simulator.py 420 drop filter -> SURVIVES
+1463 simulator.py 420 swap name -> SURVIVES
+1483 simulator.py 466 compare -> SURVIVES
+1494 simulator.py 467 swap name -> caught by test_shares_dated_before_the_swap_are_due_on_its_effective_session
+1553 simulator.py 652 and/or -> SURVIVES
+1554 simulator.py 652 drop condition -> SURVIVES
+1555 simulator.py 652 drop condition -> SURVIVES
+1566 simulator.py 655 condition false -> SURVIVES
+1569 simulator.py 656 remove statement -> SURVIVES
+1642 simulator.py 668 off by one -> caught by test_an_isin_change_on_the_first_session_and_an_undated_document
+1685 simulator.py 834 drop condition -> SURVIVES
+1689 simulator.py 834 swap name -> SURVIVES
+1719 simulator.py 840 compare -> SURVIVES
+1736 simulator.py 841 drop condition -> SURVIVES
+1738 simulator.py 842 drop condition -> SURVIVES
+1744 simulator.py 842 swap name -> SURVIVES
+1747 simulator.py 850 condition false -> SURVIVES
+1749 simulator.py 850 swap arguments -> SURVIVES
+1751 simulator.py 851 remove statement -> SURVIVES
+1752 simulator.py 851 flip constant -> SURVIVES
+1754 simulator.py 852 off by one -> SURVIVES
+1777 simulator.py 864 drop condition -> SURVIVES
+1828 simulator.py 990 off by one -> caught by test_the_close_that_values_a_claim_five_sessions_later_is_in_scope
+1829 simulator.py 990 off by one -> SURVIVES
+1846 simulator.py 1015 drop condition -> SURVIVES
+1854 simulator.py 1016 swap arguments -> SURVIVES
+1868 simulator.py 1048 remove statement -> SURVIVES
+1904 simulator.py 1093 drop condition -> caught by test_new_shares_of_a_reduction_that_were_cancelled_and_trade_again
+1908 simulator.py 1102 remove statement -> caught by test_shares_of_a_swap_are_held_until_the_sale[331]
+1910 simulator.py 1102 compare -> caught by test_shares_of_a_swap_are_held_until_the_sale[347]
+1911 simulator.py 1102 drop filter -> caught by test_shares_of_a_swap_are_held_until_the_sale[331]
+1921 simulator.py 1168 condition false -> SURVIVES
+1923 simulator.py 1168 drop condition -> SURVIVES
+1927 simulator.py 1168 compare -> SURVIVES
+1954 simulator.py 1173 drop condition -> SURVIVES
+1956 simulator.py 1173 drop condition -> caught by test_an_old_company_that_trades_after_the_mark_leaves_its_claim_in_scope
+1984 simulator.py 1199 condition false -> caught by test_shares_worth_their_close_on_the_mark_are_not_held
+1989 simulator.py 1199 compare -> caught by test_shares_worth_their_close_on_the_mark_are_not_held
+1997 simulator.py 1200 condition false -> caught by test_the_terms_of_a_cash_record_before_the_mark_are_in_scope
+2002 simulator.py 1201 remove statement -> caught by test_the_terms_of_a_cash_record_before_the_mark_are_in_scope

@@ -16,3 +16,5 @@
 1193 runner.py 179 off by one -> caught by test_an_isin_change_of_an_acquirer_in_the_year_before_its_delivery[-253-False]
 1198 runner.py 184 remove statement -> caught by test_an_unreadable_row_of_an_acquirer_under_its_old_symbol
 1215 runner.py 194 drop condition -> caught by test_an_isin_change_on_the_first_day_of_trading[0-False]
+1302 runner.py 300 and/or -> caught by test_an_undated_row_in_the_record_of_the_run
+1303 runner.py 300 drop condition -> caught by test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date[Gamma Ltd.]
