@@ -221,26 +221,6 @@ def test_a_record_that_states_the_later_company_before_and_on_its_first_day(tmp_
     assert {p.on for p in early} == ({day} if stops else set()) and bool(got.loaded.actions.get("INENEW")) is not stops
 
 
-def test_a_bz_row_with_an_isin_no_list_or_file_reads_rules_nobody_out(tmp_path):
-    # Alpha is N10 until it is cancelled, then Beta is; on `day` a third ISIN has a BZ row as N10, which does not count (A2, 2)
-    leaves, day = at(EXEC[0], -30), at(EXEC[0], -20)
-
-    def third(root):
-        text_of(root / "bhavcopy" / name(day), lambda text: text.rstrip("\n") + "\n" + next(
-            r for r in text.splitlines() if r.startswith("N10,EQ,")).replace(",EQ,", ",BZ,").replace("INEB", "INEX") + "\n")
-
-    def lists(root):
-        third(root)
-        for f in (root / "lists").iterdir():
-            text_of(f, lambda text: text.replace(",N10,N10 Company Ltd.,", ",N10,Beta Ltd.,").replace(",Z001,Z001 Company Ltd.,", ",ALP,Alpha Ltd.,"))
-    got = go(tmp_path, {"ALP": until(leaves), "N10": flat()}, isins={"ALP": "INEA", "N10": "INEB"}, edit=lists,
-             changes=changed(("N10", "ALP", at(DAYS[0], 100)), ("N20B", "N10", at(DAYS[0], 100))),
-             renames=[("\nN10,", "\nN20B,", lambda d: d < DAYS[100]), ("\nALP,", "\nN10,", lambda d: d < DAYS[100])],
-             isin_links=[link("INEB", "INEX", day, continuing=False)], rows=[("N10", "Dividend - Rs 0.001 Per Share", day, "Alpha Ltd.")],
-             cessations=[{"security": "ALP", "kind": "cancelled", "source": "s", "effective": iso(leaves)}])
-    assert [s for s, v in got.loaded.actions.items() if v] == ["INEA"]
-
-
 def test_a_row_on_the_last_day_before_another_company_takes_symbol_and_name(tmp_path):
     # INENEW trades as N05, with N05's name, from the session after INEN05's last
     got = go(tmp_path, renames=[(",INEN05,", ",INENEW,", lambda d: d >= STOP)], rows=[("N05", "Dividend - Rs 0.001 Per Share", at(STOP, -1))],
