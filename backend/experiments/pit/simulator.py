@@ -417,7 +417,8 @@ class Data:
             dark = [c for c in before if not self.traded_since(replace(c, kind="swap", acquirer=s), s, day)]
             if any(self.between(s, c.effective, ends, day) for c in dark):
                 raise stop(Reason.CONFLICTING_EVIDENCE, "a further record after its capital reduction", s, ends)
-            paid = [c for c in paid if resumed or c in dark]
+            # not to who bought after it; a holder at the mark had the shares before any later one
+            paid = [c for c in paid if resumed or c in dark or c.effective > self.m.terminal]
             if not paid:
                 return replace(cancelled[0], kind="cancelled")
             records, due = paid, paid  # its cash is kept (A12, 11); the checks of a reduction follow
