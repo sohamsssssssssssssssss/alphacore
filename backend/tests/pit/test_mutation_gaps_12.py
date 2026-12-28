@@ -446,3 +446,24 @@ def test_a_name_that_trades_at_a_later_execution_after_its_record_stops(records,
     # gone at E2, and it trades again from E3
     m = world(lambda i: 100.0 if i < E1 + 2 else 70.0 if i == E1 + 2 or i >= E3 else None, {"ACQ": flat()}, [*records, suspended(S[E1 + 3])])
     both_abort(m, Reason.CONFLICTING_EVIDENCE)
+
+
+def test_a_reduction_after_the_mark_of_a_name_that_trades_again_is_worth_its_first_close(side):
+    # A5, last reading: valued by the first close after the mark, 70, so the 30 in cash is not added
+    m = world(lambda i: 100.0 if i < E else 70.0 if i in (MARK + 2, MARK + 12) else None, {}, [reduction(MARK + 2), suspended(S[E])])
+    assert returns(m, side) == near(0, 0, -0.3 * side[1])
+
+
+def test_two_records_are_a_conflict_also_when_the_acquirer_never_closes():
+    m = world(flat(until=W + 1), {}, [swap(S[W]), reduction(E3), suspended(S[W + 1])])
+    both_abort(m, Reason.CONFLICTING_EVIDENCE)
+
+
+def test_a_company_that_trades_on_the_mark_after_its_cancellation_is_named():
+    m = world(lambda i: 100.0 if i < E else 70.0 if i == E or i == MARK else None, {}, [reduction(E), cancelled(E + 5), suspended(S[E + 1])])
+    assert ("A", S[MARK]) in {(p.symbol, p.on) for p in walked(m).problems if p.reason is Reason.CONFLICTING_EVIDENCE}
+
+
+def test_a_reduction_on_the_mark_is_in_scope_from_its_document_on():
+    m = world(flat(until=E), {}, [reduction(MARK, share=MARK + 9), cancelled(MARK + 2), suspended(S[E])])
+    assert ("A", DOC) in {(s, first) for s, first, _ in walked(m).basis}
