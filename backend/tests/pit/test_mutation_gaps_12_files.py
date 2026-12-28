@@ -605,6 +605,23 @@ def test_a_ledger_reduction_after_the_dividend_hides_the_face_value(tmp_path, ki
     assert face == [10.0 if known else None]
 
 
+def test_a_split_row_a_record_gives_to_the_other_company_does_not_hide_the_face_value(tmp_path):
+    # Gamma's name fits neither company of N10; the record says that the row is Alpha's, so Beta's face value is known
+    on, row = at(EX, 9), "Face Value Split From Rs 20 To Rs 10"
+    record = {"symbol": "N10", "isin": "INEA", "kind": NOT_PAID, "ex_date": iso(on), "source": "letter", "row": row}
+    got = handed_on(tmp_path, [("N10", "Dividend - 100%", EX, "Beta Ltd."), ("N10", row, on, "Gamma Ltd.")], beta=move(EX, 100.0, 90.0),
+                    actions=[record])
+    assert [x["face_value"] for x in got.loaded.face_values] == [10.0] and got.returns == FLAT
+
+
+def test_a_split_after_the_coverage_tells_the_face_value_before_it(tmp_path):
+    # 10 is the face value since 2023; on EX it was 20, so 100% is 20
+    got, face = per_cent(tmp_path, [("N05", "Face Value Split From Rs 20 To Rs 10", ac.COVERAGE[1] + timedelta(40))],
+                         price=move(EX, 100.0, 80.0),
+                         spans={"actions/nse.csv": {"to": "2024-06-30", "retrieved": "2024-06-30"}})
+    assert face == [20.0] and got.returns == FLAT
+
+
 def test_a_meeting_of_a_company_nobody_knows_does_not_hide_the_face_value(tmp_path):
     got = handed_on(tmp_path, [("N10", "Dividend - 100%", EX, "Beta Ltd."), ("N10", "Annual General Meeting", at(EX, 9), "Gamma Ltd.")],
                     beta=move(EX, 100.0, 90.0))
