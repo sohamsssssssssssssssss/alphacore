@@ -1,5 +1,6 @@
 """Sam's answers of 28 December 2026 (Amendment 12) from the files up: 1, 2 and 6."""
 import zipfile
+from datetime import timedelta
 
 import pytest
 
@@ -52,6 +53,31 @@ def test_a_new_isin_in_bz_under_a_symbol_nobody_had_before_it_did(tmp_path):
     assert (Reason.UNEXPLAINED_ISIN_CHANGE, "N05", day) in {(p.reason, p.symbol, p.on) for p in got.stop}
 
 
+def test_a_new_isin_in_bz_under_a_symbol_that_a_held_company_takes_later(tmp_path):
+    # OLDX has the symbol N05, no list names it, and it goes to BZ as INENEW before the first ranking year; INEN05, N40 until
+    # `takes`, is in scope from the first session of that year on, and with it every problem under its symbol
+    takes = DAYS[FIRST + 5]
+
+    def edit(root):
+        for d in DAYS[FIRST - 3:FIRST + 4]:
+            rewrite(root / "bhavcopy" / name(d), d, "\nN05,EQ,", "\nN05,BZ,")
+            rewrite(root / "bhavcopy" / name(d), d, ",INEXX,", ",INENEW,")
+    got = go(tmp_path, {"OLDX": until(DAYS[FIRST + 4])}, isins={"OLDX": "INEXX"}, edit=edit, changes=changed(("N40", "N05", takes)),
+             renames=[("\nN05,", "\nN40,", lambda d: d < takes), ("\nOLDX,", "\nN05,", lambda d: True)])
+    assert (Reason.UNEXPLAINED_ISIN_CHANGE, "INEXX", DAYS[FIRST]) in {(p.reason, p.security, p.on) for p in got.stop}
+
+
+def test_a_new_isin_in_bz_under_the_symbols_of_two_companies_is_a_problem_of_both(tmp_path):
+    first, then = at(EXEC[0], 2), at(EXEC[0], 6)
+
+    def edit(root):
+        for d, s in ((first, "N05"), (then, "N06")):
+            rewrite(root / "bhavcopy" / name(d), d, f"\n{s},EQ,", f"\n{s},BZ,")
+            rewrite(root / "bhavcopy" / name(d), d, f",INE{s},", ",INENEW,")
+    got = go(tmp_path, edit=edit)
+    assert {(p.security, p.on) for p in got.stop if p.reason is Reason.UNEXPLAINED_ISIN_CHANGE} == {("INEN05", first), ("INEN06", then)}
+
+
 # ------------------------------------------------------------ 2: rows under a later symbol
 
 C = at(B_TAKES, 10)
@@ -101,6 +127,12 @@ def test_a_row_under_a_later_symbol_goes_by_the_company_name(tmp_path):
     assert got.returns == FLAT and not got.loaded.actions.get("INEA")
     got = renamed(tmp_path / "c", [("NQ", DIV, EX, "Gamma Ltd.")], series=ALPHA_PAYS)
     assert Reason.UNMATCHED_SYMBOL in got.reasons
+
+
+def test_a_row_dated_on_a_closed_day_goes_by_the_company_name_too(tmp_path):
+    monday = next(d for d in DAYS if d > EX and d.weekday() == 0 and d - timedelta(3) in I)
+    got = renamed(tmp_path, [("NQ", DIV, monday - timedelta(1), "Alpha Ltd.")], series={"AN": move(monday, 100.0, 80.0)})
+    assert got.returns == FLAT and not got.loaded.actions.get("INEB")
 
 
 def test_a_typed_record_that_quotes_a_row_the_name_settles(tmp_path):

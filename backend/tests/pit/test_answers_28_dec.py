@@ -2,11 +2,11 @@
 import pytest
 
 from experiments.pit import simulator
-from experiments.pit.aborts import Reason
+from experiments.pit.aborts import PitAbort, Reason
 from experiments.pit.inputs import Cessation
 
 from .test_amendment_10 import DOC, E3, MARK, S, W, flat, near, returns, suspended, swap, world
-from .test_amendment_12 import E, both_abort, cancelled, reduction, side, split  # noqa: F401
+from .test_amendment_12 import SIDES, E, both_abort, cancelled, reduction, side, split  # noqa: F401
 
 ACQ = {"ACQ": flat(50.0)}
 
@@ -61,6 +61,13 @@ def test_a_cancellation_after_the_data_stops_a_swap_too():
     both_abort(world(flat(until=W), ACQ, [swap(S[W], 2.0), late, suspended(S[W])]), Reason.CONFLICTING_EVIDENCE)
 
 
+def test_the_stop_names_the_day_of_the_cancellation():
+    m = world(flat(until=W), ACQ, [swap(S[W], 2.0), cancelled(E3 + 4), suspended(S[W])])
+    with pytest.raises(PitAbort) as x:
+        simulator.simulate(m, SIDES["benchmark"][0])
+    assert {(p.symbol, p.on) for p in x.value.problems} == {("A", S[E3 + 4])}
+
+
 def test_a_swap_or_a_cancellation_alone_is_as_before(side):  # noqa: F811
     assert returns(world(flat(until=W), ACQ, [swap(S[W], 2.0), suspended(S[W])]), side) == near(0, 0, 0)
     assert returns(world(flat(until=W), ACQ, [cancelled(W), suspended(S[W])]), side) == near(0, -side[1], 0)
@@ -90,8 +97,8 @@ def test_the_first_close_counts_not_a_later_one(side):  # noqa: F811
 
 
 def test_a_close_before_the_reduction_still_holds_the_cash(side):  # noqa: F811
-    # first close 90 on the session after the mark, with the right to the 30 in it: 90, not 120
-    m = world(dark_at_mark(60.0, R + 9, lambda i: 90.0 if i == MARK + 1 else None), {}, [reduction(R), suspended(S[E])])
+    # first close 90 on the session after the mark, with the right to the 30 in it: 90, not the 30 + 70 of later
+    m = world(dark_at_mark(70.0, R + 9, lambda i: 90.0 if i == MARK + 1 else None), {}, [reduction(R), suspended(S[E])])
     assert returns(m, side) == near(0, 0, -0.1 * side[1])
 
 
