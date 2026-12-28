@@ -331,3 +331,11 @@ def test_a_split_between_the_mark_and_a_reduction_of_a_dark_name(side):
 def test_an_isin_change_and_a_trade_after_the_mark():
     m = world(lambda i: 100.0 if i < E else 70.0 if i == E or i >= MARK + 9 else None, {}, [reduction(E, share=MARK + 1), suspended(S[E + 1])])
     both_abort(replace(m, link_dates={"A": {S[MARK + 6]}}), Reason.MISSING_TERMS)
+
+
+@pytest.mark.parametrize("back", [None, MARK + 12])
+def test_the_cash_of_a_reduction_after_the_mark_is_kept_when_the_name_is_cancelled(side, back):
+    # A12, 11: 30 in cash, effective before the cancellation, and a share worth 0; whether it traded in between changes nothing
+    m = world(lambda i: 100.0 if i < E else 70.0 if i in (MARK + 2, back) else None, {},
+              [reduction(MARK + 2), cancelled(MARK + 20), suspended(S[E])])
+    assert returns(m, side) == near(0, 0, -0.7 * side[1])
