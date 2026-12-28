@@ -1,0 +1,274 @@
+"""Boundaries of Amendment 12 from the files up that mutants of the changed lines survived. See test_amendment_12_files."""
+import zipfile
+from datetime import timedelta
+from types import SimpleNamespace
+
+import pytest
+
+from experiments.pit import actions as ac
+from experiments.pit import runner
+from experiments.pit.aborts import Reason
+from experiments.pit.identity import SymbolChanges
+from experiments.pit.inputs import Config
+
+from .test_amendment_10_files import EXEC, MARK, RANK, STOP, iso, name
+from .test_amendment_12_files import (AFTER, DAYS, DIV, EX, FLAT, NOT_PAID, NOTHING, at, changed, flat,
+                                      go, handed_on, link, move, plain, quoting, relinked, since, suspension, until)
+
+LAST_LIST = "indices_dataAug2013.zip"
+
+
+def text_of(path, change):
+    with zipfile.ZipFile(path) as z:
+        inner = z.namelist()[0]
+        text = z.read(inner).decode()
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr(inner, change(text))
+
+
+def on_lists(rename):
+    """rename(list file) -> [(symbol, the symbol that list has instead)]."""
+    def edit(root):
+        for f in (root / "lists").iterdir():
+            for old, new in rename(f.name):
+                text_of(f, lambda text: text.replace(f",{old},{old} Company Ltd.,", f",{new},{new} Company Ltd.,"))
+    return edit
+
+
+# ------------------------------------------------------------ 5: which missing symbol changes are in scope
+
+@pytest.mark.parametrize("k, stops", [(-252, True), (-253, False)])
+def test_the_first_day_of_the_ranking_year_under_an_unlinked_name(tmp_path, k, stops):
+    got = go(tmp_path, renames=[("\nN05,", "\nZZZ,", lambda d: d >= at(RANK[0], k))],
+             edit=None if stops else on_lists(lambda f: [("N05", "ZZZ")]))
+    assert (Reason.UNMATCHED_SYMBOL in got.reasons) if stops else (got.returns == FLAT)
+
+
+@pytest.mark.parametrize("k, stops", [(1, True), (2, False)])
+def test_an_unlinked_name_from_the_execution_of_the_last_list_on(tmp_path, k, stops):
+    # only the last list has the name, already under its next symbol; the execution is one session after the list
+    got = go(tmp_path, renames=[("\nN57,", "\nZZZ,", lambda d: d >= at(RANK[-1], k))],
+             edit=on_lists(lambda f: [("N57", "ZZZ" if f == LAST_LIST else "Z900")]))
+    assert (got.reasons == {Reason.UNMATCHED_SYMBOL}) if stops else (got.returns == FLAT)
+
+
+def test_a_missing_rename_of_a_listed_name_too_young_to_rank(tmp_path):
+    got = go(tmp_path, {"N57": since(at(RANK[-1], -30))}, renames=[("\nN57,", "\nZZZ,", lambda d: d >= at(RANK[-1], -9))])
+    assert got.returns == FLAT
+
+
+def test_a_missing_rename_of_a_company_only_a_record_names(tmp_path):
+    paid = {"symbol": "XX", "kind": "dividend", "ex_date": iso(EX), "source": "x", "amount": 1.0}
+    got = go(tmp_path, {"XX": flat()}, renames=[("\nXX,", "\nYY,", lambda d: d >= STOP)], actions=[paid])
+    assert got.returns == FLAT
+
+
+ENDS, BACK = at(EXEC[-2], 4), at(EXEC[-1], 3)
+UNLISTED_LATE = on_lists(lambda f: [("N57", "Z900")] if f == LAST_LIST else [])  # sold on the last execution
+
+
+def paid_out(day, s, **kw):
+    return {"security": s, "kind": "cash", "source": "s", "effective": iso(day), "cash_per_share": 100.0, "cash_date": iso(day),
+            "terms_dated": iso(at(day, -9)), **kw}
+
+
+def returns_as_zzz(tmp, s, gone, records, **kw):
+    """s trades until `gone`, and from BACK as ZZZ, which no file links to it."""
+    return go(tmp, {s: {d: 100.0 for d in DAYS if d < gone or d >= BACK}}, cessations=records,
+              renames=[(f"\n{s},", "\nZZZ,", lambda d: d >= BACK)], **kw)
+
+
+def test_a_company_paid_out_that_trades_on_under_an_unlinked_name(tmp_path):
+    got = returns_as_zzz(tmp_path, "N05", ENDS, [paid_out(ENDS, "N05"), suspension(ENDS)])
+    assert Reason.UNMATCHED_SYMBOL in got.reasons
+    # nobody lists or holds XX
+    assert returns_as_zzz(tmp_path / "b", "XX", ENDS, [paid_out(ENDS, "XX"), suspension(ENDS, "XX")]).returns == FLAT
+
+
+@pytest.mark.parametrize("k, stops", [(-1, True), (0, False), (2, False)])
+def test_a_sold_name_is_in_scope_only_if_its_record_came_first(tmp_path, k, stops):
+    got = returns_as_zzz(tmp_path, "N57", BACK, [paid_out(at(BACK, k), "N57"), suspension(BACK, "N57")], edit=UNLISTED_LATE)
+    assert (Reason.UNMATCHED_SYMBOL in got.reasons) if stops else (got.returns == FLAT)
+
+
+def test_a_sold_name_with_no_record_of_an_end(tmp_path):
+    assert returns_as_zzz(tmp_path, "N57", BACK, [suspension(ENDS, "N57")], edit=UNLISTED_LATE).returns == FLAT
+    undated = {k: v for k, v in paid_out(ENDS, "N57", suspended=iso(BACK)).items() if k != "effective"}
+    assert returns_as_zzz(tmp_path / "b", "N57", BACK, [undated], edit=UNLISTED_LATE).returns == FLAT
+
+
+# ------------------------------------------------------------ 4: whose a row or record is
+
+def test_the_named_company_s_last_day_of_trading_is_still_its_own(tmp_path):
+    """Alpha trades as N10 up to and on `day`, a session on which a company on no list has the symbol too."""
+    lookup = SimpleNamespace(last={"A": DAYS[9]}, trading=lambda symbol, on: {"A", "B"})
+    row = lambda on: {"symbol": "N10", "ex_date": on, "company": "Alpha Ltd."}
+    names = {"A": {ac.name_key("Alpha Ltd.")}}
+    assert ac.whose(row(DAYS[9]), {"A", "B"}, names, lookup) == "A"
+    assert ac.whose(row(DAYS[10]), {"A", "B"}, names, lookup) is None
+
+
+@pytest.mark.parametrize("day, stops", [(ac.COVERAGE[0], True), (ac.COVERAGE[1], True), (ac.COVERAGE[0] - timedelta(1), False),
+                                        (ac.COVERAGE[1] + timedelta(1), False)])
+def test_a_row_of_nobody_on_the_first_and_last_day_of_the_coverage(day, stops):
+    class Lookup:
+        holders = staticmethod(lambda symbol: {"A", "B"})
+
+        def __call__(self, symbol, on):
+            return "A"
+    row = {"symbol": "N10", "company": "Gamma Ltd.", "ex_date": day, "purpose": DIV}
+    mapped, problems, _ = ac.map_action_rows([row], Lookup(), [], SymbolChanges([]))
+    assert {p.security for p in problems} == ({"A", "B"} if stops else set()) and bool(mapped) is not stops
+
+
+def test_a_split_on_the_last_day_of_the_coverage_that_a_record_places(tmp_path):
+    # Beta pays 100% of its face value: 20 until the split of 31 March 2023, whose row names neither holder of N10
+    split, row = ac.COVERAGE[1], "Face Value Split From Rs 20 To Rs 10"
+    record = {"symbol": "N10", "isin": "INEB", "kind": "split", "ex_date": iso(split), "source": "x", "old_shares": 1, "new_shares": 2, "row": row}
+    got = handed_on(tmp_path, [("N10", "Dividend - 100%", EX, "Beta Ltd."), ("N10", row, split, "Gamma Ltd.")], actions=[record])
+    assert got.returns == FLAT
+
+
+def test_a_record_dated_before_the_first_trade_of_the_only_holder(tmp_path):
+    first = DAYS[40]
+    paid = {"symbol": "N05", "isin": "INEN05", "kind": "dividend", "ex_date": iso(DAYS[30]), "source": "x", "amount": 1.0}
+    got = go(tmp_path, {"N05": since(first)}, actions=[paid])
+    assert [a.ex_date for a in got.loaded.actions["INEN05"]] == [DAYS[30]]
+    assert not [p for p in got.loaded.problems if p.symbol == "N05"]
+
+
+LATE = at(MARK, 9)
+
+
+@pytest.mark.parametrize("day, stops", [(DAYS[0], True), (at(LATE, -1), True), (LATE, False)])
+def test_a_record_that_states_the_later_company_before_and_on_its_first_day(tmp_path, day, stops):
+    paid = {"symbol": "N05", "isin": "INENEW", "kind": "dividend", "ex_date": iso(day), "source": "x", "amount": 1.0}
+    got = go(tmp_path, {"N05": {d: 100.0 for d in DAYS if d < STOP or d >= LATE}}, actions=[paid],
+             isin_links=[link("INEN05", "INENEW", LATE, continuing=False)], renames=[(",INEN05,", ",INENEW,", lambda d: d >= LATE)])
+    early = [p for p in got.loaded.problems if "first trades later" in p.detail]
+    assert bool(early) is stops and bool(got.loaded.actions.get("INENEW")) is not stops
+
+
+def test_the_old_company_of_a_listing_is_the_one_whose_isin_the_record_states(tmp_path):
+    # N05 (INEN05) is R1 since `first`, and N06 took N05; the new company is to list as R1, and never does in the data
+    first, then = at(EXEC[0], -20), at(EXEC[0], -12)
+    record = plain(isin="INEN05", acquirer="R1", listing_date=iso(AFTER), listing_source="notice", share_date=iso(AFTER))
+    got = go(tmp_path, {"N05": until(STOP)}, changes=changed(("N05", "R1", first), ("N06", "N05", then)), renames=[
+        ("\nN05,", "\nR1,", lambda d: d >= first), ("\nN06,", "\nN05,", lambda d: d >= then)],
+        cessations=[record, suspension(s="R1", isin="INEN05")])
+    assert [c.acquirer for c in got.loaded.cessations["INEN05"] if c.kind == "swap"] == ["R1"]  # not INEN05 itself
+
+
+# ------------------------------------------------------------ 6: rows with ex-date "-"
+
+def test_a_record_of_an_undated_row_of_a_symbol_nobody_has(tmp_path):
+    got = go(tmp_path, rows=[("QQ", DIV, None)], actions=[{**NOTHING, "symbol": "QQ", "isin": "INEN07"}])
+    assert {p.reason for p in got.loaded.problems if p.symbol == "QQ"} == {Reason.UNMATCHED_ACTION_ROW}
+
+
+def test_a_record_of_an_undated_row_whose_source_is_null(tmp_path):
+    assert Reason.UNDOCUMENTED_EVENT in go(tmp_path, rows=[("N05", DIV, None)], actions=[{**NOTHING, "source": None}]).reasons
+
+
+def test_an_undated_row_in_the_record_of_the_run(tmp_path):
+    got = go(tmp_path, rows=[("QQ", DIV, None)])
+    rows = runner.build_record(got.prepared, Config())["unmatched_action_rows"]["rows"]
+    assert [(r["symbol"], r["ex_date"]) for r in rows] == [("QQ", None)]
+
+
+def second(isin="INEPREF", series="P1"):
+    return {"type": "security", "isin": isin, "series": series, "units": 1.0, "source": "p", "payments": []}
+
+
+def with_second(tmp, rows, trades=True, parts=(("N05", second()),), **terms):
+    """The holders of N05 get a second security in series P1, which trades as PREFCO; rows: (symbol, series, PURPOSE, ex-date)."""
+    def edit(root):
+        for d in (d for d in DAYS if d >= STOP and trades):
+            text_of(root / "bhavcopy" / name(d), lambda text: text.rstrip("\n") + "\n" + next(
+                r for r in text.splitlines() if r.startswith("N07,EQ,")).replace("N07,EQ", "PREFCO,P1").replace("INEN07", "INEPREF") + "\n")
+        with (root / "actions" / "nse.csv").open("a") as f:
+            for s, series, purpose, day in rows:
+                f.write(f'"{s}","Pref Ltd.","{series}","{purpose}","10","{day and format(day, "%d-%b-%Y") or "-"}","-","-","-"\n')
+    records = [r for s, part in parts for r in (paid_out(STOP, s, parts=[part]), suspension(STOP, s))]
+    return go(tmp, {s: until(STOP) for s, _ in parts}, edit=edit, cessations=records, **terms)
+
+
+def undocumented(got):
+    return {p.security for p in got.loaded.problems if p.reason is Reason.UNDOCUMENTED_EVENT}
+
+
+@pytest.mark.parametrize("symbol, whose", [("PREFCO", {"INEN05"}), ("OTHER", set())])
+def test_an_undated_row_of_a_second_security_that_trades(tmp_path, symbol, whose):
+    assert undocumented(with_second(tmp_path, [(symbol, "P1", DIV, None)])) == whose
+
+
+def test_an_undated_row_of_one_of_two_second_securities(tmp_path):
+    parts = (("N05", second("INEP01", "P1")), ("N06", second("INEP02", "P2")))
+    assert undocumented(with_second(tmp_path, [("OTHER", "P2", DIV, None)], trades=False, parts=parts)) == {"INEN06"}
+
+
+# ------------------------------------------------------------ records without an effective date
+
+@pytest.mark.parametrize("kind", ["swap", "reduction"])
+def test_a_record_with_only_a_suspension_date_is_no_crash(tmp_path, kind):
+    record = {k: v for k, v in plain(kind=kind, suspended=iso(STOP)).items() if k != "effective" and (kind == "swap" or k != "acquirer")}
+    got = go(tmp_path, {"N05": until(STOP), "ACQ": flat()}, rows=[("N05", "Dividend - 1%", EX)], cessations=[record, suspension()])
+    assert Reason.MISSING_TERMS in got.reasons and Reason.SCHEMA not in got.reasons
+
+
+# ------------------------------------------------------------ 8: compound rows
+
+def test_no_effect_on_a_meeting_alone_needs_no_part(tmp_path):
+    row = "Annual General Meeting"
+    assert go(tmp_path, rows=[("N05", row, EX)], actions=[quoting(NOT_PAID, row)]).returns == FLAT
+
+
+def test_a_record_on_a_compound_row_of_a_second_security_names_its_part(tmp_path):
+    # it trades from STOP, and its count may have changed between the terms and then
+    row, day = "Dividend - Rs 8 Per Share/ Bonus 1:4", at(STOP, -2)
+    record = {"symbol": "PREFCO", "kind": NOT_PAID, "ex_date": iso(day), "source": "x", "row": row}
+    got = with_second(tmp_path, [("PREFCO", "P1", row, day)], actions=[record])
+    assert day in got.loaded.part_events["INEPREF", "P1"] and Reason.MISSING_TERMS in got.reasons
+
+
+# ------------------------------------------------------------ 12: ISIN changes
+
+SIXTY = next(d for d in DAYS if d >= EX and d + timedelta(60) in DAYS)
+
+
+def test_a_bonus_exactly_60_days_before_the_change_explains_it(tmp_path):
+    got = relinked(tmp_path, {"N05": move(SIXTY, 100.0, 80.0)}, SIXTY + timedelta(60), rows=[("N05", "Bonus 1:4", SIXTY)])
+    assert got.returns == FLAT
+
+
+def test_a_split_row_exactly_60_days_before_the_link_shows_the_face_value(tmp_path):
+    price = {d: 100.0 if d < EXEC[0] else 80.0 if d < SIXTY else 40.0 for d in DAYS}
+    rows = [("N05", "Dividend - 100%", EXEC[0]), ("N05", "Face Value Split From Rs 20 To Rs 10", SIXTY)]
+    got = relinked(tmp_path, {"N05": price}, SIXTY + timedelta(60), kind="face_value", rows=rows)
+    assert [x["face_value"] for x in got.loaded.face_values] == [20.0] and Reason.MISSING_TERMS not in got.reasons
+
+
+def test_a_change_that_is_no_share_count_event(tmp_path):
+    assert Reason.MISSING_ACTION not in relinked(tmp_path, {}, kind="reissue").reasons
+
+
+@pytest.mark.parametrize("before", [False, True])
+def test_a_link_on_the_first_day_a_name_trades(tmp_path, before):
+    # nothing was held or ranked before it; a row without volume the day before is no trade
+    day = at(RANK[0], -252)
+
+    def dead(root):
+        d = at(day, -1)
+        text_of(root / "bhavcopy" / name(d), lambda text: "\n".join(
+            r.replace(",1000000,", ",0,") if r.startswith("N05,") else r for r in text.splitlines()) + "\n")
+    got = go(tmp_path, {"N05": since(at(day, -1) if before else day)}, edit=dead if before else None,
+             renames=[(",INEN05,", ",INEOLD,", lambda d: d < day)], isin_links=[link("INEOLD", "INEN05", day, "bonus")])
+    assert got.returns == FLAT
+
+
+@pytest.mark.parametrize("change, known", [({}, True), (dict(source=""), False), (dict(kind="reissue"), False),
+                                           (dict(old="INEQ1", new="INEQ2"), False), (dict(count_unchanged="letter"), False)])
+def test_which_links_put_the_units_of_a_second_security_in_doubt(tmp_path, change, known):
+    day = at(STOP, 4)
+    got = with_second(tmp_path, [], isin_links=[{**link("INEPREF", "INEPREG", day, "face_value"), **change}])
+    assert (day in got.loaded.part_events["INEPREF", "P1"]) is known
