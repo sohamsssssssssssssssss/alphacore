@@ -1,0 +1,68 @@
+{"key": "45", "head": "fef859b", "by": "SURVIVES", "tests": 37, "secs": 88}
+{"key": "68", "head": "fef859b", "by": "test_a_part_that_is_also_inside_another_part[Dividend - Rs 8 Per Share-Special Dividend - Rs 8 Per Share]", "tests": 7, "secs": 3}
+{"key": "119", "head": "fef859b", "by": "test_a_part_the_row_does_not_have_beside_one_it_has", "tests": 1, "secs": 3}
+{"key": "154", "head": "fef859b", "by": "test_records_of_parts_that_are_no_two_events[no_effect_scheme]", "tests": 6, "secs": 3}
+{"key": "222", "head": "fef859b", "by": "test_a_row_of_nobody_on_the_first_and_last_day_of_the_coverage[day0-True]", "tests": 1, "secs": 3}
+{"key": "286", "head": "fef859b", "by": "test_the_audit_of_an_export_leaves_out_undated_rows", "tests": 1, "secs": 4}
+{"key": "297", "head": "fef859b", "by": "test_a_case_shows_the_records_of_its_own_company", "tests": 1, "secs": 2}
+{"key": "1232", "head": "fef859b", "by": "test_a_missing_rename_of_a_company_only_a_record_names", "tests": 25, "secs": 32}
+{"key": "1238", "head": "fef859b", "by": "test_a_sold_name_is_in_scope_only_if_its_record_came_first[0-False]", "tests": 21, "secs": 12}
+{"key": "1249", "head": "fef859b", "by": "test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-252-True]", "tests": 24, "secs": 64}
+{"key": "1254", "head": "fef859b", "by": "test_an_unlinked_name_from_the_execution_of_the_last_list_on[1-True]", "tests": 23, "secs": 53}
+{"key": "1258", "head": "fef859b", "by": "SURVIVES", "tests": 23, "secs": 88}
+{"key": "1270", "head": "fef859b", "by": "test_a_sold_name_is_in_scope_only_if_its_record_came_first[-1-True]", "tests": 2, "secs": 8}
+{"key": "1276", "head": "fef859b", "by": "test_a_sold_name_is_in_scope_only_if_its_record_came_first[0-False]", "tests": 5, "secs": 5}
+{"key": "1286", "head": "fef859b", "by": "test_a_sold_name_is_in_scope_only_if_its_record_came_first[-1-True]", "tests": 4, "secs": 5}
+{"key": "1302", "head": "fef859b", "by": "test_an_undated_row_in_the_record_of_the_run", "tests": 1, "secs": 7}
+{"key": "1323", "head": "fef859b", "by": "test_a_swap_into_the_own_shares_beside_an_undated_record[dates0]", "tests": 1, "secs": 4}
+{"key": "1350", "head": "fef859b", "by": "test_a_swap_into_the_own_shares_and_a_reduction[0-SAME_DAY_ORDER]", "tests": 1, "secs": 2}
+{"key": "1361", "head": "fef859b", "by": "test_a_swap_into_the_own_shares_beside_an_undated_record[dates1]", "tests": 1, "secs": 2}
+{"key": "1391", "head": "fef859b", "by": "SURVIVES", "tests": 27, "secs": 8}
+{"key": "1431", "head": "fef859b", "by": "test_shares_bought_long_after_a_reduction_get_none_of_its_cash[basket]", "tests": 9, "secs": 4}
+{"key": "1581", "head": "fef859b", "by": "test_an_old_isin_change_and_new_shares_that_never_trade[benchmark-350]", "tests": 2, "secs": 3}
+{"key": "1620", "head": "fef859b", "by": "test_an_acquirer_without_a_close_is_a_problem_of_the_old_company", "tests": 7, "secs": 3}
+{"key": "1650", "head": "fef859b", "by": "test_an_isin_change_since_the_terms_of_a_cash_record[200]", "tests": 1, "secs": 3}
+{"key": "1736", "head": "fef859b", "by": "SURVIVES", "tests": 23, "secs": 5}
+{"key": "1747", "head": "fef859b", "by": "test_a_record_after_the_mark_of_a_name_that_trades_at_the_mark[benchmark]", "tests": 9, "secs": 3}
+{"key": "1754", "head": "fef859b", "by": "test_a_cancellation_on_the_last_day_of_the_data[benchmark]", "tests": 42, "secs": 6}
+{"key": "1777", "by": "never differs in the new tests", "seen": 3}
+{"key": "1921", "head": "fef859b", "by": "test_a_reduction_on_the_mark_is_in_scope_from_its_document_on", "tests": 11, "secs": 2}
+{"key": "1929", "head": "fef859b", "by": "test_a_reduction_on_the_mark_is_in_scope_from_its_document_on", "tests": 39, "secs": 3}
+{"key": "1956", "head": "fef859b", "by": "test_an_old_company_that_trades_after_the_mark_leaves_its_claim_in_scope", "tests": 1, "secs": 2}
+{"key": "1999", "head": "fef859b", "by": "test_a_reduction_to_nothing_before_the_mark[benchmark]", "tests": 16, "secs": 2}
+{"key": "2017", "head": "fef859b", "by": "SURVIVES", "tests": 3, "secs": 2}
+{"key": "2039", "head": "fef859b", "by": "test_a_scheme_after_new_shares_were_delivered_on_the_mark[basket-380]", "tests": 5, "secs": 2}
+{"key": "2052", "head": "fef859b", "by": "test_a_scheme_between_the_later_close_and_the_delivery", "tests": 4, "secs": 2}
+{"key": "2102", "by": "never differs in the new tests", "seen": 3}
+{"key": "2147", "head": "fef859b", "by": "SURVIVES", "tests": 4, "secs": 3}
+{"key": "2165", "head": "fef859b", "by": "test_a_split_between_the_mark_and_a_reduction_of_a_dark_name[basket]", "tests": 6, "secs": 3}
+{"key": "2182", "head": "fef859b", "by": "SURVIVES", "tests": 10, "secs": 5}
+{"key": "344", "head": "fef859b", "by": "test_two_changes_of_one_date_may_be_one_chain", "tests": 1, "secs": 2}
+{"key": "413", "by": "line rewritten by a fix"}
+{"key": "451", "head": "fef859b", "by": "SURVIVES", "tests": 1, "secs": 5}
+{"key": "483", "head": "fef859b", "by": "test_a_sold_name_is_in_scope_only_if_its_record_came_first[-1-True]", "tests": 25, "secs": 12}
+{"key": "498", "head": "fef859b", "by": "test_a_new_company_that_trades_only_in_bz[change0-False]", "tests": 4, "secs": 9}
+{"key": "504", "head": "fef859b", "by": "SURVIVES", "tests": 3, "secs": 9}
+{"key": "557", "by": "line rewritten by a fix"}
+{"key": "602", "head": "fef859b", "by": "test_the_old_company_of_a_listing_is_the_one_whose_isin_the_record_states", "tests": 1, "secs": 5}
+{"key": "644", "head": "fef859b", "by": "test_undated_rows_of_two_companies_with_two_texts", "tests": 2, "secs": 5}
+{"key": "693", "head": "fef859b", "by": "test_a_record_of_an_undated_row_of_a_symbol_nobody_has", "tests": 1, "secs": 3}
+{"key": "721", "head": "fef859b", "by": "test_a_faulty_record_of_a_symbol_nobody_has_is_listed", "tests": 2, "secs": 5}
+{"key": "753", "head": "fef859b", "by": "test_a_faulty_record_that_states_one_holder_is_a_problem_of_both[fault1-UNDOCUMENTED_EVENT]", "tests": 2, "secs": 5}
+{"key": "788", "head": "fef859b", "by": "test_every_part_of_two_equal_undated_rows_needs_two_records", "tests": 18, "secs": 18}
+{"key": "816", "head": "fef859b", "by": "SURVIVES", "tests": 12, "secs": 35}
+{"key": "831", "head": "fef859b", "by": "test_an_undated_row_of_a_second_security_that_trades[PREFCO-whose0]", "tests": 2, "secs": 4}
+{"key": "836", "head": "fef859b", "by": "test_an_undated_row_of_a_second_security_that_trades[OTHER-whose1]", "tests": 1, "secs": 6}
+{"key": "879", "by": "never differs in the new tests", "seen": 0}
+{"key": "889", "head": "fef859b", "by": "test_a_split_after_the_coverage_tells_the_face_value_before_it", "tests": 2, "secs": 6}
+{"key": "922", "head": "fef859b", "by": "test_a_split_row_exactly_60_days_before_the_link_shows_the_face_value", "tests": 2, "secs": 5}
+{"key": "947", "head": "fef859b", "by": "test_links_that_do_not_change_the_face_value[change0]", "tests": 3, "secs": 13}
+{"key": "951", "head": "fef859b", "by": "test_a_split_row_exactly_60_days_before_the_link_shows_the_face_value", "tests": 34, "secs": 5}
+{"key": "980", "head": "fef859b", "by": "test_a_record_of_an_undated_row_on_the_day_of_a_meeting", "tests": 1, "secs": 5}
+{"key": "1069", "head": "fef859b", "by": "test_a_record_on_a_compound_row_of_a_second_security_names_its_part", "tests": 1, "secs": 5}
+{"key": "1088", "head": "fef859b", "by": "test_which_links_put_the_units_of_a_second_security_in_doubt[change3-False]", "tests": 1, "secs": 5}
+{"key": "1118", "head": "fef859b", "by": "test_an_undated_bonus_does_not_explain_an_isin_change", "tests": 3, "secs": 6}
+{"key": "1128", "head": "fef859b", "by": "test_an_isin_change_of_a_ranked_name_that_was_never_bought[0-True]", "tests": 5, "secs": 5}
+{"key": "18", "head": "fef859b", "by": "test_a_symbol_in_scope_for_undated_problems_only", "tests": 118, "secs": 4}
+{"key": "152", "head": "fef859b", "by": "test_records_of_parts_that_are_no_two_events[dividend]", "tests": 64, "secs": 5}
+{"key": "221", "head": "fef859b", "by": "test_a_row_of_nobody_on_the_first_and_last_day_of_the_coverage[day2-False]", "tests": 35, "secs": 3}
