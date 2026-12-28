@@ -16,7 +16,7 @@ def run(order):
     r, w = os.pipe(); pid = os.fork()
     if pid: os.close(w); got = os.fdopen(r).read(); os.waitpid(pid, 0); return got
     os.close(r); os.chdir(T / "backend"); sys.path.insert(0, str(T / "backend")); sys.dont_write_bytecode = True
-    signal.signal(signal.SIGALRM, signal.SIG_DFL); signal.alarm(3000)
+    signal.signal(signal.SIGALRM, signal.SIG_DFL); signal.alarm(1500); import resource; resource.setrlimit(resource.RLIMIT_AS, (6 << 30, 6 << 30))
     d = os.open("/dev/null", os.O_WRONLY); os.dup2(d, 1); os.dup2(d, 2); f = []; n = [0]
     at = {t: i for i, t in enumerate(order)}
     class P:
@@ -29,8 +29,9 @@ def run(order):
     rc = pytest.main(["-q", "-x", "-p", "no:cacheprovider", "-p", "no:xdist", f"--basetemp={S}/tmp3_{k}", *sorted({t.split("::")[0] for t in order})], plugins=[P()])
     os.write(w, json.dumps([f[0] if f else "SURVIVES" if rc == 0 else f"rc {rc}", n[0]]).encode()); os._exit(0)
 own = lambda t: "test_fuzz" not in t and "test_vs_ref" not in t
+todo = [m for m in ms if m["id"] not in done]
 with open(out, "a", buffering=1) as o:
-    for j, m in enumerate(ms):
+    for j, m in enumerate(todo):
         if j % 4 != k or m["id"] in done: continue
         t0 = sees.get(m["id"], set()); order = sorted((set(dur) if "" in t0 else t0) | (set(APART) if t0 else set()), key=lambda t: (not own(t), dur[t]))
         if not t0: o.write(json.dumps({"id": m["id"], "by": "NO TEST SEES IT"}) + "\n"); continue
