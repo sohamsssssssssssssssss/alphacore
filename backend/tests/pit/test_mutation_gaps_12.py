@@ -65,11 +65,11 @@ def test_records_of_parts_that_are_no_two_events(kind):
         assert ac.resolve_records([replace(one, part="Bonus 1:4"), replace(one, part=row)])
 
 
-def test_a_right_without_a_price_before_the_first_trade_is_no_problem():
-    # no holder and no close it could adjust; the bonus of the same day still changes the share count
+def test_a_faulty_dividend_before_the_first_trade_is_no_problem():
+    # no close it could adjust; the bonus of the same day still changes the share count
     rows = {d: Row("A", "EQ", 100.0, 100.0, 100.0, 1000, "INEA") for d in S[5:9]}
-    right = Action("A", Kind.RIGHTS, S[2], "x", a=1, b=4)
-    got = ac.security_events("A", rows, S[:9], [right, Action("A", Kind.BONUS, S[2], "x", a=1, b=1)])
+    faulty = Action("A", Kind.DIVIDEND, S[2], "x", amount=0.0)
+    got = ac.security_events("A", rows, S[:9], [faulty, Action("A", Kind.BONUS, S[2], "x", a=1, b=1)])
     assert not got.problems and [(e.effective, e.g) for e in got.events] == [(S[2], 0.5)]
 
 

@@ -1,4 +1,5 @@
 """Boundaries of Amendment 12 from the files up that mutants of the changed lines survived. See test_amendment_12_files."""
+import json
 import zipfile
 from datetime import timedelta
 from types import SimpleNamespace
@@ -11,7 +12,7 @@ from experiments.pit.aborts import Reason
 from experiments.pit.identity import SymbolChanges
 from experiments.pit.inputs import Config
 
-from .archive_helpers import write_archive
+from .archive_helpers import NAMES, bhavcopy, write_archive
 from .test_amendment_10_files import EXEC, MARK, RANK, STOP, iso, name
 from .test_amendment_12_files import (AFTER, DAYS, DIV, EX, FLAT, NOT_PAID, NOTHING, at, changed, flat,
                                       go, handed_on, link, move, plain, quoting, relinked, since, suspension, until)
@@ -51,6 +52,19 @@ def test_an_unlinked_name_from_the_execution_of_the_last_list_on(tmp_path, k, st
     got = go(tmp_path, renames=[("\nN57,", "\nZZZ,", lambda d: d >= at(RANK[-1], k))],
              edit=on_lists(lambda f: [("N57", "ZZZ" if f == LAST_LIST else "Z900")]))
     assert (got.reasons == {Reason.UNMATCHED_SYMBOL}) if stops else (got.returns == FLAT)
+
+
+def test_another_name_on_a_saturday_is_no_missing_rename(tmp_path):
+    # a weekend session values nothing (A3, 1), and N05 trades as N05 on every other day
+    saturday = next(d + timedelta(1) for d in DAYS if d >= at(EXEC[1], 5) and d.weekday() == 4)
+
+    def session(root):
+        (root / "bhavcopy" / name(saturday)).write_bytes(bhavcopy(saturday, {"ZZZ" if s == "N05" else s: {saturday: 100.0} for s in NAMES},
+                                                                  isins={"ZZZ": "INEN05"}))
+        manifest = json.loads((root / "MANIFEST.json").read_text())
+        manifest["files"].append({"path": f"bhavcopy/{name(saturday)}", "sha256": ""})
+        (root / "MANIFEST.json").write_text(json.dumps(manifest))
+    assert go(tmp_path, edit=session).returns == FLAT
 
 
 def test_a_missing_rename_of_a_listed_name_too_young_to_rank(tmp_path):
