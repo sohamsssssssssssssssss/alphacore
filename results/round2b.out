@@ -25,3 +25,4 @@
 {"id": 1032, "verdict": "survived", "by": null, "why": null, "selected": 171, "ran": 171, "secs": 540.4}
 {"id": 409, "verdict": "survived", "by": null, "why": null, "selected": 451, "ran": 451, "secs": 1500.4}
 {"id": 153, "verdict": "timeout", "by": "tests/pit/test_amendment_12_files.py::test_a_typed_record_with_an_isin_settles_the_row_it_quotes", "why": null, "selected": 652, "ran": null, "secs": 693.8}
+{"id": 607, "verdict": "survived", "by": null, "why": null, "selected": 443, "ran": 443, "secs": 1748.3}
