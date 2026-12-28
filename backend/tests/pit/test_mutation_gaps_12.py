@@ -339,3 +339,52 @@ def test_the_cash_of_a_reduction_after_the_mark_is_kept_when_the_name_is_cancell
     m = world(lambda i: 100.0 if i < E else 70.0 if i in (MARK + 2, back) else None, {},
               [reduction(MARK + 2), cancelled(MARK + 20), suspended(S[E])])
     assert returns(m, side) == near(0, 0, -0.7 * side[1])
+
+
+def test_shares_bought_long_after_a_reduction_get_none_of_its_cash(side):
+    m = world(lambda i: 100.0 if i < 30 else 70.0 if i == 30 or 40 <= i < W else None, {}, [reduction(30, terms_dated=S[20]), cancelled(W + 3), suspended(S[W])])
+    assert returns(m, side) == near(0, -side[1], 0)
+
+
+def test_the_cash_of_a_reduction_is_paid_once(side):
+    # booked and delivered at E3, still dark, and cancelled before the mark: 30, and not 30 again
+    m = world(flat(until=W + 1), {}, [reduction(W), cancelled(E + 2), suspended(S[W + 1])])
+    _, b, c = returns(m, side)
+    assert (1 + b) * (1 + c) == pytest.approx(1 - 0.7 * side[1])
+
+
+def test_new_shares_cancelled_between_two_executions_before_their_delivery(side):
+    m = world(lambda i: 100.0 if i < E1 + 2 else 70.0 if i == E1 + 2 else None, {},
+              [reduction(E1 + 2, share=E2 + 9), cancelled(E2 + 5), suspended(S[E1 + 3])])
+    assert returns(m, side) == near(0, -0.7 * side[1], 0)
+    assert walked(m).held["A"] == [(S[E1], S[E2])]
+
+
+# ------------------------------------------------------------ up to which date the walk asks what trading confirms
+# a scheme row changes the share count only if the company keeps trading, which nobody knows of a dark one
+
+def test_a_scheme_after_the_reduction_of_a_company_cancelled_since(side):
+    m = world(flat(until=E + 1), {}, [reduction(E, share=MARK + 5), cancelled(E + 6), suspended(S[E + 1])], scheme_dates={"A": {S[E + 3]}})
+    assert returns(m, side) == near(0, 0, -0.7 * side[1])  # the shares are worth 0 whatever their number
+
+
+def test_a_scheme_after_the_mark_of_new_shares_that_never_trade(side):
+    m = world(flat(until=E + 1), {}, [reduction(E, share=MARK + 5), suspended(S[E + 1])], scheme_dates={"A": {S[MARK + 2]}})
+    assert returns(m, side) == near(0, 0, -0.7 * side[1])
+
+
+def test_a_scheme_between_the_later_close_and_the_delivery():
+    # the close of MARK + 2 values the new shares of MARK + 9: does a claim on 1 share mean 1 share after the scheme?
+    m = world(lambda i: 100.0 if i <= E or i == MARK + 2 else None, {}, [reduction(E, share=MARK + 9), suspended(S[E + 1])], scheme_dates={"A": {S[MARK + 5]}})
+    both_abort(m, Reason.EFFECTIVE_ON_EXECUTION)
+
+
+def test_a_scheme_after_new_shares_were_delivered_on_the_mark(side):
+    m = world(lambda i: 100.0 if i < E else 70.0 if i in (E, MARK + 4) else None, {}, [reduction(E, share=MARK), suspended(S[E + 1])],
+              scheme_dates={"A": {S[MARK + 2]}})
+    assert returns(m, side) == near(0, 0, 0)
+
+
+def test_a_scheme_of_the_acquirer_after_the_mark(side):
+    m = world(flat(until=E + 1), {"ACQ": flat()}, [swap(S[E], share=S[MARK + 9]), suspended(S[E + 1])], scheme_dates={"ACQ": {S[MARK + 3]}})
+    assert returns(m, side) == near(0, 0, 0)  # worth ACQ's close of E, delivered or not (A4 §8b)
