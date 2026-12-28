@@ -39,3 +39,21 @@
 2056 simulator.py 1209 off by one -> SURVIVES
 2079 simulator.py 1213 drop operand -> SURVIVES
 2083 simulator.py 1227 swap arguments -> SURVIVES
+2102 simulator.py 1331 drop condition -> SURVIVES
+2105 simulator.py 1331 drop condition -> SURVIVES
+2119 simulator.py 1344 swap name -> SURVIVES
+2121 simulator.py 1344 and/or -> SURVIVES
+2122 simulator.py 1344 condition false -> SURVIVES
+2124 simulator.py 1344 drop condition -> SURVIVES
+2125 simulator.py 1344 drop condition -> SURVIVES
+2131 simulator.py 1353 drop condition -> SURVIVES
+2147 simulator.py 1355 compare -> SURVIVES
+2159 simulator.py 1485 swap name -> SURVIVES
+2161 simulator.py 1485 and/or -> SURVIVES
+2164 simulator.py 1485 drop condition -> SURVIVES
+2165 simulator.py 1485 drop condition -> SURVIVES
+2166 simulator.py 1485 compare -> SURVIVES
+2176 simulator.py 1486 plus/minus -> SURVIVES
+2179 simulator.py 1486 swap name -> SURVIVES
+2182 simulator.py 1486 off by one -> SURVIVES
+2183 simulator.py 1486 off by one -> SURVIVES

@@ -27,7 +27,17 @@ class Sel:
         items[:] = sorted((i for i in items if i.nodeid in s.order), key=lambda i: s.order[i.nodeid])
         s.res["selected"] = len(items)
         for name in ("tests.pit.test_fuzz",):
-            if name in sys.modules: sys.modules[name].shrink = lambda spec, prop: spec  # a failure is enough
+            if name not in sys.modules: continue
+            M = sys.modules[name]; whole = M.run
+            M.shrink = lambda spec, prop: spec  # a failure is enough
+            def first(seeds, make=None):  # stop at the first failing seed
+                from collections import Counter
+                stats = Counter()
+                for x in seeds:
+                    got, bad = whole([x], make); stats += got
+                    if bad: return stats, bad
+                return stats, []
+            M.run = first
     def pytest_runtest_logstart(s, nodeid):
         s.res["at"] = nodeid; s.dump(); signal.setitimer(signal.ITIMER_REAL, 60 + 15 * dur.get(nodeid, 1))
     def pytest_runtest_logreport(s, report):

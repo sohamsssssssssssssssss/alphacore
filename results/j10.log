@@ -9,3 +9,13 @@
 1184 runner.py 147 off by one -> SURVIVES
 1185 runner.py 147 off by one -> SURVIVES
 1186 runner.py 179 remove statement -> caught by test_an_isin_change_after_the_sale[0-True]
+1189 runner.py 179 off by one -> SURVIVES
+1191 runner.py 179 swap name -> SURVIVES
+1192 runner.py 179 off by one -> SURVIVES
+1193 runner.py 179 off by one -> SURVIVES
+1198 runner.py 184 remove statement -> SURVIVES
+1215 runner.py 194 drop condition -> SURVIVES
+1232 runner.py 202 drop operand -> caught by test_a_missing_rename_of_a_company_only_a_record_names
+1233 runner.py 202 drop operand -> caught by test_a_missing_rename_of_a_company_only_a_record_names
+1234 runner.py 202 and/or -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-253-False]
+1238 runner.py 202 drop condition -> caught by test_the_first_day_of_the_ranking_year_under_an_unlinked_name[-253-False]

@@ -101,11 +101,15 @@ if __name__ == "__main__":
         try: m, d = make(s)
         except Exception as e: stats["bad " + type(e).__name__] = stats.get("bad " + type(e).__name__, 0) + 1; continue
         WATCH.seen = set(fixed); o = run(IW, m); inf = set(WATCH.seen); stats["clean" if any(isinstance(x[0], float) for x in o if x) else "abort"] = stats.get("clean" if any(isinstance(x[0], float) for x in o if x) else "abort", 0) + 1
-        for i in [i for i in M if hits[i] < 4 and i in inf]:
+        for i in [i for i in M if hits[i] < 3 and i in inf]:
             infected[i] += 1
             q = run(M[i], m)
             if q != o:
-                real = [(a, b) for a, b in zip(o, q) if a != b and a[:1] != ("SCOPE",)] or len(o) != len(q)
-                hits[i] += 1 if real else 0.25; print("HIT" if real else "SCOPEHIT", i, s, len(d["recs"]), [ (a, b) for a, b in zip(o, q) if a != b][0], file=out, flush=True)
+                num = lambda x: bool(x) and isinstance(x[0], float)
+                # hard: with this mutant a number changes, or a stop disappears or appears
+                hard = len(o) == len(q) and [(a, b) for a, b in zip(o, q) if a != b and (num(a) or num(b))]
+                soft = len(o) != len(q) or [(a, b) for a, b in zip(o, q) if a != b and a[:1] != ("SCOPE",)]
+                hits[i] += 1 if hard else 0.1
+                print("HARD" if hard else "SOFT" if soft else "SCOPE", i, s, len(d["recs"]), (hard or soft or [0])[0] if soft is not True else "", file=out, flush=True)
         if s % 100 == 0: print("at", s, stats, {i: infected[i] for i, h in hits.items() if not h}, file=out, flush=True)
     print("DONE", s0, n, stats, hits, infected, file=out, flush=True)
