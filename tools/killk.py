@@ -22,7 +22,7 @@ import json as _j
 for line in open(sys.argv[1]):
     if not line.strip(): continue
     ids, k = line.strip().split(" ", 1)
-    for i in map(int, ids.split(",")): JOBS.append((i, ["-k", k, "tests/pit/test_mutation_gaps_12.py", "tests/pit/test_mutation_gaps_12_files.py", "tests/pit/test_missing_renames.py"]))
+    for i in map(int, ids.split(",")): JOBS.append((i, ["-k", k, "tests/pit/test_mutation_gaps_12.py", "tests/pit/test_mutation_gaps_12_files.py", "tests/pit/test_missing_renames.py", "tests/pit/test_amendment_12_files.py"]))
 for i, tests in JOBS:
     m = ms[i]; p = T / m["file"]; src = p.read_bytes()
     p.write_bytes(src[:m["a"]] + m["new"].encode() + src[m["b"]:])
