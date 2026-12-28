@@ -428,8 +428,11 @@ def build(cases, holidays):
             validate(case)
             case = computed(case)
             if case["list"] == 2:
-                outcome = value(case, "holder_outcome")
-                if outcome in ("swap", "cash", "cancelled"):
+                holder = case["facts"].get("holder_outcome", {})
+                for fact in [holder, *holder.get("readings", [])]:
+                    outcome = fact.get("value")
+                    if outcome not in ("swap", "cash", "cancelled"):
+                        continue
                     if outcomes.setdefault(case["symbol"], outcome) != outcome:
                         raise ValueError("conflicting holder outcomes")
                     if outcome == "cancelled" and any(value(case, k) not in (*ABSENT, 0)

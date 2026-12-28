@@ -645,3 +645,17 @@ def test_json_rounding_cannot_make_a_result_exact(tmp_path):
     with pytest.raises(ValueError, match="precision"):
         bt.main(["--cases", str(path), "--out", str(tmp_path / "out")])
     assert not (tmp_path / "out").exists()
+
+
+@pytest.mark.parametrize("first,second", [("swap", "cash"), ("cash", "cancelled"), ("cancelled", "swap")])
+def test_conflicting_outcome_readings_stop_even_when_disputed(first, second):
+    c = case(1, holder_outcome="DISPUTED")
+    c["facts"]["holder_outcome"]["readings"] = [f(first), f(second)]
+    with pytest.raises(ValueError, match="conflicting"):
+        run([c])
+
+
+def test_cancelled_with_extra_cash_stops_before_open():
+    c = case(1, holder_outcome="cancelled", additional_cash_per_share=1, open_="missing date")
+    with pytest.raises(ValueError, match="conflicting"):
+        run([c])
