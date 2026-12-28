@@ -363,8 +363,9 @@ def test_new_shares_cancelled_between_two_executions_before_their_delivery(side)
 # ------------------------------------------------------------ up to which date the walk asks what trading confirms
 # a scheme row changes the share count only if the company keeps trading, which nobody knows of a dark one
 
-def test_a_scheme_after_the_reduction_of_a_company_cancelled_since(side):
-    m = world(flat(until=E + 1), {}, [reduction(E, share=MARK + 5), cancelled(E + 6), suspended(S[E + 1])], scheme_dates={"A": {S[E + 3]}})
+@pytest.mark.parametrize("share", [E + 5, MARK + 5])
+def test_a_scheme_after_the_reduction_of_a_company_cancelled_since(side, share):
+    m = world(flat(until=E + 1), {}, [reduction(E, share=share), cancelled(E + 6), suspended(S[E + 1])], scheme_dates={"A": {S[E + 3]}})
     assert returns(m, side) == near(0, 0, -0.7 * side[1])  # the shares are worth 0 whatever their number
 
 
@@ -379,10 +380,19 @@ def test_a_scheme_between_the_later_close_and_the_delivery():
     both_abort(m, Reason.EFFECTIVE_ON_EXECUTION)
 
 
-def test_a_scheme_after_new_shares_were_delivered_on_the_mark(side):
-    m = world(lambda i: 100.0 if i < E else 70.0 if i in (E, MARK + 4) else None, {}, [reduction(E, share=MARK), suspended(S[E + 1])],
+@pytest.mark.parametrize("back", [MARK + 4, MARK + 12])
+def test_a_scheme_after_new_shares_were_delivered_on_the_mark(side, back):
+    # its row is not read: the name trades again at once, or the reduction within 60 days governs (A5 §1)
+    m = world(lambda i: 100.0 if i < E else 70.0 if i in (E, back) else None, {}, [reduction(E, share=MARK), suspended(S[E + 1])],
               scheme_dates={"A": {S[MARK + 2]}})
     assert returns(m, side) == near(0, 0, 0)
+
+
+def test_a_scheme_between_the_delivery_and_the_close_after_the_mark_that_values_the_new_shares():
+    # delivered on MARK - 1, first close on MARK + 2: is that the price of one new share, or of what the scheme made of it?
+    m = world(lambda i: 100.0 if i < E else 70.0 if i == MARK + 2 else None, {}, [reduction(MARK - 2, share=MARK - 1), suspended(S[E])],
+              scheme_dates={"A": {S[MARK + 1]}})
+    both_abort(m, Reason.EFFECTIVE_ON_EXECUTION)
 
 
 def test_a_scheme_of_the_acquirer_after_the_mark(side):
@@ -431,7 +441,7 @@ def test_a_reduction_of_a_trading_name_before_its_cancellation(side):
 
 @pytest.mark.parametrize("records, kind", [([reduction(E1 + 2), cancelled(E1 + 5)], "own cash"), ([cancelled(E1 + 2)], "cancelled"),
                                            ([cash(E1 + 2)], "cash"), ([swap(S[E1 + 2])], "swap")])
-def test_a_name_that_trades_at_a_later_execution_after_its_record_stops_the_simulation_itself(records, kind):
-    # gone at E2, and it trades again at E3 only: not left to the walk before it
+def test_a_name_that_trades_at_a_later_execution_after_its_record_stops(records, kind):
+    # gone at E2, and it trades again from E3
     m = world(lambda i: 100.0 if i < E1 + 2 else 70.0 if i == E1 + 2 or i >= E3 else None, {"ACQ": flat()}, [*records, suspended(S[E1 + 3])])
     both_abort(m, Reason.CONFLICTING_EVIDENCE)
