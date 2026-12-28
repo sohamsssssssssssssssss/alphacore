@@ -633,6 +633,13 @@ def test_a_typed_split_that_quotes_its_row_leaves_the_face_value_known(tmp_path)
     assert face == [20.0] and got.returns == FLAT
 
 
+def test_a_typed_split_before_the_dividend_leaves_the_face_value_known(tmp_path):
+    ex = at(EX, -9)
+    record = {"symbol": "N05", "kind": "split", "ex_date": iso(ex), "source": "x", "old_shares": 10, "new_shares": 20}
+    got, face = per_cent(tmp_path, price={d: 100.0 if d < ex else 50.0 if d < EX else 40.0 for d in DAYS}, actions=[record])
+    assert face == [10.0] and got.returns == FLAT
+
+
 def test_a_reduction_without_a_date_leaves_the_face_value_known(tmp_path):
     record = {x: v for x, v in paid_out(STOP, "N05", kind="reduction", ratio=1.0, share_date=iso(STOP)).items() if x != "effective"}
     price = {d: p for d, p in move(EX, 100.0, 90.0).items() if d < STOP}

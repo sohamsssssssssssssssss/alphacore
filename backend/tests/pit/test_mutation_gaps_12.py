@@ -286,3 +286,48 @@ def test_the_terms_of_a_cash_record_before_the_mark_are_in_scope():
 def test_an_old_company_that_trades_after_the_mark_leaves_its_claim_in_scope():
     m = world(lambda i: 100.0 if i < E3 + 5 or i >= MARK + 7 else None, {"ACQ": flat(50.0)}, [swap(S[E3 + 5], 2.0), suspended(S[E3 + 5])])
     assert span(m) == (DOC, S[E3 + 5])
+
+
+# ------------------------------------------------------------ own reductions around the mark
+
+def test_the_scope_of_new_shares_that_are_not_delivered_by_the_mark():
+    m = world(flat(until=E + 1), {}, [reduction(E, share=MARK + 5), suspended(S[E + 1])])
+    assert span(m, "A") == (DOC, S[MARK])
+
+
+def test_a_record_after_the_mark_of_a_name_that_trades_at_the_mark(side):
+    # 30 in cash and a share worth 70 when the reduction is booked; it trades again, so the cash merger after the mark is not used
+    later = Cessation("A", "cash", "s", effective=S[MARK + 3], cash_per_share=50.0, cash_date=S[MARK + 3], terms_dated=DOC)
+    m = world(lambda i: 100.0 if i < W else 70.0 if i == W or i >= E3 + 5 else None, {}, [reduction(W, share=MARK + 9), later, suspended(S[W + 1])])
+    assert returns(m, side) == near(0, 0, 0)
+
+
+def test_a_cancellation_on_the_last_day_of_the_data(side):
+    # 30 in cash; the new share, not delivered by the mark, closes at 70 after it and is cancelled on the last day read
+    m = world(lambda i: 100.0 if i < E else 70.0 if i in (E, MARK + 12) else None, {},
+              [reduction(E, share=MARK + 5), cancelled(len(S) - 1), suspended(S[E + 1])])
+    assert returns(m, side) == near(0, 0, -0.7 * side[1])
+
+
+def dividend(i, amount):
+    return Action("A", Kind.DIVIDEND, S[i], "x", amount=amount)
+
+
+@pytest.mark.parametrize("share", [E, MARK + 5])
+@pytest.mark.parametrize("day, amount, cash", [(E - 1, 10.0, 27.0), (E + 1, 7.0, 30.0)])
+def test_a_dividend_beside_a_reduction_with_no_later_close(side, share, day, amount, cash):
+    # the new shares never trade: only the cash of the shares held before E counts. 10 a share on E - 1 make 100/90 shares of 90
+    price = lambda i: None if i >= E else 90.0 if i >= day else 100.0
+    m = world(price, {}, [reduction(E, cash, share=share), suspended(S[E])], actions={"A": [dividend(day, amount)]})
+    assert returns(m, side) == near(0, 0, -0.7 * side[1])
+
+
+def test_a_split_between_the_mark_and_a_reduction_of_a_dark_name(side):
+    # two shares for one after the mark, then 15 in cash for each: 30
+    m = world(flat(until=E), {}, [reduction(MARK + 9, 15.0, terms_dated=S[MARK + 6]), suspended(S[E])], actions={"A": [split("A", MARK + 4)]})
+    assert returns(m, side) == near(0, 0, -0.7 * side[1])
+
+
+def test_an_isin_change_and_a_trade_after_the_mark():
+    m = world(lambda i: 100.0 if i < E else 70.0 if i == E or i >= MARK + 9 else None, {}, [reduction(E, share=MARK + 1), suspended(S[E + 1])])
+    both_abort(replace(m, link_dates={"A": {S[MARK + 6]}}), Reason.MISSING_TERMS)
