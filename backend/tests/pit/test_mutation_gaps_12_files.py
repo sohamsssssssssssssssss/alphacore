@@ -14,7 +14,7 @@ from experiments.pit.inputs import Config
 
 from .archive_helpers import NAMES, bhavcopy, write_archive
 from .test_amendment_10_files import EXEC, I, MARK, RANK, STOP, iso, name, rewrite
-from .test_amendment_12_files import (AFTER, DAYS, DIV, EX, FLAT, NOT_PAID, NOTHING, at, changed, flat,
+from .test_amendment_12_files import (AFTER, CLEARS, DAYS, DIV, EX, FLAT, NOT_PAID, NOTHING, at, changed, flat,
                                       go, handed_on, link, move, plain, quoting, relinked, since, suspension, until)
 
 LAST_LIST = "indices_dataAug2013.zip"
@@ -221,6 +221,26 @@ def test_a_record_that_states_the_later_company_before_and_on_its_first_day(tmp_
     assert {p.on for p in early} == ({day} if stops else set()) and bool(got.loaded.actions.get("INENEW")) is not stops
 
 
+def test_a_bz_row_with_an_isin_no_list_or_file_reads_rules_nobody_out(tmp_path):
+    # Alpha is N10 until it is cancelled, then Beta is; on `day` a third ISIN has a BZ row as N10, which does not count (A2, 2)
+    leaves, day = at(EXEC[0], -30), at(EXEC[0], -20)
+
+    def third(root):
+        text_of(root / "bhavcopy" / name(day), lambda text: text.rstrip("\n") + "\n" + next(
+            r for r in text.splitlines() if r.startswith("N10,EQ,")).replace(",EQ,", ",BZ,").replace("INEB", "INEX") + "\n")
+
+    def lists(root):
+        third(root)
+        for f in (root / "lists").iterdir():
+            text_of(f, lambda text: text.replace(",N10,N10 Company Ltd.,", ",N10,Beta Ltd.,").replace(",Z001,Z001 Company Ltd.,", ",ALP,Alpha Ltd.,"))
+    got = go(tmp_path, {"ALP": until(leaves), "N10": flat()}, isins={"ALP": "INEA", "N10": "INEB"}, edit=lists,
+             changes=changed(("N10", "ALP", at(DAYS[0], 100)), ("N20B", "N10", at(DAYS[0], 100))),
+             renames=[("\nN10,", "\nN20B,", lambda d: d < DAYS[100]), ("\nALP,", "\nN10,", lambda d: d < DAYS[100])],
+             isin_links=[link("INEB", "INEX", day, continuing=False)], rows=[("N10", "Dividend - Rs 0.001 Per Share", day, "Alpha Ltd.")],
+             cessations=[{"security": "ALP", "kind": "cancelled", "source": "s", "effective": iso(leaves)}])
+    assert [s for s, v in got.loaded.actions.items() if v] == ["INEA"]
+
+
 def test_a_row_on_the_last_day_before_another_company_takes_symbol_and_name(tmp_path):
     # INENEW trades as N05, with N05's name, from the session after INEN05's last
     got = go(tmp_path, renames=[(",INEN05,", ",INENEW,", lambda d: d >= STOP)], rows=[("N05", "Dividend - Rs 0.001 Per Share", at(STOP, -1))],
@@ -241,7 +261,13 @@ def test_a_record_under_the_symbol_of_an_acquirer_yet_to_list(tmp_path):
 def test_a_faulty_record_of_a_symbol_nobody_has_is_listed(tmp_path):
     record = {"symbol": "QQ", "kind": NOT_PAID, "ex_date": iso(EX), "source": ""}
     found = go(tmp_path, actions=[record]).loaded.problems
-    assert Reason.UNDOCUMENTED_EVENT in {p.reason for p in found if p.symbol == "QQ"}
+    assert {(p.reason, p.on) for p in found if p.symbol == "QQ"} >= {(Reason.UNDOCUMENTED_EVENT, EX)}
+
+
+def test_a_record_with_an_isin_nobody_has_is_nobody_s(tmp_path):
+    paid = {"symbol": "N05", "isin": "INENOBODY", "kind": "dividend", "ex_date": iso(EX), "source": "x", "amount": 20.0}
+    got = go(tmp_path, actions=[paid])
+    assert [(p.reason, p.on) for p in got.stop] == [(Reason.UNMATCHED_ACTION_ROW, EX)] and not got.loaded.actions.get("INEN05")
 
 
 def test_a_blank_part_is_a_schema_error(tmp_path):
@@ -270,6 +296,13 @@ def test_the_old_company_of_a_listing_is_the_one_whose_isin_the_record_states(tm
     assert [c.acquirer for c in got.loaded.cessations["INEN05"] if c.kind == "swap"] == ["R1"]  # not INEN05 itself
 
 
+def test_the_old_company_of_a_listing_is_the_only_one_of_its_symbol(tmp_path):
+    # N05 stops, and then becomes R1 on file; the new company is to list as R1 after the data. No ISIN is needed
+    record = plain(acquirer="R1", listing_date=iso(AFTER), listing_source="notice", share_date=iso(AFTER))
+    got = go(tmp_path, {"N05": until(STOP)}, changes=changed(("N05", "R1", at(STOP, 3))), cessations=[record, suspension()])
+    assert [c.acquirer for c in got.loaded.cessations["INEN05"] if c.kind == "swap"] == ["R1"]
+
+
 # ------------------------------------------------------------ 6: rows with ex-date "-"
 
 def test_a_record_of_an_undated_row_of_a_symbol_nobody_has(tmp_path):
@@ -294,18 +327,62 @@ def test_an_undated_row_in_the_record_of_the_run(tmp_path):
     assert [(r["symbol"], r["ex_date"]) for r in rows] == [("QQ", None)]
 
 
+@pytest.mark.parametrize("start, stops", [(ac.COVERAGE[1], True), (ac.COVERAGE[1] + timedelta(1), False)])
+def test_one_record_and_two_undated_rows_of_which_one_is_in_a_later_file(tmp_path, start, stops):
+    def later(root):
+        (root / "actions" / "late.csv").write_bytes((root / "actions" / "nse.csv").read_bytes())
+        manifest = json.loads((root / "MANIFEST.json").read_text())
+        manifest["files"].append({"path": "actions/late.csv", "sha256": "", "from": iso(start), "to": "2024-03-31", "retrieved": "2024-03-31"})
+        (root / "MANIFEST.json").write_text(json.dumps(manifest))
+    got = go(tmp_path, {"N05": move(EX, 100.0, 80.0)}, rows=[("N05", DIV, None)], edit=later, actions=[CLEARS])
+    assert (Reason.UNDOCUMENTED_EVENT in got.reasons) if stops else (got.returns == FLAT)
+
+
+def test_a_dividend_without_a_date_does_not_clear_an_undated_row(tmp_path):
+    record = {k: v for k, v in CLEARS.items() if k != "ex_date"}
+    assert Reason.UNDOCUMENTED_EVENT in undocumented_reasons(go(tmp_path, rows=[("N05", DIV, None)], actions=[record]))
+
+
+def undocumented_reasons(got):
+    return {p.reason for p in got.loaded.problems if "row without an ex-date" in p.detail}
+
+
+def test_undated_rows_of_two_companies_with_two_texts(tmp_path):
+    other = "Dividend - Rs 2 Per Share"
+    got = handed_on(tmp_path, [("N10", DIV, None, "Beta Ltd."), ("N07", other, None)], beta=flat())
+    found = {(p.detail.split(": ")[1], p.security) for p in got.loaded.problems if "row without an ex-date" in p.detail}
+    assert found == {(DIV, "INEB"), (other, "INEN07")}
+
+
+def test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date(tmp_path):
+    """INEA (Alpha) is N10 until STOP, INEB (Beta) from 25 sessions later. The row is Alpha's; the record states Beta, before it trades."""
+    later = at(STOP, 25)
+
+    def lists(root):
+        for f in (root / "lists").iterdir():
+            company = "Alpha" if f.name[12:15] in ("Apr", "May", "Jun") else "Beta"
+            text_of(f, lambda text: text.replace(",N10,N10 Company Ltd.,", f",N10,{company} Ltd.,"))
+    got = go(tmp_path, {"N10": {d: 100.0 for d in DAYS if d < STOP or d >= later}}, isins={"N10": "INEB"}, edit=lists,
+             renames=[(",INEB,", ",INEA,", lambda d: d < later)], isin_links=[link("INEA", "INEB", later, continuing=False)],
+             rows=[("N10", DIV, None, "Alpha Ltd.")], actions=[{**CLEARS, "symbol": "N10", "isin": "INEB"}],
+             cessations=[paid_out(STOP, "N10", isin="INEA"), suspension(s="N10", isin="INEA")])
+    assert undocumented(got) == {"INEA"}  # the row is Alpha's by name, so the record does not clear it
+    assert {p.security for p in got.loaded.problems if "first trades later" in p.detail} == {"INEA", "INEB"}
+    assert not got.loaded.actions.get("INEB")
+
+
 def second(isin="INEPREF", series="P1"):
     return {"type": "security", "isin": isin, "series": series, "units": 1.0, "source": "p", "payments": []}
 
 
-def with_second(tmp, rows, trades=True, parts=(("N05", second()),), **terms):
-    """The holders of N05 get a second security in series P1, which trades as PREFCO; rows: (symbol, series, PURPOSE, ex-date)."""
+def with_second(tmp, second_rows, trades=True, parts=(("N05", second()),), traded_as="PREFCO", **terms):
+    """The holders of N05 get a second security in series P1, which trades as `traded_as`; second_rows: (symbol, series, PURPOSE, ex-date)."""
     def edit(root):
         for d in (d for d in DAYS if d >= STOP and trades):
             text_of(root / "bhavcopy" / name(d), lambda text: text.rstrip("\n") + "\n" + next(
-                r for r in text.splitlines() if r.startswith("N07,EQ,")).replace("N07,EQ", "PREFCO,P1").replace("INEN07", "INEPREF") + "\n")
+                r for r in text.splitlines() if r.startswith("N07,EQ,")).replace("N07,EQ", f"{traded_as},P1").replace("INEN07", "INEPREF") + "\n")
         with (root / "actions" / "nse.csv").open("a") as f:
-            for s, series, purpose, day in rows:
+            for s, series, purpose, day in second_rows:
                 f.write(f'"{s}","Pref Ltd.","{series}","{purpose}","10","{day and format(day, "%d-%b-%Y") or "-"}","-","-","-"\n')
     records = [r for s, part in parts for r in (paid_out(STOP, s, parts=[part]), suspension(STOP, s))]
     return go(tmp, {s: until(STOP) for s, _ in parts}, edit=edit, cessations=records, **terms)
@@ -323,6 +400,31 @@ def test_an_undated_row_of_a_second_security_that_trades(tmp_path, symbol, whose
 def test_an_undated_row_of_one_of_two_second_securities(tmp_path):
     parts = (("N05", second("INEP01", "P1")), ("N06", second("INEP02", "P2")))
     assert undocumented(with_second(tmp_path, [("OTHER", "P2", DIV, None)], trades=False, parts=parts)) == {"INEN06"}
+
+
+# ------------------------------------------------------------ typed actions of a second security
+
+def test_a_typed_dividend_of_a_second_security(tmp_path):
+    day = at(STOP, 4)
+    record = {"symbol": "PREFCO", "kind": "dividend", "ex_date": iso(day), "source": "x", "amount": 1.0}
+    got = with_second(tmp_path, [], actions=[record])
+    assert got.loaded.part_dividends["INEPREF", "P1"] == {day: [1.0]}
+    assert not [p for p in got.loaded.problems if p.symbol == "PREFCO"]
+
+
+@pytest.mark.parametrize("both", [False, True])
+def test_a_typed_dividend_that_quotes_the_company_s_own_row(tmp_path, both):
+    # the second security trades as N05 too; the record quotes a row of the company, and `both` have a row with that text
+    record = {"symbol": "N05", "kind": "dividend", "ex_date": iso(EX), "source": "x", "amount": 20.0, "row": DIV}
+    got = with_second(tmp_path, [("N05", "P1", DIV, EX)] * both, traded_as="N05", actions=[record], rows=[("N05", DIV, EX)])
+    assert [a.amount for a in got.loaded.actions["INEN05"]] == [20.0]
+
+
+def test_a_typed_action_that_may_be_either_security_s_is_shown_on_its_date(tmp_path):
+    day = at(STOP, 4)
+    record = {"symbol": "N05", "kind": "dividend", "ex_date": iso(day), "source": "x", "amount": 1.0}
+    got = with_second(tmp_path, [], traded_as="N05", actions=[record])
+    assert {p.on for p in got.loaded.problems if "of a second security" in p.detail} == {day}
 
 
 # ------------------------------------------------------------ records without an effective date
