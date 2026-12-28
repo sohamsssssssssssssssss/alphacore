@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from experiments.pit.aborts import Reason
 from experiments.pit.inputs import Market
 from experiments.pit.loader import load
 from experiments.pit.simulator import Data
@@ -187,6 +188,13 @@ def test_an_unclear_row_gets_typed_records_that_replace_it(tmp_path):
              dividend(2, rows[1][1], event_type="rights", rights_new=5, rights_held=6, rights_issue_price=50)]
     files, reasons, _ = run(cases)
     assert not reasons
+    # Amendment 12, 8: beside an unreadable text or a second event the converter must also write the part. It does not yet,
+    # so its records abort
+    (tmp_path / "x").mkdir()
+    assert {p.reason for p in of_terms(loaded(tmp_path / "x", files, export_rows=rows))} == {Reason.MISSING_TERMS}
+    parts = {"dividend": {NAMES[1]: rows[0][1], NAMES[2]: "Dividend Re1/- Per Share"}, "rights": {NAMES[2]: "Rights Issue 5:6"}}
+    written = [json.loads(x) for x in files["actions.jsonl"].splitlines()]
+    files["actions.jsonl"] = "".join(json.dumps({**r, "part": parts[r["kind"]][r["symbol"]]}) + "\n" for r in written).encode()
     got = loaded(tmp_path, files, export_rows=rows)
     assert not of_terms(got)
     by = {records_[0].symbol: sorted((a.kind.value, a.amount, a.component, a.a, a.issue_price) for a in records_)

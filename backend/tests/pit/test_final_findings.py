@@ -402,18 +402,20 @@ def test_archive_data_after_a_date_changes_nothing_up_to_it(tmp_path, seed):
 
 # ---------- 2: an acquirer on neither list is in scope while it values a claim ----------
 
-@pytest.mark.parametrize("effective,share_date,bad,in_scope", [
-    ("2013-06-10", "2013-08-15", date(2013, 6, 17), True),    # before delivery
-    ("2013-06-10", "2014-01-15", date(2013, 6, 17), True),    # never delivered
-    ("2013-09-10", "2014-01-15", date(2013, 9, 16), True),    # claim that only the terminal mark values
-    ("2013-06-10", "2014-01-15", date(2013, 6, 3), False),    # before the effective date: nothing used yet
-], ids=["before delivery", "undelivered", "terminal claim", "control"])
-def test_an_acquirer_is_in_scope_while_it_values_a_claim(tmp_path, effective, share_date, bad, in_scope):
+@pytest.mark.parametrize("effective,share_date,bad,terms,in_scope", [
+    ("2013-06-10", "2013-08-15", date(2013, 6, 17), "2013-06-04", True),    # before delivery
+    ("2013-06-10", "2014-01-15", date(2013, 6, 17), "2013-06-04", True),    # never delivered
+    ("2013-09-10", "2014-01-15", date(2013, 9, 16), "2013-06-04", True),    # claim that only the terminal mark values
+    ("2013-06-10", "2014-01-15", date(2013, 6, 3), "2013-06-04", False),    # before the terms: nothing used yet
+    ("2013-06-10", "2014-01-15", date(2013, 6, 4), "2013-06-04", True),     # from the terms on (Amendment 12, 2)
+    ("2013-06-10", "2014-01-15", date(2013, 6, 3), None, True),             # undated: the whole window (Amendment 12, 2)
+], ids=["before delivery", "undelivered", "terminal claim", "control", "since the terms", "undated"])
+def test_an_acquirer_is_in_scope_while_it_values_a_claim(tmp_path, effective, share_date, bad, terms, in_scope):
     series = closes()
     series["OUT"] = dict(series["N01"])
     series["N00"] = {d: p for d, p in series["N00"].items() if d < date.fromisoformat(effective)}
     swap = {"security": "N00", "kind": "swap", "source": "c", "effective": effective, "ratio": 1.0,
-            "acquirer": "OUT", "share_date": share_date}
+            "acquirer": "OUT", "share_date": share_date, "terms_dated": terms}
     root = write_archive(tmp_path / "a", series=series, terms={"cessations": [swap]},
                          export_rows=[("OUT", "Something Nobody Can Read", bad)])
     loaded_ = loader.load(root, universe_file(tmp_path, NAMES), WINDOW)

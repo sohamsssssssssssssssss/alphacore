@@ -201,6 +201,12 @@ def _segment(text, at, per_share, after_dividend):
 
 def read_purpose(purpose, table=TABLE):
     """The events a PURPOSE names, with the terms it states, or None if any part of it cannot be read."""
+    found = read_all(purpose, table)
+    return None if found is None else found[0] or [Reading(Kind.NO_EFFECT)]
+
+
+def read_all(purpose, table=TABLE):
+    """(the events a PURPOSE names, whether it also names something without effect), or None as above."""
     text = normalise(purpose, table)
     # "per share" in a rights clause says nothing about the dividend's number (A5 §4)
     per_share = bool(re.search(r"per (?:(?:equity|ordinary|eq) )?sh", _RIGHTS.sub(" ", _PART_PAID.sub(" ", text))))
@@ -228,4 +234,4 @@ def read_purpose(purpose, table=TABLE):
     stated = [t for t in types if t]
     if len(stated) != len(set(stated)):  # two of one stated type cannot be told from a repeat (A5 §10)
         return None
-    return out or ([Reading(Kind.NO_EFFECT)] if meeting else None)
+    return (out, meeting) if out or meeting else None

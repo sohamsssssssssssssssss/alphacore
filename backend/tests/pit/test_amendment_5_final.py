@@ -309,11 +309,11 @@ def test_the_walk_sees_a_reduction_resumed_before_the_terminal_mark():
     assert Reason.MISSING_TERMS in {p.reason for p in simulator.walk(simulator.Data(m), FREE).problems}
 
 
-def test_a_reduction_after_the_mark_is_left_to_the_first_close_after_it():
-    price = lambda i: None if T - 3 <= i < T + 3 or T + 3 < i < T + 12 else 100 if i <= T + 3 else 112.5  # noqa: E731
+def test_a_reduction_after_the_mark_is_worth_its_cash_and_the_first_close_after_it():
+    price = lambda i: None if T - 3 <= i < T + 3 or T + 3 < i < T + 12 else 100 if i < T + 3 else 112.5  # noqa: E731
     m = build(price, cessations=[note(T - 3), replace(cash_reduction(), effective=S[T + 3], ratio=0.8,
                                                      cash_date=S[T + 5], share_date=S[T + 6])])
-    flat_equity(run(m))  # the first close after the mark, 100, is still the old share's
+    flat_equity(run(m))  # 0.8 new shares at 112.5 and 10 in cash (Amendment 12, answer 5)
 
 
 def test_a_reduction_long_before_the_purchase_is_not_applied_at_the_mark():
