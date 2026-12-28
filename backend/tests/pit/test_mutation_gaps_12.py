@@ -5,9 +5,11 @@ from datetime import date
 import pytest
 
 from experiments.pit import actions as ac
-from experiments.pit import simulator
-from experiments.pit.aborts import PitAbort, Reason, Scope
+from experiments.pit import cases, loader, simulator
+from experiments.pit import identity as idn
+from experiments.pit.aborts import PitAbort, Problem, Reason, Scope
 from experiments.pit.actions import Action, Kind
+from experiments.pit.bhavcopy import Row
 from experiments.pit.inputs import Cessation, Part
 
 from .test_amendment_10 import DOC, E3, MARK, S, W, flat, near, reasons, returns, steps, suspended, swap, world
@@ -30,7 +32,7 @@ def test_a_symbol_in_scope_for_undated_problems_only():
 # ------------------------------------------------------------ rows
 
 @pytest.mark.parametrize("purpose", ["Dividend - Rs 2 Per Share (Stock Split Revised)", "Dividend - Rs 2 Per Share", "Bonus 1:1",
-                                     "Face Value Split From Rs 10 To Rs 5", "Capital Reduction", "Annual General Meeting", "Fv Chng"])
+                                     "Face Value Split From Rs 10 To Rs 5", "Capital Reduction", "Capital Reduction/ Dividend - Rs 2 Per Share", "Annual General Meeting", "Fv Chng"])
 def test_a_row_tells_the_face_value_exactly_when_it_moves_the_reading(purpose):
     face, _ = ac.face_value_on(date(2015, 1, 5), "5", [(date(2015, 2, 2), purpose)], date(2016, 1, 1))
     assert ac.tells_face_value(purpose) is (face != 5.0)
@@ -52,6 +54,55 @@ def test_a_part_the_row_does_not_have_beside_one_it_has():
     row = "Dividend - Rs 8 Per Share/ Bonus 1:4"
     records = [Action("A", Kind.NO_EFFECT, date(2015, 1, 5), "x", row=row, part=part) for part in ("Bonus 1:9", "Bonus 1:4")]
     assert ac.unnamed(row, records) is None and ac.unnamed(row, records[::-1]) is None
+
+
+@pytest.mark.parametrize("kind", [Kind.DIVIDEND, Kind.NO_EFFECT])
+def test_records_of_parts_that_are_no_two_events(kind):
+    on, row = date(2015, 1, 5), "Dividend - Rs 8 Per Share"
+    one = Action("A", kind, on, "x", row=row, amount=8.0 if kind is Kind.DIVIDEND else None, component="final" if kind is Kind.DIVIDEND else None)
+    assert len(ac.resolve_records([one, replace(one, part=row)])) == 1  # one event, named once and once not
+    if kind is Kind.NO_EFFECT:  # two parts that change nothing cannot disagree
+        assert ac.resolve_records([replace(one, part="Bonus 1:4"), replace(one, part=row)])
+
+
+def test_a_right_without_a_price_before_the_first_trade_is_no_problem():
+    # no holder and no close it could adjust; the bonus of the same day still changes the share count
+    rows = {d: Row("A", "EQ", 100.0, 100.0, 100.0, 1000, "INEA") for d in S[5:9]}
+    right = Action("A", Kind.RIGHTS, S[2], "x", a=1, b=4)
+    got = ac.security_events("A", rows, S[:9], [right, Action("A", Kind.BONUS, S[2], "x", a=1, b=1)])
+    assert not got.problems and [(e.effective, e.g) for e in got.events] == [(S[2], 0.5)]
+
+
+# ------------------------------------------------------------ 4: who may be meant by a symbol
+
+def holders(symbol, trades, *changes):
+    """trades: {ISIN: [(first session, symbol), ..., (end, None)]}; changes: (old, new, session)."""
+    seen = sorted((S[i], name, isin) for isin, spells in trades.items() for (a, name), (b, _) in zip(spells, spells[1:]) for i in range(a, b))
+    file = idn.SymbolChanges([idn.SymbolChange(a, b, S[i]) for a, b, i in changes])
+    return loader.SymbolIndex(seen, idn.build_chains(seen, file, []), file).holders(symbol)
+
+
+def test_two_changes_of_one_date_may_be_one_chain():
+    # Q becomes P and R becomes Q on one date: the file alone does not say that R did not go through Q to P
+    trades = {"I0": [(0, "Q"), (7, "P"), (12, None)], "I1": [(0, "R"), (7, "Q"), (12, None)]}
+    assert holders("P", trades, ("Q", "P", 7), ("R", "Q", 7)) == {"I0", "I1"}
+
+
+def test_a_company_that_takes_a_symbol_whose_holder_traded_under_it_for_one_day():
+    # I1 is R on one session and P from the next; I0 becomes R a week later and is never P
+    trades = {"I0": [(5, "Q"), (8, "R"), (12, None)], "I1": [(0, "R"), (1, "P"), (12, None)]}
+    assert holders("P", trades, ("R", "P", 1), ("Q", "R", 8)) == {"I1"}
+
+
+# ------------------------------------------------------------ the CASES file
+
+def test_a_case_shows_the_records_of_its_own_company():
+    m = world(flat(), {}, [Cessation("A", "cancelled", "s", effective=S[W])])
+    name = lambda s, day: "SAME" if s in ("F1", "A") and day == S[W] else s
+    by_id = Problem(Reason.UNMATCHED_SYMBOL, "x", "SAME", S[W], security="A")
+    by_symbol = Problem(Reason.UNMATCHED_SYMBOL, "x", "A", S[W + 1])
+    for p in (by_id, by_symbol):  # F1 comes first in the market and has no records
+        assert [row[2] for row in cases.rows(m, name, [p], [])] == [f"cancelled record {S[W]}"]
 
 
 # ------------------------------------------------------------ 10: a swap into the company itself

@@ -6,11 +6,12 @@ from types import SimpleNamespace
 import pytest
 
 from experiments.pit import actions as ac
-from experiments.pit import runner
+from experiments.pit import audit, runner
 from experiments.pit.aborts import Reason
 from experiments.pit.identity import SymbolChanges
 from experiments.pit.inputs import Config
 
+from .archive_helpers import write_archive
 from .test_amendment_10_files import EXEC, MARK, RANK, STOP, iso, name
 from .test_amendment_12_files import (AFTER, DAYS, DIV, EX, FLAT, NOT_PAID, NOTHING, at, changed, flat,
                                       go, handed_on, link, move, plain, quoting, relinked, since, suspension, until)
@@ -149,6 +150,16 @@ def test_a_record_that_states_the_later_company_before_and_on_its_first_day(tmp_
     assert bool(early) is stops and bool(got.loaded.actions.get("INENEW")) is not stops
 
 
+def test_a_row_under_a_symbol_the_old_company_never_reached(tmp_path):
+    """INEA is N10 until STOP and is paid 100; INEB is N10 from 25 sessions later, and NQ after the data. Both have N10's name."""
+    ends = dict(cessations=[paid_out(STOP, "N10", isin="INEA"), suspension(s="N10", isin="INEA")])
+    later = at(STOP, 25)
+    got = go(tmp_path, {"N10": {d: 100.0 for d in DAYS if d < STOP or d >= later}}, isins={"N10": "INEB"}, changes=changed(("N10", "NQ", AFTER)),
+             renames=[(",INEB,", ",INEA,", lambda d: d < later)], isin_links=[link("INEA", "INEB", later, continuing=False)],
+             rows=[("NQ", DIV, EX, "N10 Company Ltd.")], **ends)
+    assert Reason.UNMATCHED_SYMBOL in got.reasons  # not INEB's alone: it did not trade that day
+
+
 def test_the_old_company_of_a_listing_is_the_one_whose_isin_the_record_states(tmp_path):
     # N05 (INEN05) is R1 since `first`, and N06 took N05; the new company is to list as R1, and never does in the data
     first, then = at(EXEC[0], -20), at(EXEC[0], -12)
@@ -168,6 +179,13 @@ def test_a_record_of_an_undated_row_of_a_symbol_nobody_has(tmp_path):
 
 def test_a_record_of_an_undated_row_whose_source_is_null(tmp_path):
     assert Reason.UNDOCUMENTED_EVENT in go(tmp_path, rows=[("N05", DIV, None)], actions=[{**NOTHING, "source": None}]).reasons
+
+
+def test_the_audit_of_an_export_leaves_out_undated_rows(tmp_path):
+    root = write_archive(tmp_path / "a", {"N05": flat()}, export_rows=[("N05", DIV, EX)])
+    path = root / "actions" / "nse.csv"
+    path.write_text(path.read_text() + path.read_text().splitlines()[1].replace(format(EX, "%d-%b-%Y"), "-") + "\n")
+    assert audit.audit([path], sorted((root / "lists").iterdir())[:1])["rows"] == 1
 
 
 def test_an_undated_row_in_the_record_of_the_run(tmp_path):
@@ -229,6 +247,13 @@ def test_a_record_on_a_compound_row_of_a_second_security_names_its_part(tmp_path
     record = {"symbol": "PREFCO", "kind": NOT_PAID, "ex_date": iso(day), "source": "x", "row": row}
     got = with_second(tmp_path, [("PREFCO", "P1", row, day)], actions=[record])
     assert day in got.loaded.part_events["INEPREF", "P1"] and Reason.MISSING_TERMS in got.reasons
+
+
+def test_a_record_that_places_a_compound_row_covers_only_its_own_part(tmp_path):
+    # the row's company name fits neither holder of N10; the record states Beta and says the dividend was not paid
+    row = "Dividend - Rs 8 Per Share/ Bonus 1:4"
+    record = {**quoting(NOT_PAID, row, part="Dividend - Rs 8 Per Share"), "symbol": "N10", "isin": "INEB"}
+    assert handed_on(tmp_path, [("N10", row, EX, "Gamma Ltd.")], actions=[record]).returns == FLAT  # the bonus: 100 -> 80
 
 
 # ------------------------------------------------------------ 12: ISIN changes
