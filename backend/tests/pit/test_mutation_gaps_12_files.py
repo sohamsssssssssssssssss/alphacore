@@ -258,6 +258,19 @@ def test_a_record_under_the_symbol_of_an_acquirer_yet_to_list(tmp_path):
     assert {p.security for p in got.loaded.problems if p.symbol == "NEWCO" and p.reason is Reason.UNMATCHED_SYMBOL} == {"INEN07", "NEWCO"}
 
 
+@pytest.mark.parametrize("fault, reason", [(dict(amount=None), Reason.MISSING_TERMS), (dict(source=""), Reason.UNDOCUMENTED_EVENT)])
+def test_a_faulty_record_that_states_one_holder_is_a_problem_of_both(tmp_path, fault, reason):
+    paid = {"symbol": "N10", "isin": "INEA", "kind": "dividend", "ex_date": iso(EX), "source": "x", "amount": 20.0, **fault}
+    found = handed_on(tmp_path, beta=flat(), actions=[paid]).loaded.problems
+    assert {(p.security, p.on) for p in found if p.reason is reason} == {("INEA", EX), ("INEB", EX)}
+
+
+def test_a_later_circular_replaces_a_record_without_its_amount(tmp_path):
+    first = {**CLEARS, "row": None, "announced": iso(at(EX, -9)), "established_by": "circular", "amount": None}
+    got = go(tmp_path, {"N05": move(EX, 100.0, 80.0)}, actions=[first, {**first, "announced": iso(at(EX, -5)), "amount": 20.0}])
+    assert got.returns == FLAT  # A2, 3: the latest official record before the ex-date counts
+
+
 def test_a_faulty_record_of_a_symbol_nobody_has_is_listed(tmp_path):
     record = {"symbol": "QQ", "kind": NOT_PAID, "ex_date": iso(EX), "source": ""}
     found = go(tmp_path, actions=[record]).loaded.problems
@@ -338,6 +351,20 @@ def test_one_record_and_two_undated_rows_of_which_one_is_in_a_later_file(tmp_pat
     assert (Reason.UNDOCUMENTED_EVENT in got.reasons) if stops else (got.returns == FLAT)
 
 
+def test_every_part_of_two_equal_undated_rows_needs_two_records(tmp_path):
+    row = f"{DIV}/ Bonus 1:4"
+    first = {**CLEARS, "row": row, "part": DIV}
+    second = {"symbol": "N05", "kind": NOT_PAID, "source": "letter", "row": row, "part": "Bonus 1:4"}
+    got = go(tmp_path, {"N05": move(EX, 100.0, 80.0)}, rows=[("N05", row, None)] * 2, actions=[first, first, second])
+    assert Reason.UNDOCUMENTED_EVENT in got.reasons  # what became of the second bonus?
+
+
+def test_a_meeting_left_of_an_undated_row_needs_no_record(tmp_path):
+    row = f"Annual General Meeting/{DIV}"
+    got = go(tmp_path, {"N05": move(EX, 100.0, 80.0)}, rows=[("N05", row, None)], actions=[{**CLEARS, "row": row, "part": DIV}])
+    assert got.returns == FLAT
+
+
 def test_a_dividend_without_a_date_does_not_clear_an_undated_row(tmp_path):
     record = {k: v for k, v in CLEARS.items() if k != "ex_date"}
     assert Reason.UNDOCUMENTED_EVENT in undocumented_reasons(go(tmp_path, rows=[("N05", DIV, None)], actions=[record]))
@@ -354,8 +381,9 @@ def test_undated_rows_of_two_companies_with_two_texts(tmp_path):
     assert found == {(DIV, "INEB"), (other, "INEN07")}
 
 
-def test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date(tmp_path):
-    """INEA (Alpha) is N10 until STOP, INEB (Beta) from 25 sessions later. The row is Alpha's; the record states Beta, before it trades."""
+@pytest.mark.parametrize("company", ["Alpha Ltd.", "Gamma Ltd."])  # with Gamma's name the row may be either's
+def test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date(tmp_path, company):
+    """INEA (Alpha) is N10 until STOP, INEB (Beta) from 25 sessions later. The record of the row states Beta, before it trades."""
     later = at(STOP, 25)
 
     def lists(root):
@@ -364,11 +392,11 @@ def test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date(tmp_p
             text_of(f, lambda text: text.replace(",N10,N10 Company Ltd.,", f",N10,{company} Ltd.,"))
     got = go(tmp_path, {"N10": {d: 100.0 for d in DAYS if d < STOP or d >= later}}, isins={"N10": "INEB"}, edit=lists,
              renames=[(",INEB,", ",INEA,", lambda d: d < later)], isin_links=[link("INEA", "INEB", later, continuing=False)],
-             rows=[("N10", DIV, None, "Alpha Ltd.")], actions=[{**CLEARS, "symbol": "N10", "isin": "INEB"}],
+             rows=[("N10", DIV, None, company)], actions=[{**CLEARS, "symbol": "N10", "isin": "INEB"}],
              cessations=[paid_out(STOP, "N10", isin="INEA"), suspension(s="N10", isin="INEA")])
-    assert undocumented(got) == {"INEA"}  # the row is Alpha's by name, so the record does not clear it
+    assert company != "Alpha Ltd." or undocumented(got) == {"INEA"}  # its row by name, so the record does not clear it
     assert {p.security for p in got.loaded.problems if "first trades later" in p.detail} == {"INEA", "INEB"}
-    assert not got.loaded.actions.get("INEB")
+    assert not got.loaded.actions.get("INEB") and got.reasons
 
 
 def second(isin="INEPREF", series="P1"):
