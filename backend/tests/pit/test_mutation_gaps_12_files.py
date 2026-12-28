@@ -315,9 +315,9 @@ def test_the_audit_of_an_export_leaves_out_undated_rows(tmp_path):
 
 
 def test_an_undated_row_in_the_record_of_the_run(tmp_path):
-    got = go(tmp_path, rows=[("QQ", DIV, None)])
+    got = go(tmp_path, rows=[("QQ", DIV, None), ("QQ", DIV, EX)])
     rows = runner.build_record(got.prepared, Config())["unmatched_action_rows"]["rows"]
-    assert [(r["symbol"], r["ex_date"]) for r in rows] == [("QQ", None)]
+    assert {(r["symbol"], r["ex_date"]) for r in rows} == {("QQ", None), ("QQ", iso(EX))}
 
 
 @pytest.mark.parametrize("start, stops", [(ac.COVERAGE[1], True), (ac.COVERAGE[1] + timedelta(1), False)])
@@ -386,6 +386,24 @@ def test_a_record_that_quotes_another_company_s_undated_row_keeps_its_date(tmp_p
     assert company != "Alpha Ltd." or undocumented(got) == {"INEA"}  # its row by name, so the record does not clear it
     assert {p.security for p in got.loaded.problems if "first trades later" in p.detail} == {"INEA", "INEB"}
     assert not got.loaded.actions.get("INEB") and got.reasons
+
+
+@pytest.mark.parametrize("means, left", [("INEA", set()), ("INEB", {"INEA"})])
+def test_a_record_for_another_company_does_not_count_for_the_second_of_two_undated_rows(tmp_path, means, left):
+    """N10 is Alpha (INEA) until STOP and Beta (INEB) later. Alpha has two equal undated rows, so it needs two records."""
+    later = at(STOP, 25)
+
+    def lists(root):
+        for f in (root / "lists").iterdir():
+            company = "Alpha" if f.name[12:15] in ("Apr", "May", "Jun") else "Beta"
+            text_of(f, lambda text: text.replace(",N10,N10 Company Ltd.,", f",N10,{company} Ltd.,"))
+    one = {**CLEARS, "symbol": "N10"}
+    got = go(tmp_path, {"N10": {d: 100.0 for d in DAYS if d < STOP or d >= later}}, isins={"N10": "INEB"}, edit=lists,
+             renames=[(",INEB,", ",INEA,", lambda d: d < later)], isin_links=[link("INEA", "INEB", later, continuing=False)],
+             rows=[("N10", DIV, None, "Alpha Ltd.")] * 2,
+             actions=[{**one, "ex_date": iso(at(STOP, -40))}, {**one, "isin": means, "ex_date": iso(at(STOP, -40) if means == "INEA" else at(later, 9))}],
+             cessations=[paid_out(STOP, "N10", isin="INEA"), suspension(s="N10", isin="INEA")])
+    assert undocumented(got) == left
 
 
 def second(isin="INEPREF", series="P1"):

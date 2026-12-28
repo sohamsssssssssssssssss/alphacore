@@ -467,3 +467,9 @@ def test_a_company_that_trades_on_the_mark_after_its_cancellation_is_named():
 def test_a_reduction_on_the_mark_is_in_scope_from_its_document_on():
     m = world(flat(until=E), {}, [reduction(MARK, share=MARK + 9), cancelled(MARK + 2), suspended(S[E])])
     assert ("A", DOC) in {(s, first) for s, first, _ in walked(m).basis}
+
+
+def test_a_trade_right_after_a_reduction_and_its_cancellation_after_the_mark(side):
+    # it kept trading (A5 §1), so the reduction is an ordinary action and the cancellation takes its cash as well (A12, 11)
+    m = world(lambda i: 100.0 if i < E else 70.0 if i == MARK + 5 else None, {}, [reduction(MARK + 2), cancelled(MARK + 3), suspended(S[E])])
+    assert returns(m, side) == near(0, 0, -side[1])
