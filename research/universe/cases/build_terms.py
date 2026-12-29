@@ -336,7 +336,8 @@ def cessations(case):
         zero = {"cash_per_share": 0} if value(case, "cash_per_share") == 0 else {}
         out.append(record(case, used + (["cash_per_share"] if zero else []),
                           security=symbol, kind="cancelled", effective=need(case, when), **zero))
-    elif outcome == "continues":
+    elif outcome in ("continues", "none_documented"):
+        # A2 §§1–2 keep the suspension as carry evidence even without documented consideration.
         # the equity is not replaced; a documented change in the holder's own share count is a reduction
         if (value(case, "swap_new_shares") not in ABSENT and value(case, "acquirer_symbol") in ABSENT):
             out.append(record(case, ["effective_date", "swap_new_shares", "swap_old_shares"],

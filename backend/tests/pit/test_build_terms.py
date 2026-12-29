@@ -222,7 +222,7 @@ def test_unreadable_or_meeting_needs_part():
         assert records(run([c])[0], "actions")[0]["part"] == row.split("/ ")[-1]
 
 
-def test_verification_methods_and_absence():
+def test_verification_methods():
     c = swap(1)
     for method in ("text", "page image", "OCR", None):
         c["events"] = [dict(verified_by=method, quote_verified=True)]
@@ -232,8 +232,20 @@ def test_verification_methods_and_absence():
         else:
             with pytest.raises(ValueError, match="verified_by"):
                 run([c])
+
+
+def test_no_documented_payment_keeps_only_the_sourced_suspension():
     c = case(1, event_type="suspension", suspended_date="2013-05-02")
     c["facts"]["holder_outcome"] = {"value": "none_documented"}
+    files, refused, _ = run([c])
+    assert not refused and not files["open_cases.jsonl"]
+    assert records(files, "cessations") == [
+        dict(security=NAMES[1], kind="suspension", effective="2013-05-02",
+             source=f"https://example.invalid/suspended_date sha256 {SHA}")]
+    c["facts"]["suspended_date"]["quote_verified"] = False
+    with pytest.raises(ValueError, match="suspended_date.quote_verified"):
+        run([c])
+    del c["facts"]["suspended_date"]
     assert run([c])[1]
     c["facts"]["event_type"] = f("rename")
     assert set(run([c])[2].values()) == {"none"}
@@ -659,3 +671,11 @@ def test_cancelled_with_extra_cash_stops_before_open():
     c = case(1, holder_outcome="cancelled", additional_cash_per_share=1, open_="missing date")
     with pytest.raises(ValueError, match="conflicting"):
         run([c])
+
+
+@pytest.mark.parametrize("extra", [dict(suspended_date="DISPUTED"), dict(suspended_date="not found"),
+                                   dict(trade_for_trade_end="2013-09-30"), dict(event_type="capital_reduction")])
+def test_no_documented_payment_keeps_other_gaps_open(extra):
+    facts = dict(event_type="suspension", suspended_date="2013-05-02", holder_outcome="none_documented")
+    files, refused, _ = run([case(1, **(facts | extra))])
+    assert refused and files["open_cases.jsonl"] and not files["cessations.jsonl"]

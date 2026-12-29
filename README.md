@@ -97,8 +97,9 @@ or 3 starts on its export ex-date if present. Otherwise the start stays unknown.
 Under [Amendment 12 §8](research/MOMENTUM_12_1_PIT_AMENDMENT_12.md), put the exact export
 words in `part` on the documented `dividend_per_share`, `rights_issue_price` or no-effect
 `fact` for a compound or unreadable row. Missing coverage or an unreadable remainder
-leaves the whole case open. A missing holder outcome (`none_documented`) also stays
-open unless no record is needed. Optional `verified_by` accepts only `text` or `page image`.
+leaves the whole case open. Under A2 §§1–2, `none_documented` preserves
+verified suspension dates for carry and leaves valuation to the terminal rule. A missing
+or disputed required suspension date keeps the case open. Optional `verified_by` accepts only `text` or `page image`.
 Conflicting swap, cash or cancellation outcomes and positive cash on cancellation stop the build.
 No extra record is needed for an export row that already states its terms (A5 §4),
 a continuing scheme handled by the export (A5 §1), a rename or no cessation (A2 §1),
