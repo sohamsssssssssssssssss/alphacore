@@ -102,3 +102,27 @@ def test_review_coverage():
     searches = rows("search_log.csv")
     assert len(searches) == 28 and all(r["finder"] and r["checker"] for r in searches)
     assert {r["case"] for r in rows("pr62_comparison.csv")} == {c["id"] for c in cases}
+
+
+def test_suspension_evidence_matches_the_review():
+    import csv
+    import json
+
+    root = Path(v.__file__).resolve().parent
+    with (root / "pr62_comparison.csv").open() as file:
+        status = {r["case"]: r["A12"] for r in csv.DictReader(file)}
+    expected = []
+    for c in json.loads((root / "cases.json").read_bytes()):
+        if c["facts"].get("holder_outcome", {}).get("value") != "none_documented":
+            continue
+        if status[c["id"]] != "record":
+            continue
+        for episode in c.get("suspensions") or [c["facts"]]:
+            f = episode["suspended_date"]
+            assert f["quote_verified"] is True and f["quote"].strip()
+            expected.append((c["id"], f["value"], f["file"], str(f["page"]), f["verified_by"]))
+    assert ("L2-SHILPI", "2019-05-16") in [row[:2] for row in expected]
+    with (root / "suspension_evidence.csv").open() as file:
+        rows = csv.reader(file)
+        next(rows)
+        assert sorted(tuple(row[:5]) for row in rows) == sorted(expected)

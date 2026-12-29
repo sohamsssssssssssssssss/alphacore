@@ -1,7 +1,6 @@
 id,symbol,reason
 L1-GRINFRA-2022-11-17,GRINFRA,event_type: none_declared
 L1-MOIL-2022-02-17,MOIL,"the documents give ex-date 2022-02-24, the export row 2022-02-17"
-L2-ABGSHIP,ABGSHIP,holder_outcome: none_documented
 L2-ADVANTA,ADVANTA,merger also issues 3 UPL preference shares per share to equity holders; a swap record holds only the acquirer's shares and cash
 L2-ALOKTEXT,ALOKTEXT,capital reduction with no dated ratio and no export row that states it
 L2-AMTEKAUTO,AMTEKAUTO,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
@@ -9,54 +8,23 @@ L2-BRFL,BRFL,traded weekly after the suspension; no document gives the date of t
 L2-CAIRN,CAIRN,merger also issues redeemable preference shares to equity holders; a swap record holds only the acquirer's shares and cash
 L2-CASTEXTECH,CASTEXTECH,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
 L2-CASTROL,CASTROL,cash_available_date: not found
-L2-COFFEEDAY,COFFEEDAY,holder_outcome: none_documented
-L2-COREEDUTEC,COREEDUTEC,holder_outcome: none_documented
-L2-COX&KINGS,COX&KINGS,holder_outcome: none_documented
 L2-DALMIABHA,DALMIABHA,Scheme implementation does not date the acquirer face value reduction separately
 L2-DHFL,DHFL,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
-L2-DRDATSONS,DRDATSONS,holder_outcome: none_documented
-L2-ELDERPHARM,ELDERPHARM,holder_outcome: none_documented
 L2-ESSAROIL,ESSAROIL,amount and payment date of the additional cash
 L2-FKONCO,FKONCO,offer_paid_by: not found
-L2-FRETAIL,FRETAIL,holder_outcome: none_documented
 L2-FUTUREVENT,FUTUREVENT,capital reduction with no dated ratio and no export row that states it
-L2-GAMMONIND,GAMMONIND,holder_outcome: none_documented
-L2-GEODESIC,GEODESIC,holder_outcome: none_documented
 L2-GEOMETRIC,GEOMETRIC,merger also issues 3D PLM preference or equity shares to equity holders; a swap record holds only the acquirer's shares and cash
 L2-GITANJALI,GITANJALI,traded weekly after the suspension; no document gives the date of the later stop
-L2-GTOFFSHORE,GTOFFSHORE,holder_outcome: none_documented
-L2-GUJNRECOKE,GUJNRECOKE,holder_outcome: none_documented
 L2-HEXAWARE,HEXAWARE,offer_paid_by: not found
-L2-INNOIND,INNOIND,holder_outcome: none_documented
-L2-IVRCLINFRA,IVRCLINFRA,holder_outcome: none_documented
-L2-JBFIND,JBFIND,holder_outcome: none_documented
 L2-JPINFRATEC,JPINFRATEC,cash_per_share: not found
-L2-KEMROCK,KEMROCK,holder_outcome: none_documented
-L2-KGL,KGL,holder_outcome: none_documented
 L2-KWALITY,KWALITY,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
-L2-LITL,LITL,holder_outcome: none_documented
-L2-MANPASAND,MANPASAND,holder_outcome: none_documented
 L2-MAXINDIA,MAXINDIA,merger also issues 1 Advaita share per 5 shares to equity holders; a swap record holds only the acquirer's shares and cash
-L2-MERCATOR,MERCATOR,holder_outcome: none_documented
 L2-MONSANTO,MONSANTO,shares_available_date: not found
-L2-NITINFIRE,NITINFIRE,holder_outcome: none_documented
 L2-OPTOCIRCUI,OPTOCIRCUI,traded weekly after the suspension; no document gives the date of the later stop
-L2-ORBITCORP,ORBITCORP,holder_outcome: none_documented
 L2-POLARIS,POLARIS,offer_paid_by: not found
-L2-PSL,PSL,holder_outcome: none_documented
-L2-REIAGROLTD,REIAGROLTD,holder_outcome: none_documented
-L2-SECURKLOUD,SECURKLOUD,holder_outcome: none_documented
-L2-SHILPI,SHILPI,holder_outcome: none_documented
-L2-SHREEASHTA,SHREEASHTA,holder_outcome: none_documented
-L2-SHRENUJ,SHRENUJ,holder_outcome: none_documented
 L2-SINTEX,SINTEX,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
-L2-SKUMARSYNF,SKUMARSYNF,holder_outcome: none_documented
 L2-SUJANATOW,SUJANATOW,effective_date: not found
 L2-SUPPETRO,SUPPETRO,cash_available_date: not found
-L2-SUPREMEINF,SUPREMEINF,holder_outcome: none_documented
 L2-TUBEINVEST,TUBEINVEST,capital reduction with no dated ratio and no export row that states it
-L2-TULIP,TULIP,holder_outcome: none_documented
-L2-UBHOLDINGS,UBHOLDINGS,holder_outcome: none_documented
 L2-UTTAMSTL,UTTAMSTL,"cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
 L2-VARUNSHIP,VARUNSHIP,effective_date: not found
-L2-VIDEOIND,VIDEOIND,holder_outcome: none_documented

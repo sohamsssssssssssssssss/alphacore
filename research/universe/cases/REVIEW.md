@@ -1,19 +1,23 @@
 # Offline review of the 147 cases, 29 December 2026
 
-The draft uses converter a4aa2d5 with cases 7647370. No market files or real run.
+The draft uses converter 731d9b2 with cases 7647370. No market files or real run.
 [PR #62 comparison](pr62_comparison.csv) gives each case, the rule or missing evidence and the records withheld.
 [Open cases](not_converted.csv) gives the converter's reasons.
 
 | Result | PR #62 | Amendment 12 |
 |---|---:|---:|
-| Record | 84 | 51 |
+| Record | 84 | 83 |
 | None needed | 35 | 35 |
-| Open | 28 | 61 |
+| Open | 28 | 29 |
 | Blocked | 0 | 0 |
 
 All 28 previously open cases remain open. A10 §6 now writes each unresolved case to open_cases.jsonl.
-Another 32 lost their suspension records because an undocumented holder outcome cannot establish what the holder received. DALMIABHA is the other change to open.
-Of the 51 retained cases, four add exact A12 §8 words to six actions. JSWENERGY quotes the zero in the export but the document gives 0.50. NFL names the whole unreadable row. LAKSHVILAS and SINTEX separate the dividend from the rights. DISHMAN and GDL add first listing dates and sources for DCAL and GATEWAY from the NSE equity list. The other 45 records by case agree. All 35 cases requiring no record agree.
+DALMIABHA is the only case that moved from a record to open.
+
+Under A2 §§1–2, a verified suspension supports carrying a frozen holding. If no payment to holders is documented, the terminal rule applies. A10 §6 still covers missing facts about known events.
+All 32 affected companies retain their [42 suspension records](suspension_evidence.csv), identical to PR #62. Ten have two episodes. Each cited file matched its SHA-256. The saved text matched 41 quotes, including SHILPI on 16 May 2019. The TULIP notice on page 1 confirms 9 September 2014 by image. In worksheet 3, KGL cell E6 uses shared string 159 (13-Apr-21) and FRETAIL E21 contains serial 45506 (2 August 2024, after the window). These records establish no payout, swap or cancellation.
+
+Of the 83 retained cases, four add exact A12 §8 words to six actions. JSWENERGY quotes the zero in the export but the document gives 0.50. NFL names the whole unreadable row. LAKSHVILAS and SINTEX separate the dividend from the rights. DISHMAN and GDL add first listing dates and sources for DCAL and GATEWAY from the NSE equity list. The records for the other 77 cases agree. All 35 cases requiring no record agree.
 
 ## Evidence
 
@@ -21,7 +25,7 @@ Of the 51 retained cases, four add exact A12 §8 words to six actions. JSWENERGY
 Nineteen terms dates and POLARIS's announcement date have their own same-file page and quotation. PUNJLLOYD page 8 dates the order. BHARATFIN page 1 says 8,96,17,781. VIDEOIND worksheet 4 cell F6 points to shared string 205. Its text and spreadsheet date still disagree.
 JSWENERGY's dividend evidence replaces the generic AGM quotation. NFL gave only a deadline. SHILPI's column is liquidation. The general heading, dissemination-board text and delisting notice did not independently prove compulsory delisting, holder consideration or non-resumption. Those four unsupported citations were withdrawn.
 
-[Search history](search_log.csv) transcribes prior finder and checker logs from case-docs/out for the 27 unquoted outcomes and DALMIABHA. Of the 27, 21 stay open and six need no record under A2 §1 (rename or no cessation).
+[Search history](search_log.csv) transcribes prior finder and checker logs from case-docs/out for the 27 unquoted outcomes and DALMIABHA. Of the 27, 20 have suspension records under A2 §§1–2 and six need no record under A2 §1 (rename or no cessation). OPTOCIRCUI was already open in PR #62 because weekly trading resumed and the later stop date is missing.
 DALMIABHA's saved SEBI scheme (371a07285a06768f.pdf, p. 20 §13.3.1) states 5,69,00,220 shares both before and after the face value falls from Rs 10 to Rs 2. The NSE letter (f826a8116cfc248e.pdf, p. 1) dates implementation to 30 October 2018. Neither quotation separately dates the reduction. The combined claim remains unresolved.
 
 ## Image audit
