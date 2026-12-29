@@ -21,7 +21,8 @@ TABLE = {
     Reason.DUPLICATE_ROW: ("The price files give two rows for one day.", SOURCE + "which row is right."),
     Reason.UNEXPLAINED_ISIN_CHANGE: ("An identifier change has no source.", SOURCE + "the change of identifier."),
     Reason.MULTIPLE_SUCCESSORS: ("A name has more than one successor.", SOURCE + "the successor."),
-    Reason.UNMATCHED_SYMBOL: ("A listed symbol matches no price series.", SOURCE + "the symbol in the price files."),
+    Reason.UNMATCHED_SYMBOL: ("A symbol does not lead to one company in the price files.",
+                              SOURCE + "the company, by its ISIN, or its change of symbol."),
     Reason.UNMATCHED_ACTION_ROW: ("An action row matches no single security.", SOURCE + "which security it is."),
     Reason.UNRESOLVED_RECORDS: ("Records of one event disagree.", SOURCE + "the terms."),
     Reason.UNDOCUMENTED_EVENT: ("An action has no ex-date.", SOURCE + "the ex-date."),
@@ -36,7 +37,8 @@ TABLE = {
     Reason.PREVCLOSE_MISMATCH: ("An action does not agree with the price file.", SOURCE + "the terms."),
     Reason.UNMATCHED_FACTOR: ("The price file shows a factor no action explains.", SOURCE + "the action."),
     Reason.DIRECTION: ("A price moved against the direction of an action.", SOURCE + "the terms."),
-    Reason.MISSING_ACTION: ("An action is missing from the export.", SOURCE + "the action."),
+    Reason.MISSING_ACTION: ("An action is missing from the export.",
+                            SOURCE + "the action, or that the number of shares did not change."),
     Reason.MISSING_ACTION_UNCHECKED: ("A large price move has no action.", "The Bc file and circulars for that date."),
     Reason.TWO_ISINS: ("A name has two identifiers on one date.", SOURCE + "which identifier applies."),
     Reason.SHARED_SYMBOL: ("Two securities share a symbol.", SOURCE + "which security it is."),
@@ -105,7 +107,7 @@ def rows(market, symbol, data, walk):
         found.add((name or "-", on.isoformat() if on else "-", event, sentence, document))
 
     for p in data:
-        s = next((s for s in market.rows if p.on and symbol(s, p.on) == p.symbol), None)
+        s = p.security if p.security in market.rows else next((s for s in market.rows if p.on and symbol(s, p.on) == p.symbol), None)
         add(p, p.symbol, p.on, _records(market, s) if s is not None else [])
     for p in walk:
         if p.case:  # dated by its own `from`

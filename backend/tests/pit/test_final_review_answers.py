@@ -390,7 +390,7 @@ def test_the_company_name_picks_the_other_holder():
 
 
 def test_a_company_name_two_holders_share_is_no_match():
-    assert mapped("Co Ltd.", {"old": "Co Ltd.", "new": "Co Ltd."}) == ([], [(Reason.UNMATCHED_SYMBOL, "AAA")])
+    assert mapped("Co Ltd.", {"old": "Co Ltd.", "new": "Co Ltd."}) == ([], [(Reason.UNMATCHED_SYMBOL, "AAA")] * 2)  # one each (A12, 4)
 
 
 def test_a_pdf_list_names_a_holder_whose_row_ends_in_an_industry():

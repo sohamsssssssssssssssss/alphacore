@@ -536,6 +536,8 @@ class Portfolio:
             return None
         cancelled = [r for r in records if r.kind == "cancelled"]
         if cancelled:
+            if any(r.kind == "swap" for r in records):      # A12, answer 4
+                raise ReferenceAbort(f"{name}: a swap and a cancellation")
             first = min(cancelled, key=lambda r: r.effective)
             if first.effective > day:
                 raise ReferenceUnsure(f"{name}: consideration due before a later documented cancellation")

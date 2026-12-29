@@ -906,13 +906,12 @@ def test_a_notice_on_a_closed_day_and_an_acquirer_event_on_its_session():
 
 # ---------------------------------------------------------------- found by the fourth review
 
-def test_a_part_of_a_swap_into_the_company_s_own_shares_at_the_mark(side):
-    # nothing closes from the effective date on: the new shares are worth 0 and the paid 30 counts (A11 8, 14)
+def test_a_part_of_a_swap_into_the_company_s_own_shares_at_the_mark():
+    # Amendment 12, 10: a swap that names the company itself always aborts, whatever its parts paid
     at = E3 + 5
     own = swap(S[at], 1.0, S[at], "A", parts=(cash_part(30.0, S[at + 3]),))
     m = world(flat(until=at), {}, [own])
-    assert returns(m, side) == near(0, 0, -0.7 * side[1])
-    assert simulator.simulate(m, side[0]).parts == [{"security": "A", "part": "cash", "counted": [(S[at + 3], "cash", 30.0)]}]
+    assert reasons(m) == {Reason.NO_ACQUIRER_CLOSE}
 
 
 @pytest.mark.parametrize("first", [MARK, MARK + 3])

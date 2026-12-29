@@ -97,6 +97,7 @@ class Market:
     part_company: dict = field(default_factory=dict)  # (isin, series) -> id of the company, if it is one of rows
     part_issuers: dict = field(default_factory=dict)  # (isin, series) -> {id of a company that may have issued it}
     open_cases: dict = field(default_factory=dict)    # id -> [OpenCase]
+    link_dates: dict = field(default_factory=dict)    # id -> {date of an ISIN change whose share ratio nothing gives} (A12, 12)
 
 
 @dataclass(frozen=True)

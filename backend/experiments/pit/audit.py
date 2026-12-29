@@ -64,7 +64,7 @@ def audit(exports, lists, chain=(), manifest=None, symbolchange=None, excluded=(
     spans = [(a, b) for a, b, _ in known.values()]
     read = {p: ac.read_action_export(p.read_text("utf-8-sig")) for p in exports + chain}
     every = [{**r, "source": p.name, "file": p.as_posix(), "retrieved": known[p][2] if p in known else None}
-             for p, rows in read.items() for r in rows]
+             for p, rows in read.items() for r in rows if r["ex_date"]]
     history = ac.RowHistory(every, changes)
 
     def key(symbol, on):

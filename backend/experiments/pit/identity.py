@@ -35,6 +35,7 @@ class IsinLink:
     kind: str
     source: str
     continuing: bool = True
+    count_unchanged: str = ""  # the official document that says the share count did not change (Amendment 12, 12)
 
 
 def read_symbol_changes(text):
@@ -124,22 +125,23 @@ def build_chains(observations, changes, links):
     successors = {}
     for k in continuing:
         successors.setdefault(k.old, set()).add(k.new)
+    for k in sorted(continuing, key=lambda k: k.effective):
+        if (k.old, k.new) not in merged:
+            parent[find(k.new)] = find(k.old)
     for isin, others in successors.items():
         if len(others) > 1:
             symbol = name_of.get(isin, (isin, None))[0]
             # undated: the chain shapes every date of this security's history
             problems.append(Problem(Reason.MULTIPLE_SUCCESSORS, f"{isin} has two successors: {sorted(others)}",
-                                    symbol))
-    for k in sorted(continuing, key=lambda k: k.effective):
-        if (k.old, k.new) not in merged:
-            parent[find(k.new)] = find(k.old)
+                                    symbol, security=find(isin)))
 
     last = {}
     for day, symbol, isin in observations:
         key = canonical(symbol, day, changes)
         prev = last.get(key)
         if prev and prev != isin and find(prev) != find(isin) and (prev, isin) not in successors_documented:
-            problems.append(Problem(Reason.UNEXPLAINED_ISIN_CHANGE, f"{prev} -> {isin}", symbol, day))
+            problems.append(Problem(Reason.UNEXPLAINED_ISIN_CHANGE, f"{prev} -> {isin}", symbol, day,
+                                    security=find(prev)))
         last[key] = isin
     linked = {isin for k in continuing for isin in (k.old, k.new)}
     return Chains({isin: find(isin) for isin in set(name_of) | linked}, problems)
