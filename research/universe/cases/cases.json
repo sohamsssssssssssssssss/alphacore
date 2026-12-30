@@ -23887,13 +23887,13 @@
     "value": "2019-02-14",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MANDHANA&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. February 14, 2019 (i.e. closing hours of trading on February 13, 2019) on account of Reduction of Share Capital",
+    "quote": "MANDHANA: Members of the Exchange are hereby informed that the trading in Equity Shares of Mandhana Industries Limited shall be suspended w.e.f. February 14, 2019 (i.e. closing hours of trading on February 13, 2019) on account of Reduction of Share Capital ... \"sm_isin\":\"INE087J01010\"",
     "sha256": "c40fb639db85e916c4af18bd18a66ac757e5ba12751c286ebc7b54649f1588c1",
     "retrieved_utc": "2026-12-24T17:25:03+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/c40fb639db85e916.json",
-    "verified_by": "page image"
+    "verified_by": "text"
    },
    "last_trade_date": {
     "value": "2019-02-13",

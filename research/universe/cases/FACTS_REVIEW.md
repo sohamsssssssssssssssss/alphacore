@@ -179,3 +179,7 @@ The 9 November 2021 NSE notice identifies the Tata Steel scheme and suspends equ
 ## L2-WYETH
 
 The 3 December 2014 NSE notice identifies the Pfizer scheme and suspends equity trading from 10 December 2014. The notice gives 9 December as the final trading close. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
+
+## L2-MANDHANA
+
+Still open. NSE suspension metadata identifies INE087J01010. NSE/CML/41178 p. 2 identifies MIL under INE087J01028 with 3,314,295 securities. Page 3 documents the reduction (one tenth with fractions rounded up). Separate raw extraction and OCR agree with the identifiers and count. Checked saved notices and searched BSE, SEBI, NSDL, CDSL and registrar filings for the pair. No notice found expressly linking or distinguishing both identifiers. No continuity inferred.
