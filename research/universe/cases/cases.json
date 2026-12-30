@@ -6300,11 +6300,11 @@
     "value": "2018-12-28",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CAPF&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Capital First Limited shall be suspended w.e.f. December 28, 2018 (i.e. closing hours of trading on December 27, 2018)",
+    "quote": "CAPF: Members of the Exchange are hereby informed that the trading in Equity Shares of Capital First Limited shall be suspended w.e.f. December 28, 2018 (i.e. closing hours of trading on December 27, 2018) on account of Composite Scheme of Amalgamation of Capital First Limited with IDFC Bank Limited",
     "sha256": "9e5413fb501f819b121e3ff86bd0c646a4205621fcb2f09a601c1acc871e3ea5",
     "retrieved_utc": "2026-12-24T17:15:12+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/9e5413fb501f819b.json",
     "verified_by": "text"
    },

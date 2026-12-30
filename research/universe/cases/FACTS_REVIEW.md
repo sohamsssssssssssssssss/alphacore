@@ -151,3 +151,7 @@ NSE’s 1 August notice identifies one scheme suspension on 8 August. NSE/CML/39
 ## L2-ABIRLANUVO
 
 The saved NSE member notice dated 22 June 2017 ties the 5 July suspension to the Grasim scheme. The 11 July Grasim allotment filing p. 1 confirms the adjusted share basis, 15 INR 2 shares for 10 INR 10 shares. Separate OCR and image agree. No second suspension in the saved announcement range.
+
+## L2-CAPF
+
+The 20 December 2018 NSE notice identifies the IDFC Bank scheme and suspends equity trading from 28 December 2018. Both saved announcement windows were checked. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
