@@ -1,8 +1,23 @@
-# Offline review of the 147 cases, 29 December 2026
+# Offline review of the 147 cases
+
+## 30 December 2026 draft
+
+| Result | 29 December baseline | Current draft |
+|---|---:|---:|
+| Record | 83 | 96 |
+| None needed | 35 | 35 |
+| Open | 29 | 16 |
+| Total | 147 | 147 |
+
+[Current open cases](not_converted.csv) lists the converter's reasons. [Company evidence](FACTS_REVIEW.md) and the [NSE page list](NSE_PAGES.md) document outstanding checks, including for companies with a draft record.
+
+The converter is unchanged. The case input SHA-256 is `60564b14a2697c45fe48b8f32403e4c9428a7c7795e121b473a56577547d0393`.
+
+## 29 December 2026 baseline
 
 The draft uses converter 731d9b2 with cases 7647370. No market files or real run.
 [PR #62 comparison](pr62_comparison.csv) gives each case, the rule or missing evidence and the records withheld.
-[Open cases](not_converted.csv) gives the converter's reasons.
+The baseline reasons are in the 29 December comparison.
 
 | Result | PR #62 | Amendment 12 |
 |---|---:|---:|

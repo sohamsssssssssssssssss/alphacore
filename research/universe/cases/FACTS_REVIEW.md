@@ -68,7 +68,7 @@ The saved NSE member notice confirms the scheme suspension from 14 March, checke
 
 ## L2-MAXINDIA
 
-Still open for listing notice and capital comparison. The 1 June filing p. 1 gives one Advaita share per five old shares. The saved NSE list (EQUITY_L.csv, MAXIND) dates its listing to 28 August 2020. The secondary security format has no listing date field. No dividend row for MAXIND in the 2020–23 NSE exports. The 26 July 2022 capital reduction is a separate event and cannot be encoded as a dividend. The sole scheme suspension located took effect 12 June 2020.
+The Advaita leg is documented for the draft. The exchange admission notices and the MAXHEALTH capital comparison remain outstanding. The 1 June filing p. 1 gives one Advaita share per five old shares. The saved NSE list (EQUITY_L.csv, MAXIND) dates its listing to 28 August 2020. The secondary security format has no listing date field. No dividend row for MAXIND in the 2020–23 NSE exports. The 26 July 2022 capital reduction is a separate event and cannot be encoded as a dividend. The sole scheme suspension located took effect 12 June 2020.
 
 MAXHEALTH appears in the same list on 21 August 2020. Its FY20 report PDF p. 47 shows 904,532,524 shares of INR 10 after scheme allotment. The list supplies no share count. Searched BSE and Max Healthcare for the admission notice. Text, OCR and a page check agree on capital. Parsed and raw NSE records agree on the other dates, ISIN and series.
 
