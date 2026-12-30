@@ -65,3 +65,9 @@ The secondary security format cannot express mutually exclusive holder classes o
 Still open. The 1 April 2016 board outcome p. 3 §9.2.1 specifies one 3D PLM preference share per old share for residents. The final 2 March 2017 filing pp. 2–3 §7 assigns residents redeemable preference shares and nonresidents unlisted equity. Listing approval was pending. PDF text and separate OCR agree. The format cannot express this choice. No class selected.
 
 The saved NSE member notice confirms the scheme suspension from 14 March, checked in parsed and raw text. No second suspension found. Searched BSE, HCL and Dassault for listing, dividend and redemption evidence. The HCL scheme download failed and Dassault refused the request. No verified payment terms were recovered.
+
+## L2-MAXINDIA
+
+Still open for listing notice and capital comparison. The 1 June filing p. 1 gives one Advaita share per five old shares. The saved NSE list (EQUITY_L.csv, MAXIND) dates its listing to 28 August 2020. The secondary security format has no listing date field. No dividend row for MAXIND in the 2020–23 NSE exports. The 26 July 2022 capital reduction is a separate event and cannot be encoded as a dividend. The sole scheme suspension located took effect 12 June 2020.
+
+MAXHEALTH appears in the same list on 21 August 2020. Its FY20 report PDF p. 47 shows 904,532,524 shares of INR 10 after scheme allotment. The list supplies no share count. Searched BSE and Max Healthcare for the admission notice. Text, OCR and a page check agree on capital. Parsed and raw NSE records agree on the other dates, ISIN and series.

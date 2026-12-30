@@ -24734,11 +24734,11 @@
     "value": "2020-06-12",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MAXINDIA&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "trading in Equity Shares of Max India Limited shall be suspended w.e.f. June 12, 2020 (i.e. closing hours of trading on June 11, 2020) on account of Scheme of Amalgamation and Arrangement",
+    "quote": "trading in Equity Shares of Max India Limited shall be suspended w.e.f. June 12, 2020 (i.e. closing hours of trading on June 11, 2020) on account of Scheme of Amalgamation and Arrangement with Advaita Allied Health Services Limited and with Max Healthcare Institute Limited.",
     "sha256": "67e8d3114909a26ec5d437f8529658cadb6a60c60114036fa904f726cf9f706e",
     "retrieved_utc": "2026-12-24T17:26:44+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/67e8d3114909a26e.json",
     "verified_by": "text"
    },
@@ -25089,7 +25089,50 @@
   ],
   "open": "merger also issues 1 Advaita share per 5 shares to equity holders; a swap record holds only the acquirer's shares and cash",
   "disputed_fields": [],
-  "missing_fields": []
+  "missing_fields": [],
+  "parts": [
+   {
+    "type": "security",
+    "payments": [],
+    "units": {
+     "value": 0.2,
+     "url": "https://nsearchives.nseindia.in/corporate/MAXINDIA_01062020145346_DISMAXRECDATEINTIMATION01062020.pdf",
+     "page": "1",
+     "quote": "1 Equity Share, of a face value of Rs. 10 each, fully paid up. of the Advaita Allied Health Services Limited for every 5 Equity Shares, of a face value of Rs. 2 each, fully paid up held by them in Max India",
+     "why": "One continuous passage states both ratios; the two readings say the same.",
+     "decided_by": "document and independent extraction",
+     "sha256": "6acc3e1a63e37b19ee4e7cdfd0ccc8674c1f48dc06b54861894f7cd3cec1ceda",
+     "retrieved_utc": "2026-12-24T17:08:01+00:00",
+     "file": "sources/6acc3e1a63e37b19.pdf",
+     "verified_by": "text",
+     "quote_verified": true
+    },
+    "isin": {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "file": "sources/c072fceaa325bbd3.dat",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "value": "INE0CG601016",
+     "page": "1",
+     "quote": "MAXIND,Max India Limited,EQ,28-AUG-2020,10,1,INE0CG601016,10",
+     "decided_by": "document and independent extraction",
+     "verified_by": "text",
+     "quote_verified": true
+    },
+    "series": {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "file": "sources/c072fceaa325bbd3.dat",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "value": "EQ",
+     "page": "1",
+     "quote": "MAXIND,Max India Limited,EQ,28-AUG-2020,10,1,INE0CG601016,10",
+     "decided_by": "document and independent extraction",
+     "verified_by": "text",
+     "quote_verified": true
+    }
+   }
+  ]
  },
  {
   "id": "L2-MERCATOR",
