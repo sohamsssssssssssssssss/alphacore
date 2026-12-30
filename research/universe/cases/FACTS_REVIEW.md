@@ -171,3 +171,7 @@ The 4 June 2013 NSE notice identifies the JSW Steel scheme and suspends equity t
 ## L2-RANBAXY
 
 The 25 March 2015 NSE notice identifies the Sun Pharmaceuticals scheme and suspends equity trading from 6 April 2015. The stated 1 April close and 6 April suspension are distinct. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
+
+## L2-TATASTLBSL
+
+The 9 November 2021 NSE notice identifies the Tata Steel scheme and suspends equity trading from 15 November 2021. The earlier 25 April 2013 notice in 28c99a51eeaac799.json applies to partly paid Bhushan Steel E1 shares and call money. It is a separate instrument. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.

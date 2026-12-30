@@ -37179,11 +37179,11 @@
     "value": "2021-11-15",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TATASTLBSL&from_date=01-04-2019&to_date=31-12-2021",
     "page": "1",
-    "quote": "shall be suspended w.e.f. November 15, 2021 (i.e., closing hours of trading on November 12, 2021) on account of Scheme of Amalgamation of the Company with Tata Steel Limited.",
+    "quote": "Members of the Exchange are hereby informed that the trading in Equity Shares of Tata Steel BSL Limited shall be suspended w.e.f. November 15, 2021 (i.e., closing hours of trading on November 12, 2021) on account of Scheme of Amalgamation of the Company with Tata Steel Limited.",
     "sha256": "cd65d9bafbd70afa7c7f56cac4e34efe992f47cb03131ecb2bb03f46a4946f23",
     "retrieved_utc": "2026-12-25T05:38:16+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/cd65d9bafbd70afa.json",
     "verified_by": "text"
    },
