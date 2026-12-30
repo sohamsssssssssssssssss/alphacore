@@ -7,3 +7,4 @@
 - L2-MONSANTO — still open: needs NSE website. Look for permitted trading in the additional BAYERCROP shares issued to Monsanto holders following BSE approval on 14 November 2019. Also check the BSE admission notice for 506285.
 - L2-BRFL — still open: needs NSE website. Find the BRFL end-of-weekly-trading notice after 12 December 2022 and any subsequent exchange withdrawal or capital cancellation notice for INE589G01011.
 - L2-GITANJALI — still open: needs NSE website. Find the order ending GITANJALI weekly trading after 1 April 2019 and the final decision on the 6 June 2019 proposed compulsory delisting, INE346H01014.
+- L2-OPTOCIRCUI — still open: needs NSE website. Find the OPTOCIRCUI circular ending weekly trading after 23 May 2022 and any subsequent withdrawal notice for INE808B01016.

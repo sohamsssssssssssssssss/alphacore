@@ -83,3 +83,7 @@ Still open. NSE SOP Suspended F37 gives 12 December 2022 as the last trading day
 ## L2-GITANJALI
 
 Still open. NSE SOP Suspended F8 dates the last trading day to 1 April 2019. XML and the workbook agree. Checked CML38635, the proposed delisting, the 7 February 2024 liquidation order, the later NSE continuation notice and IBBI and BSE for a final withdrawal. A continued suspension for liquidation does not date the end of the earlier weekly sessions or extinguish the shares.
+
+## L2-OPTOCIRCUI
+
+Still open. NSE SOP Suspended F35 gives 23 May 2022 as the last trading day. Workbook and XML agree. CML49887 allows limited weekly sessions. CML50260 refers to the prior suspension. Neither names a later stop. Checked the December 2022 insolvency filing and searched IBBI and BSE for a plan, final delisting or cancellation. The existing November 2021 effective date describes the first suspension only.
