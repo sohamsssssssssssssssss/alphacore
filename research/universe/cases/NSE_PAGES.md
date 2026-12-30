@@ -12,3 +12,4 @@
 - L2-VARUNSHIP — still open: needs NSE website. Check VARUNSHIP, Varun Global and Varun Resources for the composite scheme implementation announcement, final conditions or waiver confirmation and new-share admission circulars around the July 2015 record date.
 - L2-ALOKTEXT — still open: needs NSE website. Find the ALOKTEXT to ALOKINDS reduction implementation or resumption circular after 31 January 2020 stating the operative date for the unchanged share count.
 - L2-FUTUREVENT — still open: needs NSE website. Find the June 2013 NSE capital reduction ex-date notice for Future Ventures India (FUTUREVENT, later FCONSUMER), record date 24 June.
+- L2-TUBEINVEST — still open: needs NSE website. Find the NSE demerger and reduction ex-date circular for TUBEINVEST (504973, INE149A01025), record date 28 August 2017, including the later TI Financial Holdings name.

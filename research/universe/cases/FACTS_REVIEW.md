@@ -111,3 +111,7 @@ Still open. The 2021–22 report pp. 15, 35 and 143 confirms INR 6 per share was
 ## L2-FUTUREVENT
 
 Still open. Scheme §51.1 confirms the INR 10 to INR 6 face-value reduction, verified by text, page image and separate OCR. The one-for-31 FLFL distribution is a different event. The saved 2013 action export, including FCONSUMER, and BSE and Future Consumer searches gave no explicit reduction ex-date. The 21 June suspension is insufficient.
+
+## L2-TUBEINVEST
+
+Still open. The 11 August filing confirms one continuing share and one resulting share per old share. Separate OCR agrees with the image. Checked the saved 2017 action export and BSE’s 18 August index release. The 24 August suspension and index adjustment do not independently establish the security ex-date.

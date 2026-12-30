@@ -38172,6 +38172,19 @@
     "file": "sources/71335f75c50f047b.zip",
     "quote_verified": true,
     "verified_by": "page image"
+   },
+   "basis_confirmed": {
+    "value": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company – a) 1 (One) fully paid equity share of the Company of face value of Re.1/-; and b) 1 (One) fully paid up equity share of Re.1/- of the Resulting Company",
+    "url": "https://nsearchives.nseindia.in/corporate/TUBEINVEST_14082017092547.zip",
+    "page": "TUBEINVEST.pdf#1",
+    "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company – a) 1 (One) fully paid equity share of the Company of face value of Re.1/-; and b) 1 (One) fully paid up equity share of Re.1/- of the Resulting Company",
+    "why": "One passage of the record date letter gives both legs; A and B say the same (the page image was checked).",
+    "decided_by": "document and independent extraction",
+    "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
+    "retrieved_utc": "2026-12-24T17:11:35+00:00",
+    "file": "sources/71335f75c50f047b.zip",
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
