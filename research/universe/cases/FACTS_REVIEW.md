@@ -33,3 +33,7 @@ NSE’s 1 December member announcement expressly ties the 8 December 2022 withdr
 ## L2-ESSAROIL
 
 The post-offer announcement p. 2 sets 5 January 2016 as the payment deadline for accepted tenders. Essar’s 12 December 2017 corporate release confirms disbursement on 11 December at INR 76.41 per tendered share. The October INR 75.48 figure was prospective. The cash part records the actual payment once. All three values agreed on independent extraction from the PDF image and saved HTML.
+
+## L2-FKONCO
+
+The 31 October post-offer announcement p. 1 expressly sets the dispatch deadline for accepted bids. PDF text and independent OCR both give 7 November 2013. The later residual exit window is separate.

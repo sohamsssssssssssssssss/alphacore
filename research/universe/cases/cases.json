@@ -12736,6 +12736,18 @@
     "file": "sources/5881502eac6b4033.zip",
     "verified_by": "text",
     "quote_verified": true
+   },
+   "offer_paid_by": {
+    "value": "2013-11-07",
+    "url": "https://nsearchives.nseindia.com/corporate/freseniusFKO_31102013_10312013125201_1.zip",
+    "page": "freseniusFKO_31102013.pdf#1",
+    "quote": "The last date for dispatch of consideration to all Public Shareholders whose Bids have been accepted will be November 7, 2013.",
+    "sha256": "5881502eac6b40337833204eeae9940d55d91329be32bf0bf5426e19e36e2309",
+    "retrieved_utc": "2026-12-24T16:59:45+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/5881502eac6b4033.zip",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
