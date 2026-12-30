@@ -29806,11 +29806,11 @@
     "value": "2015-04-06",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RANBAXY&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. April 06, 2015 (i.e. closing hours of trading on April 1, 2015)",
+    "quote": "Members of the Exchange are hereby informed that the trading in equity shares of Ranbaxy Laboratories Limited shall be suspended w.e.f. April 06, 2015 (i.e. closing hours of trading on April 1, 2015) on account of Scheme of Amalgamation with Sun Pharmaceuticals Industries Limited.",
     "sha256": "137a6509be65f30d77fc2d60f9d0169eaa089aadccde57eddb2a3bf01e6cf8db",
     "retrieved_utc": "2026-12-24T17:31:35+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/137a6509be65f30d.json",
     "verified_by": "text"
    },

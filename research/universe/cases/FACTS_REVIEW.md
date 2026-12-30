@@ -167,3 +167,7 @@ The 7 April 2015 NSE notice identifies the Kotak Mahindra Bank scheme and suspen
 ## L2-JSWISPAT
 
 The 4 June 2013 NSE notice identifies the JSW Steel scheme and suspends equity trading from 11 June 2013. The same notice covers P1 preference shares on the same date. The part identifies the equity clause. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
+
+## L2-RANBAXY
+
+The 25 March 2015 NSE notice identifies the Sun Pharmaceuticals scheme and suspends equity trading from 6 April 2015. The stated 1 April close and 6 April suspension are distinct. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
