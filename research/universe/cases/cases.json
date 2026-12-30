@@ -18390,11 +18390,11 @@
     "value": "2015-04-16",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INGVYSYABK&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "trading in equity shares of ING Vysya Bank Limited shall be suspended w.e.f. April 16, 2015 (i.e. closing hours of trading on April 15, 2015) on account of Scheme of Amalgamation with Kotak Mahindra Bank Limited.",
+    "quote": "Members of the Exchange are hereby informed that the trading in equity shares of ING Vysya Bank Limited shall be suspended w.e.f. April 16, 2015 (i.e. closing hours of trading on April 15, 2015) on account of Scheme of Amalgamation with Kotak Mahindra Bank Limited.",
     "sha256": "4966cb8d4798851aaafcea3b1b2777d8ed317d0d6088b0dbc0eb4abf1b4da5d1",
     "retrieved_utc": "2026-12-24T17:20:02+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/4966cb8d4798851a.json",
     "verified_by": "text"
    },

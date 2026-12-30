@@ -159,3 +159,7 @@ The 20 December 2018 NSE notice identifies the IDFC Bank scheme and suspends equ
 ## L2-GSKCONS
 
 The 8 April 2020 NSE notice identifies the Hindustan Unilever scheme and suspends equity trading from 16 April 2020. Earlier operational stoppages do not suspend exchange trading. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
+
+## L2-INGVYSYABK
+
+The 7 April 2015 NSE notice identifies the Kotak Mahindra Bank scheme and suspends equity trading from 16 April 2015. Both saved symbol extracts were checked. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
