@@ -126,7 +126,7 @@ The original 17 February row uses the superseded 19 February record date. MOIL�
 
 ## L2-JPINFRATEC
 
-The 20 June 2024 clarification p. 1 names both inputs in the same public-holder row. Text and separate OCR agree on INR 0.14 crore (INR 1,400,000) and 541,933,497 shares. The 8 March 2023 plan disclosure p. 6 confirms the aggregate. The computed result is a reduced fraction in rupees as a string because its decimal repeats. No directly quoted per-share amount exists. The February 2025 filing pp. 33 and 38 reports payment over 17–19 October 2024, so the existing 17 October date only identifies the start of that interval.
+The 20 June 2024 clarification p. 1 names both inputs in the same public-holder row. Text and separate OCR agree on INR 0.14 crore (INR 1,400,000) and 541,933,497 shares. The 8 March 2023 plan disclosure p. 6 confirms the aggregate. The exact quotient repeats, and the amount format requires a finite decimal. Both official inputs are retained here and cash_per_share stays open pending an official per-share amount or a format decision. The February 2025 filing pp. 33 and 38 reports payment over 17–19 October 2024, so the existing 17 October date only identifies the start of that interval.
 
 ## L2-DALMIABHA
 
