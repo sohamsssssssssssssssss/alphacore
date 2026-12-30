@@ -14745,11 +14745,11 @@
     "value": "2017-03-14",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GEOMETRIC&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. March 14, 2017 (i.e. closing hours of trading on March 10, 2017) on account of Scheme of Arrangement and Amalgamation",
+    "quote": "trading in Equity Shares of Geometric Limited shall be suspended w.e.f. March 14, 2017 (i.e. closing hours of trading on March 10, 2017) on account of Scheme of Arrangement and Amalgamation.",
     "sha256": "bae033e21fab7166c484b3cde4358201031279adf09cd422fd2f6022c53c00ea",
     "retrieved_utc": "2026-12-24T17:18:33+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/bae033e21fab7166.json",
     "verified_by": "text"
    },

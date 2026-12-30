@@ -59,3 +59,9 @@ Still open. [UPL annual report 2016–17](https://nsearchives.nseindia.in/annual
 The secondary security format cannot express mutually exclusive holder classes or conversion into equity. Adding both classes would double the entitlement. No residency, election, ISIN, series, dividend or redemption was assumed. Awaiting Sam’s format decision.
 
 **Resident entitlement, follow-up requested by Sam.** [UPL 2017–18 report](https://www.upl-ltd.com/financial_pdfs/6JH7hhQbHyFmaf0a2EmE8OpA6Theba2eDlKAb0HW/UPL-ANNUAL-REPORT-2017-18-Hyperlink.pdf) PDF p. 194 sets INR 10 par, 5% annually, non-cumulative, and automatic redemption at par if unconverted after 18 months. Page 171 records a redemption cash outflow. PDF text and separate OCR agree. The contractual rate and term do not establish a dividend per unit, ex-date, payment date or exact redemption date. No class was selected in the case data.
+
+## L2-GEOMETRIC
+
+Still open. The 1 April 2016 board outcome p. 3 §9.2.1 specifies one 3D PLM preference share per old share for residents. The final 2 March 2017 filing pp. 2–3 §7 assigns residents redeemable preference shares and nonresidents unlisted equity. Listing approval was pending. PDF text and separate OCR agree. The format cannot express this choice. No class selected.
+
+The saved NSE member notice confirms the scheme suspension from 14 March, checked in parsed and raw text. No second suspension found. Searched BSE, HCL and Dassault for listing, dividend and redemption evidence. The HCL scheme download failed and Dassault refused the request. No verified payment terms were recovered.
