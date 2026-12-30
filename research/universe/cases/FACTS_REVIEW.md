@@ -102,7 +102,7 @@ Still open. The 2019–20 report p. 22 confirms identical numbers of shares befo
 
 ## L2-CASTROL
 
-Found. Castrol’s 2014 annual report PDF p. 65 states the amount was paid on 10 March 2014. The record date was 3 March. Text and separate OCR agree. Cleared the earlier single-reading flag and used the explicit payment date for cash availability.
+Found. Castrol’s 2014 annual report PDF p. 65 states the amount was paid on 10 March 2014. The record date was 3 March. Text and separate OCR agree. Cleared the earlier single-reading flag and used the explicit payment date for cash availability. The annual report reconciles 494,561,192 shares at the beginning and end of the year. The reduction changes face value, with the share count unchanged. The converter requires swap share counts for a cash-paying reduction. This is a format issue. Both ratio fields stay not applicable.
 
 ## L2-SUPPETRO
 
