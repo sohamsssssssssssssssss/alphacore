@@ -119,3 +119,7 @@ Still open. The 11 August filing confirms one continuing share and one resulting
 ## L1-GRINFRA-2022-11-17
 
 The 17 November 2022 row is for an undeclared interim dividend. The GRINFRA update p. 1 expressly defers the proposal. Saved text and independent OCR agree. The earlier record-date intimation does not declare a payment.
+
+## L1-MOIL-2022-02-17
+
+The original 17 February row uses the superseded 19 February record date. MOIL’s correction p. 1 and 11 February declaration identify 26 February. Text and independent OCR agree. The saved export has the corresponding INR 3 dividend on 24 February. Only the misspelled earlier row is excluded.

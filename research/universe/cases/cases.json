@@ -1285,7 +1285,26 @@
   ],
   "share_events": [],
   "disputed_fields": [],
-  "missing_fields": []
+  "missing_fields": [],
+  "no_effect": [
+   {
+    "row_ex_date": "2022-02-17",
+    "row_purpose": "Interim Divdend",
+    "reason": "Corrected record date covered by the 24-Feb-2022 dividend row",
+    "fact": {
+     "value": "2022-02-26",
+     "url": "https://nsearchives.nseindia.in/corporate/MOIL_03022022224600_Record_date_03022022.pdf",
+     "page": "1",
+     "quote": "inadvertently intimated the 19.02.2022 as record date for taking record of the Members of the Company for the purpose of payment of Interim Dividend 2021-22. Please note the correct record date is 26.02.2022.",
+     "sha256": "17f8c39cd9de57d0c66e1519b74fb82fa84eb504ed8cfbade7eb2615f549716f",
+     "retrieved_utc": "2026-12-24T17:02:26+00:00",
+     "quote_verified": true,
+     "decided_by": "document and independent extraction",
+     "file": "sources/17f8c39cd9de57d0.pdf",
+     "verified_by": "text"
+    }
+   }
+  ]
  },
  {
   "id": "L1-NFL-2017-09-19",
