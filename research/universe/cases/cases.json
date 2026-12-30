@@ -14060,11 +14060,11 @@
     "value": "2022-01-05",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GDL&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. January 05, 2022 (i.e., closing hours of trading on January 04, 2022) on account of Scheme of Amalgamation",
+    "quote": "Members of the Exchange are hereby informed that the trading in Equity Shares of Gateway Distriparks Limited shall be suspended w.e.f. January 05, 2022 (i.e., closing hours of trading on January 04, 2022) on account of Scheme of Amalgamation.",
     "sha256": "44c5969f6052c31a430622aba1f7fe60be0539c81cb5071a9c3bfd0d91fb78a0",
     "retrieved_utc": "2026-12-24T17:18:23+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/44c5969f6052c31a.json",
     "verified_by": "text"
    },

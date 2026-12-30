@@ -15,3 +15,4 @@
 - L2-TUBEINVEST — still open: needs NSE website. Find the NSE demerger and reduction ex-date circular for TUBEINVEST (504973, INE149A01025), record date 28 August 2017, including the later TI Financial Holdings name.
 - L2-DALMIABHA — still open: needs NSE website. Retrieve Odisha Cement admission on 21 December 2018, DALBHARAT post-reduction admission on 22 January and further listing effective 25 January 2019. Check share counts, face value and the exchange ex-date of the reduction.
 - L2-DISHMAN — still open: needs NSE website. Find the original DCAL admission circular effective 21 September 2017, INE385W01011, and check listed capital against the memorandum.
+- L2-GDL — still open: needs NSE website. Find the GATEWAY admission circular effective 22 March 2022, INE079J01017. Compare admitted capital with the total after allotment, including retained shares.

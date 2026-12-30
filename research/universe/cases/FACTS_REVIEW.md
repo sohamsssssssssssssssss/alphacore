@@ -135,3 +135,7 @@ Correction. FY19 directors’ report PDF p. 108 (printed p. 98) separates the or
 ## L2-DISHMAN
 
 NSE’s 22 May notice confirms a single scheme suspension from 30 May 2017. The later DCAL information memorandum p. 43 states the one-for-one exchange. Page 27 gives 161,394,272 post-scheme shares of INR 2. Text and independent OCR agree. The saved equity list gives 21 September 2017. The information memorandum and BSE search do not establish the count at admission.
+
+## L2-GDL
+
+The 4 January NSE notice confirms a single scheme suspension from 5 January 2022. The Gateway information memorandum pp. 36–37 gives 499,343,632 newly allotted shares and 300,204 retained, for 499,643,836 shares of INR 10. Text and independent OCR agree. The saved list dates listing to 22 March 2022. Checked BSE filings and the memorandum. The number applied for listing still needs the admission notice.
