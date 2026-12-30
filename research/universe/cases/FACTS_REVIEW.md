@@ -103,3 +103,7 @@ Still open. The 2019–20 report p. 22 confirms identical numbers of shares befo
 ## L2-CASTROL
 
 Found. Castrol’s 2014 annual report PDF p. 65 states the amount was paid on 10 March 2014. The record date was 3 March. Text and separate OCR agree. Cleared the earlier single-reading flag and used the explicit payment date for cash availability.
+
+## L2-SUPPETRO
+
+Still open. The 2021–22 report pp. 15, 35 and 143 confirms INR 6 per share was paid. The text layer renders the rupee symbol as R. Separate OCR confirms the amount. April 8 identifies the eligible holders. The report, March and April notices, 23 April advertisement and searches of the issuer and BSE did not establish the disbursement date. The original approval is superseded as evidence of actual payment.

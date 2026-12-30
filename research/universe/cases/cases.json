@@ -35981,16 +35981,16 @@
     "verified_by": "page image"
    },
    "cash_per_share": {
+    "url": "https://www.supremepetrochem.com/pdf/SPL_ANNUAL_REPORT_2021-22.pdf",
+    "sha256": "81a85e22d123a567d4fb6c4b1b100c277e7146eb22211572ef5effc7fc8dc584",
+    "file": "sources/81a85e22d123a567.pdf",
+    "retrieved_utc": "2026-12-30T06:00:55+00:00",
     "value": 6,
-    "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_12032021191110_REDUCTION_SHARE_CAPITAL_BSE_NSE.pdf",
-    "page": "1",
-    "quote": "returning the amount of Rs. 6/- (Rupees Six Only) per equity share to all the equity",
-    "sha256": "54967f83afa8f1c8e88ce034c3e4f5a9152bdcb8755ae648c336b1c6b59ef7db",
-    "retrieved_utc": "2026-12-25T05:34:04+00:00",
-    "quote_verified": true,
-    "decided_by": "finder = checker",
-    "file": "sources/54967f83afa8f1c8.pdf",
-    "verified_by": "page image"
+    "page": "15",
+    "quote": "An amount of R 6/- per equity share has been paid to the eligible equity shareholders of the Company as on the record date April 8, 2022",
+    "decided_by": "document and independent extraction",
+    "verified_by": "text",
+    "quote_verified": true
    },
    "cash_available_date": {
     "value": "not found",
