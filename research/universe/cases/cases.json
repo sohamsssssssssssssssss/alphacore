@@ -7088,8 +7088,17 @@
     "verified_by": "text"
    },
    "cash_available_date": {
-    "value": "not found",
-    "decided_by": "finder = checker"
+    "value": "2014-03-10",
+    "url": "https://nsearchives.nseindia.in/annual_reports/AR_6005_CASTROLIND_2014_2014_16042015155121.zip",
+    "page": "Annualreport2014/AR 2014.pdf#65",
+    "quote": "Consequently, the Company has paid Rs. 5/- per share on March 10, 2014 to the shareholders as per the record date of March 3, 2014.",
+    "why": "Share capital note (i) of the 2014 annual report; earlier searches covered 2014 quarterly results and announcements, not the annual report.",
+    "decided_by": "document and independent extraction",
+    "sha256": "9161512b63ef9354f17dbdf0610c186aad5c77513329a27207779bbbd93ce244",
+    "retrieved_utc": "2026-12-25T10:44:57+00:00",
+    "file": "sources/9161512b63ef9354.zip",
+    "verified_by": "text",
+    "quote_verified": true
    },
    "acquirer": {
     "value": "not applicable",
@@ -7164,10 +7173,9 @@
     "value": "2014-03-10",
     "url": "https://nsearchives.nseindia.in/annual_reports/AR_6005_CASTROLIND_2014_2014_16042015155121.zip",
     "page": "Annualreport2014/AR 2014.pdf#65",
-    "quote": "has paid Rs. 5/- per share on March 10, 2014 to the shareholders as per the record date of March 3, 2014.",
+    "quote": "Consequently, the Company has paid Rs. 5/- per share on March 10, 2014 to the shareholders as per the record date of March 3, 2014.",
     "why": "Share capital note (i) of the 2014 annual report; earlier searches covered 2014 quarterly results and announcements, not the annual report.",
-    "decided_by": "2_hunters_H1",
-    "single_reading": true,
+    "decided_by": "document and independent extraction",
     "sha256": "9161512b63ef9354f17dbdf0610c186aad5c77513329a27207779bbbd93ce244",
     "retrieved_utc": "2026-12-25T10:44:57+00:00",
     "file": "sources/9161512b63ef9354.zip",
@@ -7364,9 +7372,7 @@
    }
   ],
   "disputed_fields": [],
-  "missing_fields": [
-   "cash_available_date"
-  ]
+  "missing_fields": []
  },
  {
   "id": "L2-CMC",

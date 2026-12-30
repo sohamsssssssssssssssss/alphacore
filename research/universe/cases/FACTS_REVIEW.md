@@ -99,3 +99,7 @@ Still open. The VSCL scheme PDF p. 11 defines effectiveness by the last conditio
 ## L2-ALOKTEXT
 
 Still open. The 2019–20 report p. 22 confirms identical numbers of shares before and after the reduction. Independent OCR of the capital column agrees. The face value fell from INR 10 to INR 1. The 22 January filing fixes a record date, and the FY20 report pp. 103 and 117 confirms implementation without dating it. Checked the saved 2020 action export and ALOKTEXT and ALOKINDS announcements, Alok and BSE filings. The subsequent preferential issue is separate.
+
+## L2-CASTROL
+
+Found. Castrol’s 2014 annual report PDF p. 65 states the amount was paid on 10 March 2014. The record date was 3 March. Text and separate OCR agree. Cleared the earlier single-reading flag and used the explicit payment date for cash availability.
