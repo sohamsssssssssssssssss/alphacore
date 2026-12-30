@@ -12487,18 +12487,6 @@
     "value": "not applicable",
     "decided_by": "finder = checker"
    },
-   "additional_cash_per_share": {
-    "value": 75.48,
-    "url": "https://nsearchives.nseindia.com/corporate/bs_ad_11102017194353.zip",
-    "page": "bs_ad.jpg#1",
-    "quote": "by INR 75.48 per Equity Share",
-    "sha256": "1b3088c93d39a1e9a037b7492bab917c6f1ea486938d54a41ec04ce101f08951",
-    "retrieved_utc": "2026-12-24T17:12:05+00:00",
-    "quote_verified": true,
-    "decided_by": "finder = checker",
-    "file": "sources/1b3088c93d39a1e9.zip",
-    "verified_by": "page image"
-   },
    "allotment_date": {
     "value": "not applicable",
     "decided_by": "finder = checker"
