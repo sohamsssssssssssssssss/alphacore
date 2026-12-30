@@ -139,3 +139,7 @@ NSE’s 22 May notice confirms a single scheme suspension from 30 May 2017. The 
 ## L2-GDL
 
 The 4 January NSE notice confirms a single scheme suspension from 5 January 2022. The Gateway information memorandum pp. 36–37 gives 499,343,632 newly allotted shares and 300,204 retained, for 499,643,836 shares of INR 10. Text and independent OCR agree. The saved list dates listing to 22 March 2022. Checked BSE filings and the memorandum. The number applied for listing still needs the admission notice.
+
+## L2-GUJRATGAS
+
+NSE’s 21 May 2015 notice confirms one suspension from 27 May. Gujarat Gas report pp. 21 and 49 shows 13,157,895 retained shares plus 124,520,130 allotted, exactly the reported admission count of 137,678,025 shares of INR 10 each on 15 September. OCR confirms both components and the total. No intervening difference in these company figures. The issuer report and BSE search did not supply the exchange circular itself.
