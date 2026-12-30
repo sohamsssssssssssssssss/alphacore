@@ -2694,11 +2694,11 @@
     "value": "2017-07-05",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ABIRLANUVO&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Aditya Birla Nuvo Limited shall be suspended w.e.f. July 05, 2017 (i.e. closing hours of trading on July 04",
+    "quote": "ABIRLANUVO: Members of the Exchange are hereby informed that the trading in Equity Shares of Aditya Birla Nuvo Limited shall be suspended w.e.f. July 05, 2017 (i.e. closing hours of trading on July 04, 2017) on account of Scheme of Arrangement of Aditya Birla Nuvo Limited and Grasim Industries Limited and Aditya Birla Financial Services Limited and their respective shareholders and creditors.",
     "sha256": "2d8e5975a79bb23bac356001bd3482431304c1cffc10daecb6727a9057f4c695",
     "retrieved_utc": "2026-12-24T17:13:45+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/2d8e5975a79bb23b.json",
     "verified_by": "text"
    },
@@ -2870,6 +2870,18 @@
     "retrieved_utc": "2026-12-24T17:32:52+00:00",
     "file": "sources/6e6c1d6bc5da4b8e.zip",
     "quote_verified": true,
+    "verified_by": "page image"
+   },
+   "basis_confirmed": {
+    "value": "15 (fifteen) fully paid equity share of ₹ 2/- each of the Company, credited as fully paid up, for every 10 (ten) fully paid up equity shares of ₹ 10/- each of ABNL",
+    "url": "https://nsearchives.nseindia.com/corporate/BSENSEAllotment_11072017150242_645.zip",
+    "page": "BSENSEAllotment.pdf#1",
+    "quote": "15 (fifteen) fully paid equity share of ₹ 2/- each of the Company, credited as fully paid up, for every 10 (ten) fully paid up equity shares of ₹ 10/- each of ABNL",
+    "sha256": "f6f92b96189e45cddcab7680a28ccd681a1ac55ca5054f74d4b7bbc9767db1bf",
+    "retrieved_utc": "2026-12-24T16:58:36+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/f6f92b96189e45cd.zip",
     "verified_by": "page image"
    }
   },

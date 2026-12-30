@@ -147,3 +147,7 @@ NSE’s 21 May 2015 notice confirms one suspension from 27 May. Gujarat Gas repo
 ## L2-TECHNO
 
 NSE’s 1 August notice identifies one scheme suspension on 8 August. NSE/CML/39548 pp. 1–3 admits TECHNOE from 4 December 2018, initially BE, with 112,682,400 shares of INR 2. The attached SHP_TECHNO.PDF p. 2 gives the same count. Independent OCR and image checks agree. The [issuer memorandum](https://www.techno.co.in/public/uploads/1/2019-10/information_memorandum.pdf) p. 52 shows a matching post-scheme figure in the web copy. Certificate verification failed on direct download, so only the saved exchange material supports the case data.
+
+## L2-ABIRLANUVO
+
+The saved NSE member notice dated 22 June 2017 ties the 5 July suspension to the Grasim scheme. The 11 July Grasim allotment filing p. 1 confirms the adjusted share basis, 15 INR 2 shares for 10 INR 10 shares. Separate OCR and image agree. No second suspension in the saved announcement range.
