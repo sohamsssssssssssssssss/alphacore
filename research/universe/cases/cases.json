@@ -26253,7 +26253,7 @@
     "sha256": "880d9ce46cff2e8761f18e37f3abff9f102e7ec77ae6ff2f7ff6d89ee049326c",
     "retrieved_utc": "2026-12-24T17:28:20+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/880d9ce46cff2e87.json",
     "verified_by": "text"
    },
