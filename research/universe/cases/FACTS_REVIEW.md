@@ -143,3 +143,7 @@ The 4 January NSE notice confirms a single scheme suspension from 5 January 2022
 ## L2-GUJRATGAS
 
 NSE’s 21 May 2015 notice confirms one suspension from 27 May. Gujarat Gas report pp. 21 and 49 shows 13,157,895 retained shares plus 124,520,130 allotted, exactly the reported admission count of 137,678,025 shares of INR 10 each on 15 September. OCR confirms both components and the total. No intervening difference in these company figures. The issuer report and BSE search did not supply the exchange circular itself.
+
+## L2-TECHNO
+
+NSE’s 1 August notice identifies one scheme suspension on 8 August. NSE/CML/39548 pp. 1–3 admits TECHNOE from 4 December 2018, initially BE, with 112,682,400 shares of INR 2. The attached SHP_TECHNO.PDF p. 2 gives the same count. Independent OCR and image checks agree. The [issuer memorandum](https://www.techno.co.in/public/uploads/1/2019-10/information_memorandum.pdf) p. 52 shows a matching post-scheme figure in the web copy. Certificate verification failed on direct download, so only the saved exchange material supports the case data.
