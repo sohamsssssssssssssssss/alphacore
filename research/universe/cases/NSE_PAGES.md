@@ -1,0 +1,3 @@
+# NSE pages for manual review
+
+- L2-CAIRN — still open: needs NSE website. Find the Vedanta preference listing circular for INE205A04011 after 28 April 2017 (series) and the preference corporate actions for the 21 March and 22 October 2018 record dates (ex-dates). The saved 2018 VEDL rows cover EQ only.

@@ -5738,11 +5738,11 @@
     "value": "2017-04-26",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CAIRN&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Cairn India Limited shall be suspended w.e.f. April 26, 2017 (i.e. closing hours of trading on April 25, 2017)",
+    "quote": "trading in Equity Shares of Cairn India Limited shall be suspended w.e.f. April 26, 2017 (i.e. closing hours of trading on April 25, 2017) on account of Scheme of Arrangement of Cairn India Limited with Vedanta Limited.",
     "sha256": "15c564d32944c9755b83afe54da3cb427a01f2b13728f22defb751298c554482",
     "retrieved_utc": "2026-12-24T17:15:02+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/15c564d32944c975.json",
     "verified_by": "text"
    },
@@ -6068,7 +6068,87 @@
   "share_events": [],
   "open": "merger also issues redeemable preference shares to equity holders; a swap record holds only the acquirer's shares and cash",
   "disputed_fields": [],
-  "missing_fields": []
+  "missing_fields": [],
+  "parts": [
+   {
+    "type": "security",
+    "payments": [
+     {
+      "type": "dividend",
+      "amount": {
+       "value": "not found",
+       "decided_by": "see FACTS_REVIEW.md"
+      },
+      "paid": {
+       "value": "not found",
+       "decided_by": "see FACTS_REVIEW.md"
+      }
+     },
+     {
+      "type": "dividend",
+      "amount": {
+       "value": "not found",
+       "decided_by": "see FACTS_REVIEW.md"
+      },
+      "paid": {
+       "url": "https://vedantalimited.com/uploads/investor-sec-filings/Financial-Statement-Press-Release-and-Investor-Presentation-Q2FY2019.pdf",
+       "sha256": "8a7910624b70fd08572e4c19350454078f76256d12a5e090151b312c0c616eb8",
+       "file": "sources/8a7910624b70fd08.pdf",
+       "retrieved_utc": "2026-12-30T05:44:40+00:00",
+       "value": "2018-10-26",
+       "page": "7",
+       "quote": "These preference shares were redeemed, along with dividend on October 26, 2018.",
+       "decided_by": "document and independent extraction",
+       "verified_by": "text",
+       "quote_verified": true
+      }
+     },
+     {
+      "type": "redemption",
+      "amount": {
+       "value": "not found",
+       "decided_by": "see FACTS_REVIEW.md"
+      },
+      "paid": {
+       "url": "https://vedantalimited.com/uploads/investor-sec-filings/Financial-Statement-Press-Release-and-Investor-Presentation-Q2FY2019.pdf",
+       "sha256": "8a7910624b70fd08572e4c19350454078f76256d12a5e090151b312c0c616eb8",
+       "file": "sources/8a7910624b70fd08.pdf",
+       "retrieved_utc": "2026-12-30T05:44:40+00:00",
+       "value": "2018-10-26",
+       "page": "7",
+       "quote": "These preference shares were redeemed, along with dividend on October 26, 2018.",
+       "decided_by": "document and independent extraction",
+       "verified_by": "text",
+       "quote_verified": true
+      }
+     }
+    ],
+    "units": {
+     "value": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/PressRelease_11042017191316_728.zip",
+     "page": "PressRelease.pdf#3",
+     "quote": "Shareholders of Cairn India will receive for each equity share held:...4 (Four) 7.5% Redeemable Preference Share",
+     "sha256": "4d30674fa8caa3abc943844b81cffa5ff1703750ad81ac030b2bc1111c094634",
+     "retrieved_utc": "2026-12-24T16:59:27+00:00",
+     "quote_verified": true,
+     "decided_by": "document and independent extraction",
+     "file": "sources/4d30674fa8caa3ab.zip",
+     "verified_by": "text"
+    },
+    "isin": {
+     "url": "https://www.vedantalimited.com/public/uploads/8271/Share-Capital-Reconciliation-March-31-2018.pdf",
+     "sha256": "6260374baead73d01df5c70e48fadd29352d64bb912ffc573428fb7015ac01c7",
+     "file": "sources/6260374baead73d0.pdf",
+     "retrieved_utc": "2026-12-30T05:44:44+00:00",
+     "value": "INE205A04011",
+     "page": "4",
+     "quote": "ISIN (7.5% Non-convertible Non-Cumulative INE205A04011 Redeemable Preference Shares)",
+     "decided_by": "document and independent extraction",
+     "verified_by": "text",
+     "quote_verified": true
+    }
+   }
+  ]
  },
  {
   "id": "L2-CAPF",

@@ -45,3 +45,9 @@ The post-offer announcement p. 2 §2.6 sets 30 September 2020 for accepted bids 
 ## L2-POLARIS
 
 The 8 February post-offer announcement p. 5 sets 14 February 2018 for accepted bids requiring no regulatory approvals. Text and independent OCR agree. The July letter’s monthly payment cycle applies to residual shareholders.
+
+## L2-CAIRN
+
+Still open. NSE’s saved announcement links the sole suspension found to the scheme. Cairn’s release and Vedanta’s March 2018 capital reconciliation identify four preference units per old share and INE205A04011. Text and independent extraction agree on those facts and the two payment dates.
+
+The first dividend is FY18 (13 March board outcome). The second accompanied redemption. [FY19 accounts](https://www.vedantalimited.com/uploads/investor-overview/annual-report/Integrated-Annual-Report-2018-19.pdf) pp. 289 and 319 give 27 and 26 October respectively. The [5 October notice](https://www.vedantalimited.com/public/uploads/8167/Intimation-of-Circular-Resolution-of-Board-for-Redemption-of-Preference-Shares.pdf) p. 1 identifies 27 October as the due date. Q2 FY19 p. 7 and the accounts p. 319 explicitly report payment together on 26 October. [Scheme](https://vedantalimited.com/uploads/shareholder-information/merger_cairn_vedanta/Form-6K-Notice-to-Shareholders-for-CCM-and-Postal-Ballot-dated-July-30-2016.pdf) p. 44 sets INR 10 at redemption. No separate actual amount per unit found. No division of rounded totals or conversion of annual rates. The first dividend payment date and both dividend amounts remain unresolved. NSE fields await manual review.
