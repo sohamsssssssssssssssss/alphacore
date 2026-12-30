@@ -21087,13 +21087,14 @@
     "value": "2013-06-11",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSWISPAT&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. June 11, 2013 (i.e. closing hours of trading on June 10, 2013) on account of Scheme of Amalgamation with JSW Steel Limited.",
+    "quote": "Members of the Exchange are hereby informed that the trading in equity shares of JSW ISPAT Steel Limited and trading in 0.01% Cumulative Redeemable Preference Shares (Series: P1; ISIN: INE136A04034) shall be suspended w.e.f. June 11, 2013 (i.e. closing hours of trading on June 10, 2013) on account of Scheme of Amalgamation with JSW Steel Limited.",
     "sha256": "090b1a4b7fe98b32475e3a7c58fcfd8c9b21462f2c00e7eb25f19f63cf1ad4c5",
     "retrieved_utc": "2026-12-24T17:21:23+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/090b1a4b7fe98b32.json",
-    "verified_by": "text"
+    "verified_by": "text",
+    "part": "trading in equity shares of JSW ISPAT Steel Limited"
    },
    "last_trade_date": {
     "value": "2013-06-10",

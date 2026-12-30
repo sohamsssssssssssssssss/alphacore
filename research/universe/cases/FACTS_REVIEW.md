@@ -163,3 +163,7 @@ The 8 April 2020 NSE notice identifies the Hindustan Unilever scheme and suspend
 ## L2-INGVYSYABK
 
 The 7 April 2015 NSE notice identifies the Kotak Mahindra Bank scheme and suspends equity trading from 16 April 2015. Both saved symbol extracts were checked. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
+
+## L2-JSWISPAT
+
+The 4 June 2013 NSE notice identifies the JSW Steel scheme and suspends equity trading from 11 June 2013. The same notice covers P1 preference shares on the same date. The part identifies the equity clause. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
