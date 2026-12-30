@@ -2,7 +2,9 @@
 
 Official-source terms only; no prices. Quotes, documents and how each value was settled are in `cases.json`; document hashes are in `SOURCES.csv`.
 
-147 cases: 84 get a record from `build_terms.py`, 35 need none, 28 are open. An open case gets no record at all; `DECISIONS_NEEDED.md` groups the choices behind them.
+See the [Amendment 12 review](REVIEW.md) for the current draft and the [case comparison](pr62_comparison.csv) for current outcomes. The tables below preserve the PR #62 baseline.
+
+In that baseline, of 147 cases, 84 get a record from `build_terms.py`, 35 need none, 28 are open. An open case gets no record at all; `DECISIONS_NEEDED.md` groups the choices behind them.
 
 ## List 1: Unclear action rows
 
