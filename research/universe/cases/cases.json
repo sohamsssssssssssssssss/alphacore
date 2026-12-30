@@ -386,7 +386,26 @@
   ],
   "share_events": [],
   "disputed_fields": [],
-  "missing_fields": []
+  "missing_fields": [],
+  "no_effect": [
+   {
+    "row_ex_date": "2022-11-17",
+    "row_purpose": "Interim Dividend",
+    "reason": "Payout proposal deferred before declaration",
+    "fact": {
+     "value": "none_declared",
+     "url": "https://nsearchives.nseindia.in/corporate/GRINFRA_10112022181433_Updateondividend.2.pdf",
+     "page": "1",
+     "quote": "the Company has deferred the proposal of declaration of Interim dividend.",
+     "sha256": "b69168ed11673c184090f90dd373e6c2e329190be40410f78fcb29e4ce68f261",
+     "retrieved_utc": "2026-12-24T17:01:56+00:00",
+     "quote_verified": true,
+     "decided_by": "document and independent extraction",
+     "file": "sources/b69168ed11673c18.pdf",
+     "verified_by": "text"
+    }
+   }
+  ]
  },
  {
   "id": "L1-JSWENERGY-2017-06-30",

@@ -115,3 +115,7 @@ Still open. Scheme §51.1 confirms the INR 10 to INR 6 face-value reduction, ver
 ## L2-TUBEINVEST
 
 Still open. The 11 August filing confirms one continuing share and one resulting share per old share. Separate OCR agrees with the image. Checked the saved 2017 action export and BSE’s 18 August index release. The 24 August suspension and index adjustment do not independently establish the security ex-date.
+
+## L1-GRINFRA-2022-11-17
+
+The 17 November 2022 row is for an undeclared interim dividend. The GRINFRA update p. 1 expressly defers the proposal. Saved text and independent OCR agree. The earlier record-date intimation does not declare a payment.
