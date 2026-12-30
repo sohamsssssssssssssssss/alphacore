@@ -29,3 +29,7 @@ The NSE notice names the 10 February 2023 NCLT order as the basis for withdrawal
 ## L2-UTTAMSTL
 
 NSE’s 1 December member announcement expressly ties the 8 December 2022 withdrawal to the approved plan. The 15 October filing p. 3 rules out payment to any shareholder. Both readings agreed, including raw announcement extraction, NSE delisting register row 409 and separate OCR of p. 3.
+
+## L2-ESSAROIL
+
+The post-offer announcement p. 2 sets 5 January 2016 as the payment deadline for accepted tenders. Essar’s 12 December 2017 corporate release confirms disbursement on 11 December at INR 76.41 per tendered share. The October INR 75.48 figure was prospective. The cash part records the actual payment once. All three values agreed on independent extraction from the PDF image and saved HTML.

@@ -12364,6 +12364,18 @@
     "file": "sources/a6c5e86db7df8567.zip",
     "verified_by": "text",
     "quote_verified": true
+   },
+   "offer_paid_by": {
+    "value": "2016-01-05",
+    "url": "https://nsearchives.nseindia.com/corporate/Intimation_-_Publication_of_post_offer_PA_30122015163842.zip",
+    "page": "Intimation_-_Publication_of_post_offer_PA.pdf#2",
+    "quote": "the last date for payment of consideration to all such Public Shareholders of the Company is January 05, 2016.",
+    "sha256": "0687703029f8c389e592f86f6832f462ca8d5c4788956f3dc925e4d070a3d5c8",
+    "retrieved_utc": "2026-12-24T17:06:43+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/0687703029f8c389.zip",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
@@ -12458,7 +12470,36 @@
   "disputed_fields": [
    "cash_available_date"
   ],
-  "missing_fields": []
+  "missing_fields": [],
+  "parts": [
+   {
+    "type": "cash",
+    "amount": {
+     "url": "https://www.essar.com/inthenews/essar-energy-disburses-inr-891-crore-inr-76-41-share-to-erstwhile-public-shareholders-of-essar-oil-as-additional-payout/",
+     "sha256": "568472649234d9a8119b3fd563d04eeeada0c690e65a56e9274208a3d9fe7f6d",
+     "file": "sources/568472649234d9a8.html",
+     "retrieved_utc": "2026-12-30T05:41:00+00:00",
+     "value": 76.41,
+     "page": "1",
+     "quote": "have disbursed on 11 December 2017 INR 891 crores to erstwhile public shareholders of EOL translating into a price of INR 76.41 per share.",
+     "decided_by": "document and independent extraction",
+     "verified_by": "text",
+     "quote_verified": true
+    },
+    "paid": {
+     "url": "https://www.essar.com/inthenews/essar-energy-disburses-inr-891-crore-inr-76-41-share-to-erstwhile-public-shareholders-of-essar-oil-as-additional-payout/",
+     "sha256": "568472649234d9a8119b3fd563d04eeeada0c690e65a56e9274208a3d9fe7f6d",
+     "file": "sources/568472649234d9a8.html",
+     "retrieved_utc": "2026-12-30T05:41:00+00:00",
+     "value": "2017-12-11",
+     "page": "1",
+     "quote": "have disbursed on 11 December 2017 INR 891 crores to erstwhile public shareholders of EOL translating into a price of INR 76.41 per share.",
+     "decided_by": "document and independent extraction",
+     "verified_by": "text",
+     "quote_verified": true
+    }
+   }
+  ]
  },
  {
   "id": "L2-FKONCO",
