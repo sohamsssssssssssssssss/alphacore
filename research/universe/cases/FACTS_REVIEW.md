@@ -15,3 +15,9 @@ Source conflict — NSE letter 303 on p. 4 says 7 November 2021, confirmed on th
 ## L2-DHFL
 
 The NSE member announcement (29 September 2021, Voluntary Delisting) ties withdrawal to the plan. The expanded trading_resumed quote preserves that link. The date comes from the NSE register, sheet 1 row 387 (A387 shared string 780, DHFL, E387 serial 44468), independently decoded from XML and by workbook reader. DHFL/CSD/2021-22/1960 p. 1 and the 14 June plan disclosure p. 6 agree on extinguishment without payment. Both new values agreed on rereading.
+
+## L2-KWALITY
+
+Still open. The NSE member notice links 28 February 2022 to the 21 December 2021 order. Kwality’s 28 December filing and its 25 January filing pp. 1–2 describe a going-concern sale in liquidation. The cancellation clause leaves Section 53 consideration conditional. The withdrawal date and conditional wording agreed on rereading (raw notice, register row 397 and OCR of the filing including pp. 33 and 199).
+
+Checked the 200-page filing and searched BSE, IBBI and NCLT for Kwality, Sarda Mines, IA 5208/2021 and distribution of proceeds. No resolution-plan link or final distribution establishing nil for old equity holders was found. The earlier open-case description assumes a resolution plan. The case itself says liquidation. Neither A10 §5 field is established.
