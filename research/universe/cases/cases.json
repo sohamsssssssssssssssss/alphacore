@@ -20526,6 +20526,39 @@
   "missing_fields": [
    "cash_per_share",
    "last_trade_date"
+  ],
+  "computed": [
+   {
+    "field": "cash_per_share",
+    "op": "divide",
+    "result": "200000/77419071",
+    "inputs": [
+     {
+      "value": 1400000,
+      "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_20062024140606_2024_06_20_JIL_Clarification_Record_Date.pdf",
+      "page": "1",
+      "quote": "to determine public shareholders holding 54,19,33,497 equity shares entitled for payment of aggregate exit price of Rs. 0.14 crore",
+      "decided_by": "document and independent extraction",
+      "sha256": "f1248d6af36bcd576f58b31086fa331f8a48125971a7524d336e1b6aedf55495",
+      "retrieved_utc": "2026-12-24T17:06:55+00:00",
+      "file": "sources/f1248d6af36bcd57.pdf",
+      "verified_by": "text",
+      "quote_verified": true
+     },
+     {
+      "value": 541933497,
+      "url": "https://nsearchives.nseindia.in/corporate/JPINFRATEC_20062024140606_2024_06_20_JIL_Clarification_Record_Date.pdf",
+      "page": "1",
+      "quote": "to determine public shareholders holding 54,19,33,497 equity shares entitled for payment of aggregate exit price of Rs. 0.14 crore",
+      "decided_by": "document and independent extraction",
+      "sha256": "f1248d6af36bcd576f58b31086fa331f8a48125971a7524d336e1b6aedf55495",
+      "retrieved_utc": "2026-12-24T17:06:55+00:00",
+      "file": "sources/f1248d6af36bcd57.pdf",
+      "verified_by": "text",
+      "quote_verified": true
+     }
+    ]
+   }
   ]
  },
  {

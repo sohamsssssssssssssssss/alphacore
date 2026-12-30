@@ -123,3 +123,7 @@ The 17 November 2022 row is for an undeclared interim dividend. The GRINFRA upda
 ## L1-MOIL-2022-02-17
 
 The original 17 February row uses the superseded 19 February record date. MOIL’s correction p. 1 and 11 February declaration identify 26 February. Text and independent OCR agree. The saved export has the corresponding INR 3 dividend on 24 February. Only the misspelled earlier row is excluded.
+
+## L2-JPINFRATEC
+
+The 20 June 2024 clarification p. 1 names both inputs in the same public-holder row. Text and separate OCR agree on INR 0.14 crore (INR 1,400,000) and 541,933,497 shares. The 8 March 2023 plan disclosure p. 6 confirms the aggregate. The computed result is a reduced fraction in rupees as a string because its decimal repeats. No directly quoted per-share amount exists. The February 2025 filing pp. 33 and 38 reports payment over 17–19 October 2024, so the existing 17 October date only identifies the start of that interval.
