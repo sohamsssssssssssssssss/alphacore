@@ -21,3 +21,7 @@ The NSE member announcement (29 September 2021, Voluntary Delisting) ties withdr
 Still open. The NSE member notice links 28 February 2022 to the 21 December 2021 order. Kwality’s 28 December filing and its 25 January filing pp. 1–2 describe a going-concern sale in liquidation. The cancellation clause leaves Section 53 consideration conditional. The withdrawal date and conditional wording agreed on rereading (raw notice, register row 397 and OCR of the filing including pp. 33 and 199).
 
 Checked the 200-page filing and searched BSE, IBBI and NCLT for Kwality, Sarda Mines, IA 5208/2021 and distribution of proceeds. No resolution-plan link or final distribution establishing nil for old equity holders was found. The earlier open-case description assumes a resolution plan. The case itself says liquidation. Neither A10 §5 field is established.
+
+## L2-SINTEX
+
+The NSE notice names the 10 February 2023 NCLT order as the basis for withdrawal on 10 March. Sintex’s 14 February written disclosure identifies that order as plan approval on p. 1 and confirms no payment on pp. 3–4. The exchange cites the order by date. Both values agreed on rereading the notice and register row 415 and independently extracting p. 4 by OCR.

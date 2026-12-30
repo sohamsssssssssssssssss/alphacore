@@ -34431,6 +34431,30 @@
    "basis": {
     "value": "not found",
     "decided_by": "finder = checker"
+   },
+   "withdrawn_date": {
+    "value": "2023-03-10",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SINTEX&from_date=01-01-2012&to_date=31-12-2024",
+    "page": "1",
+    "quote": "Sintex Industries Limited shall be withdrawn (delisted) w.e.f. March 10, 2023 pursuant to Hon ble National Company Law Tribunal (NCLT) order dated February 10, 2023.",
+    "sha256": "1beea3f753d0172e0f6e12139a205d25ffb39355310bf906116724d2f31b8fd7",
+    "retrieved_utc": "2026-12-24T17:37:54+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/1beea3f753d0172e.json",
+    "verified_by": "text"
+   },
+   "holders_get_nothing": {
+    "url": "https://nsearchives.nseindia.in/corporate/SINTEX_14022023174924_SE_Approval_1402022__2_.pdf",
+    "sha256": "09dad2da042fa7879981fcee23c921691f5be9d4edce63c71d2155ec19d94775",
+    "file": "sources/09dad2da042fa787.pdf",
+    "retrieved_utc": "2026-12-25T05:50:31+00:00",
+    "value": "yes",
+    "page": "4",
+    "quote": "the Liquidation Value of the equity shareholder will be NIL and they will not be entitled to receive any payment and hence no offer will be made to any shareholder of the Corporate Debtor.",
+    "decided_by": "document and independent extraction",
+    "verified_by": "text",
+    "quote_verified": true
    }
   },
   "terms_documents": [],
