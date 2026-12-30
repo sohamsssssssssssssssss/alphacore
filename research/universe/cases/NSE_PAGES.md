@@ -10,3 +10,4 @@
 - L2-OPTOCIRCUI — still open: needs NSE website. Find the OPTOCIRCUI circular ending weekly trading after 23 May 2022 and any subsequent withdrawal notice for INE808B01016.
 - L2-SUJANATOW — still open: needs NSE website. Look for the SUJANATOW consolidation implementation or allotment filing between 7 August and 11 September 2013, including filings under SUJANATWR.
 - L2-VARUNSHIP — still open: needs NSE website. Check VARUNSHIP, Varun Global and Varun Resources for the composite scheme implementation announcement, final conditions or waiver confirmation and new-share admission circulars around the July 2015 record date.
+- L2-ALOKTEXT — still open: needs NSE website. Find the ALOKTEXT to ALOKINDS reduction implementation or resumption circular after 31 January 2020 stating the operative date for the unchanged share count.

@@ -4018,6 +4018,18 @@
     "file": "sources/724371096d760f4e.pdf",
     "quote_verified": true,
     "verified_by": "page image"
+   },
+   "basis_confirmed": {
+    "url": "https://nsearchives.nseindia.com/annual_reports/AR_17941_ALOKINDS_2019_2020_06122020001631.zip",
+    "sha256": "4061b7260c100fa777cd120733391ed217d268ab25ba99a894d62c46c474c3b7",
+    "file": "sources/4061b7260c100fa7.zip",
+    "retrieved_utc": "2026-12-24T19:16:47+00:00",
+    "value": "1,37,73,17,895 equity shares of face value of ` 10/- each to `1,37,73,17,895/- consisting of 1,37,73,17,895 equity shares of Re. 1/- each",
+    "page": "AR_2019_2020.pdf#22",
+    "quote": "1,37,73,17,895 equity shares of face value of ` 10/- each to `1,37,73,17,895/- consisting of 1,37,73,17,895 equity shares of Re. 1/- each",
+    "decided_by": "document and independent extraction",
+    "verified_by": "text",
+    "quote_verified": true
    }
   },
   "terms_documents": [],
