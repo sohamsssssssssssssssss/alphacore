@@ -16059,11 +16059,11 @@
     "value": "2020-04-16",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GSKCONS&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. April 16, 2020 (i.e. closing hours of trading on April 15, 2020) on account of Scheme of Amalgamation with Hindustan Unilever Limited",
+    "quote": "GSKCONS: Members of the Exchange are hereby informed that the trading in Equity Shares of GlaxoSmithKline Consumer Healthcare Limited shall be suspended w.e.f. April 16, 2020 (i.e. closing hours of trading on April 15, 2020) on account of Scheme of Amalgamation with Hindustan Unilever Limited.",
     "sha256": "4a2631f814353eb2b002f178ed26269368407a68946fdf2054f4c09ad77226af",
     "retrieved_utc": "2026-12-24T17:19:00+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/4a2631f814353eb2.json",
     "verified_by": "text"
    },

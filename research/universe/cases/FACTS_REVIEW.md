@@ -155,3 +155,7 @@ The saved NSE member notice dated 22 June 2017 ties the 5 July suspension to the
 ## L2-CAPF
 
 The 20 December 2018 NSE notice identifies the IDFC Bank scheme and suspends equity trading from 28 December 2018. Both saved announcement windows were checked. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
+
+## L2-GSKCONS
+
+The 8 April 2020 NSE notice identifies the Hindustan Unilever scheme and suspends equity trading from 16 April 2020. Earlier operational stoppages do not suspend exchange trading. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
