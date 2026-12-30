@@ -25,3 +25,7 @@ Checked the 200-page filing and searched BSE, IBBI and NCLT for Kwality, Sarda M
 ## L2-SINTEX
 
 The NSE notice names the 10 February 2023 NCLT order as the basis for withdrawal on 10 March. Sintex’s 14 February written disclosure identifies that order as plan approval on p. 1 and confirms no payment on pp. 3–4. The exchange cites the order by date. Both values agreed on rereading the notice and register row 415 and independently extracting p. 4 by OCR.
+
+## L2-UTTAMSTL
+
+NSE’s 1 December member announcement expressly ties the 8 December 2022 withdrawal to the approved plan. The 15 October filing p. 3 rules out payment to any shareholder. Both readings agreed, including raw announcement extraction, NSE delisting register row 409 and separate OCR of p. 3.

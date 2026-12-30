@@ -40004,6 +40004,30 @@
     "quote": "",
     "why": "The NCLT order (p.22, para 36) says the whole existing paid-up equity and preference capital is cancelled for nil consideration but states no face value or share count, so B is not a basis statement.",
     "decided_by": "referee"
+   },
+   "withdrawn_date": {
+    "value": "2022-12-08",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=UTTAMSTL&from_date=01-01-2012&to_date=31-12-2024",
+    "page": "1",
+    "quote": "the trading in the equity shares of the company Uttam Galva Steels Limited (UTTAMSTL) shall be withdrawn w.e.f December 08, 2022 pursuant to Resolution Plan approved by NCLT under Insolvency and Bankruptcy Code, 2016.",
+    "sha256": "3487e9d8551d5f979f43bece4bec273241e13af5ea4c91963a87fd5c2bed6409",
+    "retrieved_utc": "2026-12-24T17:39:31+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/3487e9d8551d5f97.json",
+    "verified_by": "text"
+   },
+   "holders_get_nothing": {
+    "value": "yes",
+    "url": "https://nsearchives.nseindia.com/corporate/UTTAMSTL_15102022140824_20221015UGSLSEAnnouncementResolutionPlanAnnx.pdf",
+    "page": "3",
+    "quote": "cancellation of the existing share capital of the Corporate Debtor without any payment to any shareholder.",
+    "sha256": "e2dbdd4f5064faa4add00af57febef420301e4012b82e10629959afc80096e2e",
+    "retrieved_utc": "2026-12-25T05:41:05+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/e2dbdd4f5064faa4.pdf",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
