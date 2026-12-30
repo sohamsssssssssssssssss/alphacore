@@ -10677,11 +10677,11 @@
     "value": "2017-05-30",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DISHMAN&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Dishman Pharmaceuticals and Chemicals Limited shall be suspended w.e.f. May 30, 2017 (i.e. closing hours of trading on May 29, 2017)",
+    "quote": "DISHMAN: Members of the Exchange are hereby informed that the trading in Equity Shares of Dishman Pharmaceuticals and Chemicals Limited shall be suspended w.e.f. May 30, 2017 (i.e. closing hours of trading on May 29, 2017) on account of Scheme of Amalgamation of Dishman Pharmaceuticals and Chemicals Limited with Carbogen Amcis (India) Limited.",
     "sha256": "07ecf3f93487a96a0660ae793f62f9d0a40d132ecf1d4cea872b71056e4129f5",
     "retrieved_utc": "2026-12-24T17:17:02+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/07ecf3f93487a96a.json",
     "verified_by": "text"
    },
@@ -10853,6 +10853,19 @@
     "sha256": "9914b14ec97edbc0813786f65d8acf31757515e36a5824aa1e1f4535b2f26b95",
     "retrieved_utc": "2026-12-24T16:59:42+00:00",
     "file": "sources/9914b14ec97edbc0.zip",
+    "verified_by": "text",
+    "quote_verified": true
+   },
+   "basis_confirmed": {
+    "value": "1 (One) fully paid up equity shares of Rs. 2 (Rupees Two) each of CAIL for every 1 (One) fully paid equity share of Rs. 2 (Rupees Two) each held by such shareholder in DPCL.",
+    "url": "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/IM_DCAL.pdf",
+    "page": "43",
+    "quote": "1 (One) fully paid up equity shares of Rs. 2 (Rupees Two) each of CAIL for every 1 (One) fully paid equity share of Rs. 2 (Rupees Two) each held by such shareholder in DPCL.",
+    "why": "DCAL's information memorandum states the allotment date; A's 'not found' missed it.",
+    "decided_by": "document and independent extraction",
+    "sha256": "2227088bf9cc919bde562c6f8c0ef7806df4e70532edb4cbe010aae7abf42eea",
+    "retrieved_utc": "2026-12-24T19:03:47+00:00",
+    "file": "sources/2227088bf9cc919b.pdf",
     "verified_by": "text",
     "quote_verified": true
    }
