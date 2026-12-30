@@ -4340,6 +4340,30 @@
    "basis": {
     "value": "not found",
     "decided_by": "finder = checker"
+   },
+   "withdrawn_date": {
+    "value": "2021-09-27",
+    "url": "https://nsearchives.nseindia.com/content/circulars/CML49655.pdf",
+    "page": "1",
+    "quote": "the admission to dealings in the following security shall be withdrawn (delisted) w.e.f. September 27, 2021...AMTEKAUTO Amtek Auto Limited EQ Delisting of equity shares of the company pursuant to resolution Plan approved by NCLT under Insolvency and Bankruptcy Code, 2016.",
+    "sha256": "9e33d2846fed1350a3f77051d98e4ca3439d3c77b0a247c6f97f8658db9dc8a6",
+    "retrieved_utc": "2026-12-24T18:59:40+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/9e33d2846fed1350.pdf",
+    "verified_by": "text"
+   },
+   "holders_get_nothing": {
+    "value": "yes",
+    "url": "https://nsearchives.nseindia.com/corporate/AMTEKAUTO_10072020193056_AAL_ANNOUCEMENT_NCLT_ORDER.pdf",
+    "page": "1",
+    "quote": "Given that the Liquidation Value due to equity shareholders in terms of the Code is NIL, no exit price shall be paid to the equity shareholders.",
+    "sha256": "514f2844af4218ed997899e1ee9299dc1f14a7180b1b0e8c0fde3a103526dc97",
+    "retrieved_utc": "2026-12-24T17:04:23+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/514f2844af4218ed.pdf",
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
