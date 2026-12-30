@@ -27867,11 +27867,11 @@
     "value": "2019-07-25",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ORCHIDPHAR&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "trading in Equity Shares of Orchid Pharma Limited shall be suspended w.e.f. July 25, 2019 (i.e. closing hours of trading on July 24, 2019) on account of Reduction of Share Capital",
+    "quote": "Orchid Pharma Limited has informed the Exchange that the trading in Equity Shares of Orchid Pharma Limited shall be suspended w.e.f. July 25, 2019 (i.e. closing hours of trading on July 24, 2019) on account of Reduction of Share Capital. ... \"sm_isin\":\"INE191A01019\"",
     "sha256": "33033593c7769b9e3714ef5e9c29e07e4df1cd1faa0843f24015eddc3a847e07",
     "retrieved_utc": "2026-12-24T17:29:23+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/33033593c7769b9e.json",
     "verified_by": "text"
    },

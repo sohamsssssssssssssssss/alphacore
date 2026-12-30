@@ -187,3 +187,7 @@ Still open. NSE suspension metadata identifies INE087J01010. NSE/CML/41178 p. 2 
 ## L2-RUCHISOYA
 
 Still open. NSE suspension metadata identifies INE619A01027. NSE/CML/43307 p. 2 identifies RUCHI under INE619A01035 with 3,341,007 securities. Page 3 documents the reduction (334,100,722 shares reduced to 3,341,007). Separate raw extraction and OCR agree with the identifiers and count. Checked saved notices and searched BSE, SEBI, NSDL, CDSL and registrar filings for the pair. No notice found expressly linking or distinguishing both identifiers. No continuity inferred.
+
+## L2-ORCHIDPHAR
+
+Still open. NSE suspension metadata identifies INE191A01019. NSE/CML/46195 p. 2 identifies ORCHPHARMA under INE191A01027 with 408,164 securities. Page 3 documents the reduction (88,964,327 shares reduced to 408,164). Separate raw extraction and OCR agree with the identifiers and count. Checked saved notices and searched BSE, SEBI, NSDL, CDSL and registrar filings for the pair. No notice found expressly linking or distinguishing both identifiers. No continuity inferred.
