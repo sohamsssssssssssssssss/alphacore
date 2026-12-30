@@ -41,3 +41,7 @@ The 31 October post-offer announcement p. 1 expressly sets the dispatch deadline
 ## L2-HEXAWARE
 
 The post-offer announcement p. 2 §2.6 sets 30 September 2020 for accepted bids requiring no regulatory approvals. Independent OCR agrees with the image. The residual exit letter p. 3 also confirms completion before the 29 September application, verified by text and OCR. The deadline is distinct from actual completion.
+
+## L2-POLARIS
+
+The 8 February post-offer announcement p. 5 sets 14 February 2018 for accepted bids requiring no regulatory approvals. Text and independent OCR agree. The July letter’s monthly payment cycle applies to residual shareholders.

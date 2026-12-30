@@ -28710,6 +28710,18 @@
     "file": "sources/3bad2a5a8dbaabcf.zip",
     "verified_by": "text",
     "quote_verified": true
+   },
+   "offer_paid_by": {
+    "value": "2018-02-14",
+    "url": "https://nsearchives.nseindia.in/corporate/ltrtose8218_08022018193333_100.zip",
+    "page": "ltrtose8218.pdf#5",
+    "quote": "The last date for payment of consideration to all the Public Shareholders (in respect of whom no regulatory approvals are required) and whose Bids have been accepted will be February 14, 2018.",
+    "sha256": "c758c921527e5fef237757179e7220c409f5bf0c2d0cad4cd9c60d225fc7f2ef",
+    "retrieved_utc": "2026-12-24T17:12:51+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/c758c921527e5fef.zip",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
