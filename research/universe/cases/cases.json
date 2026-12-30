@@ -13488,6 +13488,18 @@
     "file": "sources/e8db3cd99bfc7d31.zip",
     "quote_verified": true,
     "verified_by": "page image"
+   },
+   "basis_confirmed": {
+    "value": "The face value of shares held by shareholders of FVIL, as on the Record Date shall be reduced from Rs. 10 each to Rs. 6 each.",
+    "url": "https://nsearchives.nseindia.com/corporate/FutureVenIndia_NCCM_07022013.zip",
+    "page": "FurureVentures_NCCM_07022013.pdf#41",
+    "quote": "The face value of shares held by shareholders of FVIL, as on the Record Date shall be reduced from Rs. 10 each to Rs. 6 each.",
+    "sha256": "6a5727eb8be0d080a8d9cdc755e9ffc0a34f014f450e088a11f64e6b507967e4",
+    "retrieved_utc": "2026-12-24T17:36:26+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/6a5727eb8be0d080.zip",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
