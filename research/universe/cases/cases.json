@@ -17918,6 +17918,18 @@
     "file": "sources/5bd4bd239fb16b82.pdf",
     "verified_by": "text",
     "quote_verified": true
+   },
+   "offer_paid_by": {
+    "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_23092020091131_SubmissionofNewsPaperClippingsmadebyHTGlobal.pdf",
+    "sha256": "b3f8a5b28e334c7db8f3c67c7e1f0212c60d699605ff24d82755c9cbbc2a54ec",
+    "file": "sources/b3f8a5b28e334c7d.pdf",
+    "retrieved_utc": "2026-12-24T17:06:19+00:00",
+    "value": "2020-09-30",
+    "page": "2",
+    "quote": "The last date for payment of consideration to all the Public Shareholders (in respect of whom no regulatory approvals are required) and whose Bids have been accepted will be Wednesday, September 30, 2020.",
+    "decided_by": "document and independent extraction",
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [

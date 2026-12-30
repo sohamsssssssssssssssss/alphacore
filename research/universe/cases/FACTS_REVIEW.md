@@ -37,3 +37,7 @@ The post-offer announcement p. 2 sets 5 January 2016 as the payment deadline for
 ## L2-FKONCO
 
 The 31 October post-offer announcement p. 1 expressly sets the dispatch deadline for accepted bids. PDF text and independent OCR both give 7 November 2013. The later residual exit window is separate.
+
+## L2-HEXAWARE
+
+The post-offer announcement p. 2 §2.6 sets 30 September 2020 for accepted bids requiring no regulatory approvals. Independent OCR agrees with the image. The residual exit letter p. 3 also confirms completion before the 29 September application, verified by text and OCR. The deadline is distinct from actual completion.
