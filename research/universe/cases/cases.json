@@ -5428,9 +5428,16 @@
     "verified_by": "text"
    },
    "last_trade_date": {
-    "value": "not found",
-    "why": "The stored date is the end of the post-suspension weekly window (now in trade_for_trade_end). No cached document read states the last trading day before the suspension; it is not derived from suspended_date.",
-    "decided_by": "3_consistency_B"
+    "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+    "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+    "file": "sources/336a8e23bfafdc0e.zip",
+    "retrieved_utc": "2026-12-24T17:00:18+00:00",
+    "value": "2022-12-12",
+    "page": "xl/worksheets/sheet2.xml#1",
+    "quote": "<c r=\"E37\" s=\"13\"><v>44704</v></c><c r=\"F37\" s=\"13\"><v>44907</v></c>",
+    "decided_by": "document and independent extraction",
+    "verified_by": "text",
+    "quote_verified": true
    },
    "old_face_value": {
     "value": 10,
@@ -5654,7 +5661,6 @@
   "missing_fields": [
    "acquirer_symbol",
    "basis",
-   "last_trade_date",
    "record_date"
   ]
  },

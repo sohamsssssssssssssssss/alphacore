@@ -75,3 +75,7 @@ MAXHEALTH appears in the same list on 21 August 2020. Its FY20 report PDF p. 47 
 ## L2-MONSANTO
 
 Still open. Both saved NSE announcement extracts confirm one scheme suspension on 27 September. Bayer’s 16 November intimation p. 1 and [2019–20 annual report](https://www.bseindia.com/bseplus/AnnualReport/506285/68916506285.pdf) p. 177 confirm BSE listing approval on 14 November 2019, independently checked by OCR. The report describes allotment upon approval while the earlier issue table dates allotment to 4 October. Neither text establishes the date shareholders could trade or the actual credit date. Checked Bayer’s merger archive and BSE filings for trading permission for the 10,608,499 new shares.
+
+## L2-BRFL
+
+Still open. NSE SOP Suspended F37 gives 12 December 2022 as the last trading day after weekly trading. Workbook and independent XML date conversion agree. No first barred session inferred. NCLT Mumbai order p. 8 allows cancellation for no payment but gives no separate effective date for the old shares. Checked the saved liquidation and sale filings and IBBI and BSE searches for Bombay Rayon extinguishment. The existing dispute remains.

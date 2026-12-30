@@ -5,3 +5,4 @@
 - L2-GEOMETRIC — still open: needs NSE website. Check for a 3D PLM Software Solutions redeemable preference listing decision after 15 March 2017, ISIN, series, corporate actions and redemption notice. Check whether listing was refused or withdrawn.
 - L2-MAXINDIA — still open: needs NSE website. Obtain the August 2020 MAXHEALTH admission circular with number of shares and face value, and the separate MAXIND listing circular for Advaita Allied Health Services (renamed Max India). Compare to the scheme allotment.
 - L2-MONSANTO — still open: needs NSE website. Look for permitted trading in the additional BAYERCROP shares issued to Monsanto holders following BSE approval on 14 November 2019. Also check the BSE admission notice for 506285.
+- L2-BRFL — still open: needs NSE website. Find the BRFL end-of-weekly-trading notice after 12 December 2022 and any subsequent exchange withdrawal or capital cancellation notice for INE589G01011.
