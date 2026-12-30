@@ -6668,6 +6668,30 @@
     "value": "not found",
     "why": "The nil exit price statement gives no face value or share count.",
     "decided_by": "referee"
+   },
+   "withdrawn_date": {
+    "value": "2021-12-07",
+    "url": "https://nsearchives.nseindia.in/corporate/CASTEXTECH_30112021160538_DELISTINGCASTEXEXCHINTIMATION.pdf",
+    "page": "3",
+    "quote": "the admission to dealings in the following security is withdrawn (delisted) w.e.f. December 07, 2021...CASTEXTECH Castex Technologies Limited EQ Delisting of equity shares of the company pursuant to resolution Plan approved by NCLT under Insolvency and Bankruptcy Code, 2016.",
+    "sha256": "1864e2d8de0a223d32dc5c03029225f5fbf365b513d79c7526e3713b00bb0099",
+    "retrieved_utc": "2026-12-24T17:31:14+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/1864e2d8de0a223d.pdf",
+    "verified_by": "text"
+   },
+   "holders_get_nothing": {
+    "value": "yes",
+    "url": "https://archives.nseindia.com/content/circulars/CML48999.pdf",
+    "page": "1",
+    "quote": "the approved Resolution Plan provides for delisting without any exit price to the existing equity shareholders",
+    "sha256": "d12e70dade84f07341a90cb5d796d426ed50b25b42274fdfb29df2c34d9b11bb",
+    "retrieved_utc": "2026-12-24T17:31:41+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/d12e70dade84f073.pdf",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
