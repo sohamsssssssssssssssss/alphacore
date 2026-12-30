@@ -9328,13 +9328,13 @@
     "value": "2018-11-29",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DALMIABHA&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. November 29, 2018 (i.e. closing hours of trading on November 28, 2018) on account of Scheme of Arrangement and Amalgamation",
+    "quote": "trading in Equity Shares of Dalmia Bharat Limited shall be suspended w.e.f. November 29, 2018 (i.e. closing hours of trading on November 28, 2018) on account of Scheme of Arrangement and Amalgamation of Dalmia Bharat Limited with Odisha Cement Limited",
     "sha256": "bf1f71d3f2844bbe1cca8bffb6cff02834c5f8449330c745b1d0cf6d5e7738ef",
     "retrieved_utc": "2026-12-24T17:16:45+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/bf1f71d3f2844bbe.json",
-    "verified_by": "page image"
+    "verified_by": "text"
    },
    "last_trade_date": {
     "value": "2018-11-28",
@@ -9429,17 +9429,16 @@
     "verified_by": "text"
    },
    "shares_available_date": {
-    "value": "2019-01-22",
-    "url": "https://nsearchives.nseindia.in/corporate/DALBHARAT_22012019171550_UpdateonListingandTrading_211.pdf",
-    "page": "1",
-    "quote": "have started trading today, 22nd January 2019.",
-    "why": "Company states the new shares started trading that day (the same letter also says they 'are expected to list soon'); 'not found' is wrong.",
-    "decided_by": "referee",
-    "sha256": "bfdc0ad8ebe572ebf403b1764d881e2623e75e7b5b9d925ca07db832fca809db",
-    "retrieved_utc": "2026-12-24T17:28:29+00:00",
-    "file": "sources/bfdc0ad8ebe572eb.pdf",
-    "verified_by": "text",
-    "quote_verified": true
+    "url": "https://www.bseindia.com/bseplus/AnnualReport/542216/5422160319.pdf",
+    "sha256": "adf3ced51371fa9e8d5e7973e9998cfe3a654c21a19f1a871d73f56284072aee",
+    "file": "sources/adf3ced51371fa9e.pdf",
+    "retrieved_utc": "2026-12-30T06:04:41+00:00",
+    "value": "2019-01-25",
+    "page": "108",
+    "quote": "Further, on January 09, 2019 the Company had issued and allotted 17,83,06,606 equity shares of ₹2/- each to the shareholders of erstwhile Dalmia Bharat Limited and the same got listed and trading commenced with effect from January 25, 2019.",
+    "decided_by": "document and independent extraction",
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "allotment_date": {
     "value": "2019-01-09",
@@ -9454,16 +9453,16 @@
     "verified_by": "text"
    },
    "listing_date": {
-    "value": "2019-01-22",
-    "url": "https://nsearchives.nseindia.in/corporate/DALBHARAT_22012019171550_UpdateonListingandTrading_211.pdf",
-    "page": "1",
-    "quote": "have started trading today, 22nd January 2019.",
-    "sha256": "bfdc0ad8ebe572ebf403b1764d881e2623e75e7b5b9d925ca07db832fca809db",
-    "retrieved_utc": "2026-12-24T17:28:29+00:00",
+    "url": "https://www.bseindia.com/bseplus/AnnualReport/542216/5422160319.pdf",
+    "sha256": "adf3ced51371fa9e8d5e7973e9998cfe3a654c21a19f1a871d73f56284072aee",
+    "file": "sources/adf3ced51371fa9e.pdf",
+    "retrieved_utc": "2026-12-30T06:04:41+00:00",
+    "value": "2019-01-25",
+    "page": "108",
+    "quote": "Further, on January 09, 2019 the Company had issued and allotted 17,83,06,606 equity shares of ₹2/- each to the shareholders of erstwhile Dalmia Bharat Limited and the same got listed and trading commenced with effect from January 25, 2019.",
+    "decided_by": "document and independent extraction",
     "quote_verified": true,
-    "decided_by": "finder = checker",
-    "file": "sources/bfdc0ad8ebe572eb.pdf",
-    "verified_by": "text"
+    "verified_by": "page image"
    },
    "cash_payment_date": {
     "value": "not applicable",
@@ -9674,7 +9673,7 @@
    },
    {
     "date": "2019-01-22",
-    "event": "New shares start trading",
+    "event": "Trading starts in the existing post-reduction shares",
     "url": "https://nsearchives.nseindia.in/corporate/DALBHARAT_22012019171550_UpdateonListingandTrading_211.pdf",
     "page": "1",
     "quote": "have started trading today, 22nd January 2019.",
@@ -9695,6 +9694,19 @@
     "quote_verified": true,
     "file": "sources/a7ce7dbfa52ace8d.pdf",
     "verified_by": "text"
+   },
+   {
+    "url": "https://www.bseindia.com/bseplus/AnnualReport/542216/5422160319.pdf",
+    "sha256": "adf3ced51371fa9e8d5e7973e9998cfe3a654c21a19f1a871d73f56284072aee",
+    "file": "sources/adf3ced51371fa9e.pdf",
+    "retrieved_utc": "2026-12-30T06:04:41+00:00",
+    "page": "108",
+    "quote": "Further, on January 09, 2019 the Company had issued and allotted 17,83,06,606 equity shares of ₹2/- each to the shareholders of erstwhile Dalmia Bharat Limited and the same got listed and trading commenced with effect from January 25, 2019.",
+    "decided_by": "document and independent extraction",
+    "quote_verified": true,
+    "verified_by": "page image",
+    "date": "2019-01-25",
+    "event": "Shares issued to former Dalmia Bharat holders start trading"
    }
   ],
   "share_events": [
@@ -9703,14 +9715,17 @@
     "symbol": "DALBHARAT",
     "type": "reduction",
     "ex_date": "not found",
-    "url": "https://nsearchives.nseindia.in/corporate/Mchheda_20112018193459_StockExchangerecorddateintimation_336.zip",
-    "page": "Annexure 2NoteonScheme.pdf#2",
-    "quote": "reduction in the face value of issued, subscribed and paid up equity shares of",
-    "sha256": "201d08f30e674452b4a6435688857d2a845c4d8a66d2e43c137d88cce1b3d5b8",
-    "retrieved_utc": "2026-12-24T16:59:21+00:00",
+    "url": "https://www.bseindia.com/bseplus/AnnualReport/542216/5422160319.pdf",
+    "page": "108",
+    "quote": "the share capital of the Company was then reduced on January 09, 2019 to 1,44,20,947 equity shares of ₹2/- each by reduction of face value of shares from ₹10/- each to ₹2/- each and cancellation of cross holding of Dalmia Cement (Bharat) Limited.",
+    "sha256": "adf3ced51371fa9e8d5e7973e9998cfe3a654c21a19f1a871d73f56284072aee",
+    "retrieved_utc": "2026-12-30T06:04:41+00:00",
     "quote_verified": true,
-    "file": "sources/201d08f30e674452.zip",
-    "verified_by": "page image"
+    "file": "sources/adf3ced51371fa9e.pdf",
+    "verified_by": "page image",
+    "decided_by": "document and independent extraction",
+    "date": "2019-01-09",
+    "date_kind": "capital reduction"
    },
    {
     "company": "Odisha Cement Limited (merger of OCL India Limited)",

@@ -127,3 +127,7 @@ The original 17 February row uses the superseded 19 February record date. MOIL�
 ## L2-JPINFRATEC
 
 The 20 June 2024 clarification p. 1 names both inputs in the same public-holder row. Text and separate OCR agree on INR 0.14 crore (INR 1,400,000) and 541,933,497 shares. The 8 March 2023 plan disclosure p. 6 confirms the aggregate. The computed result is a reduced fraction in rupees as a string because its decimal repeats. No directly quoted per-share amount exists. The February 2025 filing pp. 33 and 38 reports payment over 17–19 October 2024, so the existing 17 October date only identifies the start of that interval.
+
+## L2-DALMIABHA
+
+Correction. FY19 directors’ report PDF p. 108 (printed p. 98) separates the original Odisha listing on 21 December 2018, the 9 January 2019 face-value reduction and cross-holding cancellation, 22 January trading of 14,420,947 remaining shares and 25 January trading of the additional 178,306,606 shares allotted to former Dalmia holders. The 22 January company letter says the latter listing was still expected. The previous case used the wrong tranche. The issuer identifies 9 January as reduction date, without stating an exchange ex-date. Independent OCR and page images confirm dates and counts. The text layer renders ₹ as H. The saved member notice identifies the 29 November suspension. No second old-company suspension located.
