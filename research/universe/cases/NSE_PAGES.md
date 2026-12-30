@@ -6,3 +6,4 @@
 - L2-MAXINDIA — still open: needs NSE website. Obtain the August 2020 MAXHEALTH admission circular with number of shares and face value, and the separate MAXIND listing circular for Advaita Allied Health Services (renamed Max India). Compare to the scheme allotment.
 - L2-MONSANTO — still open: needs NSE website. Look for permitted trading in the additional BAYERCROP shares issued to Monsanto holders following BSE approval on 14 November 2019. Also check the BSE admission notice for 506285.
 - L2-BRFL — still open: needs NSE website. Find the BRFL end-of-weekly-trading notice after 12 December 2022 and any subsequent exchange withdrawal or capital cancellation notice for INE589G01011.
+- L2-GITANJALI — still open: needs NSE website. Find the order ending GITANJALI weekly trading after 1 April 2019 and the final decision on the 6 June 2019 proposed compulsory delisting, INE346H01014.

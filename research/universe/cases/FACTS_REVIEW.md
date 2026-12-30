@@ -79,3 +79,7 @@ Still open. Both saved NSE announcement extracts confirm one scheme suspension o
 ## L2-BRFL
 
 Still open. NSE SOP Suspended F37 gives 12 December 2022 as the last trading day after weekly trading. Workbook and independent XML date conversion agree. No first barred session inferred. NCLT Mumbai order p. 8 allows cancellation for no payment but gives no separate effective date for the old shares. Checked the saved liquidation and sale filings and IBBI and BSE searches for Bombay Rayon extinguishment. The existing dispute remains.
+
+## L2-GITANJALI
+
+Still open. NSE SOP Suspended F8 dates the last trading day to 1 April 2019. XML and the workbook agree. Checked CML38635, the proposed delisting, the 7 February 2024 liquidation order, the later NSE continuation notice and IBBI and BSE for a final withdrawal. A continued suspension for liquidation does not date the end of the earlier weekly sessions or extinguish the shares.
