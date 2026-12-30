@@ -87,3 +87,7 @@ Still open. NSE SOP Suspended F8 dates the last trading day to 1 April 2019. XML
 ## L2-OPTOCIRCUI
 
 Still open. NSE SOP Suspended F35 gives 23 May 2022 as the last trading day. Workbook and XML agree. CML49887 allows limited weekly sessions. CML50260 refers to the prior suspension. Neither names a later stop. Checked the December 2022 insolvency filing and searched IBBI and BSE for a plan, final delisting or cancellation. The existing November 2021 effective date describes the first suspension only.
+
+## L2-SUJANATOW
+
+Still open. The June 2013 resolution, 31 July record-date announcement and CML24364 pp. 1–2 establish the consolidation and trading resumption under SUJANATWR. The annexure shows 51,914,923 shares of INR 10 each, verified by text, OCR and image. None dates the legal implementation. BSE and SEBI searches for Sujana Towers consolidation and the 2013–14 annual filing yielded no dated implementation proof. Neither record date nor trading resumption was substituted.
