@@ -41989,11 +41989,11 @@
     "value": "2014-12-10",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=WYETH&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "trading in equity shares of Wyeth Limited shall be suspended w.e.f. December 10, 2014 (i.e. closing hours of trading on December 9, 2014)",
+    "quote": "Members of the Exchange are hereby informed that the trading in equity shares of Wyeth Limited shall be suspended w.e.f. December 10, 2014 (i.e. closing hours of trading on December 9, 2014) on account of Scheme of Amalgamation with Pfizer Limited.",
     "sha256": "a504f3562963783aac6d401d5534ca8a3456e8c3b80bd6c4227572a60dcff6b4",
     "retrieved_utc": "2026-12-24T17:40:01+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/a504f3562963783a.json",
     "verified_by": "text"
    },

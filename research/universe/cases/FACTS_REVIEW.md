@@ -175,3 +175,7 @@ The 25 March 2015 NSE notice identifies the Sun Pharmaceuticals scheme and suspe
 ## L2-TATASTLBSL
 
 The 9 November 2021 NSE notice identifies the Tata Steel scheme and suspends equity trading from 15 November 2021. The earlier 25 April 2013 notice in 28c99a51eeaac799.json applies to partly paid Bhushan Steel E1 shares and call money. It is a separate instrument. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
+
+## L2-WYETH
+
+The 3 December 2014 NSE notice identifies the Pfizer scheme and suspends equity trading from 10 December 2014. The notice gives 9 December as the final trading close. Parsed announcements and independent raw-text extraction agree. No second equity suspension found in the saved notices.
