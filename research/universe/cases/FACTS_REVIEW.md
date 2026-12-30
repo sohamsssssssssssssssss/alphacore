@@ -91,3 +91,7 @@ Still open. NSE SOP Suspended F35 gives 23 May 2022 as the last trading day. Wor
 ## L2-SUJANATOW
 
 Still open. The June 2013 resolution, 31 July record-date announcement and CML24364 pp. 1–2 establish the consolidation and trading resumption under SUJANATWR. The annexure shows 51,914,923 shares of INR 10 each, verified by text, OCR and image. None dates the legal implementation. BSE and SEBI searches for Sujana Towers consolidation and the 2013–14 annual filing yielded no dated implementation proof. Neither record date nor trading resumption was substituted.
+
+## L2-VARUNSHIP
+
+Still open. The VSCL scheme PDF p. 11 defines effectiveness by the last condition satisfied or waived. Clause 79 on p. 39 includes a Competition Commission order as well as shareholder and creditor approvals, court sanction and filings with the registrar. Independent OCR confirms both provisions. The March 2015 results identify a registrar filing, without establishing it was the last condition. The demerger record date does not answer that question. Searched CCI, BSE, IBBI, NCLT and the saved Varun notices for a final effectiveness statement.
