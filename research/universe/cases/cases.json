@@ -31382,11 +31382,11 @@
     "value": "2019-11-14",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RUCHISOYA&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. November 14, 2019 (i.e. closing hours of trading on November 13, 2019) on account of Reduction of Share Capital and Consolidation of Share Capital",
+    "quote": "RUCHISOYA: Members of the Exchange are hereby informed that the trading in Equity Shares of Ruchi Soya Industries Limited shall be suspended w.e.f. November 14, 2019 (i.e. closing hours of trading on November 13, 2019) on account of Reduction of Share Capital and Consolidation of Share Capital. ... \"sm_isin\":\"INE619A01027\"",
     "sha256": "14df6e5a8943a1803bda2abee06a56ffb19309b9269913ccd58d16ce70e79e2c",
     "retrieved_utc": "2026-12-24T17:33:13+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/14df6e5a8943a180.json",
     "verified_by": "text"
    },

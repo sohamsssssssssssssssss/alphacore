@@ -18,3 +18,4 @@
 - L2-GDL — still open: needs NSE website. Find the GATEWAY admission circular effective 22 March 2022, INE079J01017. Compare admitted capital with the total after allotment, including retained shares.
 - L2-GUJRATGAS — still open: needs NSE website. Find the admission notice effective 15 September 2015 for Gujarat Gas, then INE844O01022, and compare with 137,678,025 shares of INR 10.
 - L2-MANDHANA — still open: needs NSE website. Find the ISIN change or separate-security notice for MANDHANA INE087J01010 and MIL INE087J01028 around CML41178. Look for both codes in the same exchange notice.
+- L2-RUCHISOYA — still open: needs NSE website. Find the ISIN change or separate-security notice for RUCHISOYA INE619A01027 and RUCHI INE619A01035 around CML43307. Look for both codes in the same exchange notice.
