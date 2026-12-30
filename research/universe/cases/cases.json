@@ -10119,11 +10119,11 @@
     "value": "no",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DHFL&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "admission to dealings in securities of Dewan Housing Finance Corporation Limited is withdrawn (delisted)",
+    "quote": "admission to dealings in securities of Dewan Housing Finance Corporation Limited is withdrawn (delisted) Pursuant to Resolution plan Approved by Hon'ble National Company Law Tribunal (NCLT) Under Section 31 of the Insolvency and Bankruptcy Code (IBC), 2016.",
     "sha256": "5ec10e669d07e4284135f246dcace98c19019188f84b1e1102c24c45fe009c80",
     "retrieved_utc": "2026-12-24T17:16:56+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/5ec10e669d07e428.json",
     "verified_by": "text"
    },
@@ -10246,6 +10246,30 @@
     "value": "not found",
     "why": "The capital reduction without payment states no face value or share count.",
     "decided_by": "referee"
+   },
+   "withdrawn_date": {
+    "value": "2021-09-29",
+    "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+    "page": "xl/worksheets/sheet1.xml#1",
+    "quote": "<c r=\"A387\" s=\"17\" t=\"s\"><v>780</v></c>...<c r=\"E387\" s=\"18\"><v>44468</v></c>",
+    "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+    "retrieved_utc": "2026-12-24T17:00:12+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/583196059862ef37.zip",
+    "verified_by": "text"
+   },
+   "holders_get_nothing": {
+    "value": "yes",
+    "url": "https://nsearchives.nseindia.in/corporate/DHFL_09062021105829_1960_clarification__regarding_resolution_plan_status_dt_09062021.pdf",
+    "page": "1",
+    "quote": "held by the existing shareholders of the Company or any other person by way of a capital reduction without payment of any price to the shareholders/ such person.",
+    "sha256": "4626c8d1c921a1950dcdda807e60a3f56d8e470e538867b3e48f43ca7662a4cb",
+    "retrieved_utc": "2026-12-24T18:58:21+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/4626c8d1c921a195.pdf",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
