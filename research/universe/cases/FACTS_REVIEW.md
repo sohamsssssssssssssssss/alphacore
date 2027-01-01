@@ -132,6 +132,14 @@ The 20 June 2024 clarification p. 1 names both inputs in the same public-holder 
 
 FY19 report PDF p. 108 (printed p. 98), sections (a) and (b), explicitly dates first trading of Odisha Cement shares issued to OCL holders to 21 December 2018. The NSE equity list dates the ₹2 line to 22 January 2019, when the 14,420,947 remaining shares began trading after the 9 January reduction and cross-holding cancellation. The 22 January letter confirms two ₹2 shares per former Dalmia share and says their listing was still pending. Page 108 dates trading of those 178,306,606 shares to 25 January. The company changed its name on 15 April. The issuer identifies 9 January as reduction date, without stating an exchange ex-date. Independent OCR and page images confirm dates and counts. The text layer renders ₹ as H. The saved member notice identifies the 29 November suspension. No second old-company suspension located.
 
+### Odisha Cement identity across the reduction
+
+[NSE/CML/39699](https://nsearchives.nseindia.in/content/circulars/CML39699.zip) pp. 1–2 gives OCLINDIA, BE, INE00R701017, ₹10 from 21 December 2018. [NSE/CML/39804](https://nsearchives.nseindia.in/content/circulars/CML39804.pdf) p. 1 suspends OCLINDIA from 7 January 2019. [NSE/CML/39972](https://nsearchives.nseindia.in/content/circulars/CML39972.zip) pp. 1–3 gives the 8 January record date and recommencement as DALBHARAT, BE, INE00R701025, ₹2 from 22 January. [NSE/CML/40037](https://nsearchives.nseindia.in/content/circulars/CML40037.pdf) pp. 1–2 admits the separate 178,306,606 shares under DALBHARAT, EQ, INE00R701025 from 25 January.
+
+[SEBI scheme](https://www.sebi.gov.in/sebi_data/attachdocs/jan-2018/1515408965411.pdf) p. 20 §13.3.1 keeps 56,900,220 shares through the face-value step. Section 13.5.1 separately cancels 42,479,273 shares held by DCBL. NSE/CML/39972 p. 3 confirms 14,420,947 remaining. The first step alone does not certify unchanged counts per holder across the whole transition. No count confirmation, factor or split was added. The 22 January letter confirms only the two ₹2 shares allotted per former Dalmia share.
+
+The converter creates an empty `isin_links.jsonl` and has no input or writer for a continuing link. Both symbol and ISIN changed. The listing date and `basis_confirmed` cannot supply that link under A12 point 12. The exported swap remains subject to an identity stop.
+
 ## L2-DISHMAN
 
 NSE’s 22 May notice confirms a single scheme suspension from 30 May 2017. The later DCAL information memorandum p. 43 states the one-for-one exchange. Page 27 gives 161,394,272 post-scheme shares of INR 2. Text and independent OCR agree. The saved equity list gives 21 September 2017. The information memorandum and BSE search do not establish the count at admission.

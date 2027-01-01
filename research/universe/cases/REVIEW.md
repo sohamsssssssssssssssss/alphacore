@@ -17,16 +17,18 @@ DALMIABHA uses 21 December 2018 for first issuer trading and 25 January 2019 for
 
 | Old symbol | Acquirer | First listing | In output | Evidence |
 |---|---|---|---|---|
-| DALMIABHA | DALBHARAT | 2018-12-21 | Yes | FY19 report p. 108 under Odisha Cement. NSE lists the reduced line from 2019-01-22. |
+| DALMIABHA | DALBHARAT | 2018-12-21 | Yes | FY19 report p. 108 under Odisha Cement. OCLINDIA became DALBHARAT on recommencement. The ISIN link is missing. |
 | DISHMAN | DCAL | 2017-09-21 | Yes | NSE equity list |
 | GDL | GATEWAY | 2022-03-22 | Yes | NSE equity list |
-| GUJRATGAS | GUJGASLTD | 2015-09-15 | No | Issuer report p. 49 covers the full capital. The admission quote fails the first-listing check. |
-| MAXINDIA | MAXHEALTH | 2020-08-21 | No | NSE equity list agrees with issuer release. The case cites the release. |
-| TECHNO | TECHNOE | 2018-12-04 | No | NSE equity list agrees with CML39548. The case cites the admission notice. |
+| GUJRATGAS | GUJGASLTD | 2015-09-15 | No | Issuer report p. 49 covers the full capital. No GUJGASLTD row in the saved NSE list. The output test marks this expected failure. |
+| MAXINDIA | MAXHEALTH | 2020-08-21 | Yes | NSE equity list line 1457. Issuer release retained as second reading. |
+| TECHNO | TECHNOE | 2018-12-04 | Yes | NSE equity list line 2363. CML39548 retained as second reading. |
 
 The audit compares issuer dates with legal and suspension dates, without determining actual closing sessions. MAXINDIA's secondary Advaita entitlement has no listing field. The NSE equity list dates MAXIND to 28 August 2020.
 
-All 908 distinct document hashes in the cases matched the saved files and [source index](SOURCES.csv). Input SHA-256 is `d819600d640d54f626050f4c45d2624c4e0269931f370ffd144f76bbc59e0a6c`.
+Five dates reach the output. [Dalmia identity evidence](FACTS_REVIEW.md#odisha-cement-identity-across-the-reduction) confirms the change from INE00R701017 to INE00R701025. The converter cannot export the continuing link.
+
+The [source index](SOURCES.csv) covers 908 case documents and four additional NSE notices checked for Dalmia. Input SHA-256 is `c0a25ed2f155cfca65a8cc855a6fc3c4265b8dd1898cd35660d11bb0446e9ac9`.
 
 ## 29 December 2026 baseline
 

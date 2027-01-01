@@ -13,7 +13,7 @@
 - L2-ALOKTEXT — still open: needs NSE website. Find the ALOKTEXT to ALOKINDS reduction implementation or resumption circular after 31 January 2020 stating the operative date for the unchanged share count.
 - L2-FUTUREVENT — still open: needs NSE website. Find the June 2013 NSE capital reduction ex-date notice for Future Ventures India (FUTUREVENT, later FCONSUMER), record date 24 June.
 - L2-TUBEINVEST — still open: needs NSE website. Find the NSE demerger and reduction ex-date circular for TUBEINVEST (504973, INE149A01025), record date 28 August 2017, including the later TI Financial Holdings name.
-- L2-DALMIABHA — still open: needs NSE website. Retrieve Odisha Cement admission on 21 December 2018, DALBHARAT post-reduction admission on 22 January and further listing effective 25 January 2019. Check share counts, face value and the exchange ex-date of the reduction.
+- L2-DALMIABHA — [NSE notices located](FACTS_REVIEW.md#odisha-cement-identity-across-the-reduction). Continuing ISIN link still missing from converter output.
 - L2-DISHMAN — still open: needs NSE website. Find the original DCAL admission circular effective 21 September 2017, INE385W01011, and check listed capital against the memorandum.
 - L2-GDL — still open: needs NSE website. Find the GATEWAY admission circular effective 22 March 2022, INE079J01017. Compare admitted capital with the total after allotment, including retained shares.
 - L2-GUJRATGAS — still open: needs NSE website. Find the admission notice effective 15 September 2015 for Gujarat Gas, then INE844O01022, and compare with 137,678,025 shares of INR 10.

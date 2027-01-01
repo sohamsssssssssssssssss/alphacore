@@ -26,7 +26,7 @@ L2-COFFEEDAY,record,record,"A2 §§1–2. Suspension only. 2020-02-03 (text), 20
 L2-COREEDUTEC,record,record,"A2 §§1–2. Suspension only. 2015-11-27 (text), 2016-06-14 (text). Matches PR #62."
 L2-CORPBANK,record,record,Unchanged
 L2-COX&KINGS,record,record,A2 §§1–2. Suspension only. 2022-02-11 (text). Matches PR #62.
-L2-DALMIABHA,record,record,"Issuer trading 21 December 2018, two-for-one basis confirmed, shares available 25 January 2019"
+L2-DALMIABHA,record,record,"Issuer trading 21 December 2018, two-for-one basis confirmed, shares available 25 January 2019. ISIN link missing"
 L2-DENABANK,record,record,Unchanged
 L2-DHFL,open,record,Withdrawal 2021-09-29 with no holder payment
 L2-DISHMAN,record,record,swap listing_date None -> 2017-09-21. swap listing_source None -> https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv sha256 c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce Suspension and share basis confirmed.
@@ -70,7 +70,7 @@ L2-LAKSHVILAS,record,record,Unchanged
 L2-LITL,record,record,A2 §§1–2. Suspension only. 2018-09-14 (text). Matches PR #62.
 L2-MANDHANA,record,record,Unchanged
 L2-MANPASAND,record,record,"A2 §§1–2. Suspension only. 2019-12-12 (text), 2020-06-30 (text). Matches PR #62."
-L2-MAXINDIA,open,record,Advaita entitlement included. MAXHEALTH listing date missing from output
+L2-MAXINDIA,open,record,Advaita entitlement included. MAXHEALTH first listing 2020-08-21 from NSE equity list
 L2-MERCATOR,record,record,A2 §§1–2. Suspension only. 2023-03-13 (text). Matches PR #62.
 L2-MINDTREE,record,record,Unchanged
 L2-MONNETISPA,record,record,Unchanged
@@ -106,7 +106,7 @@ L2-SUPPETRO,open,open,A10 §6 open case. cash_available_date: not found
 L2-SUPREMEINF,record,record,A2 §§1–2. Suspension only. 2021-01-18 (text). Matches PR #62.
 L2-SYNDIBANK,record,record,Unchanged
 L2-TATASTLBSL,record,record,Unchanged
-L2-TECHNO,record,record,TECHNOE listing date missing from output
+L2-TECHNO,record,record,TECHNOE first listing 2018-12-04 from NSE equity list
 L2-TUBEINVEST,open,open,A10 §6 open case. capital reduction with no dated ratio and no export row that states it
 L2-TULIP,record,record,"A2 §§1–2. Suspension only. 2014-09-09 (page image), 2015-03-31 (text). Matches PR #62."
 L2-UBHOLDINGS,record,record,"A2 §§1–2. Suspension only. 2017-09-08 (text), 2018-03-20 (text). Matches PR #62."
