@@ -62,7 +62,103 @@ def atomic(path, payload):
 
 
 def git(*args):
-    return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
+    out = subprocess.check_output(['git', *args], cwd=ROOT, text=True)
+    return out if ('-z' in args or args[:2] == ('cat-file', 'blob')) else out.rstrip('\r\n')
+
+
+def porcelain_paths(raw):
+    """Parse `git status --porcelain -z` output into all affected paths (including rename origins)."""
+    if not raw:
+        return []
+    if '\0' in raw:
+        paths = []
+        parts = iter(raw.split('\0'))
+        for entry in parts:
+            if not entry:
+                continue
+            xy, path = entry[:2], entry[3:]
+            paths.append(path)
+            if 'R' in xy or 'C' in xy:
+                orig = next(parts, '')
+                if orig:
+                    paths.append(orig)
+        return paths
+    return [line[3:] for line in raw.splitlines() if line]
+
+
+def nul_paths(raw):
+    """Split NUL-terminated git path output (or newline-separated mock output)."""
+    if not raw:
+        return []
+    return [p for p in (raw.split('\0') if '\0' in raw else raw.splitlines()) if p]
+
+
+def committed_in_head(relpath):
+    return bool(git('ls-tree', '--name-only', 'HEAD', '--', relpath))
+
+
+def blob_bytes(rev, relpath):
+    if not git('ls-tree', '--name-only', rev, '--', relpath):
+        return None
+    return git('cat-file', 'blob', f'{rev}:{relpath}').encode('utf-8')
+
+
+def _check_manifest_bytes(local_bytes, origin_bytes, month, bars_sha256):
+    if not local_bytes.startswith(origin_bytes):
+        raise ValueError('MANIFEST.jsonl does not start with exact origin/main bytes; refusing to publish')
+    added = local_bytes[len(origin_bytes):]
+    if not added:
+        return
+    if not added.endswith(b'\n') or added.count(b'\n') != 1:
+        raise ValueError('MANIFEST.jsonl may add at most one line for this month; refusing to publish')
+    try:
+        entry = json.loads(added.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise ValueError(f'MANIFEST.jsonl added line is not valid JSON: {exc}') from exc
+    if not isinstance(entry, dict) or entry.get('month') != month or entry.get('sha256') != bars_sha256:
+        raise ValueError(f'MANIFEST.jsonl added line must match {month} and bars_sha256; refusing to publish')
+    origin_months = {json.loads(line)['month'] for line in origin_bytes.decode('utf-8').splitlines() if line}
+    if month in origin_months:
+        raise ValueError(f'MANIFEST.jsonl already contains {month} on origin/main; refusing duplicate')
+
+
+def origin_immutability_guard(month):
+    """Amendment 3: before any commit or push, verify local files and ahead commits against origin/main."""
+    path = FORWARD / f'{month}.json'
+    receipt = FORWARD / f'{month}.receipt.json'
+    manifest = FORWARD / 'MANIFEST.jsonl'
+    log_rel = str(path.relative_to(ROOT))
+    rcpt_rel = str(receipt.relative_to(ROOT))
+    man_rel = str(manifest.relative_to(ROOT))
+
+    origin_log = blob_bytes('origin/main', log_rel)
+    if origin_log is not None:
+        if nul_paths(git('log', '--format=', '--name-only', '--no-renames', '-m', '-z',
+                         'origin/main..HEAD', '--', log_rel)):
+            raise ValueError(f'{log_rel} already exists on origin/main and was touched by a local commit')
+        if path.read_bytes() != origin_log:
+            raise ValueError(f'{log_rel} differs from origin/main; refusing to overwrite published log')
+
+    origin_rcpt = blob_bytes('origin/main', rcpt_rel)
+    if origin_rcpt is not None:
+        if nul_paths(git('log', '--format=', '--name-only', '--no-renames', '-m', '-z',
+                         'origin/main..HEAD', '--', rcpt_rel)):
+            raise ValueError(f'{rcpt_rel} already exists on origin/main and was touched by a local commit')
+        if receipt.exists() and receipt.read_bytes() != origin_rcpt:
+            raise ValueError(f'{rcpt_rel} differs from origin/main; refusing to overwrite published receipt')
+
+    if not manifest.exists():
+        raise ValueError('MANIFEST.jsonl is missing; refusing to publish')
+    bars_sha256 = read(path)['bars_sha256']
+    origin_man = blob_bytes('origin/main', man_rel) or b''
+    _check_manifest_bytes(manifest.read_bytes(), origin_man, month, bars_sha256)
+    for sha_commit in git('rev-list', 'origin/main..HEAD', '--', man_rel).splitlines():
+        if not sha_commit:
+            continue
+        c_bytes = blob_bytes(sha_commit, man_rel)
+        if c_bytes is None:
+            raise ValueError(f'MANIFEST.jsonl deleted in local commit {sha_commit}; refusing to publish')
+        _check_manifest_bytes(c_bytes, origin_man, month, bars_sha256)
 
 
 def month_name(value):
@@ -238,8 +334,8 @@ def publication_guard(month):
         raise ValueError('monthly publication must run on main after the tool is merged')
     allowed = {f'research/momentum/forward/{month}.json',
                f'research/momentum/forward/{month}.receipt.json', 'research/momentum/forward/MANIFEST.jsonl'}
-    changed = set(git('diff', 'HEAD', '--name-only').splitlines())
-    ahead = set(git('diff', 'origin/main...HEAD', '--name-only').splitlines())
+    changed = set(nul_paths(git('diff', 'HEAD', '--name-only', '--no-renames', '-z')))
+    ahead = set(nul_paths(git('diff', 'origin/main...HEAD', '--name-only', '--no-renames', '-z')))
     if (changed | ahead) - allowed:
         raise ValueError('unrelated local changes/commits; refusing to publish them')
 
@@ -249,38 +345,39 @@ def publish(month):
     interrupted_writes()
     own = [f'research/momentum/forward/{month}.json', f'research/momentum/forward/{month}.receipt.json',
            'research/momentum/forward/MANIFEST.jsonl']
-    mark_guard(own)
+    mark_guard(own, allow_ahead=True)
     publication_guard(month)
     path = FORWARD / f'{month}.json'
     manifest = FORWARD / 'MANIFEST.jsonl'
     if not path.exists():
         raise FileNotFoundError(path)
+    origin_immutability_guard(month)
     receipt = FORWARD / f'{month}.receipt.json'
     paths = [str(p.relative_to(ROOT)) for p in (path, manifest)]
     try:
-        tracked = git('ls-files', '--', paths[0])
-        mark_guard(own)  # nothing may have moved since the first check
-        if not tracked or git('diff', 'HEAD', '--', *paths):
-            if tracked:
+        committed = committed_in_head(paths[0])
+        mark_guard(own, allow_ahead=True)  # nothing may have moved since the first check
+        origin_immutability_guard(month)
+        if not committed or git('diff', 'HEAD', '--', *paths):
+            if committed:
                 raise ValueError('committed month or manifest modified; refusing to rewrite publication')
             git('add', '--', *paths)
             git('commit', '--only', '-m', f'momentum: log {month}', '--', *paths)
         commit = git('log', '-1', '--format=%H', '--', paths[0])
         git('push', 'origin', 'HEAD:main')
         stamp = remote_log(commit, path)
+        receipt_path = str(receipt.relative_to(ROOT))
         if receipt.exists():
             if read(receipt)['commit_sha'] != commit:
                 raise ValueError('receipt refers to a different log commit')
         else:
-            receipt_path = str(receipt.relative_to(ROOT))
             saved = (json.loads(git('show', f'HEAD:{receipt_path}'))
-                     if git('ls-files', '--', receipt_path) else None)
+                     if committed_in_head(receipt_path) else None)
             if saved is not None and saved['commit_sha'] != commit:
                 raise ValueError('committed receipt refers to another log')
             with receipt.open('xb') as f:
                 f.write(encoded(saved or {'commit_sha': commit, 'published_at_utc': stamp.isoformat()}))
-        receipt_path = str(receipt.relative_to(ROOT))
-        if not git('ls-files', '--', receipt_path):
+        if not committed_in_head(receipt_path):
             git('add', '--', receipt_path)
             git('commit', '--only', '-m', f'momentum: publication receipt {month}', '--', receipt_path)
         git('push', 'origin', 'HEAD:main')
@@ -404,21 +501,34 @@ def fill(account, targets, bars, as_of, execution, remembered):
                  'amendment_3_uses': uses, 'amendment_3_counts': {k: len(x) for k, x in uses.items()}}, latest
 
 
-def mark_guard(allowed=()):
-    """Amendment 2 E, shared by log and mark: clean main that equals origin/main; returns that commit.
+def mark_guard(allowed=(), allow_ahead=False):
+    """Amendment 2 E & 3: clean main at origin/main; returns HEAD.
 
-    `allowed` are repo-relative paths a publication may have changed (the month's own files)."""
+    `allowed` are repo-relative paths a publication may have changed (the month's own files).
+    `allow_ahead` (publish only) allows HEAD ahead of origin/main when every extra commit
+    changes nothing outside `allowed`; behind or diverged still refuses."""
     if git('branch', '--show-current') != 'main':
         raise ValueError('must run on main')
     git('fetch', 'origin', 'main')
     head = git('rev-parse', 'HEAD')
-    if head != git('rev-parse', 'origin/main'):
-        raise ValueError('main is not up to date with origin/main; pull (or push) first')
-    tracked = [x for x in git('status', '--porcelain', '--untracked-files=no').splitlines() if x[3:] not in allowed]
+    origin = git('rev-parse', 'origin/main')
+    if head != origin:
+        if not allow_ahead:
+            raise ValueError('main is not up to date with origin/main; pull (or push) first')
+        behind, ahead = (int(x) for x in git('rev-list', '--left-right', '--count', 'origin/main...HEAD').split())
+        if behind or not ahead:
+            raise ValueError('main is not up to date with origin/main (behind or diverged); pull first')
+        extra_commits = set(nul_paths(
+            git('log', '--format=', '--name-only', '--no-renames', '-m', '-z', 'origin/main..HEAD')))
+        if extra_commits - set(allowed):
+            raise ValueError(f'unrelated local commits ahead of origin/main: {sorted(extra_commits - set(allowed))}')
+    tracked = [p for p in porcelain_paths(git('status', '--porcelain', '-z', '--untracked-files=no'))
+               if p not in allowed]
     if tracked:
-        raise ValueError(f'tracked changes present: {[x[3:] for x in tracked]}; commit or stash them first')
-    extra = [x for x in git('ls-files', '--others', '--exclude-standard', '--', 'backend', 'research/momentum').splitlines()
-             if x not in allowed]
+        raise ValueError(f'tracked changes present: {tracked}; commit or stash them first')
+    extra = [p for p in nul_paths(git('ls-files', '--others', '--exclude-standard', '-z', '--',
+                                      'backend', 'research/momentum'))
+             if p not in allowed]
     if extra:
         raise ValueError(f'untracked files under backend/ or research/momentum/: {extra}')
     return head
