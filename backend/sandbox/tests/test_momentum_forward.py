@@ -937,3 +937,138 @@ def test_real_git_mark_and_log_keep_strict_guard(real_repo):
     state = f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
     assert state['months'][0]['month'] == '2026-11'
     assert state['months'][0]['late'] is False
+
+
+def _origin_refs(origin):
+    return _run_git(origin, 'show-ref')
+
+
+def test_real_git_refuses_locally_committed_edit_to_published_log(real_repo):
+    work, origin = real_repo
+    path = log(panel(), date(2026, 12, 31))
+    f.publish('2026-12')
+    refs_before = _origin_refs(origin)
+
+    rec = f.read(path)
+    rec['basket'] = list(reversed(rec['basket']))
+    path.write_bytes(f.encoded(rec))
+    _run_git(work, 'add', str(path.relative_to(work)))
+    _run_git(work, 'commit', '-m', 'tamper published log')
+
+    with pytest.raises(ValueError, match='origin/main'):
+        f.publish('2026-12')
+    assert _origin_refs(origin) == refs_before
+
+
+def test_real_git_refuses_modified_older_manifest_line_or_bad_sha(real_repo):
+    work, origin = real_repo
+    log(panel(), date(2026, 12, 31))
+    refs_before = _origin_refs(origin)
+    head_before = _run_git(work, 'rev-parse', 'HEAD')
+    manifest = f.FORWARD / 'MANIFEST.jsonl'
+    original = manifest.read_bytes()
+
+    # Alter older month's line in MANIFEST.jsonl
+    manifest.write_bytes(original.replace(b'0'*64, b'f'*64, 1))
+    with pytest.raises(ValueError, match='MANIFEST'):
+        f.publish('2026-12')
+    assert _origin_refs(origin) == refs_before
+    assert _run_git(work, 'rev-parse', 'HEAD') == head_before
+
+    # Wrong sha256 on the new month's line
+    lines = original.splitlines(keepends=True)
+    bad = json.loads(lines[-1].decode())
+    bad['sha256'] = '1' * 64
+    manifest.write_bytes(b''.join(lines[:-1]) + (json.dumps(bad, sort_keys=True) + '\n').encode())
+    with pytest.raises(ValueError, match='MANIFEST|bars_sha256'):
+        f.publish('2026-12')
+    assert _origin_refs(origin) == refs_before
+    assert _run_git(work, 'rev-parse', 'HEAD') == head_before
+
+
+def test_real_git_refuses_locally_committed_edit_or_delete_of_published_receipt(real_repo):
+    work, origin = real_repo
+    log(panel(), date(2026, 12, 31))
+    f.publish('2026-12')
+    refs_before = _origin_refs(origin)
+    base = _run_git(work, 'rev-parse', 'HEAD').strip()
+    rcpt = f.FORWARD / '2026-12.receipt.json'
+
+    # Locally committed edit to published receipt
+    data = f.read(rcpt)
+    data['published_at_utc'] = '2026-12-31T00:00:00+00:00'
+    rcpt.write_bytes(f.encoded(data))
+    _run_git(work, 'add', str(rcpt.relative_to(work)))
+    _run_git(work, 'commit', '-m', 'tamper receipt')
+    with pytest.raises(ValueError, match='origin/main'):
+        f.publish('2026-12')
+    assert _origin_refs(origin) == refs_before
+
+    # Locally committed deletion of published receipt
+    _run_git(work, 'reset', '--hard', base)
+    _run_git(work, 'rm', str(rcpt.relative_to(work)))
+    _run_git(work, 'commit', '-m', 'delete receipt')
+    with pytest.raises(ValueError, match='origin/main'):
+        f.publish('2026-12')
+    assert _origin_refs(origin) == refs_before
+
+
+def test_real_git_refuses_commit_and_revert_of_published_log_or_receipt(real_repo):
+    work, origin = real_repo
+    path = log(panel(), date(2026, 12, 31))
+    f.publish('2026-12')
+    refs_before = _origin_refs(origin)
+    base = _run_git(work, 'rev-parse', 'HEAD').strip()
+    rcpt = f.FORWARD / '2026-12.receipt.json'
+
+    for target in (path, rcpt):
+        _run_git(work, 'reset', '--hard', base)
+        orig = target.read_bytes()
+        target.write_bytes(orig + b' ')
+        _run_git(work, 'add', str(target.relative_to(work)))
+        _run_git(work, 'commit', '-m', 'edit published')
+        target.write_bytes(orig)
+        _run_git(work, 'add', str(target.relative_to(work)))
+        _run_git(work, 'commit', '-m', 'revert published')
+        with pytest.raises(ValueError, match='origin/main'):
+            f.publish('2026-12')
+        assert _origin_refs(origin) == refs_before
+
+
+def test_real_git_first_month_without_origin_manifest_publishes(real_repo):
+    work, origin = real_repo
+    _run_git(work, 'rm', 'research/momentum/forward/MANIFEST.jsonl')
+    _run_git(work, 'commit', '-m', 'remove seed manifest')
+    _run_git(work, 'push', 'origin', 'main')
+
+    log(panel(), date(2026, 11, 30))
+    f.publish('2026-11')
+
+    assert _run_git(work, 'rev-parse', 'HEAD') == _run_git(origin, 'rev-parse', 'main')
+    assert _run_git(work, 'status', '--porcelain') == ''
+    subjects = _commit_subjects(origin)
+    assert subjects.count('momentum: log 2026-11') == 1
+    assert subjects.count('momentum: publication receipt 2026-11') == 1
+
+
+def test_real_git_publishing_already_published_month_twice_changes_nothing(real_repo):
+    work, origin = real_repo
+    log(panel(), date(2026, 12, 31))
+    f.publish('2026-12')
+    refs_before = _origin_refs(origin)
+    head_before = _run_git(work, 'rev-parse', 'HEAD')
+    subjects_before = _commit_subjects(origin)
+
+    f.publish('2026-12')
+    assert _origin_refs(origin) == refs_before
+    assert _run_git(work, 'rev-parse', 'HEAD') == head_before
+    assert _commit_subjects(origin) == subjects_before
+
+    # Receipt missing only from working tree is restored without new commits or pushes
+    rcpt = f.FORWARD / '2026-12.receipt.json'
+    rcpt_bytes = rcpt.read_bytes()
+    rcpt.unlink()
+    f.publish('2026-12')
+    assert rcpt.read_bytes() == rcpt_bytes
+    assert _origin_refs(origin) == refs_before
+    assert _run_git(work, 'rev-parse', 'HEAD') == head_before
