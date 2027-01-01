@@ -1,8 +1,39 @@
-# Offline review of the 147 cases, 29 December 2026
+# Offline review of the 147 cases
+
+## 1 January 2027 draft
+
+| Result | PR #62 | 29 December | Current |
+|---|---:|---:|---:|
+| Record | 84 | 83 | 97 |
+| None needed | 35 | 35 | 35 |
+| Open | 28 | 29 | 15 |
+| Total | 147 | 147 | 147 |
+
+[Current comparison](pr62_comparison.csv) covers all cases. [Open cases](not_converted.csv) gives the first converter blocker. See [company evidence](FACTS_REVIEW.md) for the missing evidence and [exchange checks](NSE_PAGES.md) for follow-up.
+
+DALMIABHA uses 21 December 2018 for first issuer trading and 25 January 2019 for delivery. The 22 January letter confirms the two-for-one ₹2 basis after the 9 January reduction. CASTROL uses the unchanged count in the 2014 share reconciliation. The loader accepted the reduction and ₹5 payment on 10 March in a synthetic archive.
+
+### Later listings in the 34 exported swaps
+
+| Old symbol | Acquirer | First listing | In output | Evidence |
+|---|---|---|---|---|
+| DALMIABHA | DALBHARAT | 2018-12-21 | Yes | FY19 report p. 108 under Odisha Cement. OCLINDIA became DALBHARAT on recommencement. The ISIN link is missing. |
+| DISHMAN | DCAL | 2017-09-21 | Yes | NSE equity list |
+| GDL | GATEWAY | 2022-03-22 | Yes | NSE equity list |
+| GUJRATGAS | GUJGASLTD | 2015-09-15 | No | Issuer report p. 49 covers the full capital. No GUJGASLTD row in the saved NSE list. The output test marks this expected failure. |
+| MAXINDIA | MAXHEALTH | 2020-08-21 | Yes | NSE equity list line 1457. Issuer release retained as second reading. |
+| TECHNO | TECHNOE | 2018-12-04 | Yes | NSE equity list line 2363. CML39548 retained as second reading. |
+
+The audit compares issuer dates with legal and suspension dates, without determining actual closing sessions. MAXINDIA's secondary Advaita entitlement has no listing field. The NSE equity list dates MAXIND to 28 August 2020.
+
+Five dates reach the output. [Dalmia identity evidence](FACTS_REVIEW.md#odisha-cement-identity-across-the-reduction) confirms the change from INE00R701017 to INE00R701025. The converter cannot export the continuing link.
+
+The [source index](SOURCES.csv) covers 908 case documents and four additional NSE notices checked for Dalmia. Input SHA-256 is `c0a25ed2f155cfca65a8cc855a6fc3c4265b8dd1898cd35660d11bb0446e9ac9`.
+
+## 29 December 2026 baseline
 
 The draft uses converter 731d9b2 with cases 7647370. No market files or real run.
-[PR #62 comparison](pr62_comparison.csv) gives each case, the rule or missing evidence and the records withheld.
-[Open cases](not_converted.csv) gives the converter's reasons.
+The comparison at that commit preserves the original reasons.
 
 | Result | PR #62 | Amendment 12 |
 |---|---:|---:|
@@ -26,7 +57,7 @@ Nineteen terms dates and POLARIS's announcement date have their own same-file pa
 JSWENERGY's dividend evidence replaces the generic AGM quotation. NFL gave only a deadline. SHILPI's column is liquidation. The general heading, dissemination-board text and delisting notice did not independently prove compulsory delisting, holder consideration or non-resumption. Those four unsupported citations were withdrawn.
 
 [Search history](search_log.csv) transcribes prior finder and checker logs from case-docs/out for the 27 unquoted outcomes and DALMIABHA. Of the 27, 20 have suspension records under A2 §§1–2 and six need no record under A2 §1 (rename or no cessation). OPTOCIRCUI was already open in PR #62 because weekly trading resumed and the later stop date is missing.
-DALMIABHA's saved SEBI scheme (371a07285a06768f.pdf, p. 20 §13.3.1) states 5,69,00,220 shares both before and after the face value falls from Rs 10 to Rs 2. The NSE letter (f826a8116cfc248e.pdf, p. 1) dates implementation to 30 October 2018. Neither quotation separately dates the reduction. The combined claim remains unresolved.
+DALMIABHA's saved SEBI scheme (371a07285a06768f.pdf, p. 20 §13.3.1) states 5,69,00,220 shares both before and after the face value falls from Rs 10 to Rs 2. The NSE letter (f826a8116cfc248e.pdf, p. 1) dates implementation to 30 October 2018. Neither quotation separately dates the reduction. The claim remained unresolved at that point.
 
 ## Image audit
 

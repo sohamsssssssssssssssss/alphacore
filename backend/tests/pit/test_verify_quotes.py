@@ -75,7 +75,11 @@ def test_case_review():
                 if key in c["facts"]:
                     assert c["facts"][key]["part"] in c["purpose"]
         if c["id"] == "L2-DALMIABHA":
-            assert c["open"]
+            assert not c.get("open")
+            assert c["facts"]["acquirer_face_value_change"]["value"] == "2019-01-09"
+            assert c["facts"]["listing_date"]["value"] == "2018-12-21"
+            assert "allotted two shares" in c["facts"]["basis_confirmed"]["quote"]
+            assert c["facts"]["shares_available_date"]["value"] == "2019-01-25"
             assert all(r["quote"] for r in c["facts"]["acquirer_face_value_change"]["readings"])
         if c["id"] == "L2-BHARATFIN":
             assert c["events"][9]["quote"] == "8,96,17,781"

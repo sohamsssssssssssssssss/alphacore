@@ -386,7 +386,26 @@
   ],
   "share_events": [],
   "disputed_fields": [],
-  "missing_fields": []
+  "missing_fields": [],
+  "no_effect": [
+   {
+    "row_ex_date": "2022-11-17",
+    "row_purpose": "Interim Dividend",
+    "reason": "Payout proposal deferred before declaration",
+    "fact": {
+     "value": "none_declared",
+     "url": "https://nsearchives.nseindia.in/corporate/GRINFRA_10112022181433_Updateondividend.2.pdf",
+     "page": "1",
+     "quote": "the Company has deferred the proposal of declaration of Interim dividend.",
+     "sha256": "b69168ed11673c184090f90dd373e6c2e329190be40410f78fcb29e4ce68f261",
+     "retrieved_utc": "2026-12-24T17:01:56+00:00",
+     "quote_verified": true,
+     "decided_by": "document and independent extraction",
+     "file": "sources/b69168ed11673c18.pdf",
+     "verified_by": "text"
+    }
+   }
+  ]
  },
  {
   "id": "L1-JSWENERGY-2017-06-30",
@@ -1266,7 +1285,26 @@
   ],
   "share_events": [],
   "disputed_fields": [],
-  "missing_fields": []
+  "missing_fields": [],
+  "no_effect": [
+   {
+    "row_ex_date": "2022-02-17",
+    "row_purpose": "Interim Divdend",
+    "reason": "Corrected record date covered by the 24-Feb-2022 dividend row",
+    "fact": {
+     "value": "2022-02-26",
+     "url": "https://nsearchives.nseindia.in/corporate/MOIL_03022022224600_Record_date_03022022.pdf",
+     "page": "1",
+     "quote": "inadvertently intimated the 19.02.2022 as record date for taking record of the Members of the Company for the purpose of payment of Interim Dividend 2021-22. Please note the correct record date is 26.02.2022.",
+     "sha256": "17f8c39cd9de57d0c66e1519b74fb82fa84eb504ed8cfbade7eb2615f549716f",
+     "retrieved_utc": "2026-12-24T17:02:26+00:00",
+     "quote_verified": true,
+     "decided_by": "document and independent extraction",
+     "file": "sources/17f8c39cd9de57d0.pdf",
+     "verified_by": "text"
+    }
+   }
+  ]
  },
  {
   "id": "L1-NFL-2017-09-19",
@@ -2656,11 +2694,11 @@
     "value": "2017-07-05",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ABIRLANUVO&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Aditya Birla Nuvo Limited shall be suspended w.e.f. July 05, 2017 (i.e. closing hours of trading on July 04",
+    "quote": "ABIRLANUVO: Members of the Exchange are hereby informed that the trading in Equity Shares of Aditya Birla Nuvo Limited shall be suspended w.e.f. July 05, 2017 (i.e. closing hours of trading on July 04, 2017) on account of Scheme of Arrangement of Aditya Birla Nuvo Limited and Grasim Industries Limited and Aditya Birla Financial Services Limited and their respective shareholders and creditors.",
     "sha256": "2d8e5975a79bb23bac356001bd3482431304c1cffc10daecb6727a9057f4c695",
     "retrieved_utc": "2026-12-24T17:13:45+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/2d8e5975a79bb23b.json",
     "verified_by": "text"
    },
@@ -2832,6 +2870,18 @@
     "retrieved_utc": "2026-12-24T17:32:52+00:00",
     "file": "sources/6e6c1d6bc5da4b8e.zip",
     "quote_verified": true,
+    "verified_by": "page image"
+   },
+   "basis_confirmed": {
+    "value": "15 (fifteen) fully paid equity share of ₹ 2/- each of the Company, credited as fully paid up, for every 10 (ten) fully paid up equity shares of ₹ 10/- each of ABNL",
+    "url": "https://nsearchives.nseindia.com/corporate/BSENSEAllotment_11072017150242_645.zip",
+    "page": "BSENSEAllotment.pdf#1",
+    "quote": "15 (fifteen) fully paid equity share of ₹ 2/- each of the Company, credited as fully paid up, for every 10 (ten) fully paid up equity shares of ₹ 10/- each of ABNL",
+    "sha256": "f6f92b96189e45cddcab7680a28ccd681a1ac55ca5054f74d4b7bbc9767db1bf",
+    "retrieved_utc": "2026-12-24T16:58:36+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/f6f92b96189e45cd.zip",
     "verified_by": "page image"
    }
   },
@@ -4018,6 +4068,18 @@
     "file": "sources/724371096d760f4e.pdf",
     "quote_verified": true,
     "verified_by": "page image"
+   },
+   "basis_confirmed": {
+    "url": "https://nsearchives.nseindia.com/annual_reports/AR_17941_ALOKINDS_2019_2020_06122020001631.zip",
+    "sha256": "4061b7260c100fa777cd120733391ed217d268ab25ba99a894d62c46c474c3b7",
+    "file": "sources/4061b7260c100fa7.zip",
+    "retrieved_utc": "2026-12-24T19:16:47+00:00",
+    "value": "1,37,73,17,895 equity shares of face value of ` 10/- each to `1,37,73,17,895/- consisting of 1,37,73,17,895 equity shares of Re. 1/- each",
+    "page": "AR_2019_2020.pdf#22",
+    "quote": "1,37,73,17,895 equity shares of face value of ` 10/- each to `1,37,73,17,895/- consisting of 1,37,73,17,895 equity shares of Re. 1/- each",
+    "decided_by": "document and independent extraction",
+    "verified_by": "text",
+    "quote_verified": true
    }
   },
   "terms_documents": [],
@@ -4340,6 +4402,30 @@
    "basis": {
     "value": "not found",
     "decided_by": "finder = checker"
+   },
+   "withdrawn_date": {
+    "value": "2021-09-27",
+    "url": "https://nsearchives.nseindia.com/content/circulars/CML49655.pdf",
+    "page": "1",
+    "quote": "the admission to dealings in the following security shall be withdrawn (delisted) w.e.f. September 27, 2021...AMTEKAUTO Amtek Auto Limited EQ Delisting of equity shares of the company pursuant to resolution Plan approved by NCLT under Insolvency and Bankruptcy Code, 2016.",
+    "sha256": "9e33d2846fed1350a3f77051d98e4ca3439d3c77b0a247c6f97f8658db9dc8a6",
+    "retrieved_utc": "2026-12-24T18:59:40+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/9e33d2846fed1350.pdf",
+    "verified_by": "text"
+   },
+   "holders_get_nothing": {
+    "value": "yes",
+    "url": "https://nsearchives.nseindia.com/corporate/AMTEKAUTO_10072020193056_AAL_ANNOUCEMENT_NCLT_ORDER.pdf",
+    "page": "1",
+    "quote": "Given that the Liquidation Value due to equity shareholders in terms of the Code is NIL, no exit price shall be paid to the equity shareholders.",
+    "sha256": "514f2844af4218ed997899e1ee9299dc1f14a7180b1b0e8c0fde3a103526dc97",
+    "retrieved_utc": "2026-12-24T17:04:23+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/514f2844af4218ed.pdf",
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -4458,7 +4544,6 @@
     "verified_by": "page image"
    }
   ],
-  "open": "cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)",
   "disputed_fields": [
    "acquirer"
   ],
@@ -5404,9 +5489,16 @@
     "verified_by": "text"
    },
    "last_trade_date": {
-    "value": "not found",
-    "why": "The stored date is the end of the post-suspension weekly window (now in trade_for_trade_end). No cached document read states the last trading day before the suspension; it is not derived from suspended_date.",
-    "decided_by": "3_consistency_B"
+    "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+    "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+    "file": "sources/336a8e23bfafdc0e.zip",
+    "retrieved_utc": "2026-12-24T17:00:18+00:00",
+    "value": "2022-12-12",
+    "page": "xl/worksheets/sheet2.xml#1",
+    "quote": "<c r=\"E37\" s=\"13\"><v>44704</v></c><c r=\"F37\" s=\"13\"><v>44907</v></c>",
+    "decided_by": "document and independent extraction",
+    "verified_by": "text",
+    "quote_verified": true
    },
    "old_face_value": {
     "value": 10,
@@ -5630,7 +5722,6 @@
   "missing_fields": [
    "acquirer_symbol",
    "basis",
-   "last_trade_date",
    "record_date"
   ]
  },
@@ -5714,11 +5805,11 @@
     "value": "2017-04-26",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CAIRN&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Cairn India Limited shall be suspended w.e.f. April 26, 2017 (i.e. closing hours of trading on April 25, 2017)",
+    "quote": "trading in Equity Shares of Cairn India Limited shall be suspended w.e.f. April 26, 2017 (i.e. closing hours of trading on April 25, 2017) on account of Scheme of Arrangement of Cairn India Limited with Vedanta Limited.",
     "sha256": "15c564d32944c9755b83afe54da3cb427a01f2b13728f22defb751298c554482",
     "retrieved_utc": "2026-12-24T17:15:02+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/15c564d32944c975.json",
     "verified_by": "text"
    },
@@ -6044,7 +6135,87 @@
   "share_events": [],
   "open": "merger also issues redeemable preference shares to equity holders; a swap record holds only the acquirer's shares and cash",
   "disputed_fields": [],
-  "missing_fields": []
+  "missing_fields": [],
+  "parts": [
+   {
+    "type": "security",
+    "payments": [
+     {
+      "type": "dividend",
+      "amount": {
+       "value": "not found",
+       "decided_by": "see FACTS_REVIEW.md"
+      },
+      "paid": {
+       "value": "not found",
+       "decided_by": "see FACTS_REVIEW.md"
+      }
+     },
+     {
+      "type": "dividend",
+      "amount": {
+       "value": "not found",
+       "decided_by": "see FACTS_REVIEW.md"
+      },
+      "paid": {
+       "url": "https://vedantalimited.com/uploads/investor-sec-filings/Financial-Statement-Press-Release-and-Investor-Presentation-Q2FY2019.pdf",
+       "sha256": "8a7910624b70fd08572e4c19350454078f76256d12a5e090151b312c0c616eb8",
+       "file": "sources/8a7910624b70fd08.pdf",
+       "retrieved_utc": "2026-12-30T05:44:40+00:00",
+       "value": "2018-10-26",
+       "page": "7",
+       "quote": "These preference shares were redeemed, along with dividend on October 26, 2018.",
+       "decided_by": "document and independent extraction",
+       "verified_by": "text",
+       "quote_verified": true
+      }
+     },
+     {
+      "type": "redemption",
+      "amount": {
+       "value": "not found",
+       "decided_by": "see FACTS_REVIEW.md"
+      },
+      "paid": {
+       "url": "https://vedantalimited.com/uploads/investor-sec-filings/Financial-Statement-Press-Release-and-Investor-Presentation-Q2FY2019.pdf",
+       "sha256": "8a7910624b70fd08572e4c19350454078f76256d12a5e090151b312c0c616eb8",
+       "file": "sources/8a7910624b70fd08.pdf",
+       "retrieved_utc": "2026-12-30T05:44:40+00:00",
+       "value": "2018-10-26",
+       "page": "7",
+       "quote": "These preference shares were redeemed, along with dividend on October 26, 2018.",
+       "decided_by": "document and independent extraction",
+       "verified_by": "text",
+       "quote_verified": true
+      }
+     }
+    ],
+    "units": {
+     "value": 4,
+     "url": "https://nsearchives.nseindia.com/corporate/PressRelease_11042017191316_728.zip",
+     "page": "PressRelease.pdf#3",
+     "quote": "Shareholders of Cairn India will receive for each equity share held:...4 (Four) 7.5% Redeemable Preference Share",
+     "sha256": "4d30674fa8caa3abc943844b81cffa5ff1703750ad81ac030b2bc1111c094634",
+     "retrieved_utc": "2026-12-24T16:59:27+00:00",
+     "quote_verified": true,
+     "decided_by": "document and independent extraction",
+     "file": "sources/4d30674fa8caa3ab.zip",
+     "verified_by": "text"
+    },
+    "isin": {
+     "url": "https://www.vedantalimited.com/public/uploads/8271/Share-Capital-Reconciliation-March-31-2018.pdf",
+     "sha256": "6260374baead73d01df5c70e48fadd29352d64bb912ffc573428fb7015ac01c7",
+     "file": "sources/6260374baead73d0.pdf",
+     "retrieved_utc": "2026-12-30T05:44:44+00:00",
+     "value": "INE205A04011",
+     "page": "4",
+     "quote": "ISIN (7.5% Non-convertible Non-Cumulative INE205A04011 Redeemable Preference Shares)",
+     "decided_by": "document and independent extraction",
+     "verified_by": "text",
+     "quote_verified": true
+    }
+   }
+  ]
  },
  {
   "id": "L2-CAPF",
@@ -6128,11 +6299,11 @@
     "value": "2018-12-28",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=CAPF&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Capital First Limited shall be suspended w.e.f. December 28, 2018 (i.e. closing hours of trading on December 27, 2018)",
+    "quote": "CAPF: Members of the Exchange are hereby informed that the trading in Equity Shares of Capital First Limited shall be suspended w.e.f. December 28, 2018 (i.e. closing hours of trading on December 27, 2018) on account of Composite Scheme of Amalgamation of Capital First Limited with IDFC Bank Limited",
     "sha256": "9e5413fb501f819b121e3ff86bd0c646a4205621fcb2f09a601c1acc871e3ea5",
     "retrieved_utc": "2026-12-24T17:15:12+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/9e5413fb501f819b.json",
     "verified_by": "text"
    },
@@ -6644,6 +6815,30 @@
     "value": "not found",
     "why": "The nil exit price statement gives no face value or share count.",
     "decided_by": "referee"
+   },
+   "withdrawn_date": {
+    "value": "2021-12-07",
+    "url": "https://nsearchives.nseindia.in/corporate/CASTEXTECH_30112021160538_DELISTINGCASTEXEXCHINTIMATION.pdf",
+    "page": "3",
+    "quote": "the admission to dealings in the following security is withdrawn (delisted) w.e.f. December 07, 2021...CASTEXTECH Castex Technologies Limited EQ Delisting of equity shares of the company pursuant to resolution Plan approved by NCLT under Insolvency and Bankruptcy Code, 2016.",
+    "sha256": "1864e2d8de0a223d32dc5c03029225f5fbf365b513d79c7526e3713b00bb0099",
+    "retrieved_utc": "2026-12-24T17:31:14+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/1864e2d8de0a223d.pdf",
+    "verified_by": "text"
+   },
+   "holders_get_nothing": {
+    "value": "yes",
+    "url": "https://archives.nseindia.com/content/circulars/CML48999.pdf",
+    "page": "1",
+    "quote": "the approved Resolution Plan provides for delisting without any exit price to the existing equity shareholders",
+    "sha256": "d12e70dade84f07341a90cb5d796d426ed50b25b42274fdfb29df2c34d9b11bb",
+    "retrieved_utc": "2026-12-24T17:31:41+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/d12e70dade84f073.pdf",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
@@ -6810,7 +7005,6 @@
     "verified_by": "text"
    }
   ],
-  "open": "cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)",
   "disputed_fields": [],
   "missing_fields": [
    "basis",
@@ -6942,8 +7136,17 @@
     "verified_by": "text"
    },
    "cash_available_date": {
-    "value": "not found",
-    "decided_by": "finder = checker"
+    "value": "2014-03-10",
+    "url": "https://nsearchives.nseindia.in/annual_reports/AR_6005_CASTROLIND_2014_2014_16042015155121.zip",
+    "page": "Annualreport2014/AR 2014.pdf#65",
+    "quote": "Consequently, the Company has paid Rs. 5/- per share on March 10, 2014 to the shareholders as per the record date of March 3, 2014.",
+    "why": "Share capital note (i) of the 2014 annual report; earlier searches covered 2014 quarterly results and announcements, not the annual report.",
+    "decided_by": "document and independent extraction",
+    "sha256": "9161512b63ef9354f17dbdf0610c186aad5c77513329a27207779bbbd93ce244",
+    "retrieved_utc": "2026-12-25T10:44:57+00:00",
+    "file": "sources/9161512b63ef9354.zip",
+    "verified_by": "text",
+    "quote_verified": true
    },
    "acquirer": {
     "value": "not applicable",
@@ -7018,10 +7221,9 @@
     "value": "2014-03-10",
     "url": "https://nsearchives.nseindia.in/annual_reports/AR_6005_CASTROLIND_2014_2014_16042015155121.zip",
     "page": "Annualreport2014/AR 2014.pdf#65",
-    "quote": "has paid Rs. 5/- per share on March 10, 2014 to the shareholders as per the record date of March 3, 2014.",
+    "quote": "Consequently, the Company has paid Rs. 5/- per share on March 10, 2014 to the shareholders as per the record date of March 3, 2014.",
     "why": "Share capital note (i) of the 2014 annual report; earlier searches covered 2014 quarterly results and announcements, not the annual report.",
-    "decided_by": "2_hunters_H1",
-    "single_reading": true,
+    "decided_by": "document and independent extraction",
     "sha256": "9161512b63ef9354f17dbdf0610c186aad5c77513329a27207779bbbd93ce244",
     "retrieved_utc": "2026-12-25T10:44:57+00:00",
     "file": "sources/9161512b63ef9354.zip",
@@ -7055,6 +7257,19 @@
     "sha256": "99641abe0289b5c4804a8054b41e60b5127a51a511c1ccf6435ce74615579d1e",
     "retrieved_utc": "2026-12-24T17:15:32+00:00",
     "file": "sources/99641abe0289b5c4.json",
+    "verified_by": "text",
+    "quote_verified": true
+   },
+   "count_unchanged": {
+    "value": "yes",
+    "url": "https://nsearchives.nseindia.in/annual_reports/AR_6005_CASTROLIND_2014_2014_16042015155121.zip",
+    "page": "Annualreport2014/AR 2014.pdf#65",
+    "quote": "At the beginning of the year 494,561,192 494.56 494,561,192 494.56 Reduction in fully paid-up face value of equity shares [refer note (i) below] – 247.28 – – Outstanding at the end of the year 494,561,192 247.28 494,561,192 494.56",
+    "why": "The share reconciliation shows no shares removed by the face-value reduction.",
+    "decided_by": "document and independent extraction",
+    "sha256": "9161512b63ef9354f17dbdf0610c186aad5c77513329a27207779bbbd93ce244",
+    "retrieved_utc": "2026-12-25T10:44:57+00:00",
+    "file": "sources/9161512b63ef9354.zip",
     "verified_by": "text",
     "quote_verified": true
    }
@@ -7218,9 +7433,7 @@
    }
   ],
   "disputed_fields": [],
-  "missing_fields": [
-   "cash_available_date"
-  ]
+  "missing_fields": []
  },
  {
   "id": "L2-CMC",
@@ -9138,13 +9351,13 @@
     "value": "2018-11-29",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DALMIABHA&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. November 29, 2018 (i.e. closing hours of trading on November 28, 2018) on account of Scheme of Arrangement and Amalgamation",
+    "quote": "trading in Equity Shares of Dalmia Bharat Limited shall be suspended w.e.f. November 29, 2018 (i.e. closing hours of trading on November 28, 2018) on account of Scheme of Arrangement and Amalgamation of Dalmia Bharat Limited with Odisha Cement Limited",
     "sha256": "bf1f71d3f2844bbe1cca8bffb6cff02834c5f8449330c745b1d0cf6d5e7738ef",
     "retrieved_utc": "2026-12-24T17:16:45+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/bf1f71d3f2844bbe.json",
-    "verified_by": "page image"
+    "verified_by": "text"
    },
    "last_trade_date": {
     "value": "2018-11-28",
@@ -9239,17 +9452,16 @@
     "verified_by": "text"
    },
    "shares_available_date": {
-    "value": "2019-01-22",
-    "url": "https://nsearchives.nseindia.in/corporate/DALBHARAT_22012019171550_UpdateonListingandTrading_211.pdf",
-    "page": "1",
-    "quote": "have started trading today, 22nd January 2019.",
-    "why": "Company states the new shares started trading that day (the same letter also says they 'are expected to list soon'); 'not found' is wrong.",
-    "decided_by": "referee",
-    "sha256": "bfdc0ad8ebe572ebf403b1764d881e2623e75e7b5b9d925ca07db832fca809db",
-    "retrieved_utc": "2026-12-24T17:28:29+00:00",
-    "file": "sources/bfdc0ad8ebe572eb.pdf",
-    "verified_by": "text",
-    "quote_verified": true
+    "url": "https://www.bseindia.com/bseplus/AnnualReport/542216/5422160319.pdf",
+    "sha256": "adf3ced51371fa9e8d5e7973e9998cfe3a654c21a19f1a871d73f56284072aee",
+    "file": "sources/adf3ced51371fa9e.pdf",
+    "retrieved_utc": "2026-12-30T06:04:41+00:00",
+    "value": "2019-01-25",
+    "page": "108",
+    "quote": "Further, on January 09, 2019 the Company had issued and allotted 17,83,06,606 equity shares of ₹2/- each to the shareholders of erstwhile Dalmia Bharat Limited and the same got listed and trading commenced with effect from January 25, 2019.",
+    "decided_by": "document and independent extraction",
+    "quote_verified": true,
+    "verified_by": "page image"
    },
    "allotment_date": {
     "value": "2019-01-09",
@@ -9264,15 +9476,15 @@
     "verified_by": "text"
    },
    "listing_date": {
-    "value": "2019-01-22",
-    "url": "https://nsearchives.nseindia.in/corporate/DALBHARAT_22012019171550_UpdateonListingandTrading_211.pdf",
-    "page": "1",
-    "quote": "have started trading today, 22nd January 2019.",
-    "sha256": "bfdc0ad8ebe572ebf403b1764d881e2623e75e7b5b9d925ca07db832fca809db",
-    "retrieved_utc": "2026-12-24T17:28:29+00:00",
+    "url": "https://www.bseindia.com/bseplus/AnnualReport/542216/5422160319.pdf",
+    "sha256": "adf3ced51371fa9e8d5e7973e9998cfe3a654c21a19f1a871d73f56284072aee",
+    "file": "sources/adf3ced51371fa9e.pdf",
+    "retrieved_utc": "2026-12-30T06:04:41+00:00",
+    "value": "2018-12-21",
+    "page": "108",
+    "quote": "the Company got listed and started trading on BSE Limited and National Stock Exchange of India Limited with effect from December 21, 2018.",
+    "decided_by": "document and independent extraction",
     "quote_verified": true,
-    "decided_by": "finder = checker",
-    "file": "sources/bfdc0ad8ebe572eb.pdf",
     "verified_by": "text"
    },
    "cash_payment_date": {
@@ -9318,9 +9530,9 @@
     "verified_by": "page image"
    },
    "acquirer_face_value_change": {
-    "value": "not found",
-    "decided_by": "2026-12-26: one search, one reading",
-    "date_basis": "30 October 2018 is inferred (first step of the scheme, whose implementation date it is); no document states a date for the reduction itself",
+    "value": "2019-01-09",
+    "decided_by": "document and independent extraction",
+    "date_basis": "FY19 directors’ report, changes in the capital structure",
     "readings": [
      {
       "value": "clause 13.3.1, page 20",
@@ -9344,7 +9556,28 @@
       "verified_by": "text",
       "quote_verified": true
      }
-    ]
+    ],
+    "quote": "the share capital of the Company was then reduced on January 09, 2019 to 1,44,20,947 equity shares of ₹2/- each by reduction of face value of shares from ₹10/- each to ₹2/- each and cancellation of cross holding of Dalmia Cement (Bharat) Limited.",
+    "file": "sources/adf3ced51371fa9e.pdf",
+    "page": "108",
+    "url": "https://www.bseindia.com/bseplus/AnnualReport/542216/5422160319.pdf",
+    "retrieved_utc": "2026-12-30T06:04:41+00:00",
+    "sha256": "adf3ced51371fa9e8d5e7973e9998cfe3a654c21a19f1a871d73f56284072aee",
+    "verified_by": "page image",
+    "quote_verified": true
+   },
+   "basis_confirmed": {
+    "date": "2019-01-22",
+    "document": "Odisha Cement listing update",
+    "url": "https://nsearchives.nseindia.in/corporate/DALBHARAT_22012019171550_UpdateonListingandTrading_211.pdf",
+    "page": "1",
+    "quote": "shares of the amalgamated entity, Odisha Cement Limited (Face Value Rs. 2) have started trading today, 22nd January 2019. The shareholders of the erstwhile Dalmia Bharat Limited have been allotted two shares of Odisha Cement Limited for every one share held.",
+    "sha256": "bfdc0ad8ebe572ebf403b1764d881e2623e75e7b5b9d925ca07db832fca809db",
+    "retrieved_utc": "2026-12-24T17:28:29+00:00",
+    "quote_verified": true,
+    "file": "sources/bfdc0ad8ebe572eb.pdf",
+    "verified_by": "text",
+    "value": "Two Odisha Cement shares of Rs. 2 each per erstwhile Dalmia Bharat share"
    }
   },
   "terms_documents": [
@@ -9484,7 +9717,7 @@
    },
    {
     "date": "2019-01-22",
-    "event": "New shares start trading",
+    "event": "Trading starts in the existing post-reduction shares",
     "url": "https://nsearchives.nseindia.in/corporate/DALBHARAT_22012019171550_UpdateonListingandTrading_211.pdf",
     "page": "1",
     "quote": "have started trading today, 22nd January 2019.",
@@ -9505,6 +9738,18 @@
     "quote_verified": true,
     "file": "sources/a7ce7dbfa52ace8d.pdf",
     "verified_by": "text"
+   },
+   {
+    "url": "https://www.bseindia.com/bseplus/AnnualReport/542216/5422160319.pdf",
+    "sha256": "adf3ced51371fa9e8d5e7973e9998cfe3a654c21a19f1a871d73f56284072aee",
+    "file": "sources/adf3ced51371fa9e.pdf",
+    "retrieved_utc": "2026-12-30T06:04:41+00:00",
+    "page": "108",
+    "quote": "Further, on January 09, 2019 the Company had issued and allotted 17,83,06,606 equity shares of ₹2/- each to the shareholders of erstwhile Dalmia Bharat Limited and the same got listed and trading commenced with effect from January 25, 2019.",
+    "quote_verified": true,
+    "verified_by": "page image",
+    "date": "2019-01-25",
+    "event": "Shares issued to former Dalmia Bharat holders start trading"
    }
   ],
   "share_events": [
@@ -9513,14 +9758,16 @@
     "symbol": "DALBHARAT",
     "type": "reduction",
     "ex_date": "not found",
-    "url": "https://nsearchives.nseindia.in/corporate/Mchheda_20112018193459_StockExchangerecorddateintimation_336.zip",
-    "page": "Annexure 2NoteonScheme.pdf#2",
-    "quote": "reduction in the face value of issued, subscribed and paid up equity shares of",
-    "sha256": "201d08f30e674452b4a6435688857d2a845c4d8a66d2e43c137d88cce1b3d5b8",
-    "retrieved_utc": "2026-12-24T16:59:21+00:00",
+    "url": "https://www.bseindia.com/bseplus/AnnualReport/542216/5422160319.pdf",
+    "page": "108",
+    "quote": "the share capital of the Company was then reduced on January 09, 2019 to 1,44,20,947 equity shares of ₹2/- each by reduction of face value of shares from ₹10/- each to ₹2/- each and cancellation of cross holding of Dalmia Cement (Bharat) Limited.",
+    "sha256": "adf3ced51371fa9e8d5e7973e9998cfe3a654c21a19f1a871d73f56284072aee",
+    "retrieved_utc": "2026-12-30T06:04:41+00:00",
     "quote_verified": true,
-    "file": "sources/201d08f30e674452.zip",
-    "verified_by": "page image"
+    "file": "sources/adf3ced51371fa9e.pdf",
+    "verified_by": "page image",
+    "date": "2019-01-09",
+    "date_kind": "capital reduction"
    },
    {
     "company": "Odisha Cement Limited (merger of OCL India Limited)",
@@ -9575,8 +9822,7 @@
    }
   ],
   "disputed_fields": [],
-  "missing_fields": [],
-  "open": "Scheme implementation does not date the acquirer face value reduction separately"
+  "missing_fields": []
  },
  {
   "id": "L2-DENABANK",
@@ -10071,11 +10317,11 @@
     "value": "no",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DHFL&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "admission to dealings in securities of Dewan Housing Finance Corporation Limited is withdrawn (delisted)",
+    "quote": "admission to dealings in securities of Dewan Housing Finance Corporation Limited is withdrawn (delisted) Pursuant to Resolution plan Approved by Hon'ble National Company Law Tribunal (NCLT) Under Section 31 of the Insolvency and Bankruptcy Code (IBC), 2016.",
     "sha256": "5ec10e669d07e4284135f246dcace98c19019188f84b1e1102c24c45fe009c80",
     "retrieved_utc": "2026-12-24T17:16:56+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/5ec10e669d07e428.json",
     "verified_by": "text"
    },
@@ -10198,6 +10444,30 @@
     "value": "not found",
     "why": "The capital reduction without payment states no face value or share count.",
     "decided_by": "referee"
+   },
+   "withdrawn_date": {
+    "value": "2021-09-29",
+    "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List%20of%20delisted%20Companies.xlsx",
+    "page": "xl/worksheets/sheet1.xml#1",
+    "quote": "<c r=\"A387\" s=\"17\" t=\"s\"><v>780</v></c>...<c r=\"E387\" s=\"18\"><v>44468</v></c>",
+    "sha256": "583196059862ef3759883268ca271d39afe61ea2ae3448c437b60b8c43de7276",
+    "retrieved_utc": "2026-12-24T17:00:12+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/583196059862ef37.zip",
+    "verified_by": "text"
+   },
+   "holders_get_nothing": {
+    "value": "yes",
+    "url": "https://nsearchives.nseindia.in/corporate/DHFL_09062021105829_1960_clarification__regarding_resolution_plan_status_dt_09062021.pdf",
+    "page": "1",
+    "quote": "held by the existing shareholders of the Company or any other person by way of a capital reduction without payment of any price to the shareholders/ such person.",
+    "sha256": "4626c8d1c921a1950dcdda807e60a3f56d8e470e538867b3e48f43ca7662a4cb",
+    "retrieved_utc": "2026-12-24T18:58:21+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/4626c8d1c921a195.pdf",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
@@ -10361,7 +10631,6 @@
     "quote_verified": true
    }
   ],
-  "open": "cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)",
   "disputed_fields": [],
   "missing_fields": [
    "basis",
@@ -10448,11 +10717,11 @@
     "value": "2017-05-30",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=DISHMAN&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "trading in Equity Shares of Dishman Pharmaceuticals and Chemicals Limited shall be suspended w.e.f. May 30, 2017 (i.e. closing hours of trading on May 29, 2017)",
+    "quote": "DISHMAN: Members of the Exchange are hereby informed that the trading in Equity Shares of Dishman Pharmaceuticals and Chemicals Limited shall be suspended w.e.f. May 30, 2017 (i.e. closing hours of trading on May 29, 2017) on account of Scheme of Amalgamation of Dishman Pharmaceuticals and Chemicals Limited with Carbogen Amcis (India) Limited.",
     "sha256": "07ecf3f93487a96a0660ae793f62f9d0a40d132ecf1d4cea872b71056e4129f5",
     "retrieved_utc": "2026-12-24T17:17:02+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/07ecf3f93487a96a.json",
     "verified_by": "text"
    },
@@ -10624,6 +10893,19 @@
     "sha256": "9914b14ec97edbc0813786f65d8acf31757515e36a5824aa1e1f4535b2f26b95",
     "retrieved_utc": "2026-12-24T16:59:42+00:00",
     "file": "sources/9914b14ec97edbc0.zip",
+    "verified_by": "text",
+    "quote_verified": true
+   },
+   "basis_confirmed": {
+    "value": "1 (One) fully paid up equity shares of Rs. 2 (Rupees Two) each of CAIL for every 1 (One) fully paid equity share of Rs. 2 (Rupees Two) each held by such shareholder in DPCL.",
+    "url": "https://nsearchives.nseindia.com/corporates/offerdocument/scheme/IM_DCAL.pdf",
+    "page": "43",
+    "quote": "1 (One) fully paid up equity shares of Rs. 2 (Rupees Two) each of CAIL for every 1 (One) fully paid equity share of Rs. 2 (Rupees Two) each held by such shareholder in DPCL.",
+    "why": "DCAL's information memorandum states the allotment date; A's 'not found' missed it.",
+    "decided_by": "document and independent extraction",
+    "sha256": "2227088bf9cc919bde562c6f8c0ef7806df4e70532edb4cbe010aae7abf42eea",
+    "retrieved_utc": "2026-12-24T19:03:47+00:00",
+    "file": "sources/2227088bf9cc919b.pdf",
     "verified_by": "text",
     "quote_verified": true
    }
@@ -12231,18 +12513,6 @@
     "value": "not applicable",
     "decided_by": "finder = checker"
    },
-   "additional_cash_per_share": {
-    "value": 75.48,
-    "url": "https://nsearchives.nseindia.com/corporate/bs_ad_11102017194353.zip",
-    "page": "bs_ad.jpg#1",
-    "quote": "by INR 75.48 per Equity Share",
-    "sha256": "1b3088c93d39a1e9a037b7492bab917c6f1ea486938d54a41ec04ce101f08951",
-    "retrieved_utc": "2026-12-24T17:12:05+00:00",
-    "quote_verified": true,
-    "decided_by": "finder = checker",
-    "file": "sources/1b3088c93d39a1e9.zip",
-    "verified_by": "page image"
-   },
    "allotment_date": {
     "value": "not applicable",
     "decided_by": "finder = checker"
@@ -12292,6 +12562,18 @@
     "file": "sources/a6c5e86db7df8567.zip",
     "verified_by": "text",
     "quote_verified": true
+   },
+   "offer_paid_by": {
+    "value": "2016-01-05",
+    "url": "https://nsearchives.nseindia.com/corporate/Intimation_-_Publication_of_post_offer_PA_30122015163842.zip",
+    "page": "Intimation_-_Publication_of_post_offer_PA.pdf#2",
+    "quote": "the last date for payment of consideration to all such Public Shareholders of the Company is January 05, 2016.",
+    "sha256": "0687703029f8c389e592f86f6832f462ca8d5c4788956f3dc925e4d070a3d5c8",
+    "retrieved_utc": "2026-12-24T17:06:43+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/0687703029f8c389.zip",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
@@ -12386,7 +12668,36 @@
   "disputed_fields": [
    "cash_available_date"
   ],
-  "missing_fields": []
+  "missing_fields": [],
+  "parts": [
+   {
+    "type": "cash",
+    "amount": {
+     "url": "https://www.essar.com/inthenews/essar-energy-disburses-inr-891-crore-inr-76-41-share-to-erstwhile-public-shareholders-of-essar-oil-as-additional-payout/",
+     "sha256": "568472649234d9a8119b3fd563d04eeeada0c690e65a56e9274208a3d9fe7f6d",
+     "file": "sources/568472649234d9a8.html",
+     "retrieved_utc": "2026-12-30T05:41:00+00:00",
+     "value": 76.41,
+     "page": "1",
+     "quote": "have disbursed on 11 December 2017 INR 891 crores to erstwhile public shareholders of EOL translating into a price of INR 76.41 per share.",
+     "decided_by": "document and independent extraction",
+     "verified_by": "text",
+     "quote_verified": true
+    },
+    "paid": {
+     "url": "https://www.essar.com/inthenews/essar-energy-disburses-inr-891-crore-inr-76-41-share-to-erstwhile-public-shareholders-of-essar-oil-as-additional-payout/",
+     "sha256": "568472649234d9a8119b3fd563d04eeeada0c690e65a56e9274208a3d9fe7f6d",
+     "file": "sources/568472649234d9a8.html",
+     "retrieved_utc": "2026-12-30T05:41:00+00:00",
+     "value": "2017-12-11",
+     "page": "1",
+     "quote": "have disbursed on 11 December 2017 INR 891 crores to erstwhile public shareholders of EOL translating into a price of INR 76.41 per share.",
+     "decided_by": "document and independent extraction",
+     "verified_by": "text",
+     "quote_verified": true
+    }
+   }
+  ]
  },
  {
   "id": "L2-FKONCO",
@@ -12623,6 +12934,18 @@
     "file": "sources/5881502eac6b4033.zip",
     "verified_by": "text",
     "quote_verified": true
+   },
+   "offer_paid_by": {
+    "value": "2013-11-07",
+    "url": "https://nsearchives.nseindia.com/corporate/freseniusFKO_31102013_10312013125201_1.zip",
+    "page": "freseniusFKO_31102013.pdf#1",
+    "quote": "The last date for dispatch of consideration to all Public Shareholders whose Bids have been accepted will be November 7, 2013.",
+    "sha256": "5881502eac6b40337833204eeae9940d55d91329be32bf0bf5426e19e36e2309",
+    "retrieved_utc": "2026-12-24T16:59:45+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/5881502eac6b4033.zip",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
@@ -13259,6 +13582,18 @@
     "file": "sources/e8db3cd99bfc7d31.zip",
     "quote_verified": true,
     "verified_by": "page image"
+   },
+   "basis_confirmed": {
+    "value": "The face value of shares held by shareholders of FVIL, as on the Record Date shall be reduced from Rs. 10 each to Rs. 6 each.",
+    "url": "https://nsearchives.nseindia.com/corporate/FutureVenIndia_NCCM_07022013.zip",
+    "page": "FurureVentures_NCCM_07022013.pdf#41",
+    "quote": "The face value of shares held by shareholders of FVIL, as on the Record Date shall be reduced from Rs. 10 each to Rs. 6 each.",
+    "sha256": "6a5727eb8be0d080a8d9cdc755e9ffc0a34f014f450e088a11f64e6b507967e4",
+    "retrieved_utc": "2026-12-24T17:36:26+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/6a5727eb8be0d080.zip",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
@@ -13753,11 +14088,11 @@
     "value": "2022-01-05",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GDL&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. January 05, 2022 (i.e., closing hours of trading on January 04, 2022) on account of Scheme of Amalgamation",
+    "quote": "Members of the Exchange are hereby informed that the trading in Equity Shares of Gateway Distriparks Limited shall be suspended w.e.f. January 05, 2022 (i.e., closing hours of trading on January 04, 2022) on account of Scheme of Amalgamation.",
     "sha256": "44c5969f6052c31a430622aba1f7fe60be0539c81cb5071a9c3bfd0d91fb78a0",
     "retrieved_utc": "2026-12-24T17:18:23+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/44c5969f6052c31a.json",
     "verified_by": "text"
    },
@@ -14540,11 +14875,11 @@
     "value": "2017-03-14",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GEOMETRIC&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. March 14, 2017 (i.e. closing hours of trading on March 10, 2017) on account of Scheme of Arrangement and Amalgamation",
+    "quote": "trading in Equity Shares of Geometric Limited shall be suspended w.e.f. March 14, 2017 (i.e. closing hours of trading on March 10, 2017) on account of Scheme of Arrangement and Amalgamation.",
     "sha256": "bae033e21fab7166c484b3cde4358201031279adf09cd422fd2f6022c53c00ea",
     "retrieved_utc": "2026-12-24T17:18:33+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/bae033e21fab7166.json",
     "verified_by": "text"
    },
@@ -14962,9 +15297,16 @@
     "verified_by": "text"
    },
    "last_trade_date": {
-    "value": "not found",
-    "why": "The stored date is the end of the post-suspension weekly window (now in trade_for_trade_end). No cached document read states the last trading day before the suspension; it is not derived from suspended_date.",
-    "decided_by": "3_consistency_B"
+    "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+    "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+    "file": "sources/336a8e23bfafdc0e.zip",
+    "retrieved_utc": "2026-12-24T17:00:18+00:00",
+    "value": "2019-04-01",
+    "page": "xl/worksheets/sheet2.xml#1",
+    "quote": "<c r=\"E8\" s=\"13\"><v>43353</v></c><c r=\"F8\" s=\"13\"><v>43556</v></c>",
+    "decided_by": "document and independent extraction",
+    "verified_by": "text",
+    "quote_verified": true
    },
    "old_face_value": {
     "value": 10,
@@ -15178,8 +15520,7 @@
    "cash_available_date",
    "cash_payment_date",
    "cash_per_share",
-   "effective_date",
-   "last_trade_date"
+   "effective_date"
   ]
  },
  {
@@ -15734,11 +16075,11 @@
     "value": "2020-04-16",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GSKCONS&from_date=01-01-2013&to_date=20-12-2026",
     "page": "1",
-    "quote": "shall be suspended w.e.f. April 16, 2020 (i.e. closing hours of trading on April 15, 2020) on account of Scheme of Amalgamation with Hindustan Unilever Limited",
+    "quote": "GSKCONS: Members of the Exchange are hereby informed that the trading in Equity Shares of GlaxoSmithKline Consumer Healthcare Limited shall be suspended w.e.f. April 16, 2020 (i.e. closing hours of trading on April 15, 2020) on account of Scheme of Amalgamation with Hindustan Unilever Limited.",
     "sha256": "4a2631f814353eb2b002f178ed26269368407a68946fdf2054f4c09ad77226af",
     "retrieved_utc": "2026-12-24T17:19:00+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/4a2631f814353eb2.json",
     "verified_by": "text"
    },
@@ -16769,11 +17110,11 @@
     "value": "2015-05-27",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=GUJRATGAS&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. May 27, 2015 (i.e closing hours of trading on May 26, 2015) on account of Scheme of Amalgamation with GSPC Distribution Networks Limited",
+    "quote": "Members of the Exchange are hereby informed that the trading in equity shares of Gujarat Gas Company Limited shall be suspended w.e.f. May 27, 2015 (i.e closing hours of trading on May 26, 2015) on account of Scheme of Amalgamation with GSPC Distribution Networks Limited (Gujarat Gas Limited).",
     "sha256": "9f82e2d48e02a3afd17541a5b6c419de1cd8755a0a9a89b3d1f7694c9f2485b8",
     "retrieved_utc": "2026-12-24T17:19:27+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/9f82e2d48e02a3af.json",
     "verified_by": "text"
    },
@@ -16897,12 +17238,12 @@
    "listing_date": {
     "value": "2015-09-15",
     "url": "https://www.bseindia.com/bseplus/annualreport/539336/5393360315.pdf",
-    "page": "21",
-    "quote": "with effect from 15th September, 2015",
+    "page": "49",
+    "quote": "13,76,78,025 Equity shares of the Rs. 10/ - were admitted for listing w.e.f. 15th September, 2015.",
     "sha256": "aaa14236656e66ff0a9b92437b29917c96b8ca8be77016c8f71cf0b8941fff91",
     "retrieved_utc": "2026-12-24T17:13:18+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/aaa14236656e66ff.pdf",
     "verified_by": "text"
    },
@@ -17793,6 +18134,18 @@
     "file": "sources/5bd4bd239fb16b82.pdf",
     "verified_by": "text",
     "quote_verified": true
+   },
+   "offer_paid_by": {
+    "url": "https://nsearchives.nseindia.in/corporate/HEXAWARE_23092020091131_SubmissionofNewsPaperClippingsmadebyHTGlobal.pdf",
+    "sha256": "b3f8a5b28e334c7db8f3c67c7e1f0212c60d699605ff24d82755c9cbbc2a54ec",
+    "file": "sources/b3f8a5b28e334c7d.pdf",
+    "retrieved_utc": "2026-12-24T17:06:19+00:00",
+    "value": "2020-09-30",
+    "page": "2",
+    "quote": "The last date for payment of consideration to all the Public Shareholders (in respect of whom no regulatory approvals are required) and whose Bids have been accepted will be Wednesday, September 30, 2020.",
+    "decided_by": "document and independent extraction",
+    "quote_verified": true,
+    "verified_by": "page image"
    }
   },
   "terms_documents": [
@@ -18053,11 +18406,11 @@
     "value": "2015-04-16",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=INGVYSYABK&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "trading in equity shares of ING Vysya Bank Limited shall be suspended w.e.f. April 16, 2015 (i.e. closing hours of trading on April 15, 2015) on account of Scheme of Amalgamation with Kotak Mahindra Bank Limited.",
+    "quote": "Members of the Exchange are hereby informed that the trading in equity shares of ING Vysya Bank Limited shall be suspended w.e.f. April 16, 2015 (i.e. closing hours of trading on April 15, 2015) on account of Scheme of Amalgamation with Kotak Mahindra Bank Limited.",
     "sha256": "4966cb8d4798851aaafcea3b1b2777d8ed317d0d6088b0dbc0eb4abf1b4da5d1",
     "retrieved_utc": "2026-12-24T17:20:02+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/4966cb8d4798851a.json",
     "verified_by": "text"
    },
@@ -20229,7 +20582,8 @@
   "missing_fields": [
    "cash_per_share",
    "last_trade_date"
-  ]
+  ],
+  "open": "The same-holder figures give INR 1400000 / 541933497 per share. The exact result is non-terminating and cannot be entered as a finite decimal."
  },
  {
   "id": "L2-JSLHISAR",
@@ -20717,13 +21071,14 @@
     "value": "2013-06-11",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=JSWISPAT&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. June 11, 2013 (i.e. closing hours of trading on June 10, 2013) on account of Scheme of Amalgamation with JSW Steel Limited.",
+    "quote": "Members of the Exchange are hereby informed that the trading in equity shares of JSW ISPAT Steel Limited and trading in 0.01% Cumulative Redeemable Preference Shares (Series: P1; ISIN: INE136A04034) shall be suspended w.e.f. June 11, 2013 (i.e. closing hours of trading on June 10, 2013) on account of Scheme of Amalgamation with JSW Steel Limited.",
     "sha256": "090b1a4b7fe98b32475e3a7c58fcfd8c9b21462f2c00e7eb25f19f63cf1ad4c5",
     "retrieved_utc": "2026-12-24T17:21:23+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/090b1a4b7fe98b32.json",
-    "verified_by": "text"
+    "verified_by": "text",
+    "part": "trading in equity shares of JSW ISPAT Steel Limited"
    },
    "last_trade_date": {
     "value": "2013-06-10",
@@ -22627,11 +22982,11 @@
     "value": "2022-02-28",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=KWALITY&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be withdrawn (delisted) w.e.f. February 28, 2022",
+    "quote": "Kwality Limited shall be withdrawn (delisted) w.e.f. February 28, 2022 pursuant to...National Company Law Tribunal (NCLT) order dated December 21, 2021.",
     "sha256": "9a9df32a4729b1145f086ff86af09505005795e913add1546f0c324bff3c88cf",
     "retrieved_utc": "2026-12-24T17:23:39+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/9a9df32a4729b114.json",
     "verified_by": "text"
    },
@@ -22639,11 +22994,11 @@
     "value": "cancelled",
     "url": "https://nsearchives.nseindia.in/corporate/KWALITY_25012022182450_IntimationofDelistingofKwalityLimited.pdf",
     "page": "1",
-    "quote": "shall be entirely cancelled and extinguished",
+    "quote": "shall be entirely cancelled and extinguished...for a consideration equivalent to the amount to be received by the shareholders under Section 53 of the IBC, if any",
     "sha256": "f33c987736cd73fb6bb3bb32d7365040ddf1c6a3cf9bc495c14f61d74ee8d09f",
     "retrieved_utc": "2026-12-24T17:07:41+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/f33c987736cd73fb.pdf",
     "verified_by": "text"
    },
@@ -22866,7 +23221,7 @@
     "verified_by": "text"
    }
   ],
-  "open": "cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)",
+  "open": "Going-concern sale in liquidation. No final Section 53 distribution establishes what old shareholders received.",
   "disputed_fields": [
    "acquirer"
   ],
@@ -23516,13 +23871,13 @@
     "value": "2019-02-14",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MANDHANA&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. February 14, 2019 (i.e. closing hours of trading on February 13, 2019) on account of Reduction of Share Capital",
+    "quote": "MANDHANA: Members of the Exchange are hereby informed that the trading in Equity Shares of Mandhana Industries Limited shall be suspended w.e.f. February 14, 2019 (i.e. closing hours of trading on February 13, 2019) on account of Reduction of Share Capital ... \"sm_isin\":\"INE087J01010\"",
     "sha256": "c40fb639db85e916c4af18bd18a66ac757e5ba12751c286ebc7b54649f1588c1",
     "retrieved_utc": "2026-12-24T17:25:03+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/c40fb639db85e916.json",
-    "verified_by": "page image"
+    "verified_by": "text"
    },
    "last_trade_date": {
     "value": "2019-02-13",
@@ -24517,11 +24872,11 @@
     "value": "2020-06-12",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=MAXINDIA&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "trading in Equity Shares of Max India Limited shall be suspended w.e.f. June 12, 2020 (i.e. closing hours of trading on June 11, 2020) on account of Scheme of Amalgamation and Arrangement",
+    "quote": "trading in Equity Shares of Max India Limited shall be suspended w.e.f. June 12, 2020 (i.e. closing hours of trading on June 11, 2020) on account of Scheme of Amalgamation and Arrangement with Advaita Allied Health Services Limited and with Max Healthcare Institute Limited.",
     "sha256": "67e8d3114909a26ec5d437f8529658cadb6a60c60114036fa904f726cf9f706e",
     "retrieved_utc": "2026-12-24T17:26:44+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/67e8d3114909a26e.json",
     "verified_by": "text"
    },
@@ -24643,15 +24998,29 @@
    },
    "listing_date": {
     "value": "2020-08-21",
-    "url": "https://nsearchives.nseindia.in/corporate/MAXHEALTH_21082020135313_PressReleaseAugust212020.pdf",
-    "page": "2",
-    "quote": "were listed today on the Bombay Stock Exchange Limited and the National Stock Exchange of India Limited",
-    "sha256": "1a887b06eefdaeee1a75907b92daa2c30d2f8e5d12cacc79a62a519f55b91dda",
-    "retrieved_utc": "2026-12-24T17:07:57+00:00",
+    "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+    "page": "1",
+    "quote": "MAXHEALTH,Max Healthcare Institute Limited,EQ,21-AUG-2020,10,1,INE027H01010,10",
+    "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+    "retrieved_utc": "2026-12-24T16:58:14+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
-    "file": "sources/1a887b06eefdaeee.pdf",
-    "verified_by": "text"
+    "decided_by": "NSE equity list agrees with the admission date",
+    "file": "sources/c072fceaa325bbd3.dat",
+    "verified_by": "text",
+    "readings": [
+     {
+      "value": "2020-08-21",
+      "url": "https://nsearchives.nseindia.in/corporate/MAXHEALTH_21082020135313_PressReleaseAugust212020.pdf",
+      "page": "2",
+      "quote": "were listed today on the Bombay Stock Exchange Limited and the National Stock Exchange of India Limited",
+      "sha256": "1a887b06eefdaeee1a75907b92daa2c30d2f8e5d12cacc79a62a519f55b91dda",
+      "retrieved_utc": "2026-12-24T17:07:57+00:00",
+      "quote_verified": true,
+      "decided_by": "finder = checker",
+      "file": "sources/1a887b06eefdaeee.pdf",
+      "verified_by": "text"
+     }
+    ]
    },
    "cash_payment_date": {
     "value": "not applicable",
@@ -24870,9 +25239,51 @@
     "quote_verified": true
    }
   ],
-  "open": "merger also issues 1 Advaita share per 5 shares to equity holders; a swap record holds only the acquirer's shares and cash",
   "disputed_fields": [],
-  "missing_fields": []
+  "missing_fields": [],
+  "parts": [
+   {
+    "type": "security",
+    "payments": [],
+    "units": {
+     "value": 0.2,
+     "url": "https://nsearchives.nseindia.in/corporate/MAXINDIA_01062020145346_DISMAXRECDATEINTIMATION01062020.pdf",
+     "page": "1",
+     "quote": "1 Equity Share, of a face value of Rs. 10 each, fully paid up. of the Advaita Allied Health Services Limited for every 5 Equity Shares, of a face value of Rs. 2 each, fully paid up held by them in Max India",
+     "why": "One continuous passage states both ratios; the two readings say the same.",
+     "decided_by": "document and independent extraction",
+     "sha256": "6acc3e1a63e37b19ee4e7cdfd0ccc8674c1f48dc06b54861894f7cd3cec1ceda",
+     "retrieved_utc": "2026-12-24T17:08:01+00:00",
+     "file": "sources/6acc3e1a63e37b19.pdf",
+     "verified_by": "text",
+     "quote_verified": true
+    },
+    "isin": {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "file": "sources/c072fceaa325bbd3.dat",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "value": "INE0CG601016",
+     "page": "1",
+     "quote": "MAXIND,Max India Limited,EQ,28-AUG-2020,10,1,INE0CG601016,10",
+     "decided_by": "document and independent extraction",
+     "verified_by": "text",
+     "quote_verified": true
+    },
+    "series": {
+     "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+     "file": "sources/c072fceaa325bbd3.dat",
+     "retrieved_utc": "2026-12-24T16:58:14+00:00",
+     "value": "EQ",
+     "page": "1",
+     "quote": "MAXIND,Max India Limited,EQ,28-AUG-2020,10,1,INE0CG601016,10",
+     "decided_by": "document and independent extraction",
+     "verified_by": "text",
+     "quote_verified": true
+    }
+   }
+  ]
  },
  {
   "id": "L2-MERCATOR",
@@ -25993,7 +26404,7 @@
     "sha256": "880d9ce46cff2e8761f18e37f3abff9f102e7ec77ae6ff2f7ff6d89ee049326c",
     "retrieved_utc": "2026-12-24T17:28:20+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/880d9ce46cff2e87.json",
     "verified_by": "text"
    },
@@ -26829,9 +27240,16 @@
     "verified_by": "text"
    },
    "last_trade_date": {
-    "value": "not found",
-    "why": "The stored date is the end of the post-suspension weekly window (now in trade_for_trade_end). No cached document read states the last trading day before the suspension; it is not derived from suspended_date.",
-    "decided_by": "3_consistency_B"
+    "url": "https://nsearchives.nseindia.in//web/mediaattachment/2026-12/Suspension_list_SOP_16.12.2026_20261216183452.xlsx",
+    "sha256": "336a8e23bfafdc0e653621d336618d11c1649f43b483576d05a87dd4534263b3",
+    "file": "sources/336a8e23bfafdc0e.zip",
+    "retrieved_utc": "2026-12-24T17:00:18+00:00",
+    "value": "2022-05-23",
+    "page": "xl/worksheets/sheet2.xml#1",
+    "quote": "<c r=\"E35\" s=\"13\"><v>44512</v></c><c r=\"F35\" s=\"13\"><v>44704</v></c>",
+    "decided_by": "document and independent extraction",
+    "verified_by": "text",
+    "quote_verified": true
    },
    "old_face_value": {
     "value": 10,
@@ -26997,8 +27415,7 @@
   "share_events": [],
   "disputed_fields": [],
   "missing_fields": [
-   "basis",
-   "last_trade_date"
+   "basis"
   ]
  },
  {
@@ -27447,11 +27864,11 @@
     "value": "2019-07-25",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=ORCHIDPHAR&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "trading in Equity Shares of Orchid Pharma Limited shall be suspended w.e.f. July 25, 2019 (i.e. closing hours of trading on July 24, 2019) on account of Reduction of Share Capital",
+    "quote": "Orchid Pharma Limited has informed the Exchange that the trading in Equity Shares of Orchid Pharma Limited shall be suspended w.e.f. July 25, 2019 (i.e. closing hours of trading on July 24, 2019) on account of Reduction of Share Capital. ... \"sm_isin\":\"INE191A01019\"",
     "sha256": "33033593c7769b9e3714ef5e9c29e07e4df1cd1faa0843f24015eddc3a847e07",
     "retrieved_utc": "2026-12-24T17:29:23+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/33033593c7769b9e.json",
     "verified_by": "text"
    },
@@ -28573,6 +28990,18 @@
     "file": "sources/3bad2a5a8dbaabcf.zip",
     "verified_by": "text",
     "quote_verified": true
+   },
+   "offer_paid_by": {
+    "value": "2018-02-14",
+    "url": "https://nsearchives.nseindia.in/corporate/ltrtose8218_08022018193333_100.zip",
+    "page": "ltrtose8218.pdf#5",
+    "quote": "The last date for payment of consideration to all the Public Shareholders (in respect of whom no regulatory approvals are required) and whose Bids have been accepted will be February 14, 2018.",
+    "sha256": "c758c921527e5fef237757179e7220c409f5bf0c2d0cad4cd9c60d225fc7f2ef",
+    "retrieved_utc": "2026-12-24T17:12:51+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/c758c921527e5fef.zip",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
@@ -29374,11 +29803,11 @@
     "value": "2015-04-06",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RANBAXY&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. April 06, 2015 (i.e. closing hours of trading on April 1, 2015)",
+    "quote": "Members of the Exchange are hereby informed that the trading in equity shares of Ranbaxy Laboratories Limited shall be suspended w.e.f. April 06, 2015 (i.e. closing hours of trading on April 1, 2015) on account of Scheme of Amalgamation with Sun Pharmaceuticals Industries Limited.",
     "sha256": "137a6509be65f30d77fc2d60f9d0169eaa089aadccde57eddb2a3bf01e6cf8db",
     "retrieved_utc": "2026-12-24T17:31:35+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/137a6509be65f30d.json",
     "verified_by": "text"
    },
@@ -30950,11 +31379,11 @@
     "value": "2019-11-14",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=RUCHISOYA&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "shall be suspended w.e.f. November 14, 2019 (i.e. closing hours of trading on November 13, 2019) on account of Reduction of Share Capital and Consolidation of Share Capital",
+    "quote": "RUCHISOYA: Members of the Exchange are hereby informed that the trading in Equity Shares of Ruchi Soya Industries Limited shall be suspended w.e.f. November 14, 2019 (i.e. closing hours of trading on November 13, 2019) on account of Reduction of Share Capital and Consolidation of Share Capital. ... \"sm_isin\":\"INE619A01027\"",
     "sha256": "14df6e5a8943a1803bda2abee06a56ffb19309b9269913ccd58d16ce70e79e2c",
     "retrieved_utc": "2026-12-24T17:33:13+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/14df6e5a8943a180.json",
     "verified_by": "text"
    },
@@ -34359,6 +34788,30 @@
    "basis": {
     "value": "not found",
     "decided_by": "finder = checker"
+   },
+   "withdrawn_date": {
+    "value": "2023-03-10",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=SINTEX&from_date=01-01-2012&to_date=31-12-2024",
+    "page": "1",
+    "quote": "Sintex Industries Limited shall be withdrawn (delisted) w.e.f. March 10, 2023 pursuant to Hon ble National Company Law Tribunal (NCLT) order dated February 10, 2023.",
+    "sha256": "1beea3f753d0172e0f6e12139a205d25ffb39355310bf906116724d2f31b8fd7",
+    "retrieved_utc": "2026-12-24T17:37:54+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/1beea3f753d0172e.json",
+    "verified_by": "text"
+   },
+   "holders_get_nothing": {
+    "url": "https://nsearchives.nseindia.in/corporate/SINTEX_14022023174924_SE_Approval_1402022__2_.pdf",
+    "sha256": "09dad2da042fa7879981fcee23c921691f5be9d4edce63c71d2155ec19d94775",
+    "file": "sources/09dad2da042fa787.pdf",
+    "retrieved_utc": "2026-12-25T05:50:31+00:00",
+    "value": "yes",
+    "page": "4",
+    "quote": "the Liquidation Value of the equity shareholder will be NIL and they will not be entitled to receive any payment and hence no offer will be made to any shareholder of the Corporate Debtor.",
+    "decided_by": "document and independent extraction",
+    "verified_by": "text",
+    "quote_verified": true
    }
   },
   "terms_documents": [],
@@ -34530,7 +34983,6 @@
     }
    }
   ],
-  "open": "cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)",
   "disputed_fields": [],
   "missing_fields": [
    "basis",
@@ -35649,16 +36101,16 @@
     "verified_by": "page image"
    },
    "cash_per_share": {
+    "url": "https://www.supremepetrochem.com/pdf/SPL_ANNUAL_REPORT_2021-22.pdf",
+    "sha256": "81a85e22d123a567d4fb6c4b1b100c277e7146eb22211572ef5effc7fc8dc584",
+    "file": "sources/81a85e22d123a567.pdf",
+    "retrieved_utc": "2026-12-30T06:00:55+00:00",
     "value": 6,
-    "url": "https://nsearchives.nseindia.in/corporate/SUPPETRO_12032021191110_REDUCTION_SHARE_CAPITAL_BSE_NSE.pdf",
-    "page": "1",
-    "quote": "returning the amount of Rs. 6/- (Rupees Six Only) per equity share to all the equity",
-    "sha256": "54967f83afa8f1c8e88ce034c3e4f5a9152bdcb8755ae648c336b1c6b59ef7db",
-    "retrieved_utc": "2026-12-25T05:34:04+00:00",
-    "quote_verified": true,
-    "decided_by": "finder = checker",
-    "file": "sources/54967f83afa8f1c8.pdf",
-    "verified_by": "page image"
+    "page": "15",
+    "quote": "An amount of R 6/- per equity share has been paid to the eligible equity shareholders of the Company as on the record date April 8, 2022",
+    "decided_by": "document and independent extraction",
+    "verified_by": "text",
+    "quote_verified": true
    },
    "cash_available_date": {
     "value": "not found",
@@ -36723,11 +37175,11 @@
     "value": "2021-11-15",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TATASTLBSL&from_date=01-04-2019&to_date=31-12-2021",
     "page": "1",
-    "quote": "shall be suspended w.e.f. November 15, 2021 (i.e., closing hours of trading on November 12, 2021) on account of Scheme of Amalgamation of the Company with Tata Steel Limited.",
+    "quote": "Members of the Exchange are hereby informed that the trading in Equity Shares of Tata Steel BSL Limited shall be suspended w.e.f. November 15, 2021 (i.e., closing hours of trading on November 12, 2021) on account of Scheme of Amalgamation of the Company with Tata Steel Limited.",
     "sha256": "cd65d9bafbd70afa7c7f56cac4e34efe992f47cb03131ecb2bb03f46a4946f23",
     "retrieved_utc": "2026-12-25T05:38:16+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/cd65d9bafbd70afa.json",
     "verified_by": "text"
    },
@@ -37206,11 +37658,11 @@
     "value": "2018-08-08",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=TECHNO&from_date=01-01-2016&to_date=31-12-2019",
     "page": "1",
-    "quote": "shall be suspended w.e.f. August 08, 2018 (i.e. closing hours of trading on August 07, 2018) on account of Scheme of Amalgamation of Techno Electric & Engineering Company Limited with Simran Wind Project Limited.",
+    "quote": "Members of the Exchange are hereby informed that the trading in Equity Shares of Techno Electric & Engineering Company Limited shall be suspended w.e.f. August 08, 2018 (i.e. closing hours of trading on August 07, 2018) on account of Scheme of Amalgamation of Techno Electric & Engineering Company Limited with Simran Wind Project Limited.",
     "sha256": "14eede061c693688edb077d9d38cc5b8fef726a2f095c52fd3ee0a66c2554634",
     "retrieved_utc": "2026-12-25T05:39:45+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/14eede061c693688.json",
     "verified_by": "text"
    },
@@ -37333,15 +37785,29 @@
    },
    "listing_date": {
     "value": "2018-12-04",
-    "url": "https://nsearchives.nseindia.in/content/circulars/CML39548.zip",
-    "page": "CML39548.pdf#1",
-    "quote": "with effect from December 04, 2018",
-    "sha256": "4c87dd10edbad9a8bd12774fe76a8f62ddb0f7b80e35a7fb288bc0867838925a",
-    "retrieved_utc": "2026-12-24T17:01:14+00:00",
+    "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+    "page": "1",
+    "quote": "TECHNOE,Techno Electric & Engineering Company Limited,EQ,04-DEC-2018,2,1,INE285K01026,2",
+    "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+    "retrieved_utc": "2026-12-24T16:58:14+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
-    "file": "sources/4c87dd10edbad9a8.zip",
-    "verified_by": "text"
+    "decided_by": "NSE equity list agrees with the admission date",
+    "file": "sources/c072fceaa325bbd3.dat",
+    "verified_by": "text",
+    "readings": [
+     {
+      "value": "2018-12-04",
+      "url": "https://nsearchives.nseindia.in/content/circulars/CML39548.zip",
+      "page": "CML39548.pdf#1",
+      "quote": "Listing of Equity Shares of Techno Electric & Engineering Company Limited pursuant to the Scheme of Amalgamation & Arrangement...further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 04, 2018",
+      "sha256": "4c87dd10edbad9a8bd12774fe76a8f62ddb0f7b80e35a7fb288bc0867838925a",
+      "retrieved_utc": "2026-12-24T17:01:14+00:00",
+      "quote_verified": true,
+      "decided_by": "document and independent extraction",
+      "file": "sources/4c87dd10edbad9a8.zip",
+      "verified_by": "text"
+     }
+    ]
    },
    "cash_payment_date": {
     "value": "not applicable",
@@ -37823,6 +38289,19 @@
     "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company ... 1 (One) fully paid equity share of the Company of face value of Re.1/-; and ... 1 (One) fully paid up equity share of Re.1/- of the Resulting Company",
     "why": "One passage of the record date letter gives both legs; A and B say the same (the page image was checked).",
     "decided_by": "referee",
+    "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
+    "retrieved_utc": "2026-12-24T17:11:35+00:00",
+    "file": "sources/71335f75c50f047b.zip",
+    "quote_verified": true,
+    "verified_by": "page image"
+   },
+   "basis_confirmed": {
+    "value": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company – a) 1 (One) fully paid equity share of the Company of face value of Re.1/-; and b) 1 (One) fully paid up equity share of Re.1/- of the Resulting Company",
+    "url": "https://nsearchives.nseindia.in/corporate/TUBEINVEST_14082017092547.zip",
+    "page": "TUBEINVEST.pdf#1",
+    "quote": "In lieu of every 1(One) fully paid equity share of Rs.2/- each held in the Company – a) 1 (One) fully paid equity share of the Company of face value of Re.1/-; and b) 1 (One) fully paid up equity share of Re.1/- of the Resulting Company",
+    "why": "One passage of the record date letter gives both legs; A and B say the same (the page image was checked).",
+    "decided_by": "document and independent extraction",
     "sha256": "71335f75c50f047b95233e0c5f0b64df9747031d07a73f8c4e67094ab41ccc90",
     "retrieved_utc": "2026-12-24T17:11:35+00:00",
     "file": "sources/71335f75c50f047b.zip",
@@ -39908,6 +40387,30 @@
     "quote": "",
     "why": "The NCLT order (p.22, para 36) says the whole existing paid-up equity and preference capital is cancelled for nil consideration but states no face value or share count, so B is not a basis statement.",
     "decided_by": "referee"
+   },
+   "withdrawn_date": {
+    "value": "2022-12-08",
+    "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=UTTAMSTL&from_date=01-01-2012&to_date=31-12-2024",
+    "page": "1",
+    "quote": "the trading in the equity shares of the company Uttam Galva Steels Limited (UTTAMSTL) shall be withdrawn w.e.f December 08, 2022 pursuant to Resolution Plan approved by NCLT under Insolvency and Bankruptcy Code, 2016.",
+    "sha256": "3487e9d8551d5f979f43bece4bec273241e13af5ea4c91963a87fd5c2bed6409",
+    "retrieved_utc": "2026-12-24T17:39:31+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/3487e9d8551d5f97.json",
+    "verified_by": "text"
+   },
+   "holders_get_nothing": {
+    "value": "yes",
+    "url": "https://nsearchives.nseindia.com/corporate/UTTAMSTL_15102022140824_20221015UGSLSEAnnouncementResolutionPlanAnnx.pdf",
+    "page": "3",
+    "quote": "cancellation of the existing share capital of the Corporate Debtor without any payment to any shareholder.",
+    "sha256": "e2dbdd4f5064faa4add00af57febef420301e4012b82e10629959afc80096e2e",
+    "retrieved_utc": "2026-12-25T05:41:05+00:00",
+    "quote_verified": true,
+    "decided_by": "document and independent extraction",
+    "file": "sources/e2dbdd4f5064faa4.pdf",
+    "verified_by": "text"
    }
   },
   "terms_documents": [
@@ -40026,7 +40529,6 @@
     "verified_by": "text"
    }
   ],
-  "open": "cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)",
   "disputed_fields": [],
   "missing_fields": [
    "acquirer_face_value",
@@ -41496,11 +41998,11 @@
     "value": "2014-12-10",
     "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=WYETH&from_date=01-01-2012&to_date=31-12-2024",
     "page": "1",
-    "quote": "trading in equity shares of Wyeth Limited shall be suspended w.e.f. December 10, 2014 (i.e. closing hours of trading on December 9, 2014)",
+    "quote": "Members of the Exchange are hereby informed that the trading in equity shares of Wyeth Limited shall be suspended w.e.f. December 10, 2014 (i.e. closing hours of trading on December 9, 2014) on account of Scheme of Amalgamation with Pfizer Limited.",
     "sha256": "a504f3562963783aac6d401d5534ca8a3456e8c3b80bd6c4227572a60dcff6b4",
     "retrieved_utc": "2026-12-24T17:40:01+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
+    "decided_by": "document and independent extraction",
     "file": "sources/a504f3562963783a.json",
     "verified_by": "text"
    },
