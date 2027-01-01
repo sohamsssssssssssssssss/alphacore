@@ -1,41 +1,41 @@
 case,PR62,A12,difference or rule
 L1-BEL-2019-03-19,none,none,A5 §4 export states terms
-L1-GRINFRA-2022-11-17,open,open,A10 §6 open case. event_type: none_declared
+L1-GRINFRA-2022-11-17,open,record,Dividend proposal deferred
 L1-JSWENERGY-2017-06-30,record,record,dividend part None -> Dividend - Re 0.0 Per Share
 L1-LAKSHVILAS-2014-07-25,record,record,dividend part None -> Dividend Re1/- Per Share. rights part None -> Rights Issue 5:6
-L1-MOIL-2022-02-17,open,open,"A10 §6 open case. the documents give ex-date 2022-02-24, the export row 2022-02-17"
+L1-MOIL-2022-02-17,open,record,Superseded record date
 L1-NFL-2017-09-19,record,record,dividend part None -> Annual General Meeting- Re 0.85 Per Share (Purpose Revised)
 L1-SINTEX-2016-08-08,record,record,dividend part None -> Dividend - Re 0.70/- Per Share. rights part None -> Right 26:151
 L1-VEDL-2022-03-09,record,record,Unchanged
 L1-VIPIND-2022-03-08,record,record,Unchanged
 L2-ABGSHIP,record,record,A2 §§1–2. Suspension only. 2019-05-16 (text). Matches PR #62.
-L2-ABIRLANUVO,record,record,Unchanged
+L2-ABIRLANUVO,record,record,Scheme suspension and Grasim share basis confirmed
 L2-ADVANTA,open,open,A10 §6 open case. merger also issues 3 UPL preference shares per share to equity holders; a swap record holds only the acquirer's shares and cash
 L2-ALBK,record,record,Unchanged
 L2-ALOKTEXT,open,open,A10 §6 open case. capital reduction with no dated ratio and no export row that states it
-L2-AMTEKAUTO,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-AMTEKAUTO,open,record,Withdrawal 2021-09-27 with no holder payment
 L2-ANDHRABANK,record,record,Unchanged
 L2-BHARATFIN,record,record,Unchanged
 L2-BRFL,open,open,A10 §6 open case. traded weekly after the suspension; no document gives the date of the later stop
 L2-CAIRN,open,open,A10 §6 open case. merger also issues redeemable preference shares to equity holders; a swap record holds only the acquirer's shares and cash
 L2-CAPF,record,record,Unchanged
-L2-CASTEXTECH,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
-L2-CASTROL,open,open,A10 §6 open case. cash_available_date: not found
+L2-CASTEXTECH,open,record,Withdrawal 2021-12-07 with no holder payment
+L2-CASTROL,open,record,Unchanged count and payment on 10 March 2014
 L2-CMC,record,record,Unchanged
 L2-COFFEEDAY,record,record,"A2 §§1–2. Suspension only. 2020-02-03 (text), 2020-08-25 (text). Matches PR #62."
 L2-COREEDUTEC,record,record,"A2 §§1–2. Suspension only. 2015-11-27 (text), 2016-06-14 (text). Matches PR #62."
 L2-CORPBANK,record,record,Unchanged
 L2-COX&KINGS,record,record,A2 §§1–2. Suspension only. 2022-02-11 (text). Matches PR #62.
-L2-DALMIABHA,record,open,A10 §6 open case. Scheme implementation does not date the acquirer face value reduction separately. Withheld suspension. Withheld swap
+L2-DALMIABHA,record,record,"Issuer trading 21 December 2018, two-for-one basis confirmed, shares available 25 January 2019"
 L2-DENABANK,record,record,Unchanged
-L2-DHFL,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
-L2-DISHMAN,record,record,swap listing_date None -> 2017-09-21. swap listing_source None -> https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv sha256 c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce
+L2-DHFL,open,record,Withdrawal 2021-09-29 with no holder payment
+L2-DISHMAN,record,record,swap listing_date None -> 2017-09-21. swap listing_source None -> https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv sha256 c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce Suspension and share basis confirmed.
 L2-DRDATSONS,record,record,A2 §§1–2. Suspension only. 2015-05-22 (text). Matches PR #62.
 L2-ELDERPHARM,record,record,"A2 §§1–2. Suspension only. 2016-02-25 (text), 2016-09-14 (text). Matches PR #62."
 L2-EQUITAS,record,record,Unchanged
 L2-ERAINFRA,record,record,Unchanged
-L2-ESSAROIL,open,open,A10 §6 open case. amount and payment date of the additional cash
-L2-FKONCO,open,open,A10 §6 open case. offer_paid_by: not found
+L2-ESSAROIL,open,record,Accepted offer payment deadline 2016-01-05. Later payment included
+L2-FKONCO,open,record,Accepted offer payment deadline 2013-11-07
 L2-FRETAIL,record,record,A2 §§1–2. Suspension only. 2024-08-02 (text). Matches PR #62.
 L2-FUTUREVENT,open,open,A10 §6 open case. capital reduction with no dated ratio and no export row that states it
 L2-GAMMONIND,record,record,A2 §§1–2. Suspension only. 2018-02-23 (text). Matches PR #62.
@@ -47,17 +47,17 @@ L2-GRUH,record,record,Unchanged
 L2-GSKCONS,record,record,Unchanged
 L2-GTOFFSHORE,record,record,A2 §§1–2. Suspension only. 2017-07-19 (text). Matches PR #62.
 L2-GUJNRECOKE,record,record,A2 §§1–2. Suspension only. 2018-02-12 (text). Matches PR #62.
-L2-GUJRATGAS,record,record,Unchanged
+L2-GUJRATGAS,record,record,GUJGASLTD listing date missing from output
 L2-GVKPIL,none,none,A2 §1 rename or no cessation
 L2-HDIL,none,none,A2 §1 rename or no cessation
-L2-HEXAWARE,open,open,A10 §6 open case. offer_paid_by: not found
+L2-HEXAWARE,open,record,Accepted offer payment deadline 2020-09-30
 L2-INGVYSYABK,record,record,Unchanged
 L2-INNOIND,record,record,"A2 §§1–2. Suspension only. 2015-11-27 (text), 2016-06-14 (text). Matches PR #62."
 L2-INOXLEISUR,record,record,Unchanged
 L2-IVRCLINFRA,record,record,A2 §§1–2. Suspension only. 2019-09-03 (text). Matches PR #62.
 L2-JBFIND,record,record,A2 §§1–2. Suspension only. 2023-03-13 (text). Matches PR #62.
 L2-JMTAUTOLTD,record,record,Unchanged
-L2-JPINFRATEC,open,open,A10 §6 open case. cash_per_share: not found
+L2-JPINFRATEC,open,open,A10 §6 open case. The same-holder figures give INR 1400000 / 541933497 per share. The exact result is non-terminating and cannot be entered as a finite decimal.
 L2-JSLHISAR,record,record,Unchanged
 L2-JSWISPAT,record,record,Unchanged
 L2-JYOTISTRUC,none,none,A2 §1 rename or no cessation
@@ -65,12 +65,12 @@ L2-KEMROCK,record,record,"A2 §§1–2. Suspension only. 2016-09-08 (text), 2017
 L2-KGL,record,record,A2 §§1–2. Suspension only. 2021-04-13 (text). Matches PR #62.
 L2-KSK,record,record,Unchanged
 L2-KSOILS,record,record,Unchanged
-L2-KWALITY,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-KWALITY,open,open,A10 §6 open case. Going-concern sale in liquidation. No final Section 53 distribution establishes what old shareholders received.
 L2-LAKSHVILAS,record,record,Unchanged
 L2-LITL,record,record,A2 §§1–2. Suspension only. 2018-09-14 (text). Matches PR #62.
 L2-MANDHANA,record,record,Unchanged
 L2-MANPASAND,record,record,"A2 §§1–2. Suspension only. 2019-12-12 (text), 2020-06-30 (text). Matches PR #62."
-L2-MAXINDIA,open,open,A10 §6 open case. merger also issues 1 Advaita share per 5 shares to equity holders; a swap record holds only the acquirer's shares and cash
+L2-MAXINDIA,open,record,Advaita entitlement included. MAXHEALTH listing date missing from output
 L2-MERCATOR,record,record,A2 §§1–2. Suspension only. 2023-03-13 (text). Matches PR #62.
 L2-MINDTREE,record,record,Unchanged
 L2-MONNETISPA,record,record,Unchanged
@@ -81,7 +81,7 @@ L2-OPTOCIRCUI,open,open,A10 §6 open case. traded weekly after the suspension; n
 L2-ORBITCORP,record,record,"A2 §§1–2. Suspension only. 2017-07-19 (text), 2018-02-06 (text). Matches PR #62."
 L2-ORCHIDPHAR,record,record,Unchanged
 L2-ORIENTBANK,record,record,Unchanged
-L2-POLARIS,open,open,A10 §6 open case. offer_paid_by: not found
+L2-POLARIS,open,record,Accepted offer payment deadline 2018-02-14
 L2-PSL,record,record,A2 §§1–2. Suspension only. 2020-10-13 (text). Matches PR #62.
 L2-PUNJLLOYD,record,record,Unchanged
 L2-RANBAXY,record,record,Unchanged
@@ -98,7 +98,7 @@ L2-SHILPI,record,record,A2 §§1–2. Suspension only. 2019-05-16 (text). Matche
 L2-SHREEASHTA,record,record,A2 §§1–2. Suspension only. 2014-06-20 (text). Matches PR #62.
 L2-SHRENUJ,record,record,"A2 §§1–2. Suspension only. 2017-03-27 (text), 2017-10-17 (text). Matches PR #62."
 L2-SHRIRAMCIT,record,record,Unchanged
-L2-SINTEX,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-SINTEX,open,record,Withdrawal 2023-03-10 with no holder payment
 L2-SKUMARSYNF,record,record,A2 §§1–2. Suspension only. 2015-05-22 (text). Matches PR #62.
 L2-SREINFRA,record,record,Unchanged
 L2-SUJANATOW,open,open,A10 §6 open case. effective_date: not found
@@ -106,13 +106,13 @@ L2-SUPPETRO,open,open,A10 §6 open case. cash_available_date: not found
 L2-SUPREMEINF,record,record,A2 §§1–2. Suspension only. 2021-01-18 (text). Matches PR #62.
 L2-SYNDIBANK,record,record,Unchanged
 L2-TATASTLBSL,record,record,Unchanged
-L2-TECHNO,record,record,Unchanged
+L2-TECHNO,record,record,TECHNOE listing date missing from output
 L2-TUBEINVEST,open,open,A10 §6 open case. capital reduction with no dated ratio and no export row that states it
 L2-TULIP,record,record,"A2 §§1–2. Suspension only. 2014-09-09 (page image), 2015-03-31 (text). Matches PR #62."
 L2-UBHOLDINGS,record,record,"A2 §§1–2. Suspension only. 2017-09-08 (text), 2018-03-20 (text). Matches PR #62."
 L2-UJJIVAN,record,record,Unchanged
 L2-UNITEDBNK,record,record,Unchanged
-L2-UTTAMSTL,open,open,"A10 §6 open case. cancelled by a resolution plan: the date held is the delisting date, no document dates the legal cancellation (A2 s1)"
+L2-UTTAMSTL,open,record,Withdrawal 2022-12-08 with no holder payment
 L2-VARUNSHIP,open,open,A10 §6 open case. effective_date: not found
 L2-VIDEOIND,record,record,A2 §§1–2. Suspension only. 2021-06-16 (text). Matches PR #62.
 L2-VIJAYABANK,record,record,Unchanged

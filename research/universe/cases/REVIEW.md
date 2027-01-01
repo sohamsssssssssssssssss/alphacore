@@ -1,23 +1,37 @@
 # Offline review of the 147 cases
 
-## 30 December 2026 draft
+## 1 January 2027 draft
 
-| Result | 29 December baseline | Current draft |
-|---|---:|---:|
-| Record | 83 | 96 |
-| None needed | 35 | 35 |
-| Open | 29 | 16 |
-| Total | 147 | 147 |
+| Result | PR #62 | 29 December | Current |
+|---|---:|---:|---:|
+| Record | 84 | 83 | 97 |
+| None needed | 35 | 35 | 35 |
+| Open | 28 | 29 | 15 |
+| Total | 147 | 147 | 147 |
 
-[Current open cases](not_converted.csv) lists the converter's reasons. [Company evidence](FACTS_REVIEW.md) and the [NSE page list](NSE_PAGES.md) document outstanding checks, including for companies with a draft record.
+[Current comparison](pr62_comparison.csv) covers all cases. [Open cases](not_converted.csv) gives the first converter blocker. See [company evidence](FACTS_REVIEW.md) for the missing evidence and [exchange checks](NSE_PAGES.md) for follow-up.
 
-The converter is unchanged. The case input SHA-256 is `60564b14a2697c45fe48b8f32403e4c9428a7c7795e121b473a56577547d0393`.
+DALMIABHA uses 21 December 2018 for first issuer trading and 25 January 2019 for delivery. The 22 January letter confirms the two-for-one ₹2 basis after the 9 January reduction. CASTROL uses the unchanged count in the 2014 share reconciliation. The loader accepted the reduction and ₹5 payment on 10 March in a synthetic archive.
+
+### Later listings in the 34 exported swaps
+
+| Old symbol | Acquirer | First listing | In output | Evidence |
+|---|---|---|---|---|
+| DALMIABHA | DALBHARAT | 2018-12-21 | Yes | FY19 report p. 108 under Odisha Cement. NSE lists the reduced line from 2019-01-22. |
+| DISHMAN | DCAL | 2017-09-21 | Yes | NSE equity list |
+| GDL | GATEWAY | 2022-03-22 | Yes | NSE equity list |
+| GUJRATGAS | GUJGASLTD | 2015-09-15 | No | Issuer report p. 49 covers the full capital. The admission quote fails the first-listing check. |
+| MAXINDIA | MAXHEALTH | 2020-08-21 | No | NSE equity list agrees with issuer release. The case cites the release. |
+| TECHNO | TECHNOE | 2018-12-04 | No | NSE equity list agrees with CML39548. The case cites the admission notice. |
+
+The audit compares issuer dates with legal and suspension dates, without determining actual closing sessions. MAXINDIA's secondary Advaita entitlement has no listing field. The NSE equity list dates MAXIND to 28 August 2020.
+
+All 908 distinct document hashes in the cases matched the saved files and [source index](SOURCES.csv). Input SHA-256 is `d819600d640d54f626050f4c45d2624c4e0269931f370ffd144f76bbc59e0a6c`.
 
 ## 29 December 2026 baseline
 
 The draft uses converter 731d9b2 with cases 7647370. No market files or real run.
-[PR #62 comparison](pr62_comparison.csv) gives each case, the rule or missing evidence and the records withheld.
-The baseline reasons are in the 29 December comparison.
+The comparison at that commit preserves the original reasons.
 
 | Result | PR #62 | Amendment 12 |
 |---|---:|---:|
@@ -41,7 +55,7 @@ Nineteen terms dates and POLARIS's announcement date have their own same-file pa
 JSWENERGY's dividend evidence replaces the generic AGM quotation. NFL gave only a deadline. SHILPI's column is liquidation. The general heading, dissemination-board text and delisting notice did not independently prove compulsory delisting, holder consideration or non-resumption. Those four unsupported citations were withdrawn.
 
 [Search history](search_log.csv) transcribes prior finder and checker logs from case-docs/out for the 27 unquoted outcomes and DALMIABHA. Of the 27, 20 have suspension records under A2 §§1–2 and six need no record under A2 §1 (rename or no cessation). OPTOCIRCUI was already open in PR #62 because weekly trading resumed and the later stop date is missing.
-DALMIABHA's saved SEBI scheme (371a07285a06768f.pdf, p. 20 §13.3.1) states 5,69,00,220 shares both before and after the face value falls from Rs 10 to Rs 2. The NSE letter (f826a8116cfc248e.pdf, p. 1) dates implementation to 30 October 2018. Neither quotation separately dates the reduction. The combined claim remains unresolved.
+DALMIABHA's saved SEBI scheme (371a07285a06768f.pdf, p. 20 §13.3.1) states 5,69,00,220 shares both before and after the face value falls from Rs 10 to Rs 2. The NSE letter (f826a8116cfc248e.pdf, p. 1) dates implementation to 30 October 2018. Neither quotation separately dates the reduction. The claim remained unresolved at that point.
 
 ## Image audit
 
