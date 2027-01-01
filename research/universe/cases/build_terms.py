@@ -48,7 +48,7 @@ old_shares_2 old_shares_3 other_ex_date plan_approved_date preference_alternativ
 retained_percent_of_capital_value rights_held rights_issue_price rights_new rights_premium same_dividend
 scheme_effect shares_available_date suspended_date swap_new_shares swap_old_shares terms_dated
 trade_for_trade_end trading_resumed what_holder_got
-offer_paid_by withdrawn_date holders_get_nothing basis_confirmed open_from
+offer_paid_by withdrawn_date holders_get_nothing basis_confirmed count_unchanged open_from
 """.split())
 NUMBERS = set("""
 acquirer_face_value additional_cash_per_share aggregate_exit_price_rs_crore cash_per_share demerger_new_shares
@@ -306,9 +306,17 @@ def cessations(case):
         fields = dict(security=symbol, kind="cash", effective=effective,
                       terms_dated=need(case, "terms_dated"), **cash)
         if outcome != "cash":
-            used += ["swap_new_shares", "swap_old_shares", "shares_available_date"]
-            fields.update(kind="swap" if outcome == "swap" else "reduction",
-                          ratio=need(case, "swap_new_shares") / need(case, "swap_old_shares"),
+            used.append("shares_available_date")
+            if "count_unchanged" in case["facts"]:
+                quote = case["facts"]["count_unchanged"].get("quote")
+                if need(case, "count_unchanged") != "yes" or not isinstance(quote, str) or not quote.strip():
+                    raise Open("count_unchanged requires a quoted yes")
+                used.append("count_unchanged")
+                ratio = 1
+            else:
+                used += ["swap_new_shares", "swap_old_shares"]
+                ratio = need(case, "swap_new_shares") / need(case, "swap_old_shares")
+            fields.update(kind="swap" if outcome == "swap" else "reduction", ratio=ratio,
                           share_date=need(case, "shares_available_date"))
         if outcome == "swap":
             used.append("acquirer_symbol")
@@ -430,6 +438,11 @@ def build(cases, holidays):
         try:
             validate(case)
             case = computed(case)
+            if "count_unchanged" in case["facts"]:
+                if (case["list"] != 2 or value(case, "event_type") != "capital_reduction"
+                        or value(case, "holder_outcome") != "shares_and_cash"
+                        or any(value(case, k) not in ABSENT for k in ("swap_new_shares", "swap_old_shares"))):
+                    raise ValueError("count_unchanged requires a cash reduction without share counts")
             if case["list"] == 2:
                 holder = case["facts"].get("holder_outcome", {})
                 for fact in [holder, *holder.get("readings", [])]:

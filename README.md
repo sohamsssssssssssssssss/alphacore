@@ -86,7 +86,12 @@ and [Amendment 11](research/MOMENTUM_12_1_PIT_AMENDMENT_11.md). A missing term p
 whole case in `open_cases.jsonl` and `not_converted.csv`. A missing or failed quote check on
 a populated fact stops the build before writing files. Discard any stale output after a failure.
 For swaps, the converter accepts a later first listing from the NSE equity list or an explicit
-“first listing” quote, or a statement beginning “the Company got listed and started trading on”. A further admission of shares cannot establish a first listing.
+“first listing” quote, or a statement beginning “the Company got listed and started trading on”.
+A further admission of shares cannot establish a first listing.
+
+For a cash-paying capital reduction (`shares_and_cash`), a verified quote with
+`count_unchanged` set to `yes` gives a ratio of 1. Without stated counts or this
+confirmation the case stays open. The flag cannot accompany a swap or stated counts.
 
 Each entry in `computed` names a numeric `field`, an `op` (`add`, `subtract`, `multiply` or
 `divide`), two documented facts in `inputs` in operand order and the exact `result`.

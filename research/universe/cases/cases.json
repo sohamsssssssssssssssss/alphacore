@@ -7259,6 +7259,19 @@
     "file": "sources/99641abe0289b5c4.json",
     "verified_by": "text",
     "quote_verified": true
+   },
+   "count_unchanged": {
+    "value": "yes",
+    "url": "https://nsearchives.nseindia.in/annual_reports/AR_6005_CASTROLIND_2014_2014_16042015155121.zip",
+    "page": "Annualreport2014/AR 2014.pdf#65",
+    "quote": "At the beginning of the year 494,561,192 494.56 494,561,192 494.56 Reduction in fully paid-up face value of equity shares [refer note (i) below] – 247.28 – – Outstanding at the end of the year 494,561,192 247.28 494,561,192 494.56",
+    "why": "The share reconciliation shows no shares removed by the face-value reduction.",
+    "decided_by": "document and independent extraction",
+    "sha256": "9161512b63ef9354f17dbdf0610c186aad5c77513329a27207779bbbd93ce244",
+    "retrieved_utc": "2026-12-25T10:44:57+00:00",
+    "file": "sources/9161512b63ef9354.zip",
+    "verified_by": "text",
+    "quote_verified": true
    }
   },
   "terms_documents": [

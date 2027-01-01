@@ -689,3 +689,29 @@ def test_issuer_started_trading_before_the_scheme_shares():
     assert (row["listing_date"], row["share_date"]) == ("2013-05-10", "2013-05-20")
     fact["quote"] = "additional shares of the Company got listed and started trading"
     assert all("listing_date" not in r for r in records(run([c])[0], "cessations"))
+
+
+def test_cash_reduction_with_documented_unchanged_count(tmp_path):
+    c = case(1, event_type="capital_reduction", holder_outcome="shares_and_cash",
+             effective_date="2013-05-06", terms_dated="2013-01-10", shares_available_date="2013-05-20",
+             cash_per_share=5, cash_available_date="2013-05-10", swap_old_shares="not applicable",
+             swap_new_shares="not applicable")
+    assert run([c])[1]
+    fact = c["facts"]["count_unchanged"] = f("no", "reconciliation")
+    fact["quote"] = "The number of shares remained unchanged."
+    assert run([c])[1]
+    fact["value"] = "yes"
+    files, reasons, _ = run([c])
+    assert not reasons
+    got = loaded(tmp_path, files)
+    assert not of_terms(got)
+    row, = got.cessations[security(got, NAMES[1])]
+    assert (row.kind, row.ratio, row.cash_per_share) == ("reduction", 1, 5)
+    assert bt.source(fact) in row.source
+    for key in ("swap_new_shares", "swap_old_shares"):
+        with pytest.raises(ValueError, match="count_unchanged"):
+            run([dict(c, facts={**c["facts"], key: f(2)})])
+    with pytest.raises(ValueError, match="count_unchanged"):
+        run([swap(2, count_unchanged="yes")])
+    del fact["quote"]
+    assert run([c])[1]
