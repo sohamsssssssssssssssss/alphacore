@@ -200,22 +200,28 @@ def test_mark_rejects_revised_snapshot_and_wrong_execution(monkeypatch):
 
 
 def mock_publication(monkeypatch,fail_push=False,fail_confirmation=False):
-    calls=[]; tracked=set(); committed={}
+    calls=[]; tracked=set(); committed={}; pushed={}
     def git(*args):
         calls.append(args)
         if args[0]=='branch': return 'main'
-        if args[0] in ('diff','fetch','status'): return ''
+        if args[0] in ('diff','fetch','status','rev-list'): return ''
         if args[0]=='rev-parse': return 'a'*40   # HEAD == origin/main for the guard
         if args[0]=='ls-files': return '' if '--others' in args else (args[-1] if args[-1] in tracked else '')
-        if args[0]=='ls-tree': return args[-1] if args[-1] in committed else ''
+        if args[0]=='ls-tree':
+            store = pushed if args[2]=='origin/main' else committed
+            return args[-1] if args[-1] in store else ''
+        if args[0]=='cat-file':
+            rev, rel = args[2].split(':', 1)
+            return (pushed if rev=='origin/main' else committed)[rel]
         if args[0]=='add': tracked.update(args[2:]); return ''
         if args[0]=='commit':
             for p in args[args.index('--')+1:]: committed[p]=(f.ROOT/p).read_text()
             return ''
         if args[0]=='show': return committed[args[1].removeprefix('HEAD:')]
-        if args[0]=='log': return 'a'*40
+        if args[0]=='log': return '' if '--name-only' in args else 'a'*40
         if args[0]=='push':
             if fail_push: raise subprocess.CalledProcessError(1,args)
+            pushed.update(committed)
             return ''
         pytest.fail(str(args))
     monkeypatch.setattr(f,'git',git)

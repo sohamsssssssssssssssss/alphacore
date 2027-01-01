@@ -63,7 +63,7 @@ def atomic(path, payload):
 
 def git(*args):
     out = subprocess.check_output(['git', *args], cwd=ROOT, text=True)
-    return out if '-z' in args else out.rstrip('\r\n')
+    return out if ('-z' in args or args[:2] == ('cat-file', 'blob')) else out.rstrip('\r\n')
 
 
 def porcelain_paths(raw):
@@ -95,6 +95,70 @@ def nul_paths(raw):
 
 def committed_in_head(relpath):
     return bool(git('ls-tree', '--name-only', 'HEAD', '--', relpath))
+
+
+def blob_bytes(rev, relpath):
+    if not git('ls-tree', '--name-only', rev, '--', relpath):
+        return None
+    return git('cat-file', 'blob', f'{rev}:{relpath}').encode('utf-8')
+
+
+def _check_manifest_bytes(local_bytes, origin_bytes, month, bars_sha256):
+    if not local_bytes.startswith(origin_bytes):
+        raise ValueError('MANIFEST.jsonl does not start with exact origin/main bytes; refusing to publish')
+    added = local_bytes[len(origin_bytes):]
+    if not added:
+        return
+    if not added.endswith(b'\n') or added.count(b'\n') != 1:
+        raise ValueError('MANIFEST.jsonl may add at most one line for this month; refusing to publish')
+    try:
+        entry = json.loads(added.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise ValueError(f'MANIFEST.jsonl added line is not valid JSON: {exc}') from exc
+    if not isinstance(entry, dict) or entry.get('month') != month or entry.get('sha256') != bars_sha256:
+        raise ValueError(f'MANIFEST.jsonl added line must match {month} and bars_sha256; refusing to publish')
+    origin_months = {json.loads(line)['month'] for line in origin_bytes.decode('utf-8').splitlines() if line}
+    if month in origin_months:
+        raise ValueError(f'MANIFEST.jsonl already contains {month} on origin/main; refusing duplicate')
+
+
+def origin_immutability_guard(month):
+    """Amendment 3: before any commit or push, verify local files and ahead commits against origin/main."""
+    path = FORWARD / f'{month}.json'
+    receipt = FORWARD / f'{month}.receipt.json'
+    manifest = FORWARD / 'MANIFEST.jsonl'
+    log_rel = str(path.relative_to(ROOT))
+    rcpt_rel = str(receipt.relative_to(ROOT))
+    man_rel = str(manifest.relative_to(ROOT))
+
+    origin_log = blob_bytes('origin/main', log_rel)
+    if origin_log is not None:
+        if nul_paths(git('log', '--format=', '--name-only', '--no-renames', '-m', '-z',
+                         'origin/main..HEAD', '--', log_rel)):
+            raise ValueError(f'{log_rel} already exists on origin/main and was touched by a local commit')
+        if path.read_bytes() != origin_log:
+            raise ValueError(f'{log_rel} differs from origin/main; refusing to overwrite published log')
+
+    origin_rcpt = blob_bytes('origin/main', rcpt_rel)
+    if origin_rcpt is not None:
+        if nul_paths(git('log', '--format=', '--name-only', '--no-renames', '-m', '-z',
+                         'origin/main..HEAD', '--', rcpt_rel)):
+            raise ValueError(f'{rcpt_rel} already exists on origin/main and was touched by a local commit')
+        if receipt.exists() and receipt.read_bytes() != origin_rcpt:
+            raise ValueError(f'{rcpt_rel} differs from origin/main; refusing to overwrite published receipt')
+
+    if not manifest.exists():
+        raise ValueError('MANIFEST.jsonl is missing; refusing to publish')
+    bars_sha256 = read(path)['bars_sha256']
+    origin_man = blob_bytes('origin/main', man_rel) or b''
+    _check_manifest_bytes(manifest.read_bytes(), origin_man, month, bars_sha256)
+    for sha_commit in git('rev-list', 'origin/main..HEAD', '--', man_rel).splitlines():
+        if not sha_commit:
+            continue
+        c_bytes = blob_bytes(sha_commit, man_rel)
+        if c_bytes is None:
+            raise ValueError(f'MANIFEST.jsonl deleted in local commit {sha_commit}; refusing to publish')
+        _check_manifest_bytes(c_bytes, origin_man, month, bars_sha256)
 
 
 def month_name(value):
@@ -287,11 +351,13 @@ def publish(month):
     manifest = FORWARD / 'MANIFEST.jsonl'
     if not path.exists():
         raise FileNotFoundError(path)
+    origin_immutability_guard(month)
     receipt = FORWARD / f'{month}.receipt.json'
     paths = [str(p.relative_to(ROOT)) for p in (path, manifest)]
     try:
         committed = committed_in_head(paths[0])
         mark_guard(own, allow_ahead=True)  # nothing may have moved since the first check
+        origin_immutability_guard(month)
         if not committed or git('diff', 'HEAD', '--', *paths):
             if committed:
                 raise ValueError('committed month or manifest modified; refusing to rewrite publication')
