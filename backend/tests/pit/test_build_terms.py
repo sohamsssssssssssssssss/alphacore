@@ -715,3 +715,21 @@ def test_cash_reduction_with_documented_unchanged_count(tmp_path):
         run([swap(2, count_unchanged="yes")])
     del fact["quote"]
     assert run([c])[1]
+
+
+@pytest.mark.parametrize("symbol, expected", [
+    ("DALMIABHA", "2018-12-21"),
+    ("DISHMAN", "2017-09-21"),
+    ("GDL", "2022-03-22"),
+    ("GUJRATGAS", "2015-09-15"),
+    ("MAXINDIA", "2020-08-21"),
+    ("TECHNO", "2018-12-04"),
+])
+def test_reviewed_first_listings(symbol, expected):
+    cases = json.loads((bt.HERE / "cases.json").read_text())
+    files, _, _ = run([c for c in cases if c["id"] == f"L2-{symbol}"])
+    row, = [r for r in records(files, "cessations") if r["kind"] == "swap"]
+    if symbol == "GUJRATGAS" and "listing_date" not in row:
+        pytest.xfail("GUJGASLTD is absent from the saved NSE equity list")
+    assert row.get("listing_date") == expected
+    assert row["listing_source"]

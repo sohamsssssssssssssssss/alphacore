@@ -24998,15 +24998,29 @@
    },
    "listing_date": {
     "value": "2020-08-21",
-    "url": "https://nsearchives.nseindia.in/corporate/MAXHEALTH_21082020135313_PressReleaseAugust212020.pdf",
-    "page": "2",
-    "quote": "were listed today on the Bombay Stock Exchange Limited and the National Stock Exchange of India Limited",
-    "sha256": "1a887b06eefdaeee1a75907b92daa2c30d2f8e5d12cacc79a62a519f55b91dda",
-    "retrieved_utc": "2026-12-24T17:07:57+00:00",
+    "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+    "page": "1",
+    "quote": "MAXHEALTH,Max Healthcare Institute Limited,EQ,21-AUG-2020,10,1,INE027H01010,10",
+    "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+    "retrieved_utc": "2026-12-24T16:58:14+00:00",
     "quote_verified": true,
-    "decided_by": "finder = checker",
-    "file": "sources/1a887b06eefdaeee.pdf",
-    "verified_by": "text"
+    "decided_by": "NSE equity list agrees with the admission date",
+    "file": "sources/c072fceaa325bbd3.dat",
+    "verified_by": "text",
+    "readings": [
+     {
+      "value": "2020-08-21",
+      "url": "https://nsearchives.nseindia.in/corporate/MAXHEALTH_21082020135313_PressReleaseAugust212020.pdf",
+      "page": "2",
+      "quote": "were listed today on the Bombay Stock Exchange Limited and the National Stock Exchange of India Limited",
+      "sha256": "1a887b06eefdaeee1a75907b92daa2c30d2f8e5d12cacc79a62a519f55b91dda",
+      "retrieved_utc": "2026-12-24T17:07:57+00:00",
+      "quote_verified": true,
+      "decided_by": "finder = checker",
+      "file": "sources/1a887b06eefdaeee.pdf",
+      "verified_by": "text"
+     }
+    ]
    },
    "cash_payment_date": {
     "value": "not applicable",
@@ -37771,15 +37785,29 @@
    },
    "listing_date": {
     "value": "2018-12-04",
-    "url": "https://nsearchives.nseindia.in/content/circulars/CML39548.zip",
-    "page": "CML39548.pdf#1",
-    "quote": "Listing of Equity Shares of Techno Electric & Engineering Company Limited pursuant to the Scheme of Amalgamation & Arrangement...further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 04, 2018",
-    "sha256": "4c87dd10edbad9a8bd12774fe76a8f62ddb0f7b80e35a7fb288bc0867838925a",
-    "retrieved_utc": "2026-12-24T17:01:14+00:00",
+    "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+    "page": "1",
+    "quote": "TECHNOE,Techno Electric & Engineering Company Limited,EQ,04-DEC-2018,2,1,INE285K01026,2",
+    "sha256": "c072fceaa325bbd3e7d1bd726b3dcf7411a148dc49e2e340b56eaf6e4bfb9cce",
+    "retrieved_utc": "2026-12-24T16:58:14+00:00",
     "quote_verified": true,
-    "decided_by": "document and independent extraction",
-    "file": "sources/4c87dd10edbad9a8.zip",
-    "verified_by": "text"
+    "decided_by": "NSE equity list agrees with the admission date",
+    "file": "sources/c072fceaa325bbd3.dat",
+    "verified_by": "text",
+    "readings": [
+     {
+      "value": "2018-12-04",
+      "url": "https://nsearchives.nseindia.in/content/circulars/CML39548.zip",
+      "page": "CML39548.pdf#1",
+      "quote": "Listing of Equity Shares of Techno Electric & Engineering Company Limited pursuant to the Scheme of Amalgamation & Arrangement...further admitted to dealings on the National Stock Exchange (Capital Market segment) with effect from December 04, 2018",
+      "sha256": "4c87dd10edbad9a8bd12774fe76a8f62ddb0f7b80e35a7fb288bc0867838925a",
+      "retrieved_utc": "2026-12-24T17:01:14+00:00",
+      "quote_verified": true,
+      "decided_by": "document and independent extraction",
+      "file": "sources/4c87dd10edbad9a8.zip",
+      "verified_by": "text"
+     }
+    ]
    },
    "cash_payment_date": {
     "value": "not applicable",
