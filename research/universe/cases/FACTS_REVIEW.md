@@ -130,7 +130,7 @@ The 20 June 2024 clarification p. 1 names both inputs in the same public-holder 
 
 ## L2-DALMIABHA
 
-Correction. FY19 directors’ report PDF p. 108 (printed p. 98) separates the original Odisha listing on 21 December 2018, the 9 January 2019 face-value reduction and cross-holding cancellation, 22 January trading of 14,420,947 remaining shares and 25 January trading of the additional 178,306,606 shares allotted to former Dalmia holders. The 22 January company letter says the latter listing was still expected. The previous case used the wrong tranche. The issuer identifies 9 January as reduction date, without stating an exchange ex-date. Independent OCR and page images confirm dates and counts. The text layer renders ₹ as H. The saved member notice identifies the 29 November suspension. No second old-company suspension located.
+FY19 report PDF p. 108 (printed p. 98), sections (a) and (b), explicitly dates first trading of Odisha Cement shares issued to OCL holders to 21 December 2018. The NSE equity list dates the ₹2 line to 22 January 2019, when the 14,420,947 remaining shares began trading after the 9 January reduction and cross-holding cancellation. The 22 January letter confirms two ₹2 shares per former Dalmia share and says their listing was still pending. Page 108 dates trading of those 178,306,606 shares to 25 January. The company changed its name on 15 April. The issuer identifies 9 January as reduction date, without stating an exchange ex-date. Independent OCR and page images confirm dates and counts. The text layer renders ₹ as H. The saved member notice identifies the 29 November suspension. No second old-company suspension located.
 
 ## L2-DISHMAN
 

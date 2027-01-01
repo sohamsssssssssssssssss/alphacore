@@ -9467,12 +9467,12 @@
     "sha256": "adf3ced51371fa9e8d5e7973e9998cfe3a654c21a19f1a871d73f56284072aee",
     "file": "sources/adf3ced51371fa9e.pdf",
     "retrieved_utc": "2026-12-30T06:04:41+00:00",
-    "value": "2019-01-25",
+    "value": "2018-12-21",
     "page": "108",
-    "quote": "Further, on January 09, 2019 the Company had issued and allotted 17,83,06,606 equity shares of ₹2/- each to the shareholders of erstwhile Dalmia Bharat Limited and the same got listed and trading commenced with effect from January 25, 2019.",
+    "quote": "the Company got listed and started trading on BSE Limited and National Stock Exchange of India Limited with effect from December 21, 2018.",
     "decided_by": "document and independent extraction",
     "quote_verified": true,
-    "verified_by": "page image"
+    "verified_by": "text"
    },
    "cash_payment_date": {
     "value": "not applicable",
@@ -9552,6 +9552,19 @@
     "sha256": "adf3ced51371fa9e8d5e7973e9998cfe3a654c21a19f1a871d73f56284072aee",
     "verified_by": "page image",
     "quote_verified": true
+   },
+   "basis_confirmed": {
+    "date": "2019-01-22",
+    "document": "Odisha Cement listing update",
+    "url": "https://nsearchives.nseindia.in/corporate/DALBHARAT_22012019171550_UpdateonListingandTrading_211.pdf",
+    "page": "1",
+    "quote": "shares of the amalgamated entity, Odisha Cement Limited (Face Value Rs. 2) have started trading today, 22nd January 2019. The shareholders of the erstwhile Dalmia Bharat Limited have been allotted two shares of Odisha Cement Limited for every one share held.",
+    "sha256": "bfdc0ad8ebe572ebf403b1764d881e2623e75e7b5b9d925ca07db832fca809db",
+    "retrieved_utc": "2026-12-24T17:28:29+00:00",
+    "quote_verified": true,
+    "file": "sources/bfdc0ad8ebe572eb.pdf",
+    "verified_by": "text",
+    "value": "Two Odisha Cement shares of Rs. 2 each per erstwhile Dalmia Bharat share"
    }
   },
   "terms_documents": [

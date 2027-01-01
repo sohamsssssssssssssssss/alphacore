@@ -679,3 +679,13 @@ def test_no_documented_payment_keeps_other_gaps_open(extra):
     facts = dict(event_type="suspension", suspended_date="2013-05-02", holder_outcome="none_documented")
     files, refused, _ = run([case(1, **(facts | extra))])
     assert refused and files["open_cases.jsonl"] and not files["cessations.jsonl"]
+
+
+def test_issuer_started_trading_before_the_scheme_shares():
+    c = swap(1, listing_date="2013-05-10")
+    fact = c["facts"]["listing_date"]
+    fact["quote"] = "the Company got listed and started trading on both exchanges"
+    row = next(r for r in records(run([c])[0], "cessations") if r["kind"] == "swap")
+    assert (row["listing_date"], row["share_date"]) == ("2013-05-10", "2013-05-20")
+    fact["quote"] = "additional shares of the Company got listed and started trading"
+    assert all("listing_date" not in r for r in records(run([c])[0], "cessations"))

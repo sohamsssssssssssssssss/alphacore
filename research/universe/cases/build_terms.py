@@ -319,7 +319,9 @@ def cessations(case):
             if listing not in ABSENT and listing > max([effective] + [r["effective"] for r in out]):
                 fact = case["facts"]["listing_date"]
                 # Further admissions of shares of an existing issuer are not first listings.
-                if fact["url"].endswith("/EQUITY_L.csv") or "first listing" in fact.get("quote", "").lower():
+                quote = fact.get("quote", "").lower()
+                if (fact["url"].endswith("/EQUITY_L.csv") or "first listing" in quote
+                        or quote.startswith("the company got listed and started trading on ")):
                     fields.update(listing_date=listing, listing_source=source(fact))
         if parts:
             fields["parts"] = parts
