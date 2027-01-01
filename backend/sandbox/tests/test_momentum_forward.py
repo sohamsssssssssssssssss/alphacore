@@ -30,6 +30,7 @@ class FakeRepo:
             raise subprocess.CalledProcessError(1, args)
         if args == ('rev-parse', 'HEAD'): return self.head
         if args == ('rev-parse', 'origin/main'): return self.origin
+        if args[:3] == ('rev-list', '--left-right', '--count'): return '0\t0' if self.head == self.origin else '1\t0'
         if args == ('branch', '--show-current'): return self.branch
         if args[:2] == ('fetch', 'origin'): return ''
         if cmd == 'status': return self.tracked
@@ -206,6 +207,7 @@ def mock_publication(monkeypatch,fail_push=False,fail_confirmation=False):
         if args[0] in ('diff','fetch','status'): return ''
         if args[0]=='rev-parse': return 'a'*40   # HEAD == origin/main for the guard
         if args[0]=='ls-files': return '' if '--others' in args else (args[-1] if args[-1] in tracked else '')
+        if args[0]=='ls-tree': return args[-1] if args[-1] in committed else ''
         if args[0]=='add': tracked.update(args[2:]); return ''
         if args[0]=='commit':
             for p in args[args.index('--')+1:]: committed[p]=(f.ROOT/p).read_text()
@@ -689,6 +691,7 @@ def real_repo(tmp_path, monkeypatch):
                    sort_keys=True) + '\n'
     )
     (work / 'backend/tracked.txt').write_text('initial\n')
+    (work / '.gitignore').write_text('data_snapshots/momentum-forward/\n')
     _run_git(work, 'add', '.')
     _run_git(work, 'commit', '-m', 'seed repo')
     _run_git(work, 'push', '-u', 'origin', 'main')
