@@ -12,6 +12,8 @@ from basket_backtest import simulate_rebalanced
 from prices import point_in_time_adv
 from engines.cost_model import CostModel
 
+REAL_GIT = f.git
+
 
 class FakeRepo:
     """Configurable stand-in for the git calls the tool makes; anything else fails the test."""
@@ -643,6 +645,292 @@ def test_publish_rechecks_the_guard_before_committing(monkeypatch):
     log(panel(), date(2026, 11, 30))
     calls = mock_publication(monkeypatch)
     guards = []
-    monkeypatch.setattr(f, 'mark_guard', lambda allowed=(): guards.append([x[0] for x in calls]) or 'a'*40)
+    monkeypatch.setattr(f, 'mark_guard', lambda allowed=(), **kw: guards.append([x[0] for x in calls]) or 'a'*40)
     f.publish('2026-11')
     assert len(guards) == 2 and 'commit' not in guards[1] and 'add' not in guards[1]
+
+
+# ---- Real temporary git repo tests for publishing (Amendment 3) ----
+
+def _run_git(cwd, *args):
+    return subprocess.check_output(['git', *args], cwd=cwd, text=True)
+
+
+def _install_hook(path, script):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(script)
+    path.chmod(0o755)
+
+
+@pytest.fixture
+def real_repo(tmp_path, monkeypatch):
+    """Real git working tree + local bare origin; fakes only GitHub API and prices."""
+    origin = tmp_path / 'origin.git'
+    work = tmp_path / 'work'
+    _run_git(tmp_path, 'init', '--bare', '--initial-branch=main', str(origin))
+    _run_git(tmp_path, 'clone', str(origin), str(work))
+    _run_git(work, 'config', 'user.name', 'Test User')
+    _run_git(work, 'config', 'user.email', 'test@example.com')
+    _run_git(work, 'config', 'commit.gpgsign', 'false')
+
+    monkeypatch.setattr(f, 'ROOT', work)
+    monkeypatch.setattr(f, 'FORWARD', work / 'research/momentum/forward')
+    monkeypatch.setattr(f, 'SNAPSHOTS', work / 'data_snapshots/momentum-forward')
+    monkeypatch.setattr(f, 'UNIVERSE', work / 'universe.txt')
+    monkeypatch.setattr(f, 'git', REAL_GIT)
+
+    f.FORWARD.mkdir(parents=True)
+    (work / 'backend').mkdir(parents=True)
+    f.UNIVERSE.write_text('\n'.join(f'N{i:02d}' for i in range(51)))
+    (f.FORWARD / 'nse_holidays.txt').write_text('# synthetic only\n2026-01-01\n2027-01-02\n2028-01-01\n')
+    # Seed a tracked MANIFEST.jsonl so logging 2026-11 or 2026-12 modifies a tracked file (unstaged " M").
+    (f.FORWARD / 'MANIFEST.jsonl').write_text(
+        json.dumps({'month': '2026-10', 'sha256': '0'*64, 'snapshot': 'data_snapshots/momentum-forward/2026-10.csv'},
+                   sort_keys=True) + '\n'
+    )
+    (work / 'backend/tracked.txt').write_text('initial\n')
+    _run_git(work, 'add', '.')
+    _run_git(work, 'commit', '-m', 'seed repo')
+    _run_git(work, 'push', '-u', 'origin', 'main')
+
+    monkeypatch.setattr(f, 'repo_name', lambda: 'owner/repo')
+
+    def fake_gh(*args):
+        import base64
+        endpoint = args[-1]
+        if '/commits/' in endpoint:
+            sha = endpoint.rsplit('/', 1)[-1]
+            resolved = _run_git(origin, 'rev-parse', '--verify', f'{sha}^{{commit}}').strip()
+            msg = _run_git(origin, 'log', '-1', '--format=%s', resolved).strip()
+            date_hdr = 'Mon, 30 Nov 2026 16:33:00 GMT' if '2026-11' in msg else 'Thu, 31 Dec 2026 16:33:00 GMT'
+            return f'HTTP/2 200 OK\nDate: {date_hdr}\n\n' + json.dumps({'sha': resolved})
+        if '/compare/' in endpoint:
+            spec = endpoint.rsplit('/', 1)[-1]
+            commit, branch = spec.split('...', 1)
+            rc = subprocess.run(['git', 'merge-base', '--is-ancestor', commit, branch], cwd=origin).returncode
+            head = _run_git(origin, 'rev-parse', branch).strip()
+            status = 'identical' if commit == head else ('ahead' if rc == 0 else 'diverged')
+            return json.dumps({'status': status})
+        if '/contents/' in endpoint:
+            rel, ref = endpoint.split('/contents/', 1)[1].split('?ref=', 1)
+            raw = subprocess.check_output(['git', 'show', f'{ref}:{rel}'], cwd=origin)
+            return json.dumps({'encoding': 'base64', 'content': base64.b64encode(raw).decode()})
+        pytest.fail(f'unmocked gh: {args}')
+
+    monkeypatch.setattr(f, 'gh', fake_gh)
+    return work, origin
+
+
+def _commit_subjects(repo):
+    return _run_git(repo, 'log', '--format=%s', 'main').splitlines()
+
+
+def test_real_git_log_then_publish_with_unstaged_manifest(real_repo):
+    work, origin = real_repo
+    path = log(panel(), date(2026, 12, 31))
+    original = path.read_bytes()
+    # Confirm MANIFEST.jsonl is modified and unstaged (leading space in porcelain output).
+    porcelain = _run_git(work, 'status', '--porcelain', '--untracked-files=no')
+    assert porcelain.startswith(' M research/momentum/forward/MANIFEST.jsonl')
+
+    f.publish('2026-12')
+
+    assert path.read_bytes() == original
+    assert _run_git(work, 'rev-parse', 'HEAD') == _run_git(origin, 'rev-parse', 'main')
+    assert _run_git(work, 'status', '--porcelain') == ''
+    subjects = _commit_subjects(origin)
+    assert subjects.count('momentum: log 2026-12') == 1
+    assert subjects.count('momentum: publication receipt 2026-12') == 1
+
+
+def test_real_git_publish_retry_after_log_push_failure(real_repo):
+    work, origin = real_repo
+    path = log(panel(), date(2026, 12, 31))
+    original = path.read_bytes()
+    hook = origin / 'hooks/pre-receive'
+    _install_hook(hook, '#!/bin/sh\nexit 1\n')
+
+    with pytest.raises(RuntimeError, match='--publish'):
+        f.publish('2026-12')
+    assert not (f.FORWARD / '2026-12.receipt.json').exists()
+    assert _run_git(work, 'rev-list', '--count', 'origin/main..HEAD').strip() == '1'
+
+    hook.unlink()
+    f.publish('2026-12')
+
+    assert path.read_bytes() == original
+    assert (f.FORWARD / '2026-12.receipt.json').exists()
+    assert _run_git(work, 'rev-parse', 'HEAD') == _run_git(origin, 'rev-parse', 'main')
+    assert _run_git(work, 'status', '--porcelain') == ''
+    subjects = _commit_subjects(origin)
+    assert subjects.count('momentum: log 2026-12') == 1
+    assert subjects.count('momentum: publication receipt 2026-12') == 1
+
+
+def test_real_git_publish_retry_after_receipt_push_failure(real_repo):
+    work, origin = real_repo
+    path = log(panel(), date(2026, 12, 31))
+    original = path.read_bytes()
+    marker = origin / 'pushed_once'
+    hook = origin / 'hooks/pre-receive'
+    _install_hook(hook, f'#!/bin/sh\nif [ -f "{marker}" ]; then exit 1; fi\ntouch "{marker}"\nexit 0\n')
+
+    with pytest.raises(RuntimeError, match='--publish'):
+        f.publish('2026-12')
+    assert not (f.FORWARD / '2026-12.receipt.json').exists()
+    assert _run_git(work, 'rev-list', '--count', 'origin/main..HEAD').strip() == '1'
+
+    hook.unlink()
+    f.publish('2026-12')
+
+    assert path.read_bytes() == original
+    assert (f.FORWARD / '2026-12.receipt.json').exists()
+    assert _run_git(work, 'rev-parse', 'HEAD') == _run_git(origin, 'rev-parse', 'main')
+    assert _run_git(work, 'status', '--porcelain') == ''
+    subjects = _commit_subjects(origin)
+    assert subjects.count('momentum: log 2026-12') == 1
+    assert subjects.count('momentum: publication receipt 2026-12') == 1
+
+
+def test_real_git_publish_retry_after_log_commit_failure(real_repo):
+    work, origin = real_repo
+    path = log(panel(), date(2026, 12, 31))
+    original = path.read_bytes()
+    hook = work / '.git/hooks/pre-commit'
+    _install_hook(hook, '#!/bin/sh\nexit 1\n')
+
+    with pytest.raises(RuntimeError, match='--publish'):
+        f.publish('2026-12')
+
+    hook.unlink()
+    f.publish('2026-12')
+
+    assert path.read_bytes() == original
+    assert (f.FORWARD / '2026-12.receipt.json').exists()
+    assert _run_git(work, 'rev-parse', 'HEAD') == _run_git(origin, 'rev-parse', 'main')
+    assert _run_git(work, 'status', '--porcelain') == ''
+    subjects = _commit_subjects(origin)
+    assert subjects.count('momentum: log 2026-12') == 1
+    assert subjects.count('momentum: publication receipt 2026-12') == 1
+
+
+def test_real_git_publish_retry_after_receipt_commit_failure(real_repo):
+    work, origin = real_repo
+    path = log(panel(), date(2026, 12, 31))
+    original = path.read_bytes()
+    marker = work / '.git/committed_once'
+    hook = work / '.git/hooks/pre-commit'
+    _install_hook(hook, f'#!/bin/sh\nif [ -f "{marker}" ]; then exit 1; fi\ntouch "{marker}"\nexit 0\n')
+
+    with pytest.raises(RuntimeError, match='--publish'):
+        f.publish('2026-12')
+    assert not (f.FORWARD / '2026-12.receipt.json').exists()
+
+    hook.unlink()
+    f.publish('2026-12')
+
+    assert path.read_bytes() == original
+    assert (f.FORWARD / '2026-12.receipt.json').exists()
+    assert _run_git(work, 'rev-parse', 'HEAD') == _run_git(origin, 'rev-parse', 'main')
+    assert _run_git(work, 'status', '--porcelain') == ''
+    subjects = _commit_subjects(origin)
+    assert subjects.count('momentum: log 2026-12') == 1
+    assert subjects.count('momentum: publication receipt 2026-12') == 1
+
+
+def test_real_git_porcelain_handles_spaces_quotes_and_renames(real_repo):
+    work, _ = real_repo
+    # File with spaces and quotes in name
+    weird = work / 'backend/dir with space' / 'my "quoted" file.txt'
+    weird.parent.mkdir(parents=True)
+    weird.write_text('v1\n')
+    _run_git(work, 'add', '--', str(weird))
+    _run_git(work, 'commit', '-m', 'add weird path')
+    _run_git(work, 'push', 'origin', 'main')
+
+    log(panel(), date(2026, 12, 31))
+    weird.write_text('v2\n')
+    with pytest.raises(ValueError, match=r'my "quoted" file\.txt'):
+        f.publish('2026-12')
+
+    _run_git(work, 'checkout', '--', str(weird))
+    # Staged rename from an unrelated path onto an allowed path: only checking rename origin catches it.
+    _run_git(work, 'mv', '-f', str(weird), str(f.FORWARD / 'MANIFEST.jsonl'))
+    with pytest.raises(ValueError, match=r'my "quoted" file\.txt'):
+        f.publish('2026-12')
+
+
+def test_real_git_publish_still_refuses_disallowed_states(real_repo, tmp_path):
+    work, origin = real_repo
+    log(panel(), date(2026, 12, 31))
+
+    # 1. Another changed tracked file
+    (work / 'backend/tracked.txt').write_text('dirty\n')
+    with pytest.raises(ValueError, match='tracked changes'):
+        f.publish('2026-12')
+    _run_git(work, 'checkout', '--', 'backend/tracked.txt')
+
+    # 2. Untracked file under backend/
+    scratch = work / 'backend/scratch.py'
+    scratch.write_text('# temp\n')
+    with pytest.raises(ValueError, match='untracked files'):
+        f.publish('2026-12')
+    scratch.unlink()
+
+    # 3. Unrelated extra commit ahead of origin/main (even if reverted in a follow-up commit)
+    base = _run_git(work, 'rev-parse', 'HEAD').strip()
+    (work / 'backend/tracked.txt').write_text('extra\n')
+    _run_git(work, 'add', 'backend/tracked.txt')
+    _run_git(work, 'commit', '-m', 'unrelated')
+    (work / 'backend/tracked.txt').write_text('initial\n')
+    _run_git(work, 'add', 'backend/tracked.txt')
+    _run_git(work, 'commit', '-m', 'revert unrelated')
+    with pytest.raises(ValueError, match='unrelated|not up to date'):
+        f.publish('2026-12')
+    _run_git(work, 'reset', '--hard', base)
+
+    # Re-create log after reset
+    if not (f.FORWARD / '2026-12.json').exists():
+        log(panel(), date(2026, 12, 31))
+
+    # 4. Behind origin/main
+    peer = tmp_path / 'peer'
+    _run_git(tmp_path, 'clone', str(origin), str(peer))
+    _run_git(peer, 'config', 'user.name', 'Peer')
+    _run_git(peer, 'config', 'user.email', 'peer@example.com')
+    _run_git(peer, 'config', 'commit.gpgsign', 'false')
+    (peer / 'backend/tracked.txt').write_text('from peer\n')
+    _run_git(peer, 'add', 'backend/tracked.txt')
+    _run_git(peer, 'commit', '-m', 'peer commit')
+    _run_git(peer, 'push', 'origin', 'main')
+
+    with pytest.raises(ValueError, match='not up to date|behind|diverged'):
+        f.publish('2026-12')
+
+    # 5. Diverged from origin/main (local allowed commit + peer commit on origin)
+    _run_git(work, 'add', 'research/momentum/forward/2026-12.json', 'research/momentum/forward/MANIFEST.jsonl')
+    _run_git(work, 'commit', '-m', 'momentum: log 2026-12')
+    with pytest.raises(ValueError, match='not up to date|behind|diverged'):
+        f.publish('2026-12')
+
+
+def test_real_git_mark_and_log_keep_strict_guard(real_repo):
+    work, origin = real_repo
+    bars = panel()
+    log(bars, date(2026, 11, 30))
+    # Commit locally without pushing: HEAD is ahead of origin/main with only allowed files.
+    _run_git(work, 'add', 'research/momentum/forward/2026-11.json', 'research/momentum/forward/MANIFEST.jsonl')
+    _run_git(work, 'commit', '-m', 'momentum: log 2026-11')
+
+    # Strict guard (used by log --as-of and mark) still refuses ahead HEAD.
+    with pytest.raises(ValueError, match='not up to date'):
+        f.mark_guard()
+    with pytest.raises(ValueError, match='not up to date'):
+        f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    assert not (f.FORWARD / 'state.json').exists()
+
+    # Once published and synced with origin/main, mark works unchanged.
+    f.publish('2026-11')
+    state = f.mark_month('2026-11', bars.loc[:'2026-12-01'], now=at(date(2026, 12, 1)))
+    assert state['months'][0]['month'] == '2026-11'
+    assert state['months'][0]['late'] is False
