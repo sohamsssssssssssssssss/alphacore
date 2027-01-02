@@ -821,6 +821,9 @@ def test_links_are_a_list_of_objects(links):
     (("count", "cancelled", 0, "holder", "quote"), "Public shareholders, promoter group companies excluded: PARENT LIMITED 400", "c"),
     (("count", "cancelled", 0, "holder", "quote"), "Non-Promoter shareholding, others than the promoter: PARENT LIMITED 400", "c"),
     (("count", "cancelled", 0, "holder", "quote"), "cancelled shares of PARENT LIMITED 400", "c"),        # nobody says who it is
+    (("count", "cancelled", 0, "holder", "quote"), "Promoter Group ... PARENT LIMITED 1 300", "c"),        # whose were the other 100?
+    (("count", "cancelled", 0, "holder", "quote"), "its subsidiary PARENT LIMITED 400", "c"),
+    (("count", "cancelled", 0, "holder", "quote"), "its holding company PARENT LIMITED 400", "c"),
     (("count", "before", "quote"), "No. of securities 1000", "d"),                            # of which ISIN?
     (("count", "after", "quote"), "No. of securities 600", "d"),
     (("count", "after", "url"), "https://example.invalid/annual-report", "d"),                # the exchange did not list it
