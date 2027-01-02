@@ -729,7 +729,191 @@ def test_reviewed_first_listings(symbol, expected):
     cases = json.loads((bt.HERE / "cases.json").read_text())
     files, _, _ = run([c for c in cases if c["id"] == f"L2-{symbol}"])
     row, = [r for r in records(files, "cessations") if r["kind"] == "swap"]
-    if symbol == "GUJRATGAS" and "listing_date" not in row:
-        pytest.xfail("GUJGASLTD is absent from the saved NSE equity list")
     assert row.get("listing_date") == expected
     assert row["listing_source"]
+
+
+# ------------------------------------------------------------ Amendment 13, point 3: ISIN links
+
+CIRCULAR = "https://nsearchives.nseindia.in/content/circulars/CML1.zip"
+
+
+def said(value, quote, url=CIRCULAR, page="2"):
+    return {"value": value, "quote": quote, "url": url, "page": page, "sha256": SHA, "quote_verified": True}
+
+
+def isin_link(old="INE000A01011", new="INE000A01029", day=date(2013, 6, 10)):
+    """1000 shares, a face-value step that keeps 1000, then the 400 of the parent cancelled: 600 listed."""
+    return {
+        "old": said(old, f"ISIN {old} Face Value Rs.10/-"), "new": said(new, f"ISIN {new} Face Value Rs.2/-"),
+        "effective": said(day.isoformat(), f"with effect from {day:%B} {day.day}, {day.year}"),
+        "kind": said("capital_reduction", "Suspension of Trading on account of Capital Reduction"),
+        "count": {
+            "before": said(1000, f"ISIN {old} ... No. of securities 1,000"),
+            "step_before": said(1000, "1,000 equity shares of Rs. 10/- each shall stand reduced", "https://example.invalid/scheme"),
+            "step_after": said(1000, "to 1000 equity shares of Rs. 2/- each", "https://example.invalid/scheme"),
+            "cancelled": [{"holder": said("Parent Limited", "shareholding pattern of the Promoter and Promoter Group ... PARENT LIMITED 1 400"),
+                           "shares": said(400, "post cancellation of cross-Holding of 400 Equity Shares")}],
+            "after": said(600, f"ISIN* {new} ... No. of securities 600")}}
+
+
+def with_link(link, **kw):
+    return {**case(1, 3, event_type="x"), "isin_links": [link], **kw}
+
+
+def test_a_complete_link_is_written_in_the_loader_s_format():
+    files, left, status = run([with_link(isin_link())])
+    row, = records(files, "isin_links")
+    assert (row["old"], row["new"], row["effective"], row["kind"], row["continuing"]) == (
+        "INE000A01011", "INE000A01029", "2013-06-10", "capital_reduction", True)
+    assert CIRCULAR in row["source"] and SHA in row["source"]
+    for word in ("1000 - 400 = 600", "Parent Limited", "example.invalid/scheme", CIRCULAR, SHA):
+        assert word in row["count_unchanged"], word
+    assert set(row) == {"old", "new", "effective", "kind", "source", "continuing", "count_unchanged"} and not left
+    assert status == {"L3-N01": "none"}
+
+
+def changed(link, path, value):
+    *way, last = path
+    for k in way:
+        link = link[k]
+    if value is None:
+        del link[last]
+    else:
+        link[last] = value
+
+
+@pytest.mark.parametrize("path, value", [
+    (("old",), None), (("new",), None), (("effective",), None), (("kind",), None),              # part a is not complete
+    (("note",), "x"), (("count", "note"), "x"), (("count", "cancelled", 0, "note"), "x"),       # unknown fields
+    (("old", "note"), "x"), (("count", "before", "note"), "x"),
+    (("old", "quote"), None), (("old", "page"), None), (("old", "sha256"), None), (("old", "url"), None),
+    (("count", "before", "quote"), None), (("count", "before", "page"), None), (("count", "after", "quote_verified"), False),
+    (("old", "value"), "INE000A0101"), (("new", "value"), "INE000A01011"), (("kind", "value"), "merger"),
+    (("effective", "value"), "2013-06-11"), (("effective", "value"), "10 June 2013"),           # not what the quote says
+    (("new", "quote"), "ISIN not given"), (("old", "value"), "not found"),
+    (("count", "before", "value"), 1001), (("count", "after", "value"), 600.0), (("count", "after", "value"), 0),
+    (("count", "after", "value"), True), (("count", "cancelled", 0, "shares", "value"), -400),
+    (("count", "cancelled", 0, "holder", "value"), "Another Limited"), (("count", "cancelled"), {}), (("count",), [])])
+def test_an_ill_formed_link_is_refused(path, value):
+    link = isin_link()
+    changed(link, path, value)
+    with pytest.raises(ValueError, match="^L3-N01: "):
+        run([with_link(link)])
+
+
+@pytest.mark.parametrize("links", [{}, "x", [None], [[]]])
+def test_links_are_a_list_of_objects(links):
+    with pytest.raises(ValueError):
+        run([{**case(1, 3), "isin_links": links}])
+
+
+@pytest.mark.parametrize("path, value, why", [
+    (("count",), None, "b"), (("count", "step_before"), None, "b"), (("count", "step_after"), None, "b"),
+    (("count", "cancelled"), None, "c"), (("count", "cancelled", 0, "holder"), None, "c"), (("count", "cancelled", 0, "shares"), None, "c"),
+    (("count", "before"), None, "d"), (("count", "after"), None, "d"),
+    (("count", "cancelled", 0, "holder", "quote"), "shareholding pattern of the Public shareholder ... PARENT LIMITED 1 400", "c"),
+    (("count", "cancelled", 0, "holder", "quote"), "Non Promoter-Non Public, not in the promoter group: PARENT LIMITED 400", "c"),
+    (("count", "cancelled", 0, "holder", "quote"), "cancelled shares of PARENT LIMITED 400", "c"),        # nobody says who it is
+    (("count", "before", "quote"), "No. of securities 1000", "d"),                            # of which ISIN?
+    (("count", "after", "quote"), "No. of securities 600", "d"),
+    (("count", "after", "url"), "https://example.invalid/annual-report", "d"),                # the exchange did not list it
+    (("count", "before", "url"), "https://www.bseindia.com/bseplus/AnnualReport/1.pdf", "d"),
+    (("count", "after"), said(601, "ISIN INE000A01029 ... 601"), "d"), (("count", "after"), said(599, "ISIN INE000A01029 ... 599"), "d"),
+    (("count", "step_after"), said(999, "999 equity shares"), "b"), (("count", "step_before"), said(999, "999 equity shares"), "b")])
+def test_an_incomplete_link_is_written_without_clearing_the_count(path, value, why):
+    link = isin_link()
+    changed(link, path, value)
+    files, left, _ = run([with_link(link)])
+    row, = records(files, "isin_links")
+    assert "count_unchanged" not in row and row["old"] == "INE000A01011"
+    assert [(r[0], r[2][:len("ISIN link INE000A01029, share count not cleared: part b")]) for r in left] == [
+        ("L3-N01", f"ISIN link INE000A01029, share count not cleared: part {why}")]
+
+
+def test_two_named_holders_are_both_subtracted():
+    link = isin_link()
+    link["count"]["cancelled"] = [{"holder": said(name, f"Promoter Group ... {name} {n}"), "shares": said(n, f"{n} shares")}
+                                  for name, n in (("P1", 250), ("P2", 150))]
+    assert "1000 - 250 - 150 = 600" in records(run([with_link(link)])[0], "isin_links")[0]["count_unchanged"]
+
+
+def test_an_open_case_exports_no_link():
+    files, _, status = run([with_link(isin_link(), open="a document is missing")])
+    assert status == {"L3-N01": "open"} and not records(files, "isin_links")
+
+
+def real(symbol):
+    return next(c for c in json.loads((bt.HERE / "cases.json").read_text()) if c["id"] == f"L2-{symbol}")
+
+
+def test_the_dalmiabha_link():
+    row, = records(run([real("DALMIABHA")])[0], "isin_links")
+    assert (row["old"], row["new"], row["effective"]) == ("INE00R701017", "INE00R701025", "2019-01-22")
+    assert "56900220 - 42479273 = 14420947" in row["count_unchanged"]
+
+
+# ------------------------------------------------------------ a first listing shown by a whole capital (GUJRATGAS)
+
+def admitted(**over):
+    """A swap whose acquirer's 900 shares, all it has, were admitted on 2 September 2013."""
+    day = "September 2, 2013"
+    first = {"date": said("2013-09-02", f"with effect from {day}", page="1"),
+             "circular": said(900, f"Symbol {NAMES[50]} ... No. of securities 900 Distinctive number range 1 To 900"),
+             "capital": said(900, "Paid up capital of the Company has changed to Rs. 9,000/- divided into 900 Equity share", "https://example.invalid/report"),
+             "status": said("first listed", "was an unlisted public company ... Thus, the Company became listed public company w.e.f. 2nd September, 2013.",
+                            "https://example.invalid/report")}
+    for k, v in over.items():
+        first[k] = {**first[k], **v} if v else None
+    c = swap(1, listing_date="2013-09-02")
+    c["facts"]["listing_date"]["quote"] = "900 Equity shares were admitted for listing w.e.f. 2nd September, 2013."
+    return {**c, "first_admission": {k: v for k, v in first.items() if v}}
+
+
+def test_an_admission_of_the_whole_capital_is_a_first_listing():
+    row = next(r for r in records(run([admitted()])[0], "cessations") if r["kind"] == "swap")
+    assert row["listing_date"] == "2013-09-02"
+    assert CIRCULAR in row["listing_source"] and "example.invalid/report" in row["listing_source"]
+    c = admitted()
+    del c["first_admission"]  # the same quote alone is not enough
+    assert "listing_date" not in next(r for r in records(run([c])[0], "cessations") if r["kind"] == "swap")
+
+
+@pytest.mark.parametrize("over", [
+    {"date": None}, {"circular": None}, {"capital": None}, {"status": None},
+    dict(capital=dict(value=1000, quote="Paid up capital ... 1000 Equity share")),                       # part of the capital
+    dict(circular=dict(quote=f"Symbol {NAMES[50]} ... No. of securities 900 Distinctive number range 101 To 1000")),
+    dict(circular=dict(quote=f"Symbol {NAMES[50]} ... No. of securities 900")), dict(circular=dict(quote="Symbol OTHER 900 ... 1 To 900")),
+    dict(circular=dict(url="https://example.invalid/report")), dict(date=dict(url="https://example.invalid/report")),
+    dict(date=dict(sha256="b" * 64)), dict(date=dict(value="2013-09-03", quote="with effect from September 3, 2013")),
+    dict(date=dict(quote="with effect from September 3, 2013")),
+    dict(capital=dict(quote="900 Equity shares were admitted")),                                          # not its capital
+    dict(status=dict(quote="Thus, the Company became listed public company w.e.f. 2nd September, 2013.")),
+    dict(status=dict(quote="was an unlisted public company")), dict(status=dict(quote="an unlisted company ... became listed public company w.e.f. 3rd September, 2013")),
+    dict(status=dict(value="relisted"))])
+def test_a_later_admission_is_not_a_first_listing(over):
+    with pytest.raises(ValueError, match="first_admission"):
+        run([admitted(**over)])
+
+
+def test_unknown_fields_of_an_admission_are_refused():
+    c = admitted()
+    c["first_admission"]["note"] = "x"
+    with pytest.raises(ValueError, match="first_admission"):
+        run([c])
+
+
+@pytest.mark.parametrize("count, symbol, day, words", [
+    # DALBHARAT came back with its whole capital, and then added shares: neither is a first listing
+    (14420947, "DALBHARAT", "2019-01-22", "ISIN* INE00R701025 ... No. of securities 14420947 ... 1 to 14420947"),
+    (178306606, "DALBHARAT", "2019-01-25", "178306606 ... 14420948 to 192727553")])
+def test_the_later_dalmia_admissions_are_refused(count, symbol, day, words):
+    c = real("DALMIABHA")
+    when = date.fromisoformat(day)
+    c["facts"]["listing_date"] = said(day, "listed and trading commenced with effect from")
+    report = "https://example.invalid/report"
+    c["first_admission"] = {"date": said(day, f"with effect from {when:%B} {when.day}, {when.year}"), "circular": said(count, f"{symbol} {words}"),
+                            "capital": said(count, f"share capital of {count} equity shares", report),
+                            "status": said("first listed", f"got listed and trading commenced with effect from {when:%B} {when.day}, {when.year}.", report)}
+    with pytest.raises(ValueError, match="first_admission"):
+        run([c])
