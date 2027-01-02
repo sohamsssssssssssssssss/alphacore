@@ -923,6 +923,43 @@ void test_review_findings() {
         write_file(path + ".snap-1", file);
         CHECK(recovered_book(path).rfind("refused", 0) == 0, "a refused snapshot order was ignored");
     }
+    // Finding 2 (ALPHACORE_FAULT_INJECT): a healthy non-crossing book with the same session_id or account_id
+    // on both sides must restore from its snapshot, while crossing orders still trigger the safety check.
+    for (const bool by_account : {false, true}) {
+        const std::string path = fresh_dir(by_account ? "wash_snap" : "stp_snap") + "/journal";
+        const std::uint32_t s1 = by_account ? 0 : 7, s2 = by_account ? 0 : 8;
+        const std::uint32_t a1 = by_account ? 9 : 0, a2 = by_account ? 10 : 0;
+        {
+            const auto owned = std::make_unique<MatchingEngine>(kWorkers);
+            MatchingEngine& engine = *owned;
+            Sequencer seq(engine, path);
+            seq.append(Order(1, 100, 1, Side::BID, 0, 1, s1, a1));
+            seq.append(Order(2, 101, 1, Side::BID, 0, 2, s2, a2));  // sits at best bid so ask(3) is accepted
+            seq.append(Order(3, 105, 1, Side::ASK, 0, 3, s1, a1));  // non-crossing ask from same session/account
+            Order cancel;
+            cancel.command = CommandType::Cancel;
+            cancel.order_id = 2;
+            cancel.symbol_id = 0;
+            seq.append(cancel);
+            CHECK(seq.commit() && seq.snapshot(), "stp/wash snapshot");
+        }
+        Sequencer::Recovery info;
+        const std::string got = recovered_book(path, kWorkers, &info);
+        CHECK(got == "S0|1,100,1,0,0;|3,105,1,0,0;",
+              std::string(by_account ? "wash" : "stp") + " snapshot restore: " + got);
+        CHECK(info.snapshot_seq > 0, "stp/wash snapshot not used");
+#ifdef ALPHACORE_FAULT_INJECT
+        // Crossing order from the same session/account must still be refused.
+        const auto owned = std::make_unique<MatchingEngine>(1);
+        MatchingEngine& engine = *owned;
+        engine.start();
+        engine.route(Order(10, 100, 1, Side::BID, 0, 1, s1, a1));
+        engine.route(Order(11, 100, 1, Side::ASK, 0, 2, s1, a1));  // crosses 100
+        engine.stop();
+        CHECK(engine.reject_count(RejectReason::SafetyCheck) == 1,
+              std::string(by_account ? "wash" : "stp") + " crossing order was not refused");
+#endif
+    }
 }
 
 // ---- 5. counters, ownership, gateway orders ------------------------------------------------------------------
