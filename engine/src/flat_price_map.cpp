@@ -224,7 +224,8 @@ BookSideSnapshot FlatPriceMap::snapshot_side(bool is_bid) const {
         ls.total_qty = lvl.total_qty;
         for (const Order* o = lvl.head; o != nullptr; o = o->next) {
             ls.orders.push_back({o->order_id, o->price, o->qty, is_bid ? Side::BID : Side::ASK, o->timestamp_ns,
-                                 o->session_id, o->account_id, o->filled});
+                                 o->session_id, o->account_id, o->filled,
+                                 o->source});
         }
         snap.levels.push_back(std::move(ls));
     };

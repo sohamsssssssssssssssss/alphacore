@@ -206,6 +206,19 @@ jobs:
             ./$dir/epoch_persist_test
           done
 
+      - name: Run crash recovery tests (Release, ASan + UBSan, TSan)
+        env:
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+          TSAN_OPTIONS: halt_on_error=1
+        run: |
+          cd engine
+          for dir in build build_asan build_tsan; do
+            cmake --build $dir -j$(nproc) --target crash_recovery_test
+          done
+          ./build/crash_recovery_test
+          ./build_asan/crash_recovery_test --scenarios 8 --stride 7
+          ./build_tsan/crash_recovery_test --scenarios 4 --stride 7
+
       - name: Run deterministic replay test
         run: |
           cd engine/build

@@ -1,9 +1,12 @@
 #include "gateway.hpp"
 
+#include "sequencer.hpp"
+
 #include <charconv>
 #include <chrono>
 #include <cstring>
 #include <deque>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -23,9 +26,9 @@
 #endif
 
 Gateway::Gateway(MatchingEngine& engine, std::uint16_t port, std::int64_t units_per_currency,
-                 bool cancel_on_disconnect)
+                 bool cancel_on_disconnect, Sequencer* journal)
     : engine_(engine), port_(port), units_per_currency_(units_per_currency),
-      cancel_on_disconnect_(cancel_on_disconnect), running_(false), thread_() {}
+      cancel_on_disconnect_(cancel_on_disconnect), journal_(journal), running_(false), thread_() {}
 
 Gateway::~Gateway() {
     stop();
@@ -42,6 +45,18 @@ void Gateway::start() {
     bool expected = false;
     if (!running_.compare_exchange_strong(expected, true, std::memory_order_acq_rel)) {
         return;
+    }
+    // Recovered orders of connections that died with the last process go before any client is accepted.
+    if (journal_ != nullptr && cancel_on_disconnect_) {
+        const auto discard = [this] {
+            Event event;
+            while (engine_.pop_event(event)) {
+            }
+        };
+        if (!journal_->cancel_issued_orders(discard)) {
+            running_.store(false, std::memory_order_release);
+            throw std::runtime_error("Gateway could not journal the cancels of recovered orders");
+        }
     }
     thread_ = std::thread(&Gateway::run, this);
 }
@@ -415,10 +430,44 @@ void Gateway::run() {
     };
 
     // Refuses a cancel or replace and frees its ClOrdID.
-    auto refuse = [&](std::uint64_t oid, const Request& request, const char* reason) {
+    auto send_cancel_reject = [&](std::uint64_t oid, const Request& request, const char* reason) {
         const auto meta = order_meta.find(oid);
         const char* status = meta == order_meta.end() ? "8" : meta->second.filled > 0 ? "1" : "0";
         send_to(request.fd, request.session, build_cancel_reject(request, reason, status));
+    };
+
+    // With a sequencer, refusals wait until commands appended before them are committed and applied,
+    // so no reply shows the effect of an uncommitted command and replies stay in request order.
+    struct HeldReply {
+        std::uint64_t after_seq{0};
+        int fd{-1};
+        std::uint64_t session{0};
+        std::string msg;        // non-empty for a pre-built reject (on_new)
+        std::uint64_t oid{0};   // used when msg is empty (cancel/replace refuse)
+        Request request{};
+        std::string reason;
+    };
+    std::deque<HeldReply> held_replies;
+    std::uint64_t pending_seq = 0;
+
+    auto release_replies = [&](std::uint64_t up_to_seq) {
+        while (!held_replies.empty() && held_replies.front().after_seq <= up_to_seq) {
+            const HeldReply r = std::move(held_replies.front());
+            held_replies.pop_front();
+            if (!r.msg.empty()) {
+                send_to(r.fd, r.session, r.msg);
+            } else {
+                send_cancel_reject(r.oid, r.request, r.reason.c_str());
+            }
+        }
+    };
+
+    auto refuse = [&](std::uint64_t oid, const Request& request, const char* reason) {
+        if (journal_ != nullptr && pending_seq != 0) {
+            held_replies.push_back({pending_seq, request.fd, request.session, "", oid, request, reason});
+            return;
+        }
+        send_cancel_reject(oid, request, reason);
     };
 
     auto on_trade = [&](const Trade& tr) {
@@ -479,7 +528,7 @@ void Gateway::run() {
             if (request.replace && meta != order_meta.end()) {
                 --meta->second.replaces;
             }
-            refuse(report.order_id, request, to_string(report.reason));
+            send_cancel_reject(report.order_id, request, to_string(report.reason));
         }
     };
 
@@ -489,7 +538,12 @@ void Gateway::run() {
             error = "duplicate ClOrdID";
         }
         if (error != nullptr) {
-            send_to(conn.fd, conn.session, build_reject(msg.cl_ord_id, msg.side, error, msg.has_side));
+            const std::string reply = build_reject(msg.cl_ord_id, msg.side, error, msg.has_side);
+            if (journal_ != nullptr && pending_seq != 0) {
+                held_replies.push_back({pending_seq, conn.fd, conn.session, reply, 0, {}, ""});
+            } else {
+                send_to(conn.fd, conn.session, reply);
+            }
             return;
         }
         const std::uint64_t oid = engine_.new_order_id();
@@ -499,6 +553,25 @@ void Gateway::run() {
         Order order(oid, msg.price, msg.qty, msg.side, msg.symbol_id);
         order.source = source;
         RejectReason why{};
+        if (journal_ != nullptr) {
+            const std::uint64_t seq = journal_->append_issued(order, &why);
+            if (seq != 0) {
+                pending_seq = seq;
+                return;
+            }
+            if (journal_->failed()) {
+                close_order(oid);
+                return;
+            }
+            const std::string reply = build_reject(msg.cl_ord_id, msg.side, to_string(why));
+            close_order(oid);
+            if (pending_seq != 0) {
+                held_replies.push_back({pending_seq, conn.fd, conn.session, reply, 0, {}, ""});
+            } else {
+                send_to(conn.fd, conn.session, reply);
+            }
+            return;
+        }
         if (!engine_.admit(order, &why)) {
             send_reject(oid, why);
         }
@@ -522,9 +595,29 @@ void Gateway::run() {
         }
         if (error == nullptr) {
             RejectReason why{};
-            const bool queued = request.replace
-                                    ? engine_.modify(oid, msg.symbol_id, msg.price, msg.qty, source, &why)
-                                    : engine_.cancel(oid, msg.symbol_id, source, &why);
+            bool queued = false;
+            if (journal_ != nullptr) {
+                Order command;
+                command.command = request.replace ? CommandType::Modify : CommandType::Cancel;
+                command.order_id = oid;
+                command.symbol_id = msg.symbol_id;
+                command.source = source;
+                if (request.replace) {
+                    command.price = msg.price;
+                    command.qty = msg.qty;
+                }
+                const std::uint64_t seq = journal_->append(command, &why);
+                if (seq != 0) {
+                    pending_seq = seq;
+                    queued = true;
+                } else if (journal_->failed()) {
+                    return;
+                }
+            } else if (request.replace) {
+                queued = engine_.modify(oid, msg.symbol_id, msg.price, msg.qty, source, &why);
+            } else {
+                queued = engine_.cancel(oid, msg.symbol_id, source, &why);
+            }
             if (queued) {
                 conn.names.emplace(msg.cl_ord_id, oid);
                 requests[oid].push_back(request);
@@ -559,7 +652,18 @@ void Gateway::run() {
             const Orphan& next = orphans.front();
             const auto meta = order_meta.find(next.oid);
             if (meta != order_meta.end()) {  // else it has closed meanwhile
-                if (!engine_.cancel(next.oid, meta->second.symbol_id, source)) {
+                if (journal_ != nullptr) {
+                    Order command;
+                    command.command = CommandType::Cancel;
+                    command.order_id = next.oid;
+                    command.symbol_id = meta->second.symbol_id;
+                    command.source = source;
+                    const std::uint64_t seq = journal_->append(command);
+                    if (seq == 0) {
+                        return false;
+                    }
+                    pending_seq = seq;
+                } else if (!engine_.cancel(next.oid, meta->second.symbol_id, source)) {
                     return false;
                 }
                 // Session 0 is no connection's: the client asked for nothing, so nothing is answered.
@@ -584,10 +688,43 @@ void Gateway::run() {
         }
         return any;
     };
+    // Flushes the commands taken since the last call, then applies them. False: the journal has failed, and
+    // nothing more can be accepted.
+    auto commit = [&] {
+        if (journal_ == nullptr) {
+            return true;
+        }
+        const bool ok = journal_->commit(
+            [&](const Order& command, std::uint64_t seq) {
+                const auto meta = order_meta.find(command.order_id);
+                if (command.command == CommandType::New && meta != order_meta.end()) {
+                    send_to(meta->second.fd, meta->second.session,
+                            "35=8\x01" "11=" + meta->second.cl_ord_id + "\x01" + side_field(meta->second.side) +
+                                "39=0\x01");
+                }
+                // The engine's reject queue is bounded and drops the oldest: empty it as the batch goes.
+                drain_rejects();
+                release_replies(seq);
+            },
+            [&] {
+                if (!drain_events()) {
+                    std::this_thread::yield();
+                }
+            });
+        pending_seq = 0;
+        if (!ok) {
+            held_replies.clear();
+            std::fprintf(stderr, "gateway: the journal failed; closing every connection\n");
+        }
+        return ok;
+    };
 
     while (running_.load(std::memory_order_acquire)) {
         drain_events();
         const bool more = cancel_orphans() && !orphans.empty();  // else wait, as after a refusal
+        if (!commit()) {
+            break;
+        }
 
         const int n = epoll_wait(epoll_fd, events.data(), static_cast<int>(events.size()), more ? 0 : 20);
         if (n < 0) {
@@ -684,11 +821,16 @@ void Gateway::run() {
                 conns.erase(fd);
             }
         }
+        if (!commit()) {
+            break;
+        }
     }
 
     // Stopping closes every connection too. Give up after a while if the engine is not taking commands.
     for (const auto& kv : conns) {
-        orphan(kv.second);
+        if (journal_ == nullptr || !journal_->failed()) {
+            orphan(kv.second);
+        }
     }
     constexpr auto kPatience = std::chrono::seconds(2);  // without any progress
     auto deadline = std::chrono::steady_clock::now() + kPatience;
@@ -696,6 +838,9 @@ void Gateway::run() {
         const std::size_t before = orphans.size();
         const bool read = drain_events();
         const bool taken = cancel_orphans();
+        if (!commit()) {
+            break;
+        }
         if (read || orphans.size() < before) {
             deadline = std::chrono::steady_clock::now() + kPatience;
         }

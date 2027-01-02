@@ -190,7 +190,11 @@ private:
     std::atomic<std::uint32_t> serving_{0};
 };
 
+class Sequencer;
+
 class WorkerThread {
+    friend class Sequencer;  // reads the configuration
+
 public:
     WorkerThread(std::int64_t min_price, std::int64_t max_price, std::int64_t tick_size,
                  MpscQueue<Event, (1u << 20)>* out,
@@ -350,6 +354,7 @@ public:
 
 private:
     friend class Gateway;
+    friend class Sequencer;  // the configuration and the counters
     // route() without the reserved-id check.
     bool admit(const Order& order, RejectReason* why);
     std::size_t route_worker(std::uint32_t symbol_id) const;

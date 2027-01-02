@@ -1,5 +1,7 @@
 #include "heartbeat.hpp"
 
+#include "durable_file.hpp"
+
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <netinet/in.h>
@@ -60,15 +62,6 @@ constexpr std::uint32_t kEpochMagic = 0x41434550;  // "ACEP"
 constexpr std::uint32_t kEpochVersion = 1;
 constexpr std::size_t kEpochBytes = 24;
 
-std::uint32_t crc32(const std::uint8_t* p, std::size_t n) {
-    std::uint32_t c = 0xffffffffu;
-    while (n--) {
-        c ^= *p++;
-        for (int i = 0; i < 8; ++i) c = (c >> 1) ^ (0xedb88320u & (0u - (c & 1u)));
-    }
-    return ~c;
-}
-
 // Test point before each step of a save or load; false means "fail this step".
 bool step([[maybe_unused]] const char* point, [[maybe_unused]] std::uint64_t epoch) {
 #ifdef ALPHACORE_TEST_HOOKS
@@ -82,15 +75,10 @@ bool step([[maybe_unused]] const char* point, [[maybe_unused]] std::uint64_t epo
     return true;
 }
 
-// No fallback: on macOS fsync alone leaves the data in the drive's cache.
 // The test point sits inside, so a call removed by mistake is missed by the tests.
 bool full_flush(int fd, const char* point, std::uint64_t epoch) {
     if (!step(point, epoch)) return false;
-#ifdef __APPLE__
-    return ::fcntl(fd, F_FULLFSYNC) == 0;
-#else
-    return ::fsync(fd) == 0;
-#endif
+    return durable::flush(fd);
 }
 
 bool flush_path(const std::string& path, const char* point, std::uint64_t epoch) {
@@ -98,12 +86,6 @@ bool flush_path(const std::string& path, const char* point, std::uint64_t epoch)
     if (fd < 0) return false;
     const bool ok = full_flush(fd, point, epoch);
     return (::close(fd) == 0) && ok;
-}
-
-std::string parent_dir(const std::string& path) {
-    const auto slash = path.rfind('/');
-    if (slash == std::string::npos) return ".";
-    return slash == 0 ? "/" : path.substr(0, slash);
 }
 
 [[noreturn]] void refuse(const std::string& path, const std::string& why) {
@@ -154,14 +136,14 @@ void LeaderLease::open_file(bool new_node) {
     if (n < 0) refuse(path_, "read failed");
     if (new_node) refuse(path_, "already exists; a new node must not have one, start without new_node");
     if (got != kEpochBytes) refuse(path_, "wrong size, truncated or corrupt");
-    if (get_be(buf + 20, 4) != crc32(buf, 20)) refuse(path_, "checksum mismatch, corrupt");
+    if (get_be(buf + 20, 4) != durable::crc32(buf, 20)) refuse(path_, "checksum mismatch, corrupt");
     if (get_be(buf, 4) != kEpochMagic || get_be(buf + 4, 4) != kEpochVersion) {
         refuse(path_, "not a version 1 epoch file");
     }
     if (get_be(buf + 8, 4) != node_id_) refuse(path_, "belongs to the other node");
     const std::uint64_t epoch = get_be(buf + 12, 8);
     // A save killed between rename and the directory flush leaves an epoch that is not yet durable.
-    if (!(flush_path(path_, "flush_file", epoch) && flush_path(parent_dir(path_), "flush_dir", epoch))) {
+    if (!(flush_path(path_, "flush_file", epoch) && flush_path(durable::parent_dir(path_), "flush_dir", epoch))) {
         refuse(path_, std::string("cannot flush: ") + std::strerror(errno));
     }
     max_seen_ = epoch;
@@ -174,7 +156,7 @@ bool LeaderLease::write_file(std::uint64_t epoch) {
     put_be(buf + 4, kEpochVersion, 4);
     put_be(buf + 8, node_id_, 4);
     put_be(buf + 12, epoch, 8);
-    put_be(buf + 20, crc32(buf, 20), 4);
+    put_be(buf + 20, durable::crc32(buf, 20), 4);
 
     const std::string tmp = path_ + ".tmp";
     if (!step("write", epoch)) return false;
@@ -190,7 +172,7 @@ bool LeaderLease::write_file(std::uint64_t epoch) {
     bool ok = off == sizeof(buf) && full_flush(fd, "flush_file", epoch);
     ok = (::close(fd) == 0) && ok;
     return ok && step("rename", epoch) && ::rename(tmp.c_str(), path_.c_str()) == 0 &&
-           flush_path(parent_dir(path_), "flush_dir", epoch);
+           flush_path(durable::parent_dir(path_), "flush_dir", epoch);
 }
 
 bool LeaderLease::save(std::uint64_t epoch) {

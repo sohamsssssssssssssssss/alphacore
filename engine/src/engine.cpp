@@ -80,9 +80,8 @@ bool WorkerThread::check_order_safety(Book& book, const Order& incoming) {
     if (incoming.side == Side::BID) {
         PriceLevel* best_ask = book.asks.best_ask();
         if (best_ask && best_ask->head) {
-            // The best ask's head is the order at the front of the queue
             Order* top = best_ask->head;
-            if (top->session_id == incoming.session_id && top->session_id != 0) {
+            if (incoming.price >= top->price && top->session_id == incoming.session_id && top->session_id != 0) {
                 return false; // self-trade detected
             }
         }
@@ -90,7 +89,7 @@ bool WorkerThread::check_order_safety(Book& book, const Order& incoming) {
         PriceLevel* best_bid = book.bids.best_bid();
         if (best_bid && best_bid->head) {
             Order* top = best_bid->head;
-            if (top->session_id == incoming.session_id && top->session_id != 0) {
+            if (incoming.price <= top->price && top->session_id == incoming.session_id && top->session_id != 0) {
                 return false; // self-trade detected
             }
         }
@@ -102,7 +101,7 @@ bool WorkerThread::check_order_safety(Book& book, const Order& incoming) {
         PriceLevel* best_ask = book.asks.best_ask();
         if (best_ask && best_ask->head) {
             Order* top = best_ask->head;
-            if (top->account_id == incoming.account_id && top->account_id != 0) {
+            if (incoming.price >= top->price && top->account_id == incoming.account_id && top->account_id != 0) {
                 return false; // wash-trade detected
             }
         }
@@ -110,7 +109,7 @@ bool WorkerThread::check_order_safety(Book& book, const Order& incoming) {
         PriceLevel* best_bid = book.bids.best_bid();
         if (best_bid && best_bid->head) {
             Order* top = best_bid->head;
-            if (top->account_id == incoming.account_id && top->account_id != 0) {
+            if (incoming.price <= top->price && top->account_id == incoming.account_id && top->account_id != 0) {
                 return false; // wash-trade detected
             }
         }
