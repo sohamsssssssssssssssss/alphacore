@@ -111,3 +111,18 @@ def test_the_sensitivity_sells_before_either_record(side, paid, gone):  # noqa: 
     swapped = world(flat(until=min(paid, gone)), {"ACQ": flat(50.0)},
                     [swap(S[paid], 2.0), cancelled(gone), suspended(S[min(paid, gone)])])
     assert simulator.simulate(swapped, side[0], last_close_exit=True).returns == got.returns
+
+
+def test_which_row_gives_the_name_and_isin():
+    def names(switch, **kw):  # named OLD before session `switch`, NEW from it on; the cash record is effective on W
+        m = world(flat(), {}, [cash(W), cancelled(W + 5)])
+        m.rows["A"] = {d: replace(r, symbol="OLD" if d < S[switch] else "NEW") for d, r in m.rows["A"].items()}
+        return simulator.Data(m).paid_and_cancelled("A").detail.split(",")[0]
+    assert (names(W - 1), names(W), names(W + 1)) == ("NEW", "NEW", "OLD")
+
+
+def test_a_company_without_rows_or_a_record_without_a_date():
+    m = world(flat(), {}, [cash(W), cancelled(W + 5)])
+    assert "B, ISIN B" in simulator.Data(replace(m, cessations={"B": m.cessations["A"]})).paid_and_cancelled("B").detail
+    undated = replace(cash(W), effective=None)
+    assert simulator.Data(replace(m, cessations={"A": [undated, cancelled(W)]})).paid_and_cancelled("A") is None

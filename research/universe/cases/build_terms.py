@@ -137,7 +137,7 @@ def integers(quote):
 def dated_in(day, quote):
     """Does the quote give this date in words, as in "January 22, 2019" or "15th September, 2015"?"""
     d = date.fromisoformat(day)
-    return bool(re.search(rf"\b(0?{d.day}(st|nd|rd|th)?,? {d:%B}|{d:%B} 0?{d.day}(st|nd|rd|th)?),? {d.year}\b", quote, re.I))
+    return bool(re.search(rf"\b(0?{d.day}(st|nd|rd|th)? {d:%B}|{d:%B} 0?{d.day}(st|nd|rd|th)?),? {d.year}\b", quote, re.I))
 
 
 def circular(fact):
@@ -155,7 +155,7 @@ def evidence(path, obj, keys, needed=()):
         where, kind = f"{path}.{k}", keys[k]
         check_fact("effective_date" if kind == "date" else k, {**fact, "value": "count"} if kind == "count" else fact, where)
         v, quote = fact.get("value"), fact.get("quote")
-        if v in ABSENT or not isinstance(quote, str) or not quote.strip() or not str(fact.get("page") or "").strip():
+        if v in ABSENT or not isinstance(quote, str) or not str(fact.get("page") or "").strip():
             raise ValueError(f"{where} needs a value, a quote and a page")
         said = {"isin": lambda: re.fullmatch(r"INE[0-9A-Z]{9}", v) and v in quote, "date": lambda: dated_in(v, quote),
                 "count": lambda: type(v) is int and v > 0 and v in integers(quote), "name": lambda: v.lower() in quote.lower(),
@@ -190,7 +190,7 @@ def unchanged(x):
         raise Open("part b: the count before and after the step")
     for one in count.get("cancelled", [{}]):
         who = one.get("holder", {}).get("quote", "").lower()
-        if (not one.keys() >= HOLDER.keys() or re.search(r"\bpublic\b|\bnon.promoter", who)
+        if (not one.keys() >= HOLDER.keys() or not circular(one["shares"]) or re.search(r"\bpublic\b|\bnon.promoter", who)
                 or not re.search(r"\bpromoter|\bgroup compan|\bsubsidiary\b|\bholding company\b", who)):
             raise Open("part c: cancelled shares of a named group entity, not of public holders")
     if not {"before", "after"} <= count.keys():

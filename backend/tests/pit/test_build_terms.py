@@ -791,6 +791,10 @@ def changed(link, path, value):
     (("count", "before", "quote"), None), (("count", "before", "page"), None), (("count", "after", "quote_verified"), False),
     (("old", "value"), "INE000A0101"), (("new", "value"), "INE000A01011"), (("kind", "value"), "merger"),
     (("effective", "value"), "2013-06-11"), (("effective", "value"), "10 June 2013"),           # not what the quote says
+    (("effective", "value"), "2013-06-01"), (("effective", "quote"), "with effect from June 10, 2014"),
+    (("effective", "quote"), "with effect from June 110, 2013"), (("effective", "quote"), "110 June 2013"),
+    (("new",), said("INE000A01011", "ISIN INE000A01011")), (("kind", "value"), "split"), (("kind", "value"), "trading"),
+    (("count", "cancelled", 0, "holder", "value"), None),
     (("new", "quote"), "ISIN not given"), (("old", "value"), "not found"),
     (("count", "before", "value"), 1001), (("count", "after", "value"), 600.0), (("count", "after", "value"), 0),
     (("count", "after", "value"), True), (("count", "cancelled", 0, "shares", "value"), -400),
@@ -812,12 +816,16 @@ def test_links_are_a_list_of_objects(links):
     (("count",), None, "b"), (("count", "step_before"), None, "b"), (("count", "step_after"), None, "b"),
     (("count", "cancelled"), None, "c"), (("count", "cancelled", 0, "holder"), None, "c"), (("count", "cancelled", 0, "shares"), None, "c"),
     (("count", "before"), None, "d"), (("count", "after"), None, "d"),
+    (("count", "cancelled", 0, "shares", "url"), "https://example.invalid/scheme", "c"),       # what shall happen, not what did
     (("count", "cancelled", 0, "holder", "quote"), "shareholding pattern of the Public shareholder ... PARENT LIMITED 1 400", "c"),
-    (("count", "cancelled", 0, "holder", "quote"), "Non Promoter-Non Public, not in the promoter group: PARENT LIMITED 400", "c"),
+    (("count", "cancelled", 0, "holder", "quote"), "Public shareholders, promoter group companies excluded: PARENT LIMITED 400", "c"),
+    (("count", "cancelled", 0, "holder", "quote"), "Non-Promoter shareholding, others than the promoter: PARENT LIMITED 400", "c"),
     (("count", "cancelled", 0, "holder", "quote"), "cancelled shares of PARENT LIMITED 400", "c"),        # nobody says who it is
     (("count", "before", "quote"), "No. of securities 1000", "d"),                            # of which ISIN?
     (("count", "after", "quote"), "No. of securities 600", "d"),
     (("count", "after", "url"), "https://example.invalid/annual-report", "d"),                # the exchange did not list it
+    (("count", "after", "url"), "https://nsearchives.nseindia.in/corporate/outcome.zip", "d"),   # a company filing
+    (("count", "after", "url"), "https://example.invalid/?nsearchives.nseindia.in/content/circulars/CML1.zip", "d"),
     (("count", "before", "url"), "https://www.bseindia.com/bseplus/AnnualReport/1.pdf", "d"),
     (("count", "after"), said(601, "ISIN INE000A01029 ... 601"), "d"), (("count", "after"), said(599, "ISIN INE000A01029 ... 599"), "d"),
     (("count", "step_after"), said(999, "999 equity shares"), "b"), (("count", "step_before"), said(999, "999 equity shares"), "b")])
@@ -828,6 +836,24 @@ def test_an_incomplete_link_is_written_without_clearing_the_count(path, value, w
     row, = records(files, "isin_links")
     assert "count_unchanged" not in row and row["old"] == "INE000A01011"
     assert left["L3-N01"].startswith(f"ISIN link INE000A01029, share count not cleared: part {why}")
+
+
+def test_the_step_starts_from_the_count_the_exchange_lists():
+    link = isin_link()
+    for k in ("step_before", "step_after"):
+        link["count"][k] = said(999, "999 equity shares")
+    files, left, _ = run([with_link(link)])
+    assert "count_unchanged" not in records(files, "isin_links")[0] and "part b" in left["L3-N01"]
+
+
+def test_every_document_is_named():
+    link, urls = isin_link(), [f"https://nsearchives.nseindia.in/content/circulars/CML{n}.zip" for n in range(11, 17)]
+    one = link["count"]["cancelled"][0]
+    for fact, url in zip((link["count"]["before"], link["count"]["after"], link["count"]["step_before"], link["count"]["step_after"],
+                          one["holder"], one["shares"]), urls, strict=True):
+        fact["url"] = url
+    text = records(run([with_link(link)])[0], "isin_links")[0]["count_unchanged"]
+    assert all(url in text for url in urls)
 
 
 def test_two_named_holders_are_both_subtracted():
@@ -888,7 +914,11 @@ def test_an_admission_of_the_whole_capital_is_a_first_listing():
     dict(date=dict(quote="with effect from September 3, 2013")),
     dict(capital=dict(quote="900 Equity shares were admitted")),                                          # not its capital
     dict(status=dict(quote="Thus, the Company became listed public company w.e.f. 2nd September, 2013.")),
-    dict(status=dict(quote="was an unlisted public company")), dict(status=dict(quote="an unlisted company ... became listed public company w.e.f. 3rd September, 2013")),
+    dict(status=dict(quote="was an unlisted public company")), dict(status=dict(quote="was an unlisted company ... became listed public company w.e.f. 3rd September, 2013")),
+    dict(status=dict(quote="was an unlisted public company until 2nd September, 2013")),
+    dict(date=dict(url="https://example.invalid/report"), circular=dict(url="https://example.invalid/report")),
+    dict(date=dict(value="2013-09-03", quote="with effect from September 3, 2013"),
+         status=dict(quote="was an unlisted public company ... became listed public company w.e.f. 3rd September, 2013")),
     dict(status=dict(value="relisted"))])
 def test_a_later_admission_is_not_a_first_listing(over):
     with pytest.raises(ValueError, match="first_admission"):
