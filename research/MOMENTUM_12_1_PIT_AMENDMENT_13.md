@@ -1,6 +1,6 @@
 # Amendment 13 to the point-in-time 12-1 momentum protocol
 
-Decided by Sam, the owner, on 30 December 2026 (points 1 and 2) and 2 January 2027 (point 3), before the code that applies it and before any #17 result. No result file for #17 is in the repository. The code for this amendment was written and tested on made-up markets and archives only.
+Decided by Sam, the owner, on 30 December 2026 (points 1 and 2) and 2 January 2027 (point 3), before the code that applies it and before any #17 result. The raw #17 price files had been downloaded (A12). No result file for #17 is in the repository. The code for this amendment was written and tested on made-up markets and archives only.
 
 ## Reason and scope
 
@@ -61,7 +61,7 @@ Where there was a choice, the one that aborts was taken.
 - **3, transition.** It runs from the last count the exchange lists under the old ISIN to the first count it lists under the new one. An issue that the exchange admits separately and later is not part of it. In the known case 178,306,606 shares were allotted on 9 January 2019, the day of the reduction, and admitted from 25 January with the numbers 14,420,948 onward (NSE/CML/40037). The 14,420,947 do not include them.
 - **3, date.** The date of the change is the first session on which the exchange lists the new ISIN, not the record date or the date of the court order.
 - **3, a scheme as evidence.** A scheme says what shall happen. It can support part b, but the counts of parts c and d need documents of what the exchange listed.
-- **3, named group entities.** The document must name the holder and show it as promoter, promoter group or group company. Without that it counts as a public holder.
+- **3, named group entities.** The document must name the holder, show it as promoter, promoter group or group company, and show that it held the cancelled number of shares. Without all of that it counts as a public holder.
 - **3, equity only.** Preference shares cancelled in the same scheme are not part of the count.
 
 Where this file conflicts with the protocol or Amendments 1 to 12, this file applies.
