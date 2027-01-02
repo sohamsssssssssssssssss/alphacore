@@ -960,6 +960,29 @@ void test_review_findings() {
               std::string(by_account ? "wash" : "stp") + " crossing order was not refused");
 #endif
     }
+    // Finding 3: a power cut on a new journal (zero-extended header) or a single record crossing a 4 KiB
+    // page boundary (record #60 at offset 56 + 59 * 68 = 4068) stops the start rather than accepting damaged data.
+    {
+        const std::string path = fresh_dir("page_cut") + "/journal";
+        write_file(path, std::string(kHeaderBytes, '\0'));
+        CHECK(recovered_book(path).rfind("refused", 0) == 0, "zero-extended new journal header accepted");
+        write_file(path, std::string(16, '\0'));
+        CHECK(recovered_book(path).rfind("refused", 0) == 0, "short zero-extended new journal header accepted");
+
+        fs::remove(path);
+        write_journal(path, 13, 60);
+        const std::string good = read_file(path);
+        CHECK(good.size() == kHeaderBytes + 60 * kRecordBytes, "60-record journal size");
+        // Record 60 spans [4068, 4136), crossing the 4096-byte page boundary.
+        std::string head_zero = good;
+        std::fill(head_zero.begin() + 4068, head_zero.begin() + 4096, '\0');
+        write_file(path, head_zero);
+        CHECK(recovered_book(path).rfind("refused", 0) == 0, "page-crossing record with zeroed first page accepted");
+        std::string tail_zero = good;
+        std::fill(tail_zero.begin() + 4096, tail_zero.end(), '\0');
+        write_file(path, tail_zero);
+        CHECK(recovered_book(path).rfind("refused", 0) == 0, "page-crossing record with zeroed second page accepted");
+    }
 }
 
 // ---- 5. counters, ownership, gateway orders ------------------------------------------------------------------

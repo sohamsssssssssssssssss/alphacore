@@ -117,8 +117,10 @@ or replies it did not receive. It must assume its orders were cancelled, after p
   loses those notices for good. The book is right; the publication is gone.
 - A journal shortened exactly at a record boundary (by something other than a crash) looks like a shorter journal.
   Only a snapshot that reaches further reveals it. Deleting or restoring old files defeats this.
-- A power cut during a flush of several records can leave more than 68 zero bytes, or a bad record with later data
-  after it. The start is then refused until a person acts, though nothing acknowledged was damaged.
+- A power cut on a new journal (e.g. zero-extended header bytes), on a single record that crosses a page boundary
+  (leaving part of the 68-byte record zeroed and part written), or during a flush of several records (leaving more than
+  68 zero bytes, or a bad record with later data after it) stops the start until a person acts, though nothing
+  acknowledged was damaged.
 - With the engine stopped under a sequencer no snapshot is taken (the journal still has everything).
 - The last record, if wiped to zeros, looks like one that never arrived and is cut.
 - The header binds the engine's arguments, not the build: a binary with another order-pool size or other safety
