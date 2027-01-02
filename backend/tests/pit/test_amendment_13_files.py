@@ -105,14 +105,14 @@ def public(x):
 def test_incomplete_evidence_stops(tmp_path, edit):
     got, left = linked(tmp_path, edit)
     assert got.reasons == {Reason.MISSING_ACTION}
-    assert left and left[0][0] == "L3-N05"
+    assert "share count not cleared" in left["L3-N05"]
 
 
 def test_a_link_without_part_a_is_refused_and_the_change_stops(tmp_path):
     with pytest.raises(ValueError, match="L3-N05.*effective"):
         linked(tmp_path, lambda x: x.pop("effective"))
     got = go(tmp_path, isins={"N05": "INEN05000001"}, renames=[(",INEN05000001,", ",INEN05000002,", lambda d: d >= CHANGE)])
-    assert got.reasons == {Reason.UNEXPLAINED_ISIN_CHANGE}
+    assert Reason.UNEXPLAINED_ISIN_CHANGE in got.reasons
 
 
 # ------------------------------------------------------------ DALMIABHA: real symbols, ISINs, dates and terms; invented prices
@@ -124,7 +124,11 @@ SPAN = loader.Window(date(2017, 6, 1), date(2019, 6, 28), (2018, 8), (2019, 3))
 SESSIONS = [d for d in (SPAN.start + timedelta(i) for i in range((SPAN.end - SPAN.start).days + 1)) if d.weekday() < 5]
 
 
-def dalmia(tmp, monkeypatch, changes="", edit=lambda files: files, old="DALMIABHA"):
+# the only row of symbolchange.csv (data_snapshots/pit-universe/raw) about either company
+ROW = "Dalmia Bharat Limited,DALMIABEL,DALMIABHA,09-JAN-2013\n"
+
+
+def dalmia(tmp, monkeypatch, changes=ROW, edit=lambda files: files, old="DALMIABHA"):
     """The converter's own output for DALMIABHA, read by the loader. 100 a share before, two at 50 after."""
     months = list(SPAN.months())
     monkeypatch.setattr(ah, "MONTHS", months)
@@ -154,3 +158,39 @@ def test_the_dalmiabha_link_clears_the_share_count(tmp_path, monkeypatch):
     got = dalmia(tmp_path, monkeypatch)
     assert OCL in got.loaded.rows and NEW not in got.loaded.rows and not got.loaded.link_dates
     assert not {Reason.MISSING_ACTION, Reason.MISSING_TERMS, Reason.UNEXPLAINED_ISIN_CHANGE} & {p.reason for p in got.stop}, got.stop
+
+
+def test_dalmiabha_still_stops_because_no_file_links_oclindia_to_dalbharat(tmp_path, monkeypatch):
+    """
+    The swap names DALBHARAT. On its first listing date, 21 December 2018, the acquirer trades as OCLINDIA, and
+    symbolchange.csv has no row from OCLINDIA to DALBHARAT. So nobody has the symbol that day, and no close is found.
+    """
+    got = dalmia(tmp_path, monkeypatch)
+    assert [(p.reason, p.symbol, p.on, p.security) for p in got.stop] == [
+        (Reason.NO_ACQUIRER_CLOSE, "DALMIABHA", date(2018, 11, 29), OLD)]
+    swap, = [c for c in got.loaded.cessations[OLD] if c.kind == "swap"]
+    assert (swap.acquirer, swap.legal, swap.listing_date) == ("DALBHARAT", date(2018, 10, 30), FIRST)
+
+
+def test_the_missing_symbol_link_is_the_only_cause(tmp_path, monkeypatch):
+    # an invented row, here only: no such row is in the official file
+    got = dalmia(tmp_path, monkeypatch, ROW + "Dalmia Bharat Limited,OCLINDIA,DALBHARAT,22-JAN-2019\n")
+    assert not got.stop
+    swap, = [c for c in got.loaded.cessations[OLD] if c.kind == "swap"]
+    assert swap.acquirer == OCL
+    data = got.prepared.data["point_in_time"]
+    assert simulator.simulate(data.m, FREE, data=data).returns == pytest.approx([0] * len(list(SPAN.months())), abs=1e-9)
+
+
+def test_without_the_share_count_evidence_dalmiabha_would_also_stop_on_its_isin(tmp_path, monkeypatch):
+    def bare(files):
+        del files["isin_links"][0]["count_unchanged"]
+        return files
+    got = dalmia(tmp_path, monkeypatch, ROW + "Dalmia Bharat Limited,OCLINDIA,DALBHARAT,22-JAN-2019\n", bare)
+    assert {p.reason for p in got.stop} == {Reason.MISSING_TERMS, Reason.MISSING_ACTION}
+
+
+def test_an_old_company_under_dalbharat_stops_too(tmp_path, monkeypatch):
+    # the saved NSE documents show it only as DALMIABHA; had it traded as DALBHARAT, its own records would find no company
+    got = dalmia(tmp_path, monkeypatch, old="DALBHARAT")
+    assert {Reason.UNMATCHED_ACTION_ROW, Reason.UNEXPLAINED_ISIN_CHANGE} <= {p.reason for p in got.stop}

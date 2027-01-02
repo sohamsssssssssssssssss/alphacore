@@ -749,8 +749,8 @@ def isin_link(old="INE000A01011", new="INE000A01029", day=date(2013, 6, 10)):
         "effective": said(day.isoformat(), f"with effect from {day:%B} {day.day}, {day.year}"),
         "kind": said("capital_reduction", "Suspension of Trading on account of Capital Reduction"),
         "count": {
-            "before": said(1000, f"ISIN {old} ... No. of securities 1,000"),
-            "step_before": said(1000, "1,000 equity shares of Rs. 10/- each shall stand reduced", "https://example.invalid/scheme"),
+            "before": said(1000, f"ISIN {old} ... No. of securities 1000"),
+            "step_before": said(1000, "1000 equity shares of Rs. 10/- each shall stand reduced", "https://example.invalid/scheme"),
             "step_after": said(1000, "to 1000 equity shares of Rs. 2/- each", "https://example.invalid/scheme"),
             "cancelled": [{"holder": said("Parent Limited", "shareholding pattern of the Promoter and Promoter Group ... PARENT LIMITED 1 400"),
                            "shares": said(400, "post cancellation of cross-Holding of 400 Equity Shares")}],
@@ -827,8 +827,7 @@ def test_an_incomplete_link_is_written_without_clearing_the_count(path, value, w
     files, left, _ = run([with_link(link)])
     row, = records(files, "isin_links")
     assert "count_unchanged" not in row and row["old"] == "INE000A01011"
-    assert [(r[0], r[2][:len("ISIN link INE000A01029, share count not cleared: part b")]) for r in left] == [
-        ("L3-N01", f"ISIN link INE000A01029, share count not cleared: part {why}")]
+    assert left["L3-N01"].startswith(f"ISIN link INE000A01029, share count not cleared: part {why}")
 
 
 def test_two_named_holders_are_both_subtracted():
