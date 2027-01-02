@@ -13,10 +13,10 @@
 - L2-ALOKTEXT — still open: needs NSE website. Find the ALOKTEXT to ALOKINDS reduction implementation or resumption circular after 31 January 2020 stating the operative date for the unchanged share count.
 - L2-FUTUREVENT — still open: needs NSE website. Find the June 2013 NSE capital reduction ex-date notice for Future Ventures India (FUTUREVENT, later FCONSUMER), record date 24 June.
 - L2-TUBEINVEST — still open: needs NSE website. Find the NSE demerger and reduction ex-date circular for TUBEINVEST (504973, INE149A01025), record date 28 August 2017, including the later TI Financial Holdings name.
-- L2-DALMIABHA — [NSE notices located](FACTS_REVIEW.md#odisha-cement-identity-across-the-reduction). Continuing ISIN link still missing from converter output.
+- L2-DALMIABHA — [NSE notices located](FACTS_REVIEW.md#odisha-cement-identity-across-the-reduction). The continuing ISIN link is recorded (Amendment 13, point 3). Still open: an official source for the symbol change from OCLINDIA to DALBHARAT on 22 January 2019, which `symbolchange.csv` does not have.
 - L2-DISHMAN — still open: needs NSE website. Find the original DCAL admission circular effective 21 September 2017, INE385W01011, and check listed capital against the memorandum.
 - L2-GDL — still open: needs NSE website. Find the GATEWAY admission circular effective 22 March 2022, INE079J01017. Compare admitted capital with the total after allotment, including retained shares.
-- L2-GUJRATGAS — still open: needs NSE website. Find the admission notice effective 15 September 2015 for Gujarat Gas, then INE844O01022, and compare with 137,678,025 shares of INR 10.
+- L2-GUJRATGAS — found on 2 January 2027: [NSE/CML/30732](https://nsearchives.nseindia.in/content/circulars/CML30732.zip) pp. 1–2 admits GUJGASLTD, INE844O01022, 137,678,025 shares of INR 10 numbered 1 to 137,678,025, from 15 September 2015.
 - L2-MANDHANA — still open: needs NSE website. Find the ISIN change or separate-security notice for MANDHANA INE087J01010 and MIL INE087J01028 around CML41178. Look for both codes in the same exchange notice.
 - L2-RUCHISOYA — still open: needs NSE website. Find the ISIN change or separate-security notice for RUCHISOYA INE619A01027 and RUCHI INE619A01035 around CML43307. Look for both codes in the same exchange notice.
 - L2-ORCHIDPHAR — still open: needs NSE website. Find the ISIN change or separate-security notice for ORCHIDPHAR INE191A01019 and ORCHPHARMA INE191A01027 around CML46195. Look for both codes in the same exchange notice.

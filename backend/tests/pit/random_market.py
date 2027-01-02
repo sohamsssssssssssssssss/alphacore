@@ -223,5 +223,13 @@ def make(seed, variant=None):
         for name in (members[RANKS[k]] if variant == "few_targets" else rows):
             if S[EXEC[k]] in rows[name]:
                 _no_open(rows, name, S[EXEC[k]])
+    if variant == "paid_and_cancelled":  # A13 point 2: before, on, after the cash session, or over a rebalance or the mark
+        for name, records in cessations.items():
+            for paid in [c for c in records if c.kind == "cash"]:
+                day = max(S.index(records[0].effective), S.index(paid.effective) + rng.choice([-30, -3, 0, 0, 2, 25, 60]))
+                day += day in EXEC
+                records.append(rng.choice([Cessation(name, "cancelled", "order", effective=S[min(day, len(S) - 1)]),
+                                           Cessation(name, "reduction", "order", effective=S[min(day, len(S) - 1)], ratio=0.0)]))
+                tags.append(("paid_and_cancelled", name, S.index(records[0].effective)))
     market = Market(S, rows, actions, members, S[TERMINAL], cessations, reviews=reviews)
     return market, tags

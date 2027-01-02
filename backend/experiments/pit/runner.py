@@ -229,7 +229,10 @@ class Prepared:
             listed = gate(self.problems, self.scope)
         except PitAbort as exc:
             stop, listed = exc.problems, exc.listed
-        return list(dict.fromkeys(stop + self.walk_problems)), listed
+        stop = list(dict.fromkeys(stop + self.walk_problems))
+        data = self.data["point_in_time"]  # the records are those of both arms; who held none of it is listed (A13, 2)
+        both = [self._named(p) for p in map(data.paid_and_cancelled, sorted(self.loaded.cessations)) if p]
+        return stop, listed + [p for p in both if p not in stop]
 
     def cases(self):
         """The blind rows of every problem that aborts, either arm's own gate included."""

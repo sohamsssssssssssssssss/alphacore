@@ -10,6 +10,7 @@ import csv
 import io
 import json
 import operator
+import re
 import sys
 from datetime import date
 from decimal import Decimal
@@ -20,6 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "backend"))
 from experiments.pit.aborts import PitAbort  # noqa: E402
+from experiments.pit.identity import CAPITAL_EVENTS  # noqa: E402
 from experiments.pit.loader import read_parts  # noqa: E402
 from experiments.pit.actions import Action, unnamed  # noqa: E402
 from experiments.pit.reader import Kind, read_all, read_purpose  # noqa: E402
@@ -33,7 +35,8 @@ class Open(Exception):
 
 
 CASE_KEYS = set("""company disputed_fields events ex_date excluded_49 export_row facts id list list_symbols
-missing_fields on_lists open purpose share_events status suspensions symbol terms_documents parts computed no_effect""".split())
+missing_fields on_lists open purpose share_events status suspensions symbol terms_documents parts computed no_effect
+isin_links first_admission""".split())
 FACT_KEYS = set("""value url page quote sha256 retrieved_utc quote_verified decided_by file document date date_basis
 readings why single_reading verified_by part""".split())
 FIELDS = set("""
@@ -127,6 +130,122 @@ def check_part(item, path, payment=False):
         check_part(child, f"{path}.payments[{i}]", True)
 
 
+def integers(quote):
+    return {int(x) for x in re.findall(r"\d+", quote.replace(",", ""))}
+
+
+def dated_in(day, quote):
+    """Does the quote give this date in words, as in "January 22, 2019" or "15th September, 2015"?"""
+    d = date.fromisoformat(day)
+    return bool(re.search(rf"\b(0?{d.day}(st|nd|rd|th)? {d:%B}|{d:%B} 0?{d.day}(st|nd|rd|th)?),? {d.year}\b", quote, re.I))
+
+
+def circular(fact):
+    """An NSE circular. shortcut: BSE notices do not count, add them if a case rests on one."""
+    return bool(re.match(r"https://(nse)?archives\.nseindia\.(in|com)/content/circulars/", fact["url"]))
+
+
+def evidence(path, obj, keys, needed=()):
+    """Each key is a documented fact with its own quote and page, and the quote states the value (A13, 3)."""
+    check_keys(obj, keys, path)
+    for k in needed:
+        if k not in obj:
+            raise ValueError(f"{path}.{k} missing")
+    for k, fact in obj.items():
+        where, kind = f"{path}.{k}", keys[k]
+        check_fact("effective_date" if kind == "date" else k, {**fact, "value": "count"} if kind == "count" else fact, where)
+        v, quote = fact.get("value"), fact.get("quote")
+        if v in ABSENT or not isinstance(quote, str) or not str(fact.get("page") or "").strip():
+            raise ValueError(f"{where} needs a value, a quote and a page")
+        said = {"isin": lambda: re.fullmatch(r"INE[0-9A-Z]{9}", v) and v in quote, "date": lambda: dated_in(v, quote),
+                "count": lambda: type(v) is int and v > 0 and v in integers(quote), "name": lambda: v.lower() in quote.lower(),
+                "kind": lambda: v in CAPITAL_EVENTS and v.replace("_", " ") in quote.lower(), "text": lambda: True}[kind]
+        if not said():
+            raise ValueError(f"{where}: the quote does not state {v}")
+
+
+COUNTS = {"before": "count", "step_before": "count", "step_after": "count", "after": "count"}
+HOLDER = {"holder": "name", "shares": "count"}
+
+
+def check_link(x, path):
+    part_a = {"old": "isin", "new": "isin", "effective": "date", "kind": "kind"}
+    check_keys(x, {*part_a, "count"}, path)
+    evidence(path, {k: v for k, v in x.items() if k != "count"}, part_a, part_a)
+    if x["old"]["value"] == x["new"]["value"]:
+        raise ValueError(f"{path}: the ISIN does not change")
+    count = x.get("count", {})
+    check_keys(count, {*COUNTS, "cancelled"}, f"{path}.count")
+    evidence(f"{path}.count", {k: v for k, v in count.items() if k != "cancelled"}, COUNTS)
+    if not isinstance(count.get("cancelled", []), list):
+        raise ValueError(f"{path}.count.cancelled: expected list")
+    for i, one in enumerate(count.get("cancelled", [])):
+        evidence(f"{path}.count.cancelled[{i}]", one, HOLDER)
+
+
+def unchanged(x):
+    """The words for `count_unchanged`, or Open with the part of Amendment 13, point 3 that is not shown."""
+    count = x.get("count", {})
+    if not {"step_before", "step_after"} <= count.keys() or count["step_before"]["value"] != count["step_after"]["value"]:
+        raise Open("part b: the count before and after the step")
+    for one in count.get("cancelled", [{}]):
+        who = one.get("holder", {}).get("quote", "").lower()
+        if (not one.keys() >= HOLDER.keys() or not circular(one["shares"])
+                or one["shares"]["value"] not in integers(who) or re.search(r"\bpublic\b|\bnon.promoter", who)
+                or not re.search(r"\bpromoter|\bgroup compan", who)):
+            raise Open("part c: cancelled shares of a named group entity, not of public holders")
+    if not {"before", "after"} <= count.keys():
+        raise Open("part d: the counts before and after")
+    before, after, gone = count["before"], count["after"], count["cancelled"]
+    for fact, isin in ((before, x["old"]), (after, x["new"])):
+        if not circular(fact) or isin["value"] not in fact["quote"]:
+            raise Open("part d: a count the exchange lists under the ISIN")
+    if before["value"] != count["step_before"]["value"]:
+        raise Open("part b: the step starts from another count than the exchange lists")
+    shares = [one["shares"]["value"] for one in gone]
+    if before["value"] - sum(shares) != after["value"]:
+        raise Open("part d: the counts do not add up")
+    used = [before, after, count["step_before"], count["step_after"], *(f for one in gone for f in one.values())]
+    return (f"combined reading (A13, 3): {before['value']} shares before and after the step; "
+            f"{' - '.join(map(str, [before['value'], *shares]))} = {after['value']} listed after the cancellation of shares of "
+            f"{', '.join(one['holder']['value'] for one in gone)} ({source(*used)})")
+
+
+def links(case):
+    """(isin_links records, why a share count is not cleared)."""
+    out, left = [], []
+    for x in case.get("isin_links", []):
+        row = {k: x[k]["value"] for k in ("old", "new", "effective", "kind")}
+        row.update(continuing=True, source=source(*(x[k] for k in ("old", "new", "effective", "kind"))))
+        try:
+            row["count_unchanged"] = unchanged(x)
+        except Open as why:
+            left.append([case["id"], case["symbol"], f"ISIN link {row['new']}, share count not cleared: {why}"])
+        out.append(row)
+    return out, left
+
+
+def check_first_admission(c):
+    """
+    The listing date is the company's first: the exchange admitted all the shares it has, numbered from 1, and the
+    company says that it was not listed before. The whole capital alone also fits a company that comes back.
+    """
+    x, path = c["first_admission"], "first_admission"
+    keys = {"date": "date", "circular": "count", "capital": "count", "status": "text"}
+    evidence(path, x, keys, keys)
+    day, admitted, capital, status = (x[k] for k in keys)
+    n, text, words = admitted["value"], admitted["quote"].replace(",", ""), status["quote"].lower()
+    if not (circular(admitted) and day["url"] == admitted["url"] and day["sha256"] == admitted["sha256"]):
+        raise ValueError(f"{path}: the date and the count need one exchange circular")
+    if day["value"] != value(c, "listing_date") or str(value(c, "acquirer_symbol")) not in text.split():
+        raise ValueError(f"{path}: another date or symbol")
+    if capital["value"] != n or "paid up capital" not in capital["quote"].lower() or not re.search(rf"\b1 to {n}\b", text, re.I):
+        raise ValueError(f"{path}: not the whole share capital")
+    if (status["value"] != "first listed" or "was an unlisted" not in words or "became listed" not in words
+            or not dated_in(day["value"], status["quote"])):
+        raise ValueError(f"{path}: the company does not say that it was unlisted before")
+
+
 def validate(c):
     check_keys(c, CASE_KEYS, "case")
     for key in ("id", "symbol"):
@@ -137,7 +256,8 @@ def validate(c):
         check_value("open", c["open"], "open")
     if "ex_date" in c:
         check_value("ex_date", c["ex_date"], "ex_date")
-    for name in ("parts", "no_effect", "computed", "suspensions", "events", "share_events", "terms_documents"):
+    for name in ("parts", "no_effect", "computed", "suspensions", "events", "share_events", "terms_documents",
+                 "isin_links"):
         if not isinstance(c.get(name, []), list):
             raise ValueError(f"{name}: expected list")
     for name, allowed in [("events", {"event"}), ("terms_documents", {"document"}),
@@ -172,6 +292,10 @@ def validate(c):
                 check_value(key, row[key], f"no_effect.{key}")
         if "fact" in row:
             check_fact("fact", row["fact"], "no_effect.fact")
+    for i, x in enumerate(c.get("isin_links", [])):
+        check_link(x, f"isin_links[{i}]")
+    if "first_admission" in c:
+        check_first_admission(c)
     seen = set()
     for calc in c.get("computed", []):
         check_keys(calc, ("field", "op", "result", "inputs"), "computed")
@@ -328,9 +452,10 @@ def cessations(case):
                 fact = case["facts"]["listing_date"]
                 # Further admissions of shares of an existing issuer are not first listings.
                 quote = fact.get("quote", "").lower()
-                if (fact["url"].endswith("/EQUITY_L.csv") or "first listing" in quote
+                admission = case.get("first_admission", {})
+                if (admission or fact["url"].endswith("/EQUITY_L.csv") or "first listing" in quote
                         or quote.startswith("the company got listed and started trading on ")):
-                    fields.update(listing_date=listing, listing_source=source(fact))
+                    fields.update(listing_date=listing, listing_source=source(fact, *admission.values()))
         if parts:
             fields["parts"] = parts
         if "basis_confirmed" in case["facts"]:
@@ -462,6 +587,7 @@ def build(cases, holidays):
             elif case["list"] == 2:
                 found = cessations(case)
             # list 3, schemes of a name that keeps trading: OPEN/P prices them (A5 §1), no record
+            linked, uncleared = links(case)
         except (ValueError, KeyError, TypeError) as exc:
             raise ValueError(f"{case.get('id', case.get('symbol', 'unknown case'))}: {exc}") from exc
         except Open as why:
@@ -477,6 +603,8 @@ def build(cases, holidays):
             status[case["id"]] = "open"
             continue
         records[name] += found
+        records["isin_links"] += linked
+        refused += uncleared
         status[case["id"]] = "record" if found else "none"
     if len(status) != len(cases) or len(records["open_cases"]) != list(status.values()).count("open"):
         raise ValueError("case counts disagree or two cases share an id")

@@ -21,7 +21,7 @@ RUNS = [("basket", BASKET, False), ("benchmark", BENCHMARK, False),
 ABORTS = (PitAbort, reference.ReferenceAbort)  # ReferenceUnsure is never agreement: it fails the test
 REFERENCE_REASON = {"a share event on the effective date": Reason.SAME_DAY_ORDER, "99.5%": Reason.LOCKED_ABOVE_TARGET, "undecided at an execution": Reason.EFFECTIVE_ON_EXECUTION, "invested fraction": Reason.INVESTED_GATE,
                     "without documented": Reason.CARRY_UNDOCUMENTED, "without a source": Reason.CARRY_UNDOCUMENTED,
-                    "eligible at": Reason.TOO_FEW_ELIGIBLE}
+                    "eligible at": Reason.TOO_FEW_ELIGIBLE, "a cash and a cancellation": Reason.CONFLICTING_EVIDENCE}
 
 
 def differences(a, b):
@@ -132,11 +132,14 @@ def test_random_markets_agree():
     ("no_source", "basket", Reason.CARRY_UNDOCUMENTED),             # A4 §3: the sensitivity still completes
     ("all_no_open", "basket", Reason.LOCKED_ABOVE_TARGET),          # A4 §2
     ("few_targets", "basket", Reason.INVESTED_GATE),                # A4 §11
+    ("paid_and_cancelled", "basket", Reason.CONFLICTING_EVIDENCE),  # A13 point 2: the sensitivity still completes
 ])
 def test_variant_markets_agree(variant, mode, reason):
     counts, stops = sweep(range(60), variant)
     assert stops[mode, reason.value] >= 5, stops
     if variant == "no_source":
         assert stops["sensitivity basket"] == stops["sensitivity basket", "EFFECTIVE_ON_EXECUTION"], stops  # A8 only
+    if variant == "paid_and_cancelled":
+        assert not stops["sensitivity basket", reason.value] and stops["basket", reason.value] >= 20, stops
     if variant == "all_no_open":
         assert 60 - stops["basket"] >= 3, stops  # carried below 99.5% completes numerically

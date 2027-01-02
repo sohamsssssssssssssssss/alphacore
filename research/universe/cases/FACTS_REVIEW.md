@@ -138,7 +138,9 @@ FY19 report PDF p. 108 (printed p. 98), sections (a) and (b), explicitly dates f
 
 [SEBI scheme](https://www.sebi.gov.in/sebi_data/attachdocs/jan-2018/1515408965411.pdf) p. 20 §13.3.1 keeps 56,900,220 shares through the face-value step. Section 13.5.1 separately cancels 42,479,273 shares held by DCBL. NSE/CML/39972 p. 3 confirms 14,420,947 remaining. The first step alone does not certify unchanged counts per holder across the whole transition. No count confirmation, factor or split was added. The 22 January letter confirms only the two ₹2 shares allotted per former Dalmia share.
 
-The converter creates an empty `isin_links.jsonl` and has no input or writer for a continuing link. Both symbol and ISIN changed. The listing date and `basis_confirmed` cannot supply that link under A12 point 12. The exported swap remains subject to an identity stop.
+**2 January 2027, Amendment 13 point 3.** All figures read again in the documents. 56,900,220 − 42,479,273 = 14,420,947. The shareholding pattern attached to NSE/CML/39699 (SHP_OCLINDIA.pdf p. 3, page image) names Dalmia Cement (Bharat) Limited with 42,479,273 shares under "Promoter and Promoter Group". Page 2 shows 14,289,698 public shares. The pattern attached to NSE/CML/39972 (p. 2, page image) shows the same 14,289,698 after the reduction. The link is recorded in the case data (`isin_links`) with its share count cleared. NSE/CML/39972 p. 3 recites the scheme ("shall be reduced"). That it was carried out is shown by the 14,420,947 shares listed on p. 2 and by the FY19 report p. 108. This combines documents; no single one says it.
+
+The swap still stops: `NO_ACQUIRER_CLOSE`. It names DALBHARAT, but on 21 December 2018 the acquirer traded as OCLINDIA, and `symbolchange.csv` has no row from OCLINDIA to DALBHARAT. The saved NSE documents show the old Dalmia Bharat (INE439L01019) only as DALMIABHA, up to its suspension. None shows it under DALBHARAT.
 
 ## L2-DISHMAN
 
@@ -151,6 +153,8 @@ The 4 January NSE notice confirms a single scheme suspension from 5 January 2022
 ## L2-GUJRATGAS
 
 NSE’s 21 May 2015 notice confirms one suspension from 27 May. Gujarat Gas report pp. 21 and 49 shows 13,157,895 retained shares plus 124,520,130 allotted, exactly the reported admission count of 137,678,025 shares of INR 10 each on 15 September. OCR confirms both components and the total. No intervening difference in these company figures. The issuer report and BSE search did not supply the exchange circular itself.
+
+**2 January 2027.** [NSE/CML/30732](https://nsearchives.nseindia.in/content/circulars/CML30732.zip) pp. 1–2 admits GUJGASLTD from 15 September 2015: 137,678,025 shares, numbered 1 to 137,678,025. Issuer report p. 49 gives the same number as the whole paid-up capital, and says the company was unlisted and became listed that day. So it was the first listing. The circular uses the words "further admitted to dealings", as NSE/CML/39699 does for a first listing too, so that wording was not added to the accepted quotes. Case data: `first_admission`.
 
 ## L2-TECHNO
 
