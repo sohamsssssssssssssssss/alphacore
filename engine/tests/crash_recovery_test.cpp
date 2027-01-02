@@ -998,8 +998,17 @@ void test_counters_and_gateway_orders() {
 #ifdef __linux__
 // ---- 6. the gateway (Linux only, like the gateway) -----------------------------------------------------------
 
-// --gateway <journal> <port> <books per worker>: serves until killed.
-int gateway_child(const std::string& path, std::uint16_t port, std::size_t books) {
+// --gateway <journal> <port> <books per worker> [hook_mode]: serves until killed.
+// hook_mode: "-" normal, "kill-write" SIGKILL on first commit write, "fail-flush" fail first commit flush.
+int gateway_child(const std::string& path, std::uint16_t port, std::size_t books, const std::string& hook_mode = "-") {
+    if (hook_mode == "kill-write") {
+        hooks::step = [](const char* step) {
+            if (std::strcmp(step, "write") == 0) ::raise(SIGKILL);
+            return true;
+        };
+    } else if (hook_mode == "fail-flush") {
+        hooks::step = [](const char* step) { return std::strcmp(step, "flush") != 0; };
+    }
     const auto owned = std::make_unique<MatchingEngine>(kWorkers, 1, 100'000'001, 1, 0, books);
     MatchingEngine& engine = *owned;
     Sequencer seq(engine, path);
@@ -1014,14 +1023,16 @@ struct Server {
     std::string first_line;
 };
 
-Server start_gateway(const std::string& path, std::uint16_t port, std::size_t books = 16384) {
+Server start_gateway(const std::string& path, std::uint16_t port, std::size_t books = 16384,
+                     const std::string& hook_mode = "-") {
     int fds[2];
     if (::pipe(fds) != 0) std::abort();
     const std::string p = std::to_string(port), b = std::to_string(books);
     const pid_t pid = ::fork();
     if (pid == 0) {
         ::dup2(fds[1], 1);
-        ::execl(g_self.c_str(), g_self.c_str(), "--gateway", path.c_str(), p.c_str(), b.c_str(), nullptr);
+        ::execl(g_self.c_str(), g_self.c_str(), "--gateway", path.c_str(), p.c_str(), b.c_str(), hook_mode.c_str(),
+                nullptr);
         ::_exit(127);
     }
     ::close(fds[1]);
@@ -1156,6 +1167,134 @@ void test_gateway_rejects() {
     CHECK(rejected == kConnections * kEach - 1, "rejected " + std::to_string(rejected) + " of " +
                                                     std::to_string(kConnections * kEach - 1));
 }
+
+// Reads until EOF or timeout.
+std::string read_until_close(int fd) {
+    std::string out;
+    char buf[4096];
+    for (;;) {
+        const ssize_t r = ::recv(fd, buf, sizeof(buf), 0);
+        if (r <= 0) break;
+        out.append(buf, static_cast<std::size_t>(r));
+    }
+    return out;
+}
+
+// Reads until `count` replies (each ending in "39=X\x01") have arrived.
+std::vector<std::string> read_replies(int fd, std::size_t count) {
+    std::string raw;
+    std::vector<std::string> out;
+    char buf[4096];
+    while (out.size() < count) {
+        const ssize_t r = ::recv(fd, buf, sizeof(buf), 0);
+        if (r <= 0) break;
+        raw.append(buf, static_cast<std::size_t>(r));
+        for (;;) {
+            const auto pos = raw.find("39=");
+            if (pos == std::string::npos) break;
+            const auto end = raw.find('\x01', pos);
+            if (end == std::string::npos) break;
+            out.push_back(raw.substr(0, end + 1));
+            raw.erase(0, end + 1);
+        }
+    }
+    return out;
+}
+
+// Finding 1: no reply may show the effect of an uncommitted command; refusals wait for commit(), stay in order,
+// and are never released if commit() fails or the process is killed before commit().
+void test_gateway_uncommitted_refusals() {
+    const auto base_port = static_cast<std::uint16_t>(20000 + (::getpid() + 7) % 20000);
+    const std::string bad_cancel =
+        "35=F\x01" "11=c1\x01" "41=o1\x01" "54=2\x01" "55=ABC\x01" "10=000\x01";  // wrong side
+    const std::string bad_replace =
+        "35=G\x01" "11=r1\x01" "41=o1\x01" "38=5\x01" "44=100\x01" "54=2\x01" "55=ABC\x01" "10=000\x01";
+    const std::string new_o1 = fix("D", "o1", "38=5\x01" "44=100\x01");
+
+    // 1. Kill at commit write (and fail at commit flush): client must hear nothing while journal has 0 commands.
+    struct Case {
+        const char* name;
+        std::string payload;
+        const char* mode;
+    };
+    const std::vector<Case> kill_cases = {
+        {"bad-cancel-kill", new_o1 + bad_cancel, "kill-write"},
+        {"bad-replace-kill", new_o1 + bad_replace, "kill-write"},
+        {"dup-id-kill", new_o1 + new_o1, "kill-write"},
+        {"bad-cancel-flush-fail", new_o1 + bad_cancel, "fail-flush"},
+        {"bad-replace-flush-fail", new_o1 + bad_replace, "fail-flush"},
+        {"dup-id-flush-fail", new_o1 + new_o1, "fail-flush"},
+    };
+    std::uint16_t port = base_port;
+    for (const auto& c : kill_cases) {
+        const std::string path = fresh_dir(std::string("gw_") + c.name) + "/journal";
+        const Server server = start_gateway(path, port++, 16384, c.mode);
+        const int fd = connect_to(static_cast<std::uint16_t>(port - 1));
+        CHECK(fd >= 0, std::string(c.name) + ": connect");
+        CHECK(::send(fd, c.payload.data(), c.payload.size(), 0) == static_cast<ssize_t>(c.payload.size()),
+              std::string(c.name) + ": send");
+        const std::string replies = read_until_close(fd);
+        ::close(fd);
+        if (std::strcmp(c.mode, "kill-write") == 0) {
+            ::waitpid(server.pid, nullptr, 0);
+        } else {
+            kill_server(server);
+        }
+        CHECK(replies.empty(), std::string(c.name) + ": client told before commit: " + replies);
+        CHECK(Sequencer::read_journal(path).commands.empty(), std::string(c.name) + ": journal not empty");
+        CHECK(recovered_book(path).empty(), std::string(c.name) + ": recovered book not empty");
+    }
+
+    // 2. Normal commit: every request gets one answer in order (cancel, replace, dup id, bad new, heartbeat, disconnect).
+    const std::string path = fresh_dir("gw_order") + "/journal";
+    const Server server = start_gateway(path, port++);
+    const int fd = connect_to(static_cast<std::uint16_t>(port - 1));
+    CHECK(fd >= 0, "order: connect");
+
+    const std::string hb = "35=0\x01" "10=000\x01";
+    const std::string batch =
+        new_o1 + bad_cancel +
+        fix("D", "o2", "38=5\x01" "44=101\x01") +
+        "35=G\x01" "11=r2\x01" "41=o2\x01" "38=5\x01" "44=101\x01" "54=2\x01" "55=ABC\x01" "10=000\x01" +
+        fix("D", "o3", "38=5\x01" "44=102\x01") + fix("D", "o3", "38=5\x01" "44=102\x01") +
+        fix("D", "o4", "38=5\x01" "44=103\x01") + fix("D", "o5", "38=5\x01" "44=0\x01") +
+        hb + fix("D", "o6", "38=5\x01" "44=104\x01") +
+        "35=F\x01" "11=c6\x01" "41=o6\x01" "54=2\x01" "55=ABC\x01" "10=000\x01";
+    CHECK(::send(fd, batch.data(), batch.size(), 0) == static_cast<ssize_t>(batch.size()), "order: send");
+    const auto replies = read_replies(fd, 10);
+    CHECK(replies.size() == 10, "order: expected 10 replies, got " + std::to_string(replies.size()));
+    if (replies.size() == 10) {
+        CHECK(replies[0].find("11=o1\x01") != std::string::npos && replies[0].find("39=0\x01") != std::string::npos, "r0");
+        CHECK(replies[1].find("35=9\x01") != std::string::npos && replies[1].find("11=c1\x01") != std::string::npos &&
+                  replies[1].find("39=0\x01") != std::string::npos, "r1");
+        CHECK(replies[2].find("11=o2\x01") != std::string::npos && replies[2].find("39=0\x01") != std::string::npos, "r2");
+        CHECK(replies[3].find("35=9\x01") != std::string::npos && replies[3].find("11=r2\x01") != std::string::npos &&
+                  replies[3].find("39=0\x01") != std::string::npos, "r3");
+        CHECK(replies[4].find("11=o3\x01") != std::string::npos && replies[4].find("39=0\x01") != std::string::npos, "r4");
+        CHECK(replies[5].find("11=o3\x01") != std::string::npos && replies[5].find("39=8\x01") != std::string::npos, "r5");
+        CHECK(replies[6].find("11=o4\x01") != std::string::npos && replies[6].find("39=0\x01") != std::string::npos, "r6");
+        CHECK(replies[7].find("11=o5\x01") != std::string::npos && replies[7].find("39=8\x01") != std::string::npos, "r7");
+        CHECK(replies[8].find("11=o6\x01") != std::string::npos && replies[8].find("39=0\x01") != std::string::npos, "r8");
+        CHECK(replies[9].find("35=9\x01") != std::string::npos && replies[9].find("11=c6\x01") != std::string::npos &&
+                  replies[9].find("39=0\x01") != std::string::npos, "r9");
+    }
+
+    // Disconnect while a refusal is held: no crash, order is journaled and orphan-cancelled.
+    const int disc = connect_to(static_cast<std::uint16_t>(port - 1));
+    CHECK(disc >= 0, "disc: connect");
+    const std::string disc_msgs =
+        fix("D", "d1", "38=1\x01" "44=105\x01") +
+        "35=F\x01" "11=dc1\x01" "41=d1\x01" "54=2\x01" "55=ABC\x01" "10=000\x01";
+    CHECK(::send(disc, disc_msgs.data(), disc_msgs.size(), 0) == static_cast<ssize_t>(disc_msgs.size()), "disc: send");
+    ::close(disc);
+    const auto records = [&] { return Sequencer::read_journal(path).commands.size(); };
+    // 5 accepted orders on fd + d1 + d1's orphan cancel = 7
+    for (int i = 0; i < 300 && records() < 7; ++i) std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    CHECK(records() == 7, "disc: expected 7 records, got " + std::to_string(records()));
+
+    ::close(fd);
+    kill_server(server);
+}
 #endif
 
 // ---- 7. a million commands (information only) ----------------------------------------------------------------
@@ -1223,7 +1362,8 @@ int main(int argc, char** argv) {
     if (mode == "--recover") return recover_timed(argv[2]);
 #ifdef __linux__
     if (mode == "--gateway")
-        return gateway_child(argv[2], static_cast<std::uint16_t>(std::stoi(argv[3])), std::stoull(argv[4]));
+        return gateway_child(argv[2], static_cast<std::uint16_t>(std::stoi(argv[3])), std::stoull(argv[4]),
+                             argc > 5 ? argv[5] : "-");
 #endif
 
     std::uint64_t seed = 1;
@@ -1240,6 +1380,7 @@ int main(int argc, char** argv) {
 #ifdef __linux__
     if (mode == "--gateway-only") {
         test_gateway();
+        test_gateway_uncommitted_refusals();
         test_gateway_rejects();
     } else
 #endif
@@ -1268,6 +1409,7 @@ int main(int argc, char** argv) {
         run("random kills", [&] { test_random_kills(seed, scenarios); });
 #ifdef __linux__
         run("gateway", test_gateway);
+        run("gateway uncommitted refusals", test_gateway_uncommitted_refusals);
         // 80,000 orders are too slow under a sanitizer, and what is tested is a count: Release only.
         if (g_stride == 1) run("gateway rejects", test_gateway_rejects);
 #endif
