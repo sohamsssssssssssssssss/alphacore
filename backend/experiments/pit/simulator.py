@@ -417,11 +417,13 @@ class Data:
         # whatever their order, and also if the swap is booked before the cancellation (A12, answer 4)
         if any(c.kind == "swap" for c in records) and (ends := self.cancellations(s, date.max)):
             raise stop(Reason.CONFLICTING_EVIDENCE, "a swap record and a cancellation", s, ends[0].effective)
+        if found := self.paid_and_cancelled(s):
+            raise PitAbort([found])
         cancelled = self.cancellations(s, day)
         if exits and resumed:
             records, cancelled = [c for c in records if c not in cancelled], []
         due = [c for c in records if c.effective <= day]
-        if cancelled:  # documented cancellation overrides any merger or delisting label; a swap stopped above
+        if cancelled:  # documented cancellation overrides any delisting label; a swap or cash record stopped above
             ends = min(self.session(c.effective) for c in cancelled)
             before = [c for c in cash_reductions(self.m, s) if c.effective <= day and self.session(c.effective) <= ends
                       and not trading_cash_reduction(self.m, s, c, day)]
@@ -488,6 +490,19 @@ class Data:
         """The records that cancel s's shares without consideration by `day`."""
         return [c for c in self.m.cessations.get(s, []) if c.effective and c.effective <= day and (
             c.kind == "cancelled" or (c.kind == "reduction" and not c.ratio and not c.cash_per_share))]
+
+    def paid_and_cancelled(self, s):
+        """The Problem if s has both a cash record and a cancellation, whatever their order (A13, 2)."""
+        paid = [c for c in self.m.cessations.get(s, []) if c.kind == "cash" and c.effective]
+        ends = self.cancellations(s, date.max)
+        if not (paid and ends):
+            return None
+        rows = self.m.rows.get(s, {})
+        row = rows.get(max((d for d in rows if d <= paid[0].effective), default=None))
+        cash = ", ".join(f"cash record effective {c.effective}, {c.cash_per_share} a share" for c in paid)
+        gone = ", ".join(f"cancellation effective {c.effective}, source: {c.source}" for c in ends)
+        return Problem(Reason.CONFLICTING_EVIDENCE, f"{row.symbol if row else s}, ISIN {row.isin if row else s}: {cash}; {gone}",
+                       s, ends[0].effective)
 
     def acquirer_close(self, record, s):
         """

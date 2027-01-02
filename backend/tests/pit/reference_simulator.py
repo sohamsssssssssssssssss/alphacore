@@ -531,13 +531,13 @@ class Portfolio:
         if position.bought and any(r.effective == position.entry for r in records):
             raise ReferenceUnsure(f"{name} was bought on the effective date of its consideration")
         records = [r for r in records if r.effective > position.entry]
+        due = [r for r in records if r.effective <= day]
+        if not due:
+            return None
         kinds = {"nothing" if r.kind == "reduction" and r.ratio == 0 and r.cash_per_share == 0 else r.kind for r in records}
         for paid in ("swap", "cash"):                       # A12, answer 4; A13 point 2: any order, any day
             if paid in kinds and kinds & {"cancelled", "nothing"}:
                 raise ReferenceAbort(f"{name}: a {paid} and a cancellation")
-        due = [r for r in records if r.effective <= day]
-        if not due:
-            return None
         cancelled = [r for r in records if r.kind == "cancelled"]
         if cancelled:
             first = min(cancelled, key=lambda r: r.effective)
