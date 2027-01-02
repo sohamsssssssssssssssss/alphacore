@@ -430,10 +430,44 @@ void Gateway::run() {
     };
 
     // Refuses a cancel or replace and frees its ClOrdID.
-    auto refuse = [&](std::uint64_t oid, const Request& request, const char* reason) {
+    auto send_cancel_reject = [&](std::uint64_t oid, const Request& request, const char* reason) {
         const auto meta = order_meta.find(oid);
         const char* status = meta == order_meta.end() ? "8" : meta->second.filled > 0 ? "1" : "0";
         send_to(request.fd, request.session, build_cancel_reject(request, reason, status));
+    };
+
+    // With a sequencer, refusals wait until commands appended before them are committed and applied,
+    // so no reply shows the effect of an uncommitted command and replies stay in request order.
+    struct HeldReply {
+        std::uint64_t after_seq{0};
+        int fd{-1};
+        std::uint64_t session{0};
+        std::string msg;        // non-empty for a pre-built reject (on_new)
+        std::uint64_t oid{0};   // used when msg is empty (cancel/replace refuse)
+        Request request{};
+        std::string reason;
+    };
+    std::deque<HeldReply> held_replies;
+    std::uint64_t pending_seq = 0;
+
+    auto release_replies = [&](std::uint64_t up_to_seq) {
+        while (!held_replies.empty() && held_replies.front().after_seq <= up_to_seq) {
+            const HeldReply r = std::move(held_replies.front());
+            held_replies.pop_front();
+            if (!r.msg.empty()) {
+                send_to(r.fd, r.session, r.msg);
+            } else {
+                send_cancel_reject(r.oid, r.request, r.reason.c_str());
+            }
+        }
+    };
+
+    auto refuse = [&](std::uint64_t oid, const Request& request, const char* reason) {
+        if (journal_ != nullptr && pending_seq != 0) {
+            held_replies.push_back({pending_seq, request.fd, request.session, "", oid, request, reason});
+            return;
+        }
+        send_cancel_reject(oid, request, reason);
     };
 
     auto on_trade = [&](const Trade& tr) {
@@ -494,7 +528,7 @@ void Gateway::run() {
             if (request.replace && meta != order_meta.end()) {
                 --meta->second.replaces;
             }
-            refuse(report.order_id, request, to_string(report.reason));
+            send_cancel_reject(report.order_id, request, to_string(report.reason));
         }
     };
 
@@ -504,7 +538,12 @@ void Gateway::run() {
             error = "duplicate ClOrdID";
         }
         if (error != nullptr) {
-            send_to(conn.fd, conn.session, build_reject(msg.cl_ord_id, msg.side, error, msg.has_side));
+            const std::string reply = build_reject(msg.cl_ord_id, msg.side, error, msg.has_side);
+            if (journal_ != nullptr && pending_seq != 0) {
+                held_replies.push_back({pending_seq, conn.fd, conn.session, reply, 0, {}, ""});
+            } else {
+                send_to(conn.fd, conn.session, reply);
+            }
             return;
         }
         const std::uint64_t oid = engine_.new_order_id();
@@ -514,9 +553,26 @@ void Gateway::run() {
         Order order(oid, msg.price, msg.qty, msg.side, msg.symbol_id);
         order.source = source;
         RejectReason why{};
-        const bool queued = journal_ != nullptr ? journal_->append_issued(order, &why) != 0
-                                                : engine_.admit(order, &why);
-        if (!queued) {
+        if (journal_ != nullptr) {
+            const std::uint64_t seq = journal_->append_issued(order, &why);
+            if (seq != 0) {
+                pending_seq = seq;
+                return;
+            }
+            if (journal_->failed()) {
+                close_order(oid);
+                return;
+            }
+            const std::string reply = build_reject(msg.cl_ord_id, msg.side, to_string(why));
+            close_order(oid);
+            if (pending_seq != 0) {
+                held_replies.push_back({pending_seq, conn.fd, conn.session, reply, 0, {}, ""});
+            } else {
+                send_to(conn.fd, conn.session, reply);
+            }
+            return;
+        }
+        if (!engine_.admit(order, &why)) {
             send_reject(oid, why);
         }
     };
@@ -550,7 +606,13 @@ void Gateway::run() {
                     command.price = msg.price;
                     command.qty = msg.qty;
                 }
-                queued = journal_->append(command, &why) != 0;
+                const std::uint64_t seq = journal_->append(command, &why);
+                if (seq != 0) {
+                    pending_seq = seq;
+                    queued = true;
+                } else if (journal_->failed()) {
+                    return;
+                }
             } else if (request.replace) {
                 queued = engine_.modify(oid, msg.symbol_id, msg.price, msg.qty, source, &why);
             } else {
@@ -596,9 +658,11 @@ void Gateway::run() {
                     command.order_id = next.oid;
                     command.symbol_id = meta->second.symbol_id;
                     command.source = source;
-                    if (journal_->append(command) == 0) {
+                    const std::uint64_t seq = journal_->append(command);
+                    if (seq == 0) {
                         return false;
                     }
+                    pending_seq = seq;
                 } else if (!engine_.cancel(next.oid, meta->second.symbol_id, source)) {
                     return false;
                 }
@@ -631,7 +695,7 @@ void Gateway::run() {
             return true;
         }
         const bool ok = journal_->commit(
-            [&](const Order& command, std::uint64_t) {
+            [&](const Order& command, std::uint64_t seq) {
                 const auto meta = order_meta.find(command.order_id);
                 if (command.command == CommandType::New && meta != order_meta.end()) {
                     send_to(meta->second.fd, meta->second.session,
@@ -640,13 +704,16 @@ void Gateway::run() {
                 }
                 // The engine's reject queue is bounded and drops the oldest: empty it as the batch goes.
                 drain_rejects();
+                release_replies(seq);
             },
             [&] {
                 if (!drain_events()) {
                     std::this_thread::yield();
                 }
             });
+        pending_seq = 0;
         if (!ok) {
+            held_replies.clear();
             std::fprintf(stderr, "gateway: the journal failed; closing every connection\n");
         }
         return ok;
