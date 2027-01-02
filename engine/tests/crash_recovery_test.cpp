@@ -1069,8 +1069,12 @@ void test_counters_and_gateway_orders() {
 // ---- 6. the gateway (Linux only, like the gateway) -----------------------------------------------------------
 
 // --gateway <journal> <port> <books per worker> [hook_mode]: serves until killed.
-// hook_mode: "-" normal, "kill-write" SIGKILL on first commit write, "fail-flush" fail first commit flush.
+// hook_mode: "-" normal, "kill-write" SIGKILL on first commit write, "fail-flush" fail first commit flush,
+// "full-queue" fail apply 5 times before succeeding, "stop-engine" stop engine before first apply.
 int gateway_child(const std::string& path, std::uint16_t port, std::size_t books, const std::string& hook_mode = "-") {
+    const auto owned = std::make_unique<MatchingEngine>(kWorkers, 1, 100'000'001, 1, 0, books);
+    MatchingEngine& engine = *owned;
+    int apply_fails = 5;
     if (hook_mode == "kill-write") {
         hooks::step = [](const char* step) {
             if (std::strcmp(step, "write") == 0) ::raise(SIGKILL);
@@ -1078,9 +1082,23 @@ int gateway_child(const std::string& path, std::uint16_t port, std::size_t books
         };
     } else if (hook_mode == "fail-flush") {
         hooks::step = [](const char* step) { return std::strcmp(step, "flush") != 0; };
+    } else if (hook_mode == "full-queue") {
+        hooks::step = [&](const char* step) {
+            if (std::strcmp(step, "apply") == 0 && apply_fails > 0) {
+                --apply_fails;
+                return false;
+            }
+            return true;
+        };
+    } else if (hook_mode == "stop-engine") {
+        hooks::step = [&](const char* step) {
+            if (std::strcmp(step, "apply") == 0) {
+                engine.stop();
+                return false;
+            }
+            return true;
+        };
     }
-    const auto owned = std::make_unique<MatchingEngine>(kWorkers, 1, 100'000'001, 1, 0, books);
-    MatchingEngine& engine = *owned;
     Sequencer seq(engine, path);
     Gateway gateway(engine, port, 1, true, &seq);
     gateway.start();
@@ -1364,6 +1382,75 @@ void test_gateway_uncommitted_refusals() {
 
     ::close(fd);
     kill_server(server);
+
+    // 3. Many clients simultaneously sending New + BadCancel + BadReplace + DupNew.
+    {
+        const std::string mpath = fresh_dir("gw_many") + "/journal";
+        const Server mserver = start_gateway(mpath, port++);
+        constexpr int kClients = 8;
+        std::vector<int> cfds;
+        for (int c = 0; c < kClients; ++c) {
+            const int cfd = connect_to(static_cast<std::uint16_t>(port - 1));
+            CHECK(cfd >= 0, "many: connect");
+            cfds.push_back(cfd);
+        }
+        for (int c = 0; c < kClients; ++c) {
+            const std::string tag = "m" + std::to_string(c);
+            const std::string payload =
+                fix("D", tag, "38=5\x01" "44=100\x01") +
+                "35=F\x01" "11=c" + tag + "\x01" "41=" + tag + "\x01" "54=2\x01" "55=ABC\x01" "10=000\x01" +
+                "35=G\x01" "11=r" + tag + "\x01" "41=" + tag + "\x01" "38=5\x01" "44=100\x01" "54=2\x01" "55=ABC\x01" "10=000\x01" +
+                fix("D", tag, "38=5\x01" "44=100\x01");
+            CHECK(::send(cfds[static_cast<std::size_t>(c)], payload.data(), payload.size(), 0) ==
+                      static_cast<ssize_t>(payload.size()), "many: send");
+        }
+        for (int c = 0; c < kClients; ++c) {
+            const std::string tag = "m" + std::to_string(c);
+            const auto reps = read_replies(cfds[static_cast<std::size_t>(c)], 4);
+            CHECK(reps.size() == 4, "many: expected 4 replies");
+            if (reps.size() == 4) {
+                CHECK(reps[0].find("11=" + tag + "\x01") != std::string::npos && reps[0].find("39=0\x01") != std::string::npos, "many r0");
+                CHECK(reps[1].find("35=9\x01") != std::string::npos && reps[1].find("39=0\x01") != std::string::npos, "many r1");
+                CHECK(reps[2].find("35=9\x01") != std::string::npos && reps[2].find("39=0\x01") != std::string::npos, "many r2");
+                CHECK(reps[3].find("11=" + tag + "\x01") != std::string::npos && reps[3].find("39=8\x01") != std::string::npos, "many r3");
+            }
+            ::close(cfds[static_cast<std::size_t>(c)]);
+        }
+        kill_server(mserver);
+    }
+
+    // 4. Full queue during apply: retries without dropping or reordering held refusals.
+    {
+        const std::string qpath = fresh_dir("gw_fullq") + "/journal";
+        const Server qserver = start_gateway(qpath, port++, 16384, "full-queue");
+        const int qfd = connect_to(static_cast<std::uint16_t>(port - 1));
+        CHECK(qfd >= 0, "fullq: connect");
+        const std::string payload = new_o1 + bad_cancel;
+        CHECK(::send(qfd, payload.data(), payload.size(), 0) == static_cast<ssize_t>(payload.size()), "fullq: send");
+        const auto reps = read_replies(qfd, 2);
+        CHECK(reps.size() == 2, "fullq: expected 2 replies, got " + std::to_string(reps.size()));
+        if (reps.size() == 2) {
+            CHECK(reps[0].find("11=o1\x01") != std::string::npos && reps[0].find("39=0\x01") != std::string::npos, "fullq r0");
+            CHECK(reps[1].find("35=9\x01") != std::string::npos && reps[1].find("39=0\x01") != std::string::npos, "fullq r1");
+        }
+        ::close(qfd);
+        kill_server(qserver);
+    }
+
+    // 5. Stopped engine during apply: commit fails, held refusal is not released, gateway closes connection cleanly.
+    {
+        const std::string spath = fresh_dir("gw_stop") + "/journal";
+        const Server sserver = start_gateway(spath, port++, 16384, "stop-engine");
+        const int sfd = connect_to(static_cast<std::uint16_t>(port - 1));
+        CHECK(sfd >= 0, "stop-engine: connect");
+        const std::string payload = new_o1 + bad_cancel;
+        CHECK(::send(sfd, payload.data(), payload.size(), 0) == static_cast<ssize_t>(payload.size()), "stop-engine: send");
+        const std::string reps = read_until_close(sfd);
+        ::close(sfd);
+        kill_server(sserver);
+        CHECK(reps.empty(), "stop-engine: client received reply after failed commit: " + reps);
+        CHECK(Sequencer::read_journal(spath).commands.size() == 1, "stop-engine: flushed command missing");
+    }
 }
 #endif
 
