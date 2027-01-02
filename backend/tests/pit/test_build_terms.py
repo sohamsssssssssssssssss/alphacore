@@ -849,6 +849,12 @@ def test_the_step_starts_from_the_count_the_exchange_lists():
     assert "count_unchanged" not in records(files, "isin_links")[0] and "part b" in left["L3-N01"]
 
 
+def test_a_group_company_is_a_named_group_entity():
+    link = isin_link()
+    link["count"]["cancelled"][0]["holder"]["quote"] = "held by the group company Parent Limited: 400"
+    assert "count_unchanged" in records(run([with_link(link)])[0], "isin_links")[0]
+
+
 def test_every_document_is_named():
     link, urls = isin_link(), [f"https://nsearchives.nseindia.in/content/circulars/CML{n}.zip" for n in range(11, 17)]
     one = link["count"]["cancelled"][0]

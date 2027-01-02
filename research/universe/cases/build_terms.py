@@ -190,8 +190,9 @@ def unchanged(x):
         raise Open("part b: the count before and after the step")
     for one in count.get("cancelled", [{}]):
         who = one.get("holder", {}).get("quote", "").lower()
-        if (not one.keys() >= HOLDER.keys() or not circular(one["shares"]) or re.search(r"\bpublic\b|\bnon.promoter", who)
-                or not re.search(r"\bpromoter|\bgroup compan|\bsubsidiary\b|\bholding company\b", who)):
+        if (not one.keys() >= HOLDER.keys() or not circular(one["shares"])
+                or one["shares"]["value"] not in integers(who) or re.search(r"\bpublic\b|\bnon.promoter", who)
+                or not re.search(r"\bpromoter|\bgroup compan", who)):
             raise Open("part c: cancelled shares of a named group entity, not of public holders")
     if not {"before", "after"} <= count.keys():
         raise Open("part d: the counts before and after")
