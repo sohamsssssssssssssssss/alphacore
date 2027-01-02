@@ -983,6 +983,16 @@ void test_review_findings() {
         write_file(path, tail_zero);
         CHECK(recovered_book(path).rfind("refused", 0) == 0, "page-crossing record with zeroed second page accepted");
     }
+    // Finding 4: a failed flush during recovery refuses that start, while a later start opening a new fd
+    // sees the same file and proceeds (documented limit in CRASH_RECOVERY.md).
+    {
+        const std::string path = fresh_dir("rec_flush") + "/journal";
+        write_journal(path, 17, 5);
+        hooks::step = [](const char* step) { return std::strcmp(step, "recover-flush") != 0; };
+        CHECK(recovered_book(path).rfind("refused", 0) == 0, "failed recover-flush was not refused");
+        hooks::step = nullptr;
+        CHECK(recovered_book(path) == reference(stream(17, 5), 5).book, "subsequent start did not proceed");
+    }
 }
 
 // ---- 5. counters, ownership, gateway orders ------------------------------------------------------------------

@@ -127,6 +127,9 @@ or replies it did not receive. It must assume its orders were cancelled, after p
   checks can refuse different orders on replay.
 - A flush fails and the process dies before the batch is cut off: a restart reads it from the page cache, and a
   later power cut can still lose it.
+- If the flush during recovery fails (for example, a disk writeback error), that start is refused, but a subsequent
+  start opens a new file descriptor and `fsync` may not report the earlier writeback error again, so the next start
+  treats the same page-cache data as safe.
 - A damaged record stops the start until a person decides. There is no repair tool.
 - No compaction: the journal grows about 68 bytes per command for ever.
 - One machine, one disk. No replication, no protection from losing the disk.
